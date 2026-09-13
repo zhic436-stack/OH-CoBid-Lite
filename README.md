@@ -117,25 +117,30 @@ Bid → Allocation 在形式上与 1980 年的合同网同源。本项目的增�
 ①**校准机制**（用历史成功率归一化 LLM 自报置信度）；②**质量–成本联合评价**；
 ③**OpenHarmony 分布式实证**。详见 [`docs/protocol.md`](docs/protocol.md) 第七节。
 
-**4. H2 的成立条件：Debate 必须对齐到 2 轮**
+**4. H2 的成立完全取决于 Debate 轮数——在方案对齐值下并不成立**
 
-H2 曾一度被我们**撤回**——因为在那一组实验里 G2 只跑了 **1 轮**（3 条消息），
-而方案第十九节的 profile 对应的是 **2 轮**（`G2 = 6 calls / task`）。
-用一套与方案假设不符的配置去验证方案的假设，得出的"否定"是无效的。
+H2（"OH-CoBid 的通信开销低于 Debate"）**不是一个能简单说成立或不成立的命题**，
+它取决于给 Debate 多少轮。两个配置都实测过（30 tasks × 3 seeds，Bonferroni α' = 0.01）：
 
-在正确对齐（`--debate-rounds 2`）后，**H2 成立**（30 tasks × 3 seeds，Bonferroni α' = 0.01）：
+| Debate 配置 | G2 消息 | G2 字节 | G3 消息 | G3 字节 | H2（消息数） |
+|---|---|---|---|---|---|
+| **1 轮**（6 calls/task，**方案 §19 的对齐值**） | 3.0 | 1018 | **4.27** | 928 | **不成立**（+1.27，显著） |
+| 2 轮（9 calls/task） | 6.0 | 1915 | **4.27** | 928 | 成立（−1.73，显著） |
 
-| 指标 | G3 vs G2 | 判定 |
-|---|---|---|
-| `messages_sent` | **−1.73**，CI[−2.00, −1.20] | **显著** |
-| `total_tokens` | **−2112**，CI[−2757, −1570] | **显著** |
+**方案第十九节写的是 `G2 = 6 calls/task`，它对应 1 轮**（3 个 Agent × (1 次初始 + 1 轮) = 6）。
+所以**对方案而言 H2 不成立**：G3 有 3 个通信阶段（bid / result / cross-check），
+比 1 轮 Debate 的 1 个阶段多，消息数反而更多。这是**结构性**的，不是调参问题。
 
-> 教训：**配置对齐比结论本身更重要。** 用错配置否定方案假设，比不做实验更糟。
+> ⚠️ 我在中途犯过一次错：把 "6 calls" 误读为 2 轮，据此宣称"H2 成立"。
+> **1 轮才是 6 calls。** 教训：**对齐配置前必须回到代码或方案确认它对应哪个参数值**，
+> 只凭"这个配置看起来更保守/更有利"就换掉，会得出方向相反的结论。
+>
+> 这条教训和"用错配置否定方案"是同一枚硬币的两面：**配置对齐是结论的前提，双向适用。**
 
-G3 真正成立的两条优势：
+**G3 真正稳固的贡献是 AI 成本**（见第七节），它与 Debate 轮数无关：
 
-- **AI 成本**：128.8 tokens，是 2 轮 Debate（2241.2）的 **1/17**（显著）；
-- **错误可见性**：`undetected_error_rate = 0.000`（`-Cross-check` 为 0.067）。
+- 1 轮 Debate：G3 **129** vs G2 **1414** tokens → **约 1/11**（显著）
+- 2 轮 Debate：G3 **129** vs G2 **2241** tokens → **约 1/17**（显著）
 
 **5. AI 成本优势的前提（已量化，两种口径都实测）**
 
@@ -158,33 +163,42 @@ G3 的 Bid 由程序按 `capability` 生成，**Bid 阶段不调用 LLM**。这�
 **配置**：30 tasks × 3 seeds × 6 方法 = **540 runs**；DeepSeek 官方 `deepseek-chat`；
 `temperature = 0.0`；两阶段校准（热身每类 5 实例 → 冻结）；执行顺序**交错**
 （让外部扰动均匀分布到各方法）；请求节流 + 限流退避已启用。
+**Debate 取方案对齐的 1 轮（6 calls/task）。**
 
 | 方法 | 成功率 | undetected_err | 消息数 | 字节 | LLM 调用 | tokens |
 |---|---|---|---|---|---|---|
-| G0_single | 0.922 | 0.067 | 0 | 0 | 1 | 129.5 |
-| G1_independent | 0.922 | 0.067 | 0 | 0 | 3 | 520.6 |
-| G2_debate（2 轮） | **0.989** | 0.011 | 6.0 | 1915 | **9** | **2241** |
-| **G3_full** | 0.933 | **0.000** | 4.27 | 927 | **1** | **128.8** |
-| G3_no_calibration | 0.922 | 0.000 | 4.31 | 938 | 1 | 129.3 |
-| G3_no_cross_check | 0.933 | 0.067 | 3.0 | 666 | 1 | 128.7 |
+| G0_single | 0.911 | 0.089 | 0 | 0 | 1 | 128.5 |
+| G1_independent | 0.911 | 0.089 | 0 | 0 | 3 | 525.8 |
+| G2_debate（**1 轮**） | **1.000** | **0.000** | **3.0** | 1018.5 | 6 | **1414.1** |
+| **G3_full** | 0.933 | **0.000** | 4.27 | 927.8 | **1** | **129.1** |
+| G3_no_calibration | 0.922 | 0.000 | 4.31 | 942.0 | 1 | 131.0 |
+| G3_no_cross_check | 0.933 | 0.067 | 3.0 | 665.7 | 1 | 126.9 |
 
 **统计检验**（配对 bootstrap，Bonferroni α' = 0.05/5 = 0.01，N = 30 个 task 级观测）：
 
 | 指标 | G3 vs G2 | 结论 |
 |---|---|---|
-| `messages_sent` | −1.73，CI[−2.00, −1.20] | **H2 成立** ✓ |
-| `total_tokens` | −2112，CI[−2757, −1570] | **成本优势 1/17** ✓ |
-| `correct` | −0.056，CI[−0.200, +0.033] | 不显著 |
-| `undetected_error` | −0.011 | 不显著 |
+| `messages_sent` | **+1.27**，CI[+1.00, +1.80] | **H2 不成立**（G3 更多）❌ |
+| `bytes_sent` | −90.8，CI[−423, +138] | 不显著 |
+| `total_tokens` | **−1285**，CI[−1738, −930] | **成本优势约 1/11** ✅ |
+| `correct` | −0.067，CI[−0.200, +0.000] | 不显著 |
+| `undetected_error` | 0.000 | 两者均为 0.000 |
 
 可读出的四条：
 
-1. **H2 成立**：G3 的消息数显著低于 2 轮 Debate；
-2. **AI 成本 1/17**：128.8 vs 2241.2 tokens（显著，CI 全负）；
-3. **G2 质量最高但不显著**：0.989 vs 0.933，差值的 CI 跨 0。为这 5.6 个百分点
-   （统计上站不住）付出的是 **17 倍 token + 1.4 倍消息**——这正是"质量–成本权衡"的实证；
-4. **消融方向正确**：`-Cross-check` 的 `undetected_error` 从 0.000 升到 **0.067**
-   （Cross-check 的价值恰在这里）；`-Calibration` 成功率 0.933 → 0.922。
+1. **H2 不成立**：在方案对齐的 1 轮配置下，G3 的消息数**显著更多**（4.27 vs 3.0）；
+2. **AI 成本约 1/11**：129.1 vs 1414.1 tokens（显著，CI 全负）；
+3. **G2 质量满分但代价昂贵**：G2 成功率 1.000 > G3 0.933，但差值**不显著**
+   （CI[−0.200, +0.000]）。为这 6.7 个百分点（统计上站不住）付出的是 **11 倍 token**；
+4. **消融方向正确**：`-Cross-check` 的 `undetected_error` 从 0.000 升到 **0.067**；
+   `-Calibration` 成功率从 0.933 降到 0.922。
+
+**Debate 轮数的对照（同一套 Agent 与任务）**
+
+| Debate 配置 | G2 成功率 | G2 消息 | G2 tokens | H2 | G3 成本优势 |
+|---|---|---|---|---|---|
+| 1 轮（方案对齐） | 1.000 | 3.0 | 1414 | ❌ 不成立 | 1/11 |
+| 2 轮 | 0.989 | 6.0 | 2241 | ✅ 成立 | 1/17 |
 
 **结论的边界（诚实声明）**
 
@@ -193,9 +207,10 @@ G3 的 Bid 由程序按 `capability` 生成，**Bid 阶段不调用 LLM**。这�
 - G2 的质量优势在 N = 30 下**不显著**，因此**不能宣称"G2 更好"**，
   只能说"没测出质量差异，但代价显著更高"；
 - 校准与 Cross-check 对**成功率**的贡献不显著（受样本量限制），
-  但方向与设计预期一致，且在 `undetected_error` 上有可见效果。
+  但方向与设计预期一致，且在 `undetected_error` 上有可见效果；
+- **H2 不成立是结构性结果**（G3 的通信阶段更多），不应通过调参去"修"它。
 
-> 复现：`PYTHONPATH=src python -m ohcobid.experiments --real --seeds 0,1,2 --debate-rounds 2 --name my_run`
+> 复现：`PYTHONPATH=src python -m ohcobid.experiments --real --seeds 0,1,2 --name my_run`
 > 若进程中断，可用 `python -m ohcobid.experiments.recover logs/my_run.jsonl` 从增量日志恢复结果。
 
 ## 八、快速开始
@@ -210,8 +225,14 @@ PYTHONPATH=src python -m ohcobid.tasks
 # 跑一次完整对照实验（含热身 + 4 组方法 + 2 个消融）
 PYTHONPATH=src python -m ohcobid.experiments --seeds 0 --name e2e
 
-# 指定 Debate 轮数（H2 是否成立取决于它）
+# Debate 轮数：默认 1 = 6 calls/task，即方案 §19 的对齐值（H2 成立与否取决于它）
 PYTHONPATH=src python -m ohcobid.experiments --name debate_r2 --no-ablation --debate-rounds 2
+
+# 真实模型 + 多 seed（H2 / 成本结论的正式口径）
+PYTHONPATH=src python -m ohcobid.experiments --real --seeds 0,1,2 --name real_run
+
+# Bid 也走 LLM（量"Bid 调模型"口径下的成本）
+PYTHONPATH=src python -m ohcobid.experiments --real --seeds 0 --llm-bid --name cost_llm_bid
 ```
 
 ## 九、目录结构

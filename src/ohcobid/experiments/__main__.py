@@ -79,7 +79,9 @@ def main(argv: list[str] | None = None) -> int:
         "--debate-rounds",
         type=int,
         default=1,
-        help="G2 Debate 的讨论轮数（H2 是否成立取决于它，W3 冻结前需确定）",
+        help="G2 Debate 的讨论轮数。**默认 1，即 6 calls/task —— 这正是方案第十九节 "
+        "profile 的对齐值**（3 个 Agent × (1 次初始 + 1 轮) = 6）。H2 成立与否取决于它："
+        "1 轮时 G3 的消息数反而更多（4.27 vs 3.0），≥2 轮时 G3 才更低。",
     )
     parser.add_argument(
         "--warmup-epochs", type=int, default=2, help="校准热身轮数（0 表示不热身）"
@@ -212,7 +214,15 @@ def _print_comparisons(report, seeds: list[int]) -> None:
         return
 
     baselines = [name for name in report.methods if name != FULL]
-    for metric in ("correct", "undetected_error", "total_tokens", "messages_sent"):
+    # 顺序：质量 → 错误可见性 → AI 成本 → 通信成本。
+    # bytes_sent 必须在内——H2 讲的是"通信开销"，只看消息条数支撑不起结论。
+    for metric in (
+        "correct",
+        "undetected_error",
+        "total_tokens",
+        "messages_sent",
+        "bytes_sent",
+    ):
         try:
             comparisons = compare_to_baseline(
                 report.metrics, treatment=FULL, baselines=baselines, metric=metric
