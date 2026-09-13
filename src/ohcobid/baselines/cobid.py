@@ -97,7 +97,10 @@ class CoBidMethod(BaseMethod):
 
         # 1) 竞价：每个节点生成自己的 Bid 并广播给其他节点
         local_bids = {
-            agent.agent_id: agent.propose_bid(task.task_id, seed=seed) for agent in agents
+            agent.agent_id: agent.propose_bid(
+                task.task_id, seed=seed, task_prompt=task.prompt
+            )
+            for agent in agents
         }
         agent_ids = [agent.agent_id for agent in agents]
         for sender in agents:

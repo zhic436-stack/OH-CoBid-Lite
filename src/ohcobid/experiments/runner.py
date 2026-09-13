@@ -241,7 +241,9 @@ def _run_once(
             (agent for agent in agents if agent.agent_id == result.selected_agent), None
         )
         if selected is not None:
-            raw_bid = selected.propose_bid(task.task_id, seed=seed).bid
+            raw_bid = selected.propose_bid(
+                task.task_id, seed=seed, task_prompt=task.prompt
+            ).bid
             selected.profile.observe(raw_bid, outcome.ok)
 
     metrics = collect_metrics(

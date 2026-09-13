@@ -93,11 +93,19 @@ class Agent:
         return self.llm.complete(self.build_prompt(prompt), system=system)
 
     # ------------------------------------------------------------------ 竞价
-    def propose_bid(self, task_id: str, *, seed: int = 0) -> Bid:
+    def propose_bid(
+        self, task_id: str, *, seed: int = 0, task_prompt: str | None = None
+    ) -> Bid:
         """给出对当前任务的竞价。
 
         完全由 ``(seed, agent_id, task_id)`` 决定，因此可复现；加入轻微扰动
         是为了让不同 Agent 的自我评估不是简单等于 ``capability``。
+
+        :param task_prompt: 任务内容。**本实现并不使用它**——自评完全由
+            ``capability`` 与确定性扰动决定，所以 Bid 阶段不产生 LLM 调用，
+            这正是 G3 成本优势的来源。该参数的存在是为了让子类
+            （见 :class:`~ohcobid.agents.llm_bid.LLMBidAgent`）能看到任务内容，
+            从而量出"Bid 也走 LLM"时的真实成本。
         """
         rng = random.Random(f"{seed}|{self.agent_id}|{task_id}")
         raw_bid = clip(self.capability + rng.uniform(-0.1, 0.1), 0.0, 1.0)
