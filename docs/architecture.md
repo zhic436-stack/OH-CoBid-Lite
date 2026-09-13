@@ -5,7 +5,7 @@
 ```
 ┌──────────────────────────────────────────────┐
 │ Research Layer                               │
-│ G0 / G1 / G3 + 消融                          │
+│ G0 / G1 / G2 / G3 + 消融                     │
 │ Task Quality · Communication Cost · AI Cost  │
 ├──────────────────────────────────────────────┤
 │ OH-CoBid Layer                               │
@@ -33,7 +33,7 @@
 | 后端 | 用途 | 状态 |
 |---|---|---|
 | `loopback` | 开发与实验：进程内多节点，离线、确定性、可注入延迟与丢包 | 已实现 |
-| `dsoftbus` | 设备侧：设备发现 + 信任绑定 + 分布式软总线传输 | 待设备条件具备 |
+| `dsoftbus` | 设备侧：设备发现 + 信任绑定 + 分布式软总线传输 | 桥接层已实现并离线测试；设备侧 ArkTS 网关待上设备验证 |
 
 `Transport` 基类统一实现 ACK、超时、重试与统计，子类只需实现两个"线缆"原语：
 
@@ -51,14 +51,14 @@ DSoftBus 侧的硬约束（已在调研中确认）也会被记录在这层，�
 
 ```
 src/ohcobid/
-├── transport/     通信原语：Message、Transport 抽象、loopback 后端
-├── agents/        Agent 实体（绑定 device_id）、Bid、CalibrationProfile
-├── protocol/      Allocation、Cross-check（含 F1–F4 分类）、Lock
+├── transport/     通信原语：Message、Transport 抽象、loopback / dsoftbus 后端
+├── agents/        Agent 实体（绑定 device_id）、Bid、CalibrationProfile、LLMBidAgent
+├── protocol/      Allocation（含探索配额）、Cross-check（含 F1–F4 分类）、Lock
 ├── tasks/         6 类可验证任务模板、validator 注册表、数据集构建
-├── llm/           LLMClient 抽象、离线确定性 mock
-├── baselines/     G0 / G1 / G3 与消融变体
-├── evaluation/    指标、聚合、trace 日志、答案库
-└── experiments/   runner、Agent 组装、命令行入口
+├── llm/           LLMClient 抽象、离线确定性 mock、OpenAI 兼容客户端
+├── baselines/     G0 / G1 / G2 / G3 与消融变体
+├── evaluation/    指标、聚合、trace 日志、答案库、统计检验、功效分析
+└── experiments/   runner、Agent 组装、命令行入口、断点恢复
 ```
 
 依赖方向是单向的：`transport` / `llm` ← `agents` / `tasks` ← `protocol` ← `baselines` ← `evaluation` ← `experiments`。
@@ -100,20 +100,29 @@ results/<name>.json + logs/<name>.{log,jsonl}
 
 ## 六、实现状态与已知边界
 
-已实现（离线可验证）：
+**已实现（离线可验证）**：
 
-- 传输层抽象 + loopback 后端（ACK / 超时 / 重试 / 统计 / 丢包与延迟注入）
+- 传输层抽象 + `loopback` 后端（ACK / 超时 / 重试 / 统计 / 丢包与延迟注入）
+- **`dsoftbus` 桥接层**（Python 侧 Transport + TCP 桥接协议，8 项离线测试）
 - 协议全链路（Bid → Calibration → Allocation → Cross-check → Lock）
-- 6 类可验证任务 + 全程序化 validator
-- G0 / G1 / G3 + 两个消融
+- 6 类可验证任务 + 全程序化 validator（30 个任务）
+- G0 / G1 / **G2** / G3 四组方法 + 两个消融
 - 指标采集、trace 日志、30-task E2E runner
-- 113 项离线测试
+- **真实 LLM 接入**（OpenAI 兼容接口；DeepSeek / 智谱 / 中转站均已实测）
+- **多 seed 与统计检验**（task 层聚合 + 配对 bootstrap + Bonferroni 校正）
+- 实验健壮性：限流退避、进程级请求节流、连续失败**提前止损**、jsonl **断点恢复**
+- **226 项离线测试**
 
-尚未实现 / 已知边界：
+**尚未实现 / 已知边界**：
 
-- **DSoftBus 后端**：需要真实 OpenHarmony 设备或可组网的 QEMU 环境；当前不可用，
-  因此"真跨设备"只能由 loopback 多节点模拟；
-- **真实 LLM 接入**：`LLMClient` 接口已就绪，但尚未接入任何真实模型；
-  当前全部结果来自离线 mock，**不能作为性能结论**；
-- **G2 Debate**：方案中列为主要对照组，当前尚未实现（成本最高，优先级最低）；
-- **多 seed 与统计检验**：目前只跑过单 seed，尚不能做显著性判断。
+- **DSoftBus 端到端**：Python 侧桥接层已实现并测试，但设备侧 ArkTS 网关
+  **只有骨架**（未编译、未上设备），**"真跨设备"链路尚未跑通**；
+  当前多节点仍由 loopback 模拟。详见 [`../adapters/ohos/README.md`](../adapters/ohos/README.md)；
+- **样本量**：主实验 N = 30 个任务，检出小效应时功效不足。因此我们**只报告显著项**，
+  不把"不显著"解释为"没有差异"；
+- **Agent 同质性**：主实验三个 Agent 用同一模型；异质性结论来自另一组实验
+  （智谱三档模型），两组互为补充。
+
+**关于结论的边界**：实验结果见 [`experiment_spec.md`](experiment_spec.md) 第八节，
+其中包含对 **H2 不成立**、**AI 成本优势的前提**、**质量差异不显著** 等
+**对自身不利**的如实报告。
