@@ -38,6 +38,7 @@ from ..agents.agent import Agent
 from ..baselines.base import BaseMethod, MethodResult
 from ..evaluation.metrics import TaskMetrics, collect_metrics, judge, summarize
 from ..evaluation.trace import TraceWriter
+from ..protocol.cross_check import FatalErrorKind
 from ..tasks.schemas import TaskSpec
 from ..transport.loopback import LoopbackNetwork
 
@@ -145,6 +146,7 @@ def run_experiment(
 
     collected: list[TaskMetrics] = []
     writer = TraceWriter(trace_dir, name=name) if trace_dir is not None else None
+    consecutive_failures = 0
 
     for seed, method, task in iter_runs(methods, tasks, seeds, interleave=interleave):
         metrics, result = _run_once(
@@ -159,6 +161,20 @@ def run_experiment(
         collected.append(metrics)
         if writer is not None:
             writer.write(metrics, result)
+
+        # 健康检查：外部服务整体不可用时**提前止损**。
+        # 教训：本项目曾因网络中断（用户离开电脑）跑完一整轮 90/90 全部失败的实验，
+        # 既浪费时间，又留下一份看起来"跑完了"实则全废的结果文件。
+        # 连续多次执行失败说明问题不在单个任务上，继续跑没有意义。
+        if metrics.error_kind == FatalErrorKind.F3_EXECUTION:
+            consecutive_failures += 1
+            if consecutive_failures >= 10:
+                raise RuntimeError(
+                    f"连续 {consecutive_failures} 次执行失败，疑似外部服务不可用，"
+                    f"已提前中止（已完成 {len(collected)} 次运行，本轮结果未落盘）"
+                )
+        else:
+            consecutive_failures = 0
 
     report = RunReport(
         name=name,

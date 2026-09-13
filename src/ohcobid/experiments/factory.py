@@ -103,6 +103,7 @@ def build_real_agents(
     local_contexts: Mapping[str, dict] | None = None,
     model: str | None = None,
     env_file: str | Path = ".env",
+    agent_class: type[Agent] = Agent,
     **client_kwargs,
 ) -> list[Agent]:
     """构建一组使用**真实模型**的 Agent。
@@ -112,6 +113,10 @@ def build_real_agents(
         在 ``temperature=0`` 下答案必然相同。
     :param local_contexts: ``agent_id -> 本机上下文``，会拼进该 Agent 的提示词。
     :param model: 未在 ``models`` 中单独指定的 Agent 使用的默认模型。
+    :param agent_class: Agent 实现类。传
+        :class:`~ohcobid.agents.llm_bid.LLMBidAgent` 就能量出
+        "**Bid 也走 LLM**"这一口径下的真实成本——用来回答
+        "如果 Bid 也要调模型，你的成本优势还剩多少"。
 
     每个 Agent 分配一个**独立的客户端实例**，这样 AI 成本可以按 Agent 分开计量
     （共享实例会让用量混在一起，事后无法归因）。
@@ -134,7 +139,7 @@ def build_real_agents(
                 "请在 .env 中配置（可从 .env.example 复制），或改用 mock 模式。"
             )
         agents.append(
-            Agent(
+            agent_class(
                 agent_id=agent_id,
                 device_id=f"device_{agent_id}",
                 llm=client,

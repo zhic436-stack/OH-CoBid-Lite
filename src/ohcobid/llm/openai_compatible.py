@@ -15,7 +15,9 @@
 from __future__ import annotations
 
 import json
+import threading
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -30,6 +32,30 @@ DEFAULT_MODEL = "deepseek-chat"
 #: 这样在官方 API 与中转站之间切换只需要改 ``.env``，不必动代码。
 API_KEY_SETTINGS = ("OHCOBID_LLM_API_KEY", "DEEPSEEK_API_KEY")
 
+#: 进程级请求节流：保证**任意两次请求**之间至少间隔这么多秒（0 表示不限速）。
+#:
+#: 为什么必须做成进程级、而不能只靠单次调用内的退避：
+#: G1 每个任务要连发 3 次调用，而**每个 Agent 是不同的客户端实例**——
+#: 各自退避挡不住"三个 Agent 的请求几乎同时到达"。
+#: 实测：只加退避后仍有 12/68 ≈ 17.6% 的 429；那是限流打出来的假象，
+#: 会把 G1 的成功率系统性压低。**预防（节流）比事后补救（退避）有效。**
+_RATE_LOCK = threading.Lock()
+_LAST_REQUEST_AT = 0.0
+
+
+def _throttle(min_interval: float) -> None:
+    """全进程共享的请求节流。"""
+    global _LAST_REQUEST_AT
+    if min_interval <= 0.0:
+        return
+    with _RATE_LOCK:
+        now = time.perf_counter()
+        elapsed = now - _LAST_REQUEST_AT
+        if elapsed < min_interval:
+            time.sleep(min_interval - elapsed)
+            now = time.perf_counter()
+        _LAST_REQUEST_AT = now
+
 
 class OpenAICompatibleLLM(LLMClient):
     """通过 ``/chat/completions`` 调用远程模型。"""
@@ -43,7 +69,10 @@ class OpenAICompatibleLLM(LLMClient):
         timeout: float = 60.0,
         temperature: float = 0.0,
         max_tokens: int | None = None,
-        max_attempts: int = 2,
+        max_attempts: int = 4,
+        retry_backoff: float = 1.0,
+        rate_limit_backoff: float = 6.0,
+        min_request_interval: float = 1.0,
     ) -> None:
         super().__init__(model)
         if not api_key:
@@ -54,6 +83,9 @@ class OpenAICompatibleLLM(LLMClient):
         self.temperature = temperature
         self.max_tokens = max_tokens
         self.max_attempts = max(1, max_attempts)
+        self.retry_backoff = retry_backoff
+        self.rate_limit_backoff = rate_limit_backoff
+        self.min_request_interval = min_request_interval
 
     # ------------------------------------------------------------------ 内部
     def _build_payload(self, prompt: str, system: str | None) -> bytes:
@@ -76,6 +108,11 @@ class OpenAICompatibleLLM(LLMClient):
         body = self._build_payload(prompt, system)
         last_error: Exception | None = None
 
+        # 请求前先节流：把突发压平，从源头避免把服务端限流打出来。
+        # 注意节流几乎不额外增加总时长——单次调用本身就要 2~5 秒，
+        # 而重试（429 后等 6 秒起）才是真正的耗时来源。
+        _throttle(self.min_request_interval)
+
         for attempt in range(self.max_attempts):
             request = urllib.request.Request(
                 url,
@@ -94,7 +131,16 @@ class OpenAICompatibleLLM(LLMClient):
                 # 只保留异常文本并截断：避免把请求头（含 Authorization）带进错误信息
                 last_error = exc
                 if attempt + 1 < self.max_attempts:
-                    time.sleep(1.0)
+                    # 退避策略：指数增长；**遇到 429 再额外拉长**。
+                    #
+                    # 教训：G1 每个任务要连发 3 次调用（3 个 Agent 依次作答），
+                    # 用固定的 1 秒间隔硬撞会被限流——实测 40 次失败全部是 429，
+                    # 且 40/40 集中在 G1 身上，把它的成功率系统性压低。
+                    # 那是限流造成的假象，不是方法本身的差异，必须消除。
+                    wait = self.retry_backoff * (2**attempt)
+                    if isinstance(exc, urllib.error.HTTPError) and exc.code == 429:
+                        wait = max(wait, self.rate_limit_backoff)
+                    time.sleep(wait)
 
         raise RuntimeError(f"调用真实模型失败（已尝试 {self.max_attempts} 次）: {last_error}")
 

@@ -26,6 +26,7 @@ import argparse
 import json
 from pathlib import Path
 
+from ..agents import Agent, LLMBidAgent
 from ..baselines import (
     FULL,
     CoBidMethod,
@@ -108,6 +109,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--no-exploration", action="store_true", help="关闭探索配额（对照实验用）"
     )
+    parser.add_argument(
+        "--llm-bid",
+        action="store_true",
+        help="Bid 也走 LLM（用 LLMBidAgent）：量出'Bid 调模型'口径下的真实成本。"
+        "默认关闭——Bid 由程序按 capability 生成，这正是 G3 成本优势的来源",
+    )
     args = parser.parse_args(argv)
 
     tasks_path = Path(args.tasks)
@@ -128,6 +135,8 @@ def main(argv: list[str] | None = None) -> int:
             model=args.model,
             env_file=args.env_file,
             models=_parse_agent_models(args.agent_models) or None,
+            # --llm-bid 时改用 LLMBidAgent：Bid 也走模型，用来量那个口径的成本
+            agent_class=LLMBidAgent if args.llm_bid else Agent,
         )
     else:
         # 答案库必须覆盖测试集 + 热身集，否则热身的训练题会一律判错
