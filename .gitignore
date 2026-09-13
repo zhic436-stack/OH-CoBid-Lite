@@ -25,3 +25,6 @@ logs/
 Thumbs.db
 .idea/
 .vscode/
+
+# 临时探测输出
+*_models.json
