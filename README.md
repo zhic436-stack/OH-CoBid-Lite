@@ -45,7 +45,7 @@ rebid、不因为结果不好而临时增加协商轮数。研究问题不是"�
 | 后端 | 用途 | 状态 |
 |---|---|---|
 | `loopback` | 开发与实验期：进程内多节点，离线、确定性、可注入延迟与丢包 | ✅ 已实现 |
-| `dsoftbus` | OpenHarmony 设备侧：设备发现 + 信任绑定 + 分布式软总线传输 | ⏳ 待设备条件具备 |
+| `dsoftbus` | OpenHarmony 设备侧：设备发现 + 信任绑定 + 分布式软总线传输 | 🟡 桥接层已实现并有 8 项离线测试；设备侧 ArkTS 网关待上设备验证 |
 
 这样做的意义：**协议与实验逻辑可以在没有设备的环境中确定性验证**，而 OpenHarmony 侧承担
 真实的跨设备通信。DSoftBus 的硬约束（须同一局域网、组网前须完成设备绑定认证、不支持跨子网）
@@ -146,9 +146,9 @@ H2（"OH-CoBid 的通信开销低于 Debate"）**不是一个能简单说成立�
 
 G3 的 Bid 由程序按 `capability` 生成，**Bid 阶段不调用 LLM**。这是优势的来源，也是它的边界：
 
-| 口径 | G3 调用 | G3 tokens | 相对 G1（524.9） |
+| 口径 | G3 调用 | G3 tokens | 相对 G1（525.8） |
 |---|---|---|---|
-| 程序 Bid（默认） | **1** | **128.8** | 省约 4 倍 |
+| 程序 Bid（默认） | **1** | **129.1** | 省约 4 倍 |
 | **LLM Bid**（`--llm-bid`） | **4** | **744.6** | **贵约 1.4 倍** |
 
 **若 Bid 也调模型，成本优势消失甚至反超。** 答辩时必须主动交代这个前提，
@@ -240,7 +240,7 @@ PYTHONPATH=src python -m ohcobid.experiments --real --seeds 0 --llm-bid --name c
 ```
 .
 ├── src/ohcobid/
-│   ├── transport/      # Transport 抽象 + loopback 后端（单播 ACK / 广播语义）
+│   ├── transport/      # Transport 抽象 + loopback / dsoftbus 后端（单播 ACK / 广播语义）
 │   ├── agents/         # Agent 实体（绑定 device_id）、Bid、CalibrationProfile
 │   ├── protocol/       # Allocation / Cross-check / Lock
 │   ├── tasks/          # 6 类任务模板 + validator 注册表 + 数据集
@@ -250,6 +250,7 @@ PYTHONPATH=src python -m ohcobid.experiments --real --seeds 0 --llm-bid --name c
 │   └── experiments/    # runner、Agent 组装、命令行入口
 ├── datasets/           # 任务数据集（tasks_v1.json）
 ├── docs/               # architecture.md / protocol.md / experiment_spec.md
+├── adapters/ohos/      # OpenHarmony 侧适配层：桥接协议规格 + ArkTS 网关骨架
 ├── tests/              # 离线测试（pytest -q）
 ├── logs/               # 运行 trace（.log 可读 + .jsonl 结构化）
 └── results/            # 实验结果 JSON
@@ -270,5 +271,6 @@ PYTHONPATH=src python -m ohcobid.experiments --real --seeds 0 --llm-bid --name c
 - [x] 完整对照实验（G0 / G1 / G2 / G3 + 2 个消融，共 540 runs）
 - [x] LLM-Bid 口径成本测量（量化"Bid 调 LLM"的代价）
 - [x] 实验健壮性（限流退避 + 请求节流 + 连续失败止损 + jsonl 断点恢复）
-- [ ] OpenHarmony 设备侧（DSoftBus 后端 / DevEco 工程）
+- [x] DSoftBus 桥接层（Python 侧 Transport + 桥接协议规格 + 8 项离线测试）
+- [ ] OpenHarmony 设备侧 **ArkTS 网关上设备验证**（需 OpenHarmony 6.0.0.1 设备 + DevEco 工程）
 - [ ] 交付物材料（作品简介 / 项目文档 / 视频）

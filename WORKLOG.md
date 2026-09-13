@@ -1701,3 +1701,60 @@ G3 有 3 个通信阶段（bid / result / cross-check），而 1 轮 Debate 只�
 
 **配置对齐是结论成立的前提，双向适用。** 而且必须**回到代码或方案确认参数值**，
 不能凭"这个配置看起来更保守 / 更有利"就选它——那是拿结论去挑配置。
+
+---
+
+## 2026-09-13 · 第 35 次会话（OpenHarmony 侧骨架：DSoftBus 桥接层 + 设备侧规格）
+
+### 一、关键设计取舍：为什么是「Python ↔ TCP ↔ ArkTS 网关」
+
+OpenHarmony 的分布式能力通过 **ArkTS** API 暴露（`@kit.DistributedServiceKit`），
+**没有 Python 绑定**。所以拆成两半：
+
+```
+Python 侧（协议 / 实验 / 指标）  ── TCP 桥接协议 ──▶  ArkTS 网关  ──▶  DSoftBus
+```
+
+这么拆不是为了好看，是为了**不让"没有设备"卡住进度**：
+
+| 收益 | 说明 |
+|---|---|
+| 桥接协议可**离线完整验证** | 分帧/路由/ACK/广播/降级全部有测试覆盖，**零设备依赖** |
+| 必须等设备的部分被压到最小 | 只剩"ArkTS 网关把同一套协议接到 DSoftBus"一件 |
+| 协议层零改动 | 换传输后端时 Bid→…→Lock 一行都不改 |
+
+### 二、本轮交付物
+
+1. **`src/ohcobid/transport/dsoftbus.py`**
+   - `DSoftBusGateway`（ABC）+ `TcpGatewayClient`（TCP 桥接实现）
+   - `DSoftBusTransport`（实现 `Transport`，只写 `_wire_put` / `_wire_get` 两个原语）
+   - 分帧：`[4 字节大端长度][UTF-8 JSON]`（TCP 是字节流，不分帧长消息必被截断）
+   - `DeviceInfo.trusted` 显式建模「**发现 ≠ 可通信**」
+2. **`tests/test_dsoftbus_transport.py`** —— 8 项测试全通过
+   - 内含 `FakeGatewayServer`：**它就是设备侧网关的参考实现**
+   - 覆盖：单播+ACK、广播只算一条、投递失败降级为 False（不抛）、
+     网关不可达、**TCP 半包/粘包**
+3. **`adapters/ohos/README.md`** —— 桥接协议规格 + 官方 API 对照 + 权限与部署前提
+4. **`adapters/ohos/DSoftBusGateway.ets`** —— ArkTS 骨架（**未编译、未验证**）
+
+### 三、从官方 API 文档确认的硬约束（它们决定了模块形状）
+
+| 约束 | 对实现的影响 |
+|---|---|
+| 需 `ohos.permission.DISTRIBUTED_DATASYNC` | 权限只能在 ArkTS 侧声明 → 网关必须存在 |
+| **发现链路 ≠ 可信设备链路** | `trusted` 标志必须显式建模，否则会拿"看得见"当"能通信" |
+| Wi-Fi 需同一局域网；发现持续 2 分钟、上限 99 台 | `discover()` 返回的是**快照**，不是实时视图 |
+| `sendMessage` 文本 ≤1KB，更大须走 `sendData`（ArrayBuffer） | Python 侧**统一走字节通道**，不为大小分叉 |
+| 某些版本要求系统应用签名（否则 `reason=1008`） | 写进部署前提 |
+
+### 四、诚实的边界（必须写清楚）
+
+- ✅ **Python 侧已实现并测试**（8 项离线测试）
+- ⚠️ **ArkTS 侧只有骨架**：未在 DevEco 编译，未在任何设备/模拟器上运行
+- ❌ **端到端设备验证未做**：缺一台运行 OpenHarmony 6.0.0.1 的设备与 DevEco 工程
+
+**骨架不构成"已在 OpenHarmony 上验证"的证据。** 这一点在代码与文档里都做了显式标注。
+
+### 五、测试
+
+`python -m pytest -q` → **226 passed**（原 218 + 新增 8）
