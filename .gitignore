@@ -1,0 +1,27 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+.venv/
+venv/
+env/
+
+# 真实模型凭据：绝不提交
+.env
+.env.local
+
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+logs/
+!logs/.gitkeep
+
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

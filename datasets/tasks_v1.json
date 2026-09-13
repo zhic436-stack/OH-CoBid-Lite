@@ -1,0 +1,771 @@
+{
+  "seed": 20260913,
+  "count": 30,
+  "categories": [
+    "math",
+    "constraint",
+    "resource",
+    "extraction",
+    "conflict",
+    "planning"
+  ],
+  "tasks": [
+    {
+      "task_id": "math_001",
+      "category": "math",
+      "prompt": "计算 22 + 89 的结果。只需输出数字。",
+      "expected": 111,
+      "validator": "numeric_exact",
+      "metadata": {
+        "operands": [
+          22,
+          89
+        ],
+        "operator": "+"
+      }
+    },
+    {
+      "task_id": "math_002",
+      "category": "math",
+      "prompt": "计算 39 - 57 的结果。只需输出数字。",
+      "expected": -18,
+      "validator": "numeric_exact",
+      "metadata": {
+        "operands": [
+          39,
+          57
+        ],
+        "operator": "-"
+      }
+    },
+    {
+      "task_id": "math_003",
+      "category": "math",
+      "prompt": "计算 63 + 52 的结果。只需输出数字。",
+      "expected": 115,
+      "validator": "numeric_exact",
+      "metadata": {
+        "operands": [
+          63,
+          52
+        ],
+        "operator": "+"
+      }
+    },
+    {
+      "task_id": "math_004",
+      "category": "math",
+      "prompt": "计算 56 + 60 的结果。只需输出数字。",
+      "expected": 116,
+      "validator": "numeric_exact",
+      "metadata": {
+        "operands": [
+          56,
+          60
+        ],
+        "operator": "+"
+      }
+    },
+    {
+      "task_id": "math_005",
+      "category": "math",
+      "prompt": "计算 79 + 98 的结果。只需输出数字。",
+      "expected": 177,
+      "validator": "numeric_exact",
+      "metadata": {
+        "operands": [
+          79,
+          98
+        ],
+        "operator": "+"
+      }
+    },
+    {
+      "task_id": "constraint_001",
+      "category": "constraint",
+      "prompt": "已知约束：x + y = 4，x - y = 2。求同时满足这两条约束的 x 与 y。输出一个 JSON 对象，包含键 x 和 y，值为整数。",
+      "expected": {
+        "x": 3,
+        "y": 1
+      },
+      "validator": "linear_system",
+      "metadata": {
+        "variables": [
+          "x",
+          "y"
+        ],
+        "equations": [
+          {
+            "label": "x + y = 4",
+            "coefficients": {
+              "x": 1,
+              "y": 1
+            },
+            "rhs": 4
+          },
+          {
+            "label": "x - y = 2",
+            "coefficients": {
+              "x": 1,
+              "y": -1
+            },
+            "rhs": 2
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "constraint_002",
+      "category": "constraint",
+      "prompt": "已知约束：x + y = 11，x - y = 5。求同时满足这两条约束的 x 与 y。输出一个 JSON 对象，包含键 x 和 y，值为整数。",
+      "expected": {
+        "x": 8,
+        "y": 3
+      },
+      "validator": "linear_system",
+      "metadata": {
+        "variables": [
+          "x",
+          "y"
+        ],
+        "equations": [
+          {
+            "label": "x + y = 11",
+            "coefficients": {
+              "x": 1,
+              "y": 1
+            },
+            "rhs": 11
+          },
+          {
+            "label": "x - y = 5",
+            "coefficients": {
+              "x": 1,
+              "y": -1
+            },
+            "rhs": 5
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "constraint_003",
+      "category": "constraint",
+      "prompt": "已知约束：x + y = 15，x - y = -1。求同时满足这两条约束的 x 与 y。输出一个 JSON 对象，包含键 x 和 y，值为整数。",
+      "expected": {
+        "x": 7,
+        "y": 8
+      },
+      "validator": "linear_system",
+      "metadata": {
+        "variables": [
+          "x",
+          "y"
+        ],
+        "equations": [
+          {
+            "label": "x + y = 15",
+            "coefficients": {
+              "x": 1,
+              "y": 1
+            },
+            "rhs": 15
+          },
+          {
+            "label": "x - y = -1",
+            "coefficients": {
+              "x": 1,
+              "y": -1
+            },
+            "rhs": -1
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "constraint_004",
+      "category": "constraint",
+      "prompt": "已知约束：x + y = 9，x - y = 5。求同时满足这两条约束的 x 与 y。输出一个 JSON 对象，包含键 x 和 y，值为整数。",
+      "expected": {
+        "x": 7,
+        "y": 2
+      },
+      "validator": "linear_system",
+      "metadata": {
+        "variables": [
+          "x",
+          "y"
+        ],
+        "equations": [
+          {
+            "label": "x + y = 9",
+            "coefficients": {
+              "x": 1,
+              "y": 1
+            },
+            "rhs": 9
+          },
+          {
+            "label": "x - y = 5",
+            "coefficients": {
+              "x": 1,
+              "y": -1
+            },
+            "rhs": 5
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "constraint_005",
+      "category": "constraint",
+      "prompt": "已知约束：x + y = 7，x - y = 3。求同时满足这两条约束的 x 与 y。输出一个 JSON 对象，包含键 x 和 y，值为整数。",
+      "expected": {
+        "x": 5,
+        "y": 2
+      },
+      "validator": "linear_system",
+      "metadata": {
+        "variables": [
+          "x",
+          "y"
+        ],
+        "equations": [
+          {
+            "label": "x + y = 7",
+            "coefficients": {
+              "x": 1,
+              "y": 1
+            },
+            "rhs": 7
+          },
+          {
+            "label": "x - y = 3",
+            "coefficients": {
+              "x": 1,
+              "y": -1
+            },
+            "rhs": 3
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "resource_001",
+      "category": "resource",
+      "prompt": "总容量为 8。可选物品：A（占用 3，价值 6）；B（占用 5，价值 4）；C（占用 4，价值 4）；D（占用 5，价值 9）。请选出一组物品，使得总价值最大且总占用不超过容量。输出一个 JSON 数组，元素为被选中物品的名称。",
+      "expected": 15,
+      "validator": "knapsack_selection",
+      "metadata": {
+        "capacity": 8,
+        "items": [
+          {
+            "name": "A",
+            "size": 3,
+            "value": 6
+          },
+          {
+            "name": "B",
+            "size": 5,
+            "value": 4
+          },
+          {
+            "name": "C",
+            "size": 4,
+            "value": 4
+          },
+          {
+            "name": "D",
+            "size": 5,
+            "value": 9
+          }
+        ],
+        "best_selection": [
+          "A",
+          "D"
+        ]
+      }
+    },
+    {
+      "task_id": "resource_002",
+      "category": "resource",
+      "prompt": "总容量为 6。可选物品：A（占用 5，价值 10）；B（占用 1，价值 5）；C（占用 3，价值 8）；D（占用 4，价值 8）。请选出一组物品，使得总价值最大且总占用不超过容量。输出一个 JSON 数组，元素为被选中物品的名称。",
+      "expected": 15,
+      "validator": "knapsack_selection",
+      "metadata": {
+        "capacity": 6,
+        "items": [
+          {
+            "name": "A",
+            "size": 5,
+            "value": 10
+          },
+          {
+            "name": "B",
+            "size": 1,
+            "value": 5
+          },
+          {
+            "name": "C",
+            "size": 3,
+            "value": 8
+          },
+          {
+            "name": "D",
+            "size": 4,
+            "value": 8
+          }
+        ],
+        "best_selection": [
+          "A",
+          "B"
+        ]
+      }
+    },
+    {
+      "task_id": "resource_003",
+      "category": "resource",
+      "prompt": "总容量为 7。可选物品：A（占用 3，价值 1）；B（占用 5，价值 3）；C（占用 3，价值 1）；D（占用 4，价值 8）。请选出一组物品，使得总价值最大且总占用不超过容量。输出一个 JSON 数组，元素为被选中物品的名称。",
+      "expected": 9,
+      "validator": "knapsack_selection",
+      "metadata": {
+        "capacity": 7,
+        "items": [
+          {
+            "name": "A",
+            "size": 3,
+            "value": 1
+          },
+          {
+            "name": "B",
+            "size": 5,
+            "value": 3
+          },
+          {
+            "name": "C",
+            "size": 3,
+            "value": 1
+          },
+          {
+            "name": "D",
+            "size": 4,
+            "value": 8
+          }
+        ],
+        "best_selection": [
+          "A",
+          "D"
+        ]
+      }
+    },
+    {
+      "task_id": "resource_004",
+      "category": "resource",
+      "prompt": "总容量为 3。可选物品：A（占用 2，价值 6）；B（占用 1，价值 10）；C（占用 2，价值 6）；D（占用 1，价值 1）。请选出一组物品，使得总价值最大且总占用不超过容量。输出一个 JSON 数组，元素为被选中物品的名称。",
+      "expected": 16,
+      "validator": "knapsack_selection",
+      "metadata": {
+        "capacity": 3,
+        "items": [
+          {
+            "name": "A",
+            "size": 2,
+            "value": 6
+          },
+          {
+            "name": "B",
+            "size": 1,
+            "value": 10
+          },
+          {
+            "name": "C",
+            "size": 2,
+            "value": 6
+          },
+          {
+            "name": "D",
+            "size": 1,
+            "value": 1
+          }
+        ],
+        "best_selection": [
+          "A",
+          "B"
+        ]
+      }
+    },
+    {
+      "task_id": "resource_005",
+      "category": "resource",
+      "prompt": "总容量为 7。可选物品：A（占用 5，价值 3）；B（占用 3，价值 6）；C（占用 2，价值 9）；D（占用 4，价值 1）。请选出一组物品，使得总价值最大且总占用不超过容量。输出一个 JSON 数组，元素为被选中物品的名称。",
+      "expected": 15,
+      "validator": "knapsack_selection",
+      "metadata": {
+        "capacity": 7,
+        "items": [
+          {
+            "name": "A",
+            "size": 5,
+            "value": 3
+          },
+          {
+            "name": "B",
+            "size": 3,
+            "value": 6
+          },
+          {
+            "name": "C",
+            "size": 2,
+            "value": 9
+          },
+          {
+            "name": "D",
+            "size": 4,
+            "value": 1
+          }
+        ],
+        "best_selection": [
+          "B",
+          "C"
+        ]
+      }
+    },
+    {
+      "task_id": "extraction_001",
+      "category": "extraction",
+      "prompt": "从下面的文本中抽取字段，输出一个 JSON 对象，包含键 order_id、customer、amount、date。文本：「订单号 SO48006，客户 王强，金额 9798 元，下单日期 2026-09-03。」",
+      "expected": {
+        "order_id": "SO48006",
+        "customer": "王强",
+        "amount": 9798,
+        "date": "2026-09-03"
+      },
+      "validator": "json_object_match",
+      "metadata": {
+        "source_text": "订单号 SO48006，客户 王强，金额 9798 元，下单日期 2026-09-03。"
+      }
+    },
+    {
+      "task_id": "extraction_002",
+      "category": "extraction",
+      "prompt": "从下面的文本中抽取字段，输出一个 JSON 对象，包含键 order_id、customer、amount、date。文本：「订单号 SO84636，客户 张伟，金额 9269 元，下单日期 2026-04-04。」",
+      "expected": {
+        "order_id": "SO84636",
+        "customer": "张伟",
+        "amount": 9269,
+        "date": "2026-04-04"
+      },
+      "validator": "json_object_match",
+      "metadata": {
+        "source_text": "订单号 SO84636，客户 张伟，金额 9269 元，下单日期 2026-04-04。"
+      }
+    },
+    {
+      "task_id": "extraction_003",
+      "category": "extraction",
+      "prompt": "从下面的文本中抽取字段，输出一个 JSON 对象，包含键 order_id、customer、amount、date。文本：「订单号 SO95969，客户 陈静，金额 370 元，下单日期 2026-07-15。」",
+      "expected": {
+        "order_id": "SO95969",
+        "customer": "陈静",
+        "amount": 370,
+        "date": "2026-07-15"
+      },
+      "validator": "json_object_match",
+      "metadata": {
+        "source_text": "订单号 SO95969，客户 陈静，金额 370 元，下单日期 2026-07-15。"
+      }
+    },
+    {
+      "task_id": "extraction_004",
+      "category": "extraction",
+      "prompt": "从下面的文本中抽取字段，输出一个 JSON 对象，包含键 order_id、customer、amount、date。文本：「订单号 SO84065，客户 陈静，金额 9990 元，下单日期 2026-02-25。」",
+      "expected": {
+        "order_id": "SO84065",
+        "customer": "陈静",
+        "amount": 9990,
+        "date": "2026-02-25"
+      },
+      "validator": "json_object_match",
+      "metadata": {
+        "source_text": "订单号 SO84065，客户 陈静，金额 9990 元，下单日期 2026-02-25。"
+      }
+    },
+    {
+      "task_id": "extraction_005",
+      "category": "extraction",
+      "prompt": "从下面的文本中抽取字段，输出一个 JSON 对象，包含键 order_id、customer、amount、date。文本：「订单号 SO27310，客户 张伟，金额 1490 元，下单日期 2026-07-28。」",
+      "expected": {
+        "order_id": "SO27310",
+        "customer": "张伟",
+        "amount": 1490,
+        "date": "2026-07-28"
+      },
+      "validator": "json_object_match",
+      "metadata": {
+        "source_text": "订单号 SO27310，客户 张伟，金额 1490 元，下单日期 2026-07-28。"
+      }
+    },
+    {
+      "task_id": "conflict_001",
+      "category": "conflict",
+      "prompt": "下面 4 条规则中，有两条互相冲突。请找出它们，输出一个 JSON 数组，元素为规则编号。规则：1) 连接 Wi-Fi 时允许后台同步；2) 电池电量低于 20% 时进入省电模式；3) 收到高优先级通知时响铃提醒；4) 连接 Wi-Fi 时禁止后台同步",
+      "expected": [
+        1,
+        4
+      ],
+      "validator": "set_match",
+      "metadata": {
+        "rules": [
+          "连接 Wi-Fi 时允许后台同步",
+          "电池电量低于 20% 时进入省电模式",
+          "收到高优先级通知时响铃提醒",
+          "连接 Wi-Fi 时禁止后台同步"
+        ]
+      }
+    },
+    {
+      "task_id": "conflict_002",
+      "category": "conflict",
+      "prompt": "下面 4 条规则中，有两条互相冲突。请找出它们，输出一个 JSON 数组，元素为规则编号。规则：1) 收到高优先级通知时响铃提醒；2) 连接 Wi-Fi 时允许后台同步；3) 电池电量低于 20% 时保持性能模式；4) 电池电量低于 20% 时进入省电模式",
+      "expected": [
+        3,
+        4
+      ],
+      "validator": "set_match",
+      "metadata": {
+        "rules": [
+          "收到高优先级通知时响铃提醒",
+          "连接 Wi-Fi 时允许后台同步",
+          "电池电量低于 20% 时保持性能模式",
+          "电池电量低于 20% 时进入省电模式"
+        ]
+      }
+    },
+    {
+      "task_id": "conflict_003",
+      "category": "conflict",
+      "prompt": "下面 4 条规则中，有两条互相冲突。请找出它们，输出一个 JSON 数组，元素为规则编号。规则：1) 收到高优先级通知时响铃提醒；2) 连接 Wi-Fi 时允许后台同步；3) 电池电量低于 20% 时进入省电模式；4) 电池电量低于 20% 时保持性能模式",
+      "expected": [
+        3,
+        4
+      ],
+      "validator": "set_match",
+      "metadata": {
+        "rules": [
+          "收到高优先级通知时响铃提醒",
+          "连接 Wi-Fi 时允许后台同步",
+          "电池电量低于 20% 时进入省电模式",
+          "电池电量低于 20% 时保持性能模式"
+        ]
+      }
+    },
+    {
+      "task_id": "conflict_004",
+      "category": "conflict",
+      "prompt": "下面 4 条规则中，有两条互相冲突。请找出它们，输出一个 JSON 数组，元素为规则编号。规则：1) 电池电量低于 20% 时保持性能模式；2) 连接 Wi-Fi 时允许后台同步；3) 电池电量低于 20% 时进入省电模式；4) 收到高优先级通知时响铃提醒",
+      "expected": [
+        1,
+        3
+      ],
+      "validator": "set_match",
+      "metadata": {
+        "rules": [
+          "电池电量低于 20% 时保持性能模式",
+          "连接 Wi-Fi 时允许后台同步",
+          "电池电量低于 20% 时进入省电模式",
+          "收到高优先级通知时响铃提醒"
+        ]
+      }
+    },
+    {
+      "task_id": "conflict_005",
+      "category": "conflict",
+      "prompt": "下面 4 条规则中，有两条互相冲突。请找出它们，输出一个 JSON 数组，元素为规则编号。规则：1) 连接 Wi-Fi 时允许后台同步；2) 电池电量低于 20% 时进入省电模式；3) 收到高优先级通知时静音不提醒；4) 收到高优先级通知时响铃提醒",
+      "expected": [
+        3,
+        4
+      ],
+      "validator": "set_match",
+      "metadata": {
+        "rules": [
+          "连接 Wi-Fi 时允许后台同步",
+          "电池电量低于 20% 时进入省电模式",
+          "收到高优先级通知时静音不提醒",
+          "收到高优先级通知时响铃提醒"
+        ]
+      }
+    },
+    {
+      "task_id": "planning_001",
+      "category": "planning",
+      "prompt": "有 5 个任务：T2、T3、T1、T4、T5。依赖关系：T2 必须在 T1 之前；T4 必须在 T5 之前。请给出一个满足全部依赖的执行顺序，输出 JSON 数组，元素为任务名。",
+      "expected": [
+        "T2",
+        "T3",
+        "T1",
+        "T4",
+        "T5"
+      ],
+      "validator": "topological_order",
+      "metadata": {
+        "tasks": [
+          "T2",
+          "T3",
+          "T1",
+          "T4",
+          "T5"
+        ],
+        "dependencies": [
+          [
+            "T2",
+            "T1"
+          ],
+          [
+            "T4",
+            "T5"
+          ]
+        ]
+      }
+    },
+    {
+      "task_id": "planning_002",
+      "category": "planning",
+      "prompt": "有 5 个任务：T5、T4、T2、T3、T1。依赖关系：T5 必须在 T1 之前；T4 必须在 T1 之前；T3 必须在 T1 之前。请给出一个满足全部依赖的执行顺序，输出 JSON 数组，元素为任务名。",
+      "expected": [
+        "T5",
+        "T4",
+        "T2",
+        "T3",
+        "T1"
+      ],
+      "validator": "topological_order",
+      "metadata": {
+        "tasks": [
+          "T5",
+          "T4",
+          "T2",
+          "T3",
+          "T1"
+        ],
+        "dependencies": [
+          [
+            "T5",
+            "T1"
+          ],
+          [
+            "T4",
+            "T1"
+          ],
+          [
+            "T3",
+            "T1"
+          ]
+        ]
+      }
+    },
+    {
+      "task_id": "planning_003",
+      "category": "planning",
+      "prompt": "有 5 个任务：T4、T5、T2、T1、T3。依赖关系：T4 必须在 T2 之前；T4 必须在 T1 之前；T1 必须在 T3 之前。请给出一个满足全部依赖的执行顺序，输出 JSON 数组，元素为任务名。",
+      "expected": [
+        "T4",
+        "T5",
+        "T2",
+        "T1",
+        "T3"
+      ],
+      "validator": "topological_order",
+      "metadata": {
+        "tasks": [
+          "T4",
+          "T5",
+          "T2",
+          "T1",
+          "T3"
+        ],
+        "dependencies": [
+          [
+            "T4",
+            "T2"
+          ],
+          [
+            "T4",
+            "T1"
+          ],
+          [
+            "T1",
+            "T3"
+          ]
+        ]
+      }
+    },
+    {
+      "task_id": "planning_004",
+      "category": "planning",
+      "prompt": "有 5 个任务：T3、T2、T1、T5、T4。依赖关系：T3 必须在 T4 之前；T1 必须在 T4 之前；T5 必须在 T4 之前。请给出一个满足全部依赖的执行顺序，输出 JSON 数组，元素为任务名。",
+      "expected": [
+        "T3",
+        "T2",
+        "T1",
+        "T5",
+        "T4"
+      ],
+      "validator": "topological_order",
+      "metadata": {
+        "tasks": [
+          "T3",
+          "T2",
+          "T1",
+          "T5",
+          "T4"
+        ],
+        "dependencies": [
+          [
+            "T3",
+            "T4"
+          ],
+          [
+            "T1",
+            "T4"
+          ],
+          [
+            "T5",
+            "T4"
+          ]
+        ]
+      }
+    },
+    {
+      "task_id": "planning_005",
+      "category": "planning",
+      "prompt": "有 5 个任务：T1、T4、T2、T5、T3。依赖关系：T2 必须在 T5 之前；T2 必须在 T3 之前。请给出一个满足全部依赖的执行顺序，输出 JSON 数组，元素为任务名。",
+      "expected": [
+        "T1",
+        "T4",
+        "T2",
+        "T5",
+        "T3"
+      ],
+      "validator": "topological_order",
+      "metadata": {
+        "tasks": [
+          "T1",
+          "T4",
+          "T2",
+          "T5",
+          "T3"
+        ],
+        "dependencies": [
+          [
+            "T2",
+            "T5"
+          ],
+          [
+            "T2",
+            "T3"
+          ]
+        ]
+      }
+    }
+  ]
+}

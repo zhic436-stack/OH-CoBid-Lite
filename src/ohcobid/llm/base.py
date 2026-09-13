@@ -1,0 +1,123 @@
+"""LLM 接口抽象：把"模型调用"与"协作协议"解耦。
+
+三条硬性要求：
+
+1. 协议层与实验层**只依赖** :class:`LLMClient` 接口，换模型不改上层代码；
+2. 每次调用都被计量（调用次数、输入/输出 token、延迟）——直接支撑方案的
+   **AI Cost** 指标；
+3. 调用失败被捕获并记录到 ``LLMResponse.error``（对应 F3 Execution Error），
+   **不抛异常、不中断实验**，否则一次 API 超时就会毁掉一整轮批量运行。
+"""
+
+from __future__ import annotations
+
+import abc
+import time
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class LLMUsage:
+    """一次调用的 token 消耗。"""
+
+    input_tokens: int = 0
+    output_tokens: int = 0
+
+    @property
+    def total_tokens(self) -> int:
+        return self.input_tokens + self.output_tokens
+
+    def to_dict(self) -> dict:
+        return {
+            "input_tokens": self.input_tokens,
+            "output_tokens": self.output_tokens,
+            "total_tokens": self.total_tokens,
+        }
+
+
+@dataclass(frozen=True)
+class LLMResponse:
+    """一次调用的结果。"""
+
+    text: str
+    usage: LLMUsage
+    model: str
+    latency_ms: float
+    error: str | None = None
+
+    @property
+    def ok(self) -> bool:
+        return self.error is None
+
+    def to_dict(self) -> dict:
+        return {
+            "text": self.text,
+            "usage": self.usage.to_dict(),
+            "model": self.model,
+            "latency_ms": self.latency_ms,
+            "error": self.error,
+        }
+
+
+class LLMClient(abc.ABC):
+    """LLM 客户端基类。
+
+    子类只需实现 :meth:`_invoke`；计量、异常包装、延迟统计由基类统一处理。
+    """
+
+    def __init__(self, model: str) -> None:
+        self.model = model
+        self._calls = 0
+        self._input_tokens = 0
+        self._output_tokens = 0
+        self._latencies_ms: list[float] = []
+
+    @abc.abstractmethod
+    def _invoke(self, prompt: str, system: str | None) -> tuple[str, LLMUsage]:
+        """真正调用模型，返回 (文本, token 用量)。"""
+
+    def complete(self, prompt: str, *, system: str | None = None) -> LLMResponse:
+        """调用模型；失败被包装为带 ``error`` 的响应。"""
+        started = time.perf_counter()
+        try:
+            text, usage = self._invoke(prompt, system)
+            error: str | None = None
+        except Exception as exc:  # noqa: BLE001 - 外部依赖失败不应中断实验
+            text, usage, error = "", LLMUsage(), str(exc)
+
+        latency_ms = (time.perf_counter() - started) * 1000.0
+        self._calls += 1
+        self._input_tokens += usage.input_tokens
+        self._output_tokens += usage.output_tokens
+        self._latencies_ms.append(latency_ms)
+        return LLMResponse(
+            text=text,
+            usage=usage,
+            model=self.model,
+            latency_ms=latency_ms,
+            error=error,
+        )
+
+    @property
+    def call_count(self) -> int:
+        return self._calls
+
+    def usage_summary(self) -> dict:
+        mean_latency = (
+            sum(self._latencies_ms) / len(self._latencies_ms) if self._latencies_ms else None
+        )
+        return {
+            "model": self.model,
+            "calls": self._calls,
+            "input_tokens": self._input_tokens,
+            "output_tokens": self._output_tokens,
+            "total_tokens": self._input_tokens + self._output_tokens,
+            "mean_latency_ms": mean_latency,
+        }
+
+    def reset_usage(self) -> None:
+        """清空计量（每个任务独立核算 AI 成本）。"""
+        self._calls = 0
+        self._input_tokens = 0
+        self._output_tokens = 0
+        self._latencies_ms = []

@@ -1,0 +1,152 @@
+# 协议说明
+
+## 一、消息格式
+
+所有 Agent 间消息都是同一个结构，经 JSON 序列化后在传输层上传递：
+
+```json
+{
+  "kind": "bid",
+  "sender": "agent_A",
+  "receiver": "agent_B",
+  "task_id": "math_001",
+  "message_id": "8f3c1d2a9e04",
+  "timestamp": 1757700000.123,
+  "payload": { }
+}
+```
+
+必填字段：`kind` / `sender` / `receiver` / `task_id` / `message_id` / `payload`。
+缺字段或 `payload` 非对象时，`Message.decode` 抛 `MalformedMessage`——对应 F1 Schema Error。
+
+`kind` 取值：`task` / `bid` / `cross_check` / `lock` / `result` / `ack`。
+
+**ACK 也是消息**，同样计入通信成本。这一点是有意的：真实网络里确认帧同样占用带宽，
+把它排除会让自己在"通信成本更低"这个核心指标上取得不该有的优势。
+
+## 二、协商流程
+
+```
+任务输入
+   ↓
+各 Agent 生成 Bid + Confidence       （经 Transport 广播）
+   ↓
+Bid Calibration                      （按各节点本地 profile 修正）
+   ↓
+Rule-based Allocation                （确定性规则，选出负责 Agent）
+   ↓
+被选中者作答                          （本流程中唯一一次 LLM 调用）
+   ↓
+其他 Agent 各做一次 Cross-check       （经 Transport 回传结论）
+   ↓
+Lock（有异议则标记 disputed，仍然锁定）
+```
+
+## 三、数据结构
+
+### Bid
+
+```json
+{
+  "agent_id": "agent_B",
+  "bid": 0.82,
+  "confidence": 0.76,
+  "estimated_cost": 1.0,
+  "reason": "拥有与任务相关的本地信息"
+}
+```
+
+综合评分：`Score = alpha * B + beta * C - gamma * Cost`。
+权重是**占位默认值**，正式实验必须由配置冻结（方案要求 W2 探索、W3 冻结、W4 不可改）。
+
+### CrossCheckResult
+
+```json
+{
+  "checker": "agent_C",
+  "target": "agent_B",
+  "status": "pass",
+  "objection": null,
+  "evidence": "符合验证规则"
+}
+```
+
+`status` 三态：
+
+| 状态 | 含义 | 触发条件 |
+|---|---|---|
+| `pass` | 通过 | validator 判定正确 |
+| `objection` | 异议 | 命中**可验证**错误（F1/F2/F4），异议必须能指回证据 |
+| `disputed` | 存疑 | 无法用明确规则判定（如 validator 自身异常） |
+
+**关键原则**：对开放式问题，校验方不允许凭主观意见推翻答案；只有可复核的错误才能变成
+`objection`。这样每一条异议都是可审计的。
+
+### LockDecision
+
+```json
+{
+  "task_id": "math_001",
+  "selected_agent": "agent_B",
+  "decision": "lock",
+  "statuses": { "agent_A": "pass", "agent_C": "objection" },
+  "objections": [["agent_C", "constraint_03 violated"]]
+}
+```
+
+`decision` 只有两个取值：`lock` 与 `lock_disputed`。**两者都意味着"锁定"**——
+发现异议不会触发新一轮协商，只是在结论上留下可追溯的标记。
+
+## 四、Fatal Error 分类（F1–F4）
+
+正式实验中只认可这四类验证错误：
+
+| 类别 | 名称 | 例子 |
+|---|---|---|
+| F1 | Schema Error | 缺 `agent_id`、`bid` 不是数字、JSON 无法解析 |
+| F2 | Empty / Invalid | 空回答、placeholder、明显未完成 |
+| F3 | Execution Error | timeout、设备不可用、通信失败、程序异常 |
+| F4 | Verifiable Error | 数学答案错、约束违反、排序错、资源超限 |
+
+**执行层失败优先归 F3**：LLM 报错或传输失败时，答案文本本来就不具备可比性，
+不应再交给 validator 去打分。
+
+## 五、Lite 的定义性约束
+
+以下三条不是"建议"，而是由**测试**守住的硬约束：
+
+1. 不允许无限讨论；
+2. 不允许无限 rebid；
+3. 不允许因为结果不好而临时增加协商轮数。
+
+对应的测试是 `test_g3_never_runs_more_than_one_round`：断言每个 Agent 恰好竞价一次、
+Allocation 恰好一次、Lock 恰好一次。任何让轮数随结果变化的改动都会让它失败。
+
+## 六、确定性设计
+
+| 环节 | 保证 |
+|---|---|
+| Allocation | 无随机；分数相同则按 `agent_id` 字典序 |
+| Bid | 由 `(seed, agent_id, task_id)` 唯一决定 |
+| 分配 | 各节点用同一份规则**本地独立**计算，无需中心协调者，结论必然一致 |
+
+不设中心协调者是有意的：既符合分布式语义，也避免"协调者故障即全网瘫痪"这一额外复杂度。
+
+## 七、与 Contract Net Protocol 的关系（答辩要点）
+
+Bid → Allocation 在形式上与 1980 年 Reid Smith 的 **Contract Net Protocol（合同网）**
+同源：都是"招标 — 投标 — 授予"。
+
+因此答辩时必须主动说明差异，否则会被质疑"这只是把老协议搬到新平台"。本项目的增量在：
+
+1. **校准机制**：合同网默认投标者自评可信，本项目用历史成功率归一化 LLM 自报的置信度
+   （`CalibratedBid = RawBid * (SuccessRate + eps) / (MeanBid + eps)`）；
+2. **质量–成本联合评价**：不比较"谁更聪明"，而是比较在相同质量下的通信与推理开销；
+3. **OpenHarmony 分布式实证**：协作消息真实跨设备传递，通信成本是被计量的真实量。
+
+> 待补：正式 related work 对比表（需要有文献支撑，不能只写主张）。
+
+## 八、指标口径上的一个坑
+
+`messages_sent` 与 `messages_received` 在全网视角下是**同一批消息的两次计数**
+（A 发出的 = B 收到的）。因此两者**分别报告、绝不相加**，否则通信成本会被放大一倍。

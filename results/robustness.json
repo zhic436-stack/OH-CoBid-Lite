@@ -1,0 +1,182 @@
+[
+  {
+    "drop_probability": 0.0,
+    "methods": {
+      "G0_single": {
+        "runs": 60,
+        "success_rate": 0.4666666666666667,
+        "mean_messages": 0,
+        "mean_retries": 0,
+        "failure_rate": 0.0,
+        "loss_rate": 0.0,
+        "mean_broadcast_drops": 0,
+        "mean_objections": 0
+      },
+      "G1_independent": {
+        "runs": 60,
+        "success_rate": 0.7333333333333333,
+        "mean_messages": 0,
+        "mean_retries": 0,
+        "failure_rate": 0.0,
+        "loss_rate": 0.0,
+        "mean_broadcast_drops": 0,
+        "mean_objections": 0
+      },
+      "G2_debate": {
+        "runs": 60,
+        "success_rate": 0.7333333333333333,
+        "mean_messages": 6,
+        "mean_retries": 0,
+        "failure_rate": 0.0,
+        "loss_rate": 0.0,
+        "mean_broadcast_drops": 0,
+        "mean_objections": 0
+      },
+      "G3_ohcobid_full": {
+        "runs": 60,
+        "success_rate": 0.6,
+        "mean_messages": 5.6,
+        "mean_retries": 0,
+        "failure_rate": 0.0,
+        "loss_rate": 0.0,
+        "mean_broadcast_drops": 0,
+        "mean_objections": 0.8
+      }
+    }
+  },
+  {
+    "drop_probability": 0.1,
+    "methods": {
+      "G0_single": {
+        "runs": 60,
+        "success_rate": 0.4666666666666667,
+        "mean_messages": 0,
+        "mean_retries": 0,
+        "failure_rate": 0.0,
+        "loss_rate": 0.0,
+        "mean_broadcast_drops": 0,
+        "mean_objections": 0
+      },
+      "G1_independent": {
+        "runs": 60,
+        "success_rate": 0.7333333333333333,
+        "mean_messages": 0,
+        "mean_retries": 0,
+        "failure_rate": 0.0,
+        "loss_rate": 0.0,
+        "mean_broadcast_drops": 0,
+        "mean_objections": 0
+      },
+      "G2_debate": {
+        "runs": 60,
+        "success_rate": 0.7666666666666667,
+        "mean_messages": 6,
+        "mean_retries": 0,
+        "failure_rate": 0.0,
+        "loss_rate": 0.5,
+        "mean_broadcast_drops": 1,
+        "mean_objections": 0
+      },
+      "G3_ohcobid_full": {
+        "runs": 60,
+        "success_rate": 0.6,
+        "mean_messages": 6.4,
+        "mean_retries": 0.6,
+        "failure_rate": 0.0,
+        "loss_rate": 0.0,
+        "mean_broadcast_drops": 0,
+        "mean_objections": 0.8
+      }
+    }
+  },
+  {
+    "drop_probability": 0.3,
+    "methods": {
+      "G0_single": {
+        "runs": 60,
+        "success_rate": 0.4666666666666667,
+        "mean_messages": 0,
+        "mean_retries": 0,
+        "failure_rate": 0.0,
+        "loss_rate": 0.0,
+        "mean_broadcast_drops": 0,
+        "mean_objections": 0
+      },
+      "G1_independent": {
+        "runs": 60,
+        "success_rate": 0.7333333333333333,
+        "mean_messages": 0,
+        "mean_retries": 0,
+        "failure_rate": 0.0,
+        "loss_rate": 0.0,
+        "mean_broadcast_drops": 0,
+        "mean_objections": 0
+      },
+      "G2_debate": {
+        "runs": 60,
+        "success_rate": 0.75,
+        "mean_messages": 6,
+        "mean_retries": 0,
+        "failure_rate": 0.0,
+        "loss_rate": 1.0,
+        "mean_broadcast_drops": 2.5,
+        "mean_objections": 0
+      },
+      "G3_ohcobid_full": {
+        "runs": 60,
+        "success_rate": 0.6,
+        "mean_messages": 6.4,
+        "mean_retries": 0.6,
+        "failure_rate": 0.0,
+        "loss_rate": 1.0,
+        "mean_broadcast_drops": 1.5,
+        "mean_objections": 0.8
+      }
+    }
+  },
+  {
+    "drop_probability": 0.5,
+    "methods": {
+      "G0_single": {
+        "runs": 60,
+        "success_rate": 0.4666666666666667,
+        "mean_messages": 0,
+        "mean_retries": 0,
+        "failure_rate": 0.0,
+        "loss_rate": 0.0,
+        "mean_broadcast_drops": 0,
+        "mean_objections": 0
+      },
+      "G1_independent": {
+        "runs": 60,
+        "success_rate": 0.7333333333333333,
+        "mean_messages": 0,
+        "mean_retries": 0,
+        "failure_rate": 0.0,
+        "loss_rate": 0.0,
+        "mean_broadcast_drops": 0,
+        "mean_objections": 0
+      },
+      "G2_debate": {
+        "runs": 60,
+        "success_rate": 0.85,
+        "mean_messages": 6,
+        "mean_retries": 0,
+        "failure_rate": 0.0,
+        "loss_rate": 1.0,
+        "mean_broadcast_drops": 6,
+        "mean_objections": 0
+      },
+      "G3_ohcobid_full": {
+        "runs": 60,
+        "success_rate": 0.6,
+        "mean_messages": 6.4,
+        "mean_retries": 1,
+        "failure_rate": 0.2,
+        "loss_rate": 1.0,
+        "mean_broadcast_drops": 4,
+        "mean_objections": 0.6
+      }
+    }
+  }
+]

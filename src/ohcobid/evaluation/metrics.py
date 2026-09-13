@@ -1,0 +1,197 @@
+"""指标采集：把一次方法执行的资源消耗汇总成**可比**的结构。
+
+对应方案第十五、十六节：
+
+- **Task Quality**：由 validator 自动判定，不做主观打分；
+- **Communication Cost**：消息数 / 序列化字节数 / 延迟 / 失败率；
+- **AI Cost**：LLM 调用次数与输入输出 token；
+- **Execution Cost**：总耗时、重试、传输失败。
+
+两个容易搞错的地方：
+
+1. ``messages_sent`` 与 ``messages_received`` 在全网视角下是同一批消息的两次计数
+   （A 发出的 = B 收到的），因此**分别报告、绝不相加**，否则通信成本会被凭空放大一倍。
+2. **H4 的表述修正**（2026-09-13 决策）：原假设"Cross-check 能降低可验证错误率"与
+   机制设计冲突——本机制发现异议后**仍然 Lock（不重做）**，因此准确率不会因 Cross-check 而改变。
+   修正为 **"Cross-check 能降低*未被发现*的错误率"**，即提高错误的可见性。
+   ``TaskMetrics.error_detected`` 与 ``undetected_error_rate`` 正是为这条修正后的假设设计的。
+"""
+
+from __future__ import annotations
+
+from dataclasses import asdict, dataclass
+from statistics import mean
+from typing import Iterable, Sequence
+
+from ..baselines.base import MethodResult
+from ..llm.base import LLMClient
+from ..protocol.cross_check import CheckOutcome, CheckStatus, FatalErrorKind
+from ..tasks.schemas import TaskSpec
+from ..tasks.validators import run_validator
+from ..transport.base import Transport, TransportStats
+
+
+@dataclass
+class TaskMetrics:
+    """单个任务 × 单个方法 × 单个 seed 的完整指标。"""
+
+    method: str
+    task_id: str
+    category: str
+    seed: int
+
+    # 质量
+    correct: bool = False
+    error_kind: str | None = None
+    quality_reason: str | None = None
+    error_detected: bool | None = None
+
+    # 通信成本
+    messages_sent: int = 0
+    messages_received: int = 0
+    bytes_sent: int = 0
+    bytes_received: int = 0
+    retries: int = 0
+    transport_failures: int = 0
+    #: 广播投递被链路丢弃的接收者次数。广播不重传，这些丢失只能靠上层协议
+    #: 的超时/降级兜底——它是"链路劣化是否真的发生"的直接证据。
+    broadcast_drops: int = 0
+    mean_latency_ms: float | None = None
+
+    # AI 成本
+    llm_calls: int = 0
+    input_tokens: int = 0
+    output_tokens: int = 0
+
+    # 执行成本
+    duration_ms: float = 0.0
+
+    # 协议痕迹
+    selected_agent: str | None = None
+    decision: str | None = None
+    objection_count: int = 0
+
+    @property
+    def total_tokens(self) -> int:
+        return self.input_tokens + self.output_tokens
+
+    def to_dict(self) -> dict:
+        payload = asdict(self)
+        payload["total_tokens"] = self.total_tokens
+        return payload
+
+    @classmethod
+    def from_dict(cls, data: dict) -> "TaskMetrics":
+        known = set(cls.__dataclass_fields__)
+        return cls(**{key: value for key, value in data.items() if key in known})
+
+
+def judge(task: TaskSpec, answer_text: str, *, execution_error: str | None = None) -> CheckOutcome:
+    """判定一次执行的正确性。
+
+    执行层面的失败（LLM 报错、通信失败）优先归为 F3 Execution Error，
+    不再交给 validator——此时答案文本本来就不具备可比性。
+    """
+    if execution_error is not None:
+        return CheckOutcome(
+            ok=False,
+            kind=FatalErrorKind.F3_EXECUTION,
+            reason=execution_error,
+            verifiable=False,
+        )
+    return run_validator(task.validator, answer_text, task.expected, task.metadata)
+
+
+def aggregate_transport_stats(stats: Iterable[TransportStats]) -> dict:
+    """汇总多个节点的通信统计。"""
+    collected = list(stats)
+    latencies = [latency for stat in collected for latency in stat.latencies_ms]
+    return {
+        "messages_sent": sum(stat.messages_sent for stat in collected),
+        "messages_received": sum(stat.messages_received for stat in collected),
+        "bytes_sent": sum(stat.bytes_sent for stat in collected),
+        "bytes_received": sum(stat.bytes_received for stat in collected),
+        "retries": sum(stat.retries for stat in collected),
+        "transport_failures": sum(stat.failures for stat in collected),
+        "broadcast_drops": sum(stat.broadcast_drops for stat in collected),
+        "mean_latency_ms": mean(latencies) if latencies else None,
+    }
+
+
+def aggregate_llm_usage(clients: Iterable[LLMClient]) -> dict:
+    """汇总所有 Agent 的 LLM 消耗。"""
+    summaries = [client.usage_summary() for client in clients]
+    return {
+        "llm_calls": sum(summary["calls"] for summary in summaries),
+        "input_tokens": sum(summary["input_tokens"] for summary in summaries),
+        "output_tokens": sum(summary["output_tokens"] for summary in summaries),
+    }
+
+
+def collect_metrics(
+    *,
+    method_name: str,
+    task: TaskSpec,
+    result: MethodResult,
+    outcome: CheckOutcome,
+    seed: int,
+    duration_ms: float,
+    transports: Sequence[Transport],
+    llm_clients: Sequence[LLMClient],
+) -> TaskMetrics:
+    """把一次执行的原始数据汇总成 :class:`TaskMetrics`。"""
+    transport_part = aggregate_transport_stats(transport.stats() for transport in transports)
+    llm_part = aggregate_llm_usage(llm_clients)
+    objections = sum(
+        1 for status in result.statuses.values() if status == CheckStatus.OBJECTION
+    )
+
+    # 结果错误时，判断协作机制是否把它标了出来（修正后 H4 的直接度量）
+    error_detected: bool | None = None if outcome.ok else objections > 0
+
+    return TaskMetrics(
+        method=method_name,
+        task_id=task.task_id,
+        category=task.category,
+        seed=seed,
+        correct=outcome.ok,
+        error_kind=outcome.kind,
+        quality_reason=outcome.reason,
+        error_detected=error_detected,
+        selected_agent=result.selected_agent,
+        decision=result.decision,
+        objection_count=objections,
+        duration_ms=duration_ms,
+        **transport_part,
+        **llm_part,
+    )
+
+
+def summarize(metrics: Sequence[TaskMetrics]) -> dict[str, dict]:
+    """按方法聚合，得到可直接对比的数字。"""
+    grouped: dict[str, list[TaskMetrics]] = {}
+    for item in metrics:
+        grouped.setdefault(item.method, []).append(item)
+
+    report: dict[str, dict] = {}
+    for method, items in sorted(grouped.items()):
+        count = len(items)
+        report[method] = {
+            "runs": count,
+            "task_success_rate": sum(1 for item in items if item.correct) / count,
+            "error_rate": mean(0.0 if item.correct else 1.0 for item in items),
+            # 修正后 H4 的度量：错误中"没有被发现"的比例（越低越好）
+            "undetected_error_rate": mean(
+                1.0 if item.error_detected is False else 0.0 for item in items
+            ),
+            "mean_messages_sent": mean(item.messages_sent for item in items),
+            "mean_bytes_sent": mean(item.bytes_sent for item in items),
+            "mean_llm_calls": mean(item.llm_calls for item in items),
+            "mean_total_tokens": mean(item.total_tokens for item in items),
+            "mean_duration_ms": mean(item.duration_ms for item in items),
+            "mean_broadcast_drops": mean(item.broadcast_drops for item in items),
+            "objection_rate": mean(
+                1.0 if item.objection_count > 0 else 0.0 for item in items
+            ),
+        }
+    return report

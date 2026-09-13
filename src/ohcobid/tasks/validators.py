@@ -1,0 +1,290 @@
+"""任务验证器：所有正确性判定由程序完成。
+
+设计原则（对应方案第十三、十四节与第九节的 F1–F4 分类）：
+
+- 每个 validator 返回 :class:`~ohcobid.protocol.cross_check.CheckOutcome`；
+- 解析失败 → ``F1_SCHEMA``；格式对但内容错 → ``F4_VERIFIABLE``；
+- 判定必须**可复核**：错误信息里要能看出期望值与实际值。
+
+validator 是"交叉校验"能成立的前提——没有程序化判定，objection 就只是主观意见。
+"""
+
+from __future__ import annotations
+
+import json
+from typing import Any, Callable
+
+from ..protocol.cross_check import CheckOutcome, FatalErrorKind
+
+ValidatorFn = Callable[[Any, Any, dict], CheckOutcome]
+
+_REGISTRY: dict[str, ValidatorFn] = {}
+
+
+def register(name: str) -> Callable[[ValidatorFn], ValidatorFn]:
+    """把函数注册为具名 validator。"""
+
+    def decorator(fn: ValidatorFn) -> ValidatorFn:
+        _REGISTRY[name] = fn
+        return fn
+
+    return decorator
+
+
+def registered_names() -> list[str]:
+    return sorted(_REGISTRY)
+
+
+def get_validator(name: str) -> ValidatorFn:
+    try:
+        return _REGISTRY[name]
+    except KeyError as exc:
+        raise KeyError(f"未知的 validator: {name!r}；已注册: {registered_names()}") from exc
+
+
+def run_validator(
+    name: str, answer: Any, expected: Any, metadata: dict | None = None
+) -> CheckOutcome:
+    """按名字执行 validator。"""
+    return get_validator(name)(answer, expected, metadata or {})
+
+
+# --------------------------------------------------------------------- 内部工具
+def _ok() -> CheckOutcome:
+    return CheckOutcome(ok=True)
+
+
+def _schema_error(reason: str) -> CheckOutcome:
+    return CheckOutcome(ok=False, kind=FatalErrorKind.F1_SCHEMA, reason=reason)
+
+
+def _verifiable_error(reason: str) -> CheckOutcome:
+    return CheckOutcome(ok=False, kind=FatalErrorKind.F4_VERIFIABLE, reason=reason)
+
+
+def _as_float(value: Any) -> float | None:
+    """把值转成 float；bool 不算数字。"""
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, (int, float)):
+        return float(value)
+    if isinstance(value, str):
+        try:
+            return float(value.strip())
+        except ValueError:
+            return None
+    return None
+
+
+def _first_number(text: str) -> float | None:
+    """从自由文本中抽取第一个数字（支持负号与小数点）。"""
+    buffer: list[str] = []
+    for char in text:
+        if char.isdigit() or char == ".":
+            buffer.append(char)
+        elif char == "-" and not buffer:
+            buffer.append(char)
+        elif buffer:
+            break
+    if not buffer:
+        return None
+    try:
+        return float("".join(buffer))
+    except ValueError:
+        return None
+
+
+def _strip_code_fence(text: str) -> str:
+    stripped = text.strip()
+    if not stripped.startswith("```"):
+        return stripped
+    lines = stripped.splitlines()
+    if lines and lines[0].startswith("```"):
+        lines = lines[1:]
+    if lines and lines[-1].strip().startswith("```"):
+        lines = lines[:-1]
+    return chr(10).join(lines).strip()
+
+
+def extract_json(answer: Any) -> tuple[bool, Any, str | None]:
+    """从答案中解析 JSON。
+
+    容错覆盖 LLM 的常见输出形态：已经是对象、带 ``` 围栏、或夹在解释文字中。
+    解析失败返回 ``(False, None, 原因)``，由调用方转成 F1_SCHEMA。
+    """
+    if isinstance(answer, (dict, list)):
+        return True, answer, None
+    if not isinstance(answer, str):
+        return False, None, f"答案类型不支持: {type(answer).__name__}"
+
+    candidate = _strip_code_fence(answer)
+    try:
+        return True, json.loads(candidate), None
+    except ValueError:
+        pass
+
+    for opener, closer in (("{", "}"), ("[", "]")):
+        start, end = candidate.find(opener), candidate.rfind(closer)
+        if 0 <= start < end:
+            try:
+                return True, json.loads(candidate[start : end + 1]), None
+            except ValueError:
+                continue
+
+    return False, None, "无法从答案中解析出 JSON"
+
+
+# --------------------------------------------------------------------- Validators
+@register("numeric_exact")
+def numeric_exact(answer: Any, expected: Any, metadata: dict) -> CheckOutcome:
+    """数值精确匹配（允许 JSON 数字、数字字符串、"答案是 42" 这类自由文本）。"""
+    target = _as_float(expected)
+    if target is None:
+        return _verifiable_error("标准答案不是数字，任务定义有误")
+
+    value = _as_float(answer)
+    if value is None and isinstance(answer, str):
+        value = _first_number(answer)
+    if value is None:
+        return _schema_error("答案中未找到数字")
+
+    tolerance = 1e-6 * max(1.0, abs(target))
+    if abs(value - target) <= tolerance:
+        return _ok()
+    return _verifiable_error(f"期望 {target}，实际 {value}")
+
+
+@register("json_object_match")
+def json_object_match(answer: Any, expected: Any, metadata: dict) -> CheckOutcome:
+    """结构化字段全匹配（用于数据抽取类任务）。"""
+    parsed, data, error = extract_json(answer)
+    if not parsed:
+        return _schema_error(error or "无法解析 JSON")
+    if not isinstance(data, dict):
+        return _schema_error("答案必须是 JSON 对象")
+    if not isinstance(expected, dict):
+        return _verifiable_error("标准答案不是对象，任务定义有误")
+
+    missing = [key for key in expected if key not in data]
+    if missing:
+        return _verifiable_error(f"缺少字段: {sorted(missing)}")
+
+    mismatched: list[str] = []
+    for key, want in expected.items():
+        got = data[key]
+        want_number = _as_float(want)
+        if want_number is not None and not isinstance(want, bool):
+            got_number = _as_float(got)
+            if got_number is None or abs(got_number - want_number) > 1e-6:
+                mismatched.append(key)
+        elif str(got).strip() != str(want).strip():
+            mismatched.append(key)
+
+    if mismatched:
+        return _verifiable_error(f"字段不匹配: {sorted(mismatched)}")
+    return _ok()
+
+
+@register("linear_system")
+def linear_system(answer: Any, expected: Any, metadata: dict) -> CheckOutcome:
+    """检查赋值是否满足全部线性约束（用于约束满足类任务）。"""
+    parsed, data, error = extract_json(answer)
+    if not parsed:
+        return _schema_error(error or "无法解析 JSON")
+    if not isinstance(data, dict):
+        return _schema_error("答案必须是 JSON 对象")
+
+    variables = list(metadata.get("variables", []))
+    equations = list(metadata.get("equations", []))
+    if not variables or not equations:
+        return _verifiable_error("任务缺少约束定义")
+
+    values: dict[str, float] = {}
+    for name in variables:
+        if name not in data:
+            return _verifiable_error(f"缺少变量 {name}")
+        number = _as_float(data[name])
+        if number is None:
+            return _schema_error(f"变量 {name} 的值不是数字: {data[name]!r}")
+        values[name] = number
+
+    for equation in equations:
+        left = sum(
+            float(coefficient) * values[name]
+            for name, coefficient in equation["coefficients"].items()
+        )
+        right = float(equation["rhs"])
+        if abs(left - right) > 1e-6:
+            return _verifiable_error(
+                f"约束不成立: {equation['label']}（左边 {left}，右边 {right}）"
+            )
+    return _ok()
+
+
+@register("knapsack_selection")
+def knapsack_selection(answer: Any, expected: Any, metadata: dict) -> CheckOutcome:
+    """检查资源分配是否合法且达到最优价值。"""
+    parsed, data, error = extract_json(answer)
+    if not parsed:
+        return _schema_error(error or "无法解析 JSON")
+    if not isinstance(data, list):
+        return _schema_error("答案必须是 JSON 数组")
+
+    items = {item["name"]: item for item in metadata["items"]}
+    capacity = int(metadata["capacity"])
+    best_value = int(expected)
+
+    selected = [str(name) for name in data]
+    unknown = [name for name in selected if name not in items]
+    if unknown:
+        return _verifiable_error(f"未知物品: {sorted(unknown)}")
+    if len(set(selected)) != len(selected):
+        return _verifiable_error("存在重复选择的物品")
+
+    total_size = sum(int(items[name]["size"]) for name in selected)
+    total_value = sum(int(items[name]["value"]) for name in selected)
+
+    if total_size > capacity:
+        return _verifiable_error(f"超出容量限制: {total_size} > {capacity}")
+    if total_value != best_value:
+        return _verifiable_error(f"价值不是最优: 实际 {total_value}，最优 {best_value}")
+    return _ok()
+
+
+@register("set_match")
+def set_match(answer: Any, expected: Any, metadata: dict) -> CheckOutcome:
+    """无序集合相等（用于冲突检测类任务）。"""
+    parsed, data, error = extract_json(answer)
+    if not parsed:
+        return _schema_error(error or "无法解析 JSON")
+    if not isinstance(data, list):
+        return _schema_error("答案必须是 JSON 数组")
+
+    got = {str(item).strip() for item in data}
+    want = {str(item).strip() for item in expected}
+    if got == want:
+        return _ok()
+    return _verifiable_error(f"集合不匹配: 期望 {sorted(want)}，实际 {sorted(got)}")
+
+
+@register("topological_order")
+def topological_order(answer: Any, expected: Any, metadata: dict) -> CheckOutcome:
+    """检查执行顺序是否覆盖全部任务且满足所有依赖（偏序检查）。"""
+    parsed, data, error = extract_json(answer)
+    if not parsed:
+        return _schema_error(error or "无法解析 JSON")
+    if not isinstance(data, list):
+        return _schema_error("答案必须是 JSON 数组")
+
+    order = [str(item) for item in data]
+    tasks = [str(item) for item in metadata["tasks"]]
+    if sorted(order) != sorted(tasks):
+        return _verifiable_error(f"任务集合不匹配: 期望 {sorted(tasks)}，实际 {sorted(order)}")
+    if len(set(order)) != len(order):
+        return _verifiable_error("执行顺序中存在重复任务")
+
+    position = {name: index for index, name in enumerate(order)}
+    for before, after in metadata["dependencies"]:
+        if position[str(before)] >= position[str(after)]:
+            return _verifiable_error(f"违反依赖: {before} 必须排在 {after} 之前")
+    return _ok()

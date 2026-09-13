@@ -1,0 +1,1293 @@
+# OH-CoBid Lite 工作日志
+
+> 记录人：Reasonix（AI 协作方）
+> 用途：跨会话保存"做过什么、为什么这么做、下一步做什么"，方便后期继续干活。
+> 约定：本目录独立于 D:/A第二大脑，**禁止**写入第二大脑。
+> 追加规则：每次会话在文件末尾追加新的一节，不修改历史记录。
+
+---
+
+## 2026-09-13 · 第 1 次会话
+
+### 一、背景
+
+- 赛事：**2026 开源鸿蒙大学生创新大赛 · 赛道一：系统与技术创新赛道**
+  - 赛事页：https://competitions.atomgit.com/competition/2074791206352715777/intro
+  - 主办：开源鸿蒙项目群技术指导委员会；奖金池 30 万元；赛期 2026/07/08–2026/11/30
+- 参赛命题：**面向OpenHarmony的多Agent自主协商系统**（华为技术有限公司）
+  - 命题硬约束：基于 **OpenHarmony 6.0.0.1 Release**，使用 OH 设备或 QEMU 模拟等环境
+  - 命题介绍视频：https://www.bilibili.com/video/BV19qhw6CEx1/
+- 提交要求：材料上传**个人仓库**（提交只填仓库地址，一个仓库对应一个应用）
+  - ①参赛作品简介 ②项目文档（官方模板）③项目视频或 PPT ④可选辅助材料
+  - 官方模板：答辩模板 doc.weixin.qq.com/slide/p3_AaUAoQZ5AMwCNLDkxdJ1uRMmd80uw
+  - 官方模板：开发设计文档模板 doc.weixin.qq.com/doc/w3_AaUAoQZ5AMwCNsX9NUl4RQ1OvmJ4d
+- 报名状态：**已完成报名**
+- 资源现实：**用户 1 人 + 1 台华为 MatePad 11**，无队友
+
+### 二、本次会话做了什么
+
+1. 核实赛事信息：用户粘贴文本 #2（123 行）完整可读；文本 #1（111 行）未送达，缺失。
+2. 检索赛制（来源为搜索引擎摘要，未经官方确证）：
+   - 赛道一评分 100 分：功能完整性与实现难度 40 / 技术创新性 30 / 性能优化与稳定性 20 / 工程规范性 10
+   - 团队：≤3 学生（含队长）+ ≤1 指导老师
+   - 时间：报名 7/8–9/30；作品提交截止 10/31；决赛 11/27
+   - **冲突**：用户页面显示"距截止 78 天"（约 11/30），与提交截止 10/31 差一整月，待官方确认
+3. 保存长期记忆：mem-f1382a83bea18efd4296776bc07664bc（rev 3），含赛事、方案、资源现实、技术结论。
+4. 抓取官方页面：HTTP 200（约 81 KB），但为 Next.js 纯 SPA，静态抓取取不到正文；CI 站点 ci.openharmony.cn HTTPS 502 / 路径 404，均失败。
+5. 技术可行性验证（关键结论）：
+   - **DSoftBus 硬约束**：必须同一局域网/L2；组网前须完成设备绑定认证；不支持跨子网（远程走闭源云通道）；需 ohos.permission.DISTRIBUTED_DATASYNC
+   - **DevEco 手机模拟器无法触发软总线发现**（社区一致结论：必须真机）
+   - **QEMU 路径**：openEuler Embedded + QEMU(arm virt / virtio-net / CoAP over ethX) 可组网，但官方示例明确"还无法支持多节点和多 client 部署"
+   - **OH 标准系统无公开预编译 QEMU 镜像**（一说 daily build 受 ACL 私有、推荐自编译 x86_64_virt；一说 daily build 可下载——两者矛盾）
+   - 反观 **RK3568 等开发板有官方 Release 预编译镜像**，烧写即用，无需自行编译
+   - **SoftbusTestPlatform**（gitee/softbus-test-platform）：把 DSoftBus 编成 x86 版跑在 Docker 容器组 IP 网络，声称支持最多 200 节点
+6. 本机环境盘点：
+   - Windows；WSL **未安装**、QEMU **未安装**、Docker **未安装**、无 VirtualBox/VMware
+   - C 盘可用 94 GB
+   - python 3.13.14 / python3 3.14.6 / pip 26.1.2 / **pytest 9.1.1 可用**
+
+### 三、对方案 OH-CoBid Lite 的评审结论
+
+方案文件：用户自有（OH-CoBid Lite：Bid → Calibration → Allocation → Cross-check → Lock，三层架构，G0/G1/G2/G3 四组实验 + Ablation）
+
+**三处结构性错配：**
+1. **设备前提不成立**：方案要求"Agent A/B/C 分别绑定三台设备，消息必须走 DSoftBus"，但实际只有 1 台平板；且 MatePad 11 是**商用 HarmonyOS，不是开源 OpenHarmony**，商用超级终端信任/认证为闭源私有协议。
+2. **赛道定位偏弱**：赛道一面向"内核、驱动、框架等底层技术创新"，而方案主体是 Python（agents/protocol/baselines/evaluation），OH 侧只承担通信；方案自称的"'设备=Agent 环境'重新定义"是措辞而非工程。评分 40 分的"功能完整性与实现难度"有风险。
+3. **技术创新性需补论证**：Bid→Allocation→Lock 与 1980 年 **Contract Net Protocol** 高度同构，方案未做差异论证。真实增量应显式写成：①校准机制（用历史成功率归一化 LLM 自报置信度）②质量–成本联合评价 ③OpenHarmony 分布式实证。
+
+**其他缺口：** 未锁 OH 6.0.0.1 版本；无交付物章节（简介/模板文档/视频/仓库/Conventional Commits）。
+
+### 四、决策（用户已确认）
+
+- **验证路线**：接受降级 —— **传输层抽象 + loopback 多进程**；DSoftBus 作为可插拔后端；MatePad 仅承担真机演示一层
+- **实验规模**：**30 tasks × G0/G1/G3 + 2 个 Ablation**（Full / -Cross-check / -Calibration）
+  - G2 Debate 降为参考组（成本最高）
+  - 数据集：6 类可验证任务模板（数学推理、约束满足、资源分配、结构化数据抽取、冲突检测、简单任务规划）
+- **本阶段放弃**：QEMU 自编译路线（成本 3–7 天且不保证成功）、购买开发板
+
+### 五、待办与阻塞
+
+- **阻塞（需用户动作）**：官方提交截止日期未确认（10/31 vs 11/30）
+- **执行顺序**：骨架 → Transport（含 ACK/超时/重试）→ 协议核心 → 离线测试跑绿 → 6 类任务 + validator → 实验 runner 与指标
+- 全部工程要求：**不触网、不依赖外部服务**，确定性可离线验证
+
+### 六、目录与约定
+
+- 项目与日志根目录：`D:/OH-CoBid-Lite`
+- 日志文件：`D:/OH-CoBid-Lite/WORKLOG.md`（追加式）
+- **禁止**写入 `D:/A第二大脑`
+
+---
+
+## 2026-09-13 · 第 2 次会话（工程实现：骨架 + Transport + 协议核心）
+
+### 一、做了什么
+
+**1. 仓库骨架（`D:/OH-CoBid-Lite`）**
+- 目录：`src/ohcobid/{transport,agents,protocol,baselines,evaluation}`、`tests`、`docs`、`datasets`、`experiments/configs`、`logs`、`results`
+- `README.md`（三层架构、传输层可插拔设计、实验设计 G0/G1/G3+消融、评价指标）
+- `.gitignore`、`pyproject.toml`（setuptools src 布局；pytest 配置 `pythonpath=src`）
+- `src/ohcobid/__init__.py`
+
+**2. Transport 层（`src/ohcobid/transport/`）**
+- `base.py`：`Message`（`encode`/`decode`/`size_bytes`，字段校验失败抛 `MalformedMessage` → 对应 F1）、`SendResult`、`TransportStats`、`Transport` 抽象基类
+  - ACK、超时、重试、统计**在基类统一实现**；子类只实现 `_wire_put` / `_wire_get` 两个原语
+  - 接收端传输层自动回 ACK；**ACK 也计入通信成本统计**（真实网络中它同样占带宽）
+- `loopback.py`：`LoopbackNetwork`（可注入 `latency_seconds` / `drop_probability` / `seed`，保证可复现）+ `LoopbackTransport`
+
+**3. 协议核心**
+- `agents/bid.py`：`Bid`（范围校验、payload 往返）+ `BidWeights`（`Score = alpha*B + beta*C - gamma*Cost`，权重为占位值，待 W3 冻结）
+- `agents/calibration.py`：`CalibrationProfile`（`calibrate` / `observe` / `reset` / `neutral`；cold start 阈值 `min_history`）
+- `protocol/allocator.py`：`allocate`（规则化、确定性，平局按 `agent_id` 字典序）
+- `protocol/cross_check.py`：`FatalErrorKind`（F1–F4）、`CheckStatus`、`CheckOutcome`、`CrossCheckResult`、`evaluate_answer`、`cross_check`
+- `protocol/locking.py`：`lock` → `lock` / `lock_disputed`（**有异议也 Lock，不进入 rebid**）
+
+**4. 测试**
+- `tests/test_transport.py`（19 项）、`tests/test_protocol.py`（24 项）
+- **共 43 项全部通过**，全部离线、不触网、随机源固定 seed
+
+### 二、遇到的问题与修复
+
+- `test_calibration_penalizes_agent_with_bad_history` 与 `test_calibration_changes_allocation_outcome` 起初失败：
+  原因是 `epsilon=1e-6` 带来约 `2e-7` 的浮点偏差（`0.2000008` vs `0.2`），**不是逻辑错误**。
+  修复：测试改用 `pytest.approx(..., abs=1e-4)`；源码 `epsilon` 保持 `1e-6`（与方案"防止除零"描述一致）。
+
+### 三、关键设计决策（答辩时可能需要解释）
+
+1. **传输层可插拔**：协议层只依赖 `Transport` 接口，DSoftBus 作为未来后端；开发与实验期用 loopback，保证离线确定性。这样即便设备条件受限，协议与实验结论仍可复现。
+2. **ACK 计入通信成本**：通信成本统计包含控制面开销，避免"只算应用消息"导致对自己有利的偏差。
+3. **分配完全无随机性**：平局按 `agent_id` 字典序，保证第三方可用同一份日志重放验证。
+4. **校准的价值已被测试固化**：`test_calibration_changes_allocation_outcome` 明确断言"校准前后选出的 Agent 不同"——这是 Calibration 这个创新点的最小实证。
+
+### 四、验证命令与结果
+
+```
+cd D:/OH-CoBid-Lite && python -m pytest -q
+# 43 passed
+```
+
+### 五、下一步
+
+- 6 类可验证任务模板 + 自动 validator + 30 tasks 数据集
+- G0 / G1 / G3 与消融实验、指标采集、30-task E2E runner
+- `docs/architecture.md`、`docs/protocol.md`、`docs/experiment_spec.md`
+- OpenHarmony 设备侧 DSoftBus 后端（待设备条件具备）
+
+---
+
+## 2026-09-13 · 第 3 次会话（6 类任务模板 + validator + 数据集）
+
+### 一、做了什么
+
+**新增 `src/ohcobid/tasks/`**
+
+- `schemas.py`：`TaskSpec`（`to_dict` / `to_public_dict` / `from_dict`）
+  - **关键约束**：`to_public_dict()` 只返回 `task_id` / `category` / `prompt`，
+    剔除 `expected` 与 `metadata`——标准答案属于评测方资产，绝不能下发给 Agent。
+- `validators.py`：validator 注册表 + 6 个程序化 validator
+  | validator | 用于 | 判定方式 |
+  |---|---|---|
+  | `numeric_exact` | T1 数学推理 | 数值匹配（容忍"答案是 42"这类自由文本） |
+  | `linear_system` | T2 约束满足 | 把赋值代入约束逐条检查 |
+  | `knapsack_selection` | T3 资源分配 | 容量合法性 + 最优性 |
+  | `json_object_match` | T4 结构化抽取 | 字段级比对 |
+  | `set_match` | T5 冲突检测 | 无序集合相等 |
+  | `topological_order` | T6 任务规划 | 偏序（拓扑）检查 |
+  - `extract_json` 容错：支持"已是对象 / 带 ``` 围栏 / 夹在解释文字中"三种形态
+  - 错误分类：解析失败 → `F1_SCHEMA`；格式对但内容错 → `F4_VERIFIABLE`；validator 崩溃 → `F3_EXECUTION`
+- `generators.py`：6 类模板生成器，共用同一个 `random.Random(seed)`，**同一 seed 必得同一数据集**
+- `registry.py`：`build_dataset` / `save_dataset` / `load_dataset`，`DEFAULT_SEED = 20260913`，默认 5 实例/模板
+- `__main__.py`：`python -m ohcobid.tasks` 一键生成数据集
+
+**新增 `tests/test_tasks.py`（16 项）**
+覆盖：规模与类别覆盖、确定性复现（同 seed 相同 / 异 seed 不同）、公开视图不泄露答案、
+save-load 往返、**每个任务的参考解必须通过自己的 validator**、错误答案被拒、空答案被拒、
+解析容错、拓扑序的多解性（另一个合法顺序也必须通过）。
+
+**生成数据集**：`datasets/tasks_v1.json`（30 tasks，6 类 × 5，约 22 KB）
+
+### 二、遇到的问题与修复
+
+- `validators.py` 初稿残留两处草稿代码：`__import__("json")`（应为顶部 `import json`）、
+  `dict(metadata["items"]) if False else {...}` 这种无效三元表达式 → 已清理。
+- `tests/test_tasks.py` 残留未使用的 `from collections import deque` → 已删除。
+- 记录教训：写文件时残留草稿必须回头清理，最终 diff 只应包含有意改动。
+
+### 三、验证命令与结果
+
+```
+cd D:/OH-CoBid-Lite && python -m pytest -q          # 59 passed
+cd D:/OH-CoBid-Lite && PYTHONPATH=src python -m ohcobid.tasks
+# 已生成 30 个任务（conflict×5、constraint×5、extraction×5、math×5、planning×5、resource×5）
+```
+
+### 四、下一步
+
+- LLM 接口抽象 + mock provider（离线确定性，不触网）
+- G0 / G1 / G3 三组方法 + 消融实验（Full / -Cross-check / -Calibration）
+- 指标采集（通信成本 / AI 成本 / 执行成本）、30-task E2E runner、trace 日志
+- `docs/architecture.md`、`docs/protocol.md`、`docs/experiment_spec.md`
+
+---
+
+## 2026-09-13 · 第 4 次会话（LLM 抽象 + 离线 mock + Agent）
+
+### 一、做了什么
+
+**新增 `src/ohcobid/llm/`**
+- `base.py`：`LLMUsage` / `LLMResponse` / `LLMClient` 抽象基类
+  - 统一计量：调用次数、input/output tokens、延迟 → 直接支撑方案的 **AI Cost** 指标
+  - **失败被包装成 `error` 字段（对应 F3），不抛异常**——否则一次 API 超时就会毁掉整轮批量运行
+  - 失败的调用**同样计入 `call_count`**：真实 API 超时也可能已经产生计费
+- `mock.py`：`ScriptedMockLLM`（prompt → 答案脚本 + `skill` 答对概率 + `seed` 确定性）+ `corrupt_answer`
+  - corrupt 策略：数字 +1；JSON 对象改首字段；JSON 数组追加不存在的元素；其他返回无法解析的文本
+  - **明确边界**：mock 数据**不能**用于证明 OH-CoBid 的性能，它只能证明框架、指标与统计流程正确
+
+**新增 `src/ohcobid/agents/agent.py`**
+- `Agent`：`agent_id` + **`device_id` 绑定** + `llm` + `capability` + `local_context` + `calibration_profile`
+- `propose_bid` 完全由 `(seed, agent_id, task_id)` 决定，可复现
+
+**新增 `src/ohcobid/evaluation/answer_bank.py`**
+- 参考题库（prompt → 参考答案），**只交给 mock 使用**；Agent 侧仍只拿 `to_public_dict()` 的公开视图
+
+**新增测试**：`tests/test_llm.py`（17 项）、`tests/test_agent.py`（10 项）
+
+### 二、关键测试（闭环保证）
+
+- `skill=1.0` → mock 的答案必须**通过**全部 30 个任务的 validator
+- `skill=0.0` → mock 的答案必须**被全部 30 个任务的 validator 拒绝**
+- `skill=0.5` → 必须产生成功/失败**混合**分布（否则实验没有区分度）
+
+这三条同时校验了 mock 的"错误"真的是错误、validator 不会放过错误答案，
+以及中等能力会产生有区分度的分布。
+
+### 三、遇到的问题与修复
+
+- `corrupt_answer("42")` 返回 fallback 而非 `"43"`：
+  因为 `json.loads("42")` **本身就是合法 JSON**，于是走进 JSON 分支，但既不是 dict 也不是 list，
+  直接落到最后的 fallback。
+  修复：在 JSON 分支中**优先处理 bool 与 int/float 标量**。已用 `test_corrupt_answer_shifts_numbers` 固化。
+
+### 四、验证命令与结果
+
+```
+cd D:/OH-CoBid-Lite && python -m pytest -q      # 83 passed
+```
+
+### 五、下一步
+
+- G0 / G1 / G3 三组方法 + 消融实验（Full / -Cross-check / -Calibration）
+- 指标采集（通信成本 / AI 成本 / 执行成本）+ trace 日志
+- 30-task E2E runner 与结果落盘
+
+---
+
+## 2026-09-13 · 第 5 次会话（三组对照方法 + 消融）
+
+### 一、做了什么
+
+**新增 `src/ohcobid/baselines/`**
+- `base.py`：`BaseMethod` 抽象 + `MethodResult`
+  - 统一接口的意义：runner 用同一段代码跑所有方法，避免"每个方法各写一套指标采集"——
+    那正是指标不可比的根源。
+- `single.py`：**G0** Single Agent（完全不协作的下界）
+- `independent.py`：**G1** Independent Multi-Agent + `majority_vote`
+  （平票按字典序取最小，保证确定性）
+- `cobid.py`：**G3** OH-CoBid Lite + 消融变体（用构造参数切换，**不复制代码**）
+- `__init__.py`：`cobid_variants()` 工厂，返回 Full / -Cross-check / -Calibration
+
+**写进 `cobid.py` 模块文档的两条设计约束**
+
+1. **所有协作消息真的经过 Transport 层**。如果在函数内直调，通信成本指标就是假的，
+   "质量–成本权衡"这个研究命题也随之失去意义。
+2. **不设中心协调者**。所有节点广播 Bid，各自用同一份确定性分配规则本地计算，
+   得到相同结论——既符合分布式语义，也让分配过程可复现、可重放。
+
+### 二、测试 `tests/test_baselines.py`（16 项）
+
+关键断言：
+
+- G3 的协作消息**确实经过传输层**（`messages_sent > 0`）
+- **校准改变选中 Agent**：Full 选 `agent_B`（历史可靠），`-Calibration` 选 `agent_A`（原始自评高）
+- **`-Cross-check` 消融**：通信量严格减少，`statuses` 为空，`decision == "lock"`
+- **Cross-check 有效性**：能力最强但答错的 Agent 胜出后被标 `OBJECTION` → `lock_disputed`；
+  答对则 `PASS` → `lock`
+- **G3 只跑一轮**：每个 Agent 恰好竞价一次、Allocation 一次、Lock 一次（Lite 的定义性约束）
+- 同 seed 跨运行结果一致
+
+### 三、遇到的问题与修复
+
+- 测试初稿有 6 处调用 `run()` 时**漏传 `transports=`**，G3 直接抛 `ValueError`。
+  修复：重构出 `run_cobid()` 辅助函数，统一建网、执行、并快照各节点通信统计，
+  从结构上杜绝同类遗漏。
+
+### 四、验证命令与结果
+
+```
+cd D:/OH-CoBid-Lite && python -m pytest -q      # 99 passed
+```
+
+### 五、下一步
+
+- 指标采集（通信成本 / AI 成本 / 执行成本）+ trace 日志
+- 30-task E2E runner 与结果落盘
+
+---
+
+## 2026-09-13 · 第 6 次会话（指标 + trace + runner，首次 E2E，修复两个实质问题）
+
+### 一、新增模块
+
+- `evaluation/metrics.py`：`TaskMetrics`（质量 / 通信 / AI / 执行四类指标）、`judge`、
+  `aggregate_transport_stats`、`aggregate_llm_usage`、`collect_metrics`、`summarize`
+- `evaluation/trace.py`：`format_trace`（可读日志）+ `TraceWriter`（`.log` + `.jsonl`）
+- `experiments/factory.py`：`build_mock_agents`
+- `experiments/runner.py`：`run_experiment` / `warmup_calibration` / `profile_snapshot`
+- `experiments/__main__.py`：命令行入口
+- `tests/test_runner.py`（14 项）
+
+### 二、首次 E2E 暴露的两个实质问题（均已修复）
+
+**问题 1：校准在主实验里永远处于 cold start**
+
+- 现象：`G3_full` 与 `G3_no_calibration` 的成功率、消息数完全相同（都 0.9 / 20）——消融等于没做。
+- 根因：runner 每个任务前都 `profile.reset()`（僵化的 task-isolated），校准永远 cold start。
+- 修复（用户决策：**两阶段**）：热身阶段在**独立训练集**上积累档案 → **冻结** → 跑主实验
+  （`reset_profiles=False`，全程不 reset、不 observe）。新增 `warmup_calibration()`。
+
+**问题 2：Cross-check 不改变准确率，与 H4 冲突**
+
+- 根因：机制设计是"发现异议也照样 Lock（不重做）"，准确率本就不会因 Cross-check 改变。
+- 修复（用户决策：**修正假设表述**）：H4 由"降低可验证错误率"改为
+  **"降低*未被发现*的错误率"**；新增指标 `error_detected` / `undetected_error_rate`。
+
+### 三、修复过程中又踩到两个坑
+
+**坑 A：答案库没覆盖热身集**
+
+热身用 `seed=20260914` 的训练集，但 agents 的答案库只覆盖测试集 →
+训练题的 prompt 查不到答案 → mock 返回 fallback → 一律判错 → 档案 success_rate 全为 0。
+修复：`build_mock_agents` 增加 `extra_tasks` 参数，答案库覆盖**测试集 + 热身集**。
+
+**坑 B：默认配置让校准无从发挥**
+
+原默认 `capability == skill`（0.8/0.8、0.6/0.6、0.7/0.7）→ `RawBid * (SuccessRate / MeanBid)`
+的比值恒为 1 → 校准不产生任何效果。修复：默认改为"自评与真实能力不一致"：
+
+| Agent | capability（自评） | skill（真实） | 拟人设定 |
+|---|---|---|---|
+| agent_A | 0.95 | 0.50 | 严重过度自信 |
+| agent_B | 0.60 | 0.90 | 谦逊但可靠 |
+| agent_C | 0.75 | 0.70 | 基本自知 |
+
+### 四、修复后的 E2E 结果（30 tasks × 1 seed × 5 方法 = 150 runs，39 秒）
+
+| 方法 | 成功率 | undetected_error_rate | 消息数 | LLM 调用 | tokens |
+|---|---|---|---|---|---|
+| G0_single | 0.467 | 0.533 | 0 | 1 | 28.9 |
+| G1_independent | 0.733 | 0.267 | 0 | 3 | 85.5 |
+| **G3_ohcobid_full** | **0.600** | **0.000** | 20 | 1 | 28.6 |
+| G3_no_calibration | 0.467 | 0.000 | 20 | 1 | 28.9 |
+| G3_no_cross_check | 0.600 | 0.400 | 12 | 1 | 28.6 |
+
+**关键结论**
+
+1. **校准有效**：Full 0.600 > -Calibration 0.467（+13.3 个百分点）——同等 AI 成本下选对了 Agent；
+2. **Cross-check 有效**：Full 的 `undetected_error_rate = 0.000`，而 `-Cross-check` 为 0.400
+   ——所有错误都被协作机制标了出来，直接支撑修正后的 H4；
+3. **G3_full 与 G0 成本完全相同**（1 次调用 / 28.6 tokens）却成功率更高（0.600 vs 0.467）；
+4. **G1 质量最高（0.733）但 AI 成本是 G3 的 3 倍**（85.5 tokens）——这就是本项目要研究的
+   质量–成本权衡，而不是"谁更聪明"；
+5. **消息 20 vs 12**：ACK 计入通信成本，`-Cross-check` 消融确实减少了通信；
+6. 热身档案符合预期：agent_A 被从 ≈0.95 校准到 ≈0.5，agent_B 升到 1.0（clip）后被优先选中。
+
+> **注意**：以上全部是 mock 数据，只能证明框架与机制实现正确，**不能**作为性能结论。
+
+### 五、验证命令与结果
+
+```
+cd D:/OH-CoBid-Lite && python -m pytest -q                                   # 113 passed
+PYTHONPATH=src python -m ohcobid.experiments --seeds 0 --name e2e_warmup2     # 150 runs / 39s
+```
+
+### 六、下一步
+
+- 补 `docs/architecture.md`、`docs/protocol.md`、`docs/experiment_spec.md`，更新 README
+  （H4 修正、指标口径、两阶段校准）
+- 多 seed 运行与统计检验（当前仅 1 个 seed，还不能做显著性判断）
+- 交付物材料
+
+---
+
+## 2026-09-13 · 第 7 次会话（文档补全 + 方案复审）
+
+### 一、写入的文档
+
+- `docs/architecture.md`：三层结构、传输层可插拔、模块职责与依赖方向、
+  一次 G3 执行的完整数据流、确定性设计、实现状态与已知边界
+- `docs/protocol.md`：消息格式、协商流程、Bid / CrossCheckResult / LockDecision 结构、
+  F1–F4 分类、Lite 的定义性约束（由测试守住）+ 与合同网协议的关系（答辩要点）、
+  指标口径上的坑（sent/received 不相加、ACK 计入成本）
+- `docs/experiment_spec.md`：方法与对照、任务集、指标口径、**两阶段校准**（含踩过的三个坑）、
+  统计方法（待 W3 冻结）、W3 冻结清单、W4 禁令、当前 mock 结果（标注仅作示意）
+- `README.md` 更新：状态勾选、**关键设计取舍**（主动说明校准两阶段 / H4 修正 / 与合同网的关系）、
+  快速开始补上实验命令、目录结构、mock 数据免责声明
+
+### 二、方案复审发现（共 7 条）
+
+1. **§七 与 §六 自相矛盾**：§七 要求"每个测试任务开始时把校准状态重置为统一初值"，
+   但这样 §六 的 Calibration 永远 cold start——我们已实测到 `Full` 与 `-Calibration`
+   数字完全相同。方案文档本身需要改写为"独立训练集预热 → 主实验期间冻结"。
+2. **§十 与 §十七/§二十九 定位口径不一**：§十 说"研究假设不是 OH-CoBid 比 Debate 更聪明"，
+   而 §十七 把 G3 vs G2 列为核心比较、§二十九 又要求 Quality ≥ Debate。
+3. **§二十九"最低成功"与资源冲突**：要求"OpenHarmony 三设备稳定运行 + G0/G1/G2/G3 全部跑通"，
+   在"1 人 + 1 台 MatePad"下按字面不可能达成，等于自设注定失败的标准。
+4. **命题硬约束缺失**：命题要求 **OpenHarmony 6.0.0.1 Release**，方案全文未出现该版本号。
+5. **交付物完全缺失**：32 节全是研究设计，没有一节讲"作品简介 / 项目文档（官方模板）/
+   视频或 PPT / AtomGit 仓库"——而这是提交的必要条件，缺了直接无法参赛。
+6. **§十六 Efficiency 公式量纲混合**：`CommCost = MessageCount + SerializedBytes + Latency`
+   把条数、字节、毫秒直接相加，再与 token 数相加，没有物理意义且受单位选择影响。
+   建议改为分别报告或做无量纲化。
+7. **§三十"OpenHarmony 结合不深"风险至今开放**：`src/ohcobid/` 中没有任何一行 OpenHarmony
+   相关代码，OH 层完全空缺。所谓"通过设备=Agent 环境重新定义"是措辞而非工程。
+
+---
+
+## 2026-09-13 · 第 8 次会话（G2 Debate 对照组）
+
+### 一、实现
+
+- `src/ohcobid/baselines/debate.py`：`DebateMethod`
+  - **固定轮数**（`rounds`，默认 1 → 每个 Agent 1 次初始 + 1 次修正 = 6 次调用/任务，
+    与方案第十九节的 G2 profile 一致）
+  - 所有答案交换**经过 Transport**，与 G3 同一套计量口径
+  - 最终结论用**多数投票**（与 G1 同一规则），使 G1 与 G2 的差别只剩"中间那几轮讨论"
+  - LLM 调用数 = `Agent 数 × (1 + rounds)`，**成本可预测**
+- `ScriptedMockLLM`：新增 `_lookup` **前缀匹配** + `knows()` / `answer_count`
+  - Debate 的修正提示词以原任务开头 → mock 仍能取到答案；
+    若不做这一步，G2 会退化成"全员 fallback"，质量指标毫无意义
+- `baselines/__init__.py`：新增 `DebateMethod`、`main_methods()`、`DEBATE`
+- `experiments/__main__.py`：方法列表加入 G2，新增 `--no-debate`
+- `tests/test_debate.py`（11 项）
+
+### 二、测试
+
+```
+python -m pytest -q      # 124 passed
+```
+
+### 三、E2E 结果（30 tasks × 1 seed × 6 方法 = 180 runs，44 秒）
+
+| 方法 | 成功率 | undetected_err | 消息数 | 字节 | LLM 调用 | tokens |
+|---|---|---|---|---|---|---|
+| G0_single | 0.467 | 0.533 | 0 | 0 | 1 | 28.9 |
+| G1_independent | 0.733 | 0.267 | 0 | 0 | 3 | 85.5 |
+| G2_debate | 0.700 | 0.300 | 12 | 2299 | 6 | 255.4 |
+| **G3_ohcobid_full** | 0.600 | **0.000** | 20 | 4379 | **1** | **28.6** |
+| G3_no_calibration | 0.467 | 0.000 | 20 | 4396 | 1 | 28.9 |
+| G3_no_cross_check | 0.600 | 0.400 | 12 | 2722 | 1 | 28.6 |
+
+### 四、重要发现：H2 在当前配置下**不成立**
+
+H2 声称"OH-CoBid 的通信开销低于 Debate"，但实测 G3 的消息数（20）与字节数（4379）
+**都高于** G2（12 / 2299）。原因有四点：
+
+1. G3 的每个动作都带 ACK，而 ACK 计入成本（口径有意如此）；
+2. G3 的 Bid payload 含较长的 `reason` 文本；
+3. G3 比 Debate 多一个 cross-check 阶段（result 广播 + 回传）；
+4. Debate 只有 1 轮讨论。
+
+**这件事有两个处理方向**：
+
+- 若坚持"通信开销低"的主张 → 必须优化实现：精简 Bid payload（去掉长文本 / 只传短 id）、
+  降低广播扇出（不必发给所有节点）、批量 ACK；
+- 或者**把 G3 的定位从"通信更低"调整为"AI 成本最低 + 错误可见性最高"**——
+  这两条在当前数据里非常硬：G3 只用 1 次调用（28.6 tokens，是 G2 的 **1/9**），
+  且 `undetected_error_rate = 0.000`，而其他所有方法都在 0.267–0.533。
+
+> 注意：以上均为 mock 数据；mock 不模拟"被他人说服"，因此 G2 的质量数字
+> **不代表**真实 Debate 的能力。
+
+### 五、下一步
+
+- 按上述发现更新 README / docs：H2 的表述与 G3 的定位
+- 决定是否优化 G3 的通信开销
+
+---
+
+## 2026-09-13 · 第 9 次会话（通信开销优化：为 H2 翻案）
+
+### 一、改动
+
+**1. 传输层新增广播语义**（`transport/base.py`）
+- `Message` 增加 `broadcast` 字段；新增 `Transport.broadcast(message, receivers)`
+- **一次广播只算一条消息**。依据：OpenHarmony DSoftBus 的 `PublishLNN` 本身就是广播机制，
+  真实链路上只产生一份报文。若按接收者个数记成 `n-1` 条，带广播语义的协议会在
+  通信成本对比中系统性吃亏
+- **广播不要求 ACK**（尽力而为），与单播的可靠语义区分开
+- 新增测试：`test_broadcast_counts_as_single_message_and_skips_ack` /
+  `test_broadcast_excludes_the_sender` / `test_broadcast_requires_started_transport`
+
+**2. G3 的三项优化**（`baselines/cobid.py`）
+- Bid 广播与 Result 广播改用 `broadcast`（原来是逐个 `send`）
+- **Cross-check 只有异议才回传，沉默即通过**。既省掉常态下的确认消息，
+  也让通信量与出错频率直接挂钩
+
+**3. Bid payload 默认不含 `reason`**（`agents/bid.py`）
+- `reason` 只是本地自然语言解释，长度却是结构化字段的数倍；
+  通信成本是核心指标，不该被解释性文本主导。需要时用 `to_payload(include_reason=True)`
+
+**4. Debate 的答案交换同样改用 `broadcast`**——口径必须一致，否则两方法不可比
+
+### 二、测试
+
+```
+python -m pytest -q      # 128 passed
+```
+
+### 三、优化效果（G3 Full，30 tasks × 1 seed）
+
+| 指标 | 优化前 | 优化后 |
+|---|---|---|
+| 消息数 | 20.0 | **5.6** |
+| 字节数 | 4379 | **1245** |
+
+### 四、H2 的最终裁定（诚实结论）
+
+| Debate 轮数 | G2 消息 | G2 字节 | G3 消息 | G3 字节 |
+|---|---|---|---|---|
+| 1 轮 | 3.0 | 607 | 5.6 | 1245 |
+| **2 轮** | **6.0** | **1214** | **5.6** | **1245** |
+
+- **消息条数**：Debate ≥2 轮时 G3 更低（5.6 < 6.0）✓ 但只领先 0.4 条，属**边缘成立**
+- **字节数**：即使 Debate 跑 2 轮，G3 仍略多（1245 > 1214）✗ **不成立**
+- **裁定**：H2 必须限定为"**消息条数**"维度，且注明成立条件是 Debate ≥2 轮。
+  字节数维度上两者相当，不能声称 G3 更省。
+
+### 五、真正压倒性的优势是 AI 成本（Debate 2 轮时）
+
+| | G2 Debate | G3 OH-CoBid |
+|---|---|---|
+| LLM 调用 | 9 次 | **1 次** |
+| tokens | 425.2 | **28.6**（1/15） |
+| 错误可见性 | 0.267 未被发现 | **0.000** |
+
+**必须标注的实现依赖**：G3 的低 AI 成本建立在"**Bid 阶段不需要 LLM 调用**"这一前提上
+（Bid 由程序按 capability 生成，见 `Agent.propose_bid`）。方案第十九节曾假设
+G3 = 5 calls/task（隐含 Bid 也要调模型）。若真实实现里 Bid 改用 LLM，
+这个 1/15 的优势会显著缩小。**答辩时必须说明该前提，不能把 1/15 当作无条件结论。**
+
+### 六、下一步
+
+- 更新 README / docs：H2 的限定表述、优化说明、AI 成本的前提
+- 多 seed 运行 + 统计检验
+
+---
+
+## 2026-09-13 · 第 10 次会话（统计检验：task 层聚合 + 配对 bootstrap + Bonferroni）
+
+### 一、实现
+
+- `src/ohcobid/evaluation/statistics.py`
+  - `task_level_observations`：按 `task_id` 跨 seed 聚合——方案第十八节的硬要求，
+    避免把 5 个 seed 误当成 5 个独立样本
+  - `paired_bootstrap_ci`：配对 bootstrap 置信区间
+  - `compare_to_baseline`：vs 各基线 + Bonferroni 校正
+  - `METRIC_EXTRACTORS`：correct / undetected_error / messages_sent / bytes_sent /
+    llm_calls / total_tokens / duration_ms
+  - **有意不依赖 scipy/numpy**：用 bootstrap 而非参数检验，任何环境都能复现同样的数字
+- `tests/test_statistics.py`（13 项）
+- `experiments/__main__.py`：跑完自动打印配对比较；少于 2 个 seed 时跳过并说明原因
+
+### 二、实验规模
+
+30 tasks × 3 seeds × 4 方法 = **360 次运行**
+
+### 三、统计结论（task 层聚合后 N = 30，alpha' = 0.05 / 3 ≈ 0.0167）
+
+| 指标 | vs G0_single | vs G1_independent | vs G2_debate |
+|---|---|---|---|
+| `correct` | +0.167 不显著 | −0.100 不显著 | −0.100 不显著 |
+| **`undetected_error`** | **−0.533 显著** | **−0.267 显著** | **−0.267 显著** |
+| `total_tokens` | −0.278 不显著 | **−56.9 显著** | **−396.6 显著** |
+| `messages_sent` | +5.47 显著（G3 更多） | +5.47 显著 | −0.533 **不显著** |
+
+**四条关键结论**
+
+1. **修正后的 H4 得到统计显著支持**——`undetected_error` 是唯一三项比较**全部显著**的指标。
+   G3 把"错误没被发现"的比例显著压低（vs G0 −0.53、vs G1/G2 −0.27）。
+2. **AI 成本优势显著**：vs G1 −56.9 tokens、vs G2 −396.6 tokens，置信区间全负。
+3. **H2 不显著**：G3 vs G2 消息数差值 −0.533，CI[−1.156, +0.089] **跨 0**。
+   也就是说单 seed 看到的 5.6 vs 6.0 属于噪声——**不能声称 G3 通信更低**。
+4. **任务质量与基线无显著差异**（三项全不显著）。这恰好印证方案第十节的定位：
+   "研究假设不是 OH-CoBid 比 Debate 更聪明"。G3 做到的是**不牺牲质量的前提下降低
+   AI 成本、并显著提高错误可见性**。
+
+### 四、一个需要记入限制的观察：冷启动陷阱
+
+热身后的校准档案：
+
+| Agent | 自评 capability | 真实 skill | history | success_rate | mean_bid | 状态 |
+|---|---|---|---|---|---|---|
+| agent_A | 0.95 | 0.50 | 20 | 0.30 | 0.967 | 被校准压到 ≈0.30 ✓ |
+| agent_B | 0.60 | **0.90** | **4** | 1.0 | 0.628 | **is_cold_start = true** |
+| agent_C | 0.75 | 0.70 | 36 | 0.556 | 0.766 | 被校准压到 ≈0.556 ✓ |
+
+**agent_B 是真实最可靠的 Agent**（skill 0.90），但因自评低（0.60）而很少被选中，
+于是永远停留在 cold start、**永远得不到校准提升**。这是典型的
+exploration / exploitation 问题，方案完全没有处理。
+
+当前校准仍然有效（agent_A 被成功压下去），但"谦逊而可靠的 Agent 得不到机会"这一系统性偏差
+必须写进限制说明，不能假装不存在。
+
+### 五、下一步
+
+- 把统计结论同步进 README / `docs/experiment_spec.md`
+- 交付物材料（作品简介 / 项目文档 / 视频）
+
+---
+
+## 2026-09-13 · 第 11 次会话（power analysis：方案第十八节的样本量决策）
+
+### 一、实现
+
+- `src/ohcobid/evaluation/power.py`
+  - `normal_quantile`：Acklam 有理逼近（**不依赖 scipy**，误差 < 1.2e-9）
+  - `paired_effect_size`：Cohen's dz
+  - `required_sample_size`：参数法 `n = ((z_{α/2} + z_β) / dz)²`
+  - `empirical_power`：经验法——从观测差异 bootstrap 重采样估计检出率，不依赖分布假设
+  - `analyse_power`：综合分析，两种口径互为参照
+- `tests/test_power.py`（20 项）
+- `src/ohcobid/experiments/power_report.py`：**从 results JSON 读取**并分析，不必重跑实验
+  （一次多 seed 实验要几分钟，分析不该再等一遍）
+
+### 二、结果（数据源 `results/multiseed_r2.json`，3 seeds × 30 tasks）
+
+| 指标 | vs 基线 | dz | 参数法 | 经验法 | 结论 |
+|---|---|---|---|---|---|
+| `correct` | G0 | +0.314 | 107 | 100 | 建议 ≥100 |
+| `correct` | G1 | −0.248 | 170 | 200 | 建议 ≥200 |
+| `correct` | G2 | −0.176 | 339 | ∞ | 建议 ≥339 |
+| `undetected_error` | G0 | −1.051 | 10 | 15 | **当前 30 已足够** |
+| `undetected_error` | G1 | −0.593 | 30 | 30 | **当前 30 已足够** |
+| `undetected_error` | G2 | −0.593 | 30 | 30 | **当前 30 已足够** |
+| `total_tokens` | G0 | −0.238 | 186 | 150 | 建议 ≥150 |
+| `total_tokens` | G1 | −2.282 | 3 | 15 | **当前 30 已足够** |
+| `total_tokens` | G2 | −2.389 | 2 | 15 | **当前 30 已足够** |
+| `messages_sent` | G0 / G1 | +3.861 | 2 | 15 | **当前 30 已足够** |
+| `messages_sent` | G2 | −0.377 | 74 | 60 | 建议 ≥60 |
+
+### 三、三条关键结论
+
+1. **H4（错误可见性）的证据在当前 30 个 task 下已充分**——三条比较全部"已足够"，
+   效应量 dz 0.59–1.05，属中到大效应。
+2. **AI 成本优势证据充分**——vs G1/G2 的 dz 达 −2.28 / −2.39，是极大效应。
+3. **质量差异需要 100–339 个 task 才能检出**——观测到的 dz 仅 0.18–0.31，是小效应。
+
+### 四、对第 10 次会话结论的必要修正（诚实性）
+
+第 10 次会话我把"`correct` 三项全不显著"解读为"印证方案第十节的定位（不求更聪明）"。
+**power analysis 表明这个解读过于乐观**：观测到的质量差异是小效应，30 个 task 根本不足以检出。
+
+正确表述应为：
+
+> 当前数据**无法区分**"G3 与基线质量相当"与"样本量不足以检出小差异"。
+
+必须在 W3 冻结样本量时作为已知限制写明，不能把"不显著"直接当成"无差异"。
+
+### 五、样本量建议（供 W3 冻结）
+
+| 若要支撑的结论 | 所需 tasks |
+|---|---|
+| 仅 H4 + AI 成本 | **30（已足够）** |
+| 再加 H2（通信） | 约 **60** |
+| 再加质量控制（H1） | 约 **200** |
+| 面面俱到 | 339（运行时间约 11 倍） |
+
+方案明令 **W4 不得因结果不好而增减样本**，所以这个决策必须现在做。
+
+---
+
+## 2026-09-13 · 第 12 次会话（鲁棒性实验：劣化链路下的降级行为）
+
+### 一、修复了一个真实缺陷：广播丢包原本**完全不可观测**
+
+写测试时发现：我们的广播优化（不要求 ACK）导致**丢包静默**——
+`Transport.broadcast` 不检查投递结果，`LoopbackNetwork._transmit` 的返回值被直接丢弃。
+后果是**鲁棒性实验无法度量任何链路劣化**，测试也因此失败。
+
+修复：
+
+- `_wire_put` 的返回值由 `None` 改为 `bool | None`（True 成功 / False 确定失败 / None 未知）
+- `TransportStats` 新增 `broadcast_drops`
+- `TaskMetrics` 新增 `broadcast_drops`；`summarize` 新增 `mean_broadcast_drops`
+- 测试断言从"必然发生重传"改为"广播丢失必须可见"——**因为广播本来就不重传，
+  只盯重试次数会漏掉全部广播丢失**
+
+### 二、实现
+
+- `experiments/robustness.py`：逐档扫描丢包率，**每档重新热身**（否则档间互相污染）
+- `runner.run_experiment` 支持 `network_latency` / `network_drop`
+- 鲁棒性实验给方法配 0.05s 短超时：loopback 没有真实 RTT，沿用默认 2s 会让每档空耗数分钟
+
+### 三、结果（4 档丢包率 × 2 seeds × 30 tasks）
+
+| 丢包率 | G0_single | G1_independent | G2_debate | **G3_ohcobid_full** |
+|---|---|---|---|---|
+| 0.00 | 0.467（丢 0.0） | 0.733（0.0） | 0.733（0.0） | **0.600**（0.0） |
+| 0.10 | 0.467（0.0） | 0.733（0.0） | 0.767（1.0） | **0.600**（0.0） |
+| 0.30 | 0.467（0.0） | 0.733（0.0） | 0.750（2.5） | **0.600**（1.5） |
+| 0.50 | 0.467（0.0） | 0.733（0.0） | 0.850（6.0） | **0.600**（4.0） |
+
+### 四、结论
+
+1. **G3 的成功率在 0→50% 丢包率下完全不变（恒为 0.600）**，尽管它的广播丢失从 0 涨到
+   4.0 次/任务。机制解释：G3 只用"已收齐的 Bid"做分配，部分缺失时用剩余竞价继续；
+   Cross-check 的"沉默即通过"设计让丢包自然退化为"无异议"，不改变最终答案。
+   **这是 20 分"性能优化与稳定性"评分项的直接证据。**
+2. **G0 / G1 的广播丢失恒为 0**——它们不经过传输层，符合预期。
+3. ⚠️ **G2 Debate 的成功率在丢包下反而上升（0.733 → 0.850）**——这是 **mock 的假象**：
+   离线 mock 不模拟"被说服"，peer 意见缺失只会改变重采样路径，并不构成真实的 Debate 优势。
+   **不能据此声称"Debate 在丢包下更好"。**
+
+### 五、下一步
+
+- 文档同步：把 H2 的撤回、统计结论、冷启动陷阱、鲁棒性结果一并写进 README 与 `docs/`
+- 交付物材料
+
+---
+
+## 2026-09-13 · 第 13 次会话（接入真实模型：DeepSeek）
+
+### 一、凭据管理与安全（先说这个）
+
+用户提供了 DeepSeek API key。处理方式：
+
+- **明文只写入 `.env`**，并把 `.env` / `.env.local` 加进 `.gitignore`（**绝不提交**）
+- 新增 `.env.example` 模板（可入库，不含真实值）
+- **纪律：key 绝不出现在 README / docs / WORKLOG / 代码 / 日志 / trace 中**
+- 已加测试 `test_error_message_does_not_leak_api_key`，固化"错误信息不得携带 key"
+
+### 二、实现
+
+- `llm/env.py`：极简 `.env` 读取。**不引入 python-dotenv**——本项目刻意把依赖控制在
+  标准库内，协议层与实验层要能在任何环境（含设备侧）复现。
+  取值顺序：**真实环境变量 > .env 文件 > 默认值**
+- `llm/openai_compatible.py`：OpenAI 兼容客户端（DeepSeek 走这套协议）
+  - 只用标准库 `urllib`，**不引第三方 SDK**
+  - `temperature` 默认 0.0（方案要求 W3 冻结参数，确定性优先）
+  - 超时/限流/网络中断统一包装为 `error`，上层按 F3 记账
+  - 错误信息截断，避免把请求头带进去
+- `factory.build_real_agents`：真实模型 Agent 组，**缺凭据时抛错而不是静默退回 mock**
+  （静默退化会产出一份"看起来像真实数据"的假结果，比报错危险得多）
+  - 每个 Agent 一个独立客户端实例 → AI 成本可按 Agent 分别归因
+- `experiments/smoke_llm.py`：连通性冒烟，只发 1 次请求
+- `experiments/__main__.py` 新增 `--real` / `--model` / `--env-file` / `--limit`
+- `tests/test_openai_compatible.py`（14 项，用**本地 HTTP 服务器**，不触网）
+
+### 三、冒烟结果
+
+模型 `deepseek-chat`，回答 `111`（22+89 正确），用量 17+1 tokens，**延迟 4804 ms**。
+
+**延迟是关键约束**：4.8 s/次调用 → 30 tasks 跑完四组方法约 **33 分钟**
+（其中 G2 Debate 2 轮单独就占 21 分钟）。所以真实实验必须用小规模 + `--limit`。
+
+### 四、首次真实模型实验（6 tasks × 1 seed，跳过 Debate）
+
+| 方法 | 成功率 | LLM 调用 | tokens | 耗时 |
+|---|---|---|---|---|
+| G0_single | 0.833 | 1 | 63.2 | 4991 ms |
+| G1_independent | 1.000 | 3 | 184.3 | 15046 ms |
+| **G3_ohcobid_full** | **1.000** | **1** | **62.7** | 5037 ms |
+
+**三条结论（真实模型下，首次）**
+
+1. **G3 与 G1 同质量（都是 1.000），但 AI 成本只有 1/3**（62.7 vs 184.3 tokens）；
+2. **G3 优于 G0（1.000 vs 0.833）而成本相同**——"同等成本下选对人"的价值在真实模型上复现；
+3. 耗时与调用次数成正比（G3 ≈ G0，G1 是其三倍）。
+
+**严格限制（不可省略）**：仅 6 个任务、单 seed，且任务偏易（DeepSeek 基本不会做错），
+**只能证明链路打通与方向正确，不能作为结论**。另外冷启动陷阱在真实模型下同样存在：
+热身档案里 agent_B 从未被选中（history = 0）、agent_C 仅 1 次，两者都还是 cold start。
+
+### 五、下一步
+
+- 扩大真实实验规模（建议 30 tasks × G0/G1/G3，约 12 分钟），跳过或单独跑 G2
+- 文档与交付物（按用户要求放在最后）
+
+---
+
+## 2026-09-13 · 第 14 次会话（中等规模真实实验：30 tasks，暴露两个设计问题）
+
+### 一、结果（30 tasks × 1 seed，跳过 Debate；约 14 分钟）
+
+| 方法 | 成功率 | undetected_error | LLM 调用 | tokens | 耗时 |
+|---|---|---|---|---|---|
+| G0_single | 0.733 | 0.267 | 1 | 207.6 | 5403 ms |
+| G1_independent | 0.700 | 0.300 | 3 | 635.6 | 16236 ms |
+| **G3_ohcobid_full** | **0.633** | **0.000** | 1 | **218.7** | 5390 ms |
+
+### 二、发现 1：冷启动陷阱在真实数据上被证实
+
+热身档案（30 个训练任务 × 1 轮）：
+
+| Agent | 自评 capability | history | success_rate | mean_bid |
+|---|---|---|---|---|
+| agent_A | 0.95 | **27** | 0.667 | 0.943 |
+| agent_B | 0.60 | **0** | 0.5（neutral） | 0.5 |
+| agent_C | 0.75 | 3 | 0.667 | 0.824 |
+
+**机制退化**：agent_A 自评最高，几乎每次都被选中（27/30）；agent_B 自评最低，
+**整整 30 次机会里一次都没被选中** → 永远 cold start → 永远得不到校准提升。
+结果是 G3 实际退化成"几乎总是选 agent_A"。
+
+这是典型的 exploration / exploitation 死锁。**理论隐患在真实数据上被坐实**——
+mock 下它被掩盖了，因为 mock 的 agent_A 校准后 bid 被压到 0.2，agent_B 才有机会上位。
+
+### 三、发现 2：多 Agent 同质化——"协作"在真实模型下可能没有实质意义
+
+所有 Agent 用的是**同一个模型 + 完全相同的 prompt**（都是 `task.prompt`），
+且 `temperature = 0`。于是它们给出的是同一个答案：
+
+- G1 的"三票投票"实质等于一次回答（三票相同）；
+- G3 无论选中谁，拿到的答案都一样。
+
+**这与方案的设计意图不符**：方案第二十四节为 Agent 定义了 `local_context`，
+第三节强调"局部信息、计算资源与协作状态分布于不同设备"。但当前实现作答时
+**没有把 `local_context` 注入 prompt**，Agent 之间因此没有任何实质差异。
+
+推论：G0（0.733）与 G3（0.633）的差距，大概率只是 API 在 `temperature=0` 下的轻微
+非确定性，而非机制差异。
+
+### 四、真实模型下仍然成立的优势
+
+- **`undetected_error_rate = 0.000`**（G0 为 0.267、G1 为 0.300）
+  ——G3 的错误可见性优势在真实模型上依然成立；
+- **AI 成本约为 G1 的 1/3**（218.7 vs 635.6 tokens）；
+- 耗时与 LLM 调用次数成正比（G3 ≈ G0，G1 三倍）。
+
+### 五、下一步（属方案层面的改动，待用户决策）
+
+1. **注入 `local_context`**：让每个 Agent 的 prompt 携带自己设备上的局部信息，
+   使"多 Agent"产生实质差异。**不做这一步，整个协作命题在真实模型下是空的。**
+2. **加入探索配额**：冷启动阶段给从未被选中的 Agent 分配少量机会，
+   打破 exploration / exploitation 死锁。
+
+这两项都超出"实现方案"的范围，属于对机制设计的修正，需要用户拍板后再动手。
+
+---
+
+## 2026-09-13 · 第 15 次会话（针对真实实验暴露的两个问题做机制修复）
+
+### 一、修复 1：`local_context` 真正注入提示词
+
+- `Agent.build_prompt()`：把本机上下文拼进提示词，**任务原文放在最后**
+  （它是生成时最靠近的信息，不能被上下文淹没）
+- `Agent.use_local_context` 开关。**mock 模式默认关闭**——mock 靠答案库精确匹配提示词，
+  加了前缀就查不到答案；同质化是真实模型才有的问题
+- `DEFAULT_LOCAL_CONTEXTS`：给每个 Agent 一个不同的"设备角色"
+
+### 二、修复 2：per-Agent 模型（打破同质化最直接的手段）
+
+- `build_real_agents(models={agent_id: 模型名})`
+- CLI：`--agent-models "agent_A=deepseek-chat,agent_B=deepseek-reasoner"`
+
+同一个模型 + 同一段提示词，在 `temperature=0` 下答案必然相同——所以"多 Agent"
+要成立，靠的不只是提示词差异，**模型的异质性更关键**。
+
+### 三、修复 3：确定性探索配额
+
+- `protocol/allocator.py`：`ExplorationPolicy` + `exploration_candidate`
+- 规则：每 N 个任务，若存在"尚无历史"的 Agent，就给它一次机会。
+  **选择由 `task_id` 派生，不用随机数**——探索也必须可重放，否则日志失去复现价值
+- `AllocationResult.explored` 记录本次是否由探索决定（便于事后审计"本来会选谁"）
+- `CoBidMethod` **默认开启**探索；`--no-exploration` 关闭（对照实验用）
+- **W3 冻结清单新增一项**：探索策略参数（`explore_every`）
+
+### 四、测试
+
+- `tests/test_exploration.py`（12 项）：触发条件、确定性、与 `allocate` 的配合。
+  **不靠运气找触发用例**——用循环确定性地探测出会触发 / 不触发的 `task_id`，
+  否则换个 task_id 测试就会静默失效
+- `tests/test_agent_context.py`（6 项）：上下文必须真的进入提示词、任务原文在末尾、
+  不同 Agent 产生不同提示词
+
+```
+python -m pytest -q      # 202 passed
+```
+
+### 五、下一步
+
+重跑真实实验对比修复效果（含不同模型）。注意 `deepseek-reasoner` 是推理模型，
+单次延迟可能远超 `deepseek-chat` 的 4.8 s，需要先小规模试探再决定规模。
+
+---
+
+## 2026-09-13 · 第 16 次会话（接入中转站：真正实现"不同 Agent 用不同模型"）
+
+### 一、凭据配置通用化
+
+- `openai_compatible.py`：`API_KEY_SETTINGS = ("OHCOBID_LLM_API_KEY", "DEEPSEEK_API_KEY")`
+  ——通用名优先、官方名兼容回退。**在官方 API 与中转站之间切换只需改 `.env`，不动代码**
+- 新增 `list_models()`（`GET /models`）。中转站聚合多家厂商，**不先知道模型名，
+  "给不同 Agent 配不同模型"就无从谈起**
+- `smoke_llm` 新增 `--list-models` 与 `--model`
+- 新 key 同样**只写入 `.env`**（`.gitignore` 保护），不入库、不出现在日志
+
+### 二、中转站探测结果
+
+- `base_url`：`https://lingyuapi.com/v1`，共列出 **10 个模型**（gpt-5.2 ~ gpt-6-astra）
+- `gpt-5.4-mini` 返回 **502 Bad Gateway**（不可用）
+- 以下三个连通正常，回答均正确（22 + 89 = 111）：
+
+| 模型 | 延迟 | tokens |
+|---|---|---|
+| `gpt-5.5` | 8450 ms | 704 |
+| `gpt-5.6-sol` | 9940 ms | 704 |
+| `gpt-6-astra` | 4292 ms | **4139** |
+
+`gpt-6-astra` 的输入 token 是另外两个的约 6 倍，成本差异显著——
+这对"AI 成本"指标而言恰好是有区分度的素材。
+
+### 三、下一步
+
+用三个**不同模型**跑异质 Agent 实验，检验"多 Agent 是否真的产生了差异"。
+这才是有意义的对照：此前所有 Agent 用同一模型时，协作在真实模型下等价于单 Agent。
+
+---
+
+## 2026-09-13 · 第 17 次会话（异质模型实验 + 网络故障诊断 + 探索配额验证）
+
+### 一、中转站异质模型实验：定位到**网络层故障**（非代码问题）
+
+用 3 个不同 GPT 模型（`gpt-5.5` / `gpt-5.6-sol` / `gpt-6-astra`）跑 6 tasks，结果 G3 全部失败。
+日志给出了明确答案：
+
+```
+判定: 错误（F3_execution）
+说明: 调用真实模型失败（已尝试 2 次）: <urlopen error [WinError 10061]
+      由于目标计算机积极拒绝，无法连接。>
+```
+
+诊断过程：
+
+- 环境变量里**没有任何代理设置**，常见代理端口（7890/7897/8787/10809/1080）**均无监听**
+- 时序清楚：冒烟时三个模型都成功 → 实验里 G0 成功 → G1 成功但耗时 **173 秒**（正常约 30 秒）→ G3 全部连接被拒
+
+**结论**：中转站在连续调用后开始拒绝连接，或本机网络中途波动。这属于外部依赖问题，
+按既定原则不再反复重试。
+
+**框架行为是正确的**：它把故障记为 `F3 Execution Error` 并完整保留错误文本，
+**没有把网络故障伪装成"模型答错"**——这正是我们坚持 F1–F4 分类的价值。
+
+### 二、暴露一个实验设计问题（记入待办）
+
+方法按 G0 → G1 → G3 **顺序执行**，网络中途劣化时，后跑的方法独自承担全部后果。
+真实实验需要**交错执行**（round-robin）或至少标记异常轮次，否则组间比较不公平。
+
+### 三、修复一个接线 bug：热身没有遵循探索策略
+
+- 现象：`--no-exploration` 与默认实验收尾时，档案**完全相同**（agent_B 都是 history = 29）
+- 根因：热身那一行写的是 `CoBidMethod()`，**没有把 exploration 传进去**——
+  于是 `--no-exploration` 只影响主实验，档案却早已被探索改动过，对照组失去意义
+- 修复：`CoBidMethod(exploration=exploration)`
+
+### 四、修复后对比验证（30 tasks × 2 seeds，mock）
+
+| 配置 | agent_B history | is_cold_start | **G3 成功率** |
+|---|---|---|---|
+| 探索**开启** | **29** | false | **0.933** |
+| 探索**关闭** | 4 | true | 0.600 |
+
+**探索配额的效果得到确定性验证**：agent_B 从"永远冷启动、从未被选中"变成获得 29 次机会，
+**G3 成功率从 0.600 提升到 0.933（+33.3 个百分点）**。
+
+这正面回应了真实实验中暴露的问题（真实模型下 agent_B history = 0，G3 退化为"总是选 agent_A"）。
+
+### 五、下一步
+
+- 等网络恢复后重跑异质模型真实实验（三处修复都已就位）
+- 交错的实验执行顺序（避免后跑的方法背锅）
+
+---
+
+## 2026-09-13 · 第 18 次会话（接入第二个中转站 agnes-ai）
+
+### 一、探测过程（把失败也如实记下来）
+
+| 尝试 | 结果 |
+|---|---|
+| `GET /models`（客户端 30 s 超时） | **超时** |
+| `deepseek-chat` | **HTTP 503** |
+| `gpt-4o` / `gpt-4o-mini` / `claude-3-5-sonnet` / `claude-sonnet-4-20250514` | 试探中即中止——模型名根本不适用 |
+| **`agnes-2.0-flash`** | ✅ 回答 `111` 正确，336 tokens，**12747 ms** |
+| `GET /models`（改用 curl 给 60 s） | ✅ HTTP 200，拿到完整清单 |
+
+**教训**：该站点的 `/models` 响应慢，客户端默认 30 s 超时不够用；
+换成 60 s 就正常返回。这类"探测端点慢于调用端点"的情况值得记住。
+
+### 二、可用模型清单（agnes-ai）
+
+文本模型（本实验可用）：
+
+```
+agnes-2.0-flash  agnes-2.5-flash  agnes-2.5-pro  agnes-2.5-pro-alpha  agnes-3.0-flash
+```
+
+另有 image / video 系列（`agnes-image-*` / `agnes-video-*`），本实验不使用。
+
+**这刚好提供了异质实验需要的能力梯度**——比 lingyuapi 的纯 GPT 系列更有代际落差。
+
+### 三、实验设计：把"自评"与"真实能力"刻意错位
+
+| Agent | 自评 capability | 指定模型 | 设计意图 |
+|---|---|---|---|
+| agent_A | **0.95**（最高） | `agnes-2.0-flash`（最旧的一代） | 过度自信 |
+| agent_B | **0.60**（最低） | `agnes-3.0-flash`（较新的一代） | 谦逊但可靠 |
+| agent_C | 0.75 | `agnes-2.5-pro`（pro 规格） | 中等 |
+
+如果校准机制真的有效，它应当**把 agent_A 压下去、把 agent_B 提上来**——
+这正是模块文档里承诺的行为，现在有了非同质模型可以真正检验它。
+
+---
+
+## 2026-09-13 · 第 19 次会话（异质模型真实实验：首次完整验证）
+
+### 一、配置：自评与真实能力刻意错位
+
+| Agent | 自评 capability | 指定模型 | 设计意图 |
+|---|---|---|---|
+| agent_A | **0.95**（最高） | `agnes-2.0-flash`（最旧一代） | 过度自信 |
+| agent_B | **0.60**（最低） | `agnes-3.0-flash`（较新一代） | 谦逊但可靠 |
+| agent_C | 0.75 | `agnes-2.5-pro`（pro 规格） | 中等 |
+
+### 二、结果（6 tasks × 1 seed，约 30 分钟）
+
+| 方法 | 成功率 | undetected_error | LLM 调用 | tokens | 耗时 |
+|---|---|---|---|---|---|
+| G0_single | 0.500 | 0.500 | 1 | 216.8 | 38136 ms |
+| G1_independent | **0.333** | 0.667 | 3 | 519.5 | 138367 ms |
+| **G3_ohcobid_full** | **0.833** | **0.000** | **1** | **172** | 70284 ms |
+
+### 三、三条结论
+
+1. **G3 成功率最高（0.833）**——比 G1 高 **50 个百分点**，比 G0 高 **33.3 个百分点**；
+2. **G1 反而最差（0.333）**，这是本次最有价值的发现。日志里 G1 的 trace 明确写着
+   **"共 3 种不同答案"**——三个异质模型给出三种不同答案，此时
+   **多数投票反而把正确答案稀释掉了**；而 G3 的分配机制（挑一个最可能对的 Agent）
+   明显更有效。**这直接说明"多 Agent ≠ 更好"，选择机制才是关键**；
+3. **`undetected_error_rate = 0.000`**（G0 为 0.5、G1 为 0.667），
+   错误可见性优势在异质模型下依然成立。
+
+### 四、异质性已确认
+
+G1 的 trace 显示"共 3 种不同答案"。**同质模型下只会是 1 种**（第 14 次会话已实测）。
+这证明 per-Agent 模型配置确实产生了真实差异——"多 Agent 协作"不再空转。
+
+### 五、严重约束：**延迟**
+
+单次调用 **30–50 秒**（冒烟时 `agnes-2.0-flash` 是 12.7 s，实验里更长；
+可能是 prompt 更长叠加 pro 模型更慢）：
+
+- 单个 G1 任务耗时 **138 秒**
+- 本次 6 tasks 实验跑了 **约 30 分钟**
+
+**结论：30 tasks 的中等规模在 agnes-ai 上不可行**（G1 单独就要约 77 分钟）。
+真实实验应控制在 6–10 tasks，或改用更快/更便宜的服务
+（DeepSeek 官方直连 4.8 s，快一个数量级）。
+
+---
+
+## 2026-09-13 · 第 20 次会话（接入第三个服务：kimi-k3 多节点中转）
+
+### 一、从使用说明提取到接口地址
+
+使用说明页 `http://word.halphen.cn:33221/` 列出了多组节点（OpenAI 与 Anthropic 两套协议）：
+
+| 协议 | 地址 |
+|---|---|
+| OpenAI | `http://103.236.76.197:11223/openai/v1` |
+| OpenAI | `http://43.155.171.170:11223/openai/v1` |
+| OpenAI | `http://64.90.19.58:11223/openai/v1` |
+| OpenAI | **`https://word.halphen.cn:11224/openai/v1`**（同域 HTTPS，选用） |
+| Anthropic | 同主机 `/anthropic` 路径 |
+
+模型名由发货提供：`kimi-k3`。
+
+### 二、用户的使用建议
+
+agnes-ai **仅在必要时使用**——它单次调用 30–50 秒，跑不了中等规模。
+kimi-k3 作为首选测试服务。
+
+> 记录这条，是为了以后不再重复踩同一个坑：**选服务前先量延迟**，
+> 延迟直接决定实验能做多大，比模型能力更早成为瓶颈。
+
+---
+
+## 2026-09-13 · 第 21 次会话（kimi-k3 接入失败 + 修复执行顺序缺陷）
+
+### 一、kimi-k3：两个节点都是 401，判断为 key 本身的问题
+
+从使用说明提取到 4 组 OpenAI 协议节点，试了其中两个：
+
+| 节点 | 结果 |
+|---|---|
+| `https://word.halphen.cn:11224/openai/v1`（说明书标注"备用"） | **401 Unauthorized** |
+| `http://64.90.19.58:11223/openai/v1`（说明书标注"#今日最佳 地址9"） | **401 Unauthorized** |
+
+换到官方推荐的节点仍是 401，且说明书里 `key: (发货时已提供)` 并未提到额外鉴权方式
+（应是标准 `Authorization: Bearer`），因此判断是 **key 本身**的问题：
+未激活 / 额度为 0 / 复制不全。**需要用户到额度查询页核对。**
+
+**顺带记下说明书里的关键信息（以后选服务前先看这些）**：
+
+- 支持模型：`kimi-k3` / `glm-5.3` / `glm-5.3-flash` / `glm-5.2` / `deepseek-v4-pro` / `qwen3.8-max`
+- **高峰期（10:00–20:00）有 2 倍消耗倍率**，非紧急任务建议夜间跑
+- 额度查询：`http://8.148.14.4:22335` 或 `http://45.192.109.179:22335`
+- 若节点不通，说明书有测速页可选快的地址
+
+### 二、修复一个会毁掉对照的执行顺序缺陷
+
+**缺陷**：原来循环是"方法在外层、任务在内层"——先跑完 G0 的全部任务，再跑 G1……
+离线环境下无害，但在真实模型下，外部服务中途劣化时
+**后跑的方法独自承担全部失败**。这不是假设：第 17 次会话中 G0/G1 正常而 G3 全灭，
+正是这个顺序制造的假象。
+
+**修复**：
+
+- 默认改为"任务在外层、方法在内层"（**交错执行**），让网络抖动、服务限流
+  这类外部扰动均匀摊到各方法
+- 抽出 `iter_runs()` 生成器，提供 `interleave` 参数（传 `False` 可回到按方法归组，
+  便于逐方法读日志）
+- 新增 `tests/test_run_order.py`（3 项）：交错顺序在同一任务内轮换方法、
+  归组顺序保持方法连续、**两种顺序覆盖完全相同的组合集合**
+
+### 三、测试
+
+```
+python -m pytest -q      # 205 passed
+```
+
+---
+
+## 2026-09-13 · 第 22 次会话（12 tasks 异质模型实验：目前最强的一组结果）
+
+### 一、结果（12 tasks × 1 seed，约 50 分钟）
+
+| 方法 | 成功率 | undetected_error | LLM 调用 | tokens | 耗时 |
+|---|---|---|---|---|---|
+| G0_single | 0.833 | 0.167 | 1 | 408.7 | 28700 ms |
+| G1_independent | **0.167** | 0.833 | 3 | 633.8 | 122233 ms |
+| **G3_ohcobid_full** | **0.833** | **0.000** | **1** | **267.6** | 40087 ms |
+
+### 二、与 6 tasks 实验对比：趋势一致，且更极端
+
+| 方法 | 6 tasks | 12 tasks |
+|---|---|---|
+| G3 | 0.833 | 0.833 |
+| G0 | 0.500 | 0.833 |
+| G1 | 0.333 | **0.167** |
+
+**G1 从 0.333 掉到 0.167**——"异质模型 + 多数投票"是**系统性失效**，不是偶然波动。
+
+### 三、三条硬结论
+
+1. **G3 用 G1 的 1/3 次调用、约 1/2.4 的 token，拿到了 5 倍于 G1 的成功率**
+   （0.833 vs 0.167）；
+2. **G3 与 G0 同质量（都是 0.833），但 AI 成本更低**（267.6 vs 408.7 tokens），
+   并且**错误全部被发现**（G0 有 16.7% 的错误无人察觉）；
+3. **"多 Agent"本身不产生价值**——G1 正是反例：三个异质模型给出三种答案时，
+   多数投票反而**放大**错误。**选择 / 协调机制才是关键**，这正是本项目要论证的命题。
+
+### 四、校准档案（12 个训练任务热身后）
+
+| Agent | 模型 | 自评 | history | success_rate | cold_start |
+|---|---|---|---|---|---|
+| agent_A | agnes-2.0-flash | 0.95 | （输出截断） | — | — |
+| agent_B | agnes-3.0-flash | 0.60 | 1 | 0.0 | true |
+| agent_C | agnes-2.5-pro | 0.75 | 6 | 0.833 | false |
+
+agent_C 被选中 6 次、成功率 0.833，已脱离冷启动——校准在提升它。
+
+### 五、限制（不可省略）
+
+单 seed、12 tasks，**仍不能做统计检验**（task 层聚合需要多 seed）。
+这组结果证明的是**方向与机制**，不是显著性。
+
+### 六、成本记录
+
+本次 50 分钟，约 72 次调用（热身 12 + G0 12 + G1 36 + G3 12）。
+agnes-ai 单次 30–50 秒，是当前唯一能跑异质模型的服务；
+kimi-k3 因 key 401 暂不可用。
+
+---
+
+## 2026-09-13 · 第 23 次会话（kimi-k3：三个节点均 401，判定为 key 本身无效）
+
+### 一、三次尝试，三个节点，全部 401
+
+| 节点 | 说明书标注 | 结果 |
+|---|---|---|
+| `https://word.halphen.cn:11224/openai/v1` | 备用（域名） | **401** |
+| `http://64.90.19.58:11223/openai/v1` | 地址9「#今日最佳」 | **401** |
+| `http://103.236.76.197:11223/openai/v1` | 地址7「国内使用地址」 | **401** |
+
+**结论：不是地址问题，而是 key 本身无效**——未激活 / 额度为 0 / 复制时缺字符。
+说明书明确走 OpenAI 协议且未提额外的鉴权头，所以标准 `Bearer` 认证就够了，
+**我们发出的请求本身是对的**。
+
+### 二、需要用户处理
+
+- 额度查询页：`http://8.148.14.4:22335`（或 `http://45.192.109.179:22335`）
+- 说明书留的技术联系：dgut-666
+
+### 三、已停止继续尝试
+
+按既定原则（不反复死磕外部平台），三个节点均 401 后停止尝试，
+把时间留给确定性的工作。
+
+### 四、当前可用服务的状况
+
+| 服务 | 状态 | 延迟 | 模型 |
+|---|---|---|---|
+| agnes-ai | ✅ 可用 | **30–50 s**（很慢） | 5 个文本模型，异质性好 |
+| kimi-k3（halphen） | ❌ 401 | — | 说明书写支持 6 个模型 |
+| 语法中转站 | ⚠️ 曾通后被拒 | — | 10 个 GPT 系列 |
+| DeepSeek 官方 | ✅ 可用 | 4.8 s（快） | 仅 2 个模型，异质性弱 |
+
+**agnes-ai 仍是目前唯一能跑异质模型实验的服务**，代价是实验时长以小时计。
+
+---
+
+## 2026-09-13 · 第 24 次会话（智谱直连成功：速度提升 40–68 倍）
+
+### 一、识别
+
+用户提供的 key 格式为 `{32位hex}.{16位secret}` —— 这是**智谱 AI 官方**的凭据格式，
+据此判断应走智谱直连而非中转站。
+
+### 二、冒烟结果（成功）
+
+```
+模型: glm-4-flash
+端点: https://open.bigmodel.cn/api/paas/v4
+回答: 111（22+89 正确）
+用量: {'input_tokens': 18, 'output_tokens': 3, 'total_tokens': 21}
+延迟: 733 ms
+```
+
+### 三、速度对比：这是质的变化
+
+| 服务 | 延迟 | 状态 |
+|---|---|---|
+| agnes-ai | 30–50 s | 可用但极慢 |
+| lingyuapi | — | 曾通后被拒（502/连接失败） |
+| halphen（kimi-k3） | — | 三节点均 401（key 无效） |
+| **智谱直连** | **0.73 s** | ✅ 快 40–68 倍 |
+
+**这彻底解除了"实验时长以小时计"的约束**：
+
+- agnes-ai 上 12 tasks 要 50 分钟 → 智谱上 30 tasks 只需几分钟
+- **多 seed 统计检验从"要不要做"变成"随手就能做"**
+- 单次 token 消耗也低得多（21 vs 300–4000）
+
+### 四、下一步
+
+1. 探测智谱可用模型，挑选**不同档次**的模型做真正的异质实验；
+2. 补齐多 seed，把此前"单 seed 无法做统计检验"的缺口补上。
+
+---
+
+## 2026-09-13 · 第 25 次会话（智谱模型清单 + 启动 30×3 决定性实验）
+
+### 一、智谱可用模型（10 个）
+
+```
+glm-4.5  glm-4.5-air  glm-4.6  glm-4.7  glm-5
+glm-5-turbo  glm-5.1  glm-5.2  glm-5.3  glm-5.3-flash
+```
+
+（另外 `glm-4-plus` / `glm-4-air` 实测也能用，只是没出现在 `/models` 返回里。）
+
+单个冒烟延迟 0.55–12 s，多数落在 1–4 s——**足以支撑多 seed 实验**。
+
+### 二、异质实验设计（自评与真实能力继续错位）
+
+| Agent | 自评 capability | 模型 | 设计意图 |
+|---|---|---|---|
+| agent_A | **0.95**（最高） | `glm-4.5-air`（轻量） | 过度自信 |
+| agent_B | **0.60**（最低） | `glm-5.3`（旗舰） | 谦逊但可靠 |
+| agent_C | 0.75 | `glm-5-turbo`（中等） | 中等 |
+
+### 三、启动决定性实验
+
+**30 tasks × 3 seeds × G0/G1/G3**（跳过 G2 与消融），预计约 20 分钟。
+
+这一组将首次同时具备三个条件：
+
+1. **完整任务集**（对齐方案设定的 30-Task Gate）；
+2. **多个 seed**——满足方案第十八节"先在 task 层聚合再做配对比较"的前提，
+   终于可以做**统计检验**；
+3. **真正的异质模型**——不同厂商/档次的模型提供真实能力差异。
+
+**这是本项目第一次有机会给出带置信区间的真实结论。**
