@@ -112,6 +112,14 @@ def main(argv: list[str] | None = None) -> int:
         "--no-exploration", action="store_true", help="关闭探索配额（对照实验用）"
     )
     parser.add_argument(
+        "--explore-cold-start",
+        action="store_true",
+        help="让探索配额覆盖所有 cold start（history < min_history）的 Agent，"
+        "而不只是『恰好零历史』的 Agent。默认关闭，以保持既有实验可复现。"
+        "背景：默认策略留下一个死锁——Agent 被热身刷出 1 次历史后，"
+        "既够不到校准门槛、又不再是零历史，于是永远轮不到它",
+    )
+    parser.add_argument(
         "--llm-bid",
         action="store_true",
         help="Bid 也走 LLM（用 LLMBidAgent）：量出'Bid 调模型'口径下的真实成本。"
@@ -144,9 +152,13 @@ def main(argv: list[str] | None = None) -> int:
         # 答案库必须覆盖测试集 + 热身集，否则热身的训练题会一律判错
         agents = build_mock_agents(tasks, extra_tasks=train_tasks)
 
-    exploration = (
-        ExplorationPolicy(enabled=False) if args.no_exploration else ExplorationPolicy()
-    )
+    if args.no_exploration:
+        exploration = ExplorationPolicy(enabled=False)
+    else:
+        # zero_history_only=True 会漏掉"被热身刷出 1 次历史"的 Agent：
+        # 它们既够不到校准的 min_history 门槛、又不再是零历史，于是被永久锁死
+        # （真实模型实验中表现为"60/60 次全选同一个 Agent"）。
+        exploration = ExplorationPolicy(zero_history_only=not args.explore_cold_start)
     methods = build_methods(
         with_ablation=not args.no_ablation,
         debate_rounds=args.debate_rounds,
