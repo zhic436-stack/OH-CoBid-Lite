@@ -310,10 +310,14 @@ PYTHONPATH=src python -m ohcobid.experiments --real --seeds 0 --llm-bid --name c
 - [x] 实验 runner、指标采集、trace 日志
 - [x] 通信开销优化（Bid/Result 广播、异议才回传、payload 精简）
 - [x] 真实 LLM 接入（DeepSeek 官方 / 智谱官方 / 中转站均已实测）
-- [x] 多 seed 运行与统计检验（30 tasks × 3 seeds，Bonferroni 校正）
-- [x] 完整对照实验（G0 / G1 / G2 / G3 + 2 个消融，共 540 runs）
+- [x] 多 seed 运行与统计检验（**30 tasks × 5 seeds**，Bonferroni 校正）
+- [x] 完整对照实验（G0 / G1 / G2 / G3 + 2 个消融，共 **900 runs**）
+- [x] Debate 轮数曲线（1 / 2 / 3 轮，证明 G3 成本是常数、Debate 是线性的）
+- [x] 异质性对照（`deepseek-chat` × 2 + `deepseek-reasoner`）
 - [x] LLM-Bid 口径成本测量（量化"Bid 调 LLM"的代价）
-- [x] 实验健壮性（限流退避 + 请求节流 + 连续失败止损 + jsonl 断点恢复）
+- [x] 实验健壮性（限流退避 + 请求节流 + **连续失败 & 窗口失败率双闸**止损 + jsonl 断点恢复）
+- [x] **发现并修复"冷启动死锁"**（校准与探索配额的门槛组合缺陷，含回归测试）
 - [x] DSoftBus 桥接层（Python 侧 Transport + 桥接协议规格 + 8 项离线测试）
+- [x] **247 项离线测试**全通过（不触网、不依赖外部服务）
 - [ ] OpenHarmony 设备侧 **ArkTS 网关上设备验证**（需 OpenHarmony 6.0.0.1 设备 + DevEco 工程）
 - [ ] 交付物材料（作品简介 / 项目文档 / 视频）
