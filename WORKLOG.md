@@ -2161,3 +2161,25 @@ mock 的刻意错位让 agent_A 从一开始就积累了历史，**恰好掩盖�
 
 > **原则**：目录里可以有失败的产物，但**不能有没标注的失败产物**。
 > 保留它反而有价值——它记录了踩过的坑；前提是索引说清楚。
+
+---
+
+## 2026-09-14 · 第 43 次会话（**代码已推送 AtomGit**）
+
+- 仓库：`https://gitcode.com/zhichen1024/OH-CoBid-Lite`（id 10894455）
+- 首推提交：`3c30483`，17 个 commit、116 个文件
+- 本地 HEAD 与远端 `main` 一致
+
+**过程与踩坑（都值得记）**：
+
+1. 校园网在 **IP/端口层封锁** gitcode.com —— DNS 正常、baidu.com 返回 200、
+   **IP 直连也不通**，所以不是域名拦截；换网后立即 HTTP 200。
+2. GitCode 的 **API 与 git push 用的不是同一套凭据**：
+   - API 走 `private-token` header，需要 **PAT**；登录密码会报 `401 token not found`；
+   - **header 名错了会给出误导性错误**：用 `token` header 时返回
+     `403 no scopes:read_user`，看起来像"令牌权限不足"，实际只是 header 不对。
+     若信了这个提示就会去重新生成令牌，白走一段路。
+3. **仓库必须先存在**：`git push` 不会自动创建，不存在时统一报
+   `403 project could not be found`（而不是 404）。
+4. 推送前做了安全核查：`.env` **从未入库**、**全历史无 API key 明文**、
+   历史中唯一的 `agnes_models.json` 只是公开的模型 ID 列表。仓库体积 1.7M。
