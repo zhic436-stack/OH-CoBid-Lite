@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import json
 import time
+from collections import deque
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Sequence
@@ -43,6 +44,19 @@ from ..tasks.schemas import TaskSpec
 from ..transport.loopback import LoopbackNetwork
 
 __all__ = ["RunReport", "run_experiment", "warmup_calibration", "profile_snapshot"]
+
+#: 连续失败达到该值即中止。抓的是"服务彻底挂了"（断网后一路 100% 失败）。
+CONSECUTIVE_FAILURE_LIMIT = 10
+
+#: 滚动窗口长度，以及窗口内失败数的中止阈值（20 次里失败 12 次 = 60%）。
+#:
+#: **为什么必须有第二道闸**：断网期间失败是**散布**的——中间偶尔夹着成功，
+#: 连续计数器就永远够不到 10，于是整轮观测被一路记完、数据全部报废。
+#: 本项目实际遇到过 **315 条失败观测被完整写完**的情况。
+#:
+#: **只认连续失败的健康检查，对断续故障是盲的。**
+FAILURE_WINDOW = 20
+FAILURE_WINDOW_LIMIT = 12
 
 
 @dataclass
@@ -147,6 +161,7 @@ def run_experiment(
     collected: list[TaskMetrics] = []
     writer = TraceWriter(trace_dir, name=name) if trace_dir is not None else None
     consecutive_failures = 0
+    recent_failures: deque[bool] = deque(maxlen=FAILURE_WINDOW)
 
     for seed, method, task in iter_runs(methods, tasks, seeds, interleave=interleave):
         metrics, result = _run_once(
@@ -162,19 +177,32 @@ def run_experiment(
         if writer is not None:
             writer.write(metrics, result)
 
-        # 健康检查：外部服务整体不可用时**提前止损**。
-        # 教训：本项目曾因网络中断（用户离开电脑）跑完一整轮 90/90 全部失败的实验，
-        # 既浪费时间，又留下一份看起来"跑完了"实则全废的结果文件。
-        # 连续多次执行失败说明问题不在单个任务上，继续跑没有意义。
-        if metrics.error_kind == FatalErrorKind.F3_EXECUTION:
-            consecutive_failures += 1
-            if consecutive_failures >= 10:
-                raise RuntimeError(
-                    f"连续 {consecutive_failures} 次执行失败，疑似外部服务不可用，"
-                    f"已提前中止（已完成 {len(collected)} 次运行，本轮结果未落盘）"
-                )
-        else:
-            consecutive_failures = 0
+        # 健康检查：外部服务不可用时**提前止损**。两道闸，缺一不可：
+        #
+        # ① **连续失败** —— 抓"服务彻底挂了"（断网后一路 100% 失败）；
+        # ② **滚动窗口失败率** —— 抓"断续失败"。
+        #
+        # ② 是踩坑补上的：断网期间失败是**散布**的，连续计数器始终够不到阈值，
+        # 于是 315 条失败观测被一路记完、整轮数据报废。
+        # **只认连续失败的健康检查，对断续故障是盲的。**
+        failed = metrics.error_kind == FatalErrorKind.F3_EXECUTION
+        consecutive_failures = consecutive_failures + 1 if failed else 0
+        recent_failures.append(failed)
+
+        if consecutive_failures >= CONSECUTIVE_FAILURE_LIMIT:
+            raise RuntimeError(
+                f"连续 {consecutive_failures} 次执行失败，疑似外部服务不可用，"
+                f"已提前中止（已完成 {len(collected)} 次运行，本轮结果未落盘）"
+            )
+        recent_failed = sum(recent_failures)
+        if len(recent_failures) == FAILURE_WINDOW and (
+            recent_failed >= FAILURE_WINDOW_LIMIT
+        ):
+            raise RuntimeError(
+                f"最近 {FAILURE_WINDOW} 次运行中有 {recent_failed} 次执行失败"
+                f"（阈值 {FAILURE_WINDOW_LIMIT}），疑似外部服务持续不稳，"
+                f"已提前中止（已完成 {len(collected)} 次运行，本轮结果未落盘）"
+            )
 
     report = RunReport(
         name=name,
