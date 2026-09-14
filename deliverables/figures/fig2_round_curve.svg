@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="420" viewBox="0 0 880 420" font-family="Segoe UI, PingFang SC, sans-serif">
+<rect width="880" height="420" fill="#ffffff"/>
+<text x="28.0" y="38.0" font-size="19" fill="#24292f" text-anchor="start" font-weight="bold">Debate 轮数曲线：G3 的成本是常数，Debate 的是线性的</text>
+<text x="28.0" y="60.0" font-size="12" fill="#8b949e" text-anchor="start" font-weight="normal">数据源 results/real_5seeds_explore.json(1轮) · real_rounds2_explore.json · real_rounds3_explore.json</text>
+<line x1="90" y1="340" x2="790" y2="340" stroke="#8b949e" stroke-width="1"/>
+<line x1="90" y1="80" x2="90" y2="340" stroke="#8b949e" stroke-width="1"/>
+<text x="90.0" y="362.0" font-size="13" fill="#24292f" text-anchor="middle" font-weight="normal">1 轮</text>
+<text x="90.0" y="209.4" font-size="12" fill="#d29922" text-anchor="middle" font-weight="bold">1,413</text>
+<text x="90.0" y="313.7" font-size="12" fill="#1f6feb" text-anchor="middle" font-weight="bold">170</text>
+<text x="440.0" y="362.0" font-size="13" fill="#24292f" text-anchor="middle" font-weight="normal">2 轮</text>
+<text x="440.0" y="139.1" font-size="12" fill="#d29922" text-anchor="middle" font-weight="bold">2,251</text>
+<text x="440.0" y="313.4" font-size="12" fill="#1f6feb" text-anchor="middle" font-weight="bold">174</text>
+<text x="790.0" y="362.0" font-size="13" fill="#24292f" text-anchor="middle" font-weight="normal">3 轮</text>
+<text x="790.0" y="68.0" font-size="12" fill="#d29922" text-anchor="middle" font-weight="bold">3,098</text>
+<text x="790.0" y="313.5" font-size="12" fill="#1f6feb" text-anchor="middle" font-weight="bold">173</text>
+<polyline points="90.0,221.4 440.0,151.1 790.0,80.0" fill="none" stroke="#d29922" stroke-width="3"/>
+<circle cx="90.0" cy="221.4" r="5" fill="#d29922"/>
+<circle cx="440.0" cy="151.1" r="5" fill="#d29922"/>
+<circle cx="790.0" cy="80.0" r="5" fill="#d29922"/>
+<polyline points="90.0,325.7 440.0,325.4 790.0,325.5" fill="none" stroke="#1f6feb" stroke-width="3"/>
+<circle cx="90.0" cy="325.7" r="5" fill="#1f6feb"/>
+<circle cx="440.0" cy="325.4" r="5" fill="#1f6feb"/>
+<circle cx="790.0" cy="325.5" r="5" fill="#1f6feb"/>
+<text x="782.0" y="307.3" font-size="13" fill="#d29922" text-anchor="end" font-weight="bold">G2 Debate</text>
+<text x="782.0" y="310.7" font-size="13" fill="#1f6feb" text-anchor="end" font-weight="bold">G3 OH-CoBid</text>
+<text x="78.0" y="86.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="normal">3,098</text>
+<text x="78.0" y="340.0" font-size="11" fill="#8b949e" text-anchor="end" font-weight="normal">0</text>
+<text x="28.0" y="398.0" font-size="13" fill="#1f6feb" text-anchor="start" font-weight="bold">G3 恒定在约 170 tokens，与 Debate 轮数无关；Debate 随轮数线性增长。</text>
+</svg>

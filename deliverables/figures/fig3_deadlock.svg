@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" font-family="Segoe UI, PingFang SC, sans-serif">
+<rect width="900" height="360" fill="#ffffff"/>
+<text x="28.0" y="38.0" font-size="19" fill="#24292f" text-anchor="start" font-weight="bold">冷启动死锁：修复前后的 Agent 选中分布</text>
+<text x="28.0" y="60.0" font-size="12" fill="#8b949e" text-anchor="start" font-weight="normal">数据源 results/real_hetero.json（修复前） · real_hetero_explore.json（修复后）</text>
+<text x="40.0" y="100.0" font-size="14" fill="#cf222e" text-anchor="start" font-weight="bold">修复前：60/60 次全选 agent_A</text>
+<text x="40.0" y="136.0" font-size="12" fill="#24292f" text-anchor="start" font-weight="normal">agent_A</text>
+<rect x="110.0" y="118.0" width="340.0" height="22.0" fill="#8b949e" rx="2"/>
+<text x="458.0" y="134.0" font-size="12" fill="#24292f" text-anchor="start" font-weight="normal">60</text>
+<text x="40.0" y="170.0" font-size="12" fill="#24292f" text-anchor="start" font-weight="normal">agent_B</text>
+<rect x="110.0" y="152.0" width="0.5" height="22.0" fill="#1a7f37" rx="2"/>
+<text x="118.5" y="168.0" font-size="12" fill="#24292f" text-anchor="start" font-weight="normal">0</text>
+<text x="40.0" y="204.0" font-size="12" fill="#24292f" text-anchor="start" font-weight="normal">agent_C</text>
+<rect x="110.0" y="186.0" width="0.5" height="22.0" fill="#1f6feb" rx="2"/>
+<text x="118.5" y="202.0" font-size="12" fill="#24292f" text-anchor="start" font-weight="normal">0</text>
+<text x="470.0" y="100.0" font-size="14" fill="#1a7f37" text-anchor="start" font-weight="bold">修复后：三个 Agent 都参与</text>
+<text x="470.0" y="136.0" font-size="12" fill="#24292f" text-anchor="start" font-weight="normal">agent_A</text>
+<rect x="540.0" y="118.0" width="243.7" height="22.0" fill="#8b949e" rx="2"/>
+<text x="791.7" y="134.0" font-size="12" fill="#24292f" text-anchor="start" font-weight="normal">43</text>
+<text x="470.0" y="170.0" font-size="12" fill="#24292f" text-anchor="start" font-weight="normal">agent_B</text>
+<rect x="540.0" y="152.0" width="90.7" height="22.0" fill="#1a7f37" rx="2"/>
+<text x="638.7" y="168.0" font-size="12" fill="#24292f" text-anchor="start" font-weight="normal">16</text>
+<text x="470.0" y="204.0" font-size="12" fill="#24292f" text-anchor="start" font-weight="normal">agent_C</text>
+<rect x="540.0" y="186.0" width="5.7" height="22.0" fill="#1f6feb" rx="2"/>
+<text x="553.7" y="202.0" font-size="12" fill="#24292f" text-anchor="start" font-weight="normal">1</text>
+<text x="40.0" y="300.0" font-size="13" fill="#24292f" text-anchor="start" font-weight="bold">修复：--explore-cold-start 让探索配额覆盖所有 cold start 的 Agent</text>
+<text x="40.0" y="322.0" font-size="13" fill="#1f6feb" text-anchor="start" font-weight="normal">成功率随之由 0.933 提升到 1.000（追平 Debate）</text>
+</svg>

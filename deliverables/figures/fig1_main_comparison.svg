@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430" font-family="Segoe UI, PingFang SC, sans-serif">
+<rect width="900" height="430" fill="#ffffff"/>
+<text x="28.0" y="38.0" font-size="20" fill="#24292f" text-anchor="start" font-weight="bold">主实验：任务质量与推理成本</text>
+<text x="28.0" y="60.0" font-size="12" fill="#8b949e" text-anchor="start" font-weight="normal">30 tasks × 5 seeds × 6 方法 = 900 runs　|　数据源 results/real_5seeds_explore.json</text>
+<text x="236.0" y="98.4" font-size="13" fill="#24292f" text-anchor="end" font-weight="normal">G0 单 Agent</text>
+<rect x="250.0" y="78.0" width="40.2" height="30.0" fill="#8b949e" rx="2"/>
+<text x="298.2" y="98.4" font-size="12" fill="#24292f" text-anchor="start" font-weight="normal">129 tok</text>
+<text x="876.0" y="98.4" font-size="13" fill="#24292f" text-anchor="end" font-weight="bold">0.933</text>
+<text x="236.0" y="140.4" font-size="13" fill="#24292f" text-anchor="end" font-weight="normal">G1 独立多 Agent</text>
+<rect x="250.0" y="120.0" width="162.7" height="30.0" fill="#8b949e" rx="2"/>
+<text x="420.7" y="140.4" font-size="12" fill="#24292f" text-anchor="start" font-weight="normal">523 tok</text>
+<text x="876.0" y="140.4" font-size="13" fill="#24292f" text-anchor="end" font-weight="bold">0.927</text>
+<text x="236.0" y="182.4" font-size="13" fill="#24292f" text-anchor="end" font-weight="normal">G2 Debate(1轮)</text>
+<rect x="250.0" y="162.0" width="440.0" height="30.0" fill="#d29922" rx="2"/>
+<text x="698.0" y="182.4" font-size="12" fill="#24292f" text-anchor="start" font-weight="normal">1,413 tok</text>
+<text x="876.0" y="182.4" font-size="13" fill="#1a7f37" text-anchor="end" font-weight="bold">1.000</text>
+<text x="236.0" y="224.4" font-size="13" fill="#24292f" text-anchor="end" font-weight="normal">G3 OH-CoBid</text>
+<rect x="250.0" y="204.0" width="52.9" height="30.0" fill="#1f6feb" rx="2"/>
+<text x="310.9" y="224.4" font-size="12" fill="#24292f" text-anchor="start" font-weight="normal">170 tok</text>
+<text x="876.0" y="224.4" font-size="13" fill="#1a7f37" text-anchor="end" font-weight="bold">1.000</text>
+<text x="236.0" y="266.4" font-size="13" fill="#24292f" text-anchor="end" font-weight="normal">G3 −Calibration</text>
+<rect x="250.0" y="246.0" width="40.5" height="30.0" fill="#8b949e" rx="2"/>
+<text x="298.5" y="266.4" font-size="12" fill="#24292f" text-anchor="start" font-weight="normal">130 tok</text>
+<text x="876.0" y="266.4" font-size="13" fill="#24292f" text-anchor="end" font-weight="bold">0.933</text>
+<text x="236.0" y="308.4" font-size="13" fill="#24292f" text-anchor="end" font-weight="normal">G3 −Cross-check</text>
+<rect x="250.0" y="288.0" width="52.7" height="30.0" fill="#8b949e" rx="2"/>
+<text x="310.7" y="308.4" font-size="12" fill="#24292f" text-anchor="start" font-weight="normal">169 tok</text>
+<text x="876.0" y="308.4" font-size="13" fill="#1a7f37" text-anchor="end" font-weight="bold">1.000</text>
+<text x="876.0" y="68.0" font-size="12" fill="#8b949e" text-anchor="end" font-weight="normal">成功率</text>
+<text x="250.0" y="344.0" font-size="13" fill="#1f6feb" text-anchor="start" font-weight="bold">G3 用 1 次 LLM 调用达到与 Debate 相同的成功率，成本约为其 1/8。</text>
+</svg>
