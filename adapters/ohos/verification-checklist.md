@@ -152,3 +152,63 @@ PYTHONPATH=src python -m ohcobid.experiments --real --seeds 0 --limit 6 --name o
 | 断包恢复 | 9 项测试 |
 
 **未验证的**：ArkTS 能否编译、DSoftBus 能否发现/绑定/传输——**即 L2/L3/L4 全部**。
+
+---
+
+## 七、QEMU 路径（**已确认可行，优先级高于等真机**）
+
+> ⚠️ **本节修正了先前的一个错误判断。** 我曾认为"模拟器触发不了软总线、必须真机"——
+> 更准确的说法是：**DevEco 应用模拟器**确实不行，但
+> **openEuler Embedded + QEMU 这条路官方已实测跑通设备发现**。两者是不同的东西。
+
+### 依据
+
+openEuler Embedded SIG 的 DSoftBus 文档给出了完整的 QEMU 部署示例与实测结果：
+**两个 QEMU 实例成功互相发现**，各自输出了对端的 `networkId` / `deviceName` /
+`deviceTypeId`。
+
+根本原因：**DSoftBus 的 CoAP 发现既可跑 WLAN，也可直接跑以太网**，
+而以太网正是 QEMU 能完整模拟的（`virtio-net`）。openEuler Embedded 甚至
+南向优先支持标准以太网通信。
+
+### 环境区分（最容易混淆的一点）
+
+| 环境 | 能否触发软总线发现 |
+|---|---|
+| DevEco Studio 应用模拟器（HarmonyOS 应用层） | ❌ 不能 |
+| **OpenHarmony / openEuler Embedded + QEMU** | ✅ **能**（官方实测） |
+
+### 步骤摘要
+
+```bash
+# 宿主机建网桥
+sudo ip link add br0 type bridge && sudo ip link set br0 up
+
+# 两个 QEMU 实例，各挂 virtio-net 并桥接到 br0（MAC 必须不同）
+qemu-system-aarch64 -M virt-4.0 -m 1G -cpu cortex-a57 -nographic \
+  -kernel zImage -initrd <cpio.gz> \
+  -device virtio-net-device,netdev=tap0,mac=52:54:00:12:34:56 \
+  -netdev bridge,id=tap0
+```
+
+1. 两实例配 IP（如 `192.168.10.2` / `.3`）并互相 ping 通
+2. 两端启动软总线服务端：`softbus_server_main > log.file &`
+3. 两端跑客户端程序，调用 `GetAllNodeDeviceInfo()` 取组网内设备信息
+
+### 已知限制（决定能演示到什么程度）
+
+| 限制 | 对本项目的影响 |
+|---|---|
+| 只支持局域网 **CoAP** 发现（Wi-Fi / BLE 留待后续版本） | **不构成影响**——命题本就要求同一局域网 |
+| 官方模板只支持**双节点 client-server** | **主要约束**：三 Agent 的完整 G3 可能需多实例，或先做双节点演示 |
+| 无射频硬件 | 蓝牙 / Wi-Fi P2P 路径不可用，本项目也用不到 |
+
+### 对项目的意义
+
+**这可能是把 OpenHarmony 从"设计完成"推进到"有跨设备实证"的关键路径。**
+它把 L3 / L4 从"等设备条件"变成"可尝试"。
+
+**建议优先级：高于继续打磨其他材料。**
+
+**但仍保留止损线**：若 48 小时内卡在「镜像构建」或「软总线服务起不来」，
+就退回当前的诚实定位（设计完成 + 桥接层已验证 + 清单就绪），不要无限投入。
