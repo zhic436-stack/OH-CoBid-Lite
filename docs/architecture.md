@@ -110,8 +110,9 @@ results/<name>.json + logs/<name>.{log,jsonl}
 - 指标采集、trace 日志、30-task E2E runner
 - **真实 LLM 接入**（OpenAI 兼容接口；DeepSeek / 智谱 / 中转站均已实测）
 - **多 seed 与统计检验**（task 层聚合 + 配对 bootstrap + Bonferroni 校正）
-- 实验健壮性：限流退避、进程级请求节流、连续失败**提前止损**、jsonl **断点恢复**
-- **226 项离线测试**
+- 实验健壮性：限流退避、进程级请求节流、**连续失败 + 滚动窗口失败率双闸**提前止损、
+  jsonl **断点恢复**
+- **247 项离线测试**
 
 **尚未实现 / 已知边界**：
 
@@ -120,9 +121,10 @@ results/<name>.json + logs/<name>.{log,jsonl}
   当前多节点仍由 loopback 模拟。详见 [`../adapters/ohos/README.md`](../adapters/ohos/README.md)；
 - **样本量**：主实验 N = 30 个任务，检出小效应时功效不足。因此我们**只报告显著项**，
   不把"不显著"解释为"没有差异"；
-- **Agent 同质性**：主实验三个 Agent 用同一模型；异质性结论来自另一组实验
-  （智谱三档模型），两组互为补充。
+- **Agent 同质性**：主实验三个 Agent 用同一模型；另有异质性对照
+  （`deepseek-chat` × 2 + `deepseek-reasoner`，30 tasks × 2 seeds），两组互为补充。
 
 **关于结论的边界**：实验结果见 [`experiment_spec.md`](experiment_spec.md) 第八节，
-其中包含对 **H2 不成立**、**AI 成本优势的前提**、**质量差异不显著** 等
+其中包含对 **H2 不成立**、**AI 成本优势的前提**、以及
+**一个我们自己造出来又修掉的死锁**（见 [`protocol.md`](protocol.md) 第十节）等
 **对自身不利**的如实报告。
