@@ -38,9 +38,9 @@ function Assert-File([string]$Path, [string]$Label) {
     }
 }
 
-function Get-FileSha256([string]$Path) {
-    return (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant()
-}
+# SHA256 with certutil/python fallbacks: Get-FileHash is not guaranteed to exist
+# in this pwsh host, and its absence used to abort the launch before QEMU started.
+. (Join-Path $PSScriptRoot 'hash_util.ps1')
 
 function Test-RecordedProcess([object]$ProcessInfo) {
     $process = Get-Process -Id ([int]$ProcessInfo.pid) -ErrorAction SilentlyContinue

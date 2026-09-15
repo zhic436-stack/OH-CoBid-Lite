@@ -1,0 +1,20 @@
+﻿START 2026-09-16T00:41:31.7374594+08:00
+STAGE pair
+pair-pids 2
+STAGE provision
+prov12346 LOGIN_OK=True
+prov12346 ROOT_OK=True
+prov12346 IP_OK=True
+prov12346 SN_OK=True
+prov12347 LOGIN_OK=True
+prov12347 ROOT_OK=True
+prov12347 IP_OK=True
+prov12347 SN_OK=True
+STAGE deploy
+so12346 Match          : True
+probe12346 Match          : True
+so12347 Match          : True
+probe12347 Match          : True
+STAGE shim-restart
+STAGE rounds
+STAGE done

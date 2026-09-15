@@ -36,7 +36,8 @@ $finalCommand = @(
 ) -join '; '
 $output = & $serialScript -Port $Port -Command $finalCommand `
     -CommandDelayMs 1500 -ReadTimeoutSec 8 -OutputFile $OutputFile
-$expected = (Get-FileHash -Algorithm SHA256 -LiteralPath $Binary).Hash.ToLowerInvariant()
+. (Join-Path $PSScriptRoot 'hash_util.ps1')
+$expected = Get-FileSha256 -Path $Binary
 $actual = ([regex]::Match($output, "(?m)^([0-9a-f]{64})\s+$([regex]::Escape($remoteBin))\s*$")).Groups[1].Value
 [pscustomobject]@{
     Port = $Port
