@@ -1,0 +1,16 @@
+﻿grep eth0 /proc/net/dev; grep Udp: /proc/net/snmp
+  eth0:   19931      81    0    0    0     0          0         0    16961      88    0    0    0     0       0          0
+Udp: InDatagrams NoPorts InErrors OutDatagrams RcvbufErrors SndbufErrors InCsumErrors IgnoredMulti
+Udp: 73 1 0 121 0 0 0 11
+[32mqemu-aarch64 ~[m # [Kecho ---REWRITES---
+---REWRITES---
+[32mqemu-aarch64 ~[m # [Kgrep -c "rewrite" /tmp/softbus_server.log; grep "rewrite" /tmp/ssoftbus_server.log | head -3
+24
+[fixbind] connect-rewrite fd=18 inet 192.168.10.255:5684
+[fixbind] connect-rewrite fd=18 inet 192.168.10.255:5684
+[fixbind] connect-rewrite fd=18 inet 192.168.10.255:5684
+[32mqemu-aarch64 ~[m # [Kecho ---PROBE---
+---PROBE---
+[32mqemu-aarch64 ~[m # [Kgrep -E "DEVICE_FOUND|DEVICE_ADDR|RESULT" /tmp/disco10.log
+RESULT found=0 joined=0 join_result=-1 session=-1 sent=0 received=0
+[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE

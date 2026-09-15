@@ -1,0 +1,8 @@
+﻿killall softbus_server_main; sleep 2; LD_PRELOAD=/root/fixbind.sso softbus_server_main > /tmp/softbus_server.log 2>&1 &
+[1]+  Terminated              softbus_server_main > /tmp/softbus_server.log 2>&1
+[1] 1145
+[32mqemu-aarch64 ~[m # [Ksleep 5; ps | grep softbus_server
+grep fixbind /tmp/softbus_server.log | head -6
+ 1145 ?        00:00:00 softbus_server_
+[32mqemu-aarch64 ~[m # [Kgrep fixbind /tmp/softbus_server.log | head -6
+[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE

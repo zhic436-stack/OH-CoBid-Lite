@@ -246,3 +246,67 @@ OutDatagrams 不再增长（37 → 37），而 `Udp: SndbufErrors` 从 11 涨到
 
 这一项**不影响**已经通过的 L3（设备信任 + 定向会话 + 定向消息），因为那条路径走 TCP；
 它只影响 CoAP 服务发现，也就是 Python 侧 discover() 的设备列表。
+
+## 八、CoAP 发现的真实根因与垫片修复（2026-09-15 深夜）
+
+第七节的推断（socket 绑到 loopback）**方向对、机制错**。用 LD_PRELOAD 追踪垫片
+把 softbus_server 进程内所有 bind / setsockopt / connect / sendto 打出来后，真正的原因是一行：
+
+```text
+[fixbind] bind       fd=19 inet 192.168.10.3:5684      ← 客户端端点绑对了
+[fixbind] setsockopt fd=19 SO_BINDTODEVICE=eth0        ← 设备也绑对了
+[fixbind] connect    fd=19 inet 0.0.0.0:5684           ← 但目的地是 0.0.0.0
+```
+
+**发现请求被 connect 到 `0.0.0.0:5684`。** 目的地址 0.0.0.0 在 Linux 上表示“本机”，
+内核只能把它送去 loopback，所以这些报文永远出不了 eth0。每组发现会重复
+bind → setsockopt → connect → send 十二次，正好等于之前测到的 lo +12。
+
+### 修复：LD_PRELOAD 垫片（`adapters/ohos/fixbind.c`）
+
+拦截 `connect()` / `sendto()`，把 IPv4 目的地址 `0.0.0.0` 改写为子网广播
+（默认 `192.168.10.255`，可用 `FIXBIND_BCAST` 覆盖），并顺手打开 `SO_BROADCAST`。
+每次改写都写一行日志，日志本身就是“垫片确实生效”的证据。
+
+```bash
+LD_PRELOAD=/root/fixbind.so softbus_server_main > /tmp/softbus_server.log 2>&1 &
+```
+
+构建：`adapters/ohos/build_shim_zig.ps1`（Zig，`-shared -fPIC`，产物 `bin/fixbind.so`，5.8 KB）。
+
+### 效果（**部分成功，必须如实标注**）
+
+改写生效后，三件事同时变了：
+
+| 项 | 结果 |
+|---|---|
+| 垫片日志 | `[fixbind] connect-rewrite fd=18 inet 192.168.10.255:5684` 反复出现 |
+| node2 的 eth0 | rx 57 → 81（+24）、tx 58 → 88（+30）：**报文终于上网线** |
+| node2 的 UDP InDatagrams | 0 → **73**：开始真的**收到**对端 CoAP 流量 |
+| 发现结果（其中一次） | node1 打印出完整对端身份：<br>`DEVICE_FOUND networkId=0AA77018…984F deviceName=openEuler deviceTypeId=175 addrs=1`<br>`DEVICE_ADDR index=0 type=3 ip=192.168.10.3 port=33895` |
+
+**但是：三次尝试里只有一次拿到 `DEVICE_FOUND`**（另两次 `found=0`，含一次双端同时发现）。
+所以当前正确的表述是：
+
+> 垫片消除了结构性阻塞（报文不再死在 loopback），并且至少一次完整走通了
+> “广播发现 → 对端应答 → 客户端拿到 networkId/deviceName/deviceTypeId + ETH 地址”。
+> **但发现还不可稳定复现**，不能写成“CoAP 发现已通过”。
+
+### 顺带解决的一个老问题
+
+`DEVICE_ADDR ... port=33895` 正是官方文档里 `connectParams` 需要的那个端口
+（文档示例中的 `addr1:type=3,ip=192.168.10.3,port=44749`）。
+以前 L3 建信任时只能拿监听表里的 `module = 1` 端口去试，属于猜测；
+发现一旦稳定，`connectParams` 就可以由发现结果直接给出，不必再猜。
+
+### 下一步（按优先级）
+
+1. 查清发现的**复现率**：固定等待时长、记录每次 `found` 结果与时间戳，跑 10 轮统计；
+   重点看“应答方是否已经 publish”“发现重试间隔”“请求发出时对端 CoAP server 是否就绪”。
+2. 稳定之后，把 `connectParams` 的来源从“猜端口”改成“取发现结果里的 ETH 地址”。
+3. 再考虑把垫片逻辑固化（或在 openEuler 镜像里打补丁），并写进答辩的“已知问题与绕过方案”。
+
+### 边界
+
+垫片是**绕过**上游 bug 的运行时补丁（`LD_PRELOAD`，不改磁盘上的任何文件），
+不是修复 DSoftBus 本身；一切结论仍然只属于 openEuler Embedded 的 DSoftBus 兼容栈。

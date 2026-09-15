@@ -1,0 +1,12 @@
+﻿grep -E "lo:|eth0:" /proc/net/dev; grep Udp: /proc/net/snmp
+    lo:   14001      48    0    0    0     0          0         0    14001      48    0    0    0     0       0          0
+  eth0:     516       6    0    0    0     0          0         0      906      11    0    0    0     0       0          0
+Udp: InDatagrams NoPorts InErrors OutDatagrams RcvbufErrors SndbufErrors InCsumErrors IgnoredMulti
+Udp: 0 1 0 37 0 0 0 0
+[32mqemu-aarch64 ~[m # [Kecho ---DISCO8---
+---DISCO8---
+[32mqemu-aarch64 ~[m # [Kgrep -E "DEVICE_FOUND|DEVICE_ADDR|DISCOVERY|RESULT" /tmp/disco8..log
+DISCOVERY_OK id=123
+DISCOVERY_REQUEST result=0
+RESULT found=0 joined=0 join_result=-1 session=-1 sent=0 received=0
+[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE

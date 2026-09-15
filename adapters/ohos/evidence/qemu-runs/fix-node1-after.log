@@ -1,0 +1,5 @@
+﻿echo ---NODE1---
+---NODE1---
+[32mqemu-aarch64 ~[m # [Kgrep -E "DEVICE_FOUND|DEVICE_ADDR|RECEIVED|RESULT" /tmp/probe1.llog
+[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
+

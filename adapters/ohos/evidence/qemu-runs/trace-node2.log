@@ -1,0 +1,56 @@
+﻿grep fixbind /tmp/softbus_server.log | head -40
+InitIpcCallBackList: in[fixbind] bind fd=15 inet 192.168.10.3:0
+[fixbind] bind fd=16 inet 192.168.10.3:0
+[fixbind] bind fd=17 inet 192.168.10.3:0
+[fixbind] bind fd=18 inet 0.0.0.0:5684
+[fixbind] setsockopt fd=18 SO_BINDTODEVICE=eth0
+[fixbind] bind fd=19 inet 192.168.10.3:5684
+[fixbind] setsockopt fd=19 SO_BINDTODEVICE=eth0
+[fixbind] connect fd=19 inet 0.0.0.0:5684
+[[fixbind] bind fd=19 inet 192.168.10.3:5684
+[fixbind] setsockopt fd=19 SO_BINDTODEVICE=eth0
+[fixbind] connect fd=19 inet 0.0.0.0:5684
+[fixbind] bind fd=19 inet 192.168.10.3:5684
+[fixbind] setsockopt fd=19 SO_BINDTODEVICE=eth0
+[fixbind] connect fd=19 inet 0.0.0.0:5684
+[fixbind] bind fd=19 inet 192.168.10.3:5684
+[fixbind] setsockopt fd=19 SO_BINDTODEVICE=eth0
+[fixbind] connect fd=19 inet 0.0.0.0:5684
+[fixbind] bind fd=19 inet 192.168.10.3:5684
+[fixbind] setsockopt fd=19 SO_BINDTODEVICE=eth0
+[fixbind] connect fd=19 inet 0.0.0.0:5684
+[fixbind] bind fd=19 inet 192.168.10.3:5684
+[fixbind] setsockopt fd=19 SO_BINDTODEVICE=eth0
+[fixbind] connect fd=19 inet 0.0.0.0:5684
+[fixbind] bind fd=19 inet 192.168.10.3:5684
+[fixbind] setsockopt fd=19 SO_BINDTODEVICE=eth0
+[fixbind] connect fd=19 inet 0.0.0.0:5684
+[fixbind] bind fd=19 inet 192.168.10.3:5684
+[fixbind] setsockopt fd=19 SO_BINDTODEVICE=eth0
+[fixbind] connect fd=19 inet 0.0.0.0:5684
+[fixbind] bind fd=19 inet 192.168.10.3:5684
+[fixbind] setsockopt fd=19 SO_BINDTODEVICE=eth0
+[fixbind] connect fd=19 inet 0.0.0.0:5684
+[fixbind] bind fd=19 inet 192.168.10.3:5684
+[fixbind] setsockopt fd=19 SO_BINDTODEVICE=eth0
+[fixbind] connect fd=19 inet 0.0.0.0:5684
+[fixbind] bind fd=19 inet 192.168.10.3:5684
+[fixbind] setsockopt fd=19 SO_BINDTODEVICE=eth0
+[fixbind] connect fd=19 inet 0.0.0.0:5684
+[fixbind] bind fd=19 inet 192.168.10.3:5684
+[fixbind] setsockopt fd=19 SO_BINDTODEVICE=eth0
+[32mqemu-aarch64 ~[m # [Kecho ---COUNT---
+---COUNT---
+[32mqemu-aarch64 ~[m # [Kgrep -c fixbind /tmp/softbus_server.log
+77
+[32mqemu-aarch64 ~[m # [Kecho ---COUNTERS---
+---COUNTERS---
+[32mqemu-aarch64 ~[m # [Kgrep eth0 /proc/net/dev; grep Udp: /proc/net/snmp
+  eth0:     516       6    0    0    0     0          0         0      906      11    0    0    0     0       0          0
+Udp: InDatagrams NoPorts InErrors OutDatagrams RcvbufErrors SndbufErrors InCsumErrors IgnoredMulti
+Udp: 0 1 0 61 0 0 0 0
+[32mqemu-aarch64 ~[m # [Kecho ---RESULT---
+---RESULT---
+[32mqemu-aarch64 ~[m # [Kgrep -E "DEVICE_FOUND|RESULT" /tmp/disco9.log
+RESULT found=0 joined=0 join_result=-1 session=-1 sent=0 received=0
+[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE

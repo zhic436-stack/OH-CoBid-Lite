@@ -106,10 +106,15 @@ session server，这才是 `SESSION_OPENED result=-1` 的直接原因。
 
 ## 四、下一步（按优先级）
 
-1. **CoAP 发现（`found=0`）**——**根因已定位**：DSoftBus 的 CoAP socket 被绑到了 loopback 网卡，
-   发现报文全部走 lo（lo 收发各 +12、eth0 tx 为 0）；关掉 lo 会让发送直接失败（SndbufErrors +13），
-   反证了绑定。建议修法是 **LD_PRELOAD 垫片**把 SO_BINDTODEVICE 的 "lo" 改写成 "eth0"
-   （不要重编 DSoftBus，也不要关 lo）。详见
+1. **CoAP 发现（`found=0`）**——**根因已定位且已有绕过方案，但还不稳定**。
+   真因不是网卡绑定（第七节那个推断被自己推翻），而是发现请求被 `connect()` 到
+   **`0.0.0.0:5684`**——目的地址 0.0.0.0 在内核里等于“本机”，只能走 loopback，
+   所以报文永远出不了 eth0。
+   绕过方案：`adapters/ohos/fixbind.c`（LD_PRELOAD 垫片）把目的地址 0.0.0.0 改写为子网广播，
+   用 `LD_PRELOAD=/root/fixbind.so softbus_server_main ...` 启动。效果：垫片日志出现改写、
+   eth0 开始收发（+24/+30）、UDP InDatagrams 0 → 73，并**有一次**拿到完整 `DEVICE_FOUND`
+   （networkId/deviceName/deviceTypeId + ETH 地址端口）。但 3 次尝试只成功 1 次，
+   **不能写成“发现已通过”**，下一步是查复现率。详见
    [`adapters/ohos/evidence/L3-REPORT.md`](../adapters/ohos/evidence/L3-REPORT.md) 第六节。要点：
    * **已排除 QEMU 网络**：自建探针 `bcast_probe` 证明单播与 `192.168.10.255` 子网广播都能到达对端
      （`255.255.255.255` 在本环境 ENETUNREACH，不要用）。
