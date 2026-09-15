@@ -1,0 +1,20 @@
+﻿grep -in "AuthSession\|auth session" /tmp/softbus_server.log | hhead -12
+[32mqemu-aarch64 ~[m # [Kecho ---
+---
+[32mqemu-aarch64 ~[m # grep -in "192.168.10.2" /tmp/softbus_server.log | head -10
+[32mqemu-aarch64 ~[m # [Kecho ---
+---
+[32mqemu-aarch64 ~[m # grep -in "listen\|bind" /tmp/softbus_server.log | head -10
+134:AddListenerIfNotExist: [End]: Service register listener successfully!
+140:AddListenerIfNotExist: [End]: Service register listener successfully!
+160:[TRAN]register net listener ok
+189:[AUTH]auth open base listener
+191:[CONN]StartBaseListener success, fd = 42817, module = 1
+192:[CONN]StartBaseListener success, fd = 37571, module = 5
+193:[CONN]StartBaseListener success, fd = 42441, module = 0
+196:4 nStackXDev: BindToDevice:[213] :device name: lo
+197:4 nStackXDev: BindToDevice:[213] :device name: eth0
+198:4 nStackXDev: BindToDeviceInner:[191] :binding interface eth0 success
+[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
+OHCOBID_CMD_DONE
+[32mqemu-aarch64 ~[m # [K

@@ -1,0 +1,53 @@
+﻿/root/softbus_probe 192.168.10.2 42817; echo PROBE2_EOF
+DIRECT_PEER ip=192.168.10.2 port=42817
+[TRAN]CreateSessionServer: pkgName=ohcobid_probe, sessionName=ohcobid_session
+[LNN]NodeStateCbCount is 10
+[LNN]BusCenterClientInit init OK!
+[DISC]Init success as client side
+[TRAN]init tcp direct channel success.
+[CONN]proxy auth byteSize[39992], messageSize[4096]
+[TRAN]trans udp channel manager init success.
+[TRAN]init trans client success
+[TRAN]ReCreateSessionServerToServer
+[TRAN]ReCreateSessionServerToServer ok
+[COMM]softbus server register service success!
+
+[COMM]softbus sdk frame init success.
+[TRAN]session name [ohcobid_session], pkg name [ohcobid_probe]
+[TRAN]CreateSessionServer ok: ret=0
+SESSION_SERVER result=0
+[COMM]exist same pkg name
+[COMM]Add CheckPkgNameInfo failed.
+[COMM]SoftBusClientStub::OnReceived, code = 265
+[DISC]Sdk OnPublishSuccess, publishId = 123
+PUBLISH_OK id=123
+[DISC]PublishService send request ret = 0!
+PUBLISH_REQUEST result=0
+[COMM]exist same pkg name
+[COMM]Add CheckPkgNameInfo failed.
+[COMM]SoftBusClientStub::OnReceived, code = 262
+[DISC]Sdk OnDiscoverySuccess, subscribeId = 123
+DISCOVERY_OK id=123
+DISCOVERY_REQUEST result=0
+[COMM]exist same pkg name
+[COMM]Add CheckPkgNameInfo failed.
+JOIN_REQUEST ip=192.168.10.2 networkId= result=0
+[COMM]SoftBusClientStub::OnReceived, code = 267
+JOIN_DONE networkId=1ae099572fd1c4c0d8995ae6f73d7c628c51543692d2b3e2258b7e1ba34af07c result=0
+[TRAN]OpenSession: mySessionName=ohcobid_session, peerSessionName=ohcobid_session
+[TRAN]OpenSession ok: sessionId=1, channelId=0, channelType = 0
+OPEN_SESSION id=1 peer=1ae099572fd1c4c0d8995ae6f73d7c628c51543692d2b3e2258b7e1ba34af07c
+[COMM]SoftBusClientStub::OnReceived, code = 257
+[TRAN][client] TransOnChannelOpenFailed: channelId=0, channelType=0
+[TRAN]TransOnSessionOpenFailed: channelId=0, channelType=0
+SESSION_OPENED id=1 result=-1
+[TRAN]TransOnSessionOpenFailed ok
+RESULT found=0 joined=1 join_result=0 session=-1 sent=0 received=0
+[DISC]StopDiscovery send request ret = 0!
+[DISC]UnPublishService send request ret = 0!
+[TRAN]RemoveSessionServer: pkgName=ohcobid_probe, sessionName=ohcobid_session
+[TRAN]destroy session server [ohcobid_session]
+[TRAN]RemoveSessionServer ok: ret=0
+[IPC LOG ../../depend/ipc/ipc_object_stub.cpp:60]WAITING FOR PREVIOUS IPC
+PROBE2_EOF
+[32mqemu-aarch64 ~[m # [K

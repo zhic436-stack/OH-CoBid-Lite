@@ -1,0 +1,3 @@
+﻿base64 -d /tmp/bcast_probe.b64 > /tmp/bcast_probe; cp /tmp/bcastt_probe /root/bcast_probe; chmod +x /root/bcast_probe; mkdir -p /lib; ln -sf /libb64/ld-linux-aarch64.so.1 /lib/ld-linux-aarch64.so.1; sha256sum /root/bcast_probee
+ab48c47c50e67a10826b673a34151767cfb6858fa7ac1c35106fee75e9c76a5d  /root/bcast_probe
+[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE

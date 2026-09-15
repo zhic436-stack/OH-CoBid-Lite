@@ -1,0 +1,42 @@
+
+[32mqemu-aarch64 ~[m # stty -echo; /root/hichain_pair join CE12E0CBD05A5DB37EEB3BD1268888D6FF95829AF745C7A640779F8B2AD4DD70F 192.168.10.2 5684; stty echo; echo OHCOBID__RUN_DONE
+InitProxyAdapt: init callback stub object success
+GetGmInstance: Enter InitIpcMethods...
+InitIpcGmMethods: starting ...
+InitIpcGmMethods: process done
+GetGmInstance: InitIpcMethods done
+IpcGmRegCallback: starting ...
+IsServiceRunning: service activity check
+EncodeCallRequest: type 1, paramSz 13
+EncodeCallRequest: type 2, paramSz 40
+DoBinderCall: proc method 1
+FinalCallRequest: method id 1, param num 2, data length 72
+FinalCallRequest: type 31, cbStub true
+DoCallRequest: ProxyDevAuth, SendRequest...
+DoCallRequest: SendRequest done, ret 0
+AddIpcCliCallbackCtx: starting ...
+AddIpcCliCallbackCtx: success, appid: ohcobid_pair
+IpcGmRegCallback: process done, ret 0
+AUTH_INIT_OK udid=4E07408562BEDB8B60CE05C1DECFE3AD16B72230967DE01F640B7E4729B49FCE
+IpcGmAddMemberToGroup: starting ...
+IsServiceRunning: service activity check
+EncodeCallRequest: type 32, paramSz 4
+EncodeCallRequest: type 4, paramSz 8
+EncodeCallRequest: type 1, paramSz 13
+EncodeCallRequest: type 8, paramSz 291
+DoBinderCall: proc method 7
+FinalCallRequest: method id 7, param num 4, data length 352
+DoCallRequest: ProxyDevAuth, SendRequest...
+DoCallRequest: SendRequest done, ret 0
+DecodeCallReply: decode success, type 23
+GetIpcReplyByType: type 23
+GetIpcReplyByType: process done, type 23, result 0
+IpcGmAddMemberToGroup: process done, ret 8193
+MEMBER_JOIN_REQUEST result=8193
+PAIR_JOIN_RESULT operation=0 result=-1
+[IPC LOG ../../depend/ipc/ipc_object_stub.cpp:60]WAITING FOR PREVIOUS IPC
+[IPC LOG ../../depend/ipc/ipc_object_stub.cpp:60]WAITING FOR PREVIOUS IPC
+OHCOBID_RUN_DONE
+[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
+OHCOBID_CMD_DONE
+[32mqemu-aarch64 ~[m # [K

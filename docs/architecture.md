@@ -112,7 +112,7 @@ results/<name>.json + logs/<name>.{log,jsonl}
 - **多 seed 与统计检验**（task 层聚合 + 配对 bootstrap + Bonferroni 校正）
 - 实验健壮性：限流退避、进程级请求节流、**连续失败 + 滚动窗口失败率双闸**提前止损、
   jsonl **断点恢复**
-- **247 项离线测试**
+- **260 项离线测试**
 
 **尚未实现 / 已知边界**：
 

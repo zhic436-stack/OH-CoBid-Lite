@@ -1,0 +1,8 @@
+﻿grep Udp: /proc/net/snmp; echo ---; grep -E "DISCOVERY|RESULT|DEEVICE" /tmp/disco3.log
+Udp: InDatagrams NoPorts InErrors OutDatagrams RcvbufErrors SndbufErrors InCsumErrors IgnoredMulti
+Udp: 1 1 0 51 0 0 0 1
+---
+DISCOVERY_OK id=123
+DISCOVERY_REQUEST result=0
+RESULT found=0 joined=0 join_result=-1 session=-1 sent=0 received=0
+[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE

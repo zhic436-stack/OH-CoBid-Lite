@@ -2225,3 +2225,392 @@ openEuler Embedded SIG 的 DSoftBus 文档给出了完整 QEMU 部署示例，
 
 止损线保留（48 小时；卡在镜像构建或软总线服务就退回诚实定位），
 但**不再预设它必然失败**——那是上一版的错误。
+
+---
+
+## 2026-09-14 · 第 45 次会话（工具链准备与 258 测试口径收口）
+
+### 一、本轮完成
+
+1. **修正当前状态文档的测试口径**：
+   - `README.md`
+   - `docs/architecture.md`
+   - `deliverables/作品简介.md`
+   - `deliverables/项目文档.md`
+   - `deliverables/视频脚本.md`
+
+   当前真实结果统一为 **258 passed**。`WORKLOG` 历史中的 247/256 保留不改，
+   因为它们记录的是当时状态。
+
+2. **新增 QEMU L3 执行与验收脚手架**：
+   - `adapters/ohos/run_qemu_pair.ps1`
+     - 校验 QEMU、kernel、rootfs 路径
+     - 支持镜像 SHA256 manifest
+     - 两个节点使用独立 TCP 串口和完整日志
+     - 记录 PID / serial port / log path 到 `session.json`
+     - `-DryRun` 可只打印命令，`-Stop` 只停止本会话记录的 PID
+   - `adapters/ohos/send_qemu_serial.ps1`
+     - 等待串口端口、发送初始化命令、保存回显
+   - `adapters/ohos/verify_qemu_l3.py`
+     - 校验两端 `networkId/deviceName/deviceTypeId`
+     - 校验定向发送回执与 payload SHA256
+   - `adapters/ohos/evidence/README.md`
+     - 明确 L3 证据目录和通过标准
+   - `adapters/ohos/qemu_image_manifest.example.json`
+     - 要求官方镜像来源与哈希可追溯
+   - `tools/check_submission.py`
+     - 检查必交文档、图表、视频/PPT 材料、疑似敏感文件与 L3 声明边界
+     - 媒体检查改为只确认最新稿，并报告被替代稿数量，防止误提交旧版 PPT
+   - `deliverables/README.md`
+     - 给提交物建立当前状态表，明确哪些是草稿、哪些仍缺失
+   - `docs/execution_status.md`
+     - 把 QEMU 环境、L3、桥接观测、L4 和提交包分别标注为
+       用户暂停 / 未开始 / 部分完成，并链接到权威证据与下一道门槛
+
+4. **核对 openEuler Embedded 官方 26.03 文档**：
+   - QEMU：`developer_guide/debug/qemu/qemu_start.html`
+   - DSoftBus：`features/distributed/distributed_softbus.html`
+   - 修正旧命令：DSoftBus 3.2 使用 `/system/bin/start_services.sh softbus`，
+     不再使用 `softbus_server_main`
+   - 记录版本风险：官方文档明确 DSoftBus 3.2 支持 5.10 内核、暂不支持 6.6；
+     镜像选择必须同时核对内核版本与 DSoftBus 版本
+
+5. **新增验收器测试**：`tests/test_qemu_l3_evidence.py`
+   - 完整证据通过
+   - 缺少对端身份字段时失败
+
+### 二、验证结果
+
+- `python -m pytest`：**258 passed**
+- `run_qemu_pair.ps1 -DryRun`：通过（未启动 QEMU）
+- PowerShell 语法检查：`run_qemu_pair.ps1`、`send_qemu_serial.ps1`、
+  `run_qemu_l3.ps1` 均通过
+- `verify_qemu_l3.py --help`：通过
+
+### 三、本轮未做（明确边界）
+
+- 未安装 Windows QEMU
+- 未安装 WSL2
+- 未下载 openEuler Embedded 镜像
+- 未执行 L2 / L3 / L4
+
+用户决定：系统安装与 QEMU 环境准备**留到项目真正进入 OpenHarmony 落地阶段再开始**。
+因此当前仍只能声明 **L1 桩验证**；新增脚本是执行工具，不是 L3 成果。
+
+---
+
+## 2026-09-14 · 第 46 次会话（答辩 PPT v6 草稿）
+
+### 一、产出
+
+- `deliverables/OH-CoBid-Lite-答辩草稿-v6.pptx`
+- 共 11 页，包含封面、问题、协商流程、实验设置、主结果、轮数曲线、
+  校准死锁、实验边界、OpenHarmony 接入结构、下一阶段门槛和结论
+- 使用原生可编辑表格与图表，未把数据图截图成不可编辑图片
+- 每页 speaker notes 记录了数据来源
+
+### 二、验证
+
+- Artifact Tool 首方导入：通过
+- 结构完整性：通过，11 页
+- 布局检查：通过，0 findings，0 warnings
+- 字体策略：Microsoft YaHei，185 处文本均符合策略
+- 原生表格：4 个
+- 原生图表：2 个，PowerPoint literal chart 验证通过
+- 人工预览：11 页均已渲染，修复了图表标签缩写、数字换行、页码换行和留白
+- `tools/verify_deck_claims.mjs`：检查必要事实存在，并阻止
+  “L3/L4 已通过”等过度声明；当前 v6 校验通过
+- `tools/run_artifact_checks.ps1`：统一运行提交完整性与 PPT 声明检查，
+  自动选择 `deliverables/` 中最新 PPT
+- `adapters/ohos/run_qemu_l3.ps1`：串起双节点启动、IP/SN 初始化、
+  DSoftBus 服务启动和发现日志抓取；仍等待 QEMU 环境安装后执行
+- `tools/build_submission_manifest.py`：记录当前 PPT、文档、源码提交和 SHA256，
+  输出到忽略提交的 `.codex-build/submission-manifest.json`
+
+### 三、边界
+
+- 这是 **PPT 草稿**，还没有在 Microsoft PowerPoint 中人工打开复验
+- 未生成正式视频，比赛允许“视频或 PPT”，因此当前不再把视频列为硬缺口
+- OpenHarmony 页明确写为 L1 已验证、L2/L3/L4 尚未执行
+
+---
+
+## 2026-09-14 · 第 47 次会话（**纠正执行顺序：PPT 必须后置**）
+
+### 一、纠错
+
+用户明确要求：**PPT 和视频等展示材料必须在项目全部完成后再集中制作。**
+第 46 次会话提前制作 PPT 的顺序是错误的。
+
+### 二、仓库状态纠正
+
+1. `deliverables/OH-CoBid-Lite-答辩草稿-v1..v6.pptx` 全部降级为
+   **内部沙箱草稿**，不计入比赛交付物，不再作为提交候选。
+2. `deliverables/README.md` 将“项目视频或 PPT”改为
+   **Deferred by owner until the project is complete**。
+3. `docs/execution_status.md` 将提交包阶段改为 **DEFERRED**。
+4. `README.md` 删除“PPT 草稿已完成”的完成态表述，恢复为
+   “项目完成后再集中制作 PPT / 视频”。
+5. `check_submission.py` 不再把 `答辩草稿` PPT 计为有效媒体材料。
+6. `run_artifact_checks.ps1` 与 `build_submission_manifest.py`
+   只接受非版本草稿命名的最终媒体文件；当前不会把 v1–v6 当成提交成果。
+7. 实测结果：
+   - `check_submission.py` 正确返回 `submission_ready=False`
+   - `run_artifact_checks.ps1` 正确拒绝启动，并提示
+     “PPT/video work is deferred until the project is complete”
+
+### 三、当前优先级
+
+1. OpenHarmony / openEuler Embedded QEMU 环境
+2. L3 双节点发现与消息回执
+3. L4 最小端到端
+4. 项目完成后，再统一制作 PPT / 视频 / 最终提交材料
+
+---
+
+## 2026-09-14 · 第 48 次会话（QEMU 与官方镜像落地）
+
+### 一、已完成
+
+- Windows QEMU 11.1.0 安装成功，`qemu-system-aarch64.exe` 可执行
+- 官方 openEuler Embedded 22.03 LTS SP4 aarch64 QEMU 镜像已下载
+- `zImage-20240807202916` 与 rootfs 的 SHA256 均与官方校验值一致
+- `D:\oee-img\qemu_image_manifest.json` 已记录来源与哈希
+
+### 二、镜像事实（实测）
+
+| 项 | 结果 |
+|---|---|
+| OS | openEuler Embedded 22.03-LTS-SP4 |
+| 内核目录 | `lib/modules/5.10.0` |
+| DSoftBus | `usr/bin/softbus_server_main`，二进制版本字符串 `3.1` |
+| 3.2 启动脚本 | 不存在 |
+
+因此 QEMU L3 当前按 DSoftBus 3.1 运行：
+`softbus_server_main > /tmp/softbus_server.log 2>&1 &`
+
+### 三、校验注意
+
+`D:\oee-img\zImage` 是旧文件且哈希不匹配官方 SP4，**未覆盖**；
+官方内核另存为 `zImage-20240807202916`，运行脚本应显式传入该文件。
+
+---
+
+## 2026-09-15 · 第 49 次会话（QEMU 双节点运行与 L3 信任阻塞）
+
+### 一、本轮完成
+
+1. **QEMU 运行环境落地**
+   - Windows QEMU 11.1.0 安装在 `C:\Program Files\qemu`
+   - `qemu-system-aarch64.exe` 可运行
+   - 使用 `-M virt`；当前 QEMU 不支持 `virt-4.0`
+   - 未安装 WSL2，优先走 Windows 原生 QEMU
+
+2. **官方镜像启动与校验**
+   - openEuler Embedded 22.03-LTS-SP4 `qemu-aarch64`
+   - 内核 `5.10.0`
+   - DSoftBus `3.1`
+   - 内核 SHA256：
+     `ba606c44c543bdb93dd5654b42af3d26042668943635f36534ed0132aec37d1a`
+   - rootfs SHA256：
+     `194690ee4df41e72d436fcaefaf7cdaddc513da037cb48ff0ff3e8e03ecc5fae`
+   - `D:\oee-img\qemu_image_manifest.json` 已记录来源、版本和哈希
+   - `D:\oee-img\zImage` 是旧文件，未覆盖
+
+3. **QEMU 双节点网络**
+   - `run_qemu_pair.ps1` 使用 `-netdev socket` 启动两个节点
+   - 节点 1：`192.168.10.2/24`
+   - 节点 2：`192.168.10.3/24`
+   - 双向 `ping` 成功，丢包率 0
+   - QEMU `mcast` 在 Windows 上出现 bind 错误，不能作为已通过路径
+
+4. **DSoftBus 3.1 服务**
+   - 两端均执行：
+     `softbus_server_main > /tmp/softbus_server.log 2>&1 &`
+   - 服务可启动
+   - `/system/bin/start_services.sh softbus` 不存在于当前镜像
+   - 注意：服务启动不等于 L3 通过
+
+5. **aarch64 探针交叉编译与部署**
+   - portable Zig：`.codex-build\zig\zig-x86_64-windows-0.16.0\zig.exe`
+   - openEuler sysroot：`.codex-build\oee-toolchain\sysroots\aarch64-openeuler-linux`
+   - 新增并跑通：
+     - `build_probe_zig.ps1`
+     - `build_pair_zig.ps1`
+     - `deploy_qemu_probe.ps1`
+     - `provision_qemu_node.ps1`
+     - `expect_qemu_serial.ps1`
+     - `send_qemu_serial.ps1`
+   - 生成：
+     - `adapters/ohos/bin/softbus_probe`
+     - `adapters/ohos/bin/hichain_pair`
+   - 部署后创建兼容链接：
+     `/lib/ld-linux-aarch64.so.1 -> /lib64/ld-linux-aarch64.so.1`
+
+6. **L3 设备信任阻塞**
+   - 直接调用 `JoinLNN(192.168.10.x, 5684)` 返回 `-8997`
+   - 对应 `SOFTBUS_AUTH_SYNC_DEVID_FAILED`
+   - hichain host 创建 public P2P group 成功
+   - 示例 groupId：
+     `CE12E0CBD05A5DB37EEB3BD126888D6FF95829AF745C7A640779F8B2AD4DD70F`
+   - join 的 `addMemberToGroup` 返回 `8193`
+   - 重要修正：`8193 = 0x2001 = HC_ERR_JSON_FAIL`
+   - 因此优先判断为 join JSON 参数错误，而不是“仅缺回调”
+   - host 没有收到 `PAIR_REQUEST`，join 没有收到有效完成回调
+   - 尝试端口 `5684` 与 `45449`，均未完成 pairing
+   - 客体内观察到 Node 1 TCP `45449/33835/38421`、
+     Node 2 TCP `44363/39987/35833`，UDP `5684` 为 softbus_server
+   - 已浅克隆参考源：
+     `.codex-build\reference\security_device_auth`
+     commit `ec1dc2f37d93f7f332aeeab586e374883e397788`
+   - 本轮未继续分析参考源，交由 dsh 接手
+
+7. **交接材料**
+   - 新增 `docs/handoff_to_dsh.md`
+   - `docs/execution_status.md` 增加交接人和交接文档入口
+   - 明确 PPT/视频继续冻结，项目全部完成前不制作
+
+### 二、本轮未完成
+
+- L3 发现、信任建链、session 和定向消息均未通过
+- L4 未开始
+- QEMU 进程在本轮结束时已全部停止
+- 没有把 QEMU 结果混入现有 900-run 主实验
+
+### 三、当前可信状态
+
+```text
+Python 桥接：L1 通过
+QEMU/openEuler：L2 基础设施通过
+L3：阻塞于设备信任
+L4：未开始
+离线测试：258 passed
+```
+
+---
+
+## 2026-09-15 · 第 50 次会话（L3 设备信任与定向链路打通）
+
+交接人：dsh
+
+### 一、根因：8193 不是"缺回调"，是 JSON 非法
+
+上一轮把 `addMemberToGroup` 的 `8193`（`HC_ERR_JSON_FAIL`）解释为"join JSON 参数不符合服务端预期"，
+方向对，但定位停在"猜端口"。真正原因是 `adapters/ohos/hichain_pair.c` 里
+`connectParams` 作为 JSON **字符串值**嵌入时没有转义内层引号：
+
+```text
+修复前： ...,"connectParams":"{"ETH_IP":"192.168.10.2","ETH_PORT":5684}"}   ← 非法 JSON
+修复后： ...,"connectParams":"{\"ETH_IP\":\"192.168.10.2\",\"ETH_PORT\":42817}"}
+```
+
+服务端 cJSON 解析在建立任何网络连接**之前**失败，所以换端口（5684 / 45449）不可能成功。
+修复方式与官方 openEuler 示例一致——官方示例用 cJSON 的
+`cJSON_AddStringToObject(msg, FIELD_CONNECT_PARAMS, param)`，由库负责转义。
+
+### 二、上游来源（本轮新增的权威依据）
+
+| 内容 | 来源 |
+|---|---|
+| 镜像内 deviceauth 的确切版本 | `yocto-meta-openeuler` SP4 分支 `dsoftbus_1.0.bb`：`security_device_auth-OpenHarmony-v3.1.2-Release` |
+| 可信设备添加的官方流程与示例代码 | `yocto-meta-openeuler` SP4 `docs/source/features/distributed_softbus.rst`「可信设备添加」 |
+| 官方样例客户端 | `gitee.com/liheavy/softbus_client_app` `hichain_sample/hichain_main.c` |
+| 网卡名约束 | 同上文档 FAQ 3：DSoftBus 只认 `eth0` / `wlan0` |
+
+注意：`.codex-build/reference/security_device_auth`（master，2025-09）**不是**镜像里的那份代码，
+其中不存在镜像二进制里的 `HichainServiceInit`、`hichain transmit invalid parameter` 等字符串。
+按它找契约会被带偏。
+
+### 三、本轮完成
+
+1. **设备信任打通**：node1 建 public P2P 群组，node2 用同一 PIN 加入；
+   两端回调均成功，且互相拿到对端 UDID：
+   - node2 看到 `addId=F675676D…13BD`（node1 的 UDID）
+   - node1 看到 `addId=0AA77018…984F`（node2 的 UDID）
+2. **定向链路打通**：`JOIN_DONE result=0`（networkId `1ae09957…f07c`）、
+   两端 `SESSION_OPENED result=0`、`SEND_OK`、
+   `RECEIVED len=17 payload=OHCOBID_L3_PROBE`。
+3. **验收脚本重写**：`verify_qemu_l3.py` 改为按"设备信任 + 定向链路 + CoAP 发现"三段分别判定，
+   并对互认 addId 做交叉校验，避免"两端各做一次本地操作"的假成功。
+   机器可读报告 `evidence/qemu-runs/l3-report.json` → `ok: true`，`discovery.ok: false`。
+4. **证据报告**：`adapters/ohos/evidence/L3-REPORT.md`（含完整复现序列）。
+5. **工具链修复**：
+   - `build_pair_zig.ps1` / `build_probe_zig.ps1`：Zig 警告走 stderr，在
+     `$ErrorActionPreference='Stop'` 下被 PowerShell 判为失败（编译其实成功），改为按退出码判定。
+   - `provision_qemu_node.ps1`：busybox `ps` 截断命令名为 15 字符，`grep softbus_server_main`
+     永远匹配不到，导致 `SOFTBUS_STARTED=False` 误报；改为整体 grep 初始化横幅。
+   - `softbus_probe`：新增 `server` 模式（被动端停留 120s）；新增 `DEVICE_ADDR` 输出；
+     优先选择 ETH 地址。被动端 20s 就退出是上一轮 `SESSION_OPENED result=-1` 的直接原因。
+   - `hichain_pair`：host 等待窗口 60s → 300s；join 前打印 `MEMBER_JOIN_PARAMS` 便于取证。
+
+### 四、本轮未完成
+
+- **CoAP 发现仍未通过**（两端 `found=0`），因此 Python 侧 `discover()` 无法验证。
+  服务端日志确认 `coap discovery init success` / `passive publish` / `active discovery` 都已启动，
+  下一步要确认广播是否真的跨越 QEMU `-netdev socket` 链路。
+- L4 最小端到端未开始。
+- 信任状态不持久（`/data/data` 在 initramfs 内），重启需重跑建群+加入；
+  应把这一步固化进 `run_qemu_l3.ps1`。
+
+### 五、当前可信状态
+
+```text
+Python 桥接：L1 通过
+QEMU/openEuler：L2 通过
+L3 设备信任：通过（双端 result=0，互认 UDID）
+L3 定向链路：通过（JoinLNN / session / 定向消息）
+L3 CoAP 发现：未通过（found=0）
+L4：未开始
+离线测试：260 passed（本轮把 L3 验收脚本的测试从 2 项扩到 4 项）
+```
+
+所有 QEMU 结论仅适用于 openEuler Embedded 的 DSoftBus 兼容栈，**不得写成 OpenHarmony 兼容栈验证（非真机）**。
+
+---
+
+## 2026-09-15 · 第 51 次会话（L3 一条命令复现 + 文档收口 + CoAP 发现缩圈）
+
+交接人：dsh
+
+### 一、本轮完成
+
+1. **L3 变成一条命令**：重写 `adapters/ohos/run_qemu_l3.ps1`，把
+   启动双节点 → 配置 IP/SN/服务 → SHA256 校验部署 → 建群+加入 → 定向链路 →
+   验收 全部串起来。支持 `-DryRun` / `-KeepRunning` / `-SkipProvision` / `-SkipDeploy` / `-Stop`。
+   实测一次通过：`evidence/qemu-runs/run-20260915-124932/l3-report.json` → `ok: true`。
+   这一步同时解决了“信任不持久、每次重启都要手工重跑”的重复劳动。
+2. **文档口径全部同步**（这是本轮的一半工作量）：
+   - `docs/handoff_to_dsh.md`：整体重写为当前状态，含可信级别表、环境事实清单、下一步、禁区、历史附录。
+   - `docs/execution_status.md`：L3 改为“信任+定向链路通过、CoAP 发现未通过”。
+   - `adapters/ohos/README.md`、`verification-checklist.md`：状态表与复现命令更新为实测路径。
+   - `adapters/ohos/evidence/README.md`：验收契约重写（三段判定 + 新 CLI）。
+   - 根 `README.md`、`deliverables/README.md`、`作品简介.md`、`项目文档.md`、`视频脚本.md`、
+     `docs/architecture.md`：测试数 258 → **260**；deliverables 的“诚实声明”改为“L1 + QEMU L2 + L3 信任与定向链路”。
+3. **复盘成文**：新增 `docs/retrospective-l3.md`（第 48–50 次会话复盘），并把其中可执行的规则
+   沉淀进 `AGENTS.md` 的 Project-Specific Rules（错误码按字面走到底、源码当契约前先证同源、
+   先分清产品失败与包装失败、结论绑定证据、边界不许越界、改签名先 grep 调用点）。
+4. **CoAP 发现缩圈**（详见 `evidence/L3-REPORT.md` 第六节）：
+   - 新增 `bcast_probe.c`，证明 **UDP 子网广播能跨过 QEMU `-netdev socket`**（单播也通；
+     `255.255.255.255` 在本环境 ENETUNREACH）。
+   - 用 `/proc/net/snmp` 前后对照：客户端 `StartDiscovery` 的 20 秒窗口内，发送端
+     `OutDatagrams` +12，接收端 `InDatagrams` **纹丝不动**；反方向同样。日志中没有发送侧错误。
+   - 结论：**不是 QEMU 网络问题，是 DSoftBus/nStackX 的 CoAP 路径内部**。
+
+### 二、本轮未完成 / 需要下一轮注意
+
+- `bcast_probe sniff` 模式**不可信**：node1 抓 22 秒只看到 3 个 IP 包、0 个 UDP，
+  而同期对端发了 2 次 ping 和 1 次 UDP 广播。**先做阳性对照再采信它**，否则会得出错误的结论。
+- CoAP 发现仍未通过；建议先用 `/proc/net/dev` 的 eth0 rx/tx 计数复核（比 raw socket 可靠）。
+- L4 未开始。
+
+### 三、当前可信状态
+
+```text
+Python 桥接：L1 通过
+QEMU/openEuler：L2 通过
+L3 设备信任：通过（双端 result=0，互认 UDID）
+L3 定向链路：通过（JoinLNN / session / 定向消息）—— 已可一条命令复现
+L3 CoAP 发现：未通过，已缩圈到 DSoftBus 内部（排除 QEMU 网络）
+L4：未开始
+离线测试：260 passed
+```

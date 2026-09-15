@@ -1,0 +1,11 @@
+﻿/root/softbus_probe > /tmp/disco2.log 2>&1 &
+[2] 1160
+[32mqemu-aarch64 ~[m # [Ksleep 22; grep Udp: /proc/net/snmp; tail -4 /tmp/disco2.log
+[2]+  Done                    /root/softbus_probe > /tmp/disco2.log 2>&1
+Udp: InDatagrams NoPorts InErrors OutDatagrams RcvbufErrors SndbufErrors InCsumErrors IgnoredMulti
+Udp: 1 1 0 39 0 0 0 1
+[TRAN]RemoveSessionServer: pkgName=ohcobid_probe, sessionName=ohcobid_session
+[TRAN]destroy session server [ohcobid_session]
+[TRAN]RemoveSessionServer ok: ret=0
+[IPC LOG ../../depend/ipc/ipc_object_stub.cpp:60]WAITING FOR PREVIOUS IPC
+[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE

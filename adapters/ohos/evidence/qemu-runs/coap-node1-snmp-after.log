@@ -1,0 +1,5 @@
+﻿grep Udp: /proc/net/snmp
+Udp: InDatagrams NoPorts InErrors OutDatagrams RcvbufErrors SndbufErrors InCsumErrors IgnoredMulti
+Udp: 2 1 0 25 0 0 0 0
+[2]+  Done                    /root/bcast_probe listen 37000 30 > /tmp/bcast1.log 2>&1
+[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE

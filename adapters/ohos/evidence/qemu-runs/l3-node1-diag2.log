@@ -1,0 +1,12 @@
+﻿ls -l /tmp/hichain_host.log
+-rw------- 1 root root 2769 Sep 14 18:08 /tmp/hichain_host.log
+[32mqemu-aarch64 ~[m # [Kps | grep hichain
+ 1168 ?        00:00:01 hichain_pair
+[32mqemu-aarch64 ~[m # [Kecho ---USAGE---
+---USAGE---
+[32mqemu-aarch64 ~[m # [K/root/hichain_pair; echo "rc=$?"
+usage: /root/hichain_pair host | join <group-id> <host-ip> <host-port>
+rc=2
+[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
+OHCOBID_CMD_DONE
+[32mqemu-aarch64 ~[m # [K

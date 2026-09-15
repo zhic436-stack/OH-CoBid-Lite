@@ -103,7 +103,27 @@ Python 侧统一走**字节通道**，正是为了不为大小分叉。
 | `OHCOBID_DSOFTBUS_HOST` | 网关地址。**未设置时 `build_gateway_from_env` 返回 `None`**，实验干净地退回离线 loopback |
 | `OHCOBID_DSOFTBUS_PORT` | 网关端口，默认 `9527` |
 
-## 六、当前状态（如实标注）
+## 六、QEMU 双节点 L3 验证入口
+
+| 脚本 | 用途 |
+|---|---|
+| `run_qemu_l3.ps1` | **一条命令跑完 L3**：启动双节点 → 配置 → 部署 → 建群+加入 → 定向链路 → 验收。支持 `-DryRun` / `-KeepRunning` / `-SkipProvision` / `-SkipDeploy` / `-Stop` |
+| `run_qemu_pair.ps1` | 校验镜像、启动两个 QEMU 节点、记录 PID/串口端口/日志路径，可用 `-Stop` 只停止本脚本启动的实例 |
+| `send_qemu_serial.ps1` | 连接一个 QEMU 串口，执行初始化命令并保存完整回显 |
+| `expect_qemu_serial.ps1` | 按"看到什么再发什么"的方式驱动串口，供下面两个脚本使用 |
+| `provision_qemu_node.ps1` | 设置 IP/SN、拉起 `softbus_server_main`，并**校验日志里的初始化横幅**（不再靠被截断的 `ps` 输出） |
+| `deploy_qemu_probe.ps1` | base64 分块把二进制推入客户机，回读 SHA256 校验 |
+| `build_pair_zig.ps1` / `build_probe_zig.ps1` | Zig 交叉编译（后者带 `-Standalone`，用于不需要 DSoftBus 客户端的探针） |
+| `verify_qemu_l3.py` | 三段判定（设备信任 / 定向链路 / CoAP 发现），生成可审计的 `l3-report.json` |
+| `hichain_pair.c` | 非交互版 hichain 建群/加入（`host` / `join`），用于建立设备信任 |
+| `softbus_probe.c` | DSoftBus 探针：`server` 被动模式、以及主动 JoinLNN+OpenSession+SendBytes |
+| `bcast_probe.c` | 网络排查探针：`listen` / `send` / `sniff`，用于判断广播是否跨越 QEMU 链路 |
+
+启动前在 `D:\oee-img` 放置镜像，并可选地按
+`qemu_image_manifest.example.json` 建立 `qemu_image_manifest.json` 记录
+官方来源与 SHA256。脚本不会使用来源不明的镜像替代该步骤。
+
+## 七、当前状态（如实标注）
 
 | 项 | 状态 |
 |---|---|
@@ -112,6 +132,12 @@ Python 侧统一走**字节通道**，正是为了不为大小分叉。
 | 参考实现（假网关） | ✅ `tests/test_dsoftbus_transport.py::FakeGatewayServer` |
 | **ArkTS 侧网关 `DSoftBusGateway.ets`** | ⚠️ **已写出骨架，但未在设备上编译或运行** |
 | 端到端设备验证 | ❌ 未做——缺一台运行 **OpenHarmony 6.0.0.1** 的设备与 DevEco 工程 |
+| **C 侧 QEMU 网关与 L3 证据脚本** | ⚠️ **已实现骨架与验收工具，未在 QEMU 中编译或运行** |
+| **QEMU 双节点运行环境** | ✅ QEMU 11.1.0 + 官方 SP4 镜像；双节点启动、互 ping、DSoftBus 3.1 服务启动 |
+| **QEMU L3 device trust** | ✅ 已通过——hichain P2P 群组加入双端 `result=0`，互认对端 UDID |
+| **QEMU L3 定向链路** | ✅ 已通过——`JoinLNN result=0`、双端 `SESSION_OPENED result=0`、`OHCOBID_L3_PROBE` 完整到达 |
+| **QEMU L3 CoAP 发现** | ❌ 仍未通过（`found=0`），验收脚本单独列项，不并入 L3 结论 |
+| **L3 证据报告** | `evidence/L3-REPORT.md`，机器可读 `evidence/qemu-runs/l3-report.json` |
 
 > **诚实声明**：`DSoftBusGateway.ets` 目前是**依据官方 API 文档写出的骨架**，
 > 没有经过 DevEco 编译，也没有在真机/模拟器上跑过。它可作为实现的起点与规格参照，

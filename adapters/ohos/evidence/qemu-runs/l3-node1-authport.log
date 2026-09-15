@@ -1,0 +1,20 @@
+﻿grep -in "auth" /tmp/softbus_server.log | grep -i port | head -110
+[32mqemu-aarch64 ~[m # [Kecho ---
+---
+[32mqemu-aarch64 ~[m # grep -in "port" /tmp/softbus_server.log | head -15
+16:[TRAN]p2p direct channel not support.
+178:[COMM]p2p link not support
+[32mqemu-aarch64 ~[m # [Kecho ---
+---
+[32mqemu-aarch64 ~[m # grep -in "publish\|coap" /tmp/softbus_server.log | head -8
+143:5 nStackXCoAP: CoapServerInit:[260] :CoapServerInit is called
+144:5 nStackXCoAP: CoapServerInit:[266] :wifi not connected
+146:[DISC]coap discovery init success.
+195:5 nStackXCoAP: CoapServerInit:[260] :CoapServerInit is called
+199:5 nStackXCoAP: CoapInitResources:[965] :CoapInitResources g_wlanOrEthContext update
+204:[DISC]coap start passive publish.
+208:[DISC]coap start active discovery.
+209:3 nStackXCoAP: CoapServiceDiscoverStop:[631] :clear device list backup
+[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
+OHCOBID_CMD_DONE
+[32mqemu-aarch64 ~[m # [K

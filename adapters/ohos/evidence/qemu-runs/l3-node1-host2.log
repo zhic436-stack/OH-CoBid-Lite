@@ -1,0 +1,3 @@
+﻿cat /tmp/hichain_host.log
+echo OHCOBID_CMD_DONE
+

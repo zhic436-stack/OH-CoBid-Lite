@@ -327,6 +327,9 @@ PYTHONPATH=src python -m ohcobid.experiments --real --seeds 0 --llm-bid --name c
 
 ## 十、状态
 
+> 当前阶段、证据等级和下一道硬门槛见
+> [`docs/execution_status.md`](docs/execution_status.md)。
+
 - [x] 仓库骨架
 - [x] Transport 抽象 + loopback 后端（ACK / 超时 / 重试 / 丢包注入 / 广播语义）
 - [x] 协议核心（Bid / Calibration / Allocation / Cross-check / Lock）
@@ -344,6 +347,13 @@ PYTHONPATH=src python -m ohcobid.experiments --real --seeds 0 --llm-bid --name c
 - [x] 实验健壮性（限流退避 + 请求节流 + **连续失败 & 窗口失败率双闸**止损 + jsonl 断点恢复）
 - [x] **发现并修复"冷启动死锁"**（校准与探索配额的门槛组合缺陷，含回归测试）
 - [x] DSoftBus 桥接层（Python 侧 Transport + 桥接协议规格 + 8 项离线测试）
-- [x] **247 项离线测试**全通过（不触网、不依赖外部服务）
+- [x] QEMU 11.1.0、官方 SP4 镜像、双节点启动与互 ping（L2 基础设施）
+- [x] DSoftBus 3.1 服务在两端启动
+- [x] **L3 设备信任**：hichain P2P 群组加入双端 `result=0`，互认对端 UDID
+- [x] **L3 定向链路**：`JoinLNN result=0`、双端 session、定向消息完整到达
+- [ ] **L3 CoAP 发现**（仍为 `found=0`）与 Python 侧 `discover()`
+- [x] **260 项离线测试**全通过（不触网、不依赖外部服务）
+- [ ] **L4 最小端到端**跨设备运行验证
 - [ ] OpenHarmony 设备侧 **ArkTS 网关上设备验证**（需 OpenHarmony 6.0.0.1 设备 + DevEco 工程）
-- [ ] 交付物材料（作品简介 / 项目文档 / 视频）
+- [x] 作品简介与项目文档草稿
+- [ ] 项目完成后再集中制作 PPT / 视频等展示材料

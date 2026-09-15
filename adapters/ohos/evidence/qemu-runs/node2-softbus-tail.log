@@ -1,0 +1,81 @@
+tail -80 /tmp/softbus_server.log
+[COMM]softbus framework init success.
+[COMM]LoopTask[Heartbeat-Looper] running
+[COMM]LoopTask[Heartbeat-Looper] wait msg list empty
+[CONN]ThreadPoolWorker Start
+[DISC]register input bitmap = [64].
+[DISC]register all cap bitmap = [64].
+4 nStackXDFinder: NSTACKX_RegisterCapability:[508] :Register Capability
+[DISC]coap start passive publish.
+[DISC]register input bitmap = [64].
+[DISC]register all cap bitmap = [64].
+4 nStackXDFinder: NSTACKX_SetFilterCapability:[514] :Set Filter Capability
+3 nStackXCoAP: CoapServiceDiscoverStop:[631] :clear device list backup
+4 nStackXCoAP: CoapServiceDiscoverStopInner:[782] :device discover stopped
+2 nStackXDFinder: BackupDeviceDB:[1180] :clear backupDB error
+3 nStackXCoAP: CoapServiceDiscoverInner:[724] :clear device list
+[DISC]coap start active discovery.
+[LNN]update local role from 0 to 1
+[LNN]heartbeat(HB) process start.
+[LNN]HB post delay msg, what=1 delay=0 msec
+[COMM][Heartbeat-Looper]PostMessageAtTime what =1 time=1789402491430072 us
+[COMM][Heartbeat-Looper]PostMessageAtTime. insert
+[COMM]DumpLooper. i=0,handler=heartbeat_handler,what =1,arg1=2 arg2=0, time=1789402491430072
+[COMM]LoopTask[Heartbeat-Looper], get message. handle=heartbeat_handler,what=1,msgSize=0
+[COMM]LoopTask[Heartbeat-Looper], HandleMessage message. handle=heartbeat_handler,what=1
+[LNN]heartbeat(HB) start in status: 2
+[LNN]HB FSM process msg(1) done, ret=2, nowstatus=0
+[LNN]HB post delay msg, what=7 delay=20000 msec
+[COMM][Heartbeat-Looper]PostMessageAtTime what =7 time=1789402511430798 us
+[COMM][Heartbeat-Looper]PostMessageAtTime. insert
+[COMM]DumpLooper. i=0,handler=heartbeat_handler,what =7,arg1=0 arg2=0, time=1789402511430798
+[COMM]LoopTask[Heartbeat-Looper], after HandleMessage message. handle=heartbeat_handler,what=1
+[COMM]LoopTask[Loop-default], after HandleMessage message. handle=LnnAsyncHandler,what=0
+[COMM]LoopTask[Loop-default] wait msg list empty
+4 nStackXCoAP: CoapServiceDiscoverInner:[739] :the first time for device discover.
+4 nStackXCoAP: CoapServiceDiscoverTimerHandle:[652] :the 2 times for device discover.
+4 nStackXCoAP: CoapServiceDiscoverTimerHandle:[652] :the 3 times for device discover.
+4 nStackXCoAP: CoapServiceDiscoverTimerHandle:[652] :the 4 times for device discover.
+4 nStackXCoAP: CoapServiceDiscoverTimerHandle:[652] :the 5 times for device discover.
+4 nStackXCoAP: CoapServiceDiscoverTimerHandle:[652] :the 6 times for device discover.
+4 nStackXCoAP: CoapServiceDiscoverTimerHandle:[652] :the 7 times for device discover.
+4 nStackXCoAP: CoapServiceDiscoverTimerHandle:[652] :the 8 times for device discover.
+4 nStackXCoAP: CoapServiceDiscoverTimerHandle:[652] :the 9 times for device discover.
+4 nStackXCoAP: CoapServiceDiscoverTimerHandle:[652] :the 10 times for device discover.
+4 nStackXCoAP: CoapServiceDiscoverTimerHandle:[652] :the 11 times for device discover.
+4 nStackXCoAP: CoapServiceDiscoverTimerHandle:[652] :the 12 times for device discover.
+3 nStackXCoAP: CoapServiceDiscoverStop:[631] :clear device list backup
+[COMM]LoopTask[Heartbeat-Looper], get message. handle=heartbeat_handler,what=7,msgSize=0
+[COMM]LoopTask[Heartbeat-Looper], HandleMessage message. handle=heartbeat_handler,what=7
+[LNN]LnnDumpHbMgrUpdateList count=0
+[LNN]LnnDumpHbOnlineNodeList count=0
+[COMM][Heartbeat-Looper]PostMessageAtTime what =2 time=1789402511434090 us
+[COMM][Heartbeat-Looper]PostMessageAtTime. insert
+[COMM]DumpLooper. i=0,handler=heartbeat_handler,what =2,arg1=0 arg2=4, time=1789402511434090
+[LNN]HB post delay msg, what=10 delay=15000 msec
+[COMM][Heartbeat-Looper]PostMessageAtTime what =10 time=1789402526434194 us
+[COMM][Heartbeat-Looper]PostMessageAtTime. insert
+[COMM]DumpLooper. i=0,handler=heartbeat_handler,what =2,arg1=0 arg2=4, time=1789402511434090
+[COMM]DumpLooper. i=1,handler=heartbeat_handler,what =10,arg1=0 arg2=0, time=1789402526434194
+[LNN]HB post delay msg, what=7 delay=300000 msec
+[COMM][Heartbeat-Looper]PostMessageAtTime what =7 time=1789402811434388 us
+[COMM][Heartbeat-Looper]PostMessageAtTime. insert
+[COMM]DumpLooper. i=0,handler=heartbeat_handler,what =2,arg1=0 arg2=4, time=1789402511434090
+[COMM]DumpLooper. i=1,handler=heartbeat_handler,what =10,arg1=0 arg2=0, time=1789402526434194
+[COMM]DumpLooper. i=2,handler=heartbeat_handler,what =7,arg1=0 arg2=0, time=1789402811434388
+[LNN]heartbeat(HB) perform as master node
+[LNN]HB FSM process msg(7) done, ret=2, nowstatus=2
+[COMM]LoopTask[Heartbeat-Looper], after HandleMessage message. handle=heartbeat_handler,what=7
+[COMM]LoopTask[Heartbeat-Looper], get message. handle=heartbeat_handler,what=2,msgSize=2
+[COMM]LoopTask[Heartbeat-Looper], HandleMessage message. handle=heartbeat_handler,what=2
+[LNN]ble heartbeat stub impl beat once
+[COMM][Heartbeat-Looper]LooperRemoveMessage. handler=heartbeat_handler, what =10
+[LNN]HB post delay msg, what=8 delay=10000 msec
+[COMM][Heartbeat-Looper]PostMessageAtTime what =8 time=1789402521434741 us
+[COMM][Heartbeat-Looper]PostMessageAtTime. insert
+[COMM]DumpLooper. i=0,handler=heartbeat_handler,what =8,arg1=0 arg2=0, time=1789402521434741
+[COMM]DumpLooper. i=1,handler=heartbeat_handler,what =7,arg1=0 arg2=0, time=1789402811434388
+[LNN]HB post delay msg, what=6 delay=20000 msec
+[COMM][Heartbeat-Looper]PostMessageAtTime what =6 time=1789402531434811 us
+[COMM][Heartbeat-Looper]PostMessageAtTime. insert
+[COMM]DumpLooper. i=0,hand[32mqemu-aarch64 ~[m # [K

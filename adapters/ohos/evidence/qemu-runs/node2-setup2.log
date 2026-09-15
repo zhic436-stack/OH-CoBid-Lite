@@ -1,0 +1,234 @@
+
+[32mqemu-aarch64 ~[m # ip addr flush dev eth0; ip addr add 192.168.10.3/24 dev eth0; ipp link set eth0 up; ip addr show eth0
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
+    link/ether 52:54:00:12:34:57 brd ff:ff:ff:ff:ff:ff
+    inet 192.168.10.3/24 scope global eth0
+       valid_lft forever preferred_lft forever
+[32mqemu-aarch64 ~[m # [Kecho 3 > /etc/SN; cat /etc/SN
+3
+[32mqemu-aarch64 ~[m # [Ksoftbus_server_main > /tmp/softbus_server.log 2>&1 &
+[1] 1115
+[32mqemu-aarch64 ~[m # [Ksleep 1; ps | grep softbus_server_main
+[32mqemu-aarch64 ~[m # [Kcat /tmp/softbus_server.log
+[COMM]softbus server stub init(weak function).
+[COMM]loop thread creating Loop-default id -1469865728
+[COMM][Loop-default]wait looper start ok
+[COMM]init looper success.
+[CONN]tcp MaxConnNum is 30
+[CONN]tcp MaxLen is 3072
+[CONN]tcp TimeOut is 100
+[CONN]init tcp ok 
+
+[CONN]connect manager init success. 
+
+[COMM]LoopTask[Loop-default] running
+[COMM]LoopTask[Loop-default] wait msg list empty
+[CONN]proxy auth byteSize[39992], messageSize[4096]
+[TRAN]proxy channel init ok
+[TRAN]p2p direct channel not support.
+[TRAN]server trans udp channel init success.
+[TRAN]InitQos virtual
+[TRAN]trans session server list init succ
+[AUTH]auth ability is 1
+InitDeviceAuthService: [Service]: Start to init device auth service!
+HksInitialize[119]: enter initialize
+
+RegisterAbility[32]: register ability i = 0, id = 0x1010014
+
+RegisterAbility[32]: register ability i = 1, id = 0x1010001
+
+RegisterAbility[32]: register ability i = 2, id = 0x1010002
+
+RegisterAbility[32]: register ability i = 3, id = 0x1010065
+
+RegisterAbility[32]: register ability i = 4, id = 0x1010066
+
+RegisterAbility[32]: register ability i = 5, id = 0x1010032
+
+RegisterAbility[32]: register ability i = 6, id = 0x1010003
+
+RegisterAbility[32]: register ability i = 7, id = 0x1010067
+
+RegisterAbility[32]: register ability i = 8, id = 0x1020001
+
+RegisterAbility[32]: register ability i = 9, id = 0x1020002
+
+RegisterAbility[32]: register ability i = 10, id = 0x1020066
+
+RegisterAbility[32]: register ability i = 11, id = 0x1020067
+
+RegisterAbility[32]: register ability i = 12, id = 0x1020003
+
+RegisterAbility[32]: register ability i = 13, id = 0x1050001
+
+RegisterAbility[32]: register ability i = 14, id = 0x1050002
+
+RegisterAbility[32]: register ability i = 15, id = 0x1050066
+
+RegisterAbility[32]: register ability i = 16, id = 0x1050003
+
+RegisterAbility[32]: register ability i = 17, id = 0x1060001
+
+RegisterAbility[32]: register ability i = 18, id = 0x1060002
+
+RegisterAbility[32]: register ability i = 19, id = 0x1060066
+
+RegisterAbility[32]: register ability i = 20, id = 0x1060003
+
+RegisterAbility[32]: register ability i = 21, id = 0x1170001
+
+RegisterAbility[32]: register ability i = 22, id = 0x1170014
+
+RegisterAbility[32]: register ability i = 23, id = 0x10d0014
+
+RegisterAbility[32]: register ability i = 24, id = 0x10e0014
+
+RegisterAbility[32]: register ability i = 25, id = 0x10f0014
+
+RegisterAbility[32]: register ability i = 26, id = 0x11c0014
+
+RegisterAbility[32]: register ability i = 27, id = 0x1180001
+
+RegisterAbility[32]: register ability i = 28, id = 0x1180014
+
+RegisterAbility[32]: register ability i = 29, id = 0x1100014
+
+RegisterAbility[32]: register ability i = 30, id = 0x1110014
+
+RegisterAbility[32]: register ability i = 31, id = 0x1120014
+
+RegisterAbility[32]: register ability i = 32, id = 0x11d0014
+
+RegisterAbility[32]: register ability i = 33, id = 0x1040064
+
+RegisterAbility[32]: register ability i = 34, id = 0x1040065
+
+RegisterAbility[32]: register ability i = 35, id = 0x1040066
+
+RegisterAbility[32]: register ability i = 36, id = 0x1040067
+
+RegisterAbility[32]: register ability i = 37, id = 0x1030033
+
+RegisterAbility[32]: register ability i = 38, id = 0x1030034
+
+RegisterAbility[32]: register ability i = 39, id = 0x1150000
+
+RegisterAbility[32]: register ability i = 40, id = 0x1070000
+
+RegisterAbility[32]: register ability i = 41, id = 0x1080000
+
+RegisterAbility[32]: register ability i = 42, id = 0x1090000
+
+RegisterAbility[32]: register ability i = 43, id = 0x11b0000
+
+RegisterAbility[32]: register ability i = 44, id = 0x1160000
+
+RegisterAbility[32]: register ability i = 45, id = 0x10a0000
+
+RegisterAbility[32]: register ability i = 46, id = 0x10b0000
+
+RegisterAbility[32]: register ability i = 47, id = 0x10c0000
+
+RegisterAbility[32]: register ability i = 48, id = 0x11a0000
+
+RegisterAbility[32]: register ability i = 49, id = 0x1140000
+
+RegisterAbility[32]: register ability i = 50, id = 0x1190000
+
+HksInitialize[121]: leave initialize, result = 0
+
+InitModules: Init modules success!
+GetStorageDirPath: [OS]: storageDirFile: /data/data/deviceauth
+InitBroadcastManager: [Broadcaster]: Init broadcast manager module successfully!
+MainRescInit: starting ...
+InitIpcCallBackList: initializing ...
+InitIpcCallBackList: initialized successful
+AddListenerIfNotExist: [End]: Service register listener successfully!
+MainRescInit: process done
+AddDevAuthServiceToManager: AddSystemAbility to SA manager success
+AddMethodMap: process done, ret 0
+DeviceAuthIpcInit: device authentication service register to IPC manager done, service running...
+InitDeviceAuthService: [End]: [Service]: Init device auth service successfully!
+AddListenerIfNotExist: [End]: Service register listener successfully!
+[AUTH]auth init succ!
+5 nStackXDFinder: NSTACKX_Init:[220] :nstack ctrl create epollfd 6
+5 nStackXCoAP: CoapServerInit:[260] :CoapServerInit is called
+5 nStackXCoAP: CoapServerInit:[266] :wifi not connected
+4 nStackXDFinder: NSTACKX_Init:[241] :DFinder init successfully
+[DISC]coap discovery init success.
+[DISC]init success
+[LNN]lnn capbility is 30
+[LNN]meta node init success
+[COMM]loop thread creating NotifyLooper id -1471127296
+[COMM][NotifyLooper]wait looper start ok
+[LNN]carrier result: 1
+
+[LNN]GetNetworkIfIp ifName:eth0 ok!
+[LNN]get ip success
+
+[TRAN]register net listener ok
+[LNN]lnn config is 10,2
+[LNN]netlink monitor thread start
+[COMM]LoopTask[NotifyLooper] running
+[COMM]LoopTask[NotifyLooper] wait msg list empty
+[LNN]full path for 0 is /data/data/dsoftbus/uuid
+ReadFile open file fail
+[LNN]init net builder success
+[LNN]InitLaneManager success
+[LNN]time sync virtual init success
+[LNN]ble heartbeat stub impl init
+[COMM]loop thread creating Heartbeat-Looper id -1471323904
+[COMM][Heartbeat-Looper]wait looper start ok
+[LNN]heartbeat(HB) init success
+[LNN]lnn delay init len is 0
+[COMM][Loop-default]PostMessageAtTime what =0 time=1789402491404945 us
+[COMM][Loop-default]PostMessageAtTime. insert
+[COMM]DumpLooper. i=0,handler=LnnAsyncHandler,what =0,arg1=0 arg2=0, time=1789402491404945
+[COMM]LoopTask[Loop-default], get message. handle=LnnAsyncHandler,what=0,msgSize=0
+[COMM]LoopTask[Loop-default], HandleMessage message. handle=LnnAsyncHandler,what=0
+[LNN]carrier result: 1
+
+[LNN]GetNetworkIfIp ifName:eth0 ok!
+[LNN]get ip success
+
+[LNN]open ip link and start discovery
+
+[AUTH]auth open base listener
+[CONN]create pthread now.
+[CONN]StartBaseListener success, fd = 42999, module = 1
+[CONN]StartBaseListener success, fd = 38885, module = 5
+[CONN]StartBaseListener success, fd = 38247, module = 0
+4 nStackXDFinder: NSTACKX_RegisterDevice:[387] :begin to NSTACKX_RegisterDevice!
+5 nStackXCoAP: CoapServerInit:[260] :CoapServerInit is called
+4 nStackXDev: BindToDevice:[213] :device name: lo
+4 nStackXDev: BindToDevice:[213] :device name: eth0
+4 nStackXDev: BindToDeviceInner:[191] :binding interface eth0 success
+5 nStackXCoAP: CoapInitResources:[965] :CoapInitResources g_wlanOrEthContext update
+[LNN]bus center server init ok
+[COMM]p2p link not support
+[COMM]softbus framework init success.
+[COMM]LoopTask[Heartbeat-Looper] running
+[COMM]LoopTask[Heartbeat-Looper] wait msg list empty
+[CONN]ThreadPoolWorker Start
+[DISC]register input bitmap = [64].
+[DISC]register all cap bitmap = [64].
+4 nStackXDFinder: NSTACKX_RegisterCapability:[508] :Register Capability
+[DISC]coap start passive publish.
+[DISC]register input bitmap = [64].
+[DISC]register all cap bitmap = [64].
+4 nStackXDFinder: NSTACKX_SetFilterCapability:[514] :Set Filter Capability
+3 nStackXCoAP: CoapServiceDiscoverStop:[631] :clear device list backup
+4 nStackXCoAP: CoapServiceDiscoverStopInner:[782] :device discover stopped
+2 nStackXDFinder: BackupDeviceDB:[1180] :clear backupDB error
+3 nStackXCoAP: CoapServiceDiscoverInner:[724] :clear device list
+[DISC]coap start active discovery.
+[LNN]update local role from 0 to 1
+[LNN]heartbeat(HB) process start.
+[LNN]HB post delay msg, what=1 delay=0 msec
+[COMM][Heartbeat-Looper]PostMessageAtTime what =1 time=1789402491430072 us
+[COMM][Heartbeat-Looper]PostMessageAtTime. insert
+[COMM]DumpLooper. i=0,handler=heartbeat_handler,what =1,arg1=2 arg2=0, time=1789402491430072
+[COMM]LoopTask[Heartbeat-Looper], get message. handle=heartbeat_handler,what=1,msgSize=0
+[COMM]LoopTask[[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
+OHCOBID_CMD_DONE
+[32mqemu-aarch64 ~[m # [K

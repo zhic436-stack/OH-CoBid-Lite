@@ -1,0 +1,6 @@
+/root/hichain_pair host > /tmp/hichain_host.log 2>&1 & echo HOSTT_PID=$!
+[2] 1143
+HOST_PID=1143
+[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
+OHCOBID_CMD_DONE
+[32mqemu-aarch64 ~[m # [K

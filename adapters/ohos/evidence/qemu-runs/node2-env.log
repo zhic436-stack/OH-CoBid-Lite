@@ -1,0 +1,8 @@
+pwd; echo HOME=$HOME; ls -l /tmp/softbus_probe; id
+/root
+HOME=/root
+-rwx------ 1 root root 7512 Sep 14 16:21 /tmp/softbus_probe
+uid=0(root) gid=0(root) groups=0(root)
+[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
+OHCOBID_CMD_DONE
+[32mqemu-aarch64 ~[m # [K

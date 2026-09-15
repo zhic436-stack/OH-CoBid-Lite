@@ -1,0 +1,191 @@
+# QEMU 双节点 L3 证据报告
+
+日期：2026-09-15
+环境：Windows 11 + QEMU 11.1.0（`-M virt`，TCG）
+镜像：openEuler Embedded 22.03-LTS-SP4 `qemu-aarch64`，内核 5.10.0，DSoftBus 3.1
+内核 SHA256：`ba606c44c543bdb93dd5654b42af3d26042668943635f36534ed0132aec37d1a`
+rootfs SHA256：`194690ee4df41e72d436fcaefaf7cdaddc513da037cb48ff0ff3e8e03ecc5fae`
+
+## 一、结论
+
+| 验收项 | 结果 | 证据 |
+|---|---|---|
+| hichain P2P 可信群组加入（设备信任） | ✅ 通过 | `l3-node2-join-fixedjson.log`、`l3-node1-host-after-join.log` |
+| JoinLNN 组网 | ✅ 通过（`result=0`） | `l3-node2-active-server.log` |
+| DSoftBus session 建立（两端） | ✅ 通过（`result=0`） | 同上 + `l3-node1-server-log.log` |
+| 定向消息完整到达（双向） | ✅ 通过 | 同上（payload `OHCOBID_L3_PROBE`） |
+| CoAP 设备发现（`DEVICE_FOUND`） | ❌ **未达成** | 两端 `found=0` |
+| Python 侧 `discover()` 有结果 | ❌ 未验证 | 依赖上一项 |
+
+机器可读验收报告：`qemu-runs/l3-report.json`（`ok: true`，其中 `discovery.ok: false` 单独列出）。
+
+### 边界声明（必须随结论一起引用）
+
+1. 这是 **openEuler Embedded 的 DSoftBus 兼容栈**，**不是 OpenHarmony 兼容栈验证（非真机）**。
+2. 组网用的是**定向地址** `JoinLNN(192.168.10.2:42817)`，不是 CoAP 发现。
+3. 群组数据存在 `/data/data/deviceauth`（initramfs），**重启即失效**，每次验证都要重跑信任建立。
+
+## 二、根因：8193 不是"缺回调"，是 JSON 非法
+
+上一轮卡在 `addMemberToGroup` 返回 `8193`（`HC_ERR_JSON_FAIL`）。
+真正原因是 `connectParams` 作为 JSON **字符串值**嵌入时没有转义内层引号：
+
+```text
+# 修复前（非法 JSON）：
+...,"connectParams":"{"ETH_IP":"192.168.10.2","ETH_PORT":5684}"}
+# 修复后（合法 JSON）：
+...,"connectParams":"{\"ETH_IP\":\"192.168.10.2\",\"ETH_PORT\":42817}"}
+```
+
+服务端 cJSON 解析在建立任何网络连接之前就失败了，所以**换端口不可能成功**——
+这也解释了上一轮"试了 5684 和 45449 都不行"的现象。
+
+修复位于 `adapters/ohos/hichain_pair.c::JoinGroup`。同一次修复还包含：
+
+* 探针新增 `MEMBER_JOIN_PARAMS` 输出，参数错误不再只能靠猜。
+* `build_pair_zig.ps1` / `build_probe_zig.ps1`：Zig 的编译警告走 stderr，
+  在 `$ErrorActionPreference='Stop'` 下会被 PowerShell 当成失败；脚本改为按退出码判定。
+* `provision_qemu_node.ps1`：busybox `ps` 截断命令名导致 `SOFTBUS_STARTED` 误报 False，
+  改为整体 grep 日志中的 `softbus framework init success`。
+
+## 三、复现步骤（本机实跑序列）
+
+```powershell
+# 0) 启动双节点（socket 二层网络）
+.\adapters\ohos\run_qemu_pair.ps1 -ImageDir D:\oee-img `
+  -Kernel D:\oee-img\zImage-20240807202916 `
+  -Rootfs D:\oee-img\openeuler-image-qemu-aarch64-20240807202916.rootfs.cpio.gz `
+  -NetworkMode Socket
+
+# 1) 配置 IP / SN 并拉起 softbus 服务（两个节点各一次）
+.\adapters\ohos\provision_qemu_node.ps1 -Port 12346 -IpAddress 192.168.10.2 -Sn OHCOBID-NODE-1
+.\adapters\ohos\provision_qemu_node.ps1 -Port 12347 -IpAddress 192.168.10.3 -Sn OHCOBID-NODE-2
+
+# 2) 部署交叉编译产物（SHA256 校验）
+.\adapters\ohos\deploy_qemu_probe.ps1 -Port 12346 -Binary .\adapters\ohos\bin\hichain_pair -RemoteName hichain_pair
+.\adapters\ohos\deploy_qemu_probe.ps1 -Port 12347 -Binary .\adapters\ohos\bin\hichain_pair -RemoteName hichain_pair
+.\adapters\ohos\deploy_qemu_probe.ps1 -Port 12346 -Binary .\adapters\ohos\bin\softbus_probe -RemoteName softbus_probe
+.\adapters\ohos\deploy_qemu_probe.ps1 -Port 12347 -Binary .\adapters\ohos\bin\softbus_probe -RemoteName softbus_probe
+
+# 3) 建立设备信任：node1 建群（host），node2 用同一 PIN 加入（target）
+#    node1: /root/hichain_pair host > /tmp/hichain_host.log 2>&1 &
+#    node2: /root/hichain_pair join <groupId> 192.168.10.2 <node1 认证端口>
+
+# 4) 定向链路：node1 做被动 session server，node2 主动 JoinLNN + OpenSession + SendBytes
+#    node1: /root/softbus_probe server > /tmp/probe1.log 2>&1 &
+#    node2: /root/softbus_probe 192.168.10.2 42817
+
+# 5) 验收
+python .\adapters\ohos\verify_qemu_l3.py `
+  --join-log  .\adapters\ohos\evidence\qemu-runs\l3-node2-join-fixedjson.log `
+  --host-log  .\adapters\ohos\evidence\qemu-runs\l3-node1-host-after-join.log `
+  --active-log .\adapters\ohos\evidence\qemu-runs\l3-node2-active-server.log `
+  --server-log .\adapters\ohos\evidence\qemu-runs\l3-node1-server-log.log `
+  --out .\adapters\ohos\evidence\qemu-runs\l3-report.json
+```
+
+## 四、关键证据
+
+信任建立（互认对方的 UDID，这一条排除了"两端各做了一次本地操作"的假成功）：
+
+```text
+# node2（target）
+MEMBER_JOIN_REQUEST result=0
+PAIR_FINISH requestId=2 operation=3 data={"groupId":"CE12E0CB...D70F","addId":"F675676D...13BD"}
+PAIR_JOIN_RESULT operation=3 result=0
+
+# node1（host）
+PAIR_REQUEST requestId=2
+PAIR_FINISH requestId=2 operation=3 data={"groupId":"CE12E0CB...D70F","addId":"0AA77018...984F"}
+PAIR_HOST_RESULT operation=3 result=0
+```
+
+定向链路：
+
+```text
+# node2（active）
+JOIN_DONE networkId=1ae099572fd1c4c0d8995ae6f73d7c628c51543692d2b3e2258b7e1ba34af07c result=0
+SESSION_OPENED id=1 result=0
+SEND_OK id=1 len=17 result=0
+RECEIVED id=1 len=17 payload=OHCOBID_L3_PROBE
+
+# node1（passive）
+SESSION_OPENED id=1 result=0
+RECEIVED id=1 len=17 payload=OHCOBID_L3_PROBE
+```
+
+其它事实：
+
+* 认证端口：node1 的 `softbus_server` 监听 `192.168.10.2:42817 / 37571 / 42441`，
+  其中 **42817**（`StartBaseListener ... module = 1`）是 hichain 认证会话端口。
+* 网卡名必须是 `eth0`（openEuler 文档 FAQ 3）；本环境满足，日志可见
+  `[LNN]GetNetworkIfIp ifName:eth0 ok!`。
+
+## 五、未完成与下一步
+
+1. **CoAP 发现未通**：服务端日志显示 `coap discovery init success`、
+   `coap start passive publish` / `active discovery`，但客户端 `found=0`。
+   需要确认广播是否真的跨越了 QEMU `-netdev socket` 链路。
+2. **Python `discover()`** 依赖第 1 项。
+3. **L4 最小端到端**（3 tasks × 1 seed × G3，真实 DeepSeek）尚未开始，
+   必须等 L3 边界写清楚之后再做。
+4. 信任状态不持久：`/data/data` 在 initramfs 中，重启需重跑第 3 步。
+   若要减少重复劳动，应把"建群 + 加入"固化进 `run_qemu_l3.ps1`。
+
+
+## 六、CoAP 发现排查进展（2026-09-15 晚，第 51 次会话）
+
+**结论：QEMU 网络不是原因，缺口在 DSoftBus/nStackX 的 CoAP 路径内部。**
+
+### 已排除：广播本身是通的
+
+新增 `adapters/ohos/bcast_probe.c`（`listen` / `send` / `sniff` 三个模式，
+用 `build_probe_zig.ps1 -Standalone` 编译），实测 node2 → node1：
+
+| 目标 | 发送结果 | node1 是否收到 |
+|---|---|---|
+| 单播 `192.168.10.2:37000` | `result=16 errno=0` | ✅ 收到 |
+| 子网广播 `192.168.10.255:37000` | `result=13 errno=0` | ✅ **收到** |
+| 受限广播 `255.255.255.255:37000` | `result=-1 errno=101`(ENETUNREACH) | ❌ 未发出 |
+
+所以 `-netdev socket` 二层链路**能转发 UDP 广播**，发现失败不是链路问题。
+另外记住：本环境上 `255.255.255.255` 没有路由，别拿它当广播地址用。
+
+### 计数器证据：DSoftBus 的发现报文没有到达对端
+
+用 `/proc/net/snmp` 的 `Udp: InDatagrams / OutDatagrams` 做前后对照：
+
+| 时点 | node2 OutDatagrams | node1 InDatagrams |
+|---|---|---|
+| 空闲 5 分钟 | 39 → 39（不变） | 2 |
+| node2 客户端 `StartDiscovery` 后 20 秒 | 39 → **51**（+12） | 2（**不变**） |
+| node1 自身（整轮启动至今累计发出 25 个） | 1 | 25 → 对端同样收不到 |
+
+两个方向都收不到；而同一对节点上我们自己发的 UDP 广播能收到。
+日志里**没有任何发送侧错误**：没有 `failed to post service discover`、
+没有 `coap send failed`、没有 `can't get target context/IP`，
+只有正常的 `the N times for device discover` 与 `device discover stopped`。
+
+### 已构建但**不可信**的工具（下一轮先修它）
+
+`bcast_probe sniff <seconds>`（`AF_PACKET` + `SOCK_RAW`，绑 `eth0`）在客体内
+**看不到应当看到的流量**：node1 抓 22 秒只看到 3 个 IP 包、0 个 UDP，
+而同期 node2 对它发了 2 次 ping 和 1 次 UDP 广播。
+→ **它的空结果不能当证据用**，先做阳性对照（ping 必须可见）再采信。
+
+### 下一轮建议的探测顺序
+
+1. 先用 **`/proc/net/dev` 的 eth0 rx/tx 包计数**（不需要 raw socket、更可靠）确认
+   发现报文到底有没有离开发送方的网卡、有没有到达接收方的网卡。
+2. 用源码里的 `COAP_DEFAULT_PORT`（`coap_discover.c:215`）确认目标端口，
+   并检查该端口上对端是否真的有 socket。
+3. 读 `CoapPostServiceDiscover` → `GetIfBroadcastIp` → `CoapSendRequest`
+   （`coap_discover.c:588/248/…`）这条链，确认实际使用的目的地址与接口名。
+4. 注意：`IsWifiApConnected()`（`nstackx_device.c:914`）**不是** WiFi 专用判断，
+   它只检查本机是否有 IP，因此不是失败原因（曾被怀疑过）。
+
+### 为什么可以暂时不动它
+
+L3 的验收口径（交接文档第四.5 节）是设备信任 + 会话 + 定向消息，这三项已通过；
+CoAP 发现只影响 Python 侧 `discover()` 的设备列表，**不影响"消息确实走软总线"这一条主张**。
+在提交时间（10/31）之前，它值得继续查，但不应该挤掉 L4。

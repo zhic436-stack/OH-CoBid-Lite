@@ -1,0 +1,10 @@
+ping -c 3 192.168.10.3
+PING 192.168.10.3 (192.168.10.3): 56 data bytes
+64 bytes from 192.168.10.3: seq=0 ttl=64 time=3.271 ms
+64 bytes from 192.168.10.3: seq=1 ttl=64 time=1.818 ms
+64 bytes from 192.168.10.3: seq=2 ttl=64 time=1.319 ms
+
+--- 192.168.10.3 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 1.319/2.136/3.271 ms
+[32mqemu-aarch64 ~[m # [K

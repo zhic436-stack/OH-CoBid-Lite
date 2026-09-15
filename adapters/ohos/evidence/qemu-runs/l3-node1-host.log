@@ -1,0 +1,5 @@
+﻿/root/hichain_pair host > /tmp/hichain_host.log 2>&1 &
+[2] 1168
+[32mqemu-aarch64 ~[m # [Ksleep 12; cat /tmp/hichain_host.log
+echo OHCOBID_CMD_DONE
+

@@ -1,0 +1,5 @@
+netstat -lunp
+Active Internet connections (only servers)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State       PID/Program name    
+udp        0      0 0.0.0.0:5684            0.0.0.0:*                           1111/softbus_server
+[32mqemu-aarch64 ~[m # [K

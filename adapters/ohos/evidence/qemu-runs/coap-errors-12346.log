@@ -1,0 +1,8 @@
+﻿grep -c "" /tmp/softbus_server.log
+1521
+[32mqemu-aarch64 ~[m # [Kgrep -E "post service discover|target context|target IP|coap sennd failed|resolve address|client session failed|discover stopped|CoapSendRequest||GetIfBroadcastIp|BroadcastIp" /tmp/softbus_server.log | head -12
+4 nStackXCoAP: CoapServiceDiscoverStopInner:[782] :device discover stopped
+4 nStackXCoAP: CoapServiceDiscoverStopInner:[782] :device discover stopped
+[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
+OHCOBID_CMD_DONE
+[32mqemu-aarch64 ~[m # [K

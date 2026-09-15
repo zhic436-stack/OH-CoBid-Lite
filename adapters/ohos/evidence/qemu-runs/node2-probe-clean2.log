@@ -1,0 +1,43 @@
+
+[32mqemu-aarch64 ~[m # stty -echo; /root/softbus_probe 192.168.10.2 5684; stty echo; eccho OHCOBID_RUN_DONE
+DIRECT_PEER ip=192.168.10.2 port=5684
+[TRAN]CreateSessionServer: pkgName=ohcobid_probe, sessionName=ohcobid_session
+[LNN]NodeStateCbCount is 10
+[LNN]BusCenterClientInit init OK!
+[DISC]Init success as client side
+[TRAN]init tcp direct channel success.
+[CONN]proxy auth byteSize[39992], messageSize[4096]
+[TRAN]trans udp channel manager init success.
+[TRAN]init trans client success
+[TRAN]ReCreateSessionServerToServer
+[TRAN]ReCreateSessionServerToServer ok
+[COMM]softbus server register service success!
+
+[COMM]softbus sdk frame init success.
+[TRAN]session name [ohcobid_session], pkg name [ohcobid_probe]
+[TRAN]CreateSessionServer ok: ret=0
+SESSION_SERVER result=0
+[COMM]exist same pkg name
+[COMM]Add CheckPkgNameInfo failed.
+[COMM]SoftBusClientStub::OnReceived, code = 265
+[DISC]Sdk OnPublishSuccess, publishId = 123
+PUBLISH_OK id=123
+[DISC]PublishService send request ret = 0!
+PUBLISH_REQUEST result=0
+[COMM]exist same pkg name
+[COMM]Add CheckPkgNameInfo failed.
+[COMM]SoftBusClientStub::OnReceived, code = 262
+[DISC]Sdk OnDiscoverySuccess, subscribeId = 123
+DISCOVERY_OK id=123
+DISCOVERY_REQUEST result=0
+RESULT found=0 joined=0 join_result=-1 session=-1 sent=0 received=0
+[DISC]StopDiscovery send request ret = 0!
+[DISC]UnPublishService send request ret = 0!
+[TRAN]RemoveSessionServer: pkgName=ohcobid_probe, sessionName=ohcobid_session
+[TRAN]destroy session server [ohcobid_session]
+[TRAN]RemoveSessionServer ok: ret=0
+[IPC LOG ../../depend/ipc/ipc_object_stub.cpp:60]WAITING FOR PREVIOUS IPC
+OHCOBID_RUN_DONE
+[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
+OHCOBID_CMD_DONE
+[32mqemu-aarch64 ~[m # [K

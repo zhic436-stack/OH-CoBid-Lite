@@ -1,0 +1,28 @@
+﻿ps
+  PID TTY          TIME CMD
+ 1096 ttyAMA0  00:00:00 login
+ 1097 ttyAMA0  00:00:00 bash
+ 1112 ?        00:00:05 softbus_server_
+ 1134 ttyAMA0  00:00:00 ps
+[32mqemu-aarch64 ~[m # echo ---
+---
+[32mqemu-aarch64 ~[m # grep -c "framework init" /tmp/softbus_server.log
+1
+[32mqemu-aarch64 ~[m # [Kgrep -n "framework init" /tmp/softbus_server.log | head -3
+179:[COMM]softbus framework init success.
+[32mqemu-aarch64 ~[m # [Kecho ---
+---
+[32mqemu-aarch64 ~[m # ls -l /tmp/softbus_server.log
+-rw------- 1 root root 12288 Sep 14 18:06 /tmp/softbus_server.log
+[32mqemu-aarch64 ~[m # [Knetstat -lntup 2>/dev/null | head -20
+Active Internet connections (only servers)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State       PID/Program name    
+tcp        0      0 0.0.0.0:22              0.0.0.0:*               LISTEN      1050/sshd [listener
+tcp        0      0 192.168.10.2:42817      0.0.0.0:*               LISTEN      1112/softbus_server
+tcp        0      0 192.168.10.2:37571      0.0.0.0:*               LISTEN      1112/softbus_server
+tcp        0      0 192.168.10.2:42441      0.0.0.0:*               LISTEN      1112/softbus_server
+tcp        0      0 :::22                   :::*                    LISTEN      1050/sshd [listener
+udp        0      0 0.0.0.0:5684            0.0.0.0:*                           1112/softbus_server
+[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
+OHCOBID_CMD_DONE
+[32mqemu-aarch64 ~[m # [K

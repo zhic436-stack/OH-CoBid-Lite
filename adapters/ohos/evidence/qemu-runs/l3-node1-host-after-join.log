@@ -1,0 +1,29 @@
+﻿cat /tmp/hichain_host.log | tail -25; echo HOSTLOG_EOF
+ProcCbHook: ProcCbHook done
+OnRemoteRequest: Invoke callback done
+GROUP_ID=CE12E0CBD05A5DB37EEB3BD126888D6FF95829AF745C7A640779F8B2AD4DD70F
+OnRemoteRequest: enter invoking callback...
+ProcCbHook: Process call back hook, callback id 5
+GetIpcRequestParamByType: type 4, result 0x0
+GetIpcRequestParamByType: type 22, result 0x0
+GetIpcRequestParamByType: type 27, result 0x0
+PAIR_REQUEST requestId=2
+ProcCbHook: ProcCbHook done
+OnRemoteRequest: Invoke callback done
+OnRemoteRequest: enter invoking callback...
+DoCallBack: Invalid call back hook
+OnRemoteRequest: Invoke callback done
+OnRemoteRequest: enter invoking callback...
+ProcCbHook: Process call back hook, callback id 3
+GetIpcRequestParamByType: type 4, result 0x0
+GetIpcRequestParamByType: type 22, result 0x0
+GetIpcRequestParamByType: type 10, result 0x0
+PAIR_FINISH requestId=2 operation=3 data={"groupId":"CE12E0CBD05A5DB37EEB3BD126888D6FF95829AF745C7A640779F8B2AD4DD70F","addId":"0AA77018940B57EA55B81CCAA50B9970FAC5E9B58FD1240F93F23F1DF9BA984F"}
+ProcCbHook: ProcCbHook done
+OnRemoteRequest: Invoke callback done
+PAIR_HOST_RESULT operation=3 result=0
+[IPC LOG ../../depend/ipc/ipc_object_stub.cpp:60]WAITING FOR PREVIOUS IPC
+[IPC LOG ../../depend/ipc/ipc_object_stub.cpp:60]WAITING FOR PREVIOUS IPC
+[2]+  Done                    /root/hichain_pair host > /tmp/hichain_host.log 2>&1
+HOSTLOG_EOF
+[32mqemu-aarch64 ~[m # [K

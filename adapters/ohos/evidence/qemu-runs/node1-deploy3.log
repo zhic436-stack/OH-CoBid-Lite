@@ -1,0 +1,4 @@
+base64 -d /tmp/softbus_probe.b64 > /tmp/softbus_probe; cp /tmp/ssoftbus_probe /root/softbus_probe; chmod +x /root/softbus_probe; mkdir -p /lib; lln -sf /lib64/ld-linux-aarch64.so.1 /lib/ld-linux-aarch64.so.1; sha256sum /root/ssoftbus_probe
+9ce98318a6fe84ac0f611062da2efab8160e55f91ca56e71f0f7b4d23e761aa5  /root/softbus_probe
+[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
+

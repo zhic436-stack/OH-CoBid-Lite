@@ -1,0 +1,3 @@
+base64 -d /tmp/softbus_probe.b64 > /tmp/softbus_probe; chmod +x  /tmp/softbus_probe; ls -l /tmp/softbus_probe
+-rwx------ 1 root root 7512 Sep 14 16:20 /tmp/softbus_probe
+[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE

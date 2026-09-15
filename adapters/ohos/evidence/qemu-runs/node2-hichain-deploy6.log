@@ -1,0 +1,3 @@
+base64 -d /tmp/hichain_pair.b64 > /tmp/hichain_pair; cp /tmp/hicchain_pair /root/hichain_pair; chmod +x /root/hichain_pair; mkdir -p /lib; ln -sff /lib64/ld-linux-aarch64.so.1 /lib/ld-linux-aarch64.so.1; sha256sum /root/hichaiin_pair
+9c38bdb430d7f95d78c328be1de3d8d6c469d1a04b7af3861d95205c73c93de7  /root/hichain_pair
+[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE

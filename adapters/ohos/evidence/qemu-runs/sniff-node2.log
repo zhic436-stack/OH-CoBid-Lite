@@ -1,0 +1,5 @@
+﻿cat /tmp/sniff2.log
+SNIFF_OK iface=eth0 seconds=35
+SNIFF_DONE packets=0 udp=0
+[2]+  Done                    /root/bcast_probe sniff 35 > /tmp/sniff2.log 2>&1
+[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE

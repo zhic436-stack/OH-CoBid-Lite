@@ -1,0 +1,23 @@
+ps | grep softbus_server_main; tail -20 /tmp/softbus_server.log [A[32mqemu-aarch64 ~[m # ps | grep softbus_server_main; tail -20 /tmp/softbus_server.lo[Kg
+[DISC]register input bitmap = [64].
+[DISC]register all cap bitmap = [64].
+4 nStackXDFinder: NSTACKX_RegisterCapability:[508] :Register Capability
+[DISC]coap start passive publish.
+[DISC]register input bitmap = [64].
+[DISC]register all cap bitmap = [64].
+4 nStackXDFinder: NSTACKX_SetFilterCapability:[514] :Set Filter Capability
+3 nStackXCoAP: CoapServiceDiscoverStop:[631] :clear device list backup
+4 nStackXCoAP: CoapServiceDiscoverStopInner:[782] :device discover stopped
+2 nStackXDFinder: BackupDeviceDB:[1180] :clear backupDB error
+3 nStackXCoAP: CoapServiceDiscoverInner:[724] :clear device list
+4 nStackXCoAP: CoapServiceDiscoverInner:[739] :the first time for device discover.
+[DISC]coap start active discovery.
+[LNN]update local role from 0 to 1
+[LNN]heartbeat(HB) process start.
+[LNN]HB post delay msg, what=1 delay=0 msec
+[COMM][Heartbeat-Looper]PostMessageAtTime what =1 time=1789403570624533 us
+[COMM][Heartbeat-Looper]PostMessageAtTime. insert
+[COMM]DumpLooper. i=0,handler=heartbeat_handler,what =1,arg1=2 arg2=0, time=1789403570624533
+[COMM]LoopTask[Heartb[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
+OHCOBID_CMD_DONE
+[32mqemu-aarch64 ~[m # [K

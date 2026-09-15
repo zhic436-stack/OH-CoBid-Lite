@@ -3,8 +3,12 @@
 > **用途**：设备条件具备后照此逐项执行。每一步都写明**应该看到什么**，
 > 所以它同时是验收标准与排错索引。
 >
-> **当前状态：尚未执行。** 本清单的存在前提是"设计已完成、只差环境"——
-> 不要把它读成"已验证"。
+> **当前状态：QEMU 双节点的 L3 设备信任与定向链路已通过；CoAP 发现仍未通过。**
+> 两个 QEMU 节点可以启动、互 ping、各自拉起 DSoftBus 3.1；
+> hichain P2P 群组加入两端 `result=0` 且互认对端 UDID；`JoinLNN` 返回 0，
+> session 双端建立，定向消息完整到达（`OHCOBID_L3_PROBE`）。
+> 但 `DEVICE_FOUND` 仍为 `found=0`，所以**不要把"定向链路通过"写成"发现也通过"**。
+> 证据与复现序列见 [`evidence/L3-REPORT.md`](evidence/L3-REPORT.md)。
 
 ---
 
@@ -15,8 +19,8 @@
 | 级别 | 内容 | 状态 |
 |---|---|---|
 | **L1 桩验证** | 假网关 + Python 侧全链路 | ✅ **已通过**（8 项测试） |
-| **L2 单机验证** | ArkTS 网关能编译、能起、能连本机 Python | ❌ 未做 |
-| **L3 双机验证** | 两台设备发现 → 绑定 → 传一条消息 | ❌ 未做 |
+| **L2 单机验证** | ArkTS 网关能编译、能起、能连本机 Python | ⚠️ QEMU 环境与 DSoftBus 服务已启动；ArkTS 网关仍未验证 |
+| **L3 双机验证** | 两台设备发现 → 绑定 → 传一条消息 | ⚠️ **部分通过**：绑定（设备信任）与定向传消息已通过；CoAP 发现 `found=0` 未通过 |
 | **L4 端到端** | 2–3 台设备跑通一次完整协商（G3 全流程） | ❌ 未做 |
 
 **答辩时请如实报告到哪一级。** 把 L1 说成 L4 是最容易翻车的地方。
@@ -151,11 +155,60 @@ PYTHONPATH=src python -m ohcobid.experiments --real --seeds 0 --limit 6 --name o
 | ArkTS 算法与 Python 实现的**行为一致性** | 同上（逐行转写交叉验证） |
 | 断包恢复 | 9 项测试 |
 
-**未验证的**：ArkTS 能否编译、DSoftBus 能否发现/绑定/传输——**即 L2/L3/L4 全部**。
+**未验证的**：ArkTS 能否编译、真机上的发现/绑定/传输；
+QEMU 侧的 CoAP 发现与 L4 端到端。已经验证的是 QEMU 侧的设备绑定（信任）
+与定向传输，见 [`evidence/L3-REPORT.md`](evidence/L3-REPORT.md)。
 
 ---
 
 ## 七、QEMU 路径（**已确认可行，优先级高于等真机**）
+
+> **执行入口（2026-09-15 实测通过的那一条路）**：
+> `run_qemu_pair.ps1` → `provision_qemu_node.ps1`（IP/SN/服务）→
+> `deploy_qemu_probe.ps1`（SHA256 校验部署）→ `hichain_pair host` + `join`（设备信任）→
+> `softbus_probe server` + `softbus_probe <ip> <port>`（定向链路）→
+> `verify_qemu_l3.py`（验收）。
+> 完整序列与证据索引见 [`evidence/L3-REPORT.md`](evidence/L3-REPORT.md)。
+
+### 可重复执行命令（Windows PowerShell）
+
+```powershell
+# 1) 放置官方 zImage + rootfs 后启动双节点（二层用 -netdev socket，Windows 上 mcast 会 bind 失败）
+.\adapters\ohos\run_qemu_pair.ps1 -ImageDir D:\oee-img `
+  -Kernel D:\oee-img\zImage-20240807202916 `
+  -Rootfs D:\oee-img\openeuler-image-qemu-aarch64-20240807202916.rootfs.cpio.gz `
+  -NetworkMode Socket
+
+# 2) 配置 IP / SN 并拉起 DSoftBus 服务（脚本会等日志里的 init 横幅，避免误报）
+.\adapters\ohos\provision_qemu_node.ps1 -Port 12346 -IpAddress 192.168.10.2 -Sn OHCOBID-NODE-1
+.\adapters\ohos\provision_qemu_node.ps1 -Port 12347 -IpAddress 192.168.10.3 -Sn OHCOBID-NODE-2
+
+# 3) 部署交叉编译产物（每个文件都做 SHA256 回读校验）
+.\adapters\ohos\deploy_qemu_probe.ps1 -Port 12346 -Binary .\adapters\ohos\bin\hichain_pair -RemoteName hichain_pair
+.\adapters\ohos\deploy_qemu_probe.ps1 -Port 12347 -Binary .\adapters\ohos\bin\hichain_pair -RemoteName hichain_pair
+.\adapters\ohos\deploy_qemu_probe.ps1 -Port 12346 -Binary .\adapters\ohos\bin\softbus_probe -RemoteName softbus_probe
+.\adapters\ohos\deploy_qemu_probe.ps1 -Port 12347 -Binary .\adapters\ohos\bin\softbus_probe -RemoteName softbus_probe
+
+# 4) 设备信任（节点内执行）：
+#    node1: /root/hichain_pair host > /tmp/hichain_host.log 2>&1 &     → 读 GROUP_ID
+#    node2: /root/hichain_pair join <groupId> 192.168.10.2 <node1 认证端口>
+#    认证端口从 node1 的日志取：[CONN]StartBaseListener ... module = 1（实测 42817）
+
+# 5) 定向链路（节点内执行）：
+#    node1: /root/softbus_probe server > /tmp/probe1.log 2>&1 &
+#    node2: /root/softbus_probe 192.168.10.2 42817
+
+# 6) 生成 L3 报告；没有报告就不允许把文档状态改为“L3 已通过”
+python .\adapters\ohos\verify_qemu_l3.py `
+  --join-log   .\adapters\ohos\evidence\qemu-runs\l3-node2-join-fixedjson.log `
+  --host-log   .\adapters\ohos\evidence\qemu-runs\l3-node1-host-after-join.log `
+  --active-log .\adapters\ohos\evidence\qemu-runs\l3-node2-active-server.log `
+  --server-log .\adapters\ohos\evidence\qemu-runs\l3-node1-server-log.log `
+  --out        .\adapters\ohos\evidence\qemu-runs\l3-report.json
+```
+
+> **信任状态不持久**：群组数据落在 `/data/data/deviceauth`（initramfs），
+> 每次重启 QEMU 都要重跑第 4 步。要注意 CoAP 发现（`DEVICE_FOUND`）**仍未通过**。
 
 > ⚠️ **本节修正了先前的一个错误判断。** 我曾认为"模拟器触发不了软总线、必须真机"——
 > 更准确的说法是：**DevEco 应用模拟器**确实不行，但
@@ -166,6 +219,23 @@ PYTHONPATH=src python -m ohcobid.experiments --real --seeds 0 --limit 6 --name o
 openEuler Embedded SIG 的 DSoftBus 文档给出了完整的 QEMU 部署示例与实测结果：
 **两个 QEMU 实例成功互相发现**，各自输出了对端的 `networkId` / `deviceName` /
 `deviceTypeId`。
+
+- DSoftBus：
+  `https://pages.openeuler.openatom.cn/embedded/docs/build/html/openEuler-26.03/features/distributed/distributed_softbus.html`
+- QEMU 运行：
+  `https://pages.openeuler.openatom.cn/embedded/docs/build/html/openEuler-26.03/developer_guide/debug/qemu/qemu_start.html`
+
+> **版本硬约束（官方文档原文）**：DSoftBus 3.2 支持 5.10 内核，暂不支持 6.6
+> 内核；3.2 起不再运行 `softbus_server_main`，而是执行
+> `/system/bin/start_services.sh softbus`。选镜像时必须同时核对内核版本和
+> DSoftBus 版本，不能把旧示例命令直接照搬。
+
+**当前实际选择**：官方 `openEuler 22.03 LTS SP4` 的
+`aarch64/qemu-aarch64` 镜像。镜像内 `/usr/lib/os-release` 为
+`22.03-LTS-SP4`，内核模块目录为 `5.10.0`，软总线二进制为
+`usr/bin/softbus_server_main`，二进制内版本字符串为 `3.1`。
+因此当前 L3 使用 3.1 启动命令；若换到 3.2 镜像，再切换到
+`/system/bin/start_services.sh softbus`。
 
 根本原因：**DSoftBus 的 CoAP 发现既可跑 WLAN，也可直接跑以太网**，
 而以太网正是 QEMU 能完整模拟的（`virtio-net`）。openEuler Embedded 甚至
@@ -192,8 +262,11 @@ qemu-system-aarch64 -M virt-4.0 -m 1G -cpu cortex-a57 -nographic \
 ```
 
 1. 两实例配 IP（如 `192.168.10.2` / `.3`）并互相 ping 通
-2. 两端启动软总线服务端：`softbus_server_main > log.file &`
+2. 两端执行：`softbus_server_main > /tmp/softbus_server.log 2>&1 &`
 3. 两端跑客户端程序，调用 `GetAllNodeDeviceInfo()` 取组网内设备信息
+
+若镜像仍是 DSoftBus 3.1/旧内核，才使用旧命令 `softbus_server_main`；
+新旧命令不可混用。
 
 ### 已知限制（决定能演示到什么程度）
 

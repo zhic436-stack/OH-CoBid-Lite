@@ -1,0 +1,71 @@
+{
+  "boundary": "openEuler Embedded 22.03 LTS SP4 DSoftBus 3.1 on two QEMU nodes. This is a DSoftBus-compatible evaluation environment, not verified OpenHarmony hardware.",
+  "device_trust": {
+    "criteria": {
+      "host_finished_operation_3": true,
+      "host_received_pair_request": true,
+      "join_finished_operation_3": true,
+      "join_request_accepted": true,
+      "mutual_add_id": true
+    },
+    "host_log": "D:\\OH-CoBid-Lite\\adapters\\ohos\\evidence\\qemu-runs\\l3-node1-host-after-join.log",
+    "host_sees_add_id": "0AA77018940B57EA55B81CCAA50B9970FAC5E9B58FD1240F93F23F1DF9BA984F",
+    "join_log": "D:\\OH-CoBid-Lite\\adapters\\ohos\\evidence\\qemu-runs\\l3-node2-join-fixedjson.log",
+    "joiner_sees_add_id": "F675676DB57D1B9D1155BBF0CFA1AD15C17509A48510F321C933433E4C7913BD",
+    "joiner_udid": "0AA77018940B57EA55B81CCAA50B9970FAC5E9B58FD1240F93F23F1DF9BA984F",
+    "ok": true
+  },
+  "directed_chain": {
+    "active_log": "D:\\OH-CoBid-Lite\\adapters\\ohos\\evidence\\qemu-runs\\l3-node2-active-server.log",
+    "criteria": {
+      "join_lnn": true,
+      "received_intact_payload": true,
+      "send_ok": true,
+      "session_opened_both_sides": true
+    },
+    "expected_payload": "OHCOBID_L3_PROBE",
+    "expected_wire_len": 17,
+    "ok": true,
+    "peer_network_id": "1ae099572fd1c4c0d8995ae6f73d7c628c51543692d2b3e2258b7e1ba34af07c",
+    "received_payloads": [
+      "OHCOBID_L3_PROBE",
+      "OHCOBID_L3_PROBE"
+    ],
+    "server_log": "D:\\OH-CoBid-Lite\\adapters\\ohos\\evidence\\qemu-runs\\l3-node1-server-log.log"
+  },
+  "discovery": {
+    "active": {
+      "bytes": 2991,
+      "checks": {
+        "deviceName": false,
+        "deviceTypeId": false,
+        "networkId": true
+      },
+      "ok": false,
+      "path": "D:\\OH-CoBid-Lite\\adapters\\ohos\\evidence\\qemu-runs\\l3-node2-active-server.log",
+      "peer_values": {
+        "deviceName": "",
+        "deviceTypeId": "",
+        "networkId": "1ae099572fd1c4c0d8995ae6f73d7c628c51543692d2b3e2258b7e1ba34af07c"
+      }
+    },
+    "ok": false,
+    "server": {
+      "bytes": 2758,
+      "checks": {
+        "deviceName": false,
+        "deviceTypeId": false,
+        "networkId": false
+      },
+      "ok": false,
+      "path": "D:\\OH-CoBid-Lite\\adapters\\ohos\\evidence\\qemu-runs\\l3-node1-server-log.log",
+      "peer_values": {
+        "deviceName": "",
+        "deviceTypeId": "",
+        "networkId": ""
+      }
+    }
+  },
+  "level": "L3",
+  "ok": true
+}

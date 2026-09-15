@@ -1,0 +1,6 @@
+
+[32mqemu-aarch64 ~[m # ping -c 3 192.168.10.2
+PING 192.168.10.2 (192.168.10.2): 56 data bytes
+64 bytes from 192.168.10.2: seq=0 ttl=64 time=11.982 ms
+echo OHCOBID_CMD_DONE
+
