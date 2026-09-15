@@ -1,0 +1,15 @@
+{
+  "version": "",
+  "kernel_version": "",
+  "dsoftbus_version": "",
+  "source_url": "",
+  "downloaded_at": "",
+  "files": {
+    "zImage": {
+      "sha256": ""
+    },
+    "openeuler-image-qemu-aarch64-20260416170019.rootfs.cpio.gz": {
+      "sha256": ""
+    }
+  }
+}

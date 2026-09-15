@@ -28,3 +28,14 @@ Thumbs.db
 
 # 临时探测输出
 *_models.json
+
+# 本地演示稿构建缓存与浏览器自动化日志
+.codex-build/
+.playwright-mcp/
+
+# 内部沙箱产物：答辩 PPT 草稿只用于内部讨论，不入库（见 deliverables/README.md）
+deliverables/OH-CoBid-Lite-答辩草稿-v*.pptx
+
+# 第三方 agent 工具的本地配置与缓存
+.rivet/
+.rivet-config.json

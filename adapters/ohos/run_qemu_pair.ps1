@@ -5,66 +5,222 @@
 #   -netdev socket 是 QEMU 自带的：一个实例 listen、另一个 connect，
 #   两者即构成一个虚拟二层网络——而 DSoftBus 的 CoAP 发现正需要二层广播。
 #
-# 用法（在 Windows PowerShell 里，需要先装好 QEMU）：
+# 用法：
+#   .\run_qemu_pair.ps1 -DryRun
 #   .\run_qemu_pair.ps1
+#   .\run_qemu_pair.ps1 -Stop
 #
-# 前置：镜像放在 D:\oee-img\（zImage + rootfs.cpio.gz）
+# 前置镜像目录默认是 D:\oee-img，至少需要 zImage 与 *rootfs.cpio.gz。
+# 若目录内有 qemu_image_manifest.json，脚本会校验其中声明的 SHA256。
+
+[CmdletBinding()]
+param(
+    [string]$Qemu = $env:QEMU_SYSTEM_AARCH64,
+    [string]$ImageDir = 'D:\oee-img',
+    [string]$Kernel,
+    [string]$Rootfs,
+    [ValidateSet('Socket', 'Multicast')]
+    [string]$NetworkMode = 'Multicast',
+    [string]$MulticastAddress = '230.0.0.1',
+    [int]$SocketPort = 12345,
+    [int]$SerialPort1 = 12346,
+    [int]$SerialPort2 = 12347,
+    [string]$LogDir = (Join-Path $PSScriptRoot 'evidence\qemu-runs'),
+    [switch]$DryRun,
+    [switch]$Stop
+)
 
 $ErrorActionPreference = 'Stop'
 
-$Qemu  = 'C:\Program Files\qemu\qemu-system-aarch64.exe'
-$Img   = 'D:\oee-img'
-$Kernel = Join-Path $Img 'zImage'
-$Rootfs = Join-Path $Img 'openeuler-image-qemu-aarch64-20260416170019.rootfs.cpio.gz'
-$Port   = 12345   # 两个 QEMU 之间 socket 互联用的端口
-
-foreach ($f in @($Qemu, $Kernel, $Rootfs)) {
-    if (-not (Test-Path $f)) { throw "找不到: $f" }
+function Assert-File([string]$Path, [string]$Label) {
+    if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) {
+        throw "$Label not found: $Path"
+    }
 }
 
-# 公共参数：ARM virt-4.0 + virtio-net（DSoftBus 走 eth0 的 CoAP 广播）
+function Get-FileSha256([string]$Path) {
+    return (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant()
+}
+
+function Test-RecordedProcess([object]$ProcessInfo) {
+    $process = Get-Process -Id ([int]$ProcessInfo.pid) -ErrorAction SilentlyContinue
+    if ($null -eq $process) {
+        return $false
+    }
+    return $process.ProcessName -like 'qemu-system-aarch64*'
+}
+
+if (-not $Qemu) {
+    $Qemu = 'C:\Program Files\qemu\qemu-system-aarch64.exe'
+}
+if (-not $Kernel) {
+    $Kernel = Join-Path $ImageDir 'zImage'
+}
+if (-not $Rootfs) {
+    $candidate = Get-ChildItem -LiteralPath $ImageDir -File -Filter '*rootfs.cpio.gz' -ErrorAction SilentlyContinue |
+        Sort-Object LastWriteTime -Descending |
+        Select-Object -First 1
+    if ($null -eq $candidate) {
+        throw "No *rootfs.cpio.gz found under $ImageDir"
+    }
+    $Rootfs = $candidate.FullName
+}
+
+$sessionPath = Join-Path $LogDir 'session.json'
+
+if ($Stop) {
+    if (-not (Test-Path -LiteralPath $sessionPath)) {
+        Write-Host "No recorded QEMU session: $sessionPath"
+        exit 0
+    }
+
+    $session = Get-Content -Raw -LiteralPath $sessionPath | ConvertFrom-Json
+    foreach ($node in @($session.node1, $session.node2)) {
+        if ($null -ne $node -and (Test-RecordedProcess $node)) {
+            Stop-Process -Id ([int]$node.pid) -Force
+            Write-Host "Stopped QEMU pid $($node.pid)"
+        }
+    }
+    exit 0
+}
+
+Assert-File $Qemu 'QEMU binary'
+Assert-File $Kernel 'Kernel image'
+Assert-File $Rootfs 'Rootfs image'
+
+$manifestPath = Join-Path $ImageDir 'qemu_image_manifest.json'
+if (Test-Path -LiteralPath $manifestPath) {
+    $manifest = Get-Content -Raw -LiteralPath $manifestPath | ConvertFrom-Json
+    foreach ($entry in @(
+        @{ Path = $Kernel; Name = (Split-Path $Kernel -Leaf) },
+        @{ Path = $Rootfs; Name = (Split-Path $Rootfs -Leaf) }
+    )) {
+        $expected = $manifest.files.($entry.Name).sha256
+        if ($expected) {
+            $actual = Get-FileSha256 $entry.Path
+            if ($actual -ne $expected.ToLowerInvariant()) {
+                throw "SHA256 mismatch for $($entry.Name): expected $expected, got $actual"
+            }
+        }
+    }
+}
+
+if (Test-Path -LiteralPath $sessionPath) {
+    $existing = Get-Content -Raw -LiteralPath $sessionPath | ConvertFrom-Json
+    if ((Test-RecordedProcess $existing.node1) -or (Test-RecordedProcess $existing.node2)) {
+        throw "A recorded QEMU session is still running. Use -Stop first: $sessionPath"
+    }
+}
+
+$runStamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+$runDir = Join-Path $LogDir $runStamp
+$serial1 = Join-Path $runDir 'node1.serial.log'
+$serial2 = Join-Path $runDir 'node2.serial.log'
+$stderr1 = Join-Path $runDir 'node1.stderr.log'
+$stderr2 = Join-Path $runDir 'node2.stderr.log'
+
 $common = @(
-    '-M', 'virt-4.0',
+    '-M', 'virt',
     '-m', '1G',
     '-cpu', 'cortex-a57',
-    '-nographic',
+    '-display', 'none',
+    '-monitor', 'none',
     '-kernel', $Kernel,
-    '-initrd', $Rootfs
+    '-initrd', $Rootfs,
+    '-append', 'console=ttyAMA0'
 )
 
-# 实例 1：作为 socket 服务端（listen）
-$net1 = @('-netdev', "socket,id=n1,listen=:$Port", '-device', 'virtio-net-device,netdev=n1,mac=52:54:00:12:34:56')
-# 实例 2：连到实例 1
-$net2 = @('-netdev', "socket,id=n2,connect=127.0.0.1:$Port", '-device', 'virtio-net-device,netdev=n2,mac=52:54:00:12:34:57')
+if ($NetworkMode -eq 'Multicast') {
+    $net1 = @(
+        '-chardev', "socket,id=serial0,host=127.0.0.1,port=$SerialPort1,server=on,wait=off,logfile=$serial1",
+        '-serial', 'chardev:serial0',
+        '-netdev', "socket,id=n1,mcast=${MulticastAddress}:$SocketPort",
+        '-device', 'virtio-net-device,netdev=n1,mac=52:54:00:12:34:56'
+    )
+    $net2 = @(
+        '-chardev', "socket,id=serial0,host=127.0.0.1,port=$SerialPort2,server=on,wait=off,logfile=$serial2",
+        '-serial', 'chardev:serial0',
+        '-netdev', "socket,id=n2,mcast=${MulticastAddress}:$SocketPort",
+        '-device', 'virtio-net-device,netdev=n2,mac=52:54:00:12:34:57'
+    )
+} else {
+    $net1 = @(
+        '-chardev', "socket,id=serial0,host=127.0.0.1,port=$SerialPort1,server=on,wait=off,logfile=$serial1",
+        '-serial', 'chardev:serial0',
+        '-netdev', "socket,id=n1,listen=:$SocketPort",
+        '-device', 'virtio-net-device,netdev=n1,mac=52:54:00:12:34:56'
+    )
+    $net2 = @(
+        '-chardev', "socket,id=serial0,host=127.0.0.1,port=$SerialPort2,server=on,wait=off,logfile=$serial2",
+        '-serial', 'chardev:serial0',
+        '-netdev', "socket,id=n2,connect=127.0.0.1:$SocketPort",
+        '-device', 'virtio-net-device,netdev=n2,mac=52:54:00:12:34:57'
+    )
+}
 
-Write-Host "启动 QEMU 实例 1（socket listen :$Port）..." -ForegroundColor Cyan
-Start-Process -FilePath $Qemu -ArgumentList ($common + $net1) `
-    -RedirectStandardOutput "$Img\qemu1.log" -RedirectStandardError "$Img\qemu1.err"
+if ($DryRun) {
+    Write-Host 'Node 1:'
+    Write-Host ($Qemu + ' ' + (($common + $net1) -join ' '))
+    Write-Host 'Node 2:'
+    Write-Host ($Qemu + ' ' + (($common + $net2) -join ' '))
+    exit 0
+}
 
+New-Item -ItemType Directory -Force -Path $runDir | Out-Null
+
+Write-Host "Starting QEMU node 1 (socket listen :$SocketPort, serial :$SerialPort1)" -ForegroundColor Cyan
+$p1 = Start-Process -FilePath $Qemu -ArgumentList ($common + $net1) -WindowStyle Hidden `
+    -RedirectStandardError $stderr1 -PassThru
 Start-Sleep -Seconds 3
 
-Write-Host "启动 QEMU 实例 2（socket connect）..." -ForegroundColor Cyan
-Start-Process -FilePath $Qemu -ArgumentList ($common + $net2) `
-    -RedirectStandardOutput "$Img\qemu2.log" -RedirectStandardError "$Img\qemu2.err"
+if ($p1.HasExited) {
+    throw "QEMU node 1 exited during startup. See $stderr1"
+}
 
-Write-Host @'
+Write-Host "Starting QEMU node 2 (socket connect 127.0.0.1:$SocketPort, serial :$SerialPort2)" -ForegroundColor Cyan
+$p2 = Start-Process -FilePath $Qemu -ArgumentList ($common + $net2) -WindowStyle Hidden `
+    -RedirectStandardError $stderr2 -PassThru
+Start-Sleep -Seconds 2
 
-两个实例已启动。接下来在每个实例的串口控制台里执行：
+if ($p2.HasExited) {
+    Stop-Process -Id $p1.Id -Force -ErrorAction SilentlyContinue
+    throw "QEMU node 2 exited during startup. See $stderr2"
+}
 
-  # 1) 确认网卡与互通（实例1 配 192.168.10.2，实例2 配 192.168.10.3）
-  ip addr add 192.168.10.2/24 dev eth0 && ip link set eth0 up     # 实例 1
-  ip addr add 192.168.10.3/24 dev eth0 && ip link set eth0 up     # 实例 2
-  ping 192.168.10.3                                               # 实例 1 上验证
+$session = [ordered]@{
+    started_at = (Get-Date).ToString('o')
+    kernel = $Kernel
+    rootfs = $Rootfs
+    rootfs_sha256 = (Get-FileSha256 $Rootfs)
+    node1 = [ordered]@{
+        pid = $p1.Id
+        serial_port = $SerialPort1
+        serial_log = $serial1
+        stderr_log = $stderr1
+    }
+    node2 = [ordered]@{
+        pid = $p2.Id
+        serial_port = $SerialPort2
+        serial_log = $serial2
+        stderr_log = $stderr2
+    }
+}
+$session | ConvertTo-Json -Depth 6 | Set-Content -Encoding utf8 -LiteralPath $sessionPath
 
-  # 2) 写 UDID（否则可能因设备标识重复而发现失败）
-  echo 2 > /etc/SN      # 实例 1 写 2，实例 2 写 3，必须不同
+Write-Host @"
 
-  # 3) 两端启动软总线服务端
-  softbus_server_main > log.file &
+Both QEMU nodes are running. Session: $sessionPath
 
-  # 4) 两端跑客户端，应能列出对端设备
-  #    （若镜像内自带 /system/bin/softbus_client_main 则直接用它）
+Node 1 serial: 127.0.0.1:$SerialPort1
+Node 2 serial: 127.0.0.1:$SerialPort2
 
-预期结果：两端都能打印出对端的 networkId / deviceName / deviceTypeId。
-若看不到，见 verification-checklist.md 第五节的排查表。
-'@ -ForegroundColor Yellow
+Configure each node with:
+  node 1: ip addr add 192.168.10.2/24 dev eth0; ip link set eth0 up; echo 2 > /etc/SN
+  node 2: ip addr add 192.168.10.3/24 dev eth0; ip link set eth0 up; echo 3 > /etc/SN
+
+Then start the matching DSoftBus service in both consoles:
+  DSoftBus 3.2: /system/bin/start_services.sh softbus
+  DSoftBus 3.1: softbus_server_main > log.file &
+Expected: each node prints the peer networkId / deviceName / deviceTypeId.
+Use -Stop to terminate only the two PIDs recorded in session.json.
+"@ -ForegroundColor Yellow
