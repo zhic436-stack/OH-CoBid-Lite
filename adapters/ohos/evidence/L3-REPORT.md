@@ -189,3 +189,60 @@ RECEIVED id=1 len=17 payload=OHCOBID_L3_PROBE
 L3 的验收口径（交接文档第四.5 节）是设备信任 + 会话 + 定向消息，这三项已通过；
 CoAP 发现只影响 Python 侧 `discover()` 的设备列表，**不影响"消息确实走软总线"这一条主张**。
 在提交时间（10/31）之前，它值得继续查，但不应该挤掉 L4。
+
+## 七、CoAP 发现：根因已定位（2026-09-15 晚，第 51 次会话续）
+
+**一句话：DSoftBus 的 CoAP socket 被绑到了 loopback 网卡上，发现广播永远出不了 eth0。**
+
+### 决定性测量（node2 触发一次真实 StartDiscovery，20 秒窗口）
+
+| 计数器 | 之前 | 之后 | 差值 |
+|---|---|---|---|
+| `lo` rx / tx 包 | 36 / 36 | **48 / 48** | **+12 / +12** |
+| `eth0` tx 包 | 11 | 11 | **0** |
+| `Udp: OutDatagrams` | 25 | **37** | **+12** |
+| `Udp: InDatagrams`（node2 自己） | 1 | 1 | 0 |
+
+12 个发现报文**全部走 loopback**：UDP 层报告发送成功，lo 收发各 +12，
+而 eth0 一个包都没出去；对端 eth0 rx 自启动以来始终是 0。
+
+**反向验证**：在 node2 上执行 `ip link set lo down` 后重启 softbus，再触发同样的发现：
+OutDatagrams 不再增长（37 → 37），而 `Udp: SndbufErrors` 从 11 涨到 24（**+13**）——
+发送直接在 socket 层失败。这反证了 socket 绑定的就是 loopback。
+
+### 已排除的项
+
+* 路由正确：`ip route get 192.168.10.255` → `broadcast 192.168.10.255 dev eth0 src 192.168.10.3`。
+* 客户机只有 lo 与 eth0 两个网卡，且只有一个 UDP socket：`0.0.0.0:1634`（= 5684）。
+* 我们自己的探针用普通 socket 发 192.168.10.255 **能**到达对端（第六节），
+  所以不是链路、不是防火墙、也不是广播本身的问题。
+
+### 代码层面的成因（components/nstackx/nstackx_util/platform/unix/sys_dev.c）
+
+`BindToDevice()` 有两种选路：
+
+* `localAddr == NULL`（第 230-238 行）：按“以太网优先”策略挑接口，并且第 214 行会跳过
+  名字太短的接口（lo）——这条路是对的，日志里也确实出现过 binding interface eth0 success。
+* `localAddr != NULL`（第 224-229 行）：**按 IP 精确匹配接口，没有长度过滤**。
+  若传入的 localAddr 是 127.0.0.1，就会命中 lo，随后 setsockopt(SO_BINDTODEVICE)
+  把 socket 钉死在 loopback 上。
+
+而 `GetLocalIp()` 取的是 g_interfaceList[] 里的地址，该表由
+`UpdateLocalNetworkInterface()` 用**前缀比较**填入；若 ETH 槽位的期望名字是空串，
+任何接口名（包括 lo）都会“前缀匹配”成功，于是 lo 的 127.0.0.1 落进了 ETH 槽位。
+这与启动日志的顺序吻合：device name: lo → device name: eth0。
+
+### 下一轮建议的修法（按性价比排序）
+
+1. **LD_PRELOAD 垫片（推荐，成本最低）**：写一个几十行的 .so，拦截
+   setsockopt(fd, SOL_SOCKET, SO_BINDTODEVICE, ...)，把 "lo" 改写成 "eth0"，
+   然后用 LD_PRELOAD=/root/fixbind.so softbus_server_main ... 启动。
+   不改 DSoftBus 源码、不需要 yocto 全量重编，改的正是我们测出来的那一处。
+   验证：再跑一次发现，看 lo 计数是否不再增长、eth0 tx 是否增长、对端是否出现 DEVICE_FOUND。
+2. 改 DSoftBus 源码（openEuler 文档支持全量编译）——正确但需要 yocto 构建环境，代价大。
+3. **不要**用 ip link set lo down 绕过：实测只会让发送直接失败。
+
+### 与 L3 结论的关系
+
+这一项**不影响**已经通过的 L3（设备信任 + 定向会话 + 定向消息），因为那条路径走 TCP；
+它只影响 CoAP 服务发现，也就是 Python 侧 discover() 的设备列表。

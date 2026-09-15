@@ -106,7 +106,10 @@ session server，这才是 `SESSION_OPENED result=-1` 的直接原因。
 
 ## 四、下一步（按优先级）
 
-1. **CoAP 发现（`found=0`）**——第 51 次会话已经把它缩小到 DSoftBus 内部，详见
+1. **CoAP 发现（`found=0`）**——**根因已定位**：DSoftBus 的 CoAP socket 被绑到了 loopback 网卡，
+   发现报文全部走 lo（lo 收发各 +12、eth0 tx 为 0）；关掉 lo 会让发送直接失败（SndbufErrors +13），
+   反证了绑定。建议修法是 **LD_PRELOAD 垫片**把 SO_BINDTODEVICE 的 "lo" 改写成 "eth0"
+   （不要重编 DSoftBus，也不要关 lo）。详见
    [`adapters/ohos/evidence/L3-REPORT.md`](../adapters/ohos/evidence/L3-REPORT.md) 第六节。要点：
    * **已排除 QEMU 网络**：自建探针 `bcast_probe` 证明单播与 `192.168.10.255` 子网广播都能到达对端
      （`255.255.255.255` 在本环境 ENETUNREACH，不要用）。

@@ -1,0 +1,10 @@
+﻿ls -l /root/softbus_probe 2>&1 | head -2
+ls: cannot access '/root/softbus_probe': No such file or directory
+[32mqemu-aarch64 ~[m # [Kgrep eth0 /proc/net/dev
+  eth0:       0       0    0    0    0     0          0         0      836      10    0    0    0     0       0          0
+[32mqemu-aarch64 ~[m # [Kgrep Udp: /proc/net/snmp
+Udp: InDatagrams NoPorts InErrors OutDatagrams RcvbufErrors SndbufErrors InCsumErrors IgnoredMulti
+Udp: 0 1 0 13 0 0 0 0
+[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
+OHCOBID_CMD_DONE
+[32mqemu-aarch64 ~[m # [K

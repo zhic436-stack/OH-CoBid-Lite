@@ -1,0 +1,7 @@
+﻿grep -E "lo:|eth0:" /proc/net/dev
+    lo:   14002      48    0    0    0     0          0         0    14002      48    0    0    0     0       0          0
+  eth0:     266       3    0    0    0     0          0         0      906      11    0    0    0     0       0          0
+[32mqemu-aarch64 ~[m # [Kgrep Udp: /proc/net/snmp
+Udp: InDatagrams NoPorts InErrors OutDatagrams RcvbufErrors SndbufErrors InCsumErrors IgnoredMulti
+Udp: 1 1 0 37 0 0 0 0
+[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE

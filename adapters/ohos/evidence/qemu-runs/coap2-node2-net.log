@@ -1,0 +1,23 @@
+﻿ip route get 192.168.10.255
+broadcast 192.168.10.255 dev eth0 src 192.168.10.3 uid 0 
+    cache <local,brd> 
+[32mqemu-aarch64 ~[m # [Kip route get 255.255.255.255
+RTNETLINK answers: Network is unreachable
+[32mqemu-aarch64 ~[m # [Kip route
+192.168.10.0/24 dev eth0 proto kernel scope link src 192.168.10.3 
+[32mqemu-aarch64 ~[m # echo ---UDP---
+---UDP---
+[32mqemu-aarch64 ~[m # [Kcat /proc/net/udp
+   sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops            
+  453: 00000000:1634 00000000:0000 07 00000000:00000000 00:00000000 00000000     0        0 6330 2 00000000ed518040 0          
+[32mqemu-aarch64 ~[m # [Kecho ---DEV---
+---DEV---
+[32mqemu-aarch64 ~[m # [Kcat /proc/net/dev
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:    9633      36    0    0    0     0          0         0     9633      36    0    0    0     0       0          0
+  eth0:     266       3    0    0    0     0          0         0      906      11    0    0    0     0       0          0
+ tunl0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
+OHCOBID_CMD_DONE
+[32mqemu-aarch64 ~[m # [K

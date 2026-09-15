@@ -1,0 +1,10 @@
+﻿grep eth0 /proc/net/dev
+  eth0:     266       3    0    0    0     0          0         0      906      11    0    0    0     0       0          0
+[32mqemu-aarch64 ~[m # [Kgrep Udp: /proc/net/snmp
+Udp: InDatagrams NoPorts InErrors OutDatagrams RcvbufErrors SndbufErrors InCsumErrors IgnoredMulti
+Udp: 1 1 0 25 0 0 0 0
+[32mqemu-aarch64 ~[m # [Kgrep -E "DISCOVERY|RESULT" /tmp/disco5.log
+DISCOVERY_OK id=123
+DISCOVERY_REQUEST result=0
+RESULT found=0 joined=0 join_result=-1 session=-1 sent=0 received=0
+[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
