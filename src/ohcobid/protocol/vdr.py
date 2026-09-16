@@ -59,6 +59,25 @@ class ObjectionStatus:
 
 #: F1–F4 的严重度规则表（规则判定，**不花模型调用**）。
 #: 执行类问题（F3）不是"答案错"，所以严重度低，不足以阻断 Lock。
+class IllegalTransition(RuntimeError):
+    """非法的异议状态迁移——出现即意味着审计链断了，必须立刻炸出来。"""
+
+
+#: 只允许这些迁移，其余一律 `IllegalTransition`：
+#:   OPEN → VERIFYING → VALIDATED → RESOLVED → ARCHIVED
+#:                    ↘ REJECTED  → ARCHIVED
+#:                    ↘ ARCHIVED（修正失败，直接归档）
+#: 明确禁止：ARCHIVED → OPEN（不得复活）、OPEN → RESOLVED（跳过验证等于没有证据）。
+LEGAL_TRANSITIONS: dict[str, frozenset[str]] = {
+    ObjectionStatus.OPEN: frozenset({ObjectionStatus.VERIFYING}),
+    ObjectionStatus.VERIFYING: frozenset({ObjectionStatus.VALIDATED, ObjectionStatus.REJECTED}),
+    ObjectionStatus.VALIDATED: frozenset({ObjectionStatus.RESOLVED, ObjectionStatus.ARCHIVED}),
+    ObjectionStatus.REJECTED: frozenset({ObjectionStatus.ARCHIVED}),
+    ObjectionStatus.RESOLVED: frozenset({ObjectionStatus.ARCHIVED}),
+    ObjectionStatus.ARCHIVED: frozenset(),
+}
+
+
 SEVERITY_BY_KIND: dict[str, float] = {
     FatalErrorKind.F2_EMPTY: 1.0,
     FatalErrorKind.F1_SCHEMA: 0.9,
@@ -97,9 +116,18 @@ class Objection:
     history: list[str] = field(default_factory=list)
 
     def transition(self, status: str) -> None:
-        """状态迁移并留痕（history 就是给评委看的生命周期证据）。"""
+        """状态迁移并留痕（history 就是给评委看的生命周期证据）。
+
+        只允许 `LEGAL_TRANSITIONS` 里的迁移；同状态重复调用是幂等空操作。
+        非法迁移直接抛 `IllegalTransition`——**审计链断了要立刻可见**，不能悄悄改状态。
+        """
         if status == self.status:
             return
+        allowed = LEGAL_TRANSITIONS.get(self.status, frozenset())
+        if status not in allowed:
+            raise IllegalTransition(
+                "非法状态迁移 {0} → {1}（异议 {2}）".format(self.status, status, self.objection_id)
+            )
         self.status = status
         self.history.append(status)
 
@@ -238,7 +266,6 @@ def run_vdr(
     resolution_budget: int = RESOLUTION_BUDGET,
     reliability: float = 1.0,
     domain_match: float = 1.0,
-    disputed_blocks: bool = False,
 ) -> VDRRecord:
     """跑一次「可验证分歧闭环」。
 
@@ -303,8 +330,6 @@ def run_vdr(
         blockers = [
             o for o in objections.values() if is_blocking(o, threshold, reliability, domain_match)
         ]
-        if disputed and disputed_blocks and not blockers:
-            blockers = []
         if not blockers:
             break
 
