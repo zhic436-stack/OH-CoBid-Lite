@@ -11,14 +11,23 @@
 #     udp InDatagrams  -> 对端 CoAP 流量有没有被本进程收到
 #     rewrite 计数增量 -> 垫片有没有改写目的地址
 #
-# 两臂对照（各 5 轮，共 10 轮）：
-#   arm A: 双端都跑主动探针（对称）
-#   arm B: node1 跑 server 被动模式，node2 跑主动探针（此前唯一一次成功就是这个配置）
-# 目的：区分“本来就不稳定”与“配置相关”。
+# 三臂对照：
+#   arm A: 双端都跑主动探针（对称，探针存活 20 秒）
+#   arm B: node1 跑 server 被动模式（存活 120 秒），node2 主动
+#   arm C: 双端都跑 server 模式（对称且都长驻）
+# 目的：区分“本来就不稳定”与“存活窗口/配置相关”。
+#
+# -ResetSoftbus：每轮开始前重启两端的 softbus（带垫片），使每轮从干净状态开始。
+# 2026-09-16 的 10 轮测试里 arm B 的 B2–B5 因上一轮 server 探针未退出而失效，
+# 所以独立轮次必须重置，否则测到的是上一轮的残留。
+# 另外：arm A（0/5）与“server + 主动”（1/1 双向成功）的差别可能只是探针存活窗口，
+# arm C 就是为此设计的对照。
 
 [CmdletBinding()]
 param(
-    [int]$RoundsPerArm = 5,
+    [string[]]$Arms = @('A', 'C'),
+    [int]$RoundsPerArm = 3,
+    [switch]$ResetSoftbus,
     [int]$WindowSec = 25,
     [int]$GapSec = 3,
     [int]$Port1 = 12346,
@@ -54,11 +63,17 @@ function Get-Metrics {
 }
 
 $summary = @()
-foreach ($arm in @('A', 'B')) {
+foreach ($arm in $Arms) {
     for ($round = 1; $round -le $RoundsPerArm; $round++) {
         Write-Host "--- arm $arm round $round ---" -ForegroundColor Cyan
-        Send-Node -Port $Port1 -Command @('killall softbus_probe 2>/dev/null', 'rm -f /tmp/probe1.log') | Out-Null
-        Send-Node -Port $Port2 -Command @('killall softbus_probe 2>/dev/null', 'rm -f /tmp/probe2.log') | Out-Null
+        Send-Node -Port $Port1 -Command @('killall -9 softbus_probe 2>/dev/null', 'rm -f /tmp/probe1.log') | Out-Null
+        Send-Node -Port $Port2 -Command @('killall -9 softbus_probe 2>/dev/null', 'rm -f /tmp/probe2.log') | Out-Null
+        if ($ResetSoftbus) {
+            foreach ($port in @($Port1, $Port2)) {
+                Send-Node -Port $port -Command @('killall -9 softbus_server_main 2>/dev/null; sleep 2; LD_PRELOAD=/root/fixbind.so softbus_server_main > /tmp/softbus_server.log 2>&1 &') -NoMarker -DelayMs 2000 -ReadSec 10 | Out-Null
+            }
+            Start-Sleep -Seconds 8
+        }
         Start-Sleep -Seconds 1
         $pre1 = Get-Metrics -Port $Port1 -ProbeLog '/tmp/probe1.log'
         $pre2 = Get-Metrics -Port $Port2 -ProbeLog '/tmp/probe2.log'
@@ -67,6 +82,10 @@ foreach ($arm in @('A', 'B')) {
             Send-Node -Port $Port1 -Command @('/root/softbus_probe > /tmp/probe1.log 2>&1 &') -NoMarker -DelayMs 2000 -ReadSec 10 | Out-Null
             Start-Sleep -Seconds $GapSec
             Send-Node -Port $Port2 -Command @('/root/softbus_probe > /tmp/probe2.log 2>&1 &') -NoMarker -DelayMs 2000 -ReadSec 10 | Out-Null
+        } elseif ($arm -eq 'C') {
+            Send-Node -Port $Port1 -Command @('/root/softbus_probe server > /tmp/probe1.log 2>&1 &') -NoMarker -DelayMs 2000 -ReadSec 10 | Out-Null
+            Start-Sleep -Seconds $GapSec
+            Send-Node -Port $Port2 -Command @('/root/softbus_probe server > /tmp/probe2.log 2>&1 &') -NoMarker -DelayMs 2000 -ReadSec 10 | Out-Null
         } else {
             Send-Node -Port $Port1 -Command @('/root/softbus_probe server > /tmp/probe1.log 2>&1 &') -NoMarker -DelayMs 2000 -ReadSec 10 | Out-Null
             Start-Sleep -Seconds $GapSec

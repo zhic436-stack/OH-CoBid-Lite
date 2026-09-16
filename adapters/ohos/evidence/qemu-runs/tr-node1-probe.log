@@ -1,0 +1,6 @@
+﻿grep -c DEVICE_FOUND /tmp/probeA.log; echo P; grep -E "DEVICE_FOOUND|DEVICE_ADDR|RESULT" /tmp/probeA.log
+1
+P
+DEVICE_FOUND networkId=0AA77018940B57EA55B81CCAA50B9970FAC5E9B58FD1240F93F23F1DF9BA984F deviceName=openEuler deviceTypeId=175 addrs=1
+DEVICE_ADDR index=0 type=3 ip=192.168.10.3 port=33291
+[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE

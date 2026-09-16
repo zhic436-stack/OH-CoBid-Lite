@@ -1,0 +1,31 @@
+﻿echo M1; grep -c "sendto-rewrite" /tmp/softbus_server.log
+M1
+0
+[32mqemu-aarch64 ~[m # [Kecho M2; grep -c "sendmsg-rewrite" /tmp/softbus_server.log
+M2
+0
+[32mqemu-aarch64 ~[m # [Kecho M3; grep -c "sendmsg" /tmp/softbus_server.log
+M3
+0
+[32mqemu-aarch64 ~[m # [Kecho M4; grep -c "send-peer" /tmp/softbus_server.log
+M4
+31
+[32mqemu-aarch64 ~[m # [Kecho M5; grep -c "sendto fd" /tmp/softbus_server.log
+M5
+46
+[32mqemu-aarch64 ~[m # [Kecho M6; grep Udp: /proc/net/snmp | tail -1
+M6
+Udp: 94 1 0 83 0 0 0 0
+[32mqemu-aarch64 ~[m # [Kecho M7; grep -c DEVICE_FOUND /tmp/probeA.log 2>/dev/null; grep  -c DEVICE_FOUND /tmp/probeB.log 2>/dev/null
+M7
+1
+[32mqemu-aarch64 ~[m # [Kecho M8; grep "sendmsg\|send-peer\|sendto fd" /tmp/softbus_serveer.log | tail -6
+M8
+[fixbind] sendto fd=18 -> inet 192.168.10.3:5684 len=294
+[fixbind] sendto fd=18 -> inet 192.168.10.3:5684 len=294
+[fixbind] sendto fd=18 -> inet 192.168.10.3:5684 len=294
+[fixbind] sendto fd=18 -> inet 192.168.10.3:5684 len=294
+[LNN]ble heartbeat stu[fixbind] sendto fd=18 -> inet 192.168.10.3:5684 len=294
+[fixbind] sendto fd=18 -> inet 192.168.10.3:5684 len=294
+[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
+

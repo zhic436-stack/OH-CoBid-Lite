@@ -106,15 +106,18 @@ session server，这才是 `SESSION_OPENED result=-1` 的直接原因。
 
 ## 四、下一步（按优先级）
 
-1. **CoAP 发现（`found=0`）**——**根因已定位且已有绕过方案，但还不稳定**。
+1. **CoAP 发现（`found=0`）**——**根因已定位、绕过方案已验证、复现率已收敛（第十节）**。
    真因不是网卡绑定（第七节那个推断被自己推翻），而是发现请求被 `connect()` 到
    **`0.0.0.0:5684`**——目的地址 0.0.0.0 在内核里等于“本机”，只能走 loopback，
    所以报文永远出不了 eth0。
    绕过方案：`adapters/ohos/fixbind.c`（LD_PRELOAD 垫片）把目的地址 0.0.0.0 改写为子网广播，
    用 `LD_PRELOAD=/root/fixbind.so softbus_server_main ...` 启动。效果：垫片日志出现改写、
    eth0 开始收发（+24/+30）、UDP InDatagrams 0 → 73，并**有一次**拿到完整 `DEVICE_FOUND`
-   （networkId/deviceName/deviceTypeId + ETH 地址端口）。但 3 次尝试只成功 1 次，
-   **不能写成“发现已通过”**，下一步是查复现率。详见
+   （networkId/deviceName/deviceTypeId + ETH 地址端口）。
+   **复现率收敛结果**：两端都用 `server` 长驻模式（120 秒）时 **2/2 成功且双向**；
+   两端都用 20 秒短命探针时 **0/8 全部失败**。三个臂调用同一段发现代码，唯一自变量是存活窗口，
+   数据面指标两侧一致（每轮 `eth0 tx` +40~48、`Udp InDatagrams` +48、垫片改写 24 次），故失败不在网络层。
+   **残留反对**：C 臂排在 A 臂之后（顺序效应未排除）、本轮未重启 QEMU（跨启动复现性未测）。详见
    [`adapters/ohos/evidence/L3-REPORT.md`](../adapters/ohos/evidence/L3-REPORT.md) 第六节。要点：
    * **已排除 QEMU 网络**：自建探针 `bcast_probe` 证明单播与 `192.168.10.255` 子网广播都能到达对端
      （`255.255.255.255` 在本环境 ENETUNREACH，不要用）。

@@ -1,0 +1,42 @@
+﻿START 2026-09-16T07:56:32.1291121+08:00
+STAGE deploy
+so12346 Match          : True
+probe12346 Match          : True
+so12347 Match          : True
+probe12347 Match          : True
+STAGE fresh softbus with tracing shim
+STAGE one discovery round
+STAGE collect
+--- node1 ---
+n1 M1
+n1 0
+n1 M2
+n1 0
+n1 M3
+n1 0
+n1 M4
+n1 31
+n1 M5
+n1 46
+n1 M6
+n1 Udp: 94 1 0 83 0 0 0 0
+n1 M7
+n1 1
+n1 M8
+--- node2 ---
+n2 M1
+n2 0
+n2 M2
+n2 0
+n2 M3
+n2 0
+n2 M4
+n2 29
+n2 M5
+n2 36
+n2 M6
+n2 Udp: 92 1 0 83 0 0 0 2
+n2 M7
+n2 1
+n2 M8
+STAGE done

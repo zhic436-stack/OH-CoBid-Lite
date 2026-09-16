@@ -47,12 +47,36 @@
 static int (*g_real_setsockopt)(int, int, int, const void *, socklen_t) = NULL;
 static int (*g_real_bind)(int, const struct sockaddr *, socklen_t) = NULL;
 static ssize_t (*g_real_sendto)(int, const void *, size_t, int, const struct sockaddr *, socklen_t) = NULL;
+static ssize_t (*g_real_sendmsg)(int, const struct msghdr *, int) = NULL;
+static ssize_t (*g_real_send)(int, const void *, size_t, int) = NULL;
+static int (*g_real_getpeername)(int, struct sockaddr *, socklen_t *) = NULL;
 static int (*g_real_connect)(int, const struct sockaddr *, socklen_t) = NULL;
 
 static void Trace(const char *what, int fd, const char *detail)
 {
     fprintf(stderr, "[fixbind] %s fd=%d %s\n", what, fd, detail == NULL ? "" : detail);
     fflush(stderr);
+}
+
+static const char *Describe(const struct sockaddr *addr, char *buffer, size_t size);
+
+/* A connected UDP socket passes no destination to send/sendmsg, so the peer has
+ * to be queried to make replies visible in the trace. */
+static void TracePeer(const char *what, int fd)
+{
+    struct sockaddr_in peer;
+    socklen_t len = sizeof(peer);
+    char detail[128];
+    if (g_real_getpeername == NULL) {
+        g_real_getpeername = dlsym(RTLD_NEXT, "getpeername");
+        if (g_real_getpeername == NULL) {
+            return;
+        }
+    }
+    if (g_real_getpeername(fd, (struct sockaddr *)&peer, &len) != 0) {
+        return;
+    }
+    Trace(what, fd, Describe((const struct sockaddr *)&peer, detail, sizeof(detail)));
 }
 
 static const char *Describe(const struct sockaddr *addr, char *buffer, size_t size)
@@ -135,6 +159,41 @@ int connect(int fd, const struct sockaddr *addr, socklen_t len)
         Trace("connect", fd, Describe(addr, detail, sizeof(detail)));
     }
     return g_real_connect(fd, addr, len);
+}
+
+ssize_t sendmsg(int fd, const struct msghdr *msg, int flags)
+{
+    char detail[160];
+    if (g_real_sendmsg == NULL) {
+        g_real_sendmsg = dlsym(RTLD_NEXT, "sendmsg");
+    }
+    if (msg != NULL && msg->msg_name != NULL &&
+        (size_t)msg->msg_namelen >= sizeof(struct sockaddr_in) &&
+        ((const struct sockaddr *)msg->msg_name)->sa_family == AF_INET) {
+        struct sockaddr_in rewritten;
+        memcpy(&rewritten, msg->msg_name, sizeof(rewritten));
+        if (RedirectUnspecified(fd, &rewritten)) {
+            struct msghdr copy = *msg;
+            copy.msg_name = &rewritten;
+            copy.msg_namelen = sizeof(rewritten);
+            Trace("sendmsg-rewrite", fd,
+                Describe((const struct sockaddr *)&rewritten, detail, sizeof(detail)));
+            return g_real_sendmsg(fd, &copy, flags);
+        }
+        Trace("sendmsg", fd, Describe((const struct sockaddr *)msg->msg_name, detail, sizeof(detail)));
+    } else {
+        TracePeer("sendmsg-peer", fd);
+    }
+    return g_real_sendmsg(fd, msg, flags);
+}
+
+ssize_t send(int fd, const void *buf, size_t len, int flags)
+{
+    if (g_real_send == NULL) {
+        g_real_send = dlsym(RTLD_NEXT, "send");
+    }
+    TracePeer("send-peer", fd);
+    return g_real_send(fd, buf, len, flags);
 }
 
 ssize_t sendto(int fd, const void *buf, size_t len, int flags, const struct sockaddr *dest, socklen_t destLen)

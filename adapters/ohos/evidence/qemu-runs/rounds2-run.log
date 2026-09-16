@@ -1,0 +1,9 @@
+﻿START 2026-09-16T07:59:33.6262851+08:00
+PAIR-FAIL A recorded QEMU session is still running. Use -Stop first: D:\OH-CoBid-Lite\adapters\ohos\evidence\qemu-runs\session.json
+PROV-FAIL 12346
+PROV-FAIL 12347
+so12346 Match          : True
+probe12346 Match          : True
+so12347 Match          : True
+probe12347 Match          : True
+STAGE rounds A/C with reset

@@ -1,0 +1,6 @@
+﻿arm,round,n1_eth0_tx_pre,n1_eth0_tx_post,n1_udp_in_pre,n1_udp_in_post,n1_rewrite_pre,n1_rewrite_post,n1_devfound,n2_eth0_tx_pre,n2_eth0_tx_post,n2_udp_in_pre,n2_udp_in_post,n2_rewrite_pre,n2_rewrite_post,n2_devfound
+A,1,142,186,130,178,,24,0,145,193,117,165,,24,0
+A,2,239,283,226,274,,24,0,244,292,213,261,,24,0
+A,3,337,381,322,370,,24,0,344,392,309,357,,24,0
+C,1,434,474,418,466,,24,1,443,485,405,453,,24,1
+C,2,528,568,514,562,,24,1,537,579,501,549,,24,1
