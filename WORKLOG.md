@@ -3930,3 +3930,25 @@ LLM 调用：差 -5 ； tokens：差 -3995
 - 现场必问 4 条与回答（含「是不是减少通信」「跑在 OH 真机吗」「质量有没有下降」）
 - **明确不要做的 5 条**（不加实时跨设备、不说 OH 真机、不说性能提升 xx%、不现场跑 900/180 runs、不把单任务数字说成结论）
 - 可选的「通信能力演示」单独成节，并写死口径：那是通信底座验收，与算法实验是两件事
+---
+
+## 会话 87（2026-09-16）｜回答「项目怎么用」：新增 docs/使用手册.md（PowerShell 口径）
+
+### 一、发现一个真问题
+`README.md` 第八节「快速开始」的命令是 **bash 语法**（`PYTHONPATH=src python -m ...`），
+在 **Windows PowerShell 里抄不动**——本项目就在 Windows 上开发。原块保留，另加提示与手册指引。
+
+### 二、`docs/使用手册.md`（新增，5053 字符）
+按「**我想做什么 → 跑什么**」组织，而不是按模块罗列：
+- **§0 一次性准备**：`$env:PYTHONPATH="src"` + `$env:PYTHONIOENCODING="utf-8"`；凭据 `.env` 不入库
+- **§1 速查表**：11 条常见意图 → 命令 → 耗时
+- **§2 看懂系统**：`python tools/demo_g3.py`（无需凭据、秒级；强调这不是实验）
+- **§3 跑实验**：冒烟 / 常用开关表 / **按冻结口径跑** / 两份冻结配置别用错（`frozen_v1`=900 runs 主实验，`frozen_phase2A_v1`=180 runs 复现轮）
+- **§4 出产物与自检**：pytest / check_submission / make_figures / statistics_report
+- **§5 跨设备通信验收**：`run_bridge_channel.ps1 -SendTest`、陈旧产物守卫与重编命令、**判定以证据目录为准（控制台摘要只显示部分行）**
+- **§6 产物在哪**：results / logs / evidence 三处对照表
+- **§7 常见坑 6 条**：PowerShell 语法、中文乱码、`.env`、别改冻结配置、别动冻结通信底座、**`--limit` 会破坏冻结闸门**（闸门校验任务数）
+- **§8 口径边界三不要**
+
+### 三、命令都实跑过
+`tools/check_submission.py` / `statistics_report.py` / `run_cross_device_g3.py` / `make_figures.py` / `build_submission_manifest.py` 五个工具全部探活通过（注意 `make_figures.py` 无 `--help`，直接运行就会重新生成 4 张 SVG）。测试 `pytest -q` 退出码 0。
