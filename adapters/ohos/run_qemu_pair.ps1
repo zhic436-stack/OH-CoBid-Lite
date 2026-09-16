@@ -33,6 +33,16 @@ param(
     [int]$BridgeGuestPort = 0,
     [int]$BridgeHostPort1 = 0,
     [int]$BridgeHostPort2 = 0,
+    # Host<->guest byte channel over virtio-serial. Unlike -netdev user this needs
+    # no guest IP stack at all: the host TCP socket is spliced straight onto a
+    # guest character device (/dev/vport0p1). The bridge protocol is a framed byte
+    # stream, so a raw pipe is the right shape - and it sidesteps the slirp ARP
+    # failure documented in L3-REPORT section 17.
+    [int]$VirtioSerialHostPort1 = 0,
+    [int]$VirtioSerialHostPort2 = 0,
+    # Host-owned listening for the bridge chardevs: QEMU dials out (client mode)
+    # instead of accepting. Rationale in the chardev block below.
+    [switch]$BridgeHostListen,
     [string]$LogDir = (Join-Path $PSScriptRoot 'evidence\qemu-runs'),
     [switch]$DryRun,
     [switch]$Stop
@@ -164,6 +174,38 @@ if ($NetworkMode -eq 'Multicast') {
         '-netdev', "socket,id=n2,connect=127.0.0.1:$SocketPort",
         '-device', 'virtio-net-device,netdev=n2,mac=52:54:00:12:34:57'
     )
+}
+
+if ($VirtioSerialHostPort1 -gt 0 -or $VirtioSerialHostPort2 -gt 0) {
+    # pci-serial (16550 over the generic 8250 driver) rather than virtio-serial:
+    # this kernel has no virtio_console, so virtio-serial never created /dev/vport*.
+    # The guest names the PCI 16550 /dev/ttyS0 - verified in /proc/tty/driver/serial:
+    # "0: uart:16550A port:00001000 irq:49 tx:0 rx:0". ttyS1..ttyS3 exist as static
+    # nodes but report uart:unknown, so opening them yields a dead stream.
+    #
+    # -BridgeHostListen flips the chardev direction. With the default server=on the
+    # listener is one-shot: after the first connect/disconnect pair QEMU stops
+    # accepting, and the guest tty then reports EOF forever - the bridge exits at
+    # once (measured 2026-09-16). Client mode with reconnect=5 puts the listener on
+    # the host side, which owns the socket lifetime and re-establishes the channel.
+    # This QEMU build rejects 'reconnect' outright ("Invalid parameter 'reconnect'",
+    # measured 2026-09-16 12:11). Client mode without it still keeps the property
+    # that matters: the host owns the listening socket, so a host-side
+    # connect/disconnect cycle can no longer destroy the listener the way QEMU's
+    # one-shot server=on listener was destroyed (which left the guest tty at EOF).
+    $chardevTail = if ($BridgeHostListen) { '' } else { ',server=on,wait=off' }
+    if ($VirtioSerialHostPort1 -gt 0) {
+        $net1 += @(
+            '-chardev', "socket,id=br1,host=127.0.0.1,port=$VirtioSerialHostPort1,$chardevTail",
+            '-device', 'pci-serial,chardev=br1'
+        )
+    }
+    if ($VirtioSerialHostPort2 -gt 0) {
+        $net2 += @(
+            '-chardev', "socket,id=br2,host=127.0.0.1,port=$VirtioSerialHostPort2,$chardevTail",
+            '-device', 'pci-serial,chardev=br2'
+        )
+    }
 }
 
 if ($BridgeGuestPort -gt 0) {

@@ -2614,3 +2614,117 @@ L3 CoAP 发现：未通过，已缩圈到 DSoftBus 内部（排除 QEMU 网络�
 L4：未开始
 离线测试：260 passed
 ```
+
+---
+
+## 2026-09-16 · 第 52 次会话（宿主↔客户机字节通道：四处测量装置缺陷与一次工具链自伤）
+
+交接人：dsh
+
+### 一、本轮目标
+把「宿主 Python ↔ 客户机 `softbus_bridge`」的字节通道打通（QEMU pci-serial），为 L4 最小端到端清路。
+
+### 二、被推翻的结论（先写反对）
+1. 「pci-serial 已可用、桥已打开 /dev/ttyS1」——**推翻**。`/proc/tty/driver/serial` 实测只有
+   `0: uart:16550A port:00001000 irq:49` 是真设备，ttyS1/2/3 报 `uart:unknown`，是静态空节点；
+   桥此前开在一个没有驱动的节点上，字节永远没人收。真端口是 **/dev/ttyS0** —— 改到 ttyS0 后
+   `BRIDGE_RAW_MODE` 才第一次打印出来。
+2. 「宿主 connect 成功 + 桥在跑 = 通道可用」——**再次推翻**。QEMU `-chardev socket,server=on` 的监听是
+   一次性的：第一次 connect/disconnect 之后监听消失，客户机 tty 此后恒 EOF，桥在 `ReadFully` 失败处直接退出
+   （日志证据：`BRIDGE_CHANNEL` 之后立刻 `BRIDGE_DONE`）。桥已改为对 EOF 容忍——等真客户端，不再自杀。
+
+### 三、测量装置缺陷清单（本轮真正的工作量）
+1. **chardev 方向**：改为宿主持有监听、QEMU 反连。据此发现**本机 QEMU 构建拒绝 `reconnect`**
+   （`Invalid parameter 'reconnect'`），退化为纯 client 模式。
+2. **网络模式**：`run_qemu_pair.ps1` 默认 `Multicast`，本机 `bind 230.0.0.1` 失败
+   （`can't bind ip=230.0.0.1 to socket: Unknown error`）。L3 一直显式用 `-NetworkMode Socket`，本轮对齐。
+3. **端口占用**：失败运行遗留的宿主监听进程会一直占着 19627/19628，下一次 bind 报 WinError 10013。
+   已加启动清扫 + `trap` 异常回收。
+4. **工具链自伤（值得记住）**：用 JS 模板串生成 PowerShell 时，`"evidence\qemu-runs\"` 里的 `\q`/`\r`
+   属于未定义转义，反斜杠被吞，证据一度写进 `evidenceqemu-runs...`；`'bin\softbus_bridge'` 同样变成
+   `binsoftbus_bridge`。已改成 Join-Path 拼接，路径不在字符串里写反斜杠。
+
+### 四、新增的反假成功回归测试
+`tests/test_bridge_channel_evidence.py`（4 项，全过）：
+1. 静默对端 → `hello_reply=None`（连接成功不算送达）
+2. 应答对端 → hello/discover 应答可解析
+3. go 文件出现前**一个字节都不发**（早发会滞留 tty 缓冲，让桥读到错位半帧）
+4. 帧格式 = 4 字节大端长度 + UTF-8 JSON（与客户机桥协议一致）
+
+### 五、通道验证的一键序列（`adapters/ohos/run_bridge_channel.ps1`）
+停旧对 → 等端口真可绑 → 宿主监听（确认 HOST_LISTEN）→ 起 QEMU（Socket + 反向 chardev）→ provision
+→ 部署桥 → 客户机在 /dev/ttyS0 起桥 → 看到 BRIDGE_CHANNEL 才放行 go → 判定写 verdict.txt。
+
+所有 QEMU 结论仅适用于 openEuler Embedded 的 DSoftBus 兼容栈，**不得写成 OpenHarmony 兼容栈验证（非真机）**。
+
+---
+
+## 2026-09-16 · 第 53 次会话（宿主→客户机不通的根因：recv() 用在了 tty 上）
+
+交接人：dsh
+
+### 一、决定性测量（三个互相独立的计数器，同一次运行内读取）
+诊断脚本 `adapters/ohos/diagnose_serial_channel.ps1`：
+1. 宿主原始字节探针（`bridge_host.py --raw`，发 76 字节**不含换行**的图案，另有带换行变体）
+2. 客户机 `/proc/tty/driver/serial` 的 UART 硬件计数器
+3. 桥自己的日志
+
+结果（`evidence/qemu-runs/20260916-121926-serial-diag/`，以及 12:21 那次复现）：
+- **客户机→宿主：通。** 客人 `printf 'GUEST_TO_HOST_A/B' > /dev/ttyS0` → 宿主原样收到 32 字节
+  （`raw_rx_hex` 逐字节可核对）；客人 UART `tx:32` 与之一致。
+- **宿主→客户机：字节到了 UART，没到桥。** 宿主发 229 字节（76+77+76），客人 UART `rx:229`
+  完全对上，而桥日志**一条数据相关行都没有**（无错帧、无 kind 行、无读错误）。
+
+### 二、被推翻的假设（列出来，免得下次重犯）
+- 「宿主 connect 成功 = 通道可用」——第 52 次已推翻。
+- 「桥开在 ttyS1 死节点上」——已推翻（真端口是 ttyS0，改后 `BRIDGE_RAW_MODE` 才出现）。
+- **「规范模式（canonical）让 read() 不返回」——本轮被推翻。** 桥自己回读 termios 的硬证据：
+  `BRIDGE_RAW_MODE tcsetattr=0` 且 `BRIDGE_TERMIOS icanon=0 echo=0 isig=0 vmin=1 vtime=0`；
+  连「带换行」的第二个变体也没能让字节出现。行规约缓冲这条解释不成立。
+
+### 三、根因（代码级）
+`softbus_bridge.c` 的 `ReadFully`/`WriteFully` 用的是 **`recv()` / `send()`**——socket 专用调用。
+字符设备路径上的 `fd` 是 `/dev/ttyS0`，不是 socket，`recv()` 立即失败（ENOTSOCK）返回 -1；
+再叠加同轮早先为修「桥秒退」而加的 EOF 容忍重试，故障就变成
+**每 100ms 静默重试、永不报错、永不读到**——正是「UART rx=229 而桥零日志」的形状。
+
+修法：socket 上 `read()`/`write()` 与 `recv()`/`send(...,0)` 等价，故统一改用 `read`/`write`，
+一份实现同时服务 socket 与字符设备；并让**首次读错误必须留痕** `BRIDGE_READ_ERROR errno=N`。
+教训与纪律一致：重试必须伴随可观测的失败信号，否则「永远在读、永远读不到」会藏在重试后面——
+这个 bug 已经藏了一整轮。
+
+### 四、附带产物
+- `bridge_host.py` 新增 `--raw` 原始字节探针；发送图案做成 `[无换行, 带换行, 无换行]` 三变体，
+  一次运行即可判别「行规约缓冲」类假设，并把 `raw_variant_lens` 写进 JSON 证据。
+- `tests/test_bridge_channel_evidence.py` 扩到 6 项（新增：静默对端 `raw_rx_len==0`；
+  对端回字节时长度与内容都对）。
+
+所有 QEMU 结论仅适用于 openEuler Embedded 的 DSoftBus 兼容栈，**不得写成 OpenHarmony 兼容栈验证（非真机）**。
+
+---
+
+## 2026-09-16 · 第 54 次会话（通道判定转绿：BRIDGE_CHANNEL_VERIFIED）
+
+交接人：dsh
+
+修掉设备侧桥的两个真 bug 后，**宿主 Python ↔ 客户机 softbus_bridge 的字节通道打通**：
+
+- 修 1：`softbus_bridge.c` 的 `ReadFully`/`WriteFully` 用 `recv`/`send`（socket 专用）——
+  字符设备上必然 ENOTSOCK 失败；叠加 EOF 容忍重试后变成「每 100ms 静默重试、永不报错、永不读到」。
+  统一改用 `read`/`write`，并让首次读错误必须留痕 `BRIDGE_READ_ERROR errno=N`。
+- 修 2：桥用字面量 `"kind":"` 搜索字段，而 `json.dumps` 默认输出 `"kind": "…"`（冒号后有空格），
+  导致每帧 `BRIDGE_KIND_MISSING`。宿主改紧凑分隔符，桥侧容忍空白，并把线上字节钉进测试。
+- 修 3（测量装置）：判定脚本在结果文件刚创建、还没写完时就读取解析 → 通道已通的两次运行仍报 FAILED；
+  改为 `WaitForExit` + 重试解析。另外 `bridge_host.py` 外层循环只看 `hello_reply`，
+  拿到 `devices` 后仍回到 `accept()` 挂到 `--seconds` 才写结果文件——已改为任一终态即退出。
+
+判定证据（`evidence/qemu-runs/20260916-123124-bridge/`）：宿主 `HOST_DISCOVER … reply={"kind":"devices","devices":[]}`
++ `HOST_DONE devices=True`（两端口），客人 `BRIDGE_HELLO` → `BRIDGE_DISCOVER devices=0`（两节点）。
+完整报告：`adapters/ohos/evidence/BRIDGE-CHANNEL-REPORT.md`。
+
+**残留反对（必须与结论同时引用）**：`devices=[]` 是因为本轮没跑 CoAP 发现——验证的是**传输通道**，
+不等于发现到对端；桥的 `send` 仍是桩（`BRIDGE_SEND_UNSUPPORTED`），会话未接入桥，
+**L4 最小端到端尚未开始**；所有结论仅适用于 openEuler Embedded 的 DSoftBus 兼容栈跑在 QEMU 上，
+**不是 OpenHarmony 真机**。
+
+所有 QEMU 结论仅适用于 openEuler Embedded 的 DSoftBus 兼容栈，**不得写成 OpenHarmony 兼容栈验证（非真机）**。

@@ -1,0 +1,48 @@
+﻿cat /proc/tty/driver/serial; echo ---STTY---; stty -F /dev/ttyS00 -a 2>&1 | head -4; echo ---BRLOG---; cat /tmp/br.log
+serinfo:1.0 driver revision:
+0: uart:16550A port:00001000 irq:49 tx:32 rx:229 RTS|CTS|DTR|DSR|CD
+1: uart:unknown port:00000000 irq:0
+2: uart:unknown port:00000000 irq:0
+3: uart:unknown port:00000000 irq:0
+---STTY---
+speed 9600 baud; rows 0; columns 0; line = 0;
+intr = ^C; quit = ^\; erase = ^?; kill = ^U; eof = ^D; eol = <undef>;
+eol2 = <undef>; swtch = <undef>; start = ^Q; stop = ^S; susp = ^Z; rprnt = ^R;
+werase = ^W; lnext = ^V; discard = ^O; min = 1; time = 0;
+---BRLOG---
+[TRAN]CreateSessionServer: pkgName=ohcobid_bridge, sessionName=ohcobid_session
+[LNN]NodeStateCbCount is 10
+[LNN]BusCenterClientInit init OK!
+[DISC]Init success as client side
+[TRAN]init tcp direct channel success.
+[CONN]proxy auth byteSize[39992], messageSize[4096]
+[TRAN]trans udp channel manager init success.
+[TRAN]init trans client success
+[TRAN]ReCreateSessionServerToServer
+[TRAN]ReCreateSessionServerToServer ok
+[COMM]softbus server register service success!
+
+[COMM]softbus sdk frame init success.
+[TRAN]session name [ohcobid_session], pkg name [ohcobid_bridge]
+[TRAN]CreateSessionServer ok: ret=0
+SESSION_SERVER result=0
+[COMM]exist same pkg name
+[COMM]Add CheckPkgNameInfo failed.
+[COMM]SoftBusClientStub::OnReceived, code = 265
+[DISC]Sdk OnPublishSuccess, publishId = 123
+PUBLISH_OK id=123
+[DISC]PublishService send request ret = 0!
+PUBLISH_REQUEST result=0
+[COMM]exist same pkg name
+[COMM]Add CheckPkgNameInfo failed.
+[COMM]SoftBusClientStub::OnReceived, code = 262
+[DISC]Sdk OnDiscoverySuccess, subscribeId = 123
+DISCOVERY_OK id=123
+DISCOVERY_REQUEST result=0
+BRIDGE_RAW_MODE path=/dev/ttyS0 tcsetattr=0 errno=2
+BRIDGE_TERMIOS icanon=0 echo=0 isig=0 vmin=1 vtime=0
+BRIDGE_CHANNEL path=/dev/ttyS0 seconds=240
+[32mqemu-aarch64 ~[m # [Kprintf 'OHCOBID_%s\n' CMD_DONE
+OHCOBID_CMD_DONE
+
+

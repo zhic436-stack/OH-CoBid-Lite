@@ -1,0 +1,38 @@
+[
+  {
+    "port": 19627,
+    "accepted": true,
+    "go": true,
+    "attempts": 1,
+    "hello_reply": null,
+    "discover_reply": {
+      "kind": "devices",
+      "devices": []
+    },
+    "first_reply_kind": "devices",
+    "raw_tx_len": 0,
+    "raw_variant_lens": [],
+    "raw_rx_len": null,
+    "raw_rx_hex": "",
+    "raw_rx_ascii": "",
+    "error": null
+  },
+  {
+    "port": 19628,
+    "accepted": true,
+    "go": true,
+    "attempts": 1,
+    "hello_reply": null,
+    "discover_reply": {
+      "kind": "devices",
+      "devices": []
+    },
+    "first_reply_kind": "devices",
+    "raw_tx_len": 0,
+    "raw_variant_lens": [],
+    "raw_rx_len": null,
+    "raw_rx_hex": "",
+    "raw_rx_ascii": "",
+    "error": null
+  }
+]

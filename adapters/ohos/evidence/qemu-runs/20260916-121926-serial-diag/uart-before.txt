@@ -1,0 +1,10 @@
+﻿cat /proc/tty/driver/serial
+serinfo:1.0 driver revision:
+0: uart:16550A port:00001000 irq:49 tx:0 rx:0 CTS|DSR|CD
+1: uart:unknown port:00000000 irq:0
+2: uart:unknown port:00000000 irq:0
+3: uart:unknown port:00000000 irq:0
+[32mqemu-aarch64 ~[m # [Kprintf 'OHCOBID_%s\n' CMD_DONE
+OHCOBID_CMD_DONE
+
+

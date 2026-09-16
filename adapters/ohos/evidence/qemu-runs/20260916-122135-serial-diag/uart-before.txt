@@ -1,0 +1,14 @@
+﻿cat /proc/tty/driver/serial; echo ---STTY---; stty -F /dev/ttyS00 -a 2>&1 | head -4
+serinfo:1.0 driver revision:
+0: uart:16550A port:00001000 irq:49 tx:0 rx:0 CTS|DSR|CD
+1: uart:unknown port:00000000 irq:0
+2: uart:unknown port:00000000 irq:0
+3: uart:unknown port:00000000 irq:0
+---STTY---
+speed 9600 baud; rows 0; columns 0; line = 0;
+intr = ^C; quit = ^\; erase = ^?; kill = ^U; eof = ^D; eol = <undef>;
+eol2 = <undef>; swtch = <undef>; start = ^Q; stop = ^S; susp = ^Z; rprnt = ^R;
+werase = ^W; lnext = ^V; discard = ^O; min = 1; time = 0;
+[32mqemu-aarch64 ~[m # [Kprintf 'OHCOBID_%s\n' CMD_DONE
+OHCOBID_CMD_DONE
+

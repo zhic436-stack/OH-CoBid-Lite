@@ -17,17 +17,25 @@
  * documented in dsoftbus.py, so this bridge stays on the safe side until the
  * deviceauth group check is wired in.
  *
- * Usage: softbus_bridge <tcp-port> <seconds>
+ * Usage: softbus_bridge <tcp-port> <seconds>       TCP listener (needs host->guest IP reachability)
+ *        softbus_bridge <char-device> <seconds>    virtio-serial port, e.g. /dev/vport0p1
+ *
+ * The character-device form is the one that works under QEMU here: -netdev user
+ * hostfwd cannot deliver to this guest (see L3-REPORT section 17), while
+ * -chardev socket + virtserialport splices the host TCP socket straight onto the
+ * guest device with no IP stack involved.
  */
 
 #include <arpa/inet.h>
 #include <errno.h>
+#include <fcntl.h>
 #include <netinet/in.h>
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <sys/socket.h>
+#include <termios.h>
 #include <time.h>
 #include <unistd.h>
 
@@ -185,11 +193,18 @@ static int StartBus(void)
 
 /* --- bridge protocol -------------------------------------------------- */
 
+/* This was recv()/send(). On a socket those are right, but the character-device
+ * channel (/dev/ttyS0, the QEMU pci-serial path) is not a socket: recv() fails
+ * with ENOTSOCK and returns -1 immediately, so the framed loop could never read a
+ * byte - no data ever crossed, and with the EOF-tolerant retry above the failure
+ * was invisible (measured: guest UART rx=229 while the bridge log stayed empty).
+ * read()/write() are equivalent to recv()/send(..., 0) on sockets and correct on
+ * character devices, so one implementation now serves both. */
 static int ReadFully(int fd, void *buffer, size_t length)
 {
     size_t done = 0;
     while (done < length) {
-        ssize_t n = recv(fd, (char *)buffer + done, length - done, 0);
+        ssize_t n = read(fd, (char *)buffer + done, length - done);
         if (n <= 0) {
             return -1;
         }
@@ -202,7 +217,7 @@ static int WriteFully(int fd, const void *buffer, size_t length)
 {
     size_t done = 0;
     while (done < length) {
-        ssize_t n = send(fd, (const char *)buffer + done, length - done, 0);
+        ssize_t n = write(fd, (const char *)buffer + done, length - done);
         if (n <= 0) {
             return -1;
         }
@@ -229,13 +244,24 @@ static int SendFrame(int fd, const char *payload)
  * framing already guarantees the payload is one complete JSON object. */
 static int JsonStringField(const char *json, const char *field, char *out, size_t cap)
 {
+    /* Tolerate whitespace after the colon: the host used to serialise with
+     * json.dumps' default separators ("kind": "hello"), which never matched the
+     * literal marker and turned every frame into BRIDGE_KIND_MISSING while the
+     * transport itself was perfectly healthy. */
     char marker[64];
-    (void)snprintf(marker, sizeof(marker), "\"%s\":\"", field);
+    (void)snprintf(marker, sizeof(marker), "\"%s\":", field);
     const char *start = strstr(json, marker);
     if (start == NULL) {
         return -1;
     }
     start += strlen(marker);
+    while (*start == ' ' || *start == '\t') {
+        start++;
+    }
+    if (*start != '"') {
+        return -1;
+    }
+    start++;
     const char *end = strchr(start, '"');
     if (end == NULL || (size_t)(end - start) >= cap) {
         return -1;
@@ -288,7 +314,23 @@ static void ServeClient(int fd, int deadline)
         }
         unsigned char header[4];
         if (ReadFully(fd, header, sizeof(header)) != 0) {
-            return;
+            /* A QEMU socket chardev reports EOF/hangup on the tty whenever no host
+             * client is attached. That is not a reason to tear the bridge down: wait
+             * for the real client instead of exiting on the first empty read.
+             * Still log the first failure, otherwise a permanently broken read path
+             * hides behind this retry (that is exactly how the recv()-on-tty bug
+             * survived a whole round). */
+            static int readErrorLogged = 0;
+            if (!readErrorLogged) {
+                printf("BRIDGE_READ_ERROR errno=%d\n", errno);
+                fflush(stdout);
+                readErrorLogged = 1;
+            }
+            if (time(NULL) >= deadline) {
+                return;
+            }
+            usleep(100000);
+            continue;
         }
         unsigned int length = ((unsigned int)header[0] << 24) | ((unsigned int)header[1] << 16) |
                               ((unsigned int)header[2] << 8) | (unsigned int)header[3];
@@ -297,7 +339,11 @@ static void ServeClient(int fd, int deadline)
             return;
         }
         if (ReadFully(fd, payload, length) != 0) {
-            return;
+            if (time(NULL) >= deadline) {
+                return;
+            }
+            usleep(100000);
+            continue;
         }
         payload[length] = '\0';
         char kind[32] = { 0 };
@@ -331,9 +377,52 @@ int main(int argc, char **argv)
         seconds = 5;
     }
     int deadline = (int)time(NULL) + seconds;
+    int isDevicePath = (argv[1][0] == '/');
 
     if (StartBus() != 0) {
         Log("BRIDGE_BUS_START_FAILED");
+    }
+
+    if (isDevicePath) {
+        /* virtio-serial port: one long-lived byte stream, no accept loop. */
+        int fd = open(argv[1], O_RDWR);
+        if (fd < 0) {
+            printf("BRIDGE_OPEN_FAILED path=%s errno=%d\n", argv[1], errno);
+            return 1;
+        }
+        /* A pci-serial port is a tty: without raw mode the line discipline would
+         * rewrite newlines and buffer input line-wise, corrupting the frames. */
+        if (isatty(fd)) {
+            struct termios options;
+            if (tcgetattr(fd, &options) == 0) {
+                cfmakeraw(&options);
+                int rc = tcsetattr(fd, TCSANOW, &options);
+                printf("BRIDGE_RAW_MODE path=%s tcsetattr=%d errno=%d\n", argv[1], rc, errno);
+                /* Reading the flags back matters: if ICANON survived, the kernel
+                 * keeps received bytes in the line-discipline buffer until a
+                 * newline arrives, so read() never returns even though the UART
+                 * rx counter climbs (measured: rx=228 with an empty bridge log). */
+                struct termios check;
+                if (tcgetattr(fd, &check) == 0) {
+                    printf("BRIDGE_TERMIOS icanon=%d echo=%d isig=%d vmin=%d vtime=%d\n",
+                        (check.c_lflag & ICANON) ? 1 : 0,
+                        (check.c_lflag & ECHO) ? 1 : 0,
+                        (check.c_lflag & ISIG) ? 1 : 0,
+                        check.c_cc[VMIN], check.c_cc[VTIME]);
+                }
+            } else {
+                printf("BRIDGE_TCGETATTR_FAILED path=%s errno=%d\n", argv[1], errno);
+            }
+        }
+        printf("BRIDGE_CHANNEL path=%s seconds=%d\n", argv[1], seconds);
+        fflush(stdout);
+        ServeClient(fd, deadline);
+        close(fd);
+        StopDiscovery(PACKAGE_NAME, SUBSCRIBE_ID);
+        UnPublishService(PACKAGE_NAME, SUBSCRIBE_ID);
+        RemoveSessionServer(PACKAGE_NAME, LOCAL_SESSION_NAME);
+        printf("BRIDGE_DONE devices=%d\n", g_device_count);
+        return 0;
     }
 
     int server = socket(AF_INET, SOCK_STREAM, 0);

@@ -108,17 +108,20 @@ Python 侧统一走**字节通道**，正是为了不为大小分叉。
 | 脚本 | 用途 |
 |---|---|
 | `run_qemu_l3.ps1` | **一条命令跑完 L3**：启动双节点 → 配置 → 部署 → 建群+加入 → 定向链路 → 验收。支持 `-DryRun` / `-KeepRunning` / `-SkipProvision` / `-SkipDeploy` / `-Stop` |
-| `run_qemu_pair.ps1` | 校验镜像、启动两个 QEMU 节点、记录 PID/串口端口/日志路径，可用 `-Stop` 只停止本脚本启动的实例 |
+| `run_qemu_pair.ps1` | 校验镜像、启动两个 QEMU 节点、记录 PID/串口端口/日志路径，可用 `-Stop` 只停止本脚本启动的实例。`-NetworkMode Socket` 是本机唯一可用的二层模式（Multicast 会 `can't bind 230.0.0.1`）；`-VirtioSerialHostPortN` + `-BridgeHostListen` 给每节点挂一个 pci-serial 通道（客户机侧就是 `/dev/ttyS0`，ttyS1..3 是无驱动的空节点） |
 | `send_qemu_serial.ps1` | 连接一个 QEMU 串口，执行初始化命令并保存完整回显 |
 | `expect_qemu_serial.ps1` | 按"看到什么再发什么"的方式驱动串口，供下面两个脚本使用 |
 | `provision_qemu_node.ps1` | 设置 IP/SN、拉起 `softbus_server_main`，并**校验日志里的初始化横幅**（不再靠被截断的 `ps` 输出） |
 | `deploy_qemu_probe.ps1` | base64 分块把二进制推入客户机，回读 SHA256 校验 |
 | `build_pair_zig.ps1` / `build_probe_zig.ps1` | Zig 交叉编译（后者带 `-Standalone`，用于不需要 DSoftBus 客户端的探针） |
+| `bridge_host.py` | **宿主侧通道**：监听 QEMU pci-serial chardev 的反连（宿主持有监听、QEMU 反连）。帧格式 `[4 字节大端长度][UTF-8 JSON]`；`--go-file` 保证客户机桥就绪前一个字节都不发（早发会滞留 tty 缓冲、让桥读到错位半帧）；`--raw` 是原始字节探针，发 `[无换行, 带换行, 无换行]` 三变体，一次运行即可判别「行规约缓冲」类假设 |
+| `run_bridge_channel.ps1` | **一键判定宿主↔客户机字节通道**：停旧对 → 等端口真可绑 → 宿主监听 → 起 QEMU（Socket + 反向 chardev）→ provision → 部署桥 → `/dev/ttyS0` 起桥 → 见到 `BRIDGE_CHANNEL` 才放行 → 写 `verdict.txt` |
+| `diagnose_serial_channel.ps1` | **方向性诊断**：同一次运行读三个互相独立的计数器（宿主原始字节数、客户机 UART `rx`/`tx`、桥日志），用来区分「字节没过通道」「过了但没人读」「读了但解析失败」 |
 | `verify_qemu_l3.py` | 三段判定（设备信任 / 定向链路 / CoAP 发现），生成可审计的 `l3-report.json` |
 | `hichain_pair.c` | 非交互版 hichain 建群/加入（`host` / `join`），用于建立设备信任 |
 | `softbus_probe.c` | DSoftBus 探针：`server` 被动模式、以及主动 JoinLNN+OpenSession+SendBytes |
 | `bcast_probe.c` | 网络排查探针：`listen` / `send` / `sniff`，用于判断广播是否跨越 QEMU 链路 |
-| `softbus_bridge.c` | **设备侧桥**：把 DSoftBus 接到 Python 的桥接协议（`hello` / `discover`→`devices`；`send` 暂回 `ok:false`）。用法 `softbus_bridge <tcp端口> <秒数>`；宿主侧经 `run_qemu_pair.ps1 -BridgeGuestPort/-BridgeHostPortN` 转发访问 |
+| `softbus_bridge.c` | **设备侧桥**：把 DSoftBus 接到 Python 的桥接协议（`hello` / `discover`→`devices`；`send` 暂回 `ok:false`）。用法 `softbus_bridge <tcp端口或字符设备> <秒数>`。字符设备模式（`/dev/ttyS0`，QEMU pci-serial）会设 raw 并**回读 termios 自证**（`BRIDGE_TERMIOS icanon=…`）。帧读写统一用 `read`/`write`：`recv`/`send` 在字符设备上必然失败（ENOTSOCK），这个坑曾让「字节到了 UART 而桥零日志」持续一整轮 |
 
 启动前在 `D:\oee-img` 放置镜像，并可选地按
 `qemu_image_manifest.example.json` 建立 `qemu_image_manifest.json` 记录
