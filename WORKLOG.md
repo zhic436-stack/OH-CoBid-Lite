@@ -3413,3 +3413,255 @@ DSoftBus 会把 `CreateSessionServer` 收到的 listener 指针**長期持有**�
 ### 六、结论
 - 现在**不动 worker**。理由不是省事：引入 pthread 会一次增加三个变量（交叉编译可用性、mutex/cond 生命周期、worker 与 shutdown 顺序），一旦 `RECEIVED=0` 将无法判断是 DSoftBus 没派发还是 worker 没起来——**定位能力反而退步**。
 - 顺序：先跑双节点验证生命周期修复 → 按分支表处置。
+---
+
+## 会话 75（2026-09-16）｜QEMU 四元组验证：3/4 通过，并纠正一次计数器误读
+
+### 〇、实验条件（固定，跑前登记）
+- 固定 commit `d657d7a`（本轮验证期间工作树无改动进入）。
+- 命令：`run_bridge_channel.ps1 -SendTest`（硬超时 900s，TimedOut=false）。
+- 证据目录：`adapters/ohos/evidence/qemu-runs/20260916-193756-bridge/`（bridge-log-12346.log、bridge-log-12347.log、host-bridge.json、verdict.txt）。
+- 构建身份：两端客户机日志第 3 行均为 `BRIDGE_BUILD_ID=a089c80 listener=static buffer=static probes=CALLBACK_ENTER,CALLBACK_BODY`（git 短 sha 机制生效，确认「验的就是所构建的那一份」）。
+
+### 一、四元组实测结果（判据保持跑前登记，未改）
+| 判据 | 结果 | 证据 |
+|---|---|---|
+| OPEN_OK | 2/2 通过 | 两端 `SESSION_OPENED id=1 result=0 outbound=-1`（入站）与出站 session（node1 id=2 outbound=2 / node2 id=1 outbound=1），result 全 0 |
+| SEND_OK | 2/2 通过 | `BRIDGE_SEND message_id=cross-19627-1789558798 bytes=113 result=0 session=2`（node2 对应 cross-19628 ... session=1） |
+| CALLBACK_ENTER（设备侧进入 OnBytesReceived） | **2 通过** | node1 `CALLBACK_ENTER id=1 len=113`；node2 `CALLBACK_ENTER id=2 len=113`——各自收到的正是对端的 113 字节 payload |
+| CALLBACK_BODY | 2 通过 | 两端 `CALLBACK_BODY result=ok frame_bytes=153` |
+| TTY_FORWARD（宿主侧收到 recv 帧） | 0 失败 | host-bridge.json：两端 `recv_frames: []`；19627 `frames_seen=['send_ok']`，19628 `frames_seen=['__unparsable__','send_ok']` |
+| 脚本裁决 | —— | verdict.txt `VERDICT=BRIDGE_CHANNEL_FAILED`（脚本按宿主侧 recv_frames 判定） |
+
+### 二、必须显式纠正的一次记录（否则会误导后续判断）
+**此前把脚本输出的 `recv_seen=0` 读成了「CALLBACK_ENTER=0，两端均未进入 OnBytesReceived」，并据此写成「DSoftBus 没有派发到用户回调」。这个结论是错的，已被设备日志直接推翻。**
+
+- `recv_seen`（run_bridge_channel.ps1:366）= 宿主 json 中 `recv_frames` 非空的端口数，**是宿主侧计数**；
+- `CALLBACK_ENTER`（softbus_bridge.c:181）= 设备侧 `OnBytesReceived` 的第一条语句，**是设备侧计数**；
+- 两者语义不同、来源不同，**不能互读**。本轮「宿主侧 0」并不蕴含「设备侧 0」。
+
+保留这条纠正的价值：它本身就是「交叉检查（多个独立计数器）」纪律生效的一例——只看脚本裁决会得出一个方向完全相反的结论。
+
+### 三、由此得到的两条确定结论
+1. **listener 生命周期修复（3e2c3a8，g_listener 提升为文件作用域 static）经实测确认有效**：OnBytesReceived 在两端都被 DSoftBus 真实回调。
+2. **发送缓冲所有权修复（6b7ad8b，malloc+立即 free 改为 static char payload[]）经实测确认有效**：两端各发出 113 字节，且都完整进入对端回调（len=113，长度一致）。
+
+更强的一条：**DSoftBus 层已双向打通**——node1 的 payload 进了 node2 的 OnBytesReceived，node2 的 payload 进了 node1 的，互为对端。「跨设备字节投递」这一段不再是未知。
+
+### 四、失败点收窄到最后一段：桥到宿主
+`SendFrame` 的两条路径里，`send_ok` 那条**成功地被宿主解析**（两端 send_ack_ok=true，19627 的 frames_seen 直接就是 send_ok），说明 SendFrame/WriteFully 到 /dev/ttyS0 再到宿主 read_frame 这条链路本身是通的；出问题的是回调里那条 recv 帧（softbus_bridge.c:204）。
+
+待查线索（本轮**未改任何代码**，仅登记）：
+1. `bridge_host.py:208-209`：25 秒的跨设备收帧窗口里，把 4 秒读超时（conn.settimeout(4)）当作终止条件 break，窗口实际可能只活约 4 秒——跨设备帧到达晚于 4 秒就会被漏收。
+2. `softbus_bridge.c:204`：`(void)SendFrame(g_channel_fd, frame);` **丢弃了返回值**，无法区分「写失败」与「写成功但宿主没收到」。
+3. `[TRAN]head not enough, recv biz head next time.`（两端均出现，紧邻回调打点）为 DSoftBus 传输层内部日志，尚未定性。
+4. 19628 的 `__unparsable__`：宿主确实收到字节但未解析成帧，与 19627 的「什么都没到」不对称，需单独取证（raw_rx_hex 本轮为空）。
+
+### 五、本轮未做的事（纪律）
+- 未改任何代码（遵守「不要再加任何改动」）。
+- 未做 worker 化（回调去阻塞），理由不变：先确认接收路径稳定。
+- 未扩三节点。
+
+### 六、下一步（待用户拍板）
+建议**单变量**推进：只做两处**纯观测**改动（不改行为）——
+- bridge_host.py 收帧窗口：读超时不再直接 break，改为等到 recv_deadline；
+- softbus_bridge.c:204 把 SendFrame 返回值打进日志（CALLBACK_SEND result=...），随 chore(debug) 提交。
+然后以**同样的固定参数**再跑一次四元组，看 TTY_FORWARD 是否从 0 变 2。
+---
+
+## 会话 76（2026-09-16）｜观测增强后复跑：问题被回答为「字节已完整离开 bridge 进程」
+
+### 〇、本轮改动（commit 7198792，纯观测，判定输入不变）
+- `bridge_host.py` 跨设备收帧窗口：`socket.timeout` 由 `break` 改为 `continue`（原逻辑把 4 秒读超时当流结束，使 25 秒窗口只活约 4 秒）。
+- `softbus_bridge.c:204`：`(void)SendFrame(...)` 丢弃返回值 → 改为打印 `TTY_FORWARD_ATTEMPT fd=%d bytes=%d result=%d errno=%d`（成功时 errno 记 0）。
+- 同时并入 `bridge_host.py` 的 `--send-test` 脚手架——**如实补记：19:37 那轮是在该文件未提交（dirty）状态下跑的**，它只是宿主侧观测脚手架，不影响设备侧判定输入。
+- 未做：worker、加锁、协议改动、DSoftBus 调用改动。
+- 已重新编译，构建身份自洽：`BRIDGE_BUILD_ID=7198792`（= HEAD，工作树干净）。
+
+### 一、复跑（固定参数，19:45:22）
+证据目录：`adapters/ohos/evidence/qemu-runs/20260916-194522-bridge/`。日志：`.codex-build/verify-4tuple-2.log`。
+
+| 判据 | 结果 | 证据 |
+|---|---|---|
+| OPEN_OK | 2/2 通过 | 两端入站 `SESSION_OPENED ... outbound=-1` 与出站 session，result 全 0 |
+| SEND_OK | 2/2 通过 | `BRIDGE_SEND message_id=cross-19627-1789559243 bytes=113 result=0 session=1`（node2 为 cross-19628） |
+| CALLBACK_ENTER | 2 通过 | node1 `CALLBACK_ENTER id=2 len=113`；node2 `CALLBACK_ENTER id=1 len=113` |
+| CALLBACK_BODY | 2 通过 | 两端 `CALLBACK_BODY result=ok frame_bytes=153` |
+| **TTY_FORWARD_ATTEMPT（本轮新增）** | **2 通过** | 两端均 `TTY_FORWARD_ATTEMPT fd=4 bytes=153 result=0 errno=0` |
+| 宿主侧 recv_frames | 0 失败 | 19627 `frames_seen=['__unparsable__','send_ok']`；19628 `frames_seen=['send_ok']` |
+| 脚本裁决 | —— | `VERDICT=BRIDGE_CHANNEL_FAILED` |
+
+### 二、被回答的问题
+> 「回调产生的数据，到底有没有完整离开 bridge 进程？」
+
+**是。两节点均 `result=0 errno=0 bytes=153`——回调数据完整、成功地写入了通道。**
+
+### 三、新证据：字节确实到达宿主，但被记为 `__unparsable__`
+关键推理链：
+1. `read_frame` 只有「4 字节头读齐 + 按该长度把 body 读齐 + body 不是合法 JSON」三者同时成立才返回 `__unparsable__`（`bridge_host.py:44-57`）。它**不是**「什么都没收到」。
+2. 两轮运行各有一个端口出现 `__unparsable__`，且都落在「该端口对应节点先收到对端消息」的那一侧（19:37 轮 = 19628/node2；本轮 = 19627/node1）。
+3. 对照两端 bridge 日志顺序：先 `CALLBACK_ENTER/CALLBACK_BODY/TTY_FORWARD_ATTEMPT`，后 `BRIDGE_SEND`——即 recv 帧先于 send_ok 帧写出。宿主 `frames_seen` 的第一项恰好是 `__unparsable__`、第二项是 `send_ok`，顺序一致。
+→ **高度疑似：那条 `__unparsable__` 就是 recv 帧本身。** 因此本轮 `recv_frames=[]` 里有相当成分是**解析层假阴性**，而不是「字节没到宿主」。
+
+### 四、已排除的假设
+- **host 读超时截断**：本轮已把 `break` 改成 `continue`，`recv_frames` 仍为 0 → 超时不是主因（最多是次要原因）。
+
+### 五、本轮新发现的观测缺陷（同类误读的第二个窗口）
+`run_bridge_channel.ps1:319` 的展示过滤器是 `'BRIDGE_|SESSION_|RECEIVED'`，**不匹配 `CALLBACK_ENTER` / `CALLBACK_BODY` / `TTY_FORWARD_ATTEMPT`**。后果：脚本自己的「--- guest bridge logs ---」段落**会隐藏我们新加的探针**，本轮控制台输出里就完全看不到回调行，只能靠直接读证据目录才发现它们都在。
+→ 规则：`--` 脚本输出里看不到回调**不等于**回调没发生；判定必须以证据目录里的原始 bridge 日志为准。这与会话 75 的「把 `recv_seen` 读成 `CALLBACK_ENTER`」属同一类错误（观测呈现层失真），需在脚本里修掉。
+
+### 六、下一步（待拍板，仍是单变量）
+按分支「`TTY_FORWARD result=0` 且 `recv_frames=0` → 查 host parser」，优先级重排为：
+1. **帧长度/分帧**：把 `__unparsable__` 的**原始字节**记进 record（长度 + hex 前缀）——纯宿主侧观测，不用重编设备侧。用来判定那条 `__unparsable__` 究竟是「recv 帧但头部错位」还是「控制台噪声」。
+2. **修掉展示过滤器**（`run_bridge_channel.ps1:319` 加上 `CALLBACK_|TTY_FORWARD_`），纯展示，不改判定。
+3. **多写者竞争**：仅在前两项指向它时才动（届时先加证据，不先加锁）。
+---
+
+## 会话 77（2026-09-16）｜Parser attribution 实验：`__unparsable__` 就是那条 recv 帧，根因定位到「+1 的长度语义」
+
+### 〇、本轮改动（commit 05a0410，纯观测，判定输入不变）
+- `bridge_host.py`：`read_frame` 保留 `__unparsable__`/`__invalid__` 的**原始取证**（4 字节头 hex、声明长度、body 实际长度、body hex 前 512）；新增 `record_bad()` 落进 `host-bridge.json` 的 `bad_frames[]` 并打印 `HOST_BAD_FRAME`；25 秒收帧窗口也把每个帧类型记进 `frames_seen`。
+- `run_bridge_channel.ps1:319/384`：展示过滤器由白名单（`BRIDGE_|SESSION_|RECEIVED`）改为**全量输出非空行**。
+- 未做：worker、加锁、协议改动、DSoftBus 调用改动。重建后 `BRIDGE_BUILD_ID=05a0410`（= HEAD）。
+
+### 一、复跑（19:51:37，证据目录 20260916-195137-bridge）
+四元组全通过：OPEN 2/2、SEND 2/2、CALLBACK_ENTER 2（`len=113`）、CALLBACK_BODY 2（`frame_bytes=153`）、TTY_FORWARD_ATTEMPT 2（`fd=4 bytes=153 result=0 errno=0`）。
+宿主 `recv_frames` 仍为 0，但 **`bad_frames` 两端各抓到 1 条**——问题定性完成。
+
+### 二、`__unparsable__` 到底是什么（已解码，实锤）
+两端 `bad_frames[0]` 完全一致：
+- `head_hex=00000097` → 声明长度 **151**；`body_len=151`
+- `body_hex` 解码后（151 字符）：
+  `{"kind":"recv","from":"peer","message":{"message_id":"cross-19628-1789559618","sender":"agent_A","receiver":"agent_B","payload":"CROSS_DEVICE_PAYLOAD"}`
+- **花括号：2 个 `{`、只 1 个 `}` → JSON 不闭合** → `json.loads` 必然失败 → `__unparsable__`。
+
+→ 结论：**它就是我们的 recv 帧本身，字节确实到了宿主，而且帧边界是正确的；只是少了最后一个 `}`。**
+
+### 三、根因：一个横跨三处的「+1 长度语义」缺陷（算术逐项对上）
+链路：桥 A 发 → DSoftBus → 桥 B 回调 → 桥 B 写串口 → 宿主解析。
+
+1. **发端 `softbus_bridge.c:554`**
+   `SendBytes(g_outbound_session, payload, (unsigned int)strlen(payload) + 1);`
+   → 把 C 字符串的结尾 **NUL 也当数据发了出去**。宿主侧的 message 对象是 112 字节，于是线上载荷 = **113 字节**。这正对上日志里一直存在的 `BRIDGE_SEND ... bytes=113`。
+2. **收端 `softbus_bridge.c:198`**
+   `memcpy(frame + used, data, data_len);` 且 `used += (int)data_len;`
+   → 收端信任 `data_len`（113），把那个 NUL **原样拷进了要发给宿主的帧里**，位置在 `frame[151]`。
+3. **放大器 `softbus_bridge.c:353（SendFrame）`**
+   `unsigned int length = (unsigned int)strlen(payload);`
+   → `strlen` 在 `frame[151]` 的 NUL 处**提前结束**，于是声明长度与实际写入都变成 **151**，而最后那个 `}`（`frame[152]`）被静默丢弃。
+
+**逐项对账（全部实测值，无一项例外）**：
+| 观测 | 值 | 解释 |
+|---|---|---|
+| `BRIDGE_SEND bytes=` | 113 | 112 字节 JSON + 1 个 NUL |
+| `CALLBACK_ENTER len=` | 113 | DSoftBus 原样投递，含 NUL |
+| `CALLBACK_BODY frame_bytes=` | 153 | 39(前缀) + 113 + 1(补的 `}`) |
+| 线上 4 字节头 | `00000097` = 151 | `strlen` 停在 `frame[151]` 的 NUL |
+| 线上 body | 151 字节 | 同上；丢了末尾 `}` |
+| 花括号计数 | 2 开 / 1 闭 | JSON 不合法 → `__unparsable__` |
+
+一个额外的旁证：DSoftBus 自始至终在打 `[TRAN]head not enough, recv biz head next time.`，与「载荷末尾多一个 NUL」完全一致。
+
+### 四、这解释了此前所有「像但又不像」的现象
+- 帧**到达了**（`__unparsable__` 需要头+体都读齐才产生）→ 不是丢包；
+- 帧**自洽**（声明长度 == 实际长度）→ 不是分帧错位；
+- 但内容**语义被截断**（少一个 `}`）→ 表现得像「收到了但解析不了」。
+所以此前的两条竞争假设（多写者竞争、控制台噪声混入）**都被排除**：它是纯粹的**跨层长度语义不一致**。
+
+### 五、观测层修复的副产物
+- 展示过滤器改全量后，运行脚本总结里终于能看到 `CALLBACK_*` / `TTY_FORWARD_ATTEMPT`。
+- 遗留小问题：`.codex-build\verify-4tuple-{2,3}.log` 未落盘（`Tee-Object` 未产出文件），证据以 `evidence/qemu-runs/<run>/` 为准。不影响判定，待顺手查。
+
+### 六、下一步（待拍板：真正的行为修复）
+建议一个 `fix(...)` 提交、改动**两处**、跑一次：
+- **A（根治，发端）**：`:554` 去掉 `+ 1`，只发 `strlen(payload)` 字节的纯 JSON；
+- **B（容错，收端）**：`OnBytesReceived` 里若 `data_len>0` 且最后一个字节是 NUL 则 `data_len--`（对端若是探针或其他会补 NUL 的发送方也不至于再被这个缺陷吃掉一个字节）。
+可选 **C（加固）**：`SendFrame` 改为接收显式长度而非 `strlen`——先不做，避免同轮多变量。
+
+若 C 之后做，可直接归入「可复现/健壮性」评分项：**跨层接口的长度语义必须显式，不能依赖 `strlen` 兜底**。
+---
+
+## 会话 78（2026-09-16）｜通信底座验收通过：六项预登记判据全 PASS，`VERDICT=BRIDGE_CHANNEL_VERIFIED`
+
+### 〇、提交与实验条件
+- 修复提交：**`cb285c3` `fix(bridge): normalize payload length across softbus and tty framing`**（含 A 发端去 `+1`、B 收端尾部 NUL 容忍并留痕；C 显式长度暂缓）。
+- 构建身份：两端 `BRIDGE_BUILD_ID=cb285c3`，= HEAD，工作树干净，`bridge artifact is current`。
+- 判据**跑前预登记**于 `run_bridge_channel.ps1`（六项），并把客人侧日志采集提前到判定之前，逐项写入 `verdict.txt`。
+
+### 一、验收结果（六项全 PASS）
+| 预登记判据 | 结果 |
+|---|---|
+| OPEN_OK(send_ack=2) | **PASS** |
+| CALLBACK_ENTER=2 | **PASS** |
+| CALLBACK_BODY=2 | **PASS** |
+| TTY_FORWARD=2 | **PASS** |
+| recv_frames=2 | **PASS** |
+| bad_frames=0 | **PASS** |
+
+`VERDICT=BRIDGE_CHANNEL_VERIFIED`，`counters: send_acked=2 recv_seen=2 bad_frames=0 cb_enter=2 cb_body=2 fwd_ok=2`。
+
+### 二、完整数字链（与修复前逐位对照，闭环）
+| 环节 | 修复前 | 修复后 |
+|---|---|---|
+| `BRIDGE_SEND` | `bytes=113`（含 NUL） | **`payload_len=112`**（纯 JSON） |
+| `CALLBACK_ENTER len=` | 113 | **112** |
+| `CALLBACK_BODY frame_bytes=` | 153（含嵌入 NUL） | **152** |
+| `raw_len / normalized_len / trim_nul` | —— | **112 / 112 / 0** |
+| `TTY_FORWARD_ATTEMPT` | `bytes=153 result=0` | **`bytes=152 result=0 errno=0`** |
+| 宿主 `recv_frames` | `[]` | **两端各 1 条，内容正确** |
+| 宿主 `bad_frames` | 2（各 1 条 `__unparsable__`） | **0（两端均为空数组）** |
+
+**`trim_nul=0` 是本轮的关键旁证**：发端修好后，收端那条防御根本未被触发——说明 A 是根治，B 是纯防御（仍保留，用于 probe／第三节点／其他语言实现）。
+
+### 三、跨设备互达（不是本机回环）
+- `port 19627`（node1）收到 `{"message_id":"cross-19628-…","sender":"agent_A","receiver":"agent_B","payload":"CROSS_DEVICE_PAYLOAD"}`
+- `port 19628`（node2）收到 `{"message_id":"cross-19627-…", …}`
+
+即两节点各自的 payload 都跨过 DSoftBus 到达了对端，并被对端转发到**自己的**宿主监听端口。`frames_seen` = `['send_ok','recv']` / `['recv','send_ok']`。
+
+### 四、遗留（不影响验收，登记备查）
+1. `BRIDGE_SESSION_NOT_CONFIRMED outbound=1 last=2` 仍偶现：入站 `SESSION_OPENED` 会覆盖全局 `g_outbound_session`，使桥的自检误判。**未影响本轮发送**，属自检噪音，留待后续清理（会污染「等确认再发」这类判据）。
+2. `[TRAN]head not enough, recv biz head next time.` 在**无 NUL** 的修复后仍然出现 → 证明它与 NUL 无关，确属 DSoftBus 传输层噪声，可忽略。
+3. `SCRIPT_EXIT=-1`：脚本正常走完并写出 verdict（成功路径不 `exit`），该值来自末尾的串口辅助脚本，不影响判定；仅登记。
+4. `.codex-build\verify-4tuple-*.log` 仍未落盘（`Tee-Object` 未产出文件）。证据以 `evidence/qemu-runs/<run>/` 为准。
+
+### 五、结论
+**QEMU 双节点 DSoftBus 跨设备通信底座验收通过，可以冻结。** 冻结范围：DSoftBus session 建立、listener 生命周期、发送缓冲所有权、回调→tty 转发、宿主帧解析。下一阶段不再改动这五处，转入「双节点 + 30 任务 + baseline」的通信底座基线，再谈扩展。
+---
+
+## 会话 79（2026-09-16）｜通信底座正式冻结：写死 freeze list + 打 tag + 补运行时证据包
+
+### 一、冻结动作（三件）
+1. **打 tag**：`bridge-channel-v1.0-verified` → 指向 `cb285c326964ad97e026fa21cb071faad8631bc6`（= `cb285c3`，即被部署并验证通过的那个提交）。附注写明六项判据与冻结范围。
+2. **冻结清单文档**：`docs/通信底座冻结-v1.0.md`（commit `c5a801a`，113 行）。含：冻结范围 7 项、跑前预登记判据与实测数字链、四层根因分类（答辩叙事）、观测层两次假象的方法论、遗留项处置、引用规则、**口径边界（openEuler Embedded 兼容栈 QEMU，不是 OH 真机）**。
+3. **运行时证据包**（commit `49095a4`）：
+   - `build_id.txt`：两端 `BRIDGE_BUILD_ID=` + `repo HEAD` + 工作树脏条目数；
+   - `verdict.json`：verdict / channel_ok / 六项判据 / 计数 / build_ids / repo 状态，供下游直接消费，不必解析 printf 文本。
+   两者都是**判定之外**的证据增强，不改判定逻辑、不改通信链路。
+   ⚠️ **这两项新增尚未经实跑验证**（本轮只做了 PS 语法解析检查），下次跑验收时生效并一并核验。
+
+### 二、冻结范围（写死，后续实验一律引用）
+| # | 冻结项 |
+|---|---|
+| 1 | DSoftBus LNN 加入与设备信任（peer 须传 auth session port，不是 5684） |
+| 2 | Session 生命周期（Create → Publish → Discover → Join → Open → Send） |
+| 3 | Listener 存储期（`static const ISessionListener g_listener`） |
+| 4 | 发送缓冲所有权（`static char payload[]`，`SendBytes` 返回后不得立即 `free`） |
+| 5 | 回调→串口转发（`read`/`write`，字符设备上 `recv`/`send` 必 ENOTSOCK） |
+| 6 | 线上帧格式（4 字节大端长度前缀 + 紧凑 JSON；发送长度 = `strlen`，**不含终止符**） |
+| 7 | 宿主帧解析（读超时 ≠ 流结束） |
+
+**引用规则**：后续任何实验必须引用本版本；改动上述任一项即视为新版本，需重走预登记判据。
+
+### 三、遗留项处置（明确不并入 baseline）
+| 项 | 定性 | 处置 |
+|---|---|---|
+| `BRIDGE_SESSION_NOT_CONFIRMED` | 诊断态（入站 `SESSION_OPENED` 覆盖全局出站 session id），非通信正确性问题 | 后续单独 `fix(debug): separate inbound/outbound session state` |
+| `[TRAN]head not enough…` | DSoftBus 传输层内部日志；NUL 修复后仍存在，证明与业务无关 | 不再追查 |
+| `SCRIPT_EXIT=-1` | 末尾串口辅助脚本退出码 | 不影响判定 |
+| `SendFrame` 用 `strlen` 而非显式长度 | 设计债（二进制/protobuf/压缩/加密载荷会失败） | 暂缓，归入健壮性/可复现评分项 |
+
+### 四、下一步（Phase 2）
+把**通信层固定为常量**，只让 **Agent 协商策略**成为变量，跑「双节点 + 30 任务 + baseline」。
+不扩三节点、不做 worker、不碰真机——这些都是扩展，不是主线。
+理由（可直接答辩）：否则「性能提升到底来自通信优化还是协商算法」不可回答。
