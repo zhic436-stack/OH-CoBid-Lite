@@ -3952,3 +3952,78 @@ LLM 调用：差 -5 ； tokens：差 -3995
 
 ### 三、命令都实跑过
 `tools/check_submission.py` / `statistics_report.py` / `run_cross_device_g3.py` / `make_figures.py` / `build_submission_manifest.py` 五个工具全部探活通过（注意 `make_figures.py` 无 `--help`，直接运行就会重新生成 4 张 SVG）。测试 `pytest -q` 退出码 0。
+---
+
+## 会话 88（2026-09-16）｜真实设备接入评估（只评估，未改任何代码）
+
+### 一、设备识别：**Windows 认，但缺工具与驱动**
+用 `Get-PnpDevice` 取到的**实机证据**（VID_12D1 = 华为）：
+
+```
+USB\VID_12D1&PID_107D\DXQBB22215202972          ← 华为复合设备，真实序列号
+ ├─ MI_00  WPD  "DBY-W09"                  Status=OK     ← DBY-W09 即 MatePad 11 机型（MTP）
+ ├─ MI_01  USB 大容量存储设备                Status=OK
+ ├─ MI_02  "ADB Interface"                 Status=OK     ← adb 通道已枚举成功
+ └─ MI_03  "HDB Interface"                 Status=Error  ← ProblemCode=28
+                                                   CM_PROB_FAILED_INSTALL：驱动未安装
+```
+
+- `adb` / `hdc` / `hdc_std` / `fastboot`：**均未安装**（PATH 里没有）。
+- 教训：我第一轮用 `HUAWEI|MatePad` 匹配反查，**一个都没中**（WPD 的 FriendlyName 就是裸的 `DBY-W09`）。是阳性对照（261 个 PnP 设备 / 10 个 USB 设备）证明查询本身有效，才没误判成"设备没连"。
+
+### 二、能否跑我们的端侧组件：**不能**
+- MatePad 11（DBY-W09）是 **华为 HarmonyOS 商用平板**，**不是 OpenHarmony 设备**。
+- 我们设备侧产物是 **aarch64 原生 ELF / .so**（`softbus_bridge` / `softbus_probe` / `hichain_pair` / `fixbind.so` / `bcast_probe`）。
+  QEMU 里能跑，是因为镜像是 **openEuler Embedded**：有 root shell、有完整 DSoftBus 用户态二进制。HarmonyOS 上**没有原生任意进程的执行入口**（无 root、不能写 system 分区、第三方只能装 HAP）。
+- 项目自己的设计文档也写明了目标：`adapters/ohos/README.md:3` 「这里放**跑在 OpenHarmony 设备上**的那一半：一个 ArkTS 网关」。
+
+### 三、`adapters/ohos/` 逐项可迁移性
+| 内容 | 能否上 MatePad 11 | 依据 |
+|---|---|---|
+| `bin/*`（aarch64 ELF/.so，5 个） | **不能** | HarmonyOS 无原生执行入口 |
+| `*.c`（softbus_bridge/probe/hichain/fixbind/bcast） | 不能直接上 | 依赖 openEuler 的 `dsoftbus` 用户态头与库 |
+| **桥接协议**（分帧 + 6 种 kind） | **可以且应该** | 协议层与设备无关（`README.md` 第二节）|
+| `bridge_host.py`（宿主侧 TCP 端点） | 可复用 | 它就是协议的一侧实现 |
+| `DSoftBusGateway.ets`（ArkTS 网关，17.5KB） | **理论可行，但未验证** | 见下 |
+| QEMU 编排脚本（run_qemu_pair / run_bridge_channel / provision / deploy / serial…） | 不能 | QEMU 专用 |
+| `verification-checklist.md` / `evidence/` | 文档，随包走 | — |
+
+**`DSoftBusGateway.ets` 自己的头部把状态写得很清楚**（`DSoftBusGateway.ets:5-15`）：
+- A 段 分帧 ✅ 有 Python 侧等价测试交叉验证
+- **B 段 设备发现/信任绑定 / C 段 DSoftBus 数据通道 / D 段 TCP 桥接服务端：⚠️ 未编译、未上机**，API 名是对着官方 6.0 文档写的，还带 `【待核对】` 标记
+- 原文：**「本文件不构成"已在 OpenHarmony 上验证通过"的任何证据。」**
+
+### 四、冻结的通信底座能否迁移：**C 桥不能；协议契约应该迁**
+- `bridge-channel-v1.0-verified`（`cb285c3`）是 **C 桥**，绑死 openEuler Embedded 的 `libsoftbus*` 与 root shell → **不能迁移**。
+- **协议契约（4 字节大端长度前缀 + 6 种 kind）可以迁移**，ArkTS 网关就是照它写的 → 这是最有价值的可迁移资产。
+- 迁移前置：DevEco Studio + 华为开发者实名 + 签名证书 + HAP 打包；且 B/C/D 段还没编译过，上机预计要调若干轮。
+
+### 五、本轮未做
+未改任何代码；未安装任何工具（`adb` 需下载 platform-tools，属新增第三方软件，**先问**）；未碰实验链与冻结内容。
+---
+
+## 会话 89（2026-09-16）｜「面向 OpenHarmony」关联证据整理（新增 docs/openharmony关联证据.md）
+
+### 〇、会诊拍板
+**不走 L1 真机迁移**（ArkTS 网关 + HAP + DevEco + 签名 = 新坑，最终产出可能只是「平板能收一条消息」，收益不如现有实验资产）。
+MatePad 11 改定位为**展示设备**，不作运行节点。本轮任务：整理鸿蒙关联证据，强化命题关联但**不引入未验证真机代码**。
+
+### 一、新增 `docs/openharmony关联证据.md`（5641 字符）
+按会诊四点组织，核心是**把「用了 / 设计未实现 / 不能说」三类分开**——混着写才是真风险：
+
+1. **`adapters/ohos/` 体现 OpenHarmony 适配的内容**（逐文件表）：ArkTS 网关（`DSoftBusGateway.ets`，代码已写/未上机，文件自述 B/C/D 段未编译）、桥接协议契约（README 10KB）、`softbus_bridge.c`/`softbus_probe.c`（**已跑通并通过验收**）、`hichain_pair.c`（信任绑定，`PAIR_JOIN_RESULT result=0`）、`fixbind.c`、`bcast_probe.c`、`verification-checklist.md`、`evidence/`。
+2. **DSoftBus 在项目中的作用**：架构图（协商逻辑 ⇄ Transport 抽象 ⇄ Loopback/DSoftBus 两条后端）+ 三个结构设计证据（Agent 绑 device_id、Transport 可替换接缝且缺配置硬报错、结果文件 `network.transport` 自证）+ 已验证到哪一步（双向投递已验收 / ArkTS 上机未做）+ **能力使用盘点**（软总线 ✅、发现与信任 ✅、**分布式任务调度 ❌、设备画像 ❌、分布式数据管理 ⚪**）。
+3. **比赛材料准确表述**：一句可照抄的话 + **三档表述**（按场合选，不越档）+ **五条禁止表述**。
+4. **是否需补文档**：需要，本文件即缺口补丁；已在 `docs/README.md`「三、想了解通信可靠性」下挂接。
+
+### 二、本轮最有价值的一条：禁止表述清单
+- ❌ 「已在 OpenHarmony 兼容栈验证（非真机）」/「运行在 OH 6.0.0.1」（实为 openEuler Embedded 兼容栈 + QEMU）
+- ❌ 「900/180 runs 是跨设备实验」（它们是 `transport=loopback`）
+- ❌ 「用了分布式任务调度 / 设备画像」（**只有设计**——`ohos_native_design.md` 第一节自己写着「我们把鸿蒙当成了一根网线」）
+- ❌ 「MatePad 11 运行了本项目组件」
+
+### 三、答辩问答预案（4 问）
+Q1「这不就是个 Python 多 Agent 项目吗」/ Q2「900 runs 是跨设备跑的吗」/ Q3「为什么不在真机上跑」/ Q4「设备异构性是真的吗」——每题给了据实回答，**Q4 明确承认 capability 是人工设定值**。
+
+### 四、作品入口（会诊点名的最大短板）
+已具备，无需新增：`docs/使用手册.md` §2 一条命令 + 根 README 顶部入口 + `tools/demo_g3.py`（离线秒级、无需凭据）+ `docs/README.md` 按用途导航。陌生人不必看 WORKLOG 即可运行 demo。
