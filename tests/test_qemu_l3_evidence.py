@@ -137,3 +137,35 @@ def test_qemu_l3_report_fails_when_payload_is_truncated(tmp_path):
 
     assert report["ok"] is False
     assert report["directed_chain"]["criteria"]["received_intact_payload"] is False
+
+
+def test_qemu_l3_report_labels_discovery_sources_when_they_differ(tmp_path):
+    """Discovery may need a longer-lived run than the session chain; the report
+    must then cite the discovery evidence separately instead of implying that one
+    run proved everything."""
+    join_log, host_log, active_log, server_log = _write_evidence(tmp_path)
+    disco_active = tmp_path / "disco-active.log"
+    disco_server = tmp_path / "disco-server.log"
+    disco_active.write_text(
+        "DEVICE_FOUND networkId=%s deviceName=openEuler deviceTypeId=175\n" % NETWORK_ID,
+        encoding="utf-8",
+    )
+    disco_server.write_text(
+        "DEVICE_FOUND networkId=%s deviceName=openEuler deviceTypeId=175\n" % ("b" * 64),
+        encoding="utf-8",
+    )
+
+    report = build_report(
+        active_log,
+        server_log,
+        join_log,
+        host_log,
+        discovery_active_log=disco_active,
+        discovery_server_log=disco_server,
+    )
+
+    assert report["ok"] is True
+    assert report["discovery"]["ok"] is True
+    assert report["sources_differ"] is True
+    assert report["sources"]["discovery"][0].endswith("disco-active.log")
+    assert "different run" in report["sources_note"]

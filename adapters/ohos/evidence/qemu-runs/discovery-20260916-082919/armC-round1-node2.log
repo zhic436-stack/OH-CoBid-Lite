@@ -1,0 +1,6 @@
+﻿cat /tmp/round-probe2.log | grep -E "DEVICE_FOUND|DEVICE_ADDR|REESULT"
+DEVICE_FOUND networkId=F675676DB57D1B9D1155BBF0CFA1AD15C17509A48510F321C933433E4C7913BD deviceName=openEuler deviceTypeId=175 addrs=1
+DEVICE_ADDR index=0 type=3 ip=192.168.10.2 port=37473
+RESULT found=1 joined=0 join_result=-1 session=-1 sent=0 received=0
+[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
+

@@ -82,6 +82,13 @@ foreach ($arm in $Arms) {
             Send-Node -Port $Port1 -Command @('/root/softbus_probe > /tmp/probe1.log 2>&1 &') -NoMarker -DelayMs 2000 -ReadSec 10 | Out-Null
             Start-Sleep -Seconds $GapSec
             Send-Node -Port $Port2 -Command @('/root/softbus_probe > /tmp/probe2.log 2>&1 &') -NoMarker -DelayMs 2000 -ReadSec 10 | Out-Null
+        } elseif ($arm -match '^W(\d+)$') {
+            # Window-boundary arm: both nodes run the plain client with an explicit
+            # lifetime in seconds (softbus_probe wait <seconds>).
+            $secs = $Matches[1]
+            Send-Node -Port $Port1 -Command @("/root/softbus_probe wait $secs > /tmp/probe1.log 2>&1 &") -NoMarker -DelayMs 2000 -ReadSec 10 | Out-Null
+            Start-Sleep -Seconds $GapSec
+            Send-Node -Port $Port2 -Command @("/root/softbus_probe wait $secs > /tmp/probe2.log 2>&1 &") -NoMarker -DelayMs 2000 -ReadSec 10 | Out-Null
         } elseif ($arm -eq 'C') {
             Send-Node -Port $Port1 -Command @('/root/softbus_probe server > /tmp/probe1.log 2>&1 &') -NoMarker -DelayMs 2000 -ReadSec 10 | Out-Null
             Start-Sleep -Seconds $GapSec

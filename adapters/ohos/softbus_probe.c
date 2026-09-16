@@ -22,6 +22,16 @@
 #define DEFAULT_ID 123
 #define WAIT_SECONDS 20
 /*
+ * Window length used by the plain (no-argument) client path. A/B testing showed
+ * that "both nodes alive for 20s" never yields DEVICE_FOUND while "both alive
+ * for 120s" always does, so the wait has to be settable to find the boundary:
+ *   softbus_probe wait <seconds>
+ */
+static int g_client_wait_seconds = WAIT_SECONDS;
+/* Server-mode lifetime; settable so both modes can be compared at one length.
+ * Assigned in main(), after SERVER_WAIT_SECONDS is in scope. */
+static int g_server_wait_seconds = 0;
+/*
  * The passive side has to outlive the active side's JoinLNN + OpenSession
  * sequence. Twenty seconds was not enough: the probe removed its own session
  * server before the peer got there and OpenSession failed with -1.
@@ -184,9 +194,23 @@ int main(int argc, char **argv)
     };
 
     setbuf(stdout, NULL);
-    if (argc >= 2 && strcmp(argv[1], "server") == 0) {
-        /* Stay up as the passive session server side. */
+    if (argc >= 3 && strcmp(argv[1], "wait") == 0) {
+        /* Plain client path with an explicit lifetime, for window-boundary tests. */
+        g_client_wait_seconds = atoi(argv[2]);
+        if (g_client_wait_seconds < 5) {
+            g_client_wait_seconds = 5;
+        }
+        printf("WAIT_MODE seconds=%d\n", g_client_wait_seconds);
+    } else if (argc >= 2 && strcmp(argv[1], "server") == 0) {
+        /* Stay up as the passive session server side.
+         * An optional lifetime makes server mode and plain mode comparable at the
+         * same window length, which is what separates "mode matters" from
+         * "lifetime matters":  softbus_probe server 20 */
         g_server_mode = 1;
+        g_server_wait_seconds = (argc >= 3) ? atoi(argv[2]) : SERVER_WAIT_SECONDS;
+        if (g_server_wait_seconds < 5) {
+            g_server_wait_seconds = 5;
+        }
     } else if (argc >= 2) {
         memset(&g_peer_addr, 0, sizeof(g_peer_addr));
         g_peer_addr.type = CONNECTION_ADDR_ETH;
@@ -204,8 +228,8 @@ int main(int argc, char **argv)
     printf("DISCOVERY_REQUEST result=%d\n", ret);
 
     if (g_server_mode) {
-        printf("SERVER_MODE wait=%d\n", SERVER_WAIT_SECONDS);
-        for (waited = 0; waited < SERVER_WAIT_SECONDS; waited++) {
+        printf("SERVER_MODE wait=%d\n", g_server_wait_seconds);
+        for (waited = 0; waited < g_server_wait_seconds; waited++) {
             if (g_session_id >= 0 && g_received) {
                 break;
             }
@@ -235,7 +259,7 @@ int main(int argc, char **argv)
             }
         }
     } else {
-        while (waited < WAIT_SECONDS && !g_session_id) {
+        while (waited < g_client_wait_seconds && !g_session_id) {
             if (g_addr_valid && !g_join_done) {
                 int join_ret = JoinLNN(PACKAGE_NAME, &g_peer_addr, OnJoinResult);
                 printf("JOIN_REQUEST ip=%s networkId=%s result=%d\n",

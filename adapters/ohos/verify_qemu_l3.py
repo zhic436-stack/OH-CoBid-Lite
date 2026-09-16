@@ -204,17 +204,42 @@ def build_report(
     join_log: Path,
     host_log: Path,
     send_ok: Path | None = None,
+    discovery_active_log: Path | None = None,
+    discovery_server_log: Path | None = None,
 ) -> dict[str, Any]:
+    """Build the L3 report.
+
+    Discovery evidence may come from a different run than the directed chain:
+    on this image discovery needs both probe processes to stay alive for far
+    longer than a session test does, so the two halves are measured separately.
+    When that happens the report says so explicitly (sources + sources_differ)
+    instead of hiding it.
+    """
+    discovery_active = discovery_active_log or active_log
+    discovery_server = discovery_server_log or server_log
     report: dict[str, Any] = {
         "level": "L3",
         "boundary": BOUNDARY,
         "device_trust": _check_device_trust(join_log, host_log),
         "directed_chain": _check_directed_chain(active_log, server_log),
         "discovery": {
-            "active": _check_discovery_log(active_log),
-            "server": _check_discovery_log(server_log),
+            "active": _check_discovery_log(discovery_active),
+            "server": _check_discovery_log(discovery_server),
+        },
+        "sources": {
+            "device_trust": [str(join_log), str(host_log)],
+            "directed_chain": [str(active_log), str(server_log)],
+            "discovery": [str(discovery_active), str(discovery_server)],
         },
     }
+    report["sources_differ"] = sorted(report["sources"]["directed_chain"]) != sorted(
+        report["sources"]["discovery"]
+    )
+    if report["sources_differ"]:
+        report["sources_note"] = (
+            "Discovery evidence comes from a different run than the directed chain; "
+            "each section cites its own log files under 'sources'."
+        )
     report["discovery"]["ok"] = (
         report["discovery"]["active"]["ok"] and report["discovery"]["server"]["ok"]
     )
@@ -250,11 +275,28 @@ def main() -> int:
         type=Path,
         help="Optional JSON with message_id, ok, and payload hash fields.",
     )
+    parser.add_argument(
+        "--discovery-active-log",
+        type=Path,
+        help="Probe log holding discovery evidence for the active node, when the "
+             "discovery run differs from the directed-chain run.",
+    )
+    parser.add_argument(
+        "--discovery-server-log",
+        type=Path,
+        help="Probe log holding discovery evidence for the passive node.",
+    )
     parser.add_argument("--out", type=Path, help="Write the verification report as JSON.")
     args = parser.parse_args()
 
     report = build_report(
-        args.active_log, args.server_log, args.join_log, args.host_log, args.send_ok
+        args.active_log,
+        args.server_log,
+        args.join_log,
+        args.host_log,
+        args.send_ok,
+        args.discovery_active_log,
+        args.discovery_server_log,
     )
     text = json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True)
     if args.out:

@@ -1,0 +1,11 @@
+﻿START 2026-09-16T08:42:45.9774299+08:00
+PAIR-FAIL A recorded QEMU session is still running. Use -Stop first: D:\OH-CoBid-Lite\adapters\ohos\evidence\qemu-runs\session.json
+PROV-FAIL 12346
+PROV-FAIL 12347
+so12346 Match          : True
+probe12346 Match          : True
+so12347 Match          : True
+probe12347 Match          : True
+STAGE decisive arms W120,C,W120 (plain vs server at the same 120s lifetime)
+ROUNDS-FAIL 使用“0”个参数调用“Flush”时发生异常:“无法将数据写入传输连接: An existing connection was forcibly closed by the remote host。”
+STAGE done
