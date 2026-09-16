@@ -5274,3 +5274,95 @@ case_schema 是最干净的证据：
 **不接回 900 runs 主实验**（按拍板）。
 
 **提交**：`fault_injection.py`（三层 + 双指标 + 失败案例清单）、`results/fault_injection_v1/verdict.json`（含 failures 逐字段留证）。
+
+---
+
+## 会话 109（2026-09-17）｜A2 阶段 · 异议信息密度实验（H2）：**H2 不可裁决（天花板），真正的变量是「任务信息完备性」**
+
+### 一、假设与装置
+
+**H2：提高异议信息量，比提高修正 Agent 能力更能提升闭环正确率。**
+
+装置（新增独立实验，**不覆盖 A 阶段结果**）：
+
+* 新增 `src/ohcobid/experiments/objection_expressiveness.py` + `tools/run_objection_expressiveness.py`，结果落 `results/objection_expressiveness_v1/verdict.json`。
+* **冻结**：VDR 状态机 / 阻断阈值 / max_rounds / resolution_budget / checker / 模型 / 修正者。
+* **唯一变量**：异议的 claim 文本。它来源于校验器的 `reason`（`cross_check.py:128` 写的是 `objection=outcome.reason or ...`），所以「提高异议信息量」= 给校验器 reason 追加结构化字段；`ok` 与 `kind` 一字不动（→ evidence_ref、severity、阻断判据全不变）。
+* 两臂**交替执行**；修正者两臂恒为 `agent_A`（A 阶段已证明换修正者无效，本轮不再引入该变量）。
+
+| 臂 | 异议内容 |
+|---|---|
+| **G4_base** | 故障类型 + 原因 + checker 结果（= 现有异议） |
+| **G4_target** | 上述 + `[required_structure]` + `[violated_by]` 反例 + `[correction_objective]` |
+
+**对 A 阶段装置的一处必要修正（诚实披露）**：C/A 阶段的 case_schema / case_constraint 的「真值」**在任务里不可推导**——case_schema 的 prompt 只说「4 条规则中有两条冲突」却**没有列出规则**；case_constraint 的 prompt 只说「不超过上限的分配量」，10 和 4 都是合法解，要求恰好 9 是装置强加的。唯一真值可推导的是 case_empty（12+12=24）——**而它恰好是 C/A 里两臂唯一修对的案例**。故 A2 重新拟定 prompt 使真值可由任务推导；两臂都跑新任务集，比较只在 A2 内部成立。
+
+### 二、结果
+
+**① 协议不变性对照：9/9 完全一致** —— 增强异议只改了「告诉修正者什么」，没动协议。
+
+**② 两臂主指标完全相同，且都到顶**
+
+| 臂 | 修正次数 | validator_pass | ground_truth_correct | **validator_gap** |
+|---|---|---|---|---|
+| G4_base | 3 | 1.00 | **1.00** | **0.00** |
+| G4_target | 3 | 1.00 | **1.00** | **0.00** |
+
+**失败案例 = 0 条**（`failures: []`）。逐案例两臂输出都正确：case_schema `["1", "4"]`、case_empty `Total: 24`、case_constraint `9`。
+
+**③ 决定性的一条证据（两臂交付的异议 vs 实际产出）**
+
+```
+G4_base   交付异议：输出不是合法 JSON
+G4_base   修正输出：["1", "4"]            ← 对
+
+G4_target 交付异议：输出不是合法 JSON
+                    [fault_type] F1_schema
+                    [checker] rule:validator:_json_array -> FAIL
+                    [required_structure] 顶层必须是 JSON 数组；元素必须是字符串形式的规则编号
+                    [violated_by] 当前输出「答案是 1 和 4」：json.loads 直接失败
+                    [correction_objective] 保持原判断的结论内容不变，只改表达形式
+G4_target 修正输出：["1", "4"]            ← 一模一样
+```
+
+注意：G4_base 只拿到**一句 7 个字的异议**，却给出了正确答案；而在 C/A 的旧任务集上，**同一句异议、同一个 Agent** 产出的是 `["2", "4"]`。**变量是任务里有没有那 4 条规则。**
+
+### 三、裁决（按跑前登记的 reading_rule）
+
+预登记主判据：`ground_truth_correct_rate(G4_target) > ground_truth_correct_rate(G4_base)`。实测 1.00 vs 1.00 → **不满足**。
+
+但按实验方法学必须同时报告一个限制：**base 臂已到 1.00，本设计对 H2 没有检验力（天花板效应）**。所以正确表述是——
+
+> **A2 不可裁决 H2，而不是证伪 H2。** 要裁决 H2，需要一批「真值可推导 **且** base 臂修不对」的任务。
+
+### 四、A2 暴露的更根本的一条（结构性事实）
+
+1. **异议的信息量上界 = 校验器 reason 的信息量。** 本轮的「增强异议」是**我手工写死**的——协议**自己产不出来**。校验器只做形式/约束校验，它就永远只能说「哪里坏了」。→ **「提高异议信息量」不是一个能拧的旋钮；它必须来自更强的验证器。**
+2. **任务信息完备性才是决定项。** 旧任务集真值不可推导 → base 臂 0.33；新任务集真值可推导 → base 臂 1.00。同一句异议、同一个修正者，结果完全不同。
+
+把 C → A → A2 连起来是一条干净的话：
+
+| 阶段 | 变量 | 结果 |
+|---|---|---|
+| C | 闭环有没有活干 | 机制成立；validator 是形式级的 → `validator_gap = 0.67` |
+| A | 换修正者 | 两臂完全相同 → **不是能力问题** |
+| A2 | 给异议加信息 | 两臂都 1.00 → **不是异议文本问题（至少在有天花板时不是）** |
+
+→ **瓶颈在「任务 + 验证器」的信息完备性，不在「异议文本」，也不在「修正者」。**
+
+### 五、口径边界（照此写）
+
+* 不得写「VDR 提升正确性」。
+* 本轮的 H2 结果**不支持**任何「增强异议有效」的表述；只支持「任务信息完备性主导」这一条。
+* A2 相对 C/A **同时改了任务文本**，所以跨实验的 `0.33 → 1.00` **不能**归因给任何单一变量；两者必须分开陈述。n = 3/臂，属小样本方向性观察。
+
+### 六、下一步（请拍板，我不擅自开工）
+
+**A3（推荐）· 验证器强度消融**：把形式校验器换成「真值复校」校验器（validator 同时校验期望值），在**同一批任务**上跑 base 异议：
+
+* 预登记判据：`validator_gap → 0`，且「合规但不对」的修正不再被放行，而是变成 `lock_disputed`（**拒绝锁定**）。
+* 这是 C 阶段自己指出的修正方向（Resolve 判据加原始期望值复校）**第一次真正落地并可测量**，也直接回答「验证器是不是唯一有效旋钮」。
+
+**不接回 900 runs 主实验**（按拍板）。
+
+**提交**：`objection_expressiveness.py`、`run_objection_expressiveness.py`、`results/objection_expressiveness_v1/verdict.json`。A 阶段结果（`results/fault_injection_v1`，commit 7c49138）**未改动**。

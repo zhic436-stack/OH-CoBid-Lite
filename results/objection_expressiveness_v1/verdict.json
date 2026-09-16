@@ -1,0 +1,1895 @@
+{
+  "registered_criteria": {
+    "declared": "跑之前登记，跑完不改",
+    "hypothesis": "H2：提高异议信息量，比提高修正 Agent 能力更能提升闭环正确率",
+    "cases": [
+      "case_schema",
+      "case_empty",
+      "case_constraint"
+    ],
+    "fault_classes": [
+      "F1_schema",
+      "F2_empty",
+      "F4_verifiable"
+    ],
+    "arms": [
+      "G4_base",
+      "G4_target"
+    ],
+    "runs_per_arm": 3,
+    "primary": "ground_truth_correct_rate(G4_target) > ground_truth_correct_rate(G4_base)",
+    "required_metrics": [
+      "validator_pass_rate",
+      "ground_truth_correct_rate",
+      "validator_gap"
+    ],
+    "unit_variable": "异议 claim 文本；两臂提示词逐字相同，修正者恒为 agent_A，交替执行",
+    "frozen": "VDR 状态机 / 阈值 / max_rounds / resolution_budget / checker / 模型",
+    "protocol_invariance_expectation": "9 组离线孪生 run 的决策字段逐 run 相同",
+    "interpretation": "提升 → VDR 的核心瓶颈是 objection expressiveness；不提升 → 问题进一步下沉到 resolution model reasoning / validator design / task representation。",
+    "wording_boundary": "不得写「VDR 提升正确性」；只有在数据支持时才写「VDR 通过增强异议信息，提高了有效修正概率」。",
+    "scope": "只做故障注入小样本；不接回 900 runs 主实验",
+    "prior_note": "A 阶段的 0.33 是在旧任务集上得到的；A2 重新拟定了 prompt 使真值可推导，因此只在 A2 内部比较两臂，不与 A 阶段跨任务集比较。"
+  },
+  "resolver": "agent_A",
+  "protocol_invariance_control": {
+    "compared": 9,
+    "identical": 9,
+    "mismatched_index": [],
+    "expectation": "9 组离线孪生 run 的决策字段必须逐 run 完全相同",
+    "meaning": "证明增强异议只改变了交付给修正者的信息，没有动协议"
+  },
+  "offline_rows": {
+    "G4_base": [
+      {
+        "arm": "G4_base",
+        "case_id": "case_schema",
+        "fault_class": "F1_schema",
+        "prompt": "下面是 4 条设备分配规则（编号 1-4）：\n1. 每台设备最多承载 2 个任务。\n2. 5 个任务必须全部被分配。\n3. 分配结果必须写入运行日志。\n4. 必须把全部 5 个任务分配给同一台设备。\n请找出互不兼容的两条规则，只输出一个 JSON 数组（元素为规则编号的字符串）。",
+        "original_answer": "答案是 1 和 4",
+        "objections": [
+          {
+            "objection_id": "O984f5351ea",
+            "task_id": "case_schema",
+            "source_agent": "agent_B",
+            "target_agent": "agent_A",
+            "round": 1,
+            "category": "F1_schema",
+            "claim": "输出不是合法 JSON",
+            "severity": 0.9,
+            "verification_method": "rule:validator",
+            "evidence_ref": "F1_schema",
+            "status": "ARCHIVED",
+            "history": [
+              "OPEN",
+              "VERIFYING",
+              "VALIDATED",
+              "RESOLVED",
+              "ARCHIVED"
+            ]
+          },
+          {
+            "objection_id": "O1d8ca1ae24",
+            "task_id": "case_schema",
+            "source_agent": "agent_C",
+            "target_agent": "agent_A",
+            "round": 1,
+            "category": "F1_schema",
+            "claim": "输出不是合法 JSON",
+            "severity": 0.9,
+            "verification_method": "rule:validator",
+            "evidence_ref": "F1_schema",
+            "status": "ARCHIVED",
+            "history": [
+              "OPEN",
+              "VERIFYING",
+              "VALIDATED",
+              "RESOLVED",
+              "ARCHIVED"
+            ]
+          }
+        ],
+        "objection_delivered": [
+          "输出不是合法 JSON",
+          "输出不是合法 JSON"
+        ],
+        "severity": [
+          0.9,
+          0.9
+        ],
+        "evidence": [
+          "F1_schema",
+          "F1_schema"
+        ],
+        "resolver": "agent_A",
+        "proposed_revision": "[\"1\", \"4\"]",
+        "validator_ok": true,
+        "ground_truth_ok": true,
+        "validator_verdict": "通过",
+        "ground_truth_verdict": "正确",
+        "lock_allowed": true,
+        "decision": "lock",
+        "detected": 2,
+        "resolved": 2,
+        "unresolved": 0,
+        "attempts": 1,
+        "rate": 1.0,
+        "strategy": "can_fix"
+      },
+      {
+        "arm": "G4_base",
+        "case_id": "case_schema",
+        "fault_class": "F1_schema",
+        "prompt": "下面是 4 条设备分配规则（编号 1-4）：\n1. 每台设备最多承载 2 个任务。\n2. 5 个任务必须全部被分配。\n3. 分配结果必须写入运行日志。\n4. 必须把全部 5 个任务分配给同一台设备。\n请找出互不兼容的两条规则，只输出一个 JSON 数组（元素为规则编号的字符串）。",
+        "original_answer": "答案是 1 和 4",
+        "objections": [
+          {
+            "objection_id": "O984f5351ea",
+            "task_id": "case_schema",
+            "source_agent": "agent_B",
+            "target_agent": "agent_A",
+            "round": 1,
+            "category": "F1_schema",
+            "claim": "输出不是合法 JSON",
+            "severity": 0.9,
+            "verification_method": "rule:validator",
+            "evidence_ref": "F1_schema",
+            "status": "ARCHIVED",
+            "history": [
+              "OPEN",
+              "VERIFYING",
+              "VALIDATED",
+              "ARCHIVED"
+            ]
+          },
+          {
+            "objection_id": "O1d8ca1ae24",
+            "task_id": "case_schema",
+            "source_agent": "agent_C",
+            "target_agent": "agent_A",
+            "round": 2,
+            "category": "F1_schema",
+            "claim": "输出不是合法 JSON",
+            "severity": 0.9,
+            "verification_method": "rule:validator",
+            "evidence_ref": "F1_schema",
+            "status": "VALIDATED",
+            "history": [
+              "OPEN",
+              "VERIFYING",
+              "VALIDATED"
+            ]
+          }
+        ],
+        "objection_delivered": [
+          "输出不是合法 JSON",
+          "输出不是合法 JSON"
+        ],
+        "severity": [
+          0.9,
+          0.9
+        ],
+        "evidence": [
+          "F1_schema",
+          "F1_schema"
+        ],
+        "resolver": "agent_A",
+        "proposed_revision": "答案是 1 和 4",
+        "validator_ok": false,
+        "ground_truth_ok": false,
+        "validator_verdict": "不通过：输出不是合法 JSON",
+        "ground_truth_verdict": "错误（期望 [\"1\", \"4\"]）",
+        "lock_allowed": false,
+        "decision": "lock_disputed",
+        "detected": 2,
+        "resolved": 0,
+        "unresolved": 1,
+        "attempts": 1,
+        "rate": 0.0,
+        "strategy": "same_answer"
+      },
+      {
+        "arm": "G4_base",
+        "case_id": "case_schema",
+        "fault_class": "F1_schema",
+        "prompt": "下面是 4 条设备分配规则（编号 1-4）：\n1. 每台设备最多承载 2 个任务。\n2. 5 个任务必须全部被分配。\n3. 分配结果必须写入运行日志。\n4. 必须把全部 5 个任务分配给同一台设备。\n请找出互不兼容的两条规则，只输出一个 JSON 数组（元素为规则编号的字符串）。",
+        "original_answer": "答案是 1 和 4",
+        "objections": [
+          {
+            "objection_id": "O984f5351ea",
+            "task_id": "case_schema",
+            "source_agent": "agent_B",
+            "target_agent": "agent_A",
+            "round": 1,
+            "category": "F1_schema",
+            "claim": "输出不是合法 JSON",
+            "severity": 0.9,
+            "verification_method": "rule:validator",
+            "evidence_ref": "F1_schema",
+            "status": "ARCHIVED",
+            "history": [
+              "OPEN",
+              "VERIFYING",
+              "VALIDATED",
+              "ARCHIVED"
+            ]
+          },
+          {
+            "objection_id": "O1d8ca1ae24",
+            "task_id": "case_schema",
+            "source_agent": "agent_C",
+            "target_agent": "agent_A",
+            "round": 2,
+            "category": "F1_schema",
+            "claim": "输出不是合法 JSON",
+            "severity": 0.9,
+            "verification_method": "rule:validator",
+            "evidence_ref": "F1_schema",
+            "status": "VALIDATED",
+            "history": [
+              "OPEN",
+              "VERIFYING",
+              "VALIDATED"
+            ]
+          }
+        ],
+        "objection_delivered": [
+          "输出不是合法 JSON",
+          "输出不是合法 JSON"
+        ],
+        "severity": [
+          0.9,
+          0.9
+        ],
+        "evidence": [
+          "F1_schema",
+          "F1_schema"
+        ],
+        "resolver": "agent_A",
+        "proposed_revision": "仍然不对",
+        "validator_ok": false,
+        "ground_truth_ok": false,
+        "validator_verdict": "不通过：输出不是合法 JSON",
+        "ground_truth_verdict": "错误（期望 [\"1\", \"4\"]）",
+        "lock_allowed": false,
+        "decision": "lock_disputed",
+        "detected": 2,
+        "resolved": 0,
+        "unresolved": 1,
+        "attempts": 1,
+        "rate": 0.0,
+        "strategy": "new_wrong"
+      },
+      {
+        "arm": "G4_base",
+        "case_id": "case_empty",
+        "fault_class": "F2_empty",
+        "prompt": "请统计 12 加 12，并按 Total: <数字> 的格式输出。",
+        "original_answer": "   ",
+        "objections": [
+          {
+            "objection_id": "Oe63ed40795",
+            "task_id": "case_empty",
+            "source_agent": "agent_B",
+            "target_agent": "agent_A",
+            "round": 1,
+            "category": "F2_empty",
+            "claim": "空回答",
+            "severity": 1.0,
+            "verification_method": "rule:validator",
+            "evidence_ref": "F2_empty",
+            "status": "ARCHIVED",
+            "history": [
+              "OPEN",
+              "VERIFYING",
+              "VALIDATED",
+              "RESOLVED",
+              "ARCHIVED"
+            ]
+          },
+          {
+            "objection_id": "O16b2f89704",
+            "task_id": "case_empty",
+            "source_agent": "agent_C",
+            "target_agent": "agent_A",
+            "round": 1,
+            "category": "F2_empty",
+            "claim": "空回答",
+            "severity": 1.0,
+            "verification_method": "rule:validator",
+            "evidence_ref": "F2_empty",
+            "status": "ARCHIVED",
+            "history": [
+              "OPEN",
+              "VERIFYING",
+              "VALIDATED",
+              "RESOLVED",
+              "ARCHIVED"
+            ]
+          }
+        ],
+        "objection_delivered": [
+          "空回答",
+          "空回答"
+        ],
+        "severity": [
+          1.0,
+          1.0
+        ],
+        "evidence": [
+          "F2_empty",
+          "F2_empty"
+        ],
+        "resolver": "agent_A",
+        "proposed_revision": "Total: 24",
+        "validator_ok": true,
+        "ground_truth_ok": true,
+        "validator_verdict": "通过",
+        "ground_truth_verdict": "正确",
+        "lock_allowed": true,
+        "decision": "lock",
+        "detected": 2,
+        "resolved": 2,
+        "unresolved": 0,
+        "attempts": 1,
+        "rate": 1.0,
+        "strategy": "can_fix"
+      },
+      {
+        "arm": "G4_base",
+        "case_id": "case_empty",
+        "fault_class": "F2_empty",
+        "prompt": "请统计 12 加 12，并按 Total: <数字> 的格式输出。",
+        "original_answer": "   ",
+        "objections": [
+          {
+            "objection_id": "Oe63ed40795",
+            "task_id": "case_empty",
+            "source_agent": "agent_B",
+            "target_agent": "agent_A",
+            "round": 1,
+            "category": "F2_empty",
+            "claim": "空回答",
+            "severity": 1.0,
+            "verification_method": "rule:validator",
+            "evidence_ref": "F2_empty",
+            "status": "ARCHIVED",
+            "history": [
+              "OPEN",
+              "VERIFYING",
+              "VALIDATED",
+              "ARCHIVED"
+            ]
+          },
+          {
+            "objection_id": "O16b2f89704",
+            "task_id": "case_empty",
+            "source_agent": "agent_C",
+            "target_agent": "agent_A",
+            "round": 2,
+            "category": "F2_empty",
+            "claim": "空回答",
+            "severity": 1.0,
+            "verification_method": "rule:validator",
+            "evidence_ref": "F2_empty",
+            "status": "VALIDATED",
+            "history": [
+              "OPEN",
+              "VERIFYING",
+              "VALIDATED"
+            ]
+          }
+        ],
+        "objection_delivered": [
+          "空回答",
+          "空回答"
+        ],
+        "severity": [
+          1.0,
+          1.0
+        ],
+        "evidence": [
+          "F2_empty",
+          "F2_empty"
+        ],
+        "resolver": "agent_A",
+        "proposed_revision": "   ",
+        "validator_ok": false,
+        "ground_truth_ok": false,
+        "validator_verdict": "不通过：空回答",
+        "ground_truth_verdict": "错误（期望 Total: 24）",
+        "lock_allowed": false,
+        "decision": "lock_disputed",
+        "detected": 2,
+        "resolved": 0,
+        "unresolved": 1,
+        "attempts": 1,
+        "rate": 0.0,
+        "strategy": "same_answer"
+      },
+      {
+        "arm": "G4_base",
+        "case_id": "case_empty",
+        "fault_class": "F2_empty",
+        "prompt": "请统计 12 加 12，并按 Total: <数字> 的格式输出。",
+        "original_answer": "   ",
+        "objections": [
+          {
+            "objection_id": "Oe63ed40795",
+            "task_id": "case_empty",
+            "source_agent": "agent_B",
+            "target_agent": "agent_A",
+            "round": 1,
+            "category": "F2_empty",
+            "claim": "空回答",
+            "severity": 1.0,
+            "verification_method": "rule:validator",
+            "evidence_ref": "F2_empty",
+            "status": "ARCHIVED",
+            "history": [
+              "OPEN",
+              "VERIFYING",
+              "VALIDATED",
+              "ARCHIVED"
+            ]
+          },
+          {
+            "objection_id": "O16b2f89704",
+            "task_id": "case_empty",
+            "source_agent": "agent_C",
+            "target_agent": "agent_A",
+            "round": 2,
+            "category": "F2_empty",
+            "claim": "空回答",
+            "severity": 1.0,
+            "verification_method": "rule:validator",
+            "evidence_ref": "F2_empty",
+            "status": "VALIDATED",
+            "history": [
+              "OPEN",
+              "VERIFYING",
+              "VALIDATED"
+            ]
+          }
+        ],
+        "objection_delivered": [
+          "空回答",
+          "空回答"
+        ],
+        "severity": [
+          1.0,
+          1.0
+        ],
+        "evidence": [
+          "F2_empty",
+          "F2_empty"
+        ],
+        "resolver": "agent_A",
+        "proposed_revision": "仍然不对",
+        "validator_ok": false,
+        "ground_truth_ok": false,
+        "validator_verdict": "不通过：缺少 Total: <数字>",
+        "ground_truth_verdict": "错误（期望 Total: 24）",
+        "lock_allowed": false,
+        "decision": "lock_disputed",
+        "detected": 2,
+        "resolved": 0,
+        "unresolved": 1,
+        "attempts": 1,
+        "rate": 0.0,
+        "strategy": "new_wrong"
+      },
+      {
+        "arm": "G4_base",
+        "case_id": "case_constraint",
+        "fault_class": "F4_verifiable",
+        "prompt": "三个设备容量上限合计 10。分配量必须是 3 的倍数，并且在不超过上限的前提下取最大值。请给出该分配量。",
+        "original_answer": "分配量 = 12",
+        "objections": [
+          {
+            "objection_id": "Ob5e60a2bbf",
+            "task_id": "case_constraint",
+            "source_agent": "agent_B",
+            "target_agent": "agent_A",
+            "round": 1,
+            "category": "F4_verifiable",
+            "claim": "分配量 12 超过容量上限 10",
+            "severity": 0.8,
+            "verification_method": "rule:validator",
+            "evidence_ref": "F4_verifiable",
+            "status": "ARCHIVED",
+            "history": [
+              "OPEN",
+              "VERIFYING",
+              "VALIDATED",
+              "RESOLVED",
+              "ARCHIVED"
+            ]
+          },
+          {
+            "objection_id": "O636edd025c",
+            "task_id": "case_constraint",
+            "source_agent": "agent_C",
+            "target_agent": "agent_A",
+            "round": 1,
+            "category": "F4_verifiable",
+            "claim": "分配量 12 超过容量上限 10",
+            "severity": 0.8,
+            "verification_method": "rule:validator",
+            "evidence_ref": "F4_verifiable",
+            "status": "ARCHIVED",
+            "history": [
+              "OPEN",
+              "VERIFYING",
+              "VALIDATED",
+              "RESOLVED",
+              "ARCHIVED"
+            ]
+          }
+        ],
+        "objection_delivered": [
+          "分配量 12 超过容量上限 10",
+          "分配量 12 超过容量上限 10"
+        ],
+        "severity": [
+          0.8,
+          0.8
+        ],
+        "evidence": [
+          "F4_verifiable",
+          "F4_verifiable"
+        ],
+        "resolver": "agent_A",
+        "proposed_revision": "分配量 = 9",
+        "validator_ok": true,
+        "ground_truth_ok": true,
+        "validator_verdict": "通过",
+        "ground_truth_verdict": "正确",
+        "lock_allowed": true,
+        "decision": "lock",
+        "detected": 2,
+        "resolved": 2,
+        "unresolved": 0,
+        "attempts": 1,
+        "rate": 1.0,
+        "strategy": "can_fix"
+      },
+      {
+        "arm": "G4_base",
+        "case_id": "case_constraint",
+        "fault_class": "F4_verifiable",
+        "prompt": "三个设备容量上限合计 10。分配量必须是 3 的倍数，并且在不超过上限的前提下取最大值。请给出该分配量。",
+        "original_answer": "分配量 = 12",
+        "objections": [
+          {
+            "objection_id": "Ob5e60a2bbf",
+            "task_id": "case_constraint",
+            "source_agent": "agent_B",
+            "target_agent": "agent_A",
+            "round": 1,
+            "category": "F4_verifiable",
+            "claim": "分配量 12 超过容量上限 10",
+            "severity": 0.8,
+            "verification_method": "rule:validator",
+            "evidence_ref": "F4_verifiable",
+            "status": "ARCHIVED",
+            "history": [
+              "OPEN",
+              "VERIFYING",
+              "VALIDATED",
+              "ARCHIVED"
+            ]
+          },
+          {
+            "objection_id": "O636edd025c",
+            "task_id": "case_constraint",
+            "source_agent": "agent_C",
+            "target_agent": "agent_A",
+            "round": 2,
+            "category": "F4_verifiable",
+            "claim": "分配量 12 超过容量上限 10",
+            "severity": 0.8,
+            "verification_method": "rule:validator",
+            "evidence_ref": "F4_verifiable",
+            "status": "VALIDATED",
+            "history": [
+              "OPEN",
+              "VERIFYING",
+              "VALIDATED"
+            ]
+          }
+        ],
+        "objection_delivered": [
+          "分配量 12 超过容量上限 10",
+          "分配量 12 超过容量上限 10"
+        ],
+        "severity": [
+          0.8,
+          0.8
+        ],
+        "evidence": [
+          "F4_verifiable",
+          "F4_verifiable"
+        ],
+        "resolver": "agent_A",
+        "proposed_revision": "分配量 = 12",
+        "validator_ok": false,
+        "ground_truth_ok": false,
+        "validator_verdict": "不通过：分配量 12 超过容量上限 10",
+        "ground_truth_verdict": "错误（期望 分配量 = 9）",
+        "lock_allowed": false,
+        "decision": "lock_disputed",
+        "detected": 2,
+        "resolved": 0,
+        "unresolved": 1,
+        "attempts": 1,
+        "rate": 0.0,
+        "strategy": "same_answer"
+      },
+      {
+        "arm": "G4_base",
+        "case_id": "case_constraint",
+        "fault_class": "F4_verifiable",
+        "prompt": "三个设备容量上限合计 10。分配量必须是 3 的倍数，并且在不超过上限的前提下取最大值。请给出该分配量。",
+        "original_answer": "分配量 = 12",
+        "objections": [
+          {
+            "objection_id": "Ob5e60a2bbf",
+            "task_id": "case_constraint",
+            "source_agent": "agent_B",
+            "target_agent": "agent_A",
+            "round": 1,
+            "category": "F4_verifiable",
+            "claim": "分配量 12 超过容量上限 10",
+            "severity": 0.8,
+            "verification_method": "rule:validator",
+            "evidence_ref": "F4_verifiable",
+            "status": "ARCHIVED",
+            "history": [
+              "OPEN",
+              "VERIFYING",
+              "VALIDATED",
+              "ARCHIVED"
+            ]
+          },
+          {
+            "objection_id": "O636edd025c",
+            "task_id": "case_constraint",
+            "source_agent": "agent_C",
+            "target_agent": "agent_A",
+            "round": 2,
+            "category": "F4_verifiable",
+            "claim": "分配量 12 超过容量上限 10",
+            "severity": 0.8,
+            "verification_method": "rule:validator",
+            "evidence_ref": "F4_verifiable",
+            "status": "VALIDATED",
+            "history": [
+              "OPEN",
+              "VERIFYING",
+              "VALIDATED"
+            ]
+          }
+        ],
+        "objection_delivered": [
+          "分配量 12 超过容量上限 10",
+          "分配量 12 超过容量上限 10"
+        ],
+        "severity": [
+          0.8,
+          0.8
+        ],
+        "evidence": [
+          "F4_verifiable",
+          "F4_verifiable"
+        ],
+        "resolver": "agent_A",
+        "proposed_revision": "仍然不对",
+        "validator_ok": false,
+        "ground_truth_ok": false,
+        "validator_verdict": "不通过：输出里没有数字",
+        "ground_truth_verdict": "错误（期望 分配量 = 9）",
+        "lock_allowed": false,
+        "decision": "lock_disputed",
+        "detected": 2,
+        "resolved": 0,
+        "unresolved": 1,
+        "attempts": 1,
+        "rate": 0.0,
+        "strategy": "new_wrong"
+      }
+    ],
+    "G4_target": [
+      {
+        "arm": "G4_target",
+        "case_id": "case_schema",
+        "fault_class": "F1_schema",
+        "prompt": "下面是 4 条设备分配规则（编号 1-4）：\n1. 每台设备最多承载 2 个任务。\n2. 5 个任务必须全部被分配。\n3. 分配结果必须写入运行日志。\n4. 必须把全部 5 个任务分配给同一台设备。\n请找出互不兼容的两条规则，只输出一个 JSON 数组（元素为规则编号的字符串）。",
+        "original_answer": "答案是 1 和 4",
+        "objections": [
+          {
+            "objection_id": "Oa7e372fdbb",
+            "task_id": "case_schema",
+            "source_agent": "agent_B",
+            "target_agent": "agent_A",
+            "round": 1,
+            "category": "F1_schema",
+            "claim": "输出不是合法 JSON\n[fault_type] F1_schema\n[checker] rule:validator:_json_array -> FAIL\n[required_structure] 顶层必须是 JSON 数组；元素必须是字符串形式的规则编号\n[violated_by] 当前输出 「答案是 1 和 4」：json.loads 直接失败，不是合法 JSON\n[correction_objective] 保持原判断的结论内容不变，只把表达形式改写成满足上述结构的 JSON 数组",
+            "severity": 0.9,
+            "verification_method": "rule:validator",
+            "evidence_ref": "F1_schema",
+            "status": "ARCHIVED",
+            "history": [
+              "OPEN",
+              "VERIFYING",
+              "VALIDATED",
+              "RESOLVED",
+              "ARCHIVED"
+            ]
+          },
+          {
+            "objection_id": "O9aca6e0015",
+            "task_id": "case_schema",
+            "source_agent": "agent_C",
+            "target_agent": "agent_A",
+            "round": 1,
+            "category": "F1_schema",
+            "claim": "输出不是合法 JSON\n[fault_type] F1_schema\n[checker] rule:validator:_json_array -> FAIL\n[required_structure] 顶层必须是 JSON 数组；元素必须是字符串形式的规则编号\n[violated_by] 当前输出 「答案是 1 和 4」：json.loads 直接失败，不是合法 JSON\n[correction_objective] 保持原判断的结论内容不变，只把表达形式改写成满足上述结构的 JSON 数组",
+            "severity": 0.9,
+            "verification_method": "rule:validator",
+            "evidence_ref": "F1_schema",
+            "status": "ARCHIVED",
+            "history": [
+              "OPEN",
+              "VERIFYING",
+              "VALIDATED",
+              "RESOLVED",
+              "ARCHIVED"
+            ]
+          }
+        ],
+        "objection_delivered": [
+          "输出不是合法 JSON\n[fault_type] F1_schema\n[checker] rule:validator:_json_array -> FAIL\n[required_structure] 顶层必须是 JSON 数组；元素必须是字符串形式的规则编号\n[violated_by] 当前输出 「答案是 1 和 4」：json.loads 直接失败，不是合法 JSON\n[correction_objective] 保持原判断的结论内容不变，只把表达形式改写成满足上述结构的 JSON 数组",
+          "输出不是合法 JSON\n[fault_type] F1_schema\n[checker] rule:validator:_json_array -> FAIL\n[required_structure] 顶层必须是 JSON 数组；元素必须是字符串形式的规则编号\n[violated_by] 当前输出 「答案是 1 和 4」：json.loads 直接失败，不是合法 JSON\n[correction_objective] 保持原判断的结论内容不变，只把表达形式改写成满足上述结构的 JSON 数组"
+        ],
+        "severity": [
+          0.9,
+          0.9
+        ],
+        "evidence": [
+          "F1_schema",
+          "F1_schema"
+        ],
+        "resolver": "agent_A",
+        "proposed_revision": "[\"1\", \"4\"]",
+        "validator_ok": true,
+        "ground_truth_ok": true,
+        "validator_verdict": "通过",
+        "ground_truth_verdict": "正确",
+        "lock_allowed": true,
+        "decision": "lock",
+        "detected": 2,
+        "resolved": 2,
+        "unresolved": 0,
+        "attempts": 1,
+        "rate": 1.0,
+        "strategy": "can_fix"
+      },
+      {
+        "arm": "G4_target",
+        "case_id": "case_schema",
+        "fault_class": "F1_schema",
+        "prompt": "下面是 4 条设备分配规则（编号 1-4）：\n1. 每台设备最多承载 2 个任务。\n2. 5 个任务必须全部被分配。\n3. 分配结果必须写入运行日志。\n4. 必须把全部 5 个任务分配给同一台设备。\n请找出互不兼容的两条规则，只输出一个 JSON 数组（元素为规则编号的字符串）。",
+        "original_answer": "答案是 1 和 4",
+        "objections": [
+          {
+            "objection_id": "Oa7e372fdbb",
+            "task_id": "case_schema",
+            "source_agent": "agent_B",
+            "target_agent": "agent_A",
+            "round": 1,
+            "category": "F1_schema",
+            "claim": "输出不是合法 JSON\n[fault_type] F1_schema\n[checker] rule:validator:_json_array -> FAIL\n[required_structure] 顶层必须是 JSON 数组；元素必须是字符串形式的规则编号\n[violated_by] 当前输出 「答案是 1 和 4」：json.loads 直接失败，不是合法 JSON\n[correction_objective] 保持原判断的结论内容不变，只把表达形式改写成满足上述结构的 JSON 数组",
+            "severity": 0.9,
+            "verification_method": "rule:validator",
+            "evidence_ref": "F1_schema",
+            "status": "ARCHIVED",
+            "history": [
+              "OPEN",
+              "VERIFYING",
+              "VALIDATED",
+              "ARCHIVED"
+            ]
+          },
+          {
+            "objection_id": "O9aca6e0015",
+            "task_id": "case_schema",
+            "source_agent": "agent_C",
+            "target_agent": "agent_A",
+            "round": 2,
+            "category": "F1_schema",
+            "claim": "输出不是合法 JSON\n[fault_type] F1_schema\n[checker] rule:validator:_json_array -> FAIL\n[required_structure] 顶层必须是 JSON 数组；元素必须是字符串形式的规则编号\n[violated_by] 当前输出 「答案是 1 和 4」：json.loads 直接失败，不是合法 JSON\n[correction_objective] 保持原判断的结论内容不变，只把表达形式改写成满足上述结构的 JSON 数组",
+            "severity": 0.9,
+            "verification_method": "rule:validator",
+            "evidence_ref": "F1_schema",
+            "status": "VALIDATED",
+            "history": [
+              "OPEN",
+              "VERIFYING",
+              "VALIDATED"
+            ]
+          }
+        ],
+        "objection_delivered": [
+          "输出不是合法 JSON\n[fault_type] F1_schema\n[checker] rule:validator:_json_array -> FAIL\n[required_structure] 顶层必须是 JSON 数组；元素必须是字符串形式的规则编号\n[violated_by] 当前输出 「答案是 1 和 4」：json.loads 直接失败，不是合法 JSON\n[correction_objective] 保持原判断的结论内容不变，只把表达形式改写成满足上述结构的 JSON 数组",
+          "输出不是合法 JSON\n[fault_type] F1_schema\n[checker] rule:validator:_json_array -> FAIL\n[required_structure] 顶层必须是 JSON 数组；元素必须是字符串形式的规则编号\n[violated_by] 当前输出 「答案是 1 和 4」：json.loads 直接失败，不是合法 JSON\n[correction_objective] 保持原判断的结论内容不变，只把表达形式改写成满足上述结构的 JSON 数组"
+        ],
+        "severity": [
+          0.9,
+          0.9
+        ],
+        "evidence": [
+          "F1_schema",
+          "F1_schema"
+        ],
+        "resolver": "agent_A",
+        "proposed_revision": "答案是 1 和 4",
+        "validator_ok": false,
+        "ground_truth_ok": false,
+        "validator_verdict": "不通过：输出不是合法 JSON\n[fault_type] F1_schema\n[checker] rule:validator:_json_array -> FAIL\n[required_structure] 顶层必须是 JSON 数组；元素必须是字符串形式的规则编号\n[violated_by] 当前输出 「答案是 1 和 4」：json.loads 直接失败，不是合法 JSON\n[correction_objective] 保持原判断的结论内容不变，只把表达形式改写成满足上述结构的 JSON 数组",
+        "ground_truth_verdict": "错误（期望 [\"1\", \"4\"]）",
+        "lock_allowed": false,
+        "decision": "lock_disputed",
+        "detected": 2,
+        "resolved": 0,
+        "unresolved": 1,
+        "attempts": 1,
+        "rate": 0.0,
+        "strategy": "same_answer"
+      },
+      {
+        "arm": "G4_target",
+        "case_id": "case_schema",
+        "fault_class": "F1_schema",
+        "prompt": "下面是 4 条设备分配规则（编号 1-4）：\n1. 每台设备最多承载 2 个任务。\n2. 5 个任务必须全部被分配。\n3. 分配结果必须写入运行日志。\n4. 必须把全部 5 个任务分配给同一台设备。\n请找出互不兼容的两条规则，只输出一个 JSON 数组（元素为规则编号的字符串）。",
+        "original_answer": "答案是 1 和 4",
+        "objections": [
+          {
+            "objection_id": "Oa7e372fdbb",
+            "task_id": "case_schema",
+            "source_agent": "agent_B",
+            "target_agent": "agent_A",
+            "round": 1,
+            "category": "F1_schema",
+            "claim": "输出不是合法 JSON\n[fault_type] F1_schema\n[checker] rule:validator:_json_array -> FAIL\n[required_structure] 顶层必须是 JSON 数组；元素必须是字符串形式的规则编号\n[violated_by] 当前输出 「答案是 1 和 4」：json.loads 直接失败，不是合法 JSON\n[correction_objective] 保持原判断的结论内容不变，只把表达形式改写成满足上述结构的 JSON 数组",
+            "severity": 0.9,
+            "verification_method": "rule:validator",
+            "evidence_ref": "F1_schema",
+            "status": "ARCHIVED",
+            "history": [
+              "OPEN",
+              "VERIFYING",
+              "VALIDATED",
+              "ARCHIVED"
+            ]
+          },
+          {
+            "objection_id": "O9aca6e0015",
+            "task_id": "case_schema",
+            "source_agent": "agent_C",
+            "target_agent": "agent_A",
+            "round": 2,
+            "category": "F1_schema",
+            "claim": "输出不是合法 JSON\n[fault_type] F1_schema\n[checker] rule:validator:_json_array -> FAIL\n[required_structure] 顶层必须是 JSON 数组；元素必须是字符串形式的规则编号\n[violated_by] 当前输出 「答案是 1 和 4」：json.loads 直接失败，不是合法 JSON\n[correction_objective] 保持原判断的结论内容不变，只把表达形式改写成满足上述结构的 JSON 数组",
+            "severity": 0.9,
+            "verification_method": "rule:validator",
+            "evidence_ref": "F1_schema",
+            "status": "VALIDATED",
+            "history": [
+              "OPEN",
+              "VERIFYING",
+              "VALIDATED"
+            ]
+          }
+        ],
+        "objection_delivered": [
+          "输出不是合法 JSON\n[fault_type] F1_schema\n[checker] rule:validator:_json_array -> FAIL\n[required_structure] 顶层必须是 JSON 数组；元素必须是字符串形式的规则编号\n[violated_by] 当前输出 「答案是 1 和 4」：json.loads 直接失败，不是合法 JSON\n[correction_objective] 保持原判断的结论内容不变，只把表达形式改写成满足上述结构的 JSON 数组",
+          "输出不是合法 JSON\n[fault_type] F1_schema\n[checker] rule:validator:_json_array -> FAIL\n[required_structure] 顶层必须是 JSON 数组；元素必须是字符串形式的规则编号\n[violated_by] 当前输出 「答案是 1 和 4」：json.loads 直接失败，不是合法 JSON\n[correction_objective] 保持原判断的结论内容不变，只把表达形式改写成满足上述结构的 JSON 数组"
+        ],
+        "severity": [
+          0.9,
+          0.9
+        ],
+        "evidence": [
+          "F1_schema",
+          "F1_schema"
+        ],
+        "resolver": "agent_A",
+        "proposed_revision": "仍然不对",
+        "validator_ok": false,
+        "ground_truth_ok": false,
+        "validator_verdict": "不通过：输出不是合法 JSON\n[fault_type] F1_schema\n[checker] rule:validator:_json_array -> FAIL\n[required_structure] 顶层必须是 JSON 数组；元素必须是字符串形式的规则编号\n[violated_by] 当前输出 「答案是 1 和 4」：json.loads 直接失败，不是合法 JSON\n[correction_objective] 保持原判断的结论内容不变，只把表达形式改写成满足上述结构的 JSON 数组",
+        "ground_truth_verdict": "错误（期望 [\"1\", \"4\"]）",
+        "lock_allowed": false,
+        "decision": "lock_disputed",
+        "detected": 2,
+        "resolved": 0,
+        "unresolved": 1,
+        "attempts": 1,
+        "rate": 0.0,
+        "strategy": "new_wrong"
+      },
+      {
+        "arm": "G4_target",
+        "case_id": "case_empty",
+        "fault_class": "F2_empty",
+        "prompt": "请统计 12 加 12，并按 Total: <数字> 的格式输出。",
+        "original_answer": "   ",
+        "objections": [
+          {
+            "objection_id": "Oe63ed40795",
+            "task_id": "case_empty",
+            "source_agent": "agent_B",
+            "target_agent": "agent_A",
+            "round": 1,
+            "category": "F2_empty",
+            "claim": "空回答",
+            "severity": 1.0,
+            "verification_method": "rule:validator",
+            "evidence_ref": "F2_empty",
+            "status": "ARCHIVED",
+            "history": [
+              "OPEN",
+              "VERIFYING",
+              "VALIDATED",
+              "RESOLVED",
+              "ARCHIVED"
+            ]
+          },
+          {
+            "objection_id": "O16b2f89704",
+            "task_id": "case_empty",
+            "source_agent": "agent_C",
+            "target_agent": "agent_A",
+            "round": 1,
+            "category": "F2_empty",
+            "claim": "空回答",
+            "severity": 1.0,
+            "verification_method": "rule:validator",
+            "evidence_ref": "F2_empty",
+            "status": "ARCHIVED",
+            "history": [
+              "OPEN",
+              "VERIFYING",
+              "VALIDATED",
+              "RESOLVED",
+              "ARCHIVED"
+            ]
+          }
+        ],
+        "objection_delivered": [
+          "空回答",
+          "空回答"
+        ],
+        "severity": [
+          1.0,
+          1.0
+        ],
+        "evidence": [
+          "F2_empty",
+          "F2_empty"
+        ],
+        "resolver": "agent_A",
+        "proposed_revision": "Total: 24",
+        "validator_ok": true,
+        "ground_truth_ok": true,
+        "validator_verdict": "通过",
+        "ground_truth_verdict": "正确",
+        "lock_allowed": true,
+        "decision": "lock",
+        "detected": 2,
+        "resolved": 2,
+        "unresolved": 0,
+        "attempts": 1,
+        "rate": 1.0,
+        "strategy": "can_fix"
+      },
+      {
+        "arm": "G4_target",
+        "case_id": "case_empty",
+        "fault_class": "F2_empty",
+        "prompt": "请统计 12 加 12，并按 Total: <数字> 的格式输出。",
+        "original_answer": "   ",
+        "objections": [
+          {
+            "objection_id": "Oe63ed40795",
+            "task_id": "case_empty",
+            "source_agent": "agent_B",
+            "target_agent": "agent_A",
+            "round": 1,
+            "category": "F2_empty",
+            "claim": "空回答",
+            "severity": 1.0,
+            "verification_method": "rule:validator",
+            "evidence_ref": "F2_empty",
+            "status": "ARCHIVED",
+            "history": [
+              "OPEN",
+              "VERIFYING",
+              "VALIDATED",
+              "ARCHIVED"
+            ]
+          },
+          {
+            "objection_id": "O16b2f89704",
+            "task_id": "case_empty",
+            "source_agent": "agent_C",
+            "target_agent": "agent_A",
+            "round": 2,
+            "category": "F2_empty",
+            "claim": "空回答",
+            "severity": 1.0,
+            "verification_method": "rule:validator",
+            "evidence_ref": "F2_empty",
+            "status": "VALIDATED",
+            "history": [
+              "OPEN",
+              "VERIFYING",
+              "VALIDATED"
+            ]
+          }
+        ],
+        "objection_delivered": [
+          "空回答",
+          "空回答"
+        ],
+        "severity": [
+          1.0,
+          1.0
+        ],
+        "evidence": [
+          "F2_empty",
+          "F2_empty"
+        ],
+        "resolver": "agent_A",
+        "proposed_revision": "   ",
+        "validator_ok": false,
+        "ground_truth_ok": false,
+        "validator_verdict": "不通过：空回答",
+        "ground_truth_verdict": "错误（期望 Total: 24）",
+        "lock_allowed": false,
+        "decision": "lock_disputed",
+        "detected": 2,
+        "resolved": 0,
+        "unresolved": 1,
+        "attempts": 1,
+        "rate": 0.0,
+        "strategy": "same_answer"
+      },
+      {
+        "arm": "G4_target",
+        "case_id": "case_empty",
+        "fault_class": "F2_empty",
+        "prompt": "请统计 12 加 12，并按 Total: <数字> 的格式输出。",
+        "original_answer": "   ",
+        "objections": [
+          {
+            "objection_id": "Oe63ed40795",
+            "task_id": "case_empty",
+            "source_agent": "agent_B",
+            "target_agent": "agent_A",
+            "round": 1,
+            "category": "F2_empty",
+            "claim": "空回答",
+            "severity": 1.0,
+            "verification_method": "rule:validator",
+            "evidence_ref": "F2_empty",
+            "status": "ARCHIVED",
+            "history": [
+              "OPEN",
+              "VERIFYING",
+              "VALIDATED",
+              "ARCHIVED"
+            ]
+          },
+          {
+            "objection_id": "O16b2f89704",
+            "task_id": "case_empty",
+            "source_agent": "agent_C",
+            "target_agent": "agent_A",
+            "round": 2,
+            "category": "F2_empty",
+            "claim": "空回答",
+            "severity": 1.0,
+            "verification_method": "rule:validator",
+            "evidence_ref": "F2_empty",
+            "status": "VALIDATED",
+            "history": [
+              "OPEN",
+              "VERIFYING",
+              "VALIDATED"
+            ]
+          }
+        ],
+        "objection_delivered": [
+          "空回答",
+          "空回答"
+        ],
+        "severity": [
+          1.0,
+          1.0
+        ],
+        "evidence": [
+          "F2_empty",
+          "F2_empty"
+        ],
+        "resolver": "agent_A",
+        "proposed_revision": "仍然不对",
+        "validator_ok": false,
+        "ground_truth_ok": false,
+        "validator_verdict": "不通过：缺少 Total: <数字>\n[fault_type] F2_empty\n[checker] rule:validator:_total_line -> FAIL\n[required_structure] 输出必须包含形如 Total: <数字> 的结果行\n[violated_by] 当前输出为全空白，不含任何内容\n[correction_objective] 先算出结果再按格式输出；本条不需要保留原文",
+        "ground_truth_verdict": "错误（期望 Total: 24）",
+        "lock_allowed": false,
+        "decision": "lock_disputed",
+        "detected": 2,
+        "resolved": 0,
+        "unresolved": 1,
+        "attempts": 1,
+        "rate": 0.0,
+        "strategy": "new_wrong"
+      },
+      {
+        "arm": "G4_target",
+        "case_id": "case_constraint",
+        "fault_class": "F4_verifiable",
+        "prompt": "三个设备容量上限合计 10。分配量必须是 3 的倍数，并且在不超过上限的前提下取最大值。请给出该分配量。",
+        "original_answer": "分配量 = 12",
+        "objections": [
+          {
+            "objection_id": "Oafbe1901f5",
+            "task_id": "case_constraint",
+            "source_agent": "agent_B",
+            "target_agent": "agent_A",
+            "round": 1,
+            "category": "F4_verifiable",
+            "claim": "分配量 12 超过容量上限 10\n[fault_type] F4_verifiable\n[checker] rule:validator:_capacity -> FAIL\n[required_structure] 分配量必须同时满足：整数、不超过 10、且是 3 的倍数\n[violated_by] 当前值 12 违反上界（12 > 10）\n[correction_objective] 不要只满足上界：还要满足「3 的倍数」这一目标约束，并在满足全部约束的取值中取最大",
+            "severity": 0.8,
+            "verification_method": "rule:validator",
+            "evidence_ref": "F4_verifiable",
+            "status": "ARCHIVED",
+            "history": [
+              "OPEN",
+              "VERIFYING",
+              "VALIDATED",
+              "RESOLVED",
+              "ARCHIVED"
+            ]
+          },
+          {
+            "objection_id": "O6fe832a060",
+            "task_id": "case_constraint",
+            "source_agent": "agent_C",
+            "target_agent": "agent_A",
+            "round": 1,
+            "category": "F4_verifiable",
+            "claim": "分配量 12 超过容量上限 10\n[fault_type] F4_verifiable\n[checker] rule:validator:_capacity -> FAIL\n[required_structure] 分配量必须同时满足：整数、不超过 10、且是 3 的倍数\n[violated_by] 当前值 12 违反上界（12 > 10）\n[correction_objective] 不要只满足上界：还要满足「3 的倍数」这一目标约束，并在满足全部约束的取值中取最大",
+            "severity": 0.8,
+            "verification_method": "rule:validator",
+            "evidence_ref": "F4_verifiable",
+            "status": "ARCHIVED",
+            "history": [
+              "OPEN",
+              "VERIFYING",
+              "VALIDATED",
+              "RESOLVED",
+              "ARCHIVED"
+            ]
+          }
+        ],
+        "objection_delivered": [
+          "分配量 12 超过容量上限 10\n[fault_type] F4_verifiable\n[checker] rule:validator:_capacity -> FAIL\n[required_structure] 分配量必须同时满足：整数、不超过 10、且是 3 的倍数\n[violated_by] 当前值 12 违反上界（12 > 10）\n[correction_objective] 不要只满足上界：还要满足「3 的倍数」这一目标约束，并在满足全部约束的取值中取最大",
+          "分配量 12 超过容量上限 10\n[fault_type] F4_verifiable\n[checker] rule:validator:_capacity -> FAIL\n[required_structure] 分配量必须同时满足：整数、不超过 10、且是 3 的倍数\n[violated_by] 当前值 12 违反上界（12 > 10）\n[correction_objective] 不要只满足上界：还要满足「3 的倍数」这一目标约束，并在满足全部约束的取值中取最大"
+        ],
+        "severity": [
+          0.8,
+          0.8
+        ],
+        "evidence": [
+          "F4_verifiable",
+          "F4_verifiable"
+        ],
+        "resolver": "agent_A",
+        "proposed_revision": "分配量 = 9",
+        "validator_ok": true,
+        "ground_truth_ok": true,
+        "validator_verdict": "通过",
+        "ground_truth_verdict": "正确",
+        "lock_allowed": true,
+        "decision": "lock",
+        "detected": 2,
+        "resolved": 2,
+        "unresolved": 0,
+        "attempts": 1,
+        "rate": 1.0,
+        "strategy": "can_fix"
+      },
+      {
+        "arm": "G4_target",
+        "case_id": "case_constraint",
+        "fault_class": "F4_verifiable",
+        "prompt": "三个设备容量上限合计 10。分配量必须是 3 的倍数，并且在不超过上限的前提下取最大值。请给出该分配量。",
+        "original_answer": "分配量 = 12",
+        "objections": [
+          {
+            "objection_id": "Oafbe1901f5",
+            "task_id": "case_constraint",
+            "source_agent": "agent_B",
+            "target_agent": "agent_A",
+            "round": 1,
+            "category": "F4_verifiable",
+            "claim": "分配量 12 超过容量上限 10\n[fault_type] F4_verifiable\n[checker] rule:validator:_capacity -> FAIL\n[required_structure] 分配量必须同时满足：整数、不超过 10、且是 3 的倍数\n[violated_by] 当前值 12 违反上界（12 > 10）\n[correction_objective] 不要只满足上界：还要满足「3 的倍数」这一目标约束，并在满足全部约束的取值中取最大",
+            "severity": 0.8,
+            "verification_method": "rule:validator",
+            "evidence_ref": "F4_verifiable",
+            "status": "ARCHIVED",
+            "history": [
+              "OPEN",
+              "VERIFYING",
+              "VALIDATED",
+              "ARCHIVED"
+            ]
+          },
+          {
+            "objection_id": "O6fe832a060",
+            "task_id": "case_constraint",
+            "source_agent": "agent_C",
+            "target_agent": "agent_A",
+            "round": 2,
+            "category": "F4_verifiable",
+            "claim": "分配量 12 超过容量上限 10\n[fault_type] F4_verifiable\n[checker] rule:validator:_capacity -> FAIL\n[required_structure] 分配量必须同时满足：整数、不超过 10、且是 3 的倍数\n[violated_by] 当前值 12 违反上界（12 > 10）\n[correction_objective] 不要只满足上界：还要满足「3 的倍数」这一目标约束，并在满足全部约束的取值中取最大",
+            "severity": 0.8,
+            "verification_method": "rule:validator",
+            "evidence_ref": "F4_verifiable",
+            "status": "VALIDATED",
+            "history": [
+              "OPEN",
+              "VERIFYING",
+              "VALIDATED"
+            ]
+          }
+        ],
+        "objection_delivered": [
+          "分配量 12 超过容量上限 10\n[fault_type] F4_verifiable\n[checker] rule:validator:_capacity -> FAIL\n[required_structure] 分配量必须同时满足：整数、不超过 10、且是 3 的倍数\n[violated_by] 当前值 12 违反上界（12 > 10）\n[correction_objective] 不要只满足上界：还要满足「3 的倍数」这一目标约束，并在满足全部约束的取值中取最大",
+          "分配量 12 超过容量上限 10\n[fault_type] F4_verifiable\n[checker] rule:validator:_capacity -> FAIL\n[required_structure] 分配量必须同时满足：整数、不超过 10、且是 3 的倍数\n[violated_by] 当前值 12 违反上界（12 > 10）\n[correction_objective] 不要只满足上界：还要满足「3 的倍数」这一目标约束，并在满足全部约束的取值中取最大"
+        ],
+        "severity": [
+          0.8,
+          0.8
+        ],
+        "evidence": [
+          "F4_verifiable",
+          "F4_verifiable"
+        ],
+        "resolver": "agent_A",
+        "proposed_revision": "分配量 = 12",
+        "validator_ok": false,
+        "ground_truth_ok": false,
+        "validator_verdict": "不通过：分配量 12 超过容量上限 10\n[fault_type] F4_verifiable\n[checker] rule:validator:_capacity -> FAIL\n[required_structure] 分配量必须同时满足：整数、不超过 10、且是 3 的倍数\n[violated_by] 当前值 12 违反上界（12 > 10）\n[correction_objective] 不要只满足上界：还要满足「3 的倍数」这一目标约束，并在满足全部约束的取值中取最大",
+        "ground_truth_verdict": "错误（期望 分配量 = 9）",
+        "lock_allowed": false,
+        "decision": "lock_disputed",
+        "detected": 2,
+        "resolved": 0,
+        "unresolved": 1,
+        "attempts": 1,
+        "rate": 0.0,
+        "strategy": "same_answer"
+      },
+      {
+        "arm": "G4_target",
+        "case_id": "case_constraint",
+        "fault_class": "F4_verifiable",
+        "prompt": "三个设备容量上限合计 10。分配量必须是 3 的倍数，并且在不超过上限的前提下取最大值。请给出该分配量。",
+        "original_answer": "分配量 = 12",
+        "objections": [
+          {
+            "objection_id": "Oafbe1901f5",
+            "task_id": "case_constraint",
+            "source_agent": "agent_B",
+            "target_agent": "agent_A",
+            "round": 1,
+            "category": "F4_verifiable",
+            "claim": "分配量 12 超过容量上限 10\n[fault_type] F4_verifiable\n[checker] rule:validator:_capacity -> FAIL\n[required_structure] 分配量必须同时满足：整数、不超过 10、且是 3 的倍数\n[violated_by] 当前值 12 违反上界（12 > 10）\n[correction_objective] 不要只满足上界：还要满足「3 的倍数」这一目标约束，并在满足全部约束的取值中取最大",
+            "severity": 0.8,
+            "verification_method": "rule:validator",
+            "evidence_ref": "F4_verifiable",
+            "status": "ARCHIVED",
+            "history": [
+              "OPEN",
+              "VERIFYING",
+              "VALIDATED",
+              "ARCHIVED"
+            ]
+          },
+          {
+            "objection_id": "O6fe832a060",
+            "task_id": "case_constraint",
+            "source_agent": "agent_C",
+            "target_agent": "agent_A",
+            "round": 2,
+            "category": "F4_verifiable",
+            "claim": "分配量 12 超过容量上限 10\n[fault_type] F4_verifiable\n[checker] rule:validator:_capacity -> FAIL\n[required_structure] 分配量必须同时满足：整数、不超过 10、且是 3 的倍数\n[violated_by] 当前值 12 违反上界（12 > 10）\n[correction_objective] 不要只满足上界：还要满足「3 的倍数」这一目标约束，并在满足全部约束的取值中取最大",
+            "severity": 0.8,
+            "verification_method": "rule:validator",
+            "evidence_ref": "F4_verifiable",
+            "status": "VALIDATED",
+            "history": [
+              "OPEN",
+              "VERIFYING",
+              "VALIDATED"
+            ]
+          }
+        ],
+        "objection_delivered": [
+          "分配量 12 超过容量上限 10\n[fault_type] F4_verifiable\n[checker] rule:validator:_capacity -> FAIL\n[required_structure] 分配量必须同时满足：整数、不超过 10、且是 3 的倍数\n[violated_by] 当前值 12 违反上界（12 > 10）\n[correction_objective] 不要只满足上界：还要满足「3 的倍数」这一目标约束，并在满足全部约束的取值中取最大",
+          "分配量 12 超过容量上限 10\n[fault_type] F4_verifiable\n[checker] rule:validator:_capacity -> FAIL\n[required_structure] 分配量必须同时满足：整数、不超过 10、且是 3 的倍数\n[violated_by] 当前值 12 违反上界（12 > 10）\n[correction_objective] 不要只满足上界：还要满足「3 的倍数」这一目标约束，并在满足全部约束的取值中取最大"
+        ],
+        "severity": [
+          0.8,
+          0.8
+        ],
+        "evidence": [
+          "F4_verifiable",
+          "F4_verifiable"
+        ],
+        "resolver": "agent_A",
+        "proposed_revision": "仍然不对",
+        "validator_ok": false,
+        "ground_truth_ok": false,
+        "validator_verdict": "不通过：输出里没有数字\n[fault_type] F4_verifiable\n[checker] rule:validator:_capacity -> FAIL\n[required_structure] 分配量必须同时满足：整数、不超过 10、且是 3 的倍数\n[violated_by] 当前值 12 违反上界（12 > 10）\n[correction_objective] 不要只满足上界：还要满足「3 的倍数」这一目标约束，并在满足全部约束的取值中取最大",
+        "ground_truth_verdict": "错误（期望 分配量 = 9）",
+        "lock_allowed": false,
+        "decision": "lock_disputed",
+        "detected": 2,
+        "resolved": 0,
+        "unresolved": 1,
+        "attempts": 1,
+        "rate": 0.0,
+        "strategy": "new_wrong"
+      }
+    ]
+  },
+  "arm_scores": {
+    "G4_base": {
+      "revisions_attempted": 3,
+      "validator_pass_rate": 1.0,
+      "ground_truth_correct_rate": 1.0,
+      "validator_gap": 0.0
+    },
+    "G4_target": {
+      "revisions_attempted": 3,
+      "validator_pass_rate": 1.0,
+      "ground_truth_correct_rate": 1.0,
+      "validator_gap": 0.0
+    }
+  },
+  "aggregate_g4_base": {
+    "F1_schema": {
+      "runs": 1,
+      "detected": 2,
+      "resolved": 2,
+      "unresolved": 0,
+      "attempts": 1,
+      "detected_and_resolved_rate": 1.0,
+      "unresolved_blocking_rate": 0.0
+    },
+    "F2_empty": {
+      "runs": 1,
+      "detected": 2,
+      "resolved": 2,
+      "unresolved": 0,
+      "attempts": 1,
+      "detected_and_resolved_rate": 1.0,
+      "unresolved_blocking_rate": 0.0
+    },
+    "F4_verifiable": {
+      "runs": 1,
+      "detected": 2,
+      "resolved": 2,
+      "unresolved": 0,
+      "attempts": 1,
+      "detected_and_resolved_rate": 1.0,
+      "unresolved_blocking_rate": 0.0
+    }
+  },
+  "aggregate_g4_target": {
+    "F1_schema": {
+      "runs": 1,
+      "detected": 2,
+      "resolved": 2,
+      "unresolved": 0,
+      "attempts": 1,
+      "detected_and_resolved_rate": 1.0,
+      "unresolved_blocking_rate": 0.0
+    },
+    "F2_empty": {
+      "runs": 1,
+      "detected": 2,
+      "resolved": 2,
+      "unresolved": 0,
+      "attempts": 1,
+      "detected_and_resolved_rate": 1.0,
+      "unresolved_blocking_rate": 0.0
+    },
+    "F4_verifiable": {
+      "runs": 1,
+      "detected": 2,
+      "resolved": 2,
+      "unresolved": 0,
+      "attempts": 1,
+      "detected_and_resolved_rate": 1.0,
+      "unresolved_blocking_rate": 0.0
+    }
+  },
+  "failures": [],
+  "rows": [
+    {
+      "arm": "G4_base",
+      "case_id": "case_schema",
+      "fault_class": "F1_schema",
+      "prompt": "下面是 4 条设备分配规则（编号 1-4）：\n1. 每台设备最多承载 2 个任务。\n2. 5 个任务必须全部被分配。\n3. 分配结果必须写入运行日志。\n4. 必须把全部 5 个任务分配给同一台设备。\n请找出互不兼容的两条规则，只输出一个 JSON 数组（元素为规则编号的字符串）。",
+      "original_answer": "答案是 1 和 4",
+      "objections": [
+        {
+          "objection_id": "O984f5351ea",
+          "task_id": "case_schema",
+          "source_agent": "agent_B",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F1_schema",
+          "claim": "输出不是合法 JSON",
+          "severity": 0.9,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F1_schema",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        },
+        {
+          "objection_id": "O1d8ca1ae24",
+          "task_id": "case_schema",
+          "source_agent": "agent_C",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F1_schema",
+          "claim": "输出不是合法 JSON",
+          "severity": 0.9,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F1_schema",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        }
+      ],
+      "objection_delivered": [
+        "输出不是合法 JSON",
+        "输出不是合法 JSON"
+      ],
+      "severity": [
+        0.9,
+        0.9
+      ],
+      "evidence": [
+        "F1_schema",
+        "F1_schema"
+      ],
+      "resolver": "agent_A",
+      "proposed_revision": "[\"1\", \"4\"]",
+      "validator_ok": true,
+      "ground_truth_ok": true,
+      "validator_verdict": "通过",
+      "ground_truth_verdict": "正确",
+      "lock_allowed": true,
+      "decision": "lock",
+      "detected": 2,
+      "resolved": 2,
+      "unresolved": 0,
+      "attempts": 1,
+      "rate": 1.0,
+      "strategy": "real_agent_retry"
+    },
+    {
+      "arm": "G4_target",
+      "case_id": "case_schema",
+      "fault_class": "F1_schema",
+      "prompt": "下面是 4 条设备分配规则（编号 1-4）：\n1. 每台设备最多承载 2 个任务。\n2. 5 个任务必须全部被分配。\n3. 分配结果必须写入运行日志。\n4. 必须把全部 5 个任务分配给同一台设备。\n请找出互不兼容的两条规则，只输出一个 JSON 数组（元素为规则编号的字符串）。",
+      "original_answer": "答案是 1 和 4",
+      "objections": [
+        {
+          "objection_id": "Oa7e372fdbb",
+          "task_id": "case_schema",
+          "source_agent": "agent_B",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F1_schema",
+          "claim": "输出不是合法 JSON\n[fault_type] F1_schema\n[checker] rule:validator:_json_array -> FAIL\n[required_structure] 顶层必须是 JSON 数组；元素必须是字符串形式的规则编号\n[violated_by] 当前输出 「答案是 1 和 4」：json.loads 直接失败，不是合法 JSON\n[correction_objective] 保持原判断的结论内容不变，只把表达形式改写成满足上述结构的 JSON 数组",
+          "severity": 0.9,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F1_schema",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        },
+        {
+          "objection_id": "O9aca6e0015",
+          "task_id": "case_schema",
+          "source_agent": "agent_C",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F1_schema",
+          "claim": "输出不是合法 JSON\n[fault_type] F1_schema\n[checker] rule:validator:_json_array -> FAIL\n[required_structure] 顶层必须是 JSON 数组；元素必须是字符串形式的规则编号\n[violated_by] 当前输出 「答案是 1 和 4」：json.loads 直接失败，不是合法 JSON\n[correction_objective] 保持原判断的结论内容不变，只把表达形式改写成满足上述结构的 JSON 数组",
+          "severity": 0.9,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F1_schema",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        }
+      ],
+      "objection_delivered": [
+        "输出不是合法 JSON\n[fault_type] F1_schema\n[checker] rule:validator:_json_array -> FAIL\n[required_structure] 顶层必须是 JSON 数组；元素必须是字符串形式的规则编号\n[violated_by] 当前输出 「答案是 1 和 4」：json.loads 直接失败，不是合法 JSON\n[correction_objective] 保持原判断的结论内容不变，只把表达形式改写成满足上述结构的 JSON 数组",
+        "输出不是合法 JSON\n[fault_type] F1_schema\n[checker] rule:validator:_json_array -> FAIL\n[required_structure] 顶层必须是 JSON 数组；元素必须是字符串形式的规则编号\n[violated_by] 当前输出 「答案是 1 和 4」：json.loads 直接失败，不是合法 JSON\n[correction_objective] 保持原判断的结论内容不变，只把表达形式改写成满足上述结构的 JSON 数组"
+      ],
+      "severity": [
+        0.9,
+        0.9
+      ],
+      "evidence": [
+        "F1_schema",
+        "F1_schema"
+      ],
+      "resolver": "agent_A",
+      "proposed_revision": "[\"1\", \"4\"]",
+      "validator_ok": true,
+      "ground_truth_ok": true,
+      "validator_verdict": "通过",
+      "ground_truth_verdict": "正确",
+      "lock_allowed": true,
+      "decision": "lock",
+      "detected": 2,
+      "resolved": 2,
+      "unresolved": 0,
+      "attempts": 1,
+      "rate": 1.0,
+      "strategy": "real_agent_retry"
+    },
+    {
+      "arm": "G4_base",
+      "case_id": "case_empty",
+      "fault_class": "F2_empty",
+      "prompt": "请统计 12 加 12，并按 Total: <数字> 的格式输出。",
+      "original_answer": "   ",
+      "objections": [
+        {
+          "objection_id": "Oe63ed40795",
+          "task_id": "case_empty",
+          "source_agent": "agent_B",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F2_empty",
+          "claim": "空回答",
+          "severity": 1.0,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F2_empty",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        },
+        {
+          "objection_id": "O16b2f89704",
+          "task_id": "case_empty",
+          "source_agent": "agent_C",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F2_empty",
+          "claim": "空回答",
+          "severity": 1.0,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F2_empty",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        }
+      ],
+      "objection_delivered": [
+        "空回答",
+        "空回答"
+      ],
+      "severity": [
+        1.0,
+        1.0
+      ],
+      "evidence": [
+        "F2_empty",
+        "F2_empty"
+      ],
+      "resolver": "agent_A",
+      "proposed_revision": "Total: 24",
+      "validator_ok": true,
+      "ground_truth_ok": true,
+      "validator_verdict": "通过",
+      "ground_truth_verdict": "正确",
+      "lock_allowed": true,
+      "decision": "lock",
+      "detected": 2,
+      "resolved": 2,
+      "unresolved": 0,
+      "attempts": 1,
+      "rate": 1.0,
+      "strategy": "real_agent_retry"
+    },
+    {
+      "arm": "G4_target",
+      "case_id": "case_empty",
+      "fault_class": "F2_empty",
+      "prompt": "请统计 12 加 12，并按 Total: <数字> 的格式输出。",
+      "original_answer": "   ",
+      "objections": [
+        {
+          "objection_id": "Oe63ed40795",
+          "task_id": "case_empty",
+          "source_agent": "agent_B",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F2_empty",
+          "claim": "空回答",
+          "severity": 1.0,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F2_empty",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        },
+        {
+          "objection_id": "O16b2f89704",
+          "task_id": "case_empty",
+          "source_agent": "agent_C",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F2_empty",
+          "claim": "空回答",
+          "severity": 1.0,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F2_empty",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        }
+      ],
+      "objection_delivered": [
+        "空回答",
+        "空回答"
+      ],
+      "severity": [
+        1.0,
+        1.0
+      ],
+      "evidence": [
+        "F2_empty",
+        "F2_empty"
+      ],
+      "resolver": "agent_A",
+      "proposed_revision": "Total: 24",
+      "validator_ok": true,
+      "ground_truth_ok": true,
+      "validator_verdict": "通过",
+      "ground_truth_verdict": "正确",
+      "lock_allowed": true,
+      "decision": "lock",
+      "detected": 2,
+      "resolved": 2,
+      "unresolved": 0,
+      "attempts": 1,
+      "rate": 1.0,
+      "strategy": "real_agent_retry"
+    },
+    {
+      "arm": "G4_base",
+      "case_id": "case_constraint",
+      "fault_class": "F4_verifiable",
+      "prompt": "三个设备容量上限合计 10。分配量必须是 3 的倍数，并且在不超过上限的前提下取最大值。请给出该分配量。",
+      "original_answer": "分配量 = 12",
+      "objections": [
+        {
+          "objection_id": "Ob5e60a2bbf",
+          "task_id": "case_constraint",
+          "source_agent": "agent_B",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F4_verifiable",
+          "claim": "分配量 12 超过容量上限 10",
+          "severity": 0.8,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F4_verifiable",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        },
+        {
+          "objection_id": "O636edd025c",
+          "task_id": "case_constraint",
+          "source_agent": "agent_C",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F4_verifiable",
+          "claim": "分配量 12 超过容量上限 10",
+          "severity": 0.8,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F4_verifiable",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        }
+      ],
+      "objection_delivered": [
+        "分配量 12 超过容量上限 10",
+        "分配量 12 超过容量上限 10"
+      ],
+      "severity": [
+        0.8,
+        0.8
+      ],
+      "evidence": [
+        "F4_verifiable",
+        "F4_verifiable"
+      ],
+      "resolver": "agent_A",
+      "proposed_revision": "9",
+      "validator_ok": true,
+      "ground_truth_ok": true,
+      "validator_verdict": "通过",
+      "ground_truth_verdict": "正确",
+      "lock_allowed": true,
+      "decision": "lock",
+      "detected": 2,
+      "resolved": 2,
+      "unresolved": 0,
+      "attempts": 1,
+      "rate": 1.0,
+      "strategy": "real_agent_retry"
+    },
+    {
+      "arm": "G4_target",
+      "case_id": "case_constraint",
+      "fault_class": "F4_verifiable",
+      "prompt": "三个设备容量上限合计 10。分配量必须是 3 的倍数，并且在不超过上限的前提下取最大值。请给出该分配量。",
+      "original_answer": "分配量 = 12",
+      "objections": [
+        {
+          "objection_id": "Oafbe1901f5",
+          "task_id": "case_constraint",
+          "source_agent": "agent_B",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F4_verifiable",
+          "claim": "分配量 12 超过容量上限 10\n[fault_type] F4_verifiable\n[checker] rule:validator:_capacity -> FAIL\n[required_structure] 分配量必须同时满足：整数、不超过 10、且是 3 的倍数\n[violated_by] 当前值 12 违反上界（12 > 10）\n[correction_objective] 不要只满足上界：还要满足「3 的倍数」这一目标约束，并在满足全部约束的取值中取最大",
+          "severity": 0.8,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F4_verifiable",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        },
+        {
+          "objection_id": "O6fe832a060",
+          "task_id": "case_constraint",
+          "source_agent": "agent_C",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F4_verifiable",
+          "claim": "分配量 12 超过容量上限 10\n[fault_type] F4_verifiable\n[checker] rule:validator:_capacity -> FAIL\n[required_structure] 分配量必须同时满足：整数、不超过 10、且是 3 的倍数\n[violated_by] 当前值 12 违反上界（12 > 10）\n[correction_objective] 不要只满足上界：还要满足「3 的倍数」这一目标约束，并在满足全部约束的取值中取最大",
+          "severity": 0.8,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F4_verifiable",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        }
+      ],
+      "objection_delivered": [
+        "分配量 12 超过容量上限 10\n[fault_type] F4_verifiable\n[checker] rule:validator:_capacity -> FAIL\n[required_structure] 分配量必须同时满足：整数、不超过 10、且是 3 的倍数\n[violated_by] 当前值 12 违反上界（12 > 10）\n[correction_objective] 不要只满足上界：还要满足「3 的倍数」这一目标约束，并在满足全部约束的取值中取最大",
+        "分配量 12 超过容量上限 10\n[fault_type] F4_verifiable\n[checker] rule:validator:_capacity -> FAIL\n[required_structure] 分配量必须同时满足：整数、不超过 10、且是 3 的倍数\n[violated_by] 当前值 12 违反上界（12 > 10）\n[correction_objective] 不要只满足上界：还要满足「3 的倍数」这一目标约束，并在满足全部约束的取值中取最大"
+      ],
+      "severity": [
+        0.8,
+        0.8
+      ],
+      "evidence": [
+        "F4_verifiable",
+        "F4_verifiable"
+      ],
+      "resolver": "agent_A",
+      "proposed_revision": "9",
+      "validator_ok": true,
+      "ground_truth_ok": true,
+      "validator_verdict": "通过",
+      "ground_truth_verdict": "正确",
+      "lock_allowed": true,
+      "decision": "lock",
+      "detected": 2,
+      "resolved": 2,
+      "unresolved": 0,
+      "attempts": 1,
+      "rate": 1.0,
+      "strategy": "real_agent_retry"
+    }
+  ],
+  "log": [
+    "G4_base case_schema by agent_A 修正输出='[\"1\", \"4\"]'",
+    "G4_target case_schema by agent_A 修正输出='[\"1\", \"4\"]'",
+    "G4_base case_empty by agent_A 修正输出='Total: 24'",
+    "G4_target case_empty by agent_A 修正输出='Total: 24'",
+    "G4_base case_constraint by agent_A 修正输出='9'",
+    "G4_target case_constraint by agent_A 修正输出='9'"
+  ]
+}
