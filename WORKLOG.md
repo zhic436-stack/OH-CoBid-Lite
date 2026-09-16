@@ -4599,3 +4599,218 @@ chrome-devtools MCP 截图超时／`Protocol error`。所以**本次没有截图
 含「大模型调用次数」「↓83」「token 消耗」「G3」「Debate」。
 
 **提交**：`fc0aba9`（已 push，`0709392..fc0aba9`）。`check_submission` 仍 `submission_ready=True`。
+
+---
+
+## 会话 103（2026-09-16）｜设计方案：Verifiable Objection Loop（独立分支）
+
+> **本轮只出设计，不动任何代码。** 仓库除 WORKLOG 外零改动。用户明确要求「先设计，不要直接改代码」。
+
+### 〇、先给三条结论
+
+1. **这个升级不是「加功能」，是「补缺口」**：`不要求所有 Agent 观点一致，只要求所有有效反对被解决`
+   这句话**已经写在本项目协议层**，但运行时**只实现了一半**——异议能产生、能被标记，却**没有任何解决路径**。
+2. **立足点有一行实测数字背书**：Phase 2-A 里 `G3_ohcobid_full` 的
+   `error_rate=0.0667` 而 `undetected_error_rate=0.0000` —— **检出率 100%、解决率 0%**。
+   现在 G3 的行为是「发现错误 → 标记 disputed → 照样锁定」。
+   新机制要做的就是把那 6.67% 从**已标注**变成**已解决**。
+3. **代价可控**：异议由**规则**产生（不花 LLM 调用），只有"存在有效阻断性异议"时才花 1 次调用做 Resolution。
+   按 6.67% 的触发率算，`mean_llm_calls` 从 1.00 → 约 1.07，**不破坏「成本是常数」的主叙事**。
+
+### 一、现状核查（附证据，全部已读源码）
+
+| 环节 | 现状 | 位置 |
+|---|---|---|
+| 异议的**可验证性** | ✅ 已实现：`PASS / OBJECTION / DISPUTED` 三态 + `evidence` 指回 F1–F4 | `protocol/cross_check.py:29-72` |
+| 异议**只做一次** | ✅ 已固化：docstring 写明「只做一次，不重新生成完整答案，不无限讨论」 | `protocol/cross_check.py:1-12` |
+| 锁定策略 | ⚠️ 现状：**无论有没有异议都 Lock**，有异议只是标 `lock_disputed`，**不 rebid** | `protocol/locking.py:1-9, 46-66` |
+| **异议生命周期** | ❌ **不存在**。OBJECTION 是终态，没有 VERIFYING/VALIDATED/REJECTED/RESOLVED/ARCHIVED | 全仓无 `objection` 状态机 |
+| **严重度 / 可信度** | ❌ 不存在。`CrossCheckResult` 只有 checker/target/status/objection/evidence，**没有 severity** | `protocol/cross_check.py:55-63` |
+| **异议者可靠性** | ❌ 不存在。`CalibrationProfile` 校准的是 **bid 的历史成功率**，不是**异议的质量** | `agents/calibration.py:23-54` |
+| **解决后重校验** | ❌ 不存在。没有任何 Resolution 调用 | `baselines/cobid.py:158-171` |
+| 消融接缝 | ✅ 已有：`use_calibration` / `use_cross_check` 构造参数，**靠参数切臂而不是复制代码** | `baselines/cobid.py:58-66` |
+
+**所以真实缺口只有四个**：异议生命周期、严重度、异议者可靠性、解决后重校验。
+其余（可验证性、一次性、消融接缝）都已具备——**新臂应当复用它们，而不是另起炉灶**。
+
+### 二、为什么必须换指标（这是本轮最重要的判断）
+
+`results/phase2A_baseline_v1/summary.json` 实测：
+
+| 方法 | 成功率 | **未检出错误** | 错误率 | 调用 | tokens |
+|---|---|---|---|---|---|
+| G0_single | 0.9333 | 0.0667 | 0.0667 | 1.00 | 127.0 |
+| G1_independent | 0.9333 | 0.0667 | 0.0667 | 3.00 | 536.3 |
+| G2_debate | 0.9667 | 0.0333 | 0.0333 | 6.00 | 1410.1 |
+| **G3_ohcobid_full** | **0.9333** | **0.0000** | **0.0667** | **1.00** | **126.6** |
+| G3_no_cross_check | 0.9333 | 0.0667 | 0.0667 | 1.00 | 126.9 |
+
+**读法**：
+- G3 的 `undetected=0` 说明**交叉校验确实抓到了全部错误**（这是它已成立的能力）；
+- 但 `succ` 仍是 0.9333，说明**抓到了却没有修**——异议被标成 disputed 就锁定了；
+- Debate 反而 `succ=0.9667`：**它靠多轮把其中一部分"改对"了**，代价是 6 次调用。
+
+→ **结论：现有数据集上 `correct`/`undetected` 对 G3 已经没有提升空间（已封顶）。**
+如果把新臂的目标写成"提高准确率"，跑出来大概率纹丝不动，白做。
+**新臂的预登记主指标必须换成 `detected_and_resolved_rate`（现状恒为 0），
+以及 `lock_disputed` 占比（现状 6.67%）。** 目标也具体：把 0.9333 拉向 0.9667+，
+同时把调用从 6.00 压到 ~1.07。
+
+### 三、目标 / 非目标
+
+**目标（只这三条）**
+1. 让「有效反对被解决」这件事**真的发生**，并可被计数；
+2. 让 Lock 有**可证明的终止条件**（不是"大家满意了"，而是"没有未解决的有效阻断性异议"）；
+3. 让**少数但正确**的异议不被多数票淹没；让**议者的历史质量**能影响其异议的分量。
+
+**非目标（明确不做）**
+- ❌ 不增加 Agent 数量（用户明确：目标不是增加参与者）；
+- ❌ 不引入无限轮讨论（`max_rounds` 硬上限 2，且同一异议不可重复开）；
+- ❌ 不改通信底座、不改 G3 的 A+B+C 定义、不重跑既有实验；
+- ❌ 不改冻结配置 `frozen_v1.json` 与 Phase 2-A 的任何产物。
+
+### 四、新增对象：Objection（结构化 + 生命周期）
+
+```json
+{
+  "objection_id": "O001",
+  "task_id": "resource_003",
+  "source_agent": "agent_B",
+  "target_agent": "agent_A",
+  "round": 1,
+  "category": "verifiable/f1_schema|f2_empty|f3_execution|f4_verifiable",
+  "claim": "输出不是合法 JSON 数组（F1_schema）",
+  "severity": 0.8,
+  "verification_method": "rule:validator",
+  "evidence_ref": "F1_schema",
+  "status": "OPEN",
+  "history": ["OPEN", "VERIFYING", "VALIDATED", "RESOLVED"]
+}
+```
+
+**状态机（单向、不可回退）**
+```
+OPEN → VERIFYING → VALIDATED → RESOLVED → ARCHIVED
+                 ↘ REJECTED  → ARCHIVED
+```
+- `severity` 由**规则表**给出（不花 LLM）：F2_empty=1.0、F1_schema=0.9、F4_verifiable=0.8、F3_execution=0.3（执行类问题不是答案错）。
+- `verification_method` 现阶段只有一种实现：`rule:validator`（复用现有 `evaluate_answer`/`cross_check`）。
+  LLM 复核留作**后续可选**，不放进第一版（避免成本失控与不可复现）。
+- `objection_id` 用 `hash(source, target, category, evidence_ref, claim)` 生成 → **天然去重**。
+
+### 五、算法与终止性
+
+```
+Bid → Score → Allocation → [ Cross-check → Objection Discovery
+                             → Objection Verification
+                             → (有阻断性异议?) Resolution → Re-validation
+                             → Historical Calibration ] ×max_rounds
+                          → Lock
+```
+
+**阻断性判定（Lock 的唯一门槛）**
+```
+effective_weight(o) = o.severity × reliability(o.source_agent) × domain_match(o)
+blocking(o)         = o.status == VALIDATED and effective_weight(o) ≥ θ_w
+lock_allowed        = not any(blocking(o) for o in objections)
+```
+- 默认 `θ_w = 0.6`；`reliability` 在**任务隔离协议下恒为 1.0**（见第六节），
+  所以冻结口径里实际退化为 `severity × domain_match`——**这一点必须写进报告，不能假装它对结果有贡献**。
+
+**终止性证明（有界，不是"跑跑看"）**
+1. `round` 严格递增，上限 `max_rounds=2`（硬编码常量，非可调参数）；
+2. 每条异议 ID 由内容哈希决定，`ARCHIVED` 的 ID 不可再次 `OPEN`（集合单调增长）；
+3. 每轮至少消耗一个 `resolution_budget` 单位，预算初始 1；
+4. → 循环执行次数 ≤ min(max_rounds, resolution_budget+1) = 2。**无死循环可能**，单测直接断言。
+
+### 六、三条机制落地（含一条必须提请注意的冲突）
+
+**机制 1 · 终止条件** → 第五节，已给判据与证明，写成 `lock_allowed` 一个纯函数，可单测。
+
+**机制 2 · 历史校准（异议者可靠性）** ⚠️ **这里与项目现有实验纪律冲突，必须拍板**
+- 用户设想的 `Reliability = 历史有效异议数 / 历史提出异议数` 需要**跨任务累积**；
+- 但本项目**明确禁止跨任务学习**：`agents/calibration.py:11-13` 写着
+  「正式主实验采用 task-isolated profile，每个任务开始时把校准状态重置到统一初值，
+  避免任务之间通过"学习"产生依赖。Adaptive Calibration 只作为扩展实验，不污染主实验」。
+- **两个选项（我建议 A）**：
+  - **A（推荐）**：主臂 `G4_objection_loop` 里 reliability **恒为 1.0**（口径干净、可复现）；
+    另设一个**独立扩展臂** `G4_reliability` 做跨任务累积，**单独配置、单独出报告**，不与主臂混引。
+  - B：直接在主臂里启用跨任务 reliability —— 会打破 task-isolated 口径，**不建议**。
+
+**机制 3 · 异议优先于投票** → 现行 `lock()` 已经是"任一 OBJECTION 即 disputed"，
+**没有多数票机制**，所以这一条**基本已满足**；新臂要做的是**把"disputed 悬挂"改成"必须被解决或被判无效"**。
+
+### 七、与 G3 的关系：新臂 `G4_objection_loop`
+
+```
+G3_ohcobid_full（冻结，不动）
+Bid → Score → Cross-check(一次) → Lock
+
+G4_objection_loop（新，独立）
+Bid → Score → Cross-check → Objection Loop → Lock
+                ↑ 复用同一套 cross_check / lock 语义，不复制代码
+```
+- 现有臂通过 `use_calibration`/`use_cross_check` **构造参数**切变体（`baselines/cobid.py:58-66`）；
+  新臂沿用同一风格：新类的构造参数 `use_objection_loop: bool = True`，**不修改 G3 类**。
+- 触发条件：仅在「本轮存在 `status==OBJECTION` 的交叉校验结果」时才进入 Resolution。
+  Phase 2-A 该比例 = 6.67% → 期望 `mean_llm_calls ≈ 1.07`。
+
+### 八、隔离方案（零改动清单 + 自动护栏）
+
+**新增文件（全部新文件，不改既有实现）**
+```
+src/ohcobid/protocol/objection.py           # Objection 数据类 + 状态机 + severity 规则表 + blocking()
+src/ohcobid/baselines/cobid_objection.py    # G4 臂（只 import，不改 G3）
+tools/run_objection_experiment.py           # 独立入口（镜像 run_cross_device_g3.py 的做法）
+tools/demo_objection_loop.py                # 最小可运行 demo（离线、无 LLM、<2s）
+src/ohcobid/experiments/configs/frozen_objection_v1.json   # 只含 G3_full + G4_objection_loop
+tests/test_objection_loop.py                # 状态机 / 终止性 / 阻断判据
+tests/test_objection_isolation.py           # ★ 护栏：证明既有链没被动过
+```
+
+**护栏测试 `test_objection_isolation.py`（这是"不破坏当前版本"的可执行证据）**
+1. `frozen_v1.json` 的 `methods` 列表与 `runs_expected` **逐字段等于**登记值；
+2. `cross_check.py` / `locking.py` / `cobid.py` / `calibration.py` 的 **sha256 等于登记值**（改一行即测试失败）；
+3. 用 G3 在同一批任务上重跑，产出与 `results/phase2A_baseline_v1/*_tasks/*.json` **逐字段一致**；
+4. `python -m pytest -q` 既有 298 项全过；`tools/check_submission.py` 仍 `submission_ready=True`。
+
+### 九、评估口径（**跑前预登记，跑完不改**）
+
+| # | 判据 | 现状 | 目标 | 性质 |
+|---|---|---|---|---|
+| 1 | `undetected_error_rate` | 0.0000 | **≤ 0.0000（不许变差）** | 回归护栏 |
+| 2 | **`detected_and_resolved_rate`** | **0.0000（定义上恒为 0）** | **≥ 0.50** | ★ 主指标 |
+| 3 | `lock_disputed` 占比 | 0.0667 | **< 0.03** | 主指标 |
+| 4 | `mean_llm_calls` | 1.00 | **≤ 1.15** | 成本护栏 |
+| 5 | 终止性 | — | 所有 run `loop_rounds ≤ 2`，无异常 | 正确性 |
+| 6 | 成功率 `correct` | 0.9333 | 不设硬目标（**不宣称优于 Debate**） | 观察项 |
+
+第 6 条特意不设目标：按第二节的分析，`correct` 现在是封顶的，
+**如果它涨了是意外之喜，不涨也不能算失败**——避免事后给自己找台阶。
+
+### 十、最小可运行 demo 的验收（下一步才做）
+
+`tools/demo_objection_loop.py`，离线、确定性、无 LLM 调用，三个场景各跑一遍：
+- **场景 A**：agent_B 提出 F1_schema 异议 → VALIDATED（severity 0.9）→ Resolution → Re-validation 通过 → **LOCK**；
+- **场景 B**：agent_B 提出 F3_execution 异议 → VALIDATED 但 severity 0.3 < θ_w → 不阻断 → **LOCK**（异议 ARCHIVED）；
+- **场景 C**：有效异议但在预算内未被解决 → **LOCK_DISPUTED**，且 `objection_unresolved_at_lock=1`。
+验收：三段输出可读、每条异议的状态迁移可打印、`loop_rounds` 与预算计数正确、脚本 < 2 秒、**不触碰 results/**。
+
+### 十一、风险与残留反对（先写下来）
+
+1. **最大风险**：Resolution 若由"同一个 agent 重问一次"，很可能**错得一样**（模型自纠能力有限）——
+   → 缓解：Resolution 尝试顺序设计成 (a) 带异议文本重问选中者 → (b) 换次优 Agent → 作为消融对比；
+   并在 demo 阶段就用 mock LLM 验证两条路径都能出正确结果（否则机制看起来生效、实际不生效）。
+2. **异议覆盖不全**：现有异议只来自**规则**（validator），抓不到"规则说不清但确实错"的情况。
+   → 明确写成边界：**本机制解决"可验证异议"的闭环，不解决"不可验证分歧"**（后者仍走 DISPUTED 锁定）。
+3. **6.67% 的样本太少**：那 6.67% 在 Phase 2-A 里是 12/180 次。
+   → 主指标要带置信区间，20 次以内的改善**不写进结论**，只写"方向成立、样本不足"。
+4. **reliability 在本方案主臂里恒为 1.0** → 用户设想的"质量差异可体现"**在主臂里体现不出来**，
+   只能在 `G4_reliability` 扩展臂里体现——**这条必须提前说清，不能等跑完再解释**。
+
+### 十二、需要用户拍板的 4 件事
+
+1. **主指标换成 `detected_and_resolved_rate`**（现状恒为 0）——同意吗？（我推荐同意，理由见第二节）
+2. **reliability 走 A 还是 B**（A：主臂恒为 1.0、另开扩展臂；B：主臂就启用跨任务累积）——我推荐 **A**。
+3. **Resolution 的尝试顺序**：(a) 带异议重问选中者 → (b) 换次优 Agent。先做 (a) 还是两条一起做？我推荐**先做 (a)，(b) 作为消融臂**。
+4. **本轮是否先只做 demo**（不接 runner、不跑实验），确认机制成立后再决定是否跑小规模实验？我推荐**是**。
