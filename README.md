@@ -353,8 +353,15 @@ PYTHONPATH=src python -m ohcobid.experiments --real --seeds 0 --llm-bid --name c
 - [x] **L3 定向链路**：`JoinLNN result=0`、双端 session、定向消息完整到达
 - [x] **L3 CoAP 发现**（双端 `DEVICE_FOUND` 互认对端；需 `fixbind.so` 垫片绕过上游 `0.0.0.0` 目的地址问题）
 - [ ] Python 侧 `discover()` 接到该链路
-- [x] **260 项离线测试**全通过（不触网、不依赖外部服务）
+- [x] **268 项离线测试**全通过（不触网、不依赖外部服务）
 - [ ] **L4 最小端到端**跨设备运行验证
 - [ ] OpenHarmony 设备侧 **ArkTS 网关上设备验证**（需 OpenHarmony 6.0.0.1 设备 + DevEco 工程）
 - [x] 作品简介与项目文档草稿
 - [ ] 项目完成后再集中制作 PPT / 视频等展示材料
+
+## 许可证
+
+本项目以 **Apache License 2.0** 发布，全文见仓库根目录 LICENSE。
+
+许可声明与打包元数据一致：pyproject.toml 中 license = { text = "Apache-2.0" }。
+

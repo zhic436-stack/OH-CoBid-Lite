@@ -2880,3 +2880,129 @@ openEuler 侧的 L3/L4 结论**不可平移**到 OH。
 
 ### 三、下一步
 把桥的 send（与会话）接上，让消息真的跨 QEMU 双节点走，再跑同一条 3 任务命令取跨设备证据。
+
+---
+
+## 2026-09-16 · 第 59 次会话（桥的 send 从桩变成真发；跨设备卡在设备信任，已接入 L3 的建群步骤）
+
+交接人：dsh
+
+### 一、本轮推进（代码级，全部落在仓库里）
+1. **softbus_bridge.c：`send` 不再是桩**。移植 softbus_probe.c 里 L3 已验证的会话原语：
+   JoinLNN(对端 IP) -> OnJoinResult 拿到 networkId -> OpenSession -> SendBytes；
+   新增 OnBytesReceived 把总线上收到的字节包成 `recv` 帧回给 Python 侧（复用 g_channel_fd）。
+   另加 JsonObjectField（把 `message` 子对象原样取出）与 ReplySendOk；对端地址由 argv[3] 传入。
+2. **bridge_host.py 新增 `--send-test`**：发一条真实 `send` 帧并同时等三件事——
+   本地 `send_ok` 回执、以及对端是否把消息以 `recv` 帧送回来。
+3. **run_bridge_channel.ps1**：每端启动桥时传对端 IP；判定改为**跨端口交叉判定**
+   （`send_ok` 在发送端、`recv` 在接收端，落在不同通道，单端口判定必然永远失败）。
+
+### 二、第一次跑的真实结果（关键证据）
+宿主侧全部打通：`HOST_SENT` -> 桥接受 -> `BRIDGE_JOIN_REQUEST ip=192.168.10.3 result=0`，
+但紧接着 **`BRIDGE_JOIN_FAILED result=-8997`**（两端都是）。
+这与 L3 复盘里的同一症状一致：**没有 hichain 设备信任时 JoinLNN 就失败**。
+
+### 三、已修
+把 L3 的建群步骤（读 module=1 端口 -> `hichain_pair host` 取 GROUP_ID ->
+`hichain_pair join <groupId> <node1ip> <authPort>`）接进桥的编排脚本（新步骤 5b，`-SkipTrust` 可跳过），
+并同时部署 hichain_pair。正在重跑同一命令取跨设备证据。
+
+### 四、边界
+* 仍未证明跨设备送达；上一次运行证明的是「宿主到桥」这一段。
+* 会话/组网仍依赖 openEuler Embedded 的 DSoftBus 兼容栈 + LD_PRELOAD 垫片，**不是 OpenHarmony 真机**。
+
+---
+
+## 2026-09-16 · 第 60 次会话（跨设备 send：五轮定位，仍未落地；已把范围收敛到一次 A/B）
+
+交接人：dsh
+
+### 一、本轮做完的（代码已入库，编译通过）
+* `softbus_bridge.c`：`send` 从桩变真发（JoinLNN→OpenSession→SendBytes + OnBytesReceived 转 recv 帧）。
+* `bridge_host.py`：新增 `--send-test`（发真 send 帧 + 等 send_ok 与对端 recv）。
+* `run_bridge_channel.ps1`：每端传对端 IP；跨端口交叉判定；新增 3b（垫片重启软总线）、5b（hichain 建群，含 join 校验）、`-SkipShim/-SkipTrust`。
+
+### 二、五轮定位，每一步都消掉一个真因（按顺序）
+1. 无 hichain 信任 → JoinLNN -8997（与 L3 同症状）→ 接入建群步骤。
+2. auth 端口读得太早 → 改轮询。
+3. 正则 `\d` 被生成脚本的模板串吃掉（变成 `(d+)`）→ 改 `[0-9]`，并用已存证日志离线验证。
+4. 漏了 L3 的 3b（垫片重启）→ 补上；同时给 join 加校验（`PAIR_JOIN_RESULT operation=3 result=0`）。
+5. 假说「包名不同导致 JoinLNN 被拒」（桥 ohcobid_bridge vs 探针 ohcobid_probe）→ **已否证**，仍 -8997；包名改动已回滚。
+
+### 三、当前事实（都是实测）
+* 环境侧全部就绪：`SESSION_SERVER result=0`、`BRIDGE_RAW_MODE/BYTE channel`、垫片重启成功、
+  `device trust verified (PAIR_JOIN_RESULT result=0)`、`groupId` 拿到。
+* 卡点唯一：**桥调用 `JoinLNN` 的回调返回 -8997，而 softbus_probe 在同一套环境下（L3）返回 0**。
+  宿主→桥这一段完全通（`HOST_SENT` → `BRIDGE_JOIN_REQUEST result=0`），跨设备仍未送达。
+
+### 四、下一个实验（隔离实验，不再是盲试）
+在**同一对活着的节点**上同时跑 `softbus_probe`（已知会成功）与桥（已知会失败）：
+若探针这次也失败 → 问题在我编排的环境/顺序；若探针仍成功 → 差异在桥自身，再逐项比对（listener 注册、调用时序、Publish/Discover 顺序）。
+这需要 1 次运行（约 12 分钟），是当前唯一能一刀切开两种可能性的实验。
+
+### 五、边界
+跨设备送达**尚未证明**，完成度仍约 60%；会话仍跑在 openEuler Embedded 的 DSoftBus 兼容栈 + 垫片上，**不是 OpenHarmony 真机**。
+
+---
+
+## 2026-09-16 · 第 61 次会话（跨设备打通三段：加入链路 → 开会话 → 发送成功；仅剩对端接收回调）
+
+交接人：dsh
+
+### 一、真正的根因（此前五轮 -8997 的原因）
+**对端地址的端口传错了。** `run_qemu_l3.ps1` 第 5 步给探针传的是 **auth session 端口**
+（`/tmp/softbus_server.log` 里 `StartBaseListener ... module = 1` 的 fd，实测这几次是 44453/45761/44941），
+而我一直传默认的 **5684**。
+
+`-8997` = `SOFTBUS_AUTH_SYNC_DEVID_FAILED`（WORKLOG 第 2452 行早有定义）——敲错端口，认证握手对不上，
+设备 ID 无法同步，JoinLNN 必然失败。这一点前任在修好 L3 之前也撞过，答案一直写在 L3 的脚本里。
+
+### 二、修好之后逐段通（同一轮日志为证）
+| 段 | 证据 |
+|---|---|
+| 加入链路 | `BRIDGE_JOIN_REQUEST ip=192.168.10.3 result=0`，回调不再返回 -8997 |
+| 打开会话 | `BRIDGE_OPEN_SESSION id=1 peer=4876aaa5…` + `SESSION_OPENED id=1 result=0` |
+| 发送 | `BRIDGE_SEND message_id=cross-19627-… bytes=113 result=0`（两端都是 0） |
+| 回执 | 宿主 `send_acked=2`（两端 send_ok 都回来） |
+
+### 三、顺带修掉的两个自身缺陷
+1. **会话 id 被入站会话覆盖**：`OnSessionOpened` 对入站会话也会触发，原先会把 `g_session_id` 改成对端开的那个会话；
+   改为只用「自己 OpenSession 返回的 id」发送（`g_outbound_session`）。
+2. **发送早于会话确认**：OpenSession 返回后立刻 SendBytes 会得到 **-10992**；
+   现在等 `SESSION_OPENED` 回调确认本会话已开再发（探针本来就这么做）。
+
+### 四、唯一剩余缺口
+对端**没有触发接收回调**：两侧日志都没有 `RECEIVED`，宿主 `recv_seen=0`。
+线索：两侧都出现 `[COMM]SoftBusClientStub::OnReceived, code = 262/264/265` ——
+这些是总线 IPC 回调码，下一步从参考源/二进制字符串里解码它们，判断「数据到了但回调没派发」还是「数据没到」。
+
+### 五、结论口径
+跨设备**尚未闭环**（消息未到达对端应用层），但三段已实证：加入链路、开会话、发送成功。
+全部仍跑在 openEuler Embedded 的 DSoftBus 兼容栈 + LD_PRELOAD 垫片上，**不是 OpenHarmony 真机**。
+
+---
+
+## 会话 62（2026-09-16）· AgentTeams 编队 + 计划变更「先不保留 P0」
+
+- 建队 `ohcobid-plan-exec`（Web 审批通过，4 员 / 5 任务）。共同约束已注入每个成员：口径 = openEuler Embedded 22.03-LTS-SP4 + DSoftBus 兼容栈 + QEMU + LD_PRELOAD shim（**非 OH 真机**）；判据跑前预登记、跑完不改；同一问题 2 次不成立即停；禁止启动任何可能吃掉几十 GB 磁盘的动作；过程记录追加本文件，**禁写 D:/A第二大脑**。
+- 用户决定**暂不保留 P0**（跨设备接收闭环诊断不再推进）。据此调整任务图：
+  - t1（P0 跨设备接收诊断）作废；
+  - t5（原「验证 P0 的 H1/H2 裁决」）作废；
+  - t4 依赖改为只依赖 t2，并改写为**预案分支**：mock 通道跑 3 任务 × 1 seed + 复用本文件会话 61 的既有证据（两侧 JoinLNN/OpenSession/SendBytes 均 result=0、宿主 send_acked=2、对端 recv_seen=0）+ 写 `docs/跨设备口径说明.md`；**禁止新起 QEMU、禁止占用 12346/12347**；
+  - 新建 t6（verifier，kind=verification，依赖 t4）独立核查交付口径是否如实、可核查。
+- **P0 的代码与证据全部保留在仓库中**（`adapters/ohos/softbus_bridge.c` 的发送路径与 auth 端口修复、`adapters/ohos/evidence/` 下的日志），日后可恢复推进；恢复入口见 `docs/execution_status.md` 与本文会话 60/61 记录。
+- 运行期实测约束（供后续接手者参考）：AgentTeams 处于 running 状态时，`edit_plan` **只接受 update_task**（且仅限 pending、未开始的任务）；`remove_task` / `remove_member` 会被拒绝，报 “roster and removal edits require a staged plan”。另外**被 cancelled 的任务仍会阻塞其下游**，必须先 `edit_plan` 清空下游的 dependencies，才能对下游做 reassign/撤销。
+- link-engineer 因 running 状态下无法移除而保持 idle（不消耗资源、不派发任务）；若要清退该角色，需把该队回到 staged 计划或归档后重建。
+- 当前可执行任务图：t2（P1 前置 runner + 离线测试）/ t3（P2 合规 LICENSE + 清单）可即刻并行 → t4（P1 实跑·预案分支）→ t6（交付口径独立验证）。
+---
+
+## 会话 63（2026-09-16）· t3 合规补齐（captain 接管，调度器派发失败）
+
+- 背景：AgentTeams 调度器派发失败（t2/t3 长时间 `pending`、`attempt` 累加到 12、`attempt_id` 恒空、四名成员全 `unspawned`），经用户批准由 **captain 接管 t3** 直接执行。
+- **交付 1 · `LICENSE`**：仓库此前**没有任何 LICENSE 文件**（全仓库 grep `licen[cs]e` 只命中 `pyproject.toml:11` 的 `license = { text = "Apache-2.0" }`，无相反声明，故按既有声明落 **Apache License 2.0** 全文）。全文取自官方 `https://www.apache.org/licenses/LICENSE-2.0.txt`（HTTP 200，11358 字符），**非手打**，避免转录错误。
+- **交付 2 · `README.md`**：追加「## 许可证」章节，指向 `LICENSE` 并说明与 `pyproject.toml` 元数据一致。
+- **交付 3 · `README.md` 数字更正**：离线测试数量由「260 项」更正为「**268 项**」。证据：`python -m pytest -q` 实测 72+72+72+52 = 268 全通过（全为通过点，无 F/E）。
+- **交付 4 · `docs/合规缺口清单.md`**：逐项列出缺口/影响/工作量/建议负责人，并载入 `tools/check_submission.py` 的原始输出。
+- **结论**：真实未闭合缺口**仅 1 项** —— 决赛展示材料（PPT/视频/PDF），按用户要求延后。checker 现输出 **16 OK / 1 PENDING**，`submission_ready=False`。
+- **重要提醒（记给后续接手者）**：`tools/check_submission.py` 的必需项里**没有 LICENSE**，所以「16 OK」**不等于**开源合规完整；本次的 LICENSE 与 README 许可证章节都是人工核对后补的。同类未覆盖项还有：依赖许可证、源码文件头 SPDX/版权行、第三方素材授权。
+- **本次未动**：`adapters/oh-build/` 与若干 `adapters/ohos/evidence/qemu-runs/` 未跟踪目录，以及 `adapters/ohos/*` 的既有修改，保持工作区原样。
