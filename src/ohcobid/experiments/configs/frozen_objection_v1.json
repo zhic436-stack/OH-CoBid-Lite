@@ -1,0 +1,32 @@
+{
+  "schema_version": "ohcobid-frozen/1",
+  "name": "frozen_objection_v1",
+  "dataset": {
+    "name": "tasks_v1",
+    "task_count": 30,
+    "size_note": "与主实验/frozen_phase2A 同一数据集"
+  },
+  "sample": {
+    "seeds": [
+      0
+    ],
+    "runs_expected": 60
+  },
+  "methods": [
+    "G3_ohcobid_full",
+    "G4_objection_loop"
+  ],
+  "model": "deepseek-chat",
+  "declared": {
+    "purpose": "验证 VDR 是否把「已检出但未闭环」的问题转化为「可解决」的问题",
+    "single_variable": "G4 相对 G3 只多一件事：异议成立时由原 Agent 修正一次并再验证",
+    "deferred": [
+      "G4_reliability（跨任务可靠性）",
+      "Resolution 第二策略（换次优 Agent 接管）"
+    ],
+    "not_claimed": [
+      "不宣称成功率高于 G3",
+      "lock_disputed 在 G4 下口径更严格，跨臂比较需注明"
+    ]
+  }
+}

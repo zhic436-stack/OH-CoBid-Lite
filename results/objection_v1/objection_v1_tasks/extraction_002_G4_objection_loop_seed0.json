@@ -1,0 +1,91 @@
+{
+  "task_id": "extraction_002",
+  "method": "G4_objection_loop",
+  "seed": 0,
+  "input": {
+    "task_id": "extraction_002",
+    "category": "extraction",
+    "prompt": "从下面的文本中抽取字段，输出一个 JSON 对象，包含键 order_id、customer、amount、date。文本：「订单号 SO84636，客户 张伟，金额 9269 元，下单日期 2026-04-04。」"
+  },
+  "expected": {
+    "order_id": "SO84636",
+    "customer": "张伟",
+    "amount": 9269,
+    "date": "2026-04-04"
+  },
+  "result": {
+    "method": "G4_objection_loop",
+    "task_id": "extraction_002",
+    "answer_text": "{\"order_id\":\"SO84636\",\"customer\":\"张伟\",\"amount\":9269,\"date\":\"2026-04-04\"}",
+    "selected_agent": "agent_A",
+    "decision": "lock",
+    "statuses": {
+      "agent_B": "pass",
+      "agent_C": "pass"
+    },
+    "trace": [
+      "Bid agent_A = 0.9771",
+      "Bid agent_B = 0.6459",
+      "Bid agent_C = 0.8211",
+      "Score agent_A = 1.6673",
+      "Score agent_B = 0.9765",
+      "Score agent_C = 1.3253",
+      "Allocation -> agent_A",
+      "Cross-check agent_B -> pass",
+      "Cross-check agent_C -> pass",
+      "Lock -> lock",
+      "VDR 无异议，直接沿用 G3 决策",
+      "VDR detected=0 resolved=0 unresolved=0 disputed=0 rounds=0 attempts=0 rate=n/a"
+    ],
+    "error": null
+  },
+  "messages": [
+    "Bid agent_A = 0.9771",
+    "Bid agent_B = 0.6459",
+    "Bid agent_C = 0.8211",
+    "Score agent_A = 1.6673",
+    "Score agent_B = 0.9765",
+    "Score agent_C = 1.3253",
+    "Allocation -> agent_A",
+    "Cross-check agent_B -> pass",
+    "Cross-check agent_C -> pass",
+    "Lock -> lock",
+    "VDR 无异议，直接沿用 G3 决策",
+    "VDR detected=0 resolved=0 unresolved=0 disputed=0 rounds=0 attempts=0 rate=n/a"
+  ],
+  "metrics": {
+    "method": "G4_objection_loop",
+    "task_id": "extraction_002",
+    "category": "extraction",
+    "seed": 0,
+    "correct": true,
+    "error_kind": null,
+    "quality_reason": null,
+    "error_detected": null,
+    "messages_sent": 4,
+    "messages_received": 8,
+    "bytes_sent": 924,
+    "bytes_received": 2032,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": 0.028624999686144292,
+    "llm_calls": 1,
+    "input_tokens": 111,
+    "output_tokens": 27,
+    "duration_ms": 829.7065999940969,
+    "selected_agent": "agent_A",
+    "decision": "lock",
+    "objection_count": 0,
+    "total_tokens": 138,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "9888404",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

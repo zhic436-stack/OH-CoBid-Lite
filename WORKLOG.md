@@ -4977,3 +4977,90 @@ severity 的区分能力要等类别更细（或引入 domain_match 的真实取
 按用户给的顺序，`demo ✅ → 单测 ✅ → 护栏 ✅` 已走完。
 下一格是「**再评估是否接入实验**」：要不要开 `G4_objection_loop` 臂、跑多大规模、
 以及 `G4_reliability` 扩展臂是否同时立项——**这一步必须用户拍板，我不擅自接 runner**。
+
+---
+
+## 会话 106（2026-09-16）｜G4_objection_loop 小规模实验：**机制动了，但没修好**（主指标 FAIL，诚实记录）
+
+### 一、配置隔离检查（跑前全绿）
+
+`python tools\run_objection_experiment.py`（不加 `--run` 只检查）：
+
+    [OK] 护栏测试 tests/test_vdr_isolation.py 全过        exit=0
+    [OK] 输出目录与 Phase 2-A 隔离                        results\objection_v1
+    [OK] 输出目录不是 results 根
+    [OK] 方法集 = [G3_full, G4_objection_loop]
+    [OK] runs_expected = 60
+
+规模：**30 tasks × 1 seed × 2 方法 = 60 runs**，真实 deepseek-chat，loopback。
+新增文件 4 个（arm / driver / wrapper / frozen_objection_v1.json），**frozen_v1、G3、Phase 2-A 产物、通信层一行未动**。
+
+### 二、★ 第一次跑：我自己写的新臂有 bug（已修，记录在案）
+
+第一轮 60 runs 跑完，`detected=0`、`attempts=0` —— 机制**一次都没被触发**。
+但同一份数据里 `resource_003` 明明两个 checker 都报了 `objection`。
+逐条核对发现：**G4 的 validator 包装少传了 `metadata`**。
+
+    G3（cobid.py:236-241）      partial(run_validator, task.validator, expected=task.expected, metadata=task.metadata)
+    G4（我写的第一版）           partial(run_validator, task.validator, expected=task.expected)
+
+少一个参数 → `run_validator` 判不出来 → 结论从 `objection` 退化成 `disputed`（不可验证）
+→ 按 VDR 的定义「无证据的反对不阻断」，异议**根本进不了闭环**。
+**单变量原则当场被破坏**，那一轮数据作废。修法是照抄 G3 的包装（已加注释写明教训）。
+
+### 三、修好后重跑（有效结果）
+
+| 方法 | runs | 成功率 | 未检出错误 | 错误率 | 平均调用 | tokens | 消息 |
+|---|---|---|---|---|---|---|---|
+| G3_ohcobid_full | 30 | 0.9667 | 0.0000 | 0.0333 | 1.00 | 146.7 | 4.13 |
+| **G4_objection_loop** | 30 | 0.9667 | 0.0000 | 0.0333 | **1.03** | 155.5 | 4.30 |
+
+**VDR 汇总**：`detected=2 resolved=0 unresolved=1 disputed=0 rounds=1 attempts=1`
+**触发异议的 run = 1 / 30**（`resource_003`，错误类型 F4_verifiable）。
+
+那一次运行发生了什么（trace 原文）：
+
+    Cross-check agent_A -> objection
+    Cross-check agent_B -> objection          ← 两个 checker 都检出真问题
+    VDR 修正 -> agent_C 针对 Oe044db5e89      ← 原 Agent 按异议重答一次（+1 次模型调用）
+    Cross-check agent_A -> objection
+    Cross-check agent_B -> objection          ← 再验证：还是不通过
+    VDR 再验证 -> 不通过
+    VDR Lock -> lock_disputed                 ← 未解决 → 不允许 Lock
+
+### 四、预登记判据逐条裁决
+
+| 判据 | 结果 | 说明 |
+|---|---|---|
+| runs == 60 | **OK** | 60 |
+| **主指标 detected_and_resolved_rate > 0** | **FAIL** | `rate=0.0000` |
+| G4 未检出错误 ≤ G3 | OK | 两臂都是 0.0000 |
+| G4 mean_llm_calls ≤ 1.20 | OK | 1.0333 |
+| lock_disputed 占比（仅观察） | — | 两臂 summary 里该键为 None（指标层未采集），改用 VDR 自己的 `unresolved=1` |
+| 成功率（只观察） | — | 两臂相同 0.9667 |
+
+### 五、结论（只说数据支持的）
+
+1. **机制按设计运转**：检出 2 条有效异议 → 尝试修正 1 次 → 再验证不通过 → **拒绝锁定**。
+   这是 G3 做不到的（G3 是"发现错误 → 标 disputed → 照样锁"）。
+2. **但 Resolution 没解决问题**：`resolved=0`。**设计阶段预判的风险被实测证实**——
+   「同一 Agent 重问往往错得一样」。现在是 1/1 失败，不再是猜测。
+3. **代价符合预期**：`mean_llm_calls` 1.00 → 1.03（只在触发时 +1 次），
+   且未触发时**完全不增加调用**（29/30 的 run 与 G3 逐字同路）。
+4. **统计效力严重不足**：30 tasks × 1 seed 只产出 **1 个**可作用的样本。
+   **任何"VDR 有效/无效"的结论现在都下不了**，只能下"这一次它没修好"。
+
+### 六、下一步的三个选项（请拍板，我不擅自扩大）
+
+* **A · 换次优 Agent 接管**（用户此前暂缓的第二策略）：现在它有**实测动机**了——
+  「原 Agent 重问」1/1 失败，正是"换人"要解决的场景。可作为 G4-b 臂与 G4-a 单变量对照。
+* **B · 加 seed 扩样本**：30 tasks × 5 seeds = 150 runs/臂，把可作用样本从 1 提到 ~5，
+  才谈得上"率"；代价是 5 倍真实调用。
+* **C · 定向故障注入**：构造一批"必然产生可验证错误（F1/F4）"的任务子集，
+  让闭环一定有活干——这是最能直接回答"机制有没有用"的做法，且不靠概率等错误出现。
+
+**我的建议顺序：先 C（小、确定、直接）→ 再 A（换人）→ 最后才是 B（扩样本）。**
+理由是：现在缺的不是样本量，而是**一个机制必然被触发的场景**；
+在没有这个场景之前，扩样本只是把"1 次没修好"变成"5 次没修好"。
+
+**提交**：本轮新增 4 文件 + results/objection_v1（60 条逐运行记录）+ verdict.json。

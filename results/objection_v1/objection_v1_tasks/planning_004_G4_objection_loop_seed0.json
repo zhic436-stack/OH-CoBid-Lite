@@ -1,0 +1,92 @@
+{
+  "task_id": "planning_004",
+  "method": "G4_objection_loop",
+  "seed": 0,
+  "input": {
+    "task_id": "planning_004",
+    "category": "planning",
+    "prompt": "有 5 个任务：T3、T2、T1、T5、T4。依赖关系：T3 必须在 T4 之前；T1 必须在 T4 之前；T5 必须在 T4 之前。请给出一个满足全部依赖的执行顺序，输出 JSON 数组，元素为任务名。"
+  },
+  "expected": [
+    "T3",
+    "T2",
+    "T1",
+    "T5",
+    "T4"
+  ],
+  "result": {
+    "method": "G4_objection_loop",
+    "task_id": "planning_004",
+    "answer_text": "```json\n[\"T3\", \"T2\", \"T1\", \"T5\", \"T4\"]\n```",
+    "selected_agent": "agent_A",
+    "decision": "lock",
+    "statuses": {
+      "agent_B": "pass",
+      "agent_C": "pass"
+    },
+    "trace": [
+      "Bid agent_A = 0.9901",
+      "Bid agent_B = 0.5662",
+      "Bid agent_C = 0.7387",
+      "Score agent_A = 1.6901",
+      "Score agent_B = 0.8609",
+      "Score agent_C = 1.1375",
+      "Allocation -> agent_A",
+      "Cross-check agent_B -> pass",
+      "Cross-check agent_C -> pass",
+      "Lock -> lock",
+      "VDR 无异议，直接沿用 G3 决策",
+      "VDR detected=0 resolved=0 unresolved=0 disputed=0 rounds=0 attempts=0 rate=n/a"
+    ],
+    "error": null
+  },
+  "messages": [
+    "Bid agent_A = 0.9901",
+    "Bid agent_B = 0.5662",
+    "Bid agent_C = 0.7387",
+    "Score agent_A = 1.6901",
+    "Score agent_B = 0.8609",
+    "Score agent_C = 1.1375",
+    "Allocation -> agent_A",
+    "Cross-check agent_B -> pass",
+    "Cross-check agent_C -> pass",
+    "Lock -> lock",
+    "VDR 无异议，直接沿用 G3 决策",
+    "VDR detected=0 resolved=0 unresolved=0 disputed=0 rounds=0 attempts=0 rate=n/a"
+  ],
+  "metrics": {
+    "method": "G4_objection_loop",
+    "task_id": "planning_004",
+    "category": "planning",
+    "seed": 0,
+    "correct": true,
+    "error_kind": null,
+    "quality_reason": null,
+    "error_detected": null,
+    "messages_sent": 4,
+    "messages_received": 8,
+    "bytes_sent": 875,
+    "bytes_received": 1934,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": 0.03462499444140121,
+    "llm_calls": 1,
+    "input_tokens": 128,
+    "output_tokens": 24,
+    "duration_ms": 1031.436900026165,
+    "selected_agent": "agent_A",
+    "decision": "lock",
+    "objection_count": 0,
+    "total_tokens": 152,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "9888404",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

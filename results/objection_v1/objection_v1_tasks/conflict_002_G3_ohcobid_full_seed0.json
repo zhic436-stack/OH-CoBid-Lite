@@ -1,0 +1,85 @@
+{
+  "task_id": "conflict_002",
+  "method": "G3_ohcobid_full",
+  "seed": 0,
+  "input": {
+    "task_id": "conflict_002",
+    "category": "conflict",
+    "prompt": "下面 4 条规则中，有两条互相冲突。请找出它们，输出一个 JSON 数组，元素为规则编号。规则：1) 收到高优先级通知时响铃提醒；2) 连接 Wi-Fi 时允许后台同步；3) 电池电量低于 20% 时保持性能模式；4) 电池电量低于 20% 时进入省电模式"
+  },
+  "expected": [
+    3,
+    4
+  ],
+  "result": {
+    "method": "G3_ohcobid_full",
+    "task_id": "conflict_002",
+    "answer_text": "[\"3\", \"4\"]",
+    "selected_agent": "agent_A",
+    "decision": "lock",
+    "statuses": {
+      "agent_B": "pass",
+      "agent_C": "pass"
+    },
+    "trace": [
+      "Bid agent_A = 1.0000",
+      "Bid agent_B = 0.6691",
+      "Bid agent_C = 0.8021",
+      "Score agent_A = 1.6769",
+      "Score agent_B = 0.9933",
+      "Score agent_C = 1.2744",
+      "Allocation -> agent_A",
+      "Cross-check agent_B -> pass",
+      "Cross-check agent_C -> pass",
+      "Lock -> lock"
+    ],
+    "error": null
+  },
+  "messages": [
+    "Bid agent_A = 1.0000",
+    "Bid agent_B = 0.6691",
+    "Bid agent_C = 0.8021",
+    "Score agent_A = 1.6769",
+    "Score agent_B = 0.9933",
+    "Score agent_C = 1.2744",
+    "Allocation -> agent_A",
+    "Cross-check agent_B -> pass",
+    "Cross-check agent_C -> pass",
+    "Lock -> lock"
+  ],
+  "metrics": {
+    "method": "G3_ohcobid_full",
+    "task_id": "conflict_002",
+    "category": "conflict",
+    "seed": 0,
+    "correct": true,
+    "error_kind": null,
+    "quality_reason": null,
+    "error_detected": null,
+    "messages_sent": 4,
+    "messages_received": 8,
+    "bytes_sent": 836,
+    "bytes_received": 1856,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": 0.02957499964395538,
+    "llm_calls": 1,
+    "input_tokens": 141,
+    "output_tokens": 6,
+    "duration_ms": 1163.939099991694,
+    "selected_agent": "agent_A",
+    "decision": "lock",
+    "objection_count": 0,
+    "total_tokens": 147,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "9888404",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

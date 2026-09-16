@@ -1,0 +1,121 @@
+{
+  "name": "objection_v1",
+  "registered_criteria": {
+    "declared": "跑之前登记，跑完不改",
+    "task_count": 30,
+    "seed_count": 1,
+    "expected_methods": [
+      "G3_ohcobid_full",
+      "G4_objection_loop"
+    ],
+    "expected_runs": 60,
+    "primary": "detected_and_resolved_rate > 0（G3 按定义为 0；机制存在的意义就是把它抬起来）",
+    "secondary": [
+      "lock_disputed 占比：G4 不高于 G3（注意 G4 口径更严格，下降含语义收紧成分）",
+      "mean_llm_calls：G4 <= 1.20（成本不许失控）"
+    ],
+    "guard": [
+      "undetected_error_rate：G4 不高于 G3（不许变差）",
+      "task_success_rate：只观察，不设硬目标（不宣称优于 G3）"
+    ]
+  },
+  "preflight": {
+    "ok": true,
+    "checks": [
+      {
+        "check": "护栏测试 tests/test_vdr_isolation.py 全过",
+        "ok": true,
+        "detail": "exit=0"
+      },
+      {
+        "check": "输出目录与 Phase 2-A 隔离",
+        "ok": true,
+        "detail": "D:\\OH-CoBid-Lite\\results\\objection_v1"
+      },
+      {
+        "check": "输出目录不是 results 根",
+        "ok": true,
+        "detail": "D:\\OH-CoBid-Lite\\results\\objection_v1"
+      },
+      {
+        "check": "方法集 = [G3_full, G4_objection_loop]",
+        "ok": true,
+        "detail": "G3_ohcobid_full,G4_objection_loop"
+      },
+      {
+        "check": "runs_expected = 60",
+        "ok": true,
+        "detail": "60"
+      }
+    ]
+  },
+  "vdr_totals": {
+    "detected": 2,
+    "resolved": 0,
+    "unresolved": 1,
+    "disputed": 0,
+    "attempts": 1,
+    "runs_with_objection": 1,
+    "detected_and_resolved_rate": 0.0
+  },
+  "results": [
+    {
+      "criterion": "runs == 60",
+      "ok": true,
+      "detail": "runs=60"
+    },
+    {
+      "criterion": "主指标 detected_and_resolved_rate > 0",
+      "ok": false,
+      "detail": "rate=0.0000  有异议的 run=1"
+    },
+    {
+      "criterion": "G4 未检出错误 <= G3",
+      "ok": true,
+      "detail": "G3=0.0 G4=0.0"
+    },
+    {
+      "criterion": "G4 mean_llm_calls <= 1.20",
+      "ok": true,
+      "detail": "G4=1.0333333333333334"
+    },
+    {
+      "criterion": "lock_disputed 占比（G3 -> G4）",
+      "ok": null,
+      "detail": "G3=None G4=None（口径不同，仅观察）"
+    },
+    {
+      "criterion": "成功率（只观察，不设硬目标）",
+      "ok": null,
+      "detail": "G3=0.9666666666666667 G4=0.9666666666666667"
+    }
+  ],
+  "summary": {
+    "G3_ohcobid_full": {
+      "runs": 30,
+      "task_success_rate": 0.9666666666666667,
+      "error_rate": 0.03333333333333333,
+      "undetected_error_rate": 0.0,
+      "mean_messages_sent": 4.133333333333334,
+      "mean_bytes_sent": 952.3666666666667,
+      "mean_llm_calls": 1,
+      "mean_total_tokens": 146.66666666666666,
+      "mean_duration_ms": 970.7567966649852,
+      "mean_broadcast_drops": 0,
+      "objection_rate": 0.03333333333333333
+    },
+    "G4_objection_loop": {
+      "runs": 30,
+      "task_success_rate": 0.9666666666666667,
+      "error_rate": 0.03333333333333333,
+      "undetected_error_rate": 0.0,
+      "mean_messages_sent": 4.3,
+      "mean_bytes_sent": 995.1,
+      "mean_llm_calls": 1.0333333333333334,
+      "mean_total_tokens": 155.5,
+      "mean_duration_ms": 1026.1202833333907,
+      "mean_broadcast_drops": 0,
+      "objection_rate": 0.03333333333333333
+    }
+  }
+}

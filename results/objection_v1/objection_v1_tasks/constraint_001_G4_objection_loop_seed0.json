@@ -1,0 +1,89 @@
+{
+  "task_id": "constraint_001",
+  "method": "G4_objection_loop",
+  "seed": 0,
+  "input": {
+    "task_id": "constraint_001",
+    "category": "constraint",
+    "prompt": "已知约束：x + y = 4，x - y = 2。求同时满足这两条约束的 x 与 y。输出一个 JSON 对象，包含键 x 和 y，值为整数。"
+  },
+  "expected": {
+    "x": 3,
+    "y": 1
+  },
+  "result": {
+    "method": "G4_objection_loop",
+    "task_id": "constraint_001",
+    "answer_text": "好的，我们先一步步核对一下这个方程组。\n\n已知：\n1. x + y = 4  \n2. x - y = 2  \n\n把两式相加：\n(x + y) + (x - y) = 4 + 2  \n2x = 6  \nx = 3  \n\n把 x = 3 代入第一式：\n3 + y = 4  \ny = 1  \n\n再核对第二式：\n3 - 1 = 2，成立。\n\n所以结果是 x = 3，y = 1。\n\n```json\n{\"x\": 3, \"y\": 1}\n```",
+    "selected_agent": "agent_B",
+    "decision": "lock",
+    "statuses": {
+      "agent_A": "pass",
+      "agent_C": "pass"
+    },
+    "trace": [
+      "Bid agent_A = 0.9676",
+      "Bid agent_B = 0.6525",
+      "Bid agent_C = 0.6618",
+      "Score agent_A = 1.6364",
+      "Score agent_B = 0.9695",
+      "Score agent_C = 0.9774",
+      "Allocation -> agent_B（探索配额）",
+      "Cross-check agent_A -> pass",
+      "Cross-check agent_C -> pass",
+      "Lock -> lock",
+      "VDR 无异议，直接沿用 G3 决策",
+      "VDR detected=0 resolved=0 unresolved=0 disputed=0 rounds=0 attempts=0 rate=n/a"
+    ],
+    "error": null
+  },
+  "messages": [
+    "Bid agent_A = 0.9676",
+    "Bid agent_B = 0.6525",
+    "Bid agent_C = 0.6618",
+    "Score agent_A = 1.6364",
+    "Score agent_B = 0.9695",
+    "Score agent_C = 0.9774",
+    "Allocation -> agent_B（探索配额）",
+    "Cross-check agent_A -> pass",
+    "Cross-check agent_C -> pass",
+    "Lock -> lock",
+    "VDR 无异议，直接沿用 G3 决策",
+    "VDR detected=0 resolved=0 unresolved=0 disputed=0 rounds=0 attempts=0 rate=n/a"
+  ],
+  "metrics": {
+    "method": "G4_objection_loop",
+    "task_id": "constraint_001",
+    "category": "constraint",
+    "seed": 0,
+    "correct": true,
+    "error_kind": null,
+    "quality_reason": null,
+    "error_detected": null,
+    "messages_sent": 4,
+    "messages_received": 8,
+    "bytes_sent": 1184,
+    "bytes_received": 2552,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": 0.030800001695752144,
+    "llm_calls": 1,
+    "input_tokens": 102,
+    "output_tokens": 127,
+    "duration_ms": 1143.8846999953967,
+    "selected_agent": "agent_B",
+    "decision": "lock",
+    "objection_count": 0,
+    "total_tokens": 229,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "9888404",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}
