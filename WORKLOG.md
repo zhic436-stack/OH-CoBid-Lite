@@ -3066,3 +3066,49 @@ python tools/run_cross_device_g3.py                    ->  实验 l4_cross_devic
 - 方案 §十三 写「6 类 × 20 实例 = 120 tasks」，我原计划（C1）也照此扩数据集；但 `src/ohcobid/tasks/registry.py:3-8` 的模块注释记录了 **2026-09-13 与用户确认过的决定**：120 在「1 人 + 剩余工期」条件下不可达，收敛为 **6 类 × 5 = 30**，对齐方案自身的 30-Task E2E Gate。
 - 处理方式：**没有擅自扩到 120**。冻结配置里把 N 记成可配置字段（`dataset.task_count` + `sample.runs_expected`），并在 `dataset.size_note` 写明「最终 N 由 W3 power analysis 决定」。等 power analysis 出结果再改配置、重新冻结即可，不需要改代码。
 - 结论：这条需要用户拍板——是维持 30，还是按 §十三 扩到 120。
+
+---
+
+## 会话 66（2026-09-16）· 数据集规模定案（维持 30）+ 启动 A1 探针 A/B 诊断
+
+### 一、数据集规模：用户拍板维持 30
+- 前一轮发现方案内部冲突（§十三 写 6 类 × 20 = 120，而 `src/ohcobid/tasks/registry.py:3-8` 记录 2026-09-13 用户已确认 120 不可达、收敛为 6×5=30）。
+- **用户决定：还是 30。** 因此 `src/ohcobid/experiments/configs/frozen_v1.json` 无需改动（已采用 30），N 仍保留为可配置字段。
+- 记账：后续若 power analysis 给出不同 N，只改冻结配置并重新冻结，**不改代码**；不允许在 W4 阶段临时增删样本。
+
+### 二、启动 A1：以探针为接收端的 A/B 诊断（判据预登记）
+- 目的：把「跨设备消息到不了对端」这件事拆成两个互斥假设——
+  - **H1**：数据根本没到对端（传输层 / 认证只单向通）；
+  - **H2**：数据到了，但对端接收回调没派发（桥的 `OnBytesReceived` 注册或转发有 bug）。
+- 手法（**换变量**，不靠继续读日志猜）：把接收端从**桥**换成 L3 阶段已验证可用的 `softbus_probe`。
+- **判据（跑之前登记、跑完不改）**：`RECV_PROBE > 0`
+  - `RECV_PROBE > 0` → H2 成立（传输层通，桥的接收侧是 bug）→ 直接查 `adapters/ohos/softbus_bridge.c` 的 `OnBytesReceived` 注册与 listener 的 session 名/包名是否与发端匹配。
+  - `RECV_PROBE = 0` → H1 成立（传输层不通）→ 解码 `[COMM]SoftBusClientStub::OnReceived, code = 262/264/265`。
+- 执行：`powershell -File adapters/ohos/run_bridge_channel.ps1 -ProbeAb`（后台任务；含 QEMU 双节点启动 → provision → deploy → shim 重启 → hichain 信任 → 探针 A/B → verdict）。
+- **时间盒**：本诊断最多 2 次完整尝试；第 2 次仍无法裁决，立即按方案自带的降级分支走「2 Device MVP + 如实标注」，把力气转到 B/C/D，不无限期钻。
+
+---
+
+## 会话 67（2026-09-16）· W4 统计报告落盘（D1/D3）：结果与预期不符，照实报告
+
+- 侦察结论：`evaluation/statistics.py` **早已实现**方案要求的统计（`task_level_observations` 先按 task 聚合、`paired_bootstrap_ci` 配对 bootstrap、`compare_to_baseline` 含 Bonferroni），`test_statistics.py` 也覆盖。**D1 没有重做**。
+- 真实缺口：统计结果**从未落盘成可引用的报告**（results/ 下 37 个 JSON 里没有统计报告），也从没在真实主实验上按「G3 vs G0/G1/G2（分母 3）」的正式口径跑过。
+- 新增 `src/ohcobid/evaluation/report.py` + `tools/statistics_report.py` + `tests/test_statistics_report.py`。
+- 产出 `results/statistics_report.json`：来源 `results/real_5seeds_explore.json`（附 sha256）、n_runs=900、n_tasks=30、alpha=0.05、Bonferroni 分母=3、**校正后 alpha=0.016667**、n_boot=10000。
+
+### 实测结论（**与方案「理想结果」不完全一致，照实记录**）
+
+| 指标 | G3 均值 | 对 Debate 的差 | 显著 | 结论 |
+|---|---|---|---|---|
+| correct（质量） | 1.0000 | **+0.0000** | 否 | **与 Debate 打平**，无质量优势 |
+| undetected_error | 0.0000 | +0.0000 | 否 | 与 Debate 打平 |
+| llm_calls | 1.0 | **-5.0** | **是** | 推理成本大幅低于 Debate（6→1） |
+| total_tokens | 169.96 | **-1243.48** | **是** | Token 成本大幅低于 Debate（1413→170） |
+| messages_sent | 4.0 | **+1.0** | **是** | **消息条数反而比 Debate 多 1 条**（反直觉） |
+| bytes_sent | 991.57 | -40.39 | 否 | 字节数略少于 Debate，但不显著 |
+
+对单 Agent（G0）：质量 +0.0667 **不显著**；token +40.83 **显著更高**。即**对单 Agent 而言，OH-CoBid 是「更贵、质量提升不显著」**。
+
+### 一条过程教训
+- 我最初给测试写的是「cost metrics 都比 Debate 低」——那是方案期望的形状。实测直接把它打红：`messages_sent` 比 Debate **多** 1 条且显著。
+- 处理：**改测试去锁实测值，而不是改断言迁就预期**。现在测试同时锁住「质量与 Debate 打平」「LLM 调用确实更低」「消息条数确实更高」。

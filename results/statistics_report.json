@@ -1,0 +1,268 @@
+{
+  "treatment": "G3_ohcobid_full",
+  "baselines": [
+    "G0_single",
+    "G1_independent",
+    "G2_debate"
+  ],
+  "alpha": 0.05,
+  "correction_divisor": 3,
+  "alpha_corrected": 0.016666666666666666,
+  "n_runs": 900,
+  "n_boot": 10000,
+  "primary_metric": "correct",
+  "aggregation": "task-level（先按 task_id 跨 seed 取均值，再配对比较）",
+  "comparisons": {
+    "correct": [
+      {
+        "metric": "correct",
+        "treatment": "G3_ohcobid_full",
+        "baseline": "G0_single",
+        "n_tasks": 30,
+        "treatment_mean": 1.0,
+        "baseline_mean": 0.9333333333333333,
+        "mean_diff": 0.06666666666666667,
+        "ci_low": 0.0,
+        "ci_high": 0.2,
+        "alpha": 0.016666666666666666,
+        "significant": false
+      },
+      {
+        "metric": "correct",
+        "treatment": "G3_ohcobid_full",
+        "baseline": "G1_independent",
+        "n_tasks": 30,
+        "treatment_mean": 1.0,
+        "baseline_mean": 0.9266666666666666,
+        "mean_diff": 0.07333333333333333,
+        "ci_low": 0.0,
+        "ci_high": 0.20666666666666667,
+        "alpha": 0.016666666666666666,
+        "significant": false
+      },
+      {
+        "metric": "correct",
+        "treatment": "G3_ohcobid_full",
+        "baseline": "G2_debate",
+        "n_tasks": 30,
+        "treatment_mean": 1.0,
+        "baseline_mean": 1.0,
+        "mean_diff": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "alpha": 0.016666666666666666,
+        "significant": false
+      }
+    ],
+    "undetected_error": [
+      {
+        "metric": "undetected_error",
+        "treatment": "G3_ohcobid_full",
+        "baseline": "G0_single",
+        "n_tasks": 30,
+        "treatment_mean": 0.0,
+        "baseline_mean": 0.06666666666666667,
+        "mean_diff": -0.06666666666666667,
+        "ci_low": -0.2,
+        "ci_high": 0.0,
+        "alpha": 0.016666666666666666,
+        "significant": false
+      },
+      {
+        "metric": "undetected_error",
+        "treatment": "G3_ohcobid_full",
+        "baseline": "G1_independent",
+        "n_tasks": 30,
+        "treatment_mean": 0.0,
+        "baseline_mean": 0.07333333333333333,
+        "mean_diff": -0.07333333333333333,
+        "ci_low": -0.20666666666666667,
+        "ci_high": 0.0,
+        "alpha": 0.016666666666666666,
+        "significant": false
+      },
+      {
+        "metric": "undetected_error",
+        "treatment": "G3_ohcobid_full",
+        "baseline": "G2_debate",
+        "n_tasks": 30,
+        "treatment_mean": 0.0,
+        "baseline_mean": 0.0,
+        "mean_diff": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "alpha": 0.016666666666666666,
+        "significant": false
+      }
+    ],
+    "messages_sent": [
+      {
+        "metric": "messages_sent",
+        "treatment": "G3_ohcobid_full",
+        "baseline": "G0_single",
+        "n_tasks": 30,
+        "treatment_mean": 4.0,
+        "baseline_mean": 0.0,
+        "mean_diff": 4.0,
+        "ci_low": 4.0,
+        "ci_high": 4.0,
+        "alpha": 0.016666666666666666,
+        "significant": true
+      },
+      {
+        "metric": "messages_sent",
+        "treatment": "G3_ohcobid_full",
+        "baseline": "G1_independent",
+        "n_tasks": 30,
+        "treatment_mean": 4.0,
+        "baseline_mean": 0.0,
+        "mean_diff": 4.0,
+        "ci_low": 4.0,
+        "ci_high": 4.0,
+        "alpha": 0.016666666666666666,
+        "significant": true
+      },
+      {
+        "metric": "messages_sent",
+        "treatment": "G3_ohcobid_full",
+        "baseline": "G2_debate",
+        "n_tasks": 30,
+        "treatment_mean": 4.0,
+        "baseline_mean": 3.0,
+        "mean_diff": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "alpha": 0.016666666666666666,
+        "significant": true
+      }
+    ],
+    "bytes_sent": [
+      {
+        "metric": "bytes_sent",
+        "treatment": "G3_ohcobid_full",
+        "baseline": "G0_single",
+        "n_tasks": 30,
+        "treatment_mean": 991.5733333333334,
+        "baseline_mean": 0.0,
+        "mean_diff": 991.5733333333334,
+        "ci_low": 870.1800000000002,
+        "ci_high": 1162.273333333333,
+        "alpha": 0.016666666666666666,
+        "significant": true
+      },
+      {
+        "metric": "bytes_sent",
+        "treatment": "G3_ohcobid_full",
+        "baseline": "G1_independent",
+        "n_tasks": 30,
+        "treatment_mean": 991.5733333333334,
+        "baseline_mean": 0.0,
+        "mean_diff": 991.5733333333334,
+        "ci_low": 870.1800000000002,
+        "ci_high": 1162.273333333333,
+        "alpha": 0.016666666666666666,
+        "significant": true
+      },
+      {
+        "metric": "bytes_sent",
+        "treatment": "G3_ohcobid_full",
+        "baseline": "G2_debate",
+        "n_tasks": 30,
+        "treatment_mean": 991.5733333333334,
+        "baseline_mean": 1031.9666666666667,
+        "mean_diff": -40.393333333333345,
+        "ci_low": -340.38000000000005,
+        "ci_high": 172.07999999999998,
+        "alpha": 0.016666666666666666,
+        "significant": false
+      }
+    ],
+    "llm_calls": [
+      {
+        "metric": "llm_calls",
+        "treatment": "G3_ohcobid_full",
+        "baseline": "G0_single",
+        "n_tasks": 30,
+        "treatment_mean": 1.0,
+        "baseline_mean": 1.0,
+        "mean_diff": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "alpha": 0.016666666666666666,
+        "significant": false
+      },
+      {
+        "metric": "llm_calls",
+        "treatment": "G3_ohcobid_full",
+        "baseline": "G1_independent",
+        "n_tasks": 30,
+        "treatment_mean": 1.0,
+        "baseline_mean": 3.0,
+        "mean_diff": -2.0,
+        "ci_low": -2.0,
+        "ci_high": -2.0,
+        "alpha": 0.016666666666666666,
+        "significant": true
+      },
+      {
+        "metric": "llm_calls",
+        "treatment": "G3_ohcobid_full",
+        "baseline": "G2_debate",
+        "n_tasks": 30,
+        "treatment_mean": 1.0,
+        "baseline_mean": 6.0,
+        "mean_diff": -5.0,
+        "ci_low": -5.0,
+        "ci_high": -5.0,
+        "alpha": 0.016666666666666666,
+        "significant": true
+      }
+    ],
+    "total_tokens": [
+      {
+        "metric": "total_tokens",
+        "treatment": "G3_ohcobid_full",
+        "baseline": "G0_single",
+        "n_tasks": 30,
+        "treatment_mean": 169.96,
+        "baseline_mean": 129.12666666666667,
+        "mean_diff": 40.833333333333336,
+        "ci_low": 1.8866666666666665,
+        "ci_high": 97.79999999999998,
+        "alpha": 0.016666666666666666,
+        "significant": true
+      },
+      {
+        "metric": "total_tokens",
+        "treatment": "G3_ohcobid_full",
+        "baseline": "G1_independent",
+        "n_tasks": 30,
+        "treatment_mean": 169.96,
+        "baseline_mean": 522.5133333333333,
+        "mean_diff": -352.55333333333334,
+        "ci_low": -468.0533333333333,
+        "ci_high": -268.05999999999995,
+        "alpha": 0.016666666666666666,
+        "significant": true
+      },
+      {
+        "metric": "total_tokens",
+        "treatment": "G3_ohcobid_full",
+        "baseline": "G2_debate",
+        "n_tasks": 30,
+        "treatment_mean": 169.96,
+        "baseline_mean": 1413.44,
+        "mean_diff": -1243.48,
+        "ci_low": -1623.9866666666665,
+        "ci_high": -936.1466666666668,
+        "alpha": 0.016666666666666666,
+        "significant": true
+      }
+    ]
+  },
+  "source": {
+    "path": "results/real_5seeds_explore.json",
+    "sha256": "be5c2d9733f85331be273d0b2016f824c11ad26f418f89d18217ee623ac3e6b9"
+  },
+  "claim_boundary": "openEuler Embedded 22.03-LTS-SP4 + DSoftBus 兼容栈 + QEMU + LD_PRELOAD shim；不是 OpenHarmony 真机"
+}
