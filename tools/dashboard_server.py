@@ -204,6 +204,12 @@ PAGE = r"""<!DOCTYPE html>
   section.wide { grid-column:1/-1; }
   h2 { margin:0 0 12px; font-size:15px; color:var(--acc);
        text-transform:uppercase; letter-spacing:1px; }
+  .hero { border:1px solid var(--line); border-radius:10px; padding:14px 16px;
+          background:#0e1730; margin-bottom:14px; }
+  .hero-title { font-size:20px; font-weight:700; letter-spacing:.4px; }
+  .hero-sub { color:var(--dim); font-size:12px; margin-top:3px; }
+  .hero-client { margin-top:10px; font-size:15px; }
+  .hero-client b { color:var(--ok); font-weight:600; }
   .kv { display:grid; grid-template-columns:auto 1fr; gap:6px 14px; font-size:14px; }
   .kv b { color:var(--dim); font-weight:500; }
   .topo { font-family:ui-monospace,Consolas,monospace; font-size:13px; line-height:1.75;
@@ -245,12 +251,18 @@ PAGE = r"""<!DOCTYPE html>
 <main>
   <section id="sec-ident">
     <h2>① 终端身份</h2>
+    <div class="hero">
+      <div class="hero-title">OH-CoBid-Lite</div>
+      <div class="hero-sub">OpenHarmony Distributed Multi-Agent Negotiation System</div>
+      <div class="hero-client">访问终端：<b id="client-kind">检测中…</b>
+        <span class="tag" id="client-tag">—</span></div>
+    </div>
     <div class="kv">
-      <b>HarmonyOS Terminal</b><span>Huawei MatePad 11（DBY-W09）</span>
-      <b>Role</b><span>Human Interaction Terminal（人机交互终端）</span>
-      <b>访问终端</b><span id="client">检测中…</span>
-      <b>Connection</b><span>Dashboard Access（仅指本页访问）</span>
-      <b>场景</b><span>OpenHarmony 分布式设备协同</span>
+      <b>Reference Device</b><span>Huawei MatePad 11（DBY-W09）· HarmonyOS</span>
+      <b>Role</b><span>User Interaction Terminal（用户交互终端）</span>
+      <b>Backend</b><span>OpenHarmony-compatible DSoftBus Environment</span>
+      <b>Experiment</b><span>Phase2-A Artifact Replay</span>
+      <b>Connection</b><span>Dashboard Access（仅指本页访问；不代表 DSoftBus 已连接该设备）</span>
     </div>
     <div class="note" id="scope-note"></div>
   </section>
@@ -303,7 +315,8 @@ function esc(v) {
 
 function loadWhoami() {
   send("/api/whoami", function (d) {
-    el("client").textContent = d.client_kind + "（" + d.client_hint + "）";
+    el("client-kind").textContent = d.client_kind;
+    el("client-tag").textContent = (d.client_hint || "").slice(0, 46);
     el("scope-note").innerHTML =
       "口径边界：本控制台<b>不参与协商计算</b>，仅可视化回放已落盘的实验产物；" +
       "运行环境为 openEuler Embedded + DSoftBus 兼容栈 + QEMU，<b>不是 OpenHarmony 真机</b>。";

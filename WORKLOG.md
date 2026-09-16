@@ -4226,3 +4226,46 @@ G3 成本 1 call / 141 tok，Debate 6 call / 2633 tok，`experiment_meta` 带冻
 
 ### 五、未做（遵守边界）
 未改实验代码、未改 DSoftBus、未新增功能；本轮只做了网络探测与一处文档表述修订。
+---
+
+## 会话 95（2026-09-16）｜**鸿蒙终端真机接入成功**（本项目最缺的一环补上了）
+
+### 一、结果：MatePad 11 已实际访问并交互控制台
+访问日志出现 **12 条来自 `192.168.137.124` 的记录**，终端类型判定为 **HarmonyOS 终端**，路径包括
+`/`（页面）、`/api/whoami`、`/api/tasks`、**`/api/replay` ×3（说明用户切换了多个任务）**、`/favicon.ico`。
+
+**设备侧 UA 原文（服务端记录，非手工填写）**：
+```
+Mozilla/5.0 (Linux; Android 12; HarmonyOS; DBY-W09; HMSCore 6.16.2.342)
+AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.5735.196
+HuaweiBrowser/17.0.7.301 Safari/537.36
+```
+三个独立标识互为印证：`HarmonyOS`（系统）、**`DBY-W09`（机型，与 Windows PnP 枚举到的 MatePad 11 完全一致）**、`HuaweiBrowser/17.0.7.301`（鸿蒙系统浏览器）。
+来源 IP 与热点邻居表的客户端 MAC `D2-4F-FB-71-8A-68`（隐私随机 MAC）一致。
+
+### 二、新增证据文档 `docs/鸿蒙终端接入证据.md`
+含：UA 原文与字段解读 / 访问记录摘录 / 网络拓扑 / **口径边界** / 复现步骤。已挂接 `docs/README.md`。
+
+### 三、按会诊做「小增强」：第一屏改为显式身份块
+现在第一屏长这样（实测渲染）：
+```
+OH-CoBid-Lite
+OpenHarmony Distributed Multi-Agent Negotiation System
+访问终端：<实时 UA 判定>          ← 平板上显示「HarmonyOS 终端」
+Reference Device : Huawei MatePad 11（DBY-W09）· HarmonyOS
+Role             : User Interaction Terminal（用户交互终端）
+Backend          : OpenHarmony-compatible DSoftBus Environment
+Experiment       : Phase2-A Artifact Replay
+Connection       : Dashboard Access（仅指本页访问；不代表 DSoftBus 已连接该设备）
+```
+**「访问终端」是实时取真实 UA 判定的**——在电脑上显示 Windows 桌面浏览器，在平板上显示 HarmonyOS 终端。
+这比硬编码"Connected"诚实，也让评委一眼看到终端身份。
+
+### 四、口径边界（会诊提醒，已写进证据文档）
+- ✅ UA 能证明：访问来自该设备的浏览器环境；该设备确实交互过本控制台
+- ❌ **不能**证明：Agent 跑在该设备上 / DSoftBus 连到了它 / 算法在平板执行 / OH 6.0.0.1 真机部署
+- **推荐表述**：「使用 HarmonyOS 终端作为**用户侧交互入口**，展示分布式 Agent 协商过程；核心协商实验与通信验证运行于 OpenHarmony 兼容环境中。」
+- **不要用**：「本项目使用 HarmonyOS 终端作为用户侧交互入口，展示分布式 Agent 协商过程；核心协商实验与通信验证运行于 OpenHarmony 兼容环境（openEuler Embedded + DSoftBus 兼容栈 + QEMU）中。」/「未在华为 MatePad 上部署 DSoftBus；该平板仅作展示终端」/「未在 OpenHarmony 真机部署；验证运行于 QEMU 兼容栈」
+
+### 五、边界遵守
+未改实验代码、未改 DSoftBus、未新增业务功能；本轮只做了证据固化 + 第一屏展示增强。

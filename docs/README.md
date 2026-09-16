@@ -50,6 +50,7 @@
 | 文档 | 内容 |
 |---|---|
 | [`openharmony关联证据.md`](openharmony关联证据.md) | **面向 OpenHarmony 的关联证据**：用了什么 / 设计未实现什么 / 不得怎么说 / 答辩问答预案 |
+| [`鸿蒙终端接入证据.md`](鸿蒙终端接入证据.md) | **真机接入证据**：MatePad 11 的 UA 原文、访问日志、网络拓扑、口径边界 |
 | [`通信底座冻结-v1.0.md`](通信底座冻结-v1.0.md) | **主入口**：冻结范围 7 项 / 六项预登记判据 / 实测数字链 / 四层根因分类 / 遗留项 / 引用规则 |
 | [`handoff_to_dsh.md`](handoff_to_dsh.md) | OpenHarmony 侧交接说明（设备侧适配与桥的来龙去脉） |
 | [`retrospective-l3.md`](retrospective-l3.md) | L3 复盘（第 48–50 次会话）：双节点 DSoftBus 第一次打通的完整过程 |
