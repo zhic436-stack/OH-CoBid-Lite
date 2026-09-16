@@ -31,6 +31,19 @@ from ohcobid.tasks import build_dataset, load_dataset  # noqa: E402
 DEFAULT_TASKS = REPO_ROOT / "datasets" / "tasks_v1.json"
 DEMO_METHODS = ("G3_ohcobid_full", "G2_debate")
 
+#: 本次演示用的传输后端。**算法实验固定 loopback**（排除通信波动，只测协商机制本身）；
+#: 跨设备后端是 DSoftBus 兼容栈，另由通信验证单独主张。
+TRANSPORT_NOTE = (
+    "loopback（同进程环回）—— 算法实验固定此口径；"
+    "跨设备后端为 DSoftBus 兼容栈（另见 tag bridge-channel-v1.0-verified）"
+)
+
+#: 口径边界：先说清楚，避免被当成"跨设备演示"或"OH 真机演示"。
+SCOPE_NOTE = (
+    "运行环境 openEuler Embedded 22.03-LTS-SP4 + DSoftBus 3.1 兼容栈 + QEMU，"
+    "不是 OpenHarmony 真机；本演示不主张跨设备"
+)
+
 LINE = "-" * 68
 
 
@@ -76,12 +89,17 @@ def main(argv: list[str] | None = None) -> int:
         agents = build_mock_agents(tasks)
         mode = "离线 mock"
 
-    rule("[2/4] 三个 Agent 的画像（这是「不信任单一 agent」的出发点）")
+    rule("[2/4] Agent 与设备的绑定（每个 Agent 归属一台设备，不是同进程里的线程）")
+    print("  " + "设备".ljust(16) + "Agent".ljust(10) + "能力值".ljust(10) + "冷启动")
+    print("  " + "-" * 50)
     for agent in agents:
-        profile = agent.profile
-        print("  " + agent.agent_id.ljust(8)
-              + " device=" + str(agent.device_id).ljust(12)
-              + " 冷启动=" + str(profile.is_cold_start))
+        print("  " + str(agent.device_id).ljust(16)
+              + str(agent.agent_id).ljust(10)
+              + ("%.2f" % agent.capability).ljust(10)
+              + str(agent.profile.is_cold_start))
+    print()
+    print("  Transport 传输后端 = " + TRANSPORT_NOTE)
+    print("  口径边界 = " + SCOPE_NOTE)
 
     if args.warmup_epochs > 0:
         from ohcobid.experiments.runner import warmup_calibration
@@ -133,6 +151,11 @@ def main(argv: list[str] | None = None) -> int:
               + "（差 " + str(g3.total_tokens - debate.total_tokens) + "）")
         print("  协商消息：G3 " + str(g3.messages_sent) + " vs Debate " + str(debate.messages_sent)
               + "  <- OH-CoBid 优化的是昂贵的大模型调用，不是消息条数")
+    print()
+    print("  为什么这属于 OpenHarmony 系统创新赛道：")
+    print("    OpenHarmony 提供分布式设备基础设施 → 多设备上的 Agent 形成协作网络")
+    print("    → 本项目研究这种环境下如何降低 Agent 协商成本（LLM 调用与 token）")
+    print("    即：DSoftBus 是基础设施，创新在 Agent 协商机制本身。")
     print()
     print("  运行模式：" + mode + "。演示数字不得当作实验结论；")
     print("  实验结论见 docs/phase2A-report.md 与 results/statistics_report.json。")
