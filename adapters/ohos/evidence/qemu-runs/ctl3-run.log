@@ -1,0 +1,6 @@
+﻿START 2026-09-16T09:36:38.8191543+08:00
+qemu=2
+STAGE control (marker fixed)
+PROBE => echo ===PROBE===; head -3 /tmp/p.log | ===PROBE=== | head: cannot open '/tmp/p.log' for reading: No such file or directory
+BRIDGE => echo ===BRIDGE===; head -4 /tmp/b.log | ===BRIDGE=== | head: cannot open '/tmp/b.log' for reading: No such file or directory
+STAGE done

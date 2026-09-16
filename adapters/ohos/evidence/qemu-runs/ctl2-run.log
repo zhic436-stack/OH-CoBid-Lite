@@ -1,0 +1,9 @@
+﻿START 2026-09-16T09:35:55.0843994+08:00
+qemu-at-start=2
+deploy softbus_probe: Match          : True
+deploy softbus_bridge: Match          : True
+deploy fixbind.so: Match          : True
+STAGE control
+PROBE => 
+BRIDGE => /root/softbus_bridge 9527 15 > /tmp/b.log 2>&1 & | [32mqemu-aarch64 ~[m # [K/root/softbus_bridge 9527 15 > /tmp/b.log 2>&1 & | [32mqemu-aarch64 ~[m # [Ksleep 4; echo ===BRIDGE===; head -4 /tmp/b.log; killall -9 softbbus_bridge
+STAGE done

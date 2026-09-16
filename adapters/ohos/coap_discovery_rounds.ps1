@@ -45,19 +45,14 @@ function Send-Node {
     param([int]$Port, [string[]]$Command, [int]$DelayMs = 1500, [int]$ReadSec = 30, [switch]$NoMarker)
     $arguments = @{ Port = $Port; Command = $Command; CommandDelayMs = $DelayMs; ReadTimeoutSec = $ReadSec }
     if ($NoMarker) { $arguments.NoCompletionMarker = $true }
-    # A serial connection can be dropped by the guest mid-run ("An existing
-    # connection was forcibly closed"), which used to abort a whole arm and
-    # produce data that looks like a result but is a harness failure.
-    for ($attempt = 1; $attempt -le 3; $attempt++) {
-        try {
-            return (& $serial @arguments | Out-String)
-        } catch {
-            Write-Host "  (serial $Port attempt $attempt failed: $($_.Exception.Message))" -ForegroundColor DarkYellow
-            Start-Sleep -Seconds 4
-        }
+    # Retry now lives inside send_qemu_serial.ps1 (all callers benefit); this wrapper
+    # only has to survive the final failure so one dead round cannot abort an arm.
+    try {
+        return (& $serial @arguments -QuietRetries | Out-String)
+    } catch {
+        Write-Warning "serial $Port failed after retries: $($_.Exception.Message)"
+        return ''
     }
-    Write-Warning "serial $Port unresponsive after 3 attempts; round data will be empty."
-    return ''
 }
 
 function Get-Metrics {

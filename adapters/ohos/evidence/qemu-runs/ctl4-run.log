@@ -1,0 +1,13 @@
+﻿START 2026-09-16T09:39:06.3570725+08:00
+fresh pair started
+prov12346 SN_OK=True SOFTBUS_STARTED=True
+prov12347 SN_OK=True SOFTBUS_STARTED=True
+deploy softbus_probe: Match          : True
+deploy softbus_bridge: Match          : True
+deploy fixbind.so: Match          : True
+STAGE single softbus restart with shim
+STAGE probe
+PROBE => [32mqemu-aarch64 ~[m # [Ksleep 12; grep -E "SESSION_SERVER|PUBLISH_REQUEST|DISCOVERY_REQUUEST" /tmp/p.log; killall -9 softbus_probe; echo ===P_END=== | SESSION_SERVER result=0 | PUBLISH_REQUEST result=0 | DISCOVERY_REQUEST result=0
+STAGE bridge
+BRIDGE => [32mqemu-aarch64 ~[m # [Ksleep 12; grep -E "SESSION_SERVER|PUBLISH_REQUEST|DISCOVERY_REQUUEST|BRIDGE_LISTEN" /tmp/b.log; killall -9 softbus_bridge; echo ===B_END=== | SESSION_SERVER result=0 | PUBLISH_REQUEST result=0 | DISCOVERY_REQUEST result=0 | BRIDGE_LISTEN port=9527 seconds=20
+STAGE done

@@ -694,3 +694,58 @@ SESSION_SERVER result=-998      <- -998 = SOFTBUS_INVALID_PARAM
 
 > host→guest TCP 通路已建立并验证；设备侧桥已写出并部署，但它的 `CreateSessionServer` 返回 -998，
 > 因此 **Python `discover()` 还没有拿到过真实设备列表**。这一步没完成之前，不要写"Python 侧已接入 DSoftBus"。
+
+## 十六、装置债清偿 + 自我纠正：-998 是脏环境，不是代码缺陷（2026-09-16）
+
+### 1. 串口重试下沉（第 5 次会话两次实验都死在这里）
+
+`send_qemu_serial.ps1` 现在自带 3 次重试（`-Attempts` / `-RetryDelaySec` / `-QuietRetries`），
+所有调用点一起受益；`coap_discovery_rounds.ps1` 里的重复重试已删除（避免双层放大等待）。
+
+### 2. 找到并修掉一个长期在偷走证据的 bug
+
+完成标记原来是 `echo OHCOBID_CMD_DONE`，而**终端会把这条命令本身回显出来**——
+读取循环一看到回显就以为"命令执行完了"，于是真正的输出根本没被读回来：
+现象就是日志忽空忽有、`head` 结果丢失。改为
+
+```bash
+printf 'OHCOBID_%s\n' CMD_DONE      # 回显里不含标记字面量，只有真正输出才是标记
+```
+
+修完之后同类抓取立刻正常，**此前多轮里"拷不到输出"的怪象有了统一解释**。
+
+### 3. 自我纠正：上一轮的 -998 不是代码缺陷
+
+干净启动下做同机对照（探针与桥各跑一次，同一台客户机、同一启动）：
+
+```text
+PROBE  => SESSION_SERVER result=0 | PUBLISH_REQUEST result=0 | DISCOVERY_REQUEST result=0
+BRIDGE => SESSION_SERVER result=0 | PUBLISH_REQUEST result=0 | DISCOVERY_REQUEST result=0 | BRIDGE_LISTEN port=9527
+```
+
+**桥与探针三个 DSoftBus 调用的返回值完全一致。** 所以第十五节把 -998 归因于"包名差异"是错的：
+真正原因是**脏环境**。
+
+### 4. 脏环境是怎么造出来的（新的装置规则）
+
+反复用 `killall -9 <客户端>` 时，DSoftBus **服务端的会话注册会留成悬空状态**，
+之后新客户端的 `CreateSessionServer` 会**直接挂住不返回**（不是报错）。
+本轮复现过两次：同一次启动里，先 `-9` 杀掉上一个客户端，下一个客户端就再也出不来任何输出。
+
+**规则**：
+
+* 客户端（`softbus_probe` / `softbus_bridge`）本身会在存活期结束时自己清理
+  （`StopDiscovery` → `UnPublishService` → `RemoveSessionServer`），**应让它自然退出，不要 `-9`**。
+* 必须在客户端存活期内中止时，配套重启 `softbus_server_main`，否则后续实验全废。
+
+### 5. Python 侧还没拿到设备（待办）
+
+`TcpGatewayClient` 能连上宿主转发端口并完成一次调用（返回空列表而不是异常），但仍是 `n=0`。
+已知两个坑：
+
+* QEMU 的 `hostfwd` **先接受宿主机连接**，客户机没在监听时宿主机侧也显示"连接成功"——
+  所以"CONNECTED"不能当作客户机在监听的证据（`nc` 那次也是这个陷阱）。
+* 桥要等 `PublishService` + `StartDiscovery` 之后才 `listen`；这期间宿主机连进来只会白连。
+
+**下一轮**：桥起来后先在客户机内确认 `netstat -lnt | grep 9527` 有监听，再跑 Python；
+并在 Python 之前等待 `BRIDGE_LISTEN` 出现在日志里（而不是拍脑袋 sleep）。

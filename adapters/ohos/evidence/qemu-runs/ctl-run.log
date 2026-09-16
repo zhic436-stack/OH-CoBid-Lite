@@ -1,0 +1,11 @@
+﻿START 2026-09-16T09:34:11.9092614+08:00
+pair-pids 2
+prov12346 LOGIN_OK=True ROOT_OK=True IP_OK=True SN_OK=True
+prov12347 LOGIN_OK=True ROOT_OK=True IP_OK=True SN_OK=True
+DEPLOY-FAIL softbus_probe
+DEPLOY-FAIL softbus_bridge
+DEPLOY-FAIL fixbind.so
+STAGE control: probe then bridge on the SAME node
+probe: 
+bridge: /root/softbus_bridge 9527 15 > /tmp/b.log 2>&1 & | -bash: /root/softbus_probe: No such file or directory | [32mqemu-aarch64 ~[m # [K/root/softbus_bridge 9527 15 > /tmp/b.log 2>&1 & | [32mqemu-aarch64 ~[m # [Ksleep 4; echo ===BRIDGE===; head -4 /tmp/b.log; killall -9 softbbus_bridge
+STAGE done
