@@ -1,0 +1,75 @@
+{
+  "task_id": "planning_002",
+  "method": "G2_debate",
+  "seed": 0,
+  "input": {
+    "task_id": "planning_002",
+    "category": "planning",
+    "prompt": "有 5 个任务：T5、T4、T2、T3、T1。依赖关系：T5 必须在 T1 之前；T4 必须在 T1 之前；T3 必须在 T1 之前。请给出一个满足全部依赖的执行顺序，输出 JSON 数组，元素为任务名。"
+  },
+  "expected": [
+    "T5",
+    "T4",
+    "T2",
+    "T3",
+    "T1"
+  ],
+  "result": {
+    "method": "G2_debate",
+    "task_id": "planning_002",
+    "answer_text": "```json\n[\"T5\", \"T4\", \"T3\", \"T2\", \"T1\"]\n```",
+    "selected_agent": null,
+    "decision": null,
+    "statuses": {},
+    "trace": [
+      "agent_A 初始作答",
+      "agent_B 初始作答",
+      "agent_C 初始作答",
+      "第 1 轮讨论完成",
+      "最终汇总：多数投票（3 种不同答案）"
+    ],
+    "error": null
+  },
+  "messages": [
+    "agent_A 初始作答",
+    "agent_B 初始作答",
+    "agent_C 初始作答",
+    "第 1 轮讨论完成",
+    "最终汇总：多数投票（3 种不同答案）"
+  ],
+  "metrics": {
+    "method": "G2_debate",
+    "task_id": "planning_002",
+    "category": "planning",
+    "seed": 0,
+    "correct": true,
+    "error_kind": null,
+    "quality_reason": null,
+    "error_detected": null,
+    "messages_sent": 3,
+    "messages_received": 6,
+    "bytes_sent": 1001,
+    "bytes_received": 2140,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": 0.028433336410671473,
+    "llm_calls": 6,
+    "input_tokens": 1147,
+    "output_tokens": 298,
+    "duration_ms": 6237.38730000332,
+    "selected_agent": null,
+    "decision": null,
+    "objection_count": 0,
+    "total_tokens": 1445,
+    "actual_llm_calls": 6,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "4a92b08",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

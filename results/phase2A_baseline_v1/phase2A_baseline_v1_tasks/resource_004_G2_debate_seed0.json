@@ -1,0 +1,69 @@
+{
+  "task_id": "resource_004",
+  "method": "G2_debate",
+  "seed": 0,
+  "input": {
+    "task_id": "resource_004",
+    "category": "resource",
+    "prompt": "总容量为 3。可选物品：A（占用 2，价值 6）；B（占用 1，价值 10）；C（占用 2，价值 6）；D（占用 1，价值 1）。请选出一组物品，使得总价值最大且总占用不超过容量。输出一个 JSON 数组，元素为被选中物品的名称。"
+  },
+  "expected": 16,
+  "result": {
+    "method": "G2_debate",
+    "task_id": "resource_004",
+    "answer_text": "先核对容量与价值：\n\n- A：占用 2，价值 6\n- B：占用 1，价值 10\n- C：占用 2，价值 6\n- D：占用 1，价值 1\n- 总容量：3\n\n可行组合中：\n\n- B + C：占用 1 + 2 = 3，价值 10 + 6 = 16\n- A + B：占用 2 + 1 = 3，价值 6 + 10 = 16\n- A + D：占用 2 + 1 = 3，价值 6 + 1 = 7\n- C + D：占用 2 + 1 = 3，价值 6 + 1 = 7\n- B + D：占用 1 + 1 = 2，价值 10 + 1 = 11\n\n最大价值为 16，可由 `[\"B\",\"C\"]` 或 `[\"A\",\"B\"]` 达到。  \n参考其他 Agent 的答案，选择 `[\"B\",\"C\"]` 也满足最优。\n\n最终答案：\n\n```json\n[\"B\", \"C\"]\n```",
+    "selected_agent": null,
+    "decision": null,
+    "statuses": {},
+    "trace": [
+      "agent_A 初始作答",
+      "agent_B 初始作答",
+      "agent_C 初始作答",
+      "第 1 轮讨论完成",
+      "最终汇总：多数投票（3 种不同答案）"
+    ],
+    "error": null
+  },
+  "messages": [
+    "agent_A 初始作答",
+    "agent_B 初始作答",
+    "agent_C 初始作答",
+    "第 1 轮讨论完成",
+    "最终汇总：多数投票（3 种不同答案）"
+  ],
+  "metrics": {
+    "method": "G2_debate",
+    "task_id": "resource_004",
+    "category": "resource",
+    "seed": 0,
+    "correct": false,
+    "error_kind": "F1_schema",
+    "quality_reason": "无法从答案中解析出 JSON",
+    "error_detected": false,
+    "messages_sent": 3,
+    "messages_received": 6,
+    "bytes_sent": 1105,
+    "bytes_received": 2348,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": 0.051133324935411416,
+    "llm_calls": 6,
+    "input_tokens": 1293,
+    "output_tokens": 1301,
+    "duration_ms": 10781.989900016924,
+    "selected_agent": null,
+    "decision": null,
+    "objection_count": 0,
+    "total_tokens": 2594,
+    "actual_llm_calls": 6,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "4a92b08",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

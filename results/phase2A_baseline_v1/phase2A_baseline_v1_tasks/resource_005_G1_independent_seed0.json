@@ -1,0 +1,67 @@
+{
+  "task_id": "resource_005",
+  "method": "G1_independent",
+  "seed": 0,
+  "input": {
+    "task_id": "resource_005",
+    "category": "resource",
+    "prompt": "总容量为 7。可选物品：A（占用 5，价值 3）；B（占用 3，价值 6）；C（占用 2，价值 9）；D（占用 4，价值 1）。请选出一组物品，使得总价值最大且总占用不超过容量。输出一个 JSON 数组，元素为被选中物品的名称。"
+  },
+  "expected": 15,
+  "result": {
+    "method": "G1_independent",
+    "task_id": "resource_005",
+    "answer_text": "好的，我们先一步步核对一下这个背包问题。  \n\n容量是 7，物品信息如下：  \n\n- A：占用 5，价值 3  \n- B：占用 3，价值 6  \n- C：占用 2，价值 9  \n- D：占用 4，价值 1  \n\n我们要在总占用 ≤ 7 的前提下，让总价值最大。  \n\n---\n\n**第一步：看单个物品的价值密度（价值/占用）**  \n- A：3/5 = 0.6  \n- B：6/3 = 2  \n- C：9/2 = 4.5  \n- D：1/4 = 0.25  \n\nC 的性价比最高，B 其次。  \n\n---\n\n**第二步：尝试组合**  \n\n1. 只选 C：占用 2，价值 9，剩余容量 5。还可以加别的吗？  \n   - 加 A：2+5=7，价值 9+3=12  \n   - 加 B：2+3=5，价值 9+6=15，剩余容量 2，不能再加别的（D 要 4，A 要 5）。  \n   - 加 D：2+4=6，价值 9+1=10，剩 1，加不了别的。  \n\n   目前最佳是 C+B = 15。  \n\n2. 不选 C，试试 B+A：3+5=8 超容量，不行。  \n   B+D：3+4=7，价值 6+1=7。  \n   A+D：5+4=9 超容量。  \n\n3. 只选 B+C 已经 15，检查有没有可能更高：  \n   - 三个物品组合：  \n     - A+B=8 超了，不行。  \n     - A+C=7，价值 12（刚才算过）。  \n     - B+C=5，价值 15（已找到）。  \n     - B+D=7，价值 7。  \n     - C+D=6，价值 10。  \n     - A+D 超容量。  \n   - 四个物品更不可能，最小总占用是 2+3+4+5=14 > 7。  \n\n所以最高价值是 15，组合是 B 和 C。  \n\n---\n\n**第三步：确认没有其他组合价值超过 15**  \n唯一可能超过 15 的是包含 C 和 B 再加一个物品，但 C+B 已占用 5，只剩 2，没有占用 ≤2 的物品了（A=5，D=4），所以不行。  \n如果不选 C，最大是 B+A 不行，B+D=7，A+D 不行，单 B=6，单 A=3，单 D=1，都小于 15。  \n\n结论正确。  \n\n---\n\n最终答案如下：  \n\n```json\n[\"B\", \"C\"]\n```",
+    "selected_agent": null,
+    "decision": null,
+    "statuses": {},
+    "trace": [
+      "agent_A（设备 device_agent_A）独立作答",
+      "agent_B（设备 device_agent_B）独立作答",
+      "agent_C（设备 device_agent_C）独立作答",
+      "汇总规则：多数投票，共 3 种不同答案"
+    ],
+    "error": null
+  },
+  "messages": [
+    "agent_A（设备 device_agent_A）独立作答",
+    "agent_B（设备 device_agent_B）独立作答",
+    "agent_C（设备 device_agent_C）独立作答",
+    "汇总规则：多数投票，共 3 种不同答案"
+  ],
+  "metrics": {
+    "method": "G1_independent",
+    "task_id": "resource_005",
+    "category": "resource",
+    "seed": 0,
+    "correct": true,
+    "error_kind": null,
+    "quality_reason": null,
+    "error_detected": null,
+    "messages_sent": 0,
+    "messages_received": 0,
+    "bytes_sent": 0,
+    "bytes_received": 0,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": null,
+    "llm_calls": 3,
+    "input_tokens": 405,
+    "output_tokens": 1050,
+    "duration_ms": 6918.052799999714,
+    "selected_agent": null,
+    "decision": null,
+    "objection_count": 0,
+    "total_tokens": 1455,
+    "actual_llm_calls": 3,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "4a92b08",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

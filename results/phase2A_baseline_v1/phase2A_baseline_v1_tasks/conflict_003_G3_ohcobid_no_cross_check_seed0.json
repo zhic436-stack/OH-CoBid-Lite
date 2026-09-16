@@ -1,0 +1,80 @@
+{
+  "task_id": "conflict_003",
+  "method": "G3_ohcobid_no_cross_check",
+  "seed": 0,
+  "input": {
+    "task_id": "conflict_003",
+    "category": "conflict",
+    "prompt": "下面 4 条规则中，有两条互相冲突。请找出它们，输出一个 JSON 数组，元素为规则编号。规则：1) 收到高优先级通知时响铃提醒；2) 连接 Wi-Fi 时允许后台同步；3) 电池电量低于 20% 时进入省电模式；4) 电池电量低于 20% 时保持性能模式"
+  },
+  "expected": [
+    3,
+    4
+  ],
+  "result": {
+    "method": "G3_ohcobid_no_cross_check",
+    "task_id": "conflict_003",
+    "answer_text": "[\"3\", \"4\"]",
+    "selected_agent": "agent_A",
+    "decision": "lock",
+    "statuses": {},
+    "trace": [
+      "Bid agent_A = 0.9565",
+      "Bid agent_B = 0.5225",
+      "Bid agent_C = 0.7355",
+      "Score agent_A = 1.5969",
+      "Score agent_B = 0.7722",
+      "Score agent_C = 1.1608",
+      "Allocation -> agent_A",
+      "消融：跳过 Cross-check",
+      "Lock -> lock"
+    ],
+    "error": null
+  },
+  "messages": [
+    "Bid agent_A = 0.9565",
+    "Bid agent_B = 0.5225",
+    "Bid agent_C = 0.7355",
+    "Score agent_A = 1.5969",
+    "Score agent_B = 0.7722",
+    "Score agent_C = 1.1608",
+    "Allocation -> agent_A",
+    "消融：跳过 Cross-check",
+    "Lock -> lock"
+  ],
+  "metrics": {
+    "method": "G3_ohcobid_no_cross_check",
+    "task_id": "conflict_003",
+    "category": "conflict",
+    "seed": 0,
+    "correct": true,
+    "error_kind": null,
+    "quality_reason": null,
+    "error_detected": null,
+    "messages_sent": 3,
+    "messages_received": 6,
+    "bytes_sent": 666,
+    "bytes_received": 1470,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": 0.02443333505652845,
+    "llm_calls": 1,
+    "input_tokens": 141,
+    "output_tokens": 6,
+    "duration_ms": 674.8183999734465,
+    "selected_agent": "agent_A",
+    "decision": "lock",
+    "objection_count": 0,
+    "total_tokens": 147,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "4a92b08",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

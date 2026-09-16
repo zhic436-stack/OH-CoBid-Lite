@@ -1,0 +1,82 @@
+{
+  "task_id": "resource_005",
+  "method": "G3_ohcobid_full",
+  "seed": 0,
+  "input": {
+    "task_id": "resource_005",
+    "category": "resource",
+    "prompt": "总容量为 7。可选物品：A（占用 5，价值 3）；B（占用 3，价值 6）；C（占用 2，价值 9）；D（占用 4，价值 1）。请选出一组物品，使得总价值最大且总占用不超过容量。输出一个 JSON 数组，元素为被选中物品的名称。"
+  },
+  "expected": 15,
+  "result": {
+    "method": "G3_ohcobid_full",
+    "task_id": "resource_005",
+    "answer_text": "```json\n[\"B\", \"C\"]\n```",
+    "selected_agent": "agent_A",
+    "decision": "lock",
+    "statuses": {
+      "agent_B": "pass",
+      "agent_C": "pass"
+    },
+    "trace": [
+      "Bid agent_A = 0.9573",
+      "Bid agent_B = 0.6624",
+      "Bid agent_C = 0.7230",
+      "Score agent_A = 1.5819",
+      "Score agent_B = 1.0214",
+      "Score agent_C = 1.0967",
+      "Allocation -> agent_A",
+      "Cross-check agent_B -> pass",
+      "Cross-check agent_C -> pass",
+      "Lock -> lock"
+    ],
+    "error": null
+  },
+  "messages": [
+    "Bid agent_A = 0.9573",
+    "Bid agent_B = 0.6624",
+    "Bid agent_C = 0.7230",
+    "Score agent_A = 1.5819",
+    "Score agent_B = 1.0214",
+    "Score agent_C = 1.0967",
+    "Allocation -> agent_A",
+    "Cross-check agent_B -> pass",
+    "Cross-check agent_C -> pass",
+    "Lock -> lock"
+  ],
+  "metrics": {
+    "method": "G3_ohcobid_full",
+    "task_id": "resource_005",
+    "category": "resource",
+    "seed": 0,
+    "correct": true,
+    "error_kind": null,
+    "quality_reason": null,
+    "error_detected": null,
+    "messages_sent": 4,
+    "messages_received": 8,
+    "bytes_sent": 853,
+    "bytes_received": 1890,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": 0.03272500180173665,
+    "llm_calls": 1,
+    "input_tokens": 135,
+    "output_tokens": 10,
+    "duration_ms": 1063.8882000057492,
+    "selected_agent": "agent_A",
+    "decision": "lock",
+    "objection_count": 0,
+    "total_tokens": 145,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "4a92b08",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "artifact": "phase2A_baseline_v1",
+  "experiment_name": "phase2A_baseline_v1",
+  "registration": "docs/phase2A-registration.md",
+  "frozen_config": "src/ohcobid/experiments/configs/frozen_phase2A_v1.json",
+  "run_command": "python -m ohcobid.experiments --name phase2A_baseline_v1 --real --frozen src/ohcobid/experiments/configs/frozen_phase2A_v1.json --seeds 0 --output-dir results/phase2A_baseline_v1 --trace-dir logs/phase2A_baseline_v1 --transport loopback",
+  "experiment_meta": {
+    "git_commit": "4a92b08",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  },
+  "network": {
+    "latency_seconds": 0.0,
+    "drop_probability": 0.0,
+    "transport": "loopback"
+  },
+  "task_count": 30,
+  "seeds": [
+    0
+  ],
+  "methods": [
+    "G0_single",
+    "G1_independent",
+    "G2_debate",
+    "G3_ohcobid_full",
+    "G3_ohcobid_no_cross_check",
+    "G3_ohcobid_no_calibration"
+  ],
+  "runs": 180,
+  "model": "deepseek-chat",
+  "artifact_layout": {
+    "raw_result": "phase2A_baseline_v1.json  (运行器原始产出，含 metrics[] 与 summary)",
+    "task_records_dir": "phase2A_baseline_v1_tasks/  (180 个逐运行记录，运行器原始产出)",
+    "summary_view": "summary.json  (派生视图：summary 段)",
+    "metadata_view": "metadata.json  (派生视图：版本绑定与运行参数)",
+    "note": "派生视图由原始产出生成，原始文件不改名、不改内容，以保持 as-produced 属性。"
+  },
+  "generated_at": "2026-09-16 20:49:08"
+}
