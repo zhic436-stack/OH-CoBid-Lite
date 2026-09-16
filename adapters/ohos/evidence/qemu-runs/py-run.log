@@ -1,0 +1,12 @@
+﻿START 2026-09-16T09:43:34.5154858+08:00
+pair started
+deploy softbus_probe: Match          : True
+deploy softbus_bridge: Match          : True
+deploy fixbind.so: Match          : True
+STAGE softbus with shim on both
+STAGE start bridge (fresh boot, no client churn)
+LISTENER-NOT-READY
+bridge-start: grep -E "SESSION_SERVER|PUBLISH_REQUEST|DISCOVERY_REQUEST|BRIDGEE_LISTEN|DEVICE_FOUND" /tmp/b.log
+STAGE python
+bridge-after: grep -E "BRIDGE_CLIENT|BRIDGE_DISCOVER|DEVICE_FOUND" /tmp/b.log  | head -6
+STAGE done

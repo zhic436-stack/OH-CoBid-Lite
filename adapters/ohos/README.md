@@ -138,6 +138,7 @@ Python 侧统一走**字节通道**，正是为了不为大小分叉。
 | **QEMU L3 device trust** | ✅ 已通过——hichain P2P 群组加入双端 `result=0`，互认对端 UDID |
 | **QEMU L3 定向链路** | ✅ 已通过——`JoinLNN result=0`、双端 `SESSION_OPENED result=0`、`OHCOBID_L3_PROBE` 完整到达 |
 | **QEMU L3 CoAP 发现** | ✅ 已通过——双端 `DEVICE_FOUND` 互认对端 UDID；**依赖 `fixbind.so` 垫片**（`-NoShim` 可复现失败） |
+| **Python ↔ 设备桥（宿主侧 TCP）** | ❌ **未打通**——`-netdev user` 的 hostfwd 在这套配置下不可用（客户机与 slirp 网关连 ARP 都不通）。设备侧桥本身正常（`BRIDGE_LISTEN` + 客户机内 `netstat` 可见），Python 客户端也正常，缺的只是这一段链路；见 `evidence/L3-REPORT.md` 第十七节 |
 | **L3 证据报告** | `evidence/L3-REPORT.md`，机器可读 `evidence/qemu-runs/l3-report.json` |
 
 > **诚实声明**：`DSoftBusGateway.ets` 目前是**依据官方 API 文档写出的骨架**，

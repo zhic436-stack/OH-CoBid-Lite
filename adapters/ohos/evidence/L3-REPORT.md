@@ -749,3 +749,49 @@ BRIDGE => SESSION_SERVER result=0 | PUBLISH_REQUEST result=0 | DISCOVERY_REQUEST
 
 **下一轮**：桥起来后先在客户机内确认 `netstat -lnt | grep 9527` 有监听，再跑 Python；
 并在 Python 之前等待 `BRIDGE_LISTEN` 出现在日志里（而不是拍脑袋 sleep）。
+
+## 十七、否定结果：QEMU slirp 的 hostfwd 在这套配置下不可用（2026-09-16）
+
+### 结论先说
+
+**第 5 轮写的"host→guest TCP 通道已验证"不成立。** 当时的验证方法（宿主机 TCP connect 成功）是**不够的**：
+QEMU 的 `hostfwd` 会**先接受宿主机的连接**，然后再尝试连客户机；客户机没监听时，宿主机侧同样显示"连接成功"。
+同一个陷阱在本会话里骗过我两次（先骗了 `nc`，又骗了 Python 客户端）。
+
+### 证据
+
+在客户机内（node1，eth1 = slirp 网卡，已手工配置 `10.0.2.15/24` 与默认路由 `10.0.2.2`）：
+
+```text
+ping -c 2 -W 2 10.0.2.2   ->  2 packets transmitted, 0 received, 100% packet loss
+ip neigh                  ->  10.0.2.2 dev eth1  INCOMPLETE
+```
+
+宿主机 `TcpClient('127.0.0.1', 19527)` 连接成功，而客户机内 `grep -c BRIDGE_CLIENT /tmp/b2.log` = **0**：
+连接被 QEMU 接受，**从未送达客户机的监听 socket**。
+
+根因方向：客户机与 slirp 网关之间**连 ARP 都不通**（`INCOMPLETE`），所以两个方向都不通——
+不只是 host→guest，guest→host 也一样（`10.0.2.2` 不可达）。
+
+### 目前已知的、与这个失败无关的事实
+
+* 设备侧桥本身**是好的**：干净启动下 `SESSION_SERVER=0 / PUBLISH_REQUEST=0 / DISCOVERY_REQUEST=0 /
+  `BRIDGE_LISTEN port=9527`，客户机 `netstat -lnt` 里能看到 9527 在监听（第十六节已确认）。
+* Python 侧客户端也是好的：能连、能发 `discover`、超时后返回空列表而不是异常。
+* 缺的只是"宿主机的 Python 怎么把帧送进客户机"这一段链路。
+
+### 下一轮的候选方案（已按可行性排序）
+
+1. **`-netdev` 顺序 vs `-device` 顺序**：网卡编号（eth0/eth1）由 `-device` 顺序决定，与 `-netdev` 顺序无关。
+   可以**让 user 网卡排在 netdev 列表最前、但 device 仍排在 socket 之后**，这样 eth0 仍是 DSoftBus 用的那张，
+   同时满足 slirp 可能要求的"第一个 netdev"假设。成本低，先试这个。
+2. 单独起一个只有 user 网卡的 QEMU，验证 slirp 在这个 QEMU 构建里能否工作——用来区分
+   "slirp 坏了"与"两张网卡组合才坏"。
+3. 宿主机侧 TAP/bridge 网卡（Windows 需要额外驱动与管理员权限，成本最高）。
+4. 换传输：不依赖 host↔guest 的 TCP，而是让 Python 通过**已经在用的串口通道**或
+   "gateway 主动外连"的方式与设备侧通信（需要改协议角色，代价中等）。
+
+### 教训（本轮第二条）
+
+**"连接成功"不是"送达"。** 任何跨虚拟化的通道验证，都必须以**对端应用层收到**为准
+（本轮是客户机日志里出现 `BRIDGE_CLIENT_CONNECTED`），不能用"客户端 TCP 握手成功"代替。
