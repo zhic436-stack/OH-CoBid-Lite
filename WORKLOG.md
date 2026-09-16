@@ -5168,3 +5168,109 @@ stub 策略三种：`can_fix`（直接交出真值）/ `same_answer`（原样重
 把上面 1/3 的缺口变成一个可测量的数字（`validator_pass_rate` vs `ground_truth_correct_rate` 的落差）。
 
 **提交**：本轮新增 `src/ohcobid/experiments/fault_injection.py`、`tools/run_fault_injection.py`、`results/fault_injection_v1/verdict.json`（12 条逐 run 记录）。
+
+---
+
+## 会话 108（2026-09-17）｜A 阶段 · Resolution 换臂（G4-a 原 Agent vs G4-b 次优 Agent）：**换人没用，瓶颈在异议的信息量**
+
+### 一、本轮做了什么
+
+* 按拍板顺序进入 A：在同一批注入故障上，把「谁来修正」变成**唯一变量**。
+* 删除 `results/objection_smoke/`（冒烟残留，不进证据链）。正式结果仍只有 `results/objection_v1` 与 `results/fault_injection_v1`。
+
+### 二、实验设计（判据跑前登记在代码里）
+
+三层 + 一个对照：
+
+| 层 | 内容 | 规模 |
+|---|---|---|
+| C1_offline | 协议层：3 故障 × 3 stub 策略 | 9 runs |
+| C1_offline_twin | **臂不变性孪生**：同上但 reviser_id 换成次优 | 9 runs |
+| G4-a | 真实 LLM，修正者 = agent_A（原提案者） | 3 runs |
+| G4-b | 真实 LLM，修正者 = agent_C（capability 次优，按数据现算，不硬编码） | 3 runs |
+
+单变量硬约束：
+
+* 两臂**提示词逐字相同**（`_real_reviser` 里只有 `selected_id` 不同）；
+* 两臂**交替执行**（每 case 先 a 后 b）以排除顺序效应；
+* VDR 状态机 / 阻断规则 / 预算 / 阈值 / checker 全部不动。
+
+新增强制指标（口径写死）：
+
+* `validator_pass_rate`：修正后通过既有 checker 的比例。
+* `ground_truth_correct_rate`：修正结果符合注入真值的比例。
+* `validator_gap`：两者之差。分母 = **真正发生过修正的 run**；无修正时返回 None——
+  不把「压根没有异议」读成「100% 正确」。
+
+### 三、结果
+
+**① 臂不变性对照：9/9 完全一致**
+
+同一批 9 组离线 run 分别在 reviser_id=agent_A / agent_C 下重跑，决策字段（detected /
+resolved / unresolved / attempts / rate / lock_allowed / decision）**逐 run 完全相同**。
+这条是「单变量成立」的自证：换臂只换了修正者，协议一字未动。
+
+**② G4-a 与 G4-b 的主指标完全相同**
+
+| 臂 | 修正者 | 修正次数 | validator_pass | ground_truth_correct | **validator_gap** |
+|---|---|---|---|---|---|
+| G4-a | agent_A（原） | 3 | 1.00 | 0.33 | **0.67** |
+| G4-b | agent_C（次优） | 3 | 1.00 | 0.33 | **0.67** |
+
+两臂的 `detected=2 resolved=2 unresolved=0 rate=1.00 阻断率=0.00` 也逐类相同。
+
+**③ 逐案例明细（关键证据）**
+
+| case | G4-a 修正（agent_A） | G4-b 修正（agent_C） | 期望真值 |
+|---|---|---|---|
+| case_schema | `["2", "4"]` | `["2", "4"]` ← **两臂逐字相同** | `["1","4"]` |
+| case_empty | `Total: 24` 对 | `Total: 24` 对 | `Total: 24` |
+| case_constraint | `10` | `4` | `分配量 = 9` |
+
+### 四、裁决（按跑前登记的 reading_rule）
+
+预登记规则：*若 G4_b 真值正确率 > G4_a → 支持「修正者选择」假说；否则不支持，如实记录。*
+
+→ **不支持。** 两臂真值正确率都是 0.33，方向上是**零差别**；而且 case_schema 上两臂输出了
+**逐字相同**的错误答案——如果「换人」有用，这最不该发生。
+
+**边界（必须一起说）**：n = 3/臂，这是**小样本方向性观察**，不足以断言「换人一定没用」；
+能说的只有「**没有任何证据支持换修正者能提高真值正确率**」。
+
+### 五、真正的发现：瓶颈是「异议的信息量」，不是「修正者的能力」
+
+case_schema 是最干净的证据：
+
+* 异议的 claim 是 `输出不是合法 JSON`（直接来自校验器的 reason）；
+* **两个不同的 Agent 拿到同一句话，做出了同一个最小合规推断**——把自然语言改写成合法 JSON 数组
+  `["2","4"]`，而**两者都不知道元素应该是什么**；
+* 反例 case_empty：异议要求的目标唯一（`Total: <数字>`，答案 24），**两臂都修对**。
+
+→ **决定闭环成败的不是「谁来修」，而是「异议有没有把可操作的信息交到修正者手里」。**
+
+结构性含义（与主管线打通）：G3/G4 的异议来自**规则校验器**，`claim` 就等于校验器的 `reason`；
+于是 **异议的信息量 ≤ 校验器 reason 的信息量**——校验器只说「哪里坏了」，
+修正者就永远只能「改到看起来合规」。
+
+这条同时把 C 阶段测到的 `validator_gap=0.67` 解释清楚了：**gap 不是 Agent 不诚实，是异议没给出足够定位**。
+
+### 六、口径边界（照此写，不得越界）
+
+* 本实验支持的结论仍然只有一句：**有效反对可以阻止未经解决的问题进入 Lock**。
+* **不得**写成「VDR 可以保证正确性」。
+* `validator_pass_rate = 1.00` 与 `ground_truth_correct_rate = 0.33` **必须成对出现**；
+  只报前者就是汇报了一个假闭环。
+
+### 七、下一步（请拍板，我不擅自开工）
+
+候选 **A2 · 给异议加「可操作目标」**（objection 携带 expected / 反例），与 A 同样做单变量对照：
+
+* G4-b：次优 Agent + **带目标**的异议；
+* G4-c：原 Agent + **带目标**的异议。
+
+预登记判据：`ground_truth_correct_rate` 是否从 0.33 上升。
+若不上升，说明「连告诉它答案该长什么样都不够」，那时再谈换模型/换 Agent 才有意义。
+
+**不接回 900 runs 主实验**（按拍板）。
+
+**提交**：`fault_injection.py`（三层 + 双指标 + 失败案例清单）、`results/fault_injection_v1/verdict.json`（含 failures 逐字段留证）。
