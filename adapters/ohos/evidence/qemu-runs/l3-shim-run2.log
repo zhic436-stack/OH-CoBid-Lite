@@ -1,0 +1,89 @@
+﻿START 2026-09-16T09:20:46.8482318+08:00
+{
+  "boundary": "openEuler Embedded 22.03 LTS SP4 DSoftBus 3.1 on two QEMU nodes. This is a DSoftBus-compatible evaluation environment, not verified OpenHarmony hardware.",
+  "device_trust": {
+    "criteria": {
+      "host_finished_operation_3": true,
+      "host_received_pair_request": true,
+      "join_finished_operation_3": true,
+      "join_request_accepted": true,
+      "mutual_add_id": true
+    },
+    "host_log": "D:\\OH-CoBid-Lite\\adapters\\ohos\\evidence\\qemu-runs\\run-20260916-092052\\node1-hichain-host.log",
+    "host_sees_add_id": "0AA77018940B57EA55B81CCAA50B9970FAC5E9B58FD1240F93F23F1DF9BA984F",
+    "join_log": "D:\\OH-CoBid-Lite\\adapters\\ohos\\evidence\\qemu-runs\\run-20260916-092052\\node2-hichain-join.log",
+    "joiner_sees_add_id": "F675676DB57D1B9D1155BBF0CFA1AD15C17509A48510F321C933433E4C7913BD",
+    "joiner_udid": "0AA77018940B57EA55B81CCAA50B9970FAC5E9B58FD1240F93F23F1DF9BA984F",
+    "ok": true
+  },
+  "directed_chain": {
+    "active_log": "D:\\OH-CoBid-Lite\\adapters\\ohos\\evidence\\qemu-runs\\run-20260916-092052\\node2-probe-active.log",
+    "criteria": {
+      "join_lnn": true,
+      "received_intact_payload": true,
+      "send_ok": true,
+      "session_opened_both_sides": true
+    },
+    "expected_payload": "OHCOBID_L3_PROBE",
+    "expected_wire_len": 17,
+    "ok": true,
+    "peer_network_id": "d018c9cb7207f7796cbdf2fd60fe2be3416554f42470e49d4248da3942f06e82",
+    "received_payloads": [
+      "OHCOBID_L3_PROBE",
+      "OHCOBID_L3_PROBE"
+    ],
+    "server_log": "D:\\OH-CoBid-Lite\\adapters\\ohos\\evidence\\qemu-runs\\run-20260916-092052\\node1-probe-server.log"
+  },
+  "discovery": {
+    "active": {
+      "bytes": 3277,
+      "checks": {
+        "deviceName": true,
+        "deviceTypeId": true,
+        "networkId": true
+      },
+      "ok": true,
+      "path": "D:\\OH-CoBid-Lite\\adapters\\ohos\\evidence\\qemu-runs\\run-20260916-092052\\node2-probe-active.log",
+      "peer_values": {
+        "deviceName": "openEuler",
+        "deviceTypeId": "175",
+        "networkId": "F675676DB57D1B9D1155BBF0CFA1AD15C17509A48510F321C933433E4C7913BD"
+      }
+    },
+    "ok": true,
+    "server": {
+      "bytes": 3044,
+      "checks": {
+        "deviceName": true,
+        "deviceTypeId": true,
+        "networkId": true
+      },
+      "ok": true,
+      "path": "D:\\OH-CoBid-Lite\\adapters\\ohos\\evidence\\qemu-runs\\run-20260916-092052\\node1-probe-server.log",
+      "peer_values": {
+        "deviceName": "openEuler",
+        "deviceTypeId": "175",
+        "networkId": "0AA77018940B57EA55B81CCAA50B9970FAC5E9B58FD1240F93F23F1DF9BA984F"
+      }
+    }
+  },
+  "level": "L3",
+  "ok": true,
+  "sources": {
+    "device_trust": [
+      "D:\\OH-CoBid-Lite\\adapters\\ohos\\evidence\\qemu-runs\\run-20260916-092052\\node2-hichain-join.log",
+      "D:\\OH-CoBid-Lite\\adapters\\ohos\\evidence\\qemu-runs\\run-20260916-092052\\node1-hichain-host.log"
+    ],
+    "directed_chain": [
+      "D:\\OH-CoBid-Lite\\adapters\\ohos\\evidence\\qemu-runs\\run-20260916-092052\\node2-probe-active.log",
+      "D:\\OH-CoBid-Lite\\adapters\\ohos\\evidence\\qemu-runs\\run-20260916-092052\\node1-probe-server.log"
+    ],
+    "discovery": [
+      "D:\\OH-CoBid-Lite\\adapters\\ohos\\evidence\\qemu-runs\\run-20260916-092052\\node2-probe-active.log",
+      "D:\\OH-CoBid-Lite\\adapters\\ohos\\evidence\\qemu-runs\\run-20260916-092052\\node1-probe-server.log"
+    ]
+  },
+  "sources_differ": false
+}
+
+END 2026-09-16T09:25:44.7887579+08:00

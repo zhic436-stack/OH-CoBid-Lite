@@ -584,3 +584,55 @@ W20,1      1  1     (重复)
 * 把发现证据喂给 `verify_qemu_l3.py`（`--discovery-active-log/--discovery-server-log`），
   让 `l3-report.json` 的 `discovery.ok` 变 true，L3 报告三段全绿。
 * 垫片仍是运行时绕过，不是上游修复。
+
+## 十四、L3 结案：三段全绿，且证据来自同一次运行（2026-09-16）
+
+把垫片接入编排脚本后（`run_qemu_l3.ps1` 新增步骤 3b：用 `LD_PRELOAD=/root/fixbind.so` 重启软总线，
+`-NoShim` 可关闭用于 A/B），**一条命令**跑出：
+
+```text
+run-20260916-092052/l3-report.json
+  ok               = True
+  sources_differ   = False      <- 三段证据来自同一批日志，不是拼凑
+  device_trust.ok  = True
+  directed_chain.ok= True
+  discovery.ok     = True
+  discovery.active.networkId = F675676D…13BD   (node2 看到的是 node1 的 UDID)
+  discovery.server.networkId = 0AA77018…984F   (node1 看到的是 node2 的 UDID)
+```
+
+两端的 `networkId` 互为对方 UDID，说明是**双向真实发现**，不是自报。
+
+### 这条路径现在是什么
+
+```text
+adapters/ohos/run_qemu_l3.ps1
+  1    启双节点（-netdev socket）
+  2    配置 IP/SN 并拉起 DSoftBus
+  3    SHA256 校验部署 hichain_pair / softbus_probe / fixbind.so
+  3b   用 LD_PRELOAD 垫片重启 DSoftBus      <- 新增；发现能上网线的前提
+  4    建群 + 加入（hichain P2P PIN 认证）-> 互认 UDID
+  5    定向链路：JoinLNN / session / 双向定向消息
+  6    verify_qemu_l3.py 三段判定 -> l3-report.json
+```
+
+### L3 验收口径（现行）
+
+| 段 | 判据 | 状态 |
+|---|---|---|
+| `device_trust` | join 被接受、host 收到 PAIR_REQUEST、双端 operation 3 完成、**互认 addId** | ✅ |
+| `directed_chain` | `JOIN_DONE result=0`、双端 `SESSION_OPENED result=0`、`SEND_OK`、17 字节 payload 双端完整到达 | ✅ |
+| `discovery` | 双端 `DEVICE_FOUND` 带 `networkId/deviceName/deviceTypeId`，且两端 networkId 不同（不是同一台的重复） | ✅ |
+
+### 边界（引用时必须一起写）
+
+1. 仍是 **openEuler Embedded 22.03-LTS-SP4 的 DSoftBus 兼容栈跑在 QEMU 上**，不是 OpenHarmony 真机。
+2. 发现依赖 **LD_PRELOAD 垫片**：这是对上游「发现请求目的地址为 `0.0.0.0`」的运行时绕过，
+   没有改 DSoftBus 源码。`-NoShim` 跑同一条命令，发现段会失败——这本身就是垫片必要性的对照。
+3. 信任状态不持久（`/data/data/deviceauth` 在 initramfs），每次重启都要重跑第 4 步；编排脚本已把它自动化。
+
+### 仍未做（留给下一轮）
+
+* 最小发现窗口未测（本轮工具已支持 `softbus_probe wait <秒>`／`server <秒>`，`W5` 那臂当时未跑出）。
+* Python 侧 `discover()` 尚未接到这条链路（本次验收是 C 探针级别的证明）。
+* L4 最小端到端（3 tasks × 1 seed × G3，真实 DeepSeek）未开始。

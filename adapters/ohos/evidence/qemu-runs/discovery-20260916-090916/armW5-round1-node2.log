@@ -1,0 +1,11 @@
+﻿cat /tmp/round-probe2.log | grep -E "DEVICE_FOUND|DEVICE_ADDR|RESULT"
+[    3.861928] SCSI subsystem initialized
+sunrpc tunnel4 virtiofs [    3.931977] fuse: init (API version 7.33)
+x_tables xt_nat xt_tcpudp 
+[    4.462182] random: dd: uninitialized urandom read (512 bytes read)
+chown: cannot access '/var/log/audit/audit.log': No such file or directory
+Configuring packages on first boot....
+ (This may take several minutes. Please do not power off the machine.)
+Running postinst /etc/rpm-postinsts/100-ca-certificates...
+echo OHCOBID_CMD_DONE
+

@@ -35,6 +35,11 @@ param(
     [int]$JoinWaitSec = 60,
     [switch]$SkipProvision,
     [switch]$SkipDeploy,
+    # DSoftBus on this image sends its discovery requests to 0.0.0.0, which the
+    # kernel can only route through loopback. The fixbind shim rewrites that
+    # destination to the subnet broadcast; without it CoAP discovery never
+    # leaves eth0. Disable only for a deliberate A/B comparison.
+    [switch]$NoShim,
     [switch]$KeepRunning,
     [switch]$Stop,
     [switch]$DryRun
@@ -48,6 +53,7 @@ $deployScript = Join-Path $PSScriptRoot 'deploy_qemu_probe.ps1'
 $verifyScript = Join-Path $PSScriptRoot 'verify_qemu_l3.py'
 $hichain = Join-Path $PSScriptRoot 'bin\hichain_pair'
 $probe = Join-Path $PSScriptRoot 'bin\softbus_probe'
+$shim = Join-Path $PSScriptRoot 'bin\fixbind.so'
 
 if ($Stop) {
     & $pairScript -Stop
@@ -140,7 +146,9 @@ if (-not $SkipDeploy) {
         @{ Port = $SerialPort1; Bin = $hichain; Name = 'hichain_pair' },
         @{ Port = $SerialPort2; Bin = $hichain; Name = 'hichain_pair' },
         @{ Port = $SerialPort1; Bin = $probe; Name = 'softbus_probe' },
-        @{ Port = $SerialPort2; Bin = $probe; Name = 'softbus_probe' }
+        @{ Port = $SerialPort2; Bin = $probe; Name = 'softbus_probe' },
+        @{ Port = $SerialPort1; Bin = $shim; Name = 'fixbind.so' },
+        @{ Port = $SerialPort2; Bin = $shim; Name = 'fixbind.so' }
     )) {
         & $deployScript -Port $target.Port -Binary $target.Bin -RemoteName $target.Name `
             -OutputFile (Join-Path $runDir ("deploy-$($target.Port)-$($target.Name).log")) |
@@ -148,6 +156,19 @@ if (-not $SkipDeploy) {
     }
 } else {
     Write-Host '[3/6] deploy skipped' -ForegroundColor Yellow
+}
+
+# ---------- step 3b: restart DSoftBus under the discovery shim ----------
+if (-not $NoShim) {
+    Write-Host '[3b/6] restarting DSoftBus with the fixbind shim' -ForegroundColor Cyan
+    foreach ($port in @($SerialPort1, $SerialPort2)) {
+        Invoke-Node -Port $port -NoMarker -CommandDelayMs 2500 -ReadTimeoutSec 12 -Command @(
+            'killall -9 softbus_server_main 2>/dev/null; sleep 2; LD_PRELOAD=/root/fixbind.so softbus_server_main > /tmp/softbus_server.log 2>&1 &'
+        ) | Out-Null
+    }
+    Start-Sleep -Seconds 8
+} else {
+    Write-Host '[3b/6] shim disabled (-NoShim): CoAP discovery is expected to fail' -ForegroundColor Yellow
 }
 
 # ---------- step 4: device trust ----------

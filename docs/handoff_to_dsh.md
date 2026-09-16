@@ -16,7 +16,7 @@
 | L2 QEMU 基础设施 | ✅ 通过 | 双节点启动、独立 IP/SN、双向 ping、两端 DSoftBus 3.1 服务 |
 | L3 设备信任（绑定） | ✅ **通过** | hichain P2P 群组加入双端 `result=0`，两端互认对端 UDID（`mutual_add_id`） |
 | L3 定向链路 | ✅ **通过** | `JOIN_DONE result=0`、双端 `SESSION_OPENED result=0`、`OHCOBID_L3_PROBE` 完整到达 |
-| L3 CoAP 发现 | ❌ **未通过** | 两端 `found=0`；Python 侧 `discover()` 因此无法验证 |
+| L3 CoAP 发现 | ✅ **通过** | 双端 `DEVICE_FOUND` 互认对端 UDID；**需 `fixbind.so` 垫片**（`-NoShim` 可复现失败） |
 | L4 最小端到端（G3） | ❌ 未开始 | 无跨设备运行产物 |
 
 验收报告：`adapters/ohos/evidence/qemu-runs/l3-report.json`（`ok: true`，`discovery.ok: false` 单列）。
@@ -106,7 +106,9 @@ session server，这才是 `SESSION_OPENED result=-1` 的直接原因。
 
 ## 四、下一步（按优先级）
 
-1. **CoAP 发现**——**结案：可用（第十三节）**。垫片修好目的地址后，两种模式、20/120 秒窗口均双向发现成功；此前 15 轮「普通模式全败」是我自己的探针等待循环写错（`!g_session_id` 而初值 -1，循环从不执行、发起发现后立刻退订），已修复并复测通过。
+1. **CoAP 发现**——**结案：已通过，且与信任/定向链路在同一次运行中全绿（第十四节）**。
+   验证记录：`adapters/ohos/evidence/qemu-runs/run-20260916-092052/l3-report.json`
+   （`ok=true`、`sources_differ=false`、三段全 True）。命令：`adapters/ohos/run_qemu_l3.ps1`（步骤 3b 会用垫片重启软总线）。垫片修好目的地址后，两种模式、20/120 秒窗口均双向发现成功；此前 15 轮「普通模式全败」是我自己的探针等待循环写错（`!g_session_id` 而初值 -1，循环从不执行、发起发现后立刻退订），已修复并复测通过。
    真因不是网卡绑定（第七节那个推断被自己推翻），而是发现请求被 `connect()` 到
    **`0.0.0.0:5684`**——目的地址 0.0.0.0 在内核里等于“本机”，只能走 loopback，
    所以报文永远出不了 eth0。

@@ -20,5 +20,7 @@ The current honest claim is:
 > complete and reproducible. The DSoftBus integration has offline bridge
 > coverage plus a passing two-node openEuler Embedded QEMU run: hichain device
 > trust is established and one directed message crosses the bus intact.
-> CoAP service discovery and the end-to-end G3 pipeline are still open, and
+> CoAP service discovery also passes in the same run (both nodes see each other's
+> UDID), with one caveat: it needs a runtime `LD_PRELOAD` shim because this image
+> sends discovery requests to `0.0.0.0`. The end-to-end G3 pipeline is still open, and
 > none of this has been proven on OpenHarmony hardware.

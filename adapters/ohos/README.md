@@ -136,7 +136,7 @@ Python 侧统一走**字节通道**，正是为了不为大小分叉。
 | **QEMU 双节点运行环境** | ✅ QEMU 11.1.0 + 官方 SP4 镜像；双节点启动、互 ping、DSoftBus 3.1 服务启动 |
 | **QEMU L3 device trust** | ✅ 已通过——hichain P2P 群组加入双端 `result=0`，互认对端 UDID |
 | **QEMU L3 定向链路** | ✅ 已通过——`JoinLNN result=0`、双端 `SESSION_OPENED result=0`、`OHCOBID_L3_PROBE` 完整到达 |
-| **QEMU L3 CoAP 发现** | ❌ 仍未通过（`found=0`），验收脚本单独列项，不并入 L3 结论 |
+| **QEMU L3 CoAP 发现** | ✅ 已通过——双端 `DEVICE_FOUND` 互认对端 UDID；**依赖 `fixbind.so` 垫片**（`-NoShim` 可复现失败） |
 | **L3 证据报告** | `evidence/L3-REPORT.md`，机器可读 `evidence/qemu-runs/l3-report.json` |
 
 > **诚实声明**：`DSoftBusGateway.ets` 目前是**依据官方 API 文档写出的骨架**，
