@@ -78,7 +78,8 @@
 <rect x="948" y="468" width="272" height="56" rx="10" fill="#0077CC"/>
 <text x="1084" y="502" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="bold">定位 · 决定能否真正修正</text>
 
-<rect x="60" y="556" width="1160" height="76" rx="14" fill="#12304A"/>
-<text x="640" y="590" font-size="20" fill="#FFFFFF" text-anchor="middle" font-weight="bold">可靠收敛 ＝ 任务信息完备性 × 验证器强度 × 有限冲突闭环</text>
-<text x="640" y="616" font-size="13" fill="#B8E3FF" text-anchor="middle">三者串联，缺一不可 —— 增加 Agent 数量并不在这条式子里</text>
+<rect x="60" y="548" width="1160" height="96" rx="14" fill="#12304A"/>
+<text x="640" y="580" font-size="19" fill="#FFFFFF" text-anchor="middle" font-weight="bold">可靠收敛依赖三个必要条件（概念模型，不是定量公式）</text>
+<text x="640" y="608" font-size="15" fill="#B8E3FF" text-anchor="middle">任务信息完备性　＋　验证能力　＋　有限冲突闭环</text>
+<text x="640" y="630" font-size="12.5" fill="#8FB8D8" text-anchor="middle">缺一不可 —— 增加 Agent 数量不属于其中任何一项</text>
 </svg>

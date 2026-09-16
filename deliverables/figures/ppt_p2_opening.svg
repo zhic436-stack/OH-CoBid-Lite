@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="Segoe UI, PingFang SC, sans-serif">
+<rect width="1280" height="720" fill="#F9FFFF"/>
+<text x="64" y="128" font-size="15" fill="#4E6A82">这一页的两个数字，是后面所有实验的起点</text>
+<text x="64" y="196" font-size="44" fill="#12304A" font-weight="bold">我们发现：发现错误，比解决错误容易。</text>
+<line x1="64" y1="228" x2="1216" y2="228" stroke="#B8E3FF" stroke-width="2"/>
+
+<text x="330" y="400" font-size="118" fill="#0077CC" text-anchor="middle" font-weight="bold">100%</text>
+<text x="330" y="446" font-size="20" fill="#12304A" text-anchor="middle" font-weight="bold">错误检出率</text>
+<text x="330" y="474" font-size="13" fill="#4E6A82" text-anchor="middle">未检出错误 0.0000　·　30 次运行</text>
+
+<line x1="640" y1="300" x2="640" y2="470" stroke="#B8E3FF" stroke-width="2"/>
+
+<text x="950" y="400" font-size="118" fill="#4E6A82" text-anchor="middle" font-weight="bold">0%</text>
+<text x="950" y="446" font-size="20" fill="#12304A" text-anchor="middle" font-weight="bold">错误解决率</text>
+<text x="950" y="474" font-size="13" fill="#4E6A82" text-anchor="middle">被检出的 2 条有效异议，解决 0 条</text>
+
+<rect x="64" y="530" width="1152" height="88" rx="14" fill="#DBF3FF" stroke="#B8E3FF" stroke-width="1.5"/>
+<text x="640" y="584" font-size="26" fill="#12304A" text-anchor="middle" font-weight="bold">为什么发现了问题，却无法让系统变正确？</text>
+
+<text x="64" y="672" font-size="13" fill="#4E6A82">G3 基线　·　30 tasks × 1 seed　·　错误照常被锁定，锁定行为没有变化</text>
+<text x="1216" y="672" font-size="13" fill="#4E6A82" text-anchor="end">OH-CoBid　·　2026 开源鸿蒙大学生创新大赛</text>
+</svg>
