@@ -4269,3 +4269,25 @@ Connection       : Dashboard Access（仅指本页访问；不代表 DSoftBus �
 
 ### 五、边界遵守
 未改实验代码、未改 DSoftBus、未新增业务功能；本轮只做了证据固化 + 第一屏展示增强。
+---
+
+## 会话 96（2026-09-16）｜平板端截图固化 —— 三项交付齐了
+
+用户提供三张 MatePad 端截图，已复制进 `docs/evidence/` 并写入 `docs/鸿蒙终端接入证据.md`。
+
+| 截图 | 内容 | 价值 |
+|---|---|---|
+| `harmonyos-terminal-01-identity.jpg`（10:21，134 KB） | 地址栏 **`192.168.137.1:8000`** ＋ 第一屏「访问终端：**HarmonyOS 终端**（Mozilla/5.0 (Linux; Android 12; HarmonyOS; **DBY-W09**; HMSCore 6.16.2.342)…）」 | **一图同时证明"哪台设备"与"访问了哪个地址"** |
+| `harmonyos-terminal-02-topology.jpg`（10:22，130 KB） | 设备拓扑：展示链 / 计算链两段 | 证明**展示链/计算链的拆分在真机上渲染正确** |
+| `harmonyos-terminal-03-replay.jpg`（10:22，94 KB） | 协商回放全过程 + 答案 `["1","4"]` 判定=正确 | 现场演示核心画面成立 |
+
+**截图版本判定**：第一屏显示的是 `Role: Human Interaction Terminal（人机交互终端）` + `场景` 行，
+即 **`52659f2` 版本**（hero 身份块是之后 `ad08233` 才加的）；拓扑已是展示链/计算链新版——两者同属 `52659f2`，**判定一致**。
+→ 平板需要**刷新一次**才能看到 hero 身份块。
+
+**三项交付状态**：
+- ① 平板访问成功截图 ✅（截图 1，含地址栏 + HarmonyOS 终端标识）
+- ② 服务端 access-log 证据 ✅（`/api/access-log`，12 条 HarmonyOS 终端记录）
+- ③ 网络拓扑说明 ✅（证据文档第三节）
+
+**边界遵守**：未改实验代码、未改 DSoftBus、未新增业务功能。
