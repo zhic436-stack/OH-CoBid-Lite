@@ -43,6 +43,37 @@ LOCK_RE = re.compile(r"^Lock -> (\S+)$")
 COST_KEYS = ("llm_calls", "actual_llm_calls", "input_tokens", "output_tokens",
              "total_tokens", "messages_sent", "messages_received", "bytes_sent", "bytes_received")
 
+#: 最近若干次请求（内存态）。用途：**取证真实访问终端**——平板连上来之后，
+#: 它的 User-Agent 会留在这里，可直接作为「鸿蒙设备确实接进来了」的证据。
+ACCESS_LOG: list[dict[str, Any]] = []
+ACCESS_LOG_LIMIT = 200
+
+
+def local_ipv4() -> list[str]:
+    """本机可用于局域网访问的 IPv4（排除回环与 APIPA 169.254）。"""
+    import socket as _socket
+
+    found: list[str] = []
+
+    def add(ip: str) -> None:
+        if ip and not ip.startswith("127.") and not ip.startswith("169.254.") and ip not in found:
+            found.append(ip)
+
+    probe = _socket.socket(_socket.AF_INET, _socket.SOCK_DGRAM)
+    try:
+        probe.connect(("8.8.8.8", 80))   # 不实际发包，只为拿到默认出口地址
+        add(probe.getsockname()[0])
+    except OSError:
+        pass
+    finally:
+        probe.close()
+    try:
+        for info in _socket.getaddrinfo(_socket.gethostname(), None, _socket.AF_INET):
+            add(info[4][0])
+    except OSError:
+        pass
+    return found
+
 
 def load_record(tasks_dir: Path, task_id: str, method: str) -> dict[str, Any] | None:
     path = tasks_dir / (task_id + "_" + method + "_seed0.json")
@@ -215,10 +246,10 @@ PAGE = r"""<!DOCTYPE html>
   <section id="sec-ident">
     <h2>① 终端身份</h2>
     <div class="kv">
-      <b>HarmonyOS Device</b><span>Huawei MatePad 11（DBY-W09）</span>
+      <b>HarmonyOS Terminal</b><span>Huawei MatePad 11（DBY-W09）</span>
       <b>Role</b><span>Human Interaction Terminal（人机交互终端）</span>
       <b>访问终端</b><span id="client">检测中…</span>
-      <b>终端状态</b><span id="conn">—</span>
+      <b>Connection</b><span>Dashboard Access（仅指本页访问）</span>
       <b>场景</b><span>OpenHarmony 分布式设备协同</span>
     </div>
     <div class="note" id="scope-note"></div>
@@ -273,7 +304,6 @@ function esc(v) {
 function loadWhoami() {
   send("/api/whoami", function (d) {
     el("client").textContent = d.client_kind + "（" + d.client_hint + "）";
-    el("conn").innerHTML = "<span style='color:#31c48d'>Connected</span>";
     el("scope-note").innerHTML =
       "口径边界：本控制台<b>不参与协商计算</b>，仅可视化回放已落盘的实验产物；" +
       "运行环境为 openEuler Embedded + DSoftBus 兼容栈 + QEMU，<b>不是 OpenHarmony 真机</b>。";
@@ -299,26 +329,33 @@ function loadTasks() {
 function renderTopo(meta) {
   var m = meta.experiment_meta || {};
   el("topo").innerHTML =
-    "                 ┌──────────────────────────────┐\n" +
-    "                 │   MatePad 11 · HarmonyOS     │  <span class='hl'>← 用户交互终端</span>\n" +
-    "                 │   Human Interaction Terminal │\n" +
-    "                 └──────────────┬───────────────┘\n" +
-    "                                │  HTTP（本页）\n" +
-    "                 ┌──────────────▼───────────────┐\n" +
-    "                 │   端侧协同控制台（本服务）     │  <span class='d'>只读 artifact</span>\n" +
-    "                 └──────────────┬───────────────┘\n" +
-    "                                │\n" +
-    "        ┌───────────────────────▼───────────────────────┐\n" +
-    "        │           多 Agent 协商系统（G3）              │\n" +
-    "        └───────┬───────────────┬───────────────┬───────┘\n" +
-    "        <span class='a'>Agent A</span>         <span class='a'>Agent B</span>         <span class='a'>Agent C</span>\n" +
-    "        Node A          Node B          Node C\n" +
-    "        └───────────────┬───────────────┬───────────────┘\n" +
-    "                        │  Transport 抽象\n" +
-    "        ┌───────────────▼───────────────┐\n" +
-    "        │   DSoftBus 兼容层（已验收）     │  <span class='d'>tag " + esc(m.bridge_tag) + "</span>\n" +
-    "        └───────────────────────────────┘\n" +
-    "        <span class='d'>artifact transport = " + esc(m.transport) + " ｜ build = " + esc(m.bridge_build_id) + "</span>";
+    "<span class='d'>【展示链 · Presentation】</span>\n" +
+    "   ┌──────────────────────────────┐\n" +
+    "   │  MatePad 11 · HarmonyOS      │  <span class='hl'>用户交互终端</span>\n" +
+    "   │  Human Interaction Terminal  │\n" +
+    "   └──────────────┬───────────────┘\n" +
+    "                  │  HTTP（浏览器访问本页）\n" +
+    "                  ▼\n" +
+    "   ┌──────────────────────────────┐\n" +
+    "   │  端侧协同控制台（本服务）      │  <span class='d'>只读，不参与计算</span>\n" +
+    "   └──────────────┬───────────────┘\n" +
+    "                  │  读\n" +
+    "                  ▼\n" +
+    "   <span class='d'>results/phase2A_baseline_v1/*.json（已落盘 artifact）</span>\n" +
+    "\n" +
+    "<span class='d'>【计算链 · Computation】</span>\n" +
+    "   ┌──────────────────────────────────────────────┐\n" +
+    "   │            多 Agent 协商系统（G3）             │\n" +
+    "   │   <span class='a'>Agent A</span>        <span class='a'>Agent B</span>        <span class='a'>Agent C</span>   │\n" +
+    "   │   Node A         Node B         Node C        │\n" +
+    "   └───────────────────────┬──────────────────────┘\n" +
+    "                           │  Transport 抽象\n" +
+    "                           ▼\n" +
+    "   ┌──────────────────────────────────────────────┐\n" +
+    "   │   DSoftBus 兼容层（已独立验收）                │\n" +
+    "   └──────────────────────────────────────────────┘\n" +
+    "   <span class='d'>tag " + esc(m.bridge_tag) + " ｜ build " + esc(m.bridge_build_id) +
+    " ｜ 本页 artifact transport = " + esc(m.transport) + "</span>";
 }
 
 function renderCost(g3, debate) {
@@ -333,6 +370,12 @@ function renderCost(g3, debate) {
     body.innerHTML += "<tr><td>" + r[0] + "</td><td" + hi + ">" + esc(a) +
                       "</td><td>" + esc(b) + "</td></tr>";
   });
+  var g = (g3.cost || {}).llm_calls, dd = debate ? (debate.cost || {}).llm_calls : null;
+  var save = (g && dd && dd > 0) ? Math.round((1 - g / dd) * 100) : null;
+  if (save !== null) {
+    body.innerHTML += "<tr><td>LLM 调用降幅</td><td colspan='2' " +
+      "style='color:#31c48d;font-weight:600;text-align:right'>↓ " + save + "%（" + g + " vs " + dd + "）</td></tr>";
+  }
 }
 
 function run() {
@@ -418,6 +461,22 @@ class Handler(BaseHTTPRequestHandler):
         path = parsed.path
         query = parse_qs(parsed.query)
 
+        ua = self.headers.get("User-Agent", "")
+        entry = {
+            "path": path,
+            "remote": self.client_address[0] if self.client_address else "",
+            "user_agent": ua,
+            "client_kind": client_kind(ua),
+        }
+        ACCESS_LOG.append(entry)
+        if len(ACCESS_LOG) > ACCESS_LOG_LIMIT:
+            del ACCESS_LOG[: len(ACCESS_LOG) - ACCESS_LOG_LIMIT]
+        print("[access] " + entry["remote"] + " " + path + "  " + entry["client_kind"], flush=True)
+
+        if path == "/api/access-log":
+            self._json({"entries": list(ACCESS_LOG), "count": len(ACCESS_LOG)})
+            return
+
         if path in ("/", "/index.html"):
             self._send(200, PAGE.encode("utf-8"), "text/html; charset=utf-8")
             return
@@ -460,8 +519,14 @@ def main(argv: list[str] | None = None) -> int:
 
     Handler.tasks_dir = tasks_dir
     server = ThreadingHTTPServer((args.host, args.port), Handler)
-    print("端侧协同控制台已启动：http://" + args.host + ":" + str(args.port))
+    print("HarmonyOS 端侧协同控制台已启动（监听 " + args.host + ":" + str(args.port) + "）")
+    print("  本机访问：http://127.0.0.1:" + str(args.port))
+    for ip in local_ipv4():
+        print("  局域网访问：http://" + ip + ":" + str(args.port) + "   （平板需与本机同网段）")
+    if args.host == "127.0.0.1":
+        print("  提示：当前仅监听回环，平板无法直接访问；需要局域网访问请加 --host 0.0.0.0")
     print("数据目录（只读）：" + str(tasks_dir))
+    print("取证：/api/access-log 可查最近 " + str(ACCESS_LOG_LIMIT) + " 次访问的真实 User-Agent")
     print("Ctrl+C 停止。")
     try:
         server.serve_forever()

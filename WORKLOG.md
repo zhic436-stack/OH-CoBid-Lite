@@ -4155,3 +4155,40 @@ G3 成本 1 call / 141 tok，Debate 6 call / 2633 tok，`experiment_meta` 带冻
 
 ### 五、未做
 未装 adb（PC 阶段不需要）；未做 ArkUI/HAP；未碰实验链与冻结底座。
+---
+
+## 会话 93（2026-09-16）｜MatePad 接入验证：链路已就绪，卡在设备侧两个障碍
+
+### 一、代码侧（已完成，PC 上全绿）
+1. **服务改为可局域网访问**：`--host 0.0.0.0`，实测 `listening 0.0.0.0:8000`。
+2. **新增访问取证**：`ACCESS_LOG`（内存，最近 200 条）+ `/api/access-log` 接口 + 每条请求打印
+   `[access] <来源IP> <路径> <终端类型>`。用途 = **平板一旦连上，它的真实 User-Agent 会被记录，可直接作为"鸿蒙设备确实接进来了"的证据**（不是硬编码，不用我猜）。
+3. **启动时打印可用地址**：本机 + 各局域网 IP，并提示"平板需与本机同网段"。
+4. **按会诊意见改了三处 UI**：
+   - ① 第一屏去掉单独强调的 "Connected"，改为 `HarmonyOS Terminal` + `Role: Human Interaction Terminal` + `Connection: Dashboard Access（仅指本页访问）`——避免被理解为"DSoftBus 已连接该设备"；
+   - ② **拓扑拆成【展示链】与【计算链】两段**：展示链 MatePad ─HTTP─▶ 控制台 ─读─▶ artifact；计算链 多 Agent 系统 ─Transport─▶ DSoftBus 兼容层。**两条链分开画，就不存在"MatePad 经 DSoftBus 跑 Agent"的误读**；
+   - ③ 成本表新增一行 **「LLM 调用降幅 ↓83%（1 vs 6）」**，由数据实时算出。
+
+### 二、设备侧：两个真实障碍（都不是代码问题）
+**障碍 1：PC 没有可用的局域网出口**
+- 本机 Wi-Fi **未连接**（`WLAN = 169.254.174.101`，APIPA 自分配）；
+- 唯一真实地址是 `172.18.66.19`（以太网，网络名 `i-dianji.1x`，校园 802.1x）；
+- 两个 `192.168.16x.1` 是 VMware 虚拟网卡，平板够不到。
+- **一个好消息**：防火墙里已有 `Python` 入站 Allow 规则，且以太网正是 **Public** 类别 → **规则正好匹配，局域网这条路上没有防火墙阻碍**。
+
+**障碍 2：adb 装了但列不出设备**
+- platform-tools 下载：Google 源失败（`基础连接已经关闭`），**腾讯镜像成功**（8,044,989 字节）→ 教训记下：以后 Android 工具走 `mirrors.cloud.tencent.com/AndroidSDK/`；
+- `adb version` = 1.0.41 正常，daemon 起来了；
+- 但 `adb devices` **空列表**。对照 PnP：`MI_02 = ADB Interface` 状态 OK，`MI_03 = HDB Interface` 缺驱动（Code 28）。
+- 判断：**HarmonyOS 设备走的是 HDB（`hdc`），不是 adb**；MI_02 那个 "ADB Interface" 是华为复合设备里的兼容接口，未必响应 adb 协议。要走 USB 路线需装华为 HDB 驱动 + `hdc`。
+
+### 三、按纪律停手
+"下载 + adb 探测"已用掉 2 次尝试额度（Google 失败→镜像成功→探测空列表），**按用户既定规则：同一问题 2 次不成即停，改为给用户可执行选项**，不继续试。
+
+### 四、下一步给用户的三条路（按推荐度）
+1. **平板开热点 → 电脑连上平板 Wi-Fi** → 电脑拿到热点网段地址（通常 192.168.43.x）→ 平板访问该地址。**完全自包含，不依赖校园网、不需要管理员、不需要 adb。**
+2. **平板连校园网/路由器，与电脑同网段** → 直接访问 `http://172.18.66.19:8000`（防火墙已放行）。未知点：校园无线与有线是否同网段。
+3. **USB 路线**：装华为 HDB 驱动（HiSuite 或华为官网）+ `hdc`，再 `hdc rport`。成本最高、不确定性最大，暂不建议。
+
+### 五、取证方式（无论走哪条路）
+平板打开页面后，跑一次 `/api/access-log` 即可拿到：来源 IP、User-Agent 原文、以及`client_kind`（`harmonyos`/`huaweibrowser`/`arkweb` 关键词命中即判为 "HarmonyOS 终端"）。
