@@ -5366,3 +5366,114 @@ G4_target 修正输出：["1", "4"]            ← 一模一样
 **不接回 900 runs 主实验**（按拍板）。
 
 **提交**：`objection_expressiveness.py`、`run_objection_expressiveness.py`、`results/objection_expressiveness_v1/verdict.json`。A 阶段结果（`results/fault_injection_v1`，commit 7c49138）**未改动**。
+
+---
+
+## 会话 110（2026-09-17）｜A3 阶段 · 验证器强度消融（H3）：**2×2 拆开了「能不能改对」与「能不能发现没改对」**
+
+### 一、H3 与装置
+
+**H3：VDR 闭环质量的主要瓶颈来自 validator 强度，而不是修正者或异议格式。**
+
+装置（严格单变量：只换 validator；独立目录 `results/validator_strength_v1`）：
+
+* **不变**：task 文本 / 同一个 Agent / VDR 状态机 / 阈值 / max_rounds / resolution_budget / **异议生成方式**。
+* **变**：再验证门槛。`base` = 现有形式/约束 validator；`truth` = 在其之上加**真值复校**。
+* 关键实现：truth validator 先调用原 validator，**原 validator 不通过时原样透传它的 CheckOutcome（含 reason）**，
+  所以两臂第一轮交付的异议**逐字相同**，差别只出现在「原 validator 说通过、真值说不对」——也就是再验证那一步。
+  → `objection_identity_check` 实测 **6/6 identical**（自证异议生成没被改动）。
+* **2×2**：`ill_posed`（C/A 那套：真值不可推导） × `well_posed`（A2 那套：真值可推导） × {base, truth}。
+  每格 3 runs，真实 Agent，共 12 次模型调用。
+
+**首次运行时抓到一个装置 bug（已修后重跑）**：prompt 字典按 `case_id` 扁平索引，`well_posed` 覆盖了 `ill_posed`，
+四格实际都跑成 well_posed（四格全 1.00 的假象）。改为按 `(task_set, case_id)` 索引并加断言后重跑，才有下面的数据。
+
+### 二、结果（2×2）
+
+| 格 | validator_pass | ground_truth_correct | **validator_gap** | Lock 决策 |
+|---|---|---|---|---|
+| ill_posed / base | 1.00 | 0.33 | **0.67** | `lock` × 3 |
+| ill_posed / **truth** | **0.33** | 0.33 | **0.00** | **`lock_disputed` × 2**, `lock` × 1 |
+| well_posed / base | 1.00 | 0.67 | 0.33 | `lock` × 3 |
+| well_posed / truth | 1.00 | 1.00 | 0.00 | `lock` × 3 |
+
+`prompt_diff={"case_schema": true, "case_empty": false, "case_constraint": true}`
+（case_empty 两套任务集本来就相同——它的真值一直可推导，等于两套共用的对照。）
+
+### 三、零混淆的那一格：ill_posed
+
+这是本轮唯一能下因果结论的格，因为**两臂的修正输出逐字相同、只有 validator 判定不同**：
+
+| case | base 臂 resolution | truth 臂 resolution | base 判定 | truth 判定 | base Lock | truth Lock |
+|---|---|---|---|---|---|---|
+| case_schema | `["2", "4"]` | `["2", "4"]` **同** | 通过 | 真值复校不通过 | `lock` | **`lock_disputed`** |
+| case_constraint | `10` | `10` **同** | 通过 | 真值复校不通过 | `lock` | **`lock_disputed`** |
+| case_empty | `Total: 24` | `Total: 24` **同** | 通过 | 通过 | `lock` | `lock` |
+
+→ **情况 A 成立**：`validator_gap` 从 **0.67 → 0.00**，且 2/3 的错误答案**不再进入 Lock**。
+
+### 四、但 gap 归零的机制必须说清楚
+
+`ill_posed/truth` 的 `ground_truth_correct` **仍然是 0.33——一点没涨**。gap 归零靠的是
+**把 validator_pass 从 1.00 压到 0.33**，不是把答案改对。
+
+> **更强的验证器买到的是「诚实」，不是「正确」。**
+> 它不提高修正能力，它把「假通过」变成「明确拒绝」。
+
+这正好回答了「为什么不用这个 validator 直接解决问题」——因为它**不解决问题**，它只保证**没解决的问题不允许被 Lock**。
+
+### 五、H1 还是 H2？——两个都不是，它们是串联的
+
+把四格排成因果表：
+
+| | task 信息够不够 | validator 强不强 | 能不能改对 | 能不能发现没改对 |
+|---|---|---|---|---|
+| ill_posed / base | ✗ | ✗ | ✗（0.33） | ✗（错误进 Lock） |
+| ill_posed / truth | ✗ | ✓ | ✗（0.33） | ✓（拒绝锁定） |
+| well_posed / base | ✓ | ✗ | 本次 0.67 | 弱（只认格式） |
+| well_posed / truth | ✓ | ✓ | 1.00 | ✓ |
+
+> **task 信息完备性决定「能不能改对」；validator 强度决定「能不能发现没改对」。两者串联，缺一不可。**
+
+所以 H1 与 H2 不是竞争关系，而是**两个串联的必要条件**。
+这也解释了为什么 `ill_posed/truth` 只能做到「诚实但不正确」：
+修正者**根本没有办法从任务里推出** `["1","4"]`——validator 再强也变不出任务里没有的信息。
+
+### 六、本轮暴露的方法学限制（必须记，会影响 A/A2 的读法）
+
+`well_posed/base` 拿到 `["3", "4"]`、`well_posed/truth` 拿到 `["1", "4"]`——**两臂 prompt 与交付异议逐字相同**
+（objection_identity 6/6 已证），所以这个差别**只能来自 LLM 采样方差**，不是 validator 的效应。
+证据：`well_posed/truth` 的 truth validator **一次都没触发**（3/3 首轮即通过，无 `lock_disputed`）。
+
+→ **结论：单次采样 / 每格 1 run 的对照不足以支撑因果结论。**
+本轮因果结论只在 ill_posed 格成立（因为那一格两臂的修正输出逐字相同）。
+这条限制同样适用于 A 与 A2 的真实层结果——它们是观察，不是严格因果。
+
+### 七、成本边界（按拍板要求单独记录）
+
+| 项 | 实测/说明 |
+|---|---|
+| validator 增加的模型调用 | **0 次**（两种 validator 都是纯规则函数；唯一模型调用来自 reviser） |
+| 前提条件 | **必须存在可机检的期望值**（单元测试 / 类型检查 / 编译器 / 形式规约 / 参考答案）。本实验直接给了 `correct_answer`，**真实系统不会自带** |
+| 可泛化性 | 只对「可验证任务」可用；开放式 / 主观 / 无参考答案的任务不可用 |
+| 买到什么 | 「不允许未经解决的问题进入 Lock」= 诚实；**不是**正确 |
+
+→ 因此不存在「用更贵的验证器换正确率」这个指控；真实的代价是**适用范围**，不是钱。
+
+### 八、裁决（克制表述）
+
+* 可以说：**「在当前任务和验证设定下，VDR 的错误闭环（假通过）主要受验证器能力限制——替换为真值复校后，
+  gap 由 0.67 归零且错误答案不再进入 Lock；但真值正确率不变，说明验证器不解决修正能力问题。」**
+* 不得说：「VDR 可以保证正确性」。
+* well_posed 格的 H3 不可裁决（truth validator 未触发）。
+
+### 九、下一步（请拍板）
+
+1. **补采样**：well_posed 格每 case 重复 N 次（建议 3），把「采样方差」与「处理效应」分开——
+   这是唯一能补救第六节限制的做法，代价是真实调用数 ×N。
+2. 或直接收口：把 C→A→A2→A3 写成方法论章节（含三次被推翻的变量），不再加实验。
+
+**不接回 900 runs 主实验**（按拍板）。
+
+**提交**：`validator_strength.py`、`run_validator_strength.py`、`results/validator_strength_v1/verdict.json`。
+C / A / A2 结果**全部未改动**。
