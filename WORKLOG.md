@@ -4537,3 +4537,37 @@ UA 原文（逐字节）：
 
 **留给用户的一个决定**：接受这版 TTS 视频，还是按 `deliverables/视频脚本.md` 用自己的声音重录演示段
 （9 页讲稿已可导出 PNG，录制时叠放即可；重录只需替换 mp4，校验与入库我来做）。
+
+---
+
+## 会话 101（2026-09-16）｜展示层 v2：雪莹 / 霜洁 蓝白控制台
+
+**范围严守**：只做展示层。新增 `tools/dashboard_v2_server.py` + `tools/dashboard_v2/{index.html,style.css,app.js}`；
+数据访问**复用** `tools/dashboard_server.py`（v1）的只读函数（`list_tasks` / `build_replay` / `client_kind`），
+v1/v2 口径完全一致；不新增计算、不改实验逻辑、不改任何口径。端口 8001（v1 仍在 8000，互不影响）。
+
+**四个页面**（hash 路由）
+
+| 页面 | 内容 |
+|---|---|
+| 系统总览 | 五张状态卡（当前终端 / Agent 数 / Transport / 当前任务 / Consensus）＋分层系统视角（HarmonyOS Device → User Interaction Layer → Console → Agent 网络）＋展示链与计算链分开 |
+| Agent 拓扑 | 任务输入 → Agent Network（device_id / Bid / Score / 角色 / 状态，带条形）→ 协商 → 锁定 |
+| 协商过程 | 六步动画 Bid → Score → Allocation → Cross-check → Lock，数值取自该任务 trace，可重播 |
+| 成本对比 | 同任务 G3 vs Debate 条形对比（调用数 / tokens，附降幅）＋ summary.json 全量均值表 |
+
+**配色**：霜洁 `#F9FFFF`（RGB 249 255 255）/ 雪莹 `#DBF3FF`（RGB 219 243 255）/ 冰蓝 `#8FD3FF` 渐变；
+玻璃拟态卡片（`backdrop-filter: blur` ＋半透明蓝边框 ＋ 微弱阴影）。
+**不用**深色底、霓虹绿、粒子特效。
+
+**边界写进页面**：总览页「口径边界」块与成本页「优势是有条件的」块，把四条钉在 UI 上——
+「不是 OH 真机」「平板是交互终端不是计算节点」「竞价走模型优势不成立」「消息数我们更多」。
+
+**验证**：`node --check app.js` 通过；用 Chromium `--dump-dom` 实测页面**已用真实 artifact 渲染**——
+`agent_A Bid 1.000 / Score 1.670`、`LOCK 选中 agent_A`、`交叉检查 2/2`、30 个任务可选。
+
+**没做到的一件事（如实说）**：本机 in-harness 浏览器运行时当前不可用——
+dsh-browser 的 Playwright 报 `Target page/context/browser has been closed`，
+chrome-devtools MCP 截图超时／`Protocol error`。所以**本次没有截图**，改用 `--dump-dom` 做功能性验证。
+页面可直接打开 `http://127.0.0.1:8001` 查看（平板：`http://192.168.137.1:8001`）。
+
+**提交**：`f72c181`（已 push，`bed18ef..f72c181`）。`check_submission` 仍 `submission_ready=True`。
