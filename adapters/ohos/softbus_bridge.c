@@ -185,6 +185,23 @@ static void OnBytesReceived(int session_id, const void *data, unsigned int data_
         fflush(stdout);
         return;
     }
+    /* Boundary hygiene for the receive edge, kept even though the sender no longer
+     * NUL-terminates: a peer may legitimately be softbus_probe, a third node, or a
+     * different language, and none of them may cost us a byte here. The raw DSoftBus
+     * length is never rewritten -- only the length we forward -- and the trim is
+     * logged so the evidence survives instead of being silently absorbed. */
+    unsigned int raw_len = data_len;
+    int trim_nul = 0;
+    if (((const unsigned char *)data)[data_len - 1] == '\0') {
+        data_len--;
+        trim_nul = 1;
+    }
+    if (data_len == 0) {
+        printf("CALLBACK_BODY result=skip channel=%d len=%u raw_len=%u trim_nul=%d\n",
+            g_channel_fd, data_len, raw_len, trim_nul);
+        fflush(stdout);
+        return;
+    }
     char *frame = (char *)malloc((size_t)data_len + 128);
     if (frame == NULL) {
         return;
@@ -199,7 +216,8 @@ static void OnBytesReceived(int session_id, const void *data, unsigned int data_
     used += (int)data_len;
     frame[used++] = '}';
     frame[used] = '\0';
-    printf("CALLBACK_BODY result=ok frame_bytes=%d\n", used);
+    printf("CALLBACK_BODY result=ok frame_bytes=%d raw_len=%u normalized_len=%u trim_nul=%d\n",
+        used, raw_len, data_len, trim_nul);
     fflush(stdout);
     /* The return value used to be discarded, which made two very different
      * failures indistinguishable in the logs:
@@ -551,9 +569,16 @@ static void HandleSend(int fd, const char *json)
         ReplySendOk(fd, message_id, 0);
         return;
     }
-    int ret = SendBytes(g_outbound_session, payload, (unsigned int)strlen(payload) + 1);
-    printf("BRIDGE_SEND message_id=%s bytes=%u result=%d session=%d\n",
-        message_id, (unsigned int)strlen(payload) + 1, ret, g_outbound_session);
+    /* SendBytes takes a byte-stream length, not a C-string length. The old `+ 1`
+     * put the terminator on the wire as protocol data: the peer copied that NUL
+     * into its own tty frame, where SendFrame's strlen() stopped one byte early,
+     * dropped the closing brace, and handed the host a complete, self-consistent,
+     * unparseable frame (2026-09-16). Every byte the bus sees must be payload the
+     * peer can parse. */
+    unsigned int payload_len = (unsigned int)strlen(payload);
+    int ret = SendBytes(g_outbound_session, payload, payload_len);
+    printf("BRIDGE_SEND message_id=%s payload_len=%u result=%d session=%d\n",
+        message_id, payload_len, ret, g_outbound_session);
     fflush(stdout);
     ReplySendOk(fd, message_id, ret == 0);
 }

@@ -358,6 +358,23 @@ while ((Get-Date) -lt $parseLimit) {
     }
     Start-Sleep -Seconds 2
 }
+Write-Host '--- guest bridge logs ---' -ForegroundColor Cyan
+$guestLogs = @{}
+foreach ($port in @($SerialPort1, $SerialPort2)) {
+    $out = & $serialScript -Port $port -Command 'cat /tmp/br.log' -CommandDelayMs 1500 -ReadTimeoutSec 25 | Out-String
+    Set-Content -LiteralPath (Join-Path $runDir "bridge-log-$port.log") -Value $out -Encoding utf8
+    $guestLogs[$port] = $out
+    # Show EVERY line, not a whitelist: the old 'BRIDGE_|SESSION_|RECEIVED' filter
+    # silently dropped CALLBACK_ENTER / CALLBACK_BODY / TTY_FORWARD_ATTEMPT and made a
+    # healthy callback look absent. The full text is also saved to bridge-log-$port.log.
+    ($out -split "`n" | Where-Object { $_.Trim().Length -gt 0 }) | ForEach-Object { Write-Host "  [node $port] $($_.Trim())" }
+}
+
+# --- pre-registered criteria (declared 2026-09-16 BEFORE this run; not adjusted after) ---
+# These six are the acceptance criteria for the payload-length fix. They are evaluated
+# from independent counters on both sides of the channel: host-side (send_ack_ok,
+# recv_frames, bad_frames) and guest-side (the bridge's own printf probes).
+$criteriaLines = @()
 $ok = $false
 if ($hostJson) {
     $hostJson | ConvertTo-Json -Depth 6 | Write-Host
@@ -369,10 +386,30 @@ if ($hostJson) {
         # ack and the recv land on different channels, so a single-port test would always fail.
         $acked = @($hostJson | Where-Object { $_.send_ack_ok -eq $true }).Count
         $received = @($hostJson | Where-Object { @($_.recv_frames).Count -gt 0 }).Count
-        Write-Host "cross-device counters: send_acked=$acked recv_seen=$received" -ForegroundColor Yellow
+        $badFrames = 0
+        foreach ($entry in $hostJson) { $badFrames += @($entry.bad_frames).Count }
+        $guestText = (($guestLogs.Values | ForEach-Object { [string]$_ }) -join "`n")
+        $cbEnter = ([regex]::Matches($guestText, 'CALLBACK_ENTER ')).Count
+        $cbBody = ([regex]::Matches($guestText, 'CALLBACK_BODY result=ok')).Count
+        $fwdOk = ([regex]::Matches($guestText, 'TTY_FORWARD_ATTEMPT [^\r\n]*result=0')).Count
+        $results = [ordered]@{
+            'OPEN_OK(send_ack=2)' = ($acked -eq 2)
+            'CALLBACK_ENTER=2' = ($cbEnter -eq 2)
+            'CALLBACK_BODY=2' = ($cbBody -eq 2)
+            'TTY_FORWARD=2' = ($fwdOk -eq 2)
+            'recv_frames=2' = ($received -eq 2)
+            'bad_frames=0' = ($badFrames -eq 0)
+        }
+        Write-Host '--- pre-registered criteria ---' -ForegroundColor Yellow
+        foreach ($key in $results.Keys) {
+            $verdictText = if ($results[$key]) { 'PASS' } else { 'FAIL' }
+            Write-Host ("  {0,-22} {1}" -f $key, $verdictText) -ForegroundColor $(if ($results[$key]) { 'Green' } else { 'Red' })
+            $criteriaLines += ($key + '=' + $verdictText)
+        }
+        Write-Host "counters: send_acked=$acked recv_seen=$received bad_frames=$badFrames cb_enter=$cbEnter cb_body=$cbBody fwd_ok=$fwdOk" -ForegroundColor Yellow
         $script:crossAcked = $acked
         $script:crossReceived = $received
-        $ok = ($acked -gt 0) -and ($received -gt 0)
+        $ok = -not ($results.Values -contains $false)
     } else {
         # Channel criterion: a devices answer is the product contract for liveness
         # (dsoftbus.py discover()); hello is fire-and-forget and is never acked.
@@ -382,18 +419,13 @@ if ($hostJson) {
     Write-Host 'host result file missing or unparsable' -ForegroundColor Red
 }
 
-Write-Host '--- guest bridge logs ---' -ForegroundColor Cyan
-foreach ($port in @($SerialPort1, $SerialPort2)) {
-    $out = & $serialScript -Port $port -Command 'cat /tmp/br.log' -CommandDelayMs 1500 -ReadTimeoutSec 25 | Out-String
-    Set-Content -LiteralPath (Join-Path $runDir "bridge-log-$port.log") -Value $out -Encoding utf8
-    # Same reason as above: show everything instead of a whitelist. The old
-    # 'BRIDGE_|SESSION_' filter hid CALLBACK_ENTER / CALLBACK_BODY /
-    # TTY_FORWARD_ATTEMPT from the run summary -- the probes added specifically to
-    # localise the failure. The full text is saved to bridge-log-$port.log anyway.
-    ($out -split "`n" | Where-Object { $_.Trim().Length -gt 0 }) | ForEach-Object { Write-Host "  [node $port] $($_.Trim())" }
-}
+# The guest-log collection used to sit here, i.e. AFTER the verdict had already been
+# decided from host-side counters alone. It now runs before it, because the
+# pre-registered criteria below include guest-side probes (CALLBACK_ENTER /
+# CALLBACK_BODY / TTY_FORWARD_ATTEMPT). A verdict that cannot see its own probes
+# reintroduces exactly the observability gap of 2026-09-16 19:45.
 
 $verdict = if ($ok) { 'BRIDGE_CHANNEL_VERIFIED' } else { 'BRIDGE_CHANNEL_FAILED' }
-Set-Content -LiteralPath (Join-Path $runDir 'verdict.txt') -Encoding utf8 -Value @("CHANNEL_OK=$ok", "VERDICT=$verdict")
+Set-Content -LiteralPath (Join-Path $runDir 'verdict.txt') -Encoding utf8 -Value (@("CHANNEL_OK=$ok") + $criteriaLines + @("VERDICT=$verdict"))
 Write-Host "VERDICT=$verdict" -ForegroundColor $(if ($ok) { 'Green' } else { 'Red' })
 if (-not $ok) { exit 1 }
