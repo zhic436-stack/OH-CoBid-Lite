@@ -289,6 +289,13 @@ G3 的 Bid 由程序按 `capability` 生成，**Bid 阶段不调用 LLM**。这�
 
 ## 八、快速开始
 
+> **完整操作手册见 [docs/使用手册.md](docs/使用手册.md)**（按「我想做什么」组织：PowerShell 命令、产物位置、常见坑、口径边界）。
+>
+> ⚠️ 下面的代码块是 **bash 语法**，Windows PowerShell 里抄不动：先执行 `$env:PYTHONPATH = "src"`，
+> 再运行 `python -m ohcobid.experiments ...`（去掉开头的 `PYTHONPATH=src`）。
+>
+> 只想先看看系统怎么协商（**不需要凭据、秒级**）：`python tools/demo_g3.py`
+
 ```bash
 # 运行全部离线测试（不触网、不依赖外部服务）
 python -m pytest -q
