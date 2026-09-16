@@ -4889,3 +4889,91 @@ severity 的区分能力要等类别更细（或引入 domain_match 的真实取
 `demo ✅ → 单测 → 护栏测试 → 再评估是否接入实验`
 下一步做 `tests/test_vdr.py`（状态机 / 终止性 / 阻断判据 / 指标计数）与
 `tests/test_vdr_isolation.py`（锁四个既有文件的 sha256 + `frozen_v1.json` 逐字段不变）。
+
+---
+
+## 会话 105（2026-09-16）｜VDR 单测 + 隔离护栏：**全量 349 项通过**，护栏经负向验证
+
+### 〇、结果一览
+
+| 项 | 数字 |
+|---|---|
+| 全量测试 | **349 passed in 147.44s**（原 298 + 新增 51） |
+| `tests/test_vdr.py` | **40 项**（约 0.2 s，纯离线） |
+| `tests/test_vdr_isolation.py` | **11 项** |
+| 护栏负向验证 | 给 `cross_check.py` 追加一行注释 → 立刻 FAIL 并打印新旧 hash → 还原 → 全绿 |
+
+### 一、测的是「理论假设」，不是代码行
+
+**① 状态机完整性**（会诊要求：审计链不可断）
+新增 `LEGAL_TRANSITIONS` 表 + `IllegalTransition` 异常。参数化覆盖 6 种非法跳转：
+`ARCHIVED→OPEN`（不得复活）、`OPEN→RESOLVED`（跳过验证 = 没有证据）、`VALIDATED→OPEN`、
+`RESOLVED→VALIDATED`、`OPEN→ARCHIVED`、`ARCHIVED→VALIDATED`；合法链
+`OPEN→VERIFYING→VALIDATED→RESOLVED→ARCHIVED` 逐步断言；同状态重复迁移为幂等空操作。
+
+**② 阻断判据**（会诊给的四行表，逐行落地）
+
+| 情况 | 实现判定 | 测试 |
+|---|---|---|
+| 严重且有证据 | `VALIDATED` + 权重 ≥ 0.6 → **阻断** | ✅ |
+| 有意见但无证据 | `DISPUTED` → **不阻断**（只记录） | ✅ |
+| 低可信反对 | 权重 < 阈值 → **记录但不阻断** | ✅ |
+| 已解决 | 状态非 VALIDATED → **不阻断** | ✅ |
+
+外加边界值：`severity=0.60` 阻断 / `0.59` 不阻断；F1–F4 严重度表逐项核对；
+不可验证的异议（validator 抛异常 → F3 → DISPUTED）确实不产生 Objection。
+
+**③ history 指标统计**（会诊点名：「不能被 ARCHIVED 吃掉」）
+两条回归测试直接钉住 demo 阶段抓到的两个缺陷：
+- `test_metrics_are_counted_from_history_not_current_status`：RESOLVED 后立刻 ARCHIVED，
+  若按 status 计数会永远统计成 0；
+- `test_resolution_closes_every_objection_from_the_same_round`：修正成功必须关闭**同轮全部**
+  针对旧答案的异议，否则「修正成功却仍阻断 Lock」。
+另测：无有效异议时 `detected_and_resolved_rate is None`（不污染平均）；
+四样审计字段（原方案/异议/修正/再验证）都在 `to_payload()` 里。
+
+**④ 终止性**（会诊：「模拟恶意 Agent 不停说"还有问题"」）
+- `WhackAMoleValidator`：每被问一次就换一个说法 → 参数化 **4×4 组合**下断言
+  `rounds ≤ max_rounds` 且 `resolution_attempts ≤ resolution_budget`；
+- `SameClaimValidator`：反复提**同一条**异议 → 内容哈希去重，`len(objections) == 1`，不可重开；
+- 默认硬上限 `MAX_ROUNDS=2` / `RESOLUTION_BUDGET=1` 单测断言；
+- `revise=None` 时不消耗预算；非法参数（`max_rounds=0`、`resolution_budget=-1`）抛 `ValueError`。
+
+### 二、★ 写测试时又发现两处缺陷（都会破坏会诊点名的性质）
+
+**缺陷 3：`vdr.py` 原本没有合法迁移表** —— `transition()` 只做赋值，**任何迁移都放行**，
+包括 `ARCHIVED→OPEN`（归档可复活）和 `OPEN→RESOLVED`（跳过验证）。
+这正是会诊说的「否则审计链断」。修法：加 6 条合法迁移 + `IllegalTransition`。
+
+**缺陷 4：参数 `disputed_blocks` 是 no-op 死代码** ——
+实现写成 `if disputed and disputed_blocks and not blockers: blockers = []`，**永远不改变任何东西**。
+这是设计阶段的空壳。修法：删除该参数（没有想清楚就别留着假装支持）。
+
+### 三、护栏三条腿（`test_vdr_isolation.py`）
+
+| 腿 | 内容 | 作用 |
+|---|---|---|
+| **L1** | `cross_check.py` / `locking.py` / `cobid.py` / `calibration.py` / `frozen_v1.json` 的 sha256 等于登记值（CRLF→LF 归一，避免跨机器误报）；另锁 `frozen_v1.json` 的语义字段（方法集 + `runs_expected=900`） | 源码字节未变 |
+| **L2** | 在**全新子进程**里 import G3 路径后，`sys.modules` 不含 `ohcobid.protocol.vdr`；静态扫描既有文件不出现 vdr 引用 | 依赖图不可达 |
+| **L3** | Phase 2-A 的 G3 汇总仍为 succ=0.9333 / undet=0.0 / calls=1.0 / tok=126.63；180 个 task 文件仍在 | 产物数值未变 |
+
+**故意不做的一条腿**：用真实 LLM 重跑 G3 与冻结产物逐字段比对——需要网络且属于大规模运行，
+超出边界。**L1+L2+L3 已足以证明「新增文件不改变既有行为」。**
+
+**护栏负向验证（证明它不是摆设）**：给 `cross_check.py` 追加一行 `# tamper-check` →
+护栏立刻 FAIL，报 `- bd71ccd9… + 3201f696…` → `git checkout --` 还原 → 全绿。
+「护栏测试本身会不会永远为真」这个问题，用一次真实破坏回答掉了。
+
+### 四、边界遵守
+
+不接 runner、不跑大规模实验、不修改既有协议文件；
+`git show --stat` 只有 3 个文件：`vdr.py`(+33/-4) + 两个**新增**测试文件。
+既有实验链、通信底座、`frozen_v1.json`、Phase 2-A 产物：一行未动（L1/L3 可证）。
+
+**提交**：`f268c1e`（已 push，`ddf8f10..f268c1e`）。
+
+### 五、下一步（等用户决定）
+
+按用户给的顺序，`demo ✅ → 单测 ✅ → 护栏 ✅` 已走完。
+下一格是「**再评估是否接入实验**」：要不要开 `G4_objection_loop` 臂、跑多大规模、
+以及 `G4_reliability` 扩展臂是否同时立项——**这一步必须用户拍板，我不擅自接 runner**。
