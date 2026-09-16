@@ -61,6 +61,32 @@ typedef struct {
 static DeviceEntry g_devices[MAX_DEVICES];
 static int g_device_count;
 
+/* --- peer session state ------------------------------------------------------
+ * The bridge used to be a one-way reflector: "send" was a stub that always
+ * answered ok=false, so no message could leave this node. These globals hold the
+ * DSoftBus session to the peer (so HandleSend can put real bytes on the bus) and
+ * the Python-side channel fd (so OnBytesReceived can hand received bytes back up).
+ * The session primitives are the ones softbus_probe.c already proved working in L3
+ * (JoinLNN -> OpenSession -> SendBytes, plus OnBytesReceived on the listener). */
+static int g_channel_fd = -1;
+static volatile int g_session_id = -1;
+/* The session we opened ourselves. OnSessionOpened fires for inbound sessions too, and
+ * letting those overwrite the id made each side send on the session the PEER had opened
+ * (measured 2026-09-16: node1 opened id=1 but sent on session=2). Sends use this. */
+static volatile int g_outbound_session = -1;
+static volatile int g_join_done;
+static volatile int g_join_result = -1;
+static char g_peer_network_id[NETWORK_ID_BUF_LEN];
+static ConnectionAddr g_peer_addr;
+static int g_peer_configured;
+static int SendFrame(int fd, const char *payload);
+
+/* Same values softbus_probe.c uses: the session name and group must match on both
+ * ends or OpenSession cannot find the peer's session server. */
+#define TARGET_SESSION_NAME "ohcobid_session"
+#define DEFAULT_GROUP "ohcobid_group"
+#define PEER_WAIT_SECONDS 30
+
 static void Log(const char *message)
 {
     printf("%s\n", message);
@@ -125,7 +151,10 @@ static void OnPublishFail(int publish_id, PublishFailReason reason)
 
 static int OnSessionOpened(int session_id, int result)
 {
-    printf("SESSION_OPENED id=%d result=%d\n", session_id, result);
+    if (result == 0) {
+        g_session_id = session_id;
+    }
+    printf("SESSION_OPENED id=%d result=%d outbound=%d\n", session_id, result, g_outbound_session);
     fflush(stdout);
     return result;
 }
@@ -136,11 +165,33 @@ static void OnSessionClosed(int session_id)
     fflush(stdout);
 }
 
+/* Forward whatever arrived on the bus to the Python side as a recv frame:
+ *   {"kind":"recv","from":"peer","message":<raw payload>}
+ * The payload is inserted verbatim, so the peer must send a JSON value - the Python
+ * protocol sends the message object, which is exactly that. */
 static void OnBytesReceived(int session_id, const void *data, unsigned int data_len)
 {
-    (void)data;
     printf("RECEIVED id=%d len=%u\n", session_id, data_len);
     fflush(stdout);
+    if (g_channel_fd < 0 || data == NULL || data_len == 0) {
+        return;
+    }
+    char *frame = (char *)malloc((size_t)data_len + 128);
+    if (frame == NULL) {
+        return;
+    }
+    int used = snprintf(frame, (size_t)data_len + 128,
+        "{\"kind\":\"recv\",\"from\":\"peer\",\"message\":");
+    if (used < 0) {
+        free(frame);
+        return;
+    }
+    memcpy(frame + used, data, data_len);
+    used += (int)data_len;
+    frame[used++] = '}';
+    frame[used] = '\0';
+    (void)SendFrame(g_channel_fd, frame);
+    free(frame);
 }
 
 static void OnMessageReceived(int session_id, const void *data, unsigned int data_len)
@@ -148,44 +199,73 @@ static void OnMessageReceived(int session_id, const void *data, unsigned int dat
     OnBytesReceived(session_id, data, data_len);
 }
 
+/* JoinLNN's callback: the peer's networkId is what OpenSession needs. */
+static void OnJoinResult(ConnectionAddr *addr, const char *network_id, int32_t result)
+{
+    (void)addr;
+    if (network_id != NULL) {
+        strncpy(g_peer_network_id, network_id, sizeof(g_peer_network_id) - 1);
+        g_peer_network_id[sizeof(g_peer_network_id) - 1] = '\0';
+    }
+    g_join_result = (int)result;
+    g_join_done = 1;
+    printf("JOIN_DONE networkId=%s result=%d\n", g_peer_network_id, g_join_result);
+    fflush(stdout);
+}
+
+/* Lifetime matters here, and it is the one thing softbus_probe got for free:
+ * DSoftBus keeps the pointer we hand to CreateSessionServer and dereferences it
+ * from its own threads long after we return. probe's listener lives in main()
+ * (alive for the whole process); the bridge's used to live in StartBus frame, so it was already recycled stack by the time the first inbound byte
+ * arrived -- which is exactly the observed asymmetry: OnSessionOpened fired
+ * (called while the frame was alive), OnBytesReceived never did.
+ * Make it file-scope static so it outlives every caller. */
+static const ISessionListener g_listener = {
+    .OnSessionOpened = OnSessionOpened,
+    .OnSessionClosed = OnSessionClosed,
+    .OnBytesReceived = OnBytesReceived,
+    .OnMessageReceived = OnMessageReceived,
+};
+
+/* Same lifetime rule as g_listener above, applied to EVERY struct we hand to
+ * DSoftBus. The two callbacks are the must-fix class (DSoftBus keeps the
+ * pointer and invokes them asynchronously from its own threads). The two info
+ * structs are kept here defensively: this image is an openEuler DSoftBus
+ * compatibility stack, and we have no evidence that it copies them during the
+ * call, so we do not assume it does. Cost of hoisting: zero. */
+static PublishInfo g_publish = {
+    .publishId = SUBSCRIBE_ID,
+    .mode = DISCOVER_MODE_PASSIVE,
+    .medium = COAP,
+    .freq = LOW,
+    .capability = DEFAULT_CAPABILITY,
+};
+static IPublishCallback g_publishCallback = {
+    .OnPublishSuccess = OnPublishSuccess,
+    .OnPublishFail = OnPublishFail,
+};
+static SubscribeInfo g_subscribe = {
+    .subscribeId = SUBSCRIBE_ID,
+    .mode = DISCOVER_MODE_ACTIVE,
+    .medium = COAP,
+    .freq = LOW,
+    .isSameAccount = false,
+    .isWakeRemote = false,
+    .capability = DEFAULT_CAPABILITY,
+};
+static IDiscoveryCallback g_discoveryCallback = {
+    .OnDeviceFound = OnDeviceFound,
+    .OnDiscoverFailed = OnDiscoveryFail,
+    .OnDiscoverySuccess = OnDiscoverySuccess,
+};
+
 static int StartBus(void)
 {
-    const ISessionListener listener = {
-        .OnSessionOpened = OnSessionOpened,
-        .OnSessionClosed = OnSessionClosed,
-        .OnBytesReceived = OnBytesReceived,
-        .OnMessageReceived = OnMessageReceived,
-    };
-    PublishInfo publish = {
-        .publishId = SUBSCRIBE_ID,
-        .mode = DISCOVER_MODE_PASSIVE,
-        .medium = COAP,
-        .freq = LOW,
-        .capability = DEFAULT_CAPABILITY,
-    };
-    IPublishCallback publishCallback = {
-        .OnPublishSuccess = OnPublishSuccess,
-        .OnPublishFail = OnPublishFail,
-    };
-    SubscribeInfo subscribe = {
-        .subscribeId = SUBSCRIBE_ID,
-        .mode = DISCOVER_MODE_ACTIVE,
-        .medium = COAP,
-        .freq = LOW,
-        .isSameAccount = false,
-        .isWakeRemote = false,
-        .capability = DEFAULT_CAPABILITY,
-    };
-    IDiscoveryCallback discoveryCallback = {
-        .OnDeviceFound = OnDeviceFound,
-        .OnDiscoverFailed = OnDiscoveryFail,
-        .OnDiscoverySuccess = OnDiscoverySuccess,
-    };
-    int ret = CreateSessionServer(PACKAGE_NAME, LOCAL_SESSION_NAME, &listener);
+    int ret = CreateSessionServer(PACKAGE_NAME, LOCAL_SESSION_NAME, &g_listener);
     printf("SESSION_SERVER result=%d\n", ret);
-    ret = PublishService(PACKAGE_NAME, &publish, &publishCallback);
+    ret = PublishService(PACKAGE_NAME, &g_publish, &g_publishCallback);
     printf("PUBLISH_REQUEST result=%d\n", ret);
-    ret = StartDiscovery(PACKAGE_NAME, &subscribe, &discoveryCallback);
+    ret = StartDiscovery(PACKAGE_NAME, &g_subscribe, &g_discoveryCallback);
     printf("DISCOVERY_REQUEST result=%d\n", ret);
     fflush(stdout);
     return ret;
@@ -289,20 +369,149 @@ static void HandleDiscover(int fd)
     (void)SendFrame(fd, frame);
 }
 
+/* Copy the raw text of a top-level JSON object value verbatim (e.g. the value of
+ * "message"). JsonStringField only handles string scalars, and the protocol sends
+ * the message as an object, so the substring up to its matching brace is needed. */
+static int JsonObjectField(const char *json, const char *field, char *out, size_t cap)
+{
+    char marker[64];
+    (void)snprintf(marker, sizeof(marker), "\"%s\":", field);
+    const char *start = strstr(json, marker);
+    if (start == NULL) {
+        return -1;
+    }
+    start += strlen(marker);
+    while (*start == ' ' || *start == '\t') {
+        start++;
+    }
+    if (*start != '{') {
+        return -1;
+    }
+    int depth = 0;
+    int in_string = 0;
+    size_t used = 0;
+    for (const char *p = start; *p != '\0'; p++) {
+        char c = *p;
+        if (in_string) {
+            if (c == '\\' && p[1] != '\0') {
+                if (used + 1 < cap) { out[used++] = c; }
+                p++;
+                c = *p;
+            } else if (c == '"') {
+                in_string = 0;
+            }
+        } else if (c == '"') {
+            in_string = 1;
+        } else if (c == '{') {
+            depth++;
+        } else if (c == '}') {
+            depth--;
+            if (depth == 0) {
+                if (used + 1 < cap) { out[used++] = c; out[used] = '\0'; return 0; }
+                return -1;
+            }
+        }
+        if (used + 1 < cap) { out[used++] = c; }
+    }
+    return -1;
+}
+
+/* Bring up (once) the DSoftBus session to the peer, reusing the exact sequence that
+ * softbus_probe.c proved in L3: JoinLNN by IP -> OnJoinResult gives the peer's
+ * networkId -> OpenSession -> the listener's OnSessionOpened stores the session id. */
+static int OpenPeerSession(void)
+{
+    if (g_outbound_session >= 0) {
+        return 0;
+    }
+    int join_ret = JoinLNN(PACKAGE_NAME, &g_peer_addr, OnJoinResult);
+    printf("BRIDGE_JOIN_REQUEST ip=%s result=%d\n", g_peer_addr.info.ip.ip, join_ret);
+    fflush(stdout);
+    if (join_ret != 0) {
+        g_join_done = 1;
+    }
+    for (int waited = 0; waited < PEER_WAIT_SECONDS && !g_join_done; waited++) {
+        sleep(1);
+    }
+    if (!(g_join_done && g_join_result == 0)) {
+        printf("BRIDGE_JOIN_FAILED result=%d\n", g_join_result);
+        fflush(stdout);
+        return -1;
+    }
+    SessionAttribute attr = {0};
+    attr.dataType = TYPE_BYTES;
+    attr.linkTypeNum = 1;
+    attr.linkType[0] = LINK_TYPE_WIFI_WLAN_2G;
+    attr.attr.streamAttr.streamType = RAW_STREAM;
+    int sid = OpenSession(LOCAL_SESSION_NAME, TARGET_SESSION_NAME,
+        g_peer_network_id, DEFAULT_GROUP, &attr);
+    printf("BRIDGE_OPEN_SESSION id=%d peer=%s\n", sid, g_peer_network_id);
+    fflush(stdout);
+    if (sid >= 0) {
+        g_outbound_session = sid;
+    }
+    /* Wait for the open callback for OUR session before sending. Sending right after
+     * OpenSession returns answers -10992 because the session is not confirmed yet
+     * (measured 2026-09-16: SEND ran before "SESSION_OPENED id=2 outbound=2" arrived).
+     * softbus_probe waits on the callback for the same reason. */
+    for (int waited = 0; waited < 15 && g_session_id != g_outbound_session; waited++) {
+        sleep(1);
+    }
+    if (g_session_id != g_outbound_session) {
+        printf("BRIDGE_SESSION_NOT_CONFIRMED outbound=%d last=%d\n",
+            g_outbound_session, g_session_id);
+        fflush(stdout);
+    }
+    return g_outbound_session < 0 ? -1 : 0;
+}
+
+static void ReplySendOk(int fd, const char *message_id, int ok)
+{
+    char reply[256];
+    (void)snprintf(reply, sizeof(reply),
+        "{\"kind\":\"send_ok\",\"message_id\":\"%s\",\"ok\":%s}",
+        message_id, ok ? "true" : "false");
+    (void)SendFrame(fd, reply);
+}
+
 static void HandleSend(int fd, const char *json)
 {
     char message_id[96];
     if (JsonStringField(json, "message_id", message_id, sizeof(message_id)) != 0) {
         (void)strncpy(message_id, "unknown", sizeof(message_id) - 1);
     }
-    /* Sessions are not wired up yet; reporting ok=false keeps the Python side's
-     * broadcast_drops accounting honest instead of silently losing messages. */
-    char reply[256];
-    (void)snprintf(reply, sizeof(reply),
-        "{\"kind\":\"send_ok\",\"message_id\":\"%s\",\"ok\":false}", message_id);
-    printf("BRIDGE_SEND_UNSUPPORTED message_id=%s\n", message_id);
+    /* ok=false is reported honestly whenever the message cannot be put on the bus,
+     * so the Python side's drop accounting stays truthful instead of silently
+     * losing messages (that is what the old stub did). */
+    if (!g_peer_configured) {
+        printf("BRIDGE_SEND_NO_PEER message_id=%s\n", message_id);
+        fflush(stdout);
+        ReplySendOk(fd, message_id, 0);
+        return;
+    }
+    char *payload = (char *)malloc(MAX_FRAME);
+    if (payload == NULL) {
+        ReplySendOk(fd, message_id, 0);
+        return;
+    }
+    if (JsonObjectField(json, "message", payload, MAX_FRAME) != 0) {
+        printf("BRIDGE_SEND_NO_MESSAGE message_id=%s\n", message_id);
+        fflush(stdout);
+        free(payload);
+        ReplySendOk(fd, message_id, 0);
+        return;
+    }
+    if (OpenPeerSession() != 0) {
+        free(payload);
+        ReplySendOk(fd, message_id, 0);
+        return;
+    }
+    int ret = SendBytes(g_outbound_session, payload, (unsigned int)strlen(payload) + 1);
+    printf("BRIDGE_SEND message_id=%s bytes=%u result=%d session=%d\n",
+        message_id, (unsigned int)strlen(payload) + 1, ret, g_outbound_session);
     fflush(stdout);
-    (void)SendFrame(fd, reply);
+    free(payload);
+    ReplySendOk(fd, message_id, ret == 0);
 }
 
 static void ServeClient(int fd, int deadline)
@@ -373,6 +582,16 @@ int main(int argc, char **argv)
     }
     int port = atoi(argv[1]);
     int seconds = atoi(argv[2]);
+    /* Optional peer address (argv[3] = peer IP, argv[4] = port, default 5684).
+     * Without it the bridge stays a pure reflector and refuses every send. */
+    if (argc >= 4) {
+        memset(&g_peer_addr, 0, sizeof(g_peer_addr));
+        g_peer_addr.type = CONNECTION_ADDR_ETH;
+        (void)strncpy(g_peer_addr.info.ip.ip, argv[3], sizeof(g_peer_addr.info.ip.ip) - 1);
+        g_peer_addr.info.ip.port = (argc >= 5) ? (uint16_t)atoi(argv[4]) : 5684;
+        g_peer_configured = 1;
+        printf("PEER ip=%s port=%u\n", g_peer_addr.info.ip.ip, g_peer_addr.info.ip.port);
+    }
     if (seconds < 5) {
         seconds = 5;
     }
@@ -416,6 +635,7 @@ int main(int argc, char **argv)
         }
         printf("BRIDGE_CHANNEL path=%s seconds=%d\n", argv[1], seconds);
         fflush(stdout);
+        g_channel_fd = fd;   /* OnBytesReceived hands bus traffic back up this channel */
         ServeClient(fd, deadline);
         close(fd);
         StopDiscovery(PACKAGE_NAME, SUBSCRIBE_ID);
@@ -447,6 +667,7 @@ int main(int argc, char **argv)
             continue;
         }
         Log("BRIDGE_CLIENT_CONNECTED");
+        g_channel_fd = client;
         ServeClient(client, deadline);
         close(client);
         Log("BRIDGE_CLIENT_CLOSED");

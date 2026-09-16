@@ -3112,3 +3112,65 @@ python tools/run_cross_device_g3.py                    ->  实验 l4_cross_devic
 ### 一条过程教训
 - 我最初给测试写的是「cost metrics 都比 Debate 低」——那是方案期望的形状。实测直接把它打红：`messages_sent` 比 Debate **多** 1 条且显著。
 - 处理：**改测试去锁实测值，而不是改断言迁就预期**。现在测试同时锁住「质量与 Debate 打平」「LLM 调用确实更低」「消息条数确实更高」。
+
+---
+
+## 会话 68（2026-09-16）· 🔑 跨设备接收回调：定位到「listener 栈变量悬垂指针」并已修
+
+### 一、诊断过程（外部会诊 + 静态差分）
+- A1 的 `-ProbeAb` 后台任务实测**挂死**：运行 9,111,886 ms（≈2.5 小时）而脚本预算约 10 分钟，且输出被 `Out-String` 全缓冲、零反馈 → 已 `job_kill`（pwsh-27）。**教训：这类长脚本必须给硬超时并把输出实时落盘**。
+- 转而做**零 QEMU 成本的静态差分**（把 `softbus_probe.c`（已知能收）与 `softbus_bridge.c`（收不到）逐段对比），一次命中。
+
+### 二、根因（有 file:line，且能解释「探针能收、桥不能」的全部不对称）
+
+| | softbus_probe.c（**能收到**） | softbus_bridge.c（收不到） |
+|---|---|---|
+| listener 定义位置 | `main()` 内，**第 189 行** | `StartBus()` 内，**原第 218 行** |
+| 存储期 | 自动（栈），但 `main` 帧**终身存在**（进程活着就不回收） | 自动（栈），`StartBus()` **一返回即失效** |
+| 交给 `CreateSessionServer` 的指针 | 全程有效 | **悬垂**——`StartBus()` 返回后该栈内存被后续调用（OpenPeerSession / printf / 通道 I/O）复用 |
+
+DSoftBus 会把 `CreateSessionServer` 收到的 listener 指针**長期持有**，并在**自己的线程**里解引用。于是：
+- `OnSessionOpened` **会**触发（它在 `StartBus()`/`OpenPeerSession()` 调用期间就被回调，那时栈帧还活着）；
+- `OnBytesReceived` **不触发**（它发生在很久以后，那时栈帧早已被回收 → 解引用悬垂指针）。
+
+这**精确解释**了此前所有观测：两侧 `SESSION_OPENED result=0` 都打了，`SendBytes result=0`、宿主 `send_acked=2`，但对端永远没有 `RECEIVED`/`recv_seen=0`。也解释了 WORKLOG:2532 的「同环境 probe 能收」——probe 只是**恰好把 listener 放在 main 里**，免费得到了正确生命周期。
+
+### 三、修复（已落代码，2 处）
+1. 把 listener 从 `StartBus()` 的块作用域提升为**文件作用域 static**：`static const ISessionListener g_listener = {...}`，并在其上方写明生命周期原因（避免后人再踩）。
+2. `CreateSessionServer(PACKAGE_NAME, LOCAL_SESSION_NAME, &listener)` → `&g_listener`。
+
+### 四、待做（下一步，低成本）
+- 用 Zig 交叉编译脚本重新编译桥并部署，重跑一次跨设备实验；若 `recv_seen>0` 出现，则跨设备闭环成立。
+- 按外部会诊建议，给桥补 5 条打点（`CREATE_SERVER_BEGIN/RESULT`、`ON_SESSION_OPENED`、`ON_BYTES_RECEIVED`、`ON_SESSION_CLOSED`），并**打印运行时的 pkg/session 名原文**（不信宏）。
+- 给 `run_bridge_channel.ps1` 加**硬超时 + 实时落盘**，避免再次静默挂死 2.5 小时。
+
+---
+
+## 会话 69（2026-09-16）· DSoftBus 回调生命周期全量审计（按会诊建议做完）
+
+外部会诊确认根因（listener 悬垂指针）与 DSoftBus 持有语义吻合，并指出：`StartBus()` 里**其余交给 DSoftBus 的结构体也是栈变量**，预计还藏同类问题。已逐个审计并处理。
+
+### 审计结果与处置（`adapters/ohos/softbus_bridge.c`）
+
+| 对象 | 原存储期 | 风险 | 处置 |
+|---|---|---|---|
+| `ISessionListener` | `StartBus()` 栈 | **已确认根因**（DSoftBus 长期持有并异步解引用） | → `static const ISessionListener g_listener` |
+| `IPublishCallback` | `StartBus()` 栈 | **同类必修**（`OnPublishSuccess/Fail` 异步回调） | → `static IPublishCallback g_publishCallback` |
+| `IDiscoveryCallback` | `StartBus()` 栈 | **同类必修**（`OnDeviceFound/Failed/Success` 异步回调） | → `static IDiscoveryCallback g_discoveryCallback` |
+| `PublishInfo` | `StartBus()` 栈 | 低（多数实现调用期复制），但本镜像是 openEuler 兼容栈，**无证据表明它复制** | → `static PublishInfo g_publish`（防御性，代价为 0） |
+| `SubscribeInfo` | `StartBus()` 栈 | 同上 | → `static SubscribeInfo g_subscribe` |
+
+同时把三处调用点改为传文件作用域对象：`CreateSessionServer(..., &g_listener)`、`PublishService(..., &g_publish, &g_publishCallback)`、`StartDiscovery(..., &g_subscribe, &g_discoveryCallback)`。
+
+**未发现**第三批风险（把 `malloc` 出来的名字指针注册给 DSoftBus 后再 `free`）：本文件里的 pkg/session 名都是字符串字面量（`PACKAGE_NAME` / `LOCAL_SESSION_NAME`），静态存储期，安全。
+
+### 由此得到一条可复用的工程规范（已写进代码注释）
+> **凡是交给常驻系统组件（DSoftBus）的结构体，其生命周期必须长于该组件的持有期；绝不能放在函数栈上。**
+> 本项目具体化为：`ISessionListener` / `IPublishCallback` / `IDiscoveryCallback` 一律文件作用域 static；`PublishInfo` / `SubscribeInfo` 一并 static 以免去「这个版本到底复不复制」的不确定性。
+
+这条已经不只是「修了个 bug」，而是可写进比赛文档的工程性结论——**它解释了「探针能收、桥收不到」这一类不对称现象的通用成因**。
+
+### 待做（下一步）
+- Zig 交叉编译重新编译桥 + 部署 + 重跑一次跨设备实验，看 `recv_seen` 是否 > 0（此前一直为 0）。
+- 给桥补 5 条打点（CREATE_SERVER_BEGIN/RESULT、ON_SESSION_OPENED、ON_BYTES_RECEIVED、ON_SESSION_CLOSED），并打印**运行时**的 pkg/session 名原文（不信宏）。
+- `run_bridge_channel.ps1` 加**硬超时 + 输出实时落盘**（本轮有任务静默挂死 2.5 小时）。
