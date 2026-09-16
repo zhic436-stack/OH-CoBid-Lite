@@ -489,20 +489,23 @@ static void HandleSend(int fd, const char *json)
         ReplySendOk(fd, message_id, 0);
         return;
     }
-    char *payload = (char *)malloc(MAX_FRAME);
-    if (payload == NULL) {
-        ReplySendOk(fd, message_id, 0);
-        return;
-    }
+    /* Ownership: DSoftBus is handed this pointer and may read it on its own
+     * thread after SendBytes() returns. Freeing it right after the call (what
+     * this used to do) hands the bus an already-freed heap block. static storage
+     * duration keeps it alive for the whole process; the send path is
+     * single-threaded today, so a single buffer cannot be clobbered.
+     * NOTE (architecture): this is the short-term 2-node fix only. With three
+     * nodes / concurrent agents a shared buffer would interleave payloads, so the
+     * long-term shape is Agent -> send queue -> worker -> SendBytes. That worker
+     * is the same one we need for the non-blocking receive path. */
+    static char payload[MAX_FRAME];
     if (JsonObjectField(json, "message", payload, MAX_FRAME) != 0) {
         printf("BRIDGE_SEND_NO_MESSAGE message_id=%s\n", message_id);
         fflush(stdout);
-        free(payload);
         ReplySendOk(fd, message_id, 0);
         return;
     }
     if (OpenPeerSession() != 0) {
-        free(payload);
         ReplySendOk(fd, message_id, 0);
         return;
     }
@@ -510,7 +513,6 @@ static void HandleSend(int fd, const char *json)
     printf("BRIDGE_SEND message_id=%s bytes=%u result=%d session=%d\n",
         message_id, (unsigned int)strlen(payload) + 1, ret, g_outbound_session);
     fflush(stdout);
-    free(payload);
     ReplySendOk(fd, message_id, ret == 0);
 }
 
