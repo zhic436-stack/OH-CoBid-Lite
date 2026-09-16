@@ -1,0 +1,8 @@
+﻿START 2026-09-16T09:27:32.2125421+08:00
+pair-pids 2
+STAGE interfaces + softbus binding
+node1 1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever | 2: eth0    inet 192.168.10.2/24 scope global eth0\       valid_lft forever preferred_lft forever |  eth0 |  eth1 | [32mqemu-aarch64 ~[m # [Kgrep -c "GetNetworkIfIp ifName:eth0 ok" /tmp/softbus_server.log [A[32mqemu-aarch64 ~[m # grep -c "GetNetworkIfIp ifName:eth0 ok" /tmp/softbus_server.lo[Kg
+STAGE host->guest tcp
+host-connect OK
+node1-recv echo ===RECV===; cat /tmp/nc1.txt | ===RECV===
+STAGE done

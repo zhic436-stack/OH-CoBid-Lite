@@ -1,0 +1,4 @@
+﻿base64 -d /tmp/softbus_bridge.b64 > /tmp/softbus_bridge; cp /tmpp/softbus_bridge /root/softbus_bridge; chmod +x /root/softbus_bridge; mkdir -p /llib; ln -sf /lib64/ld-linux-aarch64.so.1 /lib/ld-linux-aarch64.so.1; sha256sum /rroot/softbus_bridge
+e8fd311b272077f0f50f2e9d4ab9cca6d885dceab63066a0fc8b72a89f3308d8  /root/softbus_bridge
+[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
+

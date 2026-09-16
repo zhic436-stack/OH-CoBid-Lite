@@ -118,6 +118,7 @@ Python 侧统一走**字节通道**，正是为了不为大小分叉。
 | `hichain_pair.c` | 非交互版 hichain 建群/加入（`host` / `join`），用于建立设备信任 |
 | `softbus_probe.c` | DSoftBus 探针：`server` 被动模式、以及主动 JoinLNN+OpenSession+SendBytes |
 | `bcast_probe.c` | 网络排查探针：`listen` / `send` / `sniff`，用于判断广播是否跨越 QEMU 链路 |
+| `softbus_bridge.c` | **设备侧桥**：把 DSoftBus 接到 Python 的桥接协议（`hello` / `discover`→`devices`；`send` 暂回 `ok:false`）。用法 `softbus_bridge <tcp端口> <秒数>`；宿主侧经 `run_qemu_pair.ps1 -BridgeGuestPort/-BridgeHostPortN` 转发访问 |
 
 启动前在 `D:\oee-img` 放置镜像，并可选地按
 `qemu_image_manifest.example.json` 建立 `qemu_image_manifest.json` 记录

@@ -25,6 +25,14 @@ param(
     [int]$SocketPort = 12345,
     [int]$SerialPort1 = 12346,
     [int]$SerialPort2 = 12347,
+    # Host-to-guest TCP forwarding. "-netdev socket" only wires the two guests to
+    # each other, so the Python side (which runs on the Windows host) has no way to
+    # reach a bridge inside a guest. Setting BridgeGuestPort plus one host port per
+    # node adds a user-mode NIC with hostfwd, giving 127.0.0.1:<hostPort> -> guest.
+    # The NIC is added last so it enumerates as eth1 and DSoftBus keeps binding eth0.
+    [int]$BridgeGuestPort = 0,
+    [int]$BridgeHostPort1 = 0,
+    [int]$BridgeHostPort2 = 0,
     [string]$LogDir = (Join-Path $PSScriptRoot 'evidence\qemu-runs'),
     [switch]$DryRun,
     [switch]$Stop
@@ -156,6 +164,21 @@ if ($NetworkMode -eq 'Multicast') {
         '-netdev', "socket,id=n2,connect=127.0.0.1:$SocketPort",
         '-device', 'virtio-net-device,netdev=n2,mac=52:54:00:12:34:57'
     )
+}
+
+if ($BridgeGuestPort -gt 0) {
+    if ($BridgeHostPort1 -gt 0) {
+        $net1 += @(
+            '-netdev', "user,id=u1,hostfwd=tcp:127.0.0.1:$BridgeHostPort1-:$BridgeGuestPort",
+            '-device', 'virtio-net-device,netdev=u1,mac=52:54:00:12:34:58'
+        )
+    }
+    if ($BridgeHostPort2 -gt 0) {
+        $net2 += @(
+            '-netdev', "user,id=u2,hostfwd=tcp:127.0.0.1:$BridgeHostPort2-:$BridgeGuestPort",
+            '-device', 'virtio-net-device,netdev=u2,mac=52:54:00:12:34:59'
+        )
+    }
 }
 
 if ($DryRun) {

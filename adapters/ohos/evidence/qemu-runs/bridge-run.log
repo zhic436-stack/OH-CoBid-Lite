@@ -1,0 +1,8 @@
+﻿START 2026-09-16T09:30:12.4903759+08:00
+qemu-at-start=2
+shim Match          : True
+bridge Match          : True
+STAGE shim-restart both nodes
+STAGE run bridge on node1
+STAGE ready for python
+STAGE done

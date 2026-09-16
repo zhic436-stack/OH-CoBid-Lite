@@ -636,3 +636,61 @@ adapters/ohos/run_qemu_l3.ps1
 * 最小发现窗口未测（本轮工具已支持 `softbus_probe wait <秒>`／`server <秒>`，`W5` 那臂当时未跑出）。
 * Python 侧 `discover()` 尚未接到这条链路（本次验收是 C 探针级别的证明）。
 * L4 最小端到端（3 tasks × 1 seed × G3，真实 DeepSeek）未开始。
+
+## 十五、Python ↔ 设备桥：通道打通、桥已写出、卡在 -998（2026-09-16）
+
+### 为什么要先修通道
+
+Python 跑在 Windows 上，桥要跑在 QEMU 客户机里，而 `-netdev socket` **只把两台客户机连在一起**，
+宿主机根本进不去。所以第一件事是给 QEMU 加一条 host→guest 的 TCP 通路。
+
+`run_qemu_pair.ps1` 新增参数：`-BridgeGuestPort <guest端口>` + `-BridgeHostPort1/2 <宿主端口>`，
+为每台客户机追加一张 user 网卡（`-netdev user,hostfwd=tcp:127.0.0.1:HOST-:GUEST`）。
+
+已验证（同一次启动内）：
+
+* 客户机出现 **eth1**（第二张网卡），eth0 仍是 192.168.10.2/24，DSoftBus 照旧绑 eth0；
+* 宿主机 `TcpClient('127.0.0.1', 19527)` **连接成功**。
+
+### 设备侧桥（新增 `adapters/ohos/softbus_bridge.c`）
+
+为什么新写而不是继续用 `dsoftbus_gateway.c`：后者是一份**骨架**（`handle_discover` 直接回空列表，
+还有一堆 `【待核对】` 的猜测头文件路径），而 `softbus_probe.c` 里的 DSoftBus 调用链**在本镜像上已被证明可用**，
+照它写才对得上 SDK。
+
+桥实现了：`hello`（记录 node_id）、`discover` → `devices`（真实 DSoftBus 发现结果 + 对端 ETH ip/port）、
+`send` → **故意回 `send_ok{ok:false}`**（会话还没接，宁可让 Python 侧记一次丢包，也不谎报投递成功）。
+
+`trusted` 目前**恒为 false**：CoAP 发现只能证明"看得见"，没有做 deviceauth 群组校验就不敢写 true——
+这正是 `dsoftbus.py` 里写明的那个坑，桥选择站在安全的一侧。
+
+### 当前卡点：`CreateSessionServer` 返回 -998
+
+```text
+SESSION_SERVER result=-998      <- -998 = SOFTBUS_INVALID_PARAM
+（SOFTBUS_COMMOM_ERR_BASE = -1000；-999 是 TIMEOUT，-998 是 INVALID_PARAM）
+```
+
+同一个调用在 `softbus_probe` 里返回 0，桥里返回 -998。已知的差异与排查记录：
+
+* 探针的包名是 `ohcobid_probe`，桥是 `ohcobid_bridge`；两处 session 名都是 `ohcobid_session`。
+  社区源码的 `CheckPackageName()` 只认已注册的包名，**但镜像是打过补丁的 fork，不能直接套用**。
+* 本轮修掉过一个自伤：桥最初把 `ISessionListener` / `IPublishCallback` 写成**全零结构体**，
+  DSoftBus 解引用空回调——探针里本来有真回调，我照抄时漏了。补齐后仍是 -998，故不是这个原因。
+* 对照实验**没做成功**：本轮两次尝试都被串口问题打断（一次是探针根本没部署到这台机器上 → `Exit 127`；
+  一次是两边日志都为空），所以"包名差异是否是原因"**尚无证据**。
+
+### 下一轮的第一件事（已界定清楚）
+
+1. 把探针与桥部署到**同一台**客户机（同一启动），各自启动一次，对照 `SESSION_SERVER result`：
+   * 若探针 0 / 桥 -998 → 变量在包名或结构体内容，把桥的包名临时改成 `ohcobid_probe` 复测；
+   * 若两者都 -998 → 是环境（例如残留注册或软总线状态），与包名无关。
+2. 串口是当前最不稳的一环：`send_qemu_serial.ps1` 没有重连重试（只有 `coap_discovery_rounds.ps1` 有），
+   应把重试下沉到 `send_qemu_serial.ps1` 或所有调用点，否则对照实验会持续被装置噪声淹没。
+3. Python 侧链路本身已验证可用：`TcpGatewayClient.connect()` 能连上宿主端口并发出 `discover`
+   （超时后返回空列表，而不是异常）——**缺的只是设备侧那把桥**。
+
+### 当前诚实表述
+
+> host→guest TCP 通路已建立并验证；设备侧桥已写出并部署，但它的 `CreateSessionServer` 返回 -998，
+> 因此 **Python `discover()` 还没有拿到过真实设备列表**。这一步没完成之前，不要写"Python 侧已接入 DSoftBus"。
