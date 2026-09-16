@@ -7,3 +7,5 @@ probe12346 Match          : True
 so12347 Match          : True
 probe12347 Match          : True
 STAGE rounds A/C with reset
+ROUNDS-FAIL QEMU serial command marker was not observed within 30 seconds.
+STAGE done

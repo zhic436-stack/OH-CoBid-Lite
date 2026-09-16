@@ -1,0 +1,5 @@
+﻿cat /tmp/round-probe2.log | grep -E "DEVICE_FOUND|DEVICE_ADDR|REESULT"
+RESULT found=0 joined=0 join_result=-1 session=-1 sent=0 received=0
+[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
+
+

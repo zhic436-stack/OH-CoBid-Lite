@@ -1,0 +1,12 @@
+﻿START 2026-09-16T08:14:12.2283149+08:00
+STAGE stop-old-pair
+STAGE fresh-pair
+pair-pids 2
+prov12346 LOGIN_OK=True ROOT_OK=True IP_OK=True SN_OK=True
+prov12347 LOGIN_OK=True ROOT_OK=True IP_OK=True SN_OK=True
+so12346 Match          : True
+probe12346 Match          : True
+so12347 Match          : True
+probe12347 Match          : True
+STAGE interleaved A,C,A,C,A
+STAGE done
