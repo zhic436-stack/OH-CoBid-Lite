@@ -239,6 +239,18 @@
     var dTok = pctDown(g2c.total_tokens, g3c.total_tokens);
     var dCall = pctDown(g2c.llm_calls, g3c.llm_calls);
 
+    var hero = join([
+      "<div class='card hero'>",
+        "<div class='hl'><div class='big'>↓" + (dCall == null ? "—" : dCall + "%") + "</div>",
+          "<div class='lead'>大模型调用次数</div>",
+          "<div class='sub'>" + num(g3c.llm_calls) + " 次 &nbsp;vs&nbsp; " + num(g2c.llm_calls) + " 次</div></div>",
+        "<div class='arrow'>▸</div>",
+        "<div class='hr'><div class='big2'>↓" + (dTok == null ? "—" : dTok + "%") + "</div>",
+          "<div class='lead'>token 消耗</div>",
+          "<div class='sub'>" + num(g3c.total_tokens) + " &nbsp;vs&nbsp; " + num(g2c.total_tokens) + "</div></div>",
+      "</div>"
+    ]);
+
     var head = join([
       "<div class='grid k3'>",
         card("大模型调用", num(g3c.llm_calls) + " <span class='muted' style='font-size:14px'>vs " + num(g2c.llm_calls) + "</span>",
@@ -258,6 +270,7 @@
     var agg = aggregateTable();
 
     return join([
+      hero,
       head,
       "<div class='card' style='margin-top:16px'><h3>同一个任务的代价对比</h3>",
       "<div class='cap'>任务 " + esc((r.task || {}).task_id || "") + " · 两条都是真实 artifact，不是示意</div>",
