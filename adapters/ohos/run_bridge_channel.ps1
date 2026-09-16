@@ -370,11 +370,30 @@ foreach ($port in @($SerialPort1, $SerialPort2)) {
     ($out -split "`n" | Where-Object { $_.Trim().Length -gt 0 }) | ForEach-Object { Write-Host "  [node $port] $($_.Trim())" }
 }
 
+# --- evidence bundle: build identity -----------------------------------------
+# A run directory must be able to prove WHICH artifact produced it, otherwise a
+# result can be attributed to the wrong build (the same failure mode the stale-artifact
+# guard covers on the binary side). Recorded per run, both ends, plus the repo state.
+$buildIds = @()
+foreach ($port in @($SerialPort1, $SerialPort2)) {
+    $nodeNo = if ($port -eq $SerialPort1) { 1 } else { 2 }
+    $m = [regex]::Match([string]$guestLogs[$port], 'BRIDGE_BUILD_ID=(\S+)')
+    $buildIds += ('node{0}(port {1}) BRIDGE_BUILD_ID={2}' -f $nodeNo, $port, $(if ($m.Success) { $m.Groups[1].Value } else { 'MISSING' }))
+}
+$headSha = (& git -C $PSScriptRoot rev-parse HEAD 2>$null | Select-Object -First 1)
+$dirtyCount = @(& git -C $PSScriptRoot status --porcelain 2>$null).Count
+Set-Content -LiteralPath (Join-Path $runDir 'build_id.txt') -Encoding utf8 -Value (@($buildIds) + @(
+    'repo HEAD=' + $headSha,
+    'repo dirty_entries=' + $dirtyCount))
+Write-Host ('  build identity: ' + ($buildIds -join ' | ') + ' HEAD=' + $headSha + ' dirty=' + $dirtyCount) -ForegroundColor DarkGray
+
 # --- pre-registered criteria (declared 2026-09-16 BEFORE this run; not adjusted after) ---
 # These six are the acceptance criteria for the payload-length fix. They are evaluated
 # from independent counters on both sides of the channel: host-side (send_ack_ok,
 # recv_frames, bad_frames) and guest-side (the bridge's own printf probes).
 $criteriaLines = @()
+$acked = $null; $received = $null; $badFrames = $null
+$cbEnter = $null; $cbBody = $null; $fwdOk = $null; $results = $null
 $ok = $false
 if ($hostJson) {
     $hostJson | ConvertTo-Json -Depth 6 | Write-Host
@@ -427,5 +446,25 @@ if ($hostJson) {
 
 $verdict = if ($ok) { 'BRIDGE_CHANNEL_VERIFIED' } else { 'BRIDGE_CHANNEL_FAILED' }
 Set-Content -LiteralPath (Join-Path $runDir 'verdict.txt') -Encoding utf8 -Value (@("CHANNEL_OK=$ok") + $criteriaLines + @("VERDICT=$verdict"))
+# Same content, machine-readable, so downstream tooling never has to parse printf text.
+$verdictObj = [ordered]@{
+    verdict = $verdict
+    channel_ok = $ok
+    criteria = $results
+    counters = [ordered]@{
+        send_acked = $acked
+        recv_seen = $received
+        bad_frames = $badFrames
+        cb_enter = $cbEnter
+        cb_body = $cbBody
+        fwd_ok = $fwdOk
+    }
+    build_ids = $buildIds
+    repo_head = $headSha
+    repo_dirty_entries = $dirtyCount
+    run_dir = $runDir
+    send_test = [bool]$SendTest
+}
+Set-Content -LiteralPath (Join-Path $runDir 'verdict.json') -Encoding utf8 -Value ($verdictObj | ConvertTo-Json -Depth 6)
 Write-Host "VERDICT=$verdict" -ForegroundColor $(if ($ok) { 'Green' } else { 'Red' })
 if (-not $ok) { exit 1 }
