@@ -1,0 +1,253 @@
+{
+  "kind": "harmonyos-terminal-access-log",
+  "capture_index": 2,
+  "captured_at": "2026-09-16T23:23:12+08:00",
+  "capture_window_start": "2026-09-16T23:23:12+08:00",
+  "supersedes": "docs/evidence/harmonyos-access-log-20260916.json（capture #1，23:13:44，含 4 条平板记录）",
+  "note": "本文件是同一内存日志的快照，内容为 capture #1 的超集；capture #1 保留不改，两者并存以显示取证时刻。",
+  "server": {
+    "script": "tools/dashboard_server.py",
+    "pid": 44096,
+    "listen": "0.0.0.0:8000",
+    "process_start": "2026-09-16T22:27:39.8177477+08:00",
+    "record_scope": "in-memory, last 200 requests, since process start",
+    "per_request_timestamp": "NOT RECORDED BY SERVER"
+  },
+  "host": "倾城似海",
+  "total_entries": 21,
+  "tablet_entry_count": 8,
+  "tablet_page_loads": [
+    [
+      {
+        "path": "/",
+        "remote": "192.168.137.124",
+        "user_agent": "Mozilla/5.0 (Linux; Android 12; HarmonyOS; DBY-W09; HMSCore 6.16.2.342) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.5735.196 HuaweiBrowser/17.0.7.301 Safari/537.36",
+        "client_kind": "HarmonyOS 终端"
+      },
+      {
+        "path": "/api/tasks",
+        "remote": "192.168.137.124",
+        "user_agent": "Mozilla/5.0 (Linux; Android 12; HarmonyOS; DBY-W09; HMSCore 6.16.2.342) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.5735.196 HuaweiBrowser/17.0.7.301 Safari/537.36",
+        "client_kind": "HarmonyOS 终端"
+      },
+      {
+        "path": "/api/whoami",
+        "remote": "192.168.137.124",
+        "user_agent": "Mozilla/5.0 (Linux; Android 12; HarmonyOS; DBY-W09; HMSCore 6.16.2.342) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.5735.196 HuaweiBrowser/17.0.7.301 Safari/537.36",
+        "client_kind": "HarmonyOS 终端"
+      },
+      {
+        "path": "/api/replay",
+        "remote": "192.168.137.124",
+        "user_agent": "Mozilla/5.0 (Linux; Android 12; HarmonyOS; DBY-W09; HMSCore 6.16.2.342) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.5735.196 HuaweiBrowser/17.0.7.301 Safari/537.36",
+        "client_kind": "HarmonyOS 终端"
+      }
+    ],
+    [
+      {
+        "path": "/",
+        "remote": "192.168.137.124",
+        "user_agent": "Mozilla/5.0 (Linux; Android 12; HarmonyOS; DBY-W09; HMSCore 6.16.2.342) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.5735.196 HuaweiBrowser/17.0.7.301 Safari/537.36",
+        "client_kind": "HarmonyOS 终端"
+      },
+      {
+        "path": "/api/tasks",
+        "remote": "192.168.137.124",
+        "user_agent": "Mozilla/5.0 (Linux; Android 12; HarmonyOS; DBY-W09; HMSCore 6.16.2.342) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.5735.196 HuaweiBrowser/17.0.7.301 Safari/537.36",
+        "client_kind": "HarmonyOS 终端"
+      },
+      {
+        "path": "/api/whoami",
+        "remote": "192.168.137.124",
+        "user_agent": "Mozilla/5.0 (Linux; Android 12; HarmonyOS; DBY-W09; HMSCore 6.16.2.342) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.5735.196 HuaweiBrowser/17.0.7.301 Safari/537.36",
+        "client_kind": "HarmonyOS 终端"
+      },
+      {
+        "path": "/api/replay",
+        "remote": "192.168.137.124",
+        "user_agent": "Mozilla/5.0 (Linux; Android 12; HarmonyOS; DBY-W09; HMSCore 6.16.2.342) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.5735.196 HuaweiBrowser/17.0.7.301 Safari/537.36",
+        "client_kind": "HarmonyOS 终端"
+      }
+    ]
+  ],
+  "tablet_entries_raw": [
+    {
+      "path": "/",
+      "remote": "192.168.137.124",
+      "user_agent": "Mozilla/5.0 (Linux; Android 12; HarmonyOS; DBY-W09; HMSCore 6.16.2.342) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.5735.196 HuaweiBrowser/17.0.7.301 Safari/537.36",
+      "client_kind": "HarmonyOS 终端"
+    },
+    {
+      "path": "/api/tasks",
+      "remote": "192.168.137.124",
+      "user_agent": "Mozilla/5.0 (Linux; Android 12; HarmonyOS; DBY-W09; HMSCore 6.16.2.342) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.5735.196 HuaweiBrowser/17.0.7.301 Safari/537.36",
+      "client_kind": "HarmonyOS 终端"
+    },
+    {
+      "path": "/api/whoami",
+      "remote": "192.168.137.124",
+      "user_agent": "Mozilla/5.0 (Linux; Android 12; HarmonyOS; DBY-W09; HMSCore 6.16.2.342) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.5735.196 HuaweiBrowser/17.0.7.301 Safari/537.36",
+      "client_kind": "HarmonyOS 终端"
+    },
+    {
+      "path": "/api/replay",
+      "remote": "192.168.137.124",
+      "user_agent": "Mozilla/5.0 (Linux; Android 12; HarmonyOS; DBY-W09; HMSCore 6.16.2.342) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.5735.196 HuaweiBrowser/17.0.7.301 Safari/537.36",
+      "client_kind": "HarmonyOS 终端"
+    },
+    {
+      "path": "/",
+      "remote": "192.168.137.124",
+      "user_agent": "Mozilla/5.0 (Linux; Android 12; HarmonyOS; DBY-W09; HMSCore 6.16.2.342) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.5735.196 HuaweiBrowser/17.0.7.301 Safari/537.36",
+      "client_kind": "HarmonyOS 终端"
+    },
+    {
+      "path": "/api/tasks",
+      "remote": "192.168.137.124",
+      "user_agent": "Mozilla/5.0 (Linux; Android 12; HarmonyOS; DBY-W09; HMSCore 6.16.2.342) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.5735.196 HuaweiBrowser/17.0.7.301 Safari/537.36",
+      "client_kind": "HarmonyOS 终端"
+    },
+    {
+      "path": "/api/whoami",
+      "remote": "192.168.137.124",
+      "user_agent": "Mozilla/5.0 (Linux; Android 12; HarmonyOS; DBY-W09; HMSCore 6.16.2.342) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.5735.196 HuaweiBrowser/17.0.7.301 Safari/537.36",
+      "client_kind": "HarmonyOS 终端"
+    },
+    {
+      "path": "/api/replay",
+      "remote": "192.168.137.124",
+      "user_agent": "Mozilla/5.0 (Linux; Android 12; HarmonyOS; DBY-W09; HMSCore 6.16.2.342) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.5735.196 HuaweiBrowser/17.0.7.301 Safari/537.36",
+      "client_kind": "HarmonyOS 终端"
+    }
+  ],
+  "all_entries_raw": [
+    {
+      "path": "/",
+      "remote": "127.0.0.1",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.0.0 Safari/537.36",
+      "client_kind": "Windows 桌面浏览器"
+    },
+    {
+      "path": "/api/whoami",
+      "remote": "127.0.0.1",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.0.0 Safari/537.36",
+      "client_kind": "Windows 桌面浏览器"
+    },
+    {
+      "path": "/api/tasks",
+      "remote": "127.0.0.1",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.0.0 Safari/537.36",
+      "client_kind": "Windows 桌面浏览器"
+    },
+    {
+      "path": "/api/replay",
+      "remote": "127.0.0.1",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.0.0 Safari/537.36",
+      "client_kind": "Windows 桌面浏览器"
+    },
+    {
+      "path": "/api/access-log",
+      "remote": "127.0.0.1",
+      "user_agent": "Python-urllib/3.13",
+      "client_kind": "未知终端"
+    },
+    {
+      "path": "/api/access-log",
+      "remote": "127.0.0.1",
+      "user_agent": "Python-urllib/3.13",
+      "client_kind": "未知终端"
+    },
+    {
+      "path": "/api/whoami",
+      "remote": "192.168.137.1",
+      "user_agent": "Mozilla/5.0 (Windows NT; Windows NT 10.0; zh-CN) WindowsPowerShell/5.1.26100.9444",
+      "client_kind": "Windows 桌面浏览器"
+    },
+    {
+      "path": "/api/access-log",
+      "remote": "127.0.0.1",
+      "user_agent": "Mozilla/5.0 (Windows NT; Windows NT 10.0; zh-CN) WindowsPowerShell/5.1.26100.9444",
+      "client_kind": "Windows 桌面浏览器"
+    },
+    {
+      "path": "/",
+      "remote": "192.168.137.124",
+      "user_agent": "Mozilla/5.0 (Linux; Android 12; HarmonyOS; DBY-W09; HMSCore 6.16.2.342) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.5735.196 HuaweiBrowser/17.0.7.301 Safari/537.36",
+      "client_kind": "HarmonyOS 终端"
+    },
+    {
+      "path": "/api/tasks",
+      "remote": "192.168.137.124",
+      "user_agent": "Mozilla/5.0 (Linux; Android 12; HarmonyOS; DBY-W09; HMSCore 6.16.2.342) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.5735.196 HuaweiBrowser/17.0.7.301 Safari/537.36",
+      "client_kind": "HarmonyOS 终端"
+    },
+    {
+      "path": "/api/whoami",
+      "remote": "192.168.137.124",
+      "user_agent": "Mozilla/5.0 (Linux; Android 12; HarmonyOS; DBY-W09; HMSCore 6.16.2.342) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.5735.196 HuaweiBrowser/17.0.7.301 Safari/537.36",
+      "client_kind": "HarmonyOS 终端"
+    },
+    {
+      "path": "/api/replay",
+      "remote": "192.168.137.124",
+      "user_agent": "Mozilla/5.0 (Linux; Android 12; HarmonyOS; DBY-W09; HMSCore 6.16.2.342) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.5735.196 HuaweiBrowser/17.0.7.301 Safari/537.36",
+      "client_kind": "HarmonyOS 终端"
+    },
+    {
+      "path": "/api/access-log",
+      "remote": "127.0.0.1",
+      "user_agent": "Mozilla/5.0 (Windows NT; Windows NT 10.0; zh-CN) WindowsPowerShell/5.1.26100.9444",
+      "client_kind": "Windows 桌面浏览器"
+    },
+    {
+      "path": "/api/whoami",
+      "remote": "127.0.0.1",
+      "user_agent": "Mozilla/5.0 (Windows NT; Windows NT 10.0; zh-CN) WindowsPowerShell/5.1.26100.9444",
+      "client_kind": "Windows 桌面浏览器"
+    },
+    {
+      "path": "/api/access-log",
+      "remote": "127.0.0.1",
+      "user_agent": "Python-urllib/3.13",
+      "client_kind": "未知终端"
+    },
+    {
+      "path": "/",
+      "remote": "192.168.137.124",
+      "user_agent": "Mozilla/5.0 (Linux; Android 12; HarmonyOS; DBY-W09; HMSCore 6.16.2.342) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.5735.196 HuaweiBrowser/17.0.7.301 Safari/537.36",
+      "client_kind": "HarmonyOS 终端"
+    },
+    {
+      "path": "/api/tasks",
+      "remote": "192.168.137.124",
+      "user_agent": "Mozilla/5.0 (Linux; Android 12; HarmonyOS; DBY-W09; HMSCore 6.16.2.342) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.5735.196 HuaweiBrowser/17.0.7.301 Safari/537.36",
+      "client_kind": "HarmonyOS 终端"
+    },
+    {
+      "path": "/api/whoami",
+      "remote": "192.168.137.124",
+      "user_agent": "Mozilla/5.0 (Linux; Android 12; HarmonyOS; DBY-W09; HMSCore 6.16.2.342) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.5735.196 HuaweiBrowser/17.0.7.301 Safari/537.36",
+      "client_kind": "HarmonyOS 终端"
+    },
+    {
+      "path": "/api/replay",
+      "remote": "192.168.137.124",
+      "user_agent": "Mozilla/5.0 (Linux; Android 12; HarmonyOS; DBY-W09; HMSCore 6.16.2.342) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.5735.196 HuaweiBrowser/17.0.7.301 Safari/537.36",
+      "client_kind": "HarmonyOS 终端"
+    },
+    {
+      "path": "/api/access-log",
+      "remote": "127.0.0.1",
+      "user_agent": "Mozilla/5.0 (Windows NT; Windows NT 10.0; zh-CN) WindowsPowerShell/5.1.26100.9444",
+      "client_kind": "Windows 桌面浏览器"
+    },
+    {
+      "path": "/api/access-log",
+      "remote": "127.0.0.1",
+      "user_agent": "Python-urllib/3.13",
+      "client_kind": "未知终端"
+    }
+  ],
+  "time_anchor_note": "服务端内存日志不携带每请求时间戳。时间锚点：(下界) 服务端进程启动 2026-09-16T22:27:39.8177477+08:00；(上界) 取证时刻 2026-09-16T23:23:12+08:00。平板 8 次请求全部落在该区间内，按出现顺序可切成 2 次页面加载，每次 4 个请求（/ -> /api/tasks -> /api/whoami -> /api/replay）。",
+  "client_kind_rule": "UA 命中 harmonyos|huaweibrowser|arkweb -> 『HarmonyOS 终端』（tools/dashboard_server.py client_kind）"
+}
