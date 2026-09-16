@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OH-CoBid System Console</title>
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <div class="mark"></div>
+      <div><b>OH-CoBid</b><span>System Console</span></div>
+    </div>
+    <nav id="nav">
+      <a href="#/overview"    data-p="overview"><i class="ic"></i>系统总览</a>
+      <a href="#/topology"    data-p="topology"><i class="ic"></i>Agent 拓扑</a>
+      <a href="#/negotiation" data-p="negotiation"><i class="ic"></i>协商过程</a>
+      <a href="#/cost"        data-p="cost"><i class="ic"></i>成本对比</a>
+    </nav>
+    <div class="side-foot">
+      <div class="mini" id="side-terminal">访问终端识别中…</div>
+      只读展示层 · 不参与计算<br>
+      数据来源：Phase 2-A artifact
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <div>
+        <h1 id="page-title">系统总览</h1>
+        <div class="sub" id="page-sub">OpenHarmony 分布式多 Agent 自主协商系统</div>
+      </div>
+      <div class="top-right">
+        <span class="chip live" id="chip-terminal">终端检测中</span>
+        <span class="chip" id="chip-transport">Transport —</span>
+        <span class="chip" id="chip-bridge">Bridge —</span>
+      </div>
+    </header>
+
+    <section id="view"></section>
+
+    <footer class="foot" id="foot">
+      本页只读取 <span class="muted">results/phase2A_baseline_v1/</span> 已有 artifact；
+      不修改实验逻辑、不改变实验口径、不参与任何计算。
+    </footer>
+  </main>
+</div>
+<script src="/assets/app.js"></script>
+</body>
+</html>
