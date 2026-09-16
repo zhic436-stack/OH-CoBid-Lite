@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "name": "ohcobid-frozen-phase2A-v1",
+  "declared_at": "2026-09-16",
+  "claim_boundary": "openEuler Embedded 22.03-LTS-SP4 + DSoftBus 兼容栈 + QEMU + LD_PRELOAD shim；不是 OpenHarmony 真机",
+  "supersedes": null,
+  "relation_to_main_frozen": "不替代 configs/frozen_v1.json。后者是 900 runs（5 seeds）主实验的登记；本文件是 Phase 2-A 复现轮（1 seed / 180 runs）的独立登记。两者数据集哈希、方法集、模型、debate_rounds 一致，仅 sample 不同。",
+  "dataset": {
+    "path": "datasets/tasks_v1.json",
+    "sha256": "e2502ef08a3c59e2f18ae28362ebc91bfa2c7d0427a378aaaa545798b1ae933e",
+    "bytes": 22147,
+    "task_count": 30,
+    "categories": [
+      "math",
+      "constraint",
+      "resource",
+      "extraction",
+      "conflict",
+      "planning"
+    ],
+    "size_note": "与主实验同一份数据集（同一 sha256），否则本轮不能与既有结论对照"
+  },
+  "sample": {
+    "seeds": [
+      0
+    ],
+    "task_count": 30,
+    "runs_expected": 180,
+    "debate_rounds": 1
+  },
+  "methods": [
+    "G0_single",
+    "G1_independent",
+    "G2_debate",
+    "G3_ohcobid_full",
+    "G3_ohcobid_no_cross_check",
+    "G3_ohcobid_no_calibration"
+  ],
+  "model": {
+    "name": "deepseek-chat",
+    "temperature": 0,
+    "note": "与主实验同一模型口径；temperature 仅声明，CLI 层不可校验"
+  },
+  "statistics": {
+    "primary": "task-level paired comparison（先按 task 聚合，再比较）",
+    "multiple_comparison": "bonferroni",
+    "alpha": 0.05,
+    "alpha_corrected": 0.016666666666666666,
+    "comparisons": [
+      "G3 vs G0",
+      "G3 vs G1",
+      "G3 vs G2"
+    ]
+  },
+  "declared": {
+    "transport": "loopback（同进程环回）。本轮不主张跨设备；跨设备能力由 tag bridge-channel-v1.0-verified 单独主张",
+    "user_preferences": {
+      "defer_transport_loopback": "loopback（同进程环回）",
+      "defer_algorithm_note": "用户偏好：算法实验的传输口径固定为 loopback，与主实验一致，便于对照。",
+      "defer_presentation_note": "用户偏好：单轮运行不主张跨设备，跨设备证据另存。",
+      "defer_statistics": "per_task_aggregated",
+      "defer_negative_result": "no_direct_llm_bid",
+      "defer_positive_result": "no_direct_llm_bid"
+    },
+    "bid": "规则化 Bid（非 LLM-Bid），与主实验一致",
+    "calibration": "reset_profiles=False，主实验期间校准档案冻结；热身轮数见 --warmup-epochs",
+    "exploration_policy": "explore-cold-start 开启（与主实验一致）"
+  }
+}
