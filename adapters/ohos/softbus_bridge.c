@@ -270,14 +270,27 @@ static IDiscoveryCallback g_discoveryCallback = {
     .OnDiscoverySuccess = OnDiscoverySuccess,
 };
 
+/* The build id is passed as a BARE TOKEN (-DBRIDGE_BUILD_ID=<sha>), not as a
+ * quoted string: embedding literal quotes through PowerShell -> native exe is
+ * fragile and silently strips them. Stringify it in C instead. */
+#ifndef BRIDGE_BUILD_ID
+#define BRIDGE_BUILD_ID nogit
+#endif
+#define BRIDGE_ID_STR2(x) #x
+#define BRIDGE_ID_STR(x) BRIDGE_ID_STR2(x)
+#define BRIDGE_BUILD_ID_STR BRIDGE_ID_STR(BRIDGE_BUILD_ID)
+
 static int StartBus(void)
 {
     /* Identify exactly which build is running, on the FIRST line of the guest log.
-     * Today we lost time to "I thought I was testing A but was deploying B": the
-     * harness pushes a prebuilt bin/softbus_bridge, so a source edit without a
-     * rebuild silently re-runs the OLD binary. __DATE__/__TIME__ are baked in by
-     * the compiler, so this line cannot drift from the artifact it lives in. */
-    printf("BRIDGE_BUILD compiled=%s %s listener=static buffer=static\n", __DATE__, __TIME__);
+     * We lost time to "I thought I was testing A but was deploying B": the harness
+     * pushes a prebuilt bin/softbus_bridge, so a source edit without a rebuild
+     * silently re-runs the OLD binary.
+     * The id is the SOURCE revision (git short sha), injected by the build script.
+     * It is deliberately NOT __DATE__/__TIME__: this toolchain builds with
+     * -Werror -Wdate-time, because a timestamp makes the binary non-reproducible.
+     * The revision is what we actually need to distinguish. */
+    printf("BRIDGE_BUILD_ID=%s listener=static buffer=static probes=CALLBACK_ENTER,CALLBACK_BODY\n", BRIDGE_BUILD_ID_STR);
     fflush(stdout);
     int ret = CreateSessionServer(PACKAGE_NAME, LOCAL_SESSION_NAME, &g_listener);
     printf("SESSION_SERVER result=%d\n", ret);

@@ -16,6 +16,19 @@ if (-not (Test-Path -LiteralPath $Sysroot -PathType Container)) {
     throw "openEuler SDK sysroot not found: $Sysroot"
 }
 
+# Build identity = the SOURCE revision, never a timestamp. This toolchain compiles
+# with -Werror -Wdate-time precisely because a timestamp makes the binary
+# non-reproducible; the revision is what actually tells two builds apart.
+# Missing git must never break a build, so fall back to "nogit".
+$buildId = "nogit"
+try {
+    $sha = & git -C $PSScriptRoot rev-parse --short HEAD 2>$null
+    if ($LASTEXITCODE -eq 0 -and $sha) { $buildId = ([string]$sha).Trim() }
+} catch {
+    $buildId = "nogit"
+}
+Write-Host ("  BRIDGE_BUILD_ID=" + $buildId) -ForegroundColor DarkGray
+
 $lib = Join-Path $Sysroot 'usr\lib64'
 New-Item -ItemType Directory -Force -Path (Split-Path -Parent $Output) | Out-Null
 $arguments = @(
@@ -26,6 +39,7 @@ $arguments = @(
     "--sysroot=$Sysroot",
     '-I', (Join-Path $Sysroot 'usr\include'),
     '-Wl,-rpath,/usr/lib64',
+    ('-DBRIDGE_BUILD_ID=' + $buildId),
     $Source,
     '-lpthread',
     '-ldl',
