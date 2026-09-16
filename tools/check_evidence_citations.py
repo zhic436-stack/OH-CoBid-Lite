@@ -14,6 +14,8 @@
 R1 提交面文档（README.md / docs / deliverables / adapters / results 下的 .md）
    里出现的每一个 `qemu-runs/<目录>`，必须在 citations.json 里登记。
    WORKLOG.md 是追加式历史，不扫描。
+R5 提交面文档里的相对链接必须能解析（导航索引指向一个没入库的文件，
+   和引用悬空是同一类失效）。
 R2 citations.json 里每一条期望都必须在磁盘上成立
    （text_contains / text_absent / json_path_eq）。
 R3 被引用目录下的每一个文件都必须已被 Git 跟踪，否则别人克隆后引用悬空。
@@ -45,6 +47,9 @@ CITATION_RE = re.compile(r"qemu-runs/([0-9A-Za-z][0-9A-Za-z._-]*)")
 RUN_DIR_RE = re.compile(r"^\d{8}-\d{6}(?:-[0-9A-Za-z]+)*$")
 
 
+LINK_RE = re.compile(r"]\(([^)\s]+)")
+
+
 def _iter_docs(root: Path) -> list[Path]:
     docs: list[Path] = []
     for target in SCAN_TARGETS:
@@ -71,6 +76,25 @@ def _collect_cited_dirs(root: Path) -> tuple[set[str], list[str]]:
                     f"{doc.relative_to(root)} 引用了不存在的证据目录 qemu-runs/{token}"
                 )
     return cited, complaints
+
+
+def _check_relative_links(root: Path) -> list[str]:
+    """R5: a relative link in a submission-facing document must resolve."""
+    problems: list[str] = []
+    for doc in _iter_docs(root):
+        text = doc.read_text(encoding="utf-8", errors="replace")
+        for match in LINK_RE.finditer(text):
+            target = match.group(1).strip()
+            if target.startswith(("http://", "https://", "mailto:", "#")):
+                continue
+            clean = target.split("#", 1)[0].split("?", 1)[0]
+            if not clean:
+                continue
+            if not (doc.parent / clean).exists():
+                problems.append(
+                    f"{doc.relative_to(root)} 的相对链接指向不存在的目标：{target}"
+                )
+    return problems
 
 
 def _git_tracked(root: Path) -> set[str] | None:
@@ -178,6 +202,8 @@ def evaluate(root: Path) -> dict[str, Any]:
 
         results.append({"id": cid, "dir": run_dir, "problems": entry_problems})
         problems.extend(f"[{cid}] {item}" for item in entry_problems)
+
+    problems.extend(_check_relative_links(root))
 
     cited, complaints = _collect_cited_dirs(root)
     problems.extend(complaints)
