@@ -47,14 +47,28 @@ def read_frame(sock):
         return None
     (length,) = struct.unpack(">I", head)
     if length == 0 or length >= MAX_FRAME:
-        return {"kind": "__invalid__", "length": length}
+        # Keep the header. An out-of-range length almost always means the byte stream
+        # is misaligned, and the 4 header bytes say how it went wrong.
+        return {"kind": "__invalid__", "length": length, "head_hex": head.hex()}
     body = read_exact(sock, length)
     if body is None:
         return None
     try:
         return json.loads(body.decode("utf-8", "replace"))
     except ValueError:
-        return {"kind": "__unparsable__", "raw": body.decode("utf-8", "replace")}
+        # The frame boundary was honoured (4-byte head read, then exactly `length`
+        # body bytes arrived) but the payload is not JSON. Only the raw bytes can
+        # tell "our recv frame arrived mangled" from "unrelated bytes happened to
+        # look like a header" -- that is the whole point of the 2026-09-16 parser
+        # attribution run, so they are recorded rather than summarised away.
+        return {
+            "kind": "__unparsable__",
+            "raw": body.decode("utf-8", "replace"),
+            "head_hex": head.hex(),
+            "declared_len": length,
+            "body_len": len(body),
+            "body_hex": body[:512].hex(),
+        }
 
 
 def wait_for_file(path, deadline):
@@ -110,6 +124,30 @@ def raw_probe(conn, record, total_seconds=60, repeats=3, window=6):
     )
 
 
+def record_bad(record, frame):
+    """Persist a frame the parser could not use, with everything needed to attribute it.
+
+    __unparsable__ is not "nothing arrived": read_frame returns it only after the
+    4-byte head AND that many body bytes were read. Recording head/declared/body lets
+    the next run answer "is this our recv frame, mangled?" instead of guessing.
+    """
+    entry = {
+        "ts": round(time.time(), 3),
+        "kind": frame.get("kind"),
+        "head_hex": frame.get("head_hex"),
+        "declared_len": frame.get("declared_len", frame.get("length")),
+        "body_len": frame.get("body_len"),
+        "body_hex": frame.get("body_hex", ""),
+    }
+    record.setdefault("bad_frames", []).append(entry)
+    print("HOST_BAD_FRAME port=" + str(record["port"])
+          + " kind=" + str(entry["kind"])
+          + " head_hex=" + str(entry["head_hex"])
+          + " declared_len=" + str(entry["declared_len"])
+          + " body_len=" + str(entry["body_len"])
+          + " body_hex=" + str(entry["body_hex"])[:240], flush=True)
+
+
 def serve(port, go_file, deadline, results, raw=False, send_test=False):
     record = {
         "port": port,
@@ -122,6 +160,7 @@ def serve(port, go_file, deadline, results, raw=False, send_test=False):
         "send_message_id": None,
         "send_ack_ok": None,
         "recv_frames": [],
+        "bad_frames": [],
         "raw_tx_len": 0,
         "raw_variant_lens": [],
         "raw_rx_len": None,
@@ -192,6 +231,8 @@ def serve(port, go_file, deadline, results, raw=False, send_test=False):
                     if frame is None:
                         continue
                     record.setdefault("frames_seen", []).append(frame.get("kind"))
+                    if frame.get("kind") in ("__unparsable__", "__invalid__"):
+                        record_bad(record, frame)
                     if frame.get("kind") == "send_ok":
                         record["send_ack_ok"] = bool(frame.get("ok"))
                         print("HOST_SEND_ACK port=" + str(port) + " ok="
@@ -218,6 +259,12 @@ def serve(port, go_file, deadline, results, raw=False, send_test=False):
                         break
                     if frame is None:
                         continue
+                    # Every frame kind is recorded here too. This window used to count
+                    # only recv frames, so anything else arriving during it was
+                    # invisible -- another observability gap of the same family.
+                    record.setdefault("frames_seen", []).append(frame.get("kind"))
+                    if frame.get("kind") in ("__unparsable__", "__invalid__"):
+                        record_bad(record, frame)
                     if frame.get("kind") == "recv":
                         record.setdefault("recv_frames", []).append(frame)
                         print("HOST_RECV port=" + str(port) + " message="

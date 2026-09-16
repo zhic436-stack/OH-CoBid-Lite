@@ -316,7 +316,12 @@ foreach ($port in @($SerialPort2, $SerialPort1)) {
     $out = & $serialScript -Port $port -Command $remote -CommandDelayMs 2500 -ReadTimeoutSec 45 | Out-String
     Set-Content -LiteralPath (Join-Path $runDir "bridge-start-$port.log") -Value $out -Encoding utf8
     $started[$port] = ($out -match 'BRIDGE_CHANNEL')
-    ($out -split "`n" | Where-Object { $_ -match 'BRIDGE_|SESSION_|RECEIVED' }) | ForEach-Object { Write-Host "  [node $port] $($_.Trim())" }
+    # Show EVERY line, not a whitelist. Hiding is the more dangerous default here:
+    # the old filter matched only BRIDGE_/SESSION_/RECEIVED, so it silently dropped
+    # CALLBACK_ENTER / CALLBACK_BODY / TTY_FORWARD_ATTEMPT and a healthy callback
+    # looked absent (2026-09-16 19:45 run). The full text also goes to
+    # bridge-start-$port.log, so the console view was pure loss, never safety.
+    ($out -split "`n" | Where-Object { $_.Trim().Length -gt 0 }) | ForEach-Object { Write-Host "  [node $port] $($_.Trim())" }
     if ($port -eq $SerialPort2) {
         Write-Host '  letting the peer bus settle before the active side joins' -ForegroundColor DarkGray
         Start-Sleep -Seconds 10
@@ -381,7 +386,11 @@ Write-Host '--- guest bridge logs ---' -ForegroundColor Cyan
 foreach ($port in @($SerialPort1, $SerialPort2)) {
     $out = & $serialScript -Port $port -Command 'cat /tmp/br.log' -CommandDelayMs 1500 -ReadTimeoutSec 25 | Out-String
     Set-Content -LiteralPath (Join-Path $runDir "bridge-log-$port.log") -Value $out -Encoding utf8
-    ($out -split "`n" | Where-Object { $_ -match 'BRIDGE_|SESSION_' }) | ForEach-Object { Write-Host "  [node $port] $($_.Trim())" }
+    # Same reason as above: show everything instead of a whitelist. The old
+    # 'BRIDGE_|SESSION_' filter hid CALLBACK_ENTER / CALLBACK_BODY /
+    # TTY_FORWARD_ATTEMPT from the run summary -- the probes added specifically to
+    # localise the failure. The full text is saved to bridge-log-$port.log anyway.
+    ($out -split "`n" | Where-Object { $_.Trim().Length -gt 0 }) | ForEach-Object { Write-Host "  [node $port] $($_.Trim())" }
 }
 
 $verdict = if ($ok) { 'BRIDGE_CHANNEL_VERIFIED' } else { 'BRIDGE_CHANNEL_FAILED' }
