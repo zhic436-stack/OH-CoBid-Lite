@@ -3371,3 +3371,45 @@ DSoftBus 会把 `CreateSessionServer` 收到的 listener 指针**長期持有**�
 1. 跑 QEMU，四元组判据 `OPEN_OK / SEND_OK / RECEIVED / TTY_FORWARD`（理想各 2）；
 2. 按偏态分支处置（见会话 72 的分支表）；
 3. 只有确认接收路径稳定后，才做 worker 化（与发送队列合并设计）。
+
+---
+
+## 会话 74（2026-09-16）· 采纳 CALLBACK_ENTER 打点（并说明它是**重命名**不是新增信号）
+
+### 一、打点改造（`chore(debug)` 性质，与行为改动分开提交）
+`OnBytesReceived` 现在三步打点，形成完整判据链：
+
+    SESSION_OPENED → SEND_OK → CALLBACK_ENTER → CALLBACK_BODY → TTY_FORWARD
+
+- `CALLBACK_ENTER id= len=` —— **函数第一条语句**，用来区分「DSoftBus 根本没派发到我们」（ENTER=0）与「进来了但我们自己 body 提前 return」（ENTER>0 且 BODY=skip）。
+- `CALLBACK_BODY result=skip channel= len=` —— 参数/通道检查未通过（原来这条路径**静默 return**，和「没进来」在日志里长得一模一样）。
+- `CALLBACK_BODY result=ok frame_bytes=` —— 帧已拼好、即将写通道。
+
+### 二、一个必须说清的记账问题（避免违反判据预登记纪律）
+**`CALLBACK_ENTER` 不是新信号，是把原来的 `RECEIVED` 改名。** 原 `RECEIVED id= len=` 本来就写在函数**第一条语句**位置（旧 `softbus_bridge.c:174`），语义已经是「进入回调」。改名的理由：叫 `RECEIVED` 会让人以为「收到了数据」，而它实际只说明「进了回调」。
+因为**本轮尚未跑过实验**，在跑之前改名是允许的——但必须显式记账，否则等于事后改判据。四元组里原 `RECEIVED` 计数自此读作 `CALLBACK_ENTER`。
+
+### 三、采纳的答辩措辞（三处，比「修了个 bug」高一个层次）
+1. **被问「为什么用 static buffer 而不是动态分配」时不要答「性能考虑」**，答：
+   > 当前验证阶段为了保证异步发送生命周期确定性，采用单发送通道固定存储；面向多 Agent 并发场景将升级为发送队列与 worker 调度模型。
+2. **实验成功后升级措辞要注意「之一」**：写「**已确认根因之一**为异步组件生命周期管理错误」，不写「已确认根因」。因为已发现 listener 与 buffer 属**同一类**问题。
+3. **论文/答辩总述**（不要讲「发现一个 bug」）：
+   > 在 DSoftBus 异步通信适配过程中发现并解决了用户态对象生命周期管理问题，包括回调对象与发送缓冲区的跨线程生命周期一致性。
+
+### 四、下一轮结果概率排序（外部给的，用作对照，不作判据）
+1. `RECEIVED/CALLBACK_ENTER > 0` —— 概率最高（probe 成功、链路成功、SendBytes 成功，唯一差异就是 bridge listener）。
+2. buffer 修复后「第一次成功」——SendBytes 返回 0 只表示接受任务，不代表数据仍有效。
+3. sessionName 运行时不一致（静态看一致，补日志仍必要）。
+4. callback 注册时机（`CreateSessionServer` 与 `JoinLNN` 之间状态未 ready），概率较低。
+
+### 五、分支处置表（预登记）
+| 观测 | 结论 | 下一步 |
+|---|---|---|
+`CALLBACK_ENTER=2, RECEIVED=2, TTY_FORWARD=2` | 全通 | **直接冻结通信底座**（双节点 + 30 任务 + baseline），不扩三节点 |
+`CALLBACK_ENTER=2, RECEIVED=2, TTY_FORWARD=0` | DSoftBus 已恢复，卡在 worker→tty | 进入 worker 化 |
+`CALLBACK_ENTER=0` | DSoftBus 没有派发到用户回调 | 继续查 session/listener/sessionName |
+`CALLBACK_ENTER>0, CALLBACK_BODY=skip` | 进了回调但被我们自己的参数检查挡掉 | 查 `data_len` / `g_channel_fd` |
+
+### 六、结论
+- 现在**不动 worker**。理由不是省事：引入 pthread 会一次增加三个变量（交叉编译可用性、mutex/cond 生命周期、worker 与 shutdown 顺序），一旦 `RECEIVED=0` 将无法判断是 DSoftBus 没派发还是 worker 没起来——**定位能力反而退步**。
+- 顺序：先跑双节点验证生命周期修复 → 按分支表处置。

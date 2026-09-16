@@ -171,9 +171,18 @@ static void OnSessionClosed(int session_id)
  * protocol sends the message object, which is exactly that. */
 static void OnBytesReceived(int session_id, const void *data, unsigned int data_len)
 {
-    printf("RECEIVED id=%d len=%u\n", session_id, data_len);
+    /* CALLBACK_ENTER is deliberately the first statement. It separates two cases
+     * that used to look identical in the logs:
+     *   ENTER=0                      -> DSoftBus never dispatched to us at all
+     *   ENTER>0 and BODY=skip        -> we entered, but our own body bailed out
+     * It is named CALLBACK_ENTER rather than RECEIVED because that is what it is:
+     * entering the callback, not receiving a payload. (Value-preserving rename of
+     * the counter the criteria were registered with -- no run has happened yet.) */
+    printf("CALLBACK_ENTER id=%d len=%u\n", session_id, data_len);
     fflush(stdout);
     if (g_channel_fd < 0 || data == NULL || data_len == 0) {
+        printf("CALLBACK_BODY result=skip channel=%d len=%u\n", g_channel_fd, data_len);
+        fflush(stdout);
         return;
     }
     char *frame = (char *)malloc((size_t)data_len + 128);
@@ -190,6 +199,8 @@ static void OnBytesReceived(int session_id, const void *data, unsigned int data_
     used += (int)data_len;
     frame[used++] = '}';
     frame[used] = '\0';
+    printf("CALLBACK_BODY result=ok frame_bytes=%d\n", used);
+    fflush(stdout);
     (void)SendFrame(g_channel_fd, frame);
     free(frame);
 }
