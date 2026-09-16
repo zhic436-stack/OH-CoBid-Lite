@@ -272,6 +272,13 @@ static IDiscoveryCallback g_discoveryCallback = {
 
 static int StartBus(void)
 {
+    /* Identify exactly which build is running, on the FIRST line of the guest log.
+     * Today we lost time to "I thought I was testing A but was deploying B": the
+     * harness pushes a prebuilt bin/softbus_bridge, so a source edit without a
+     * rebuild silently re-runs the OLD binary. __DATE__/__TIME__ are baked in by
+     * the compiler, so this line cannot drift from the artifact it lives in. */
+    printf("BRIDGE_BUILD compiled=%s %s listener=static buffer=static\n", __DATE__, __TIME__);
+    fflush(stdout);
     int ret = CreateSessionServer(PACKAGE_NAME, LOCAL_SESSION_NAME, &g_listener);
     printf("SESSION_SERVER result=%d\n", ret);
     ret = PublishService(PACKAGE_NAME, &g_publish, &g_publishCallback);
