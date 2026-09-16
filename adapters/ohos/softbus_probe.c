@@ -259,7 +259,12 @@ int main(int argc, char **argv)
             }
         }
     } else {
-        while (waited < g_client_wait_seconds && !g_session_id) {
+        /* g_session_id starts at -1, so "!g_session_id" is false on entry and the
+         * loop body never ran: the probe fell straight through to StopDiscovery /
+         * UnPublishService / RemoveSessionServer and exited within milliseconds.
+         * Every plain-mode discovery failure (A x11, W45/W60/W90/W120) measured
+         * that bug rather than DSoftBus behaviour. */
+        while (waited < g_client_wait_seconds && g_session_id < 0) {
             if (g_addr_valid && !g_join_done) {
                 int join_ret = JoinLNN(PACKAGE_NAME, &g_peer_addr, OnJoinResult);
                 printf("JOIN_REQUEST ip=%s networkId=%s result=%d\n",

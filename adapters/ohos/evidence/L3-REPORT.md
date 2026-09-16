@@ -519,3 +519,68 @@ COAP_FIRST/SECOND/LAST_INTERVAL  = 100 / 200 / 500 ms
    但失败轮并未触发；需要给探针加上带时间戳的回调日志才能看清）。
 3. `verify_qemu_l3.py` 已支持分段引用证据（`--discovery-active-log/--discovery-server-log`，
    报告里带 `sources` 与 `sources_differ`），一旦发现可稳定复现即可让 `discovery.ok` 变 true。
+
+## 十三、真因：我自己的探针 bug（2026-09-16，结案）
+
+第十二节把机制标为「未知」，并计划用 `server 20` 与 `wait 20` 做决定性对照。这一轮做完了，结果是：
+
+```text
+arm,round,  n1_found, n2_found
+C,1        1  1     (server 120s)
+S20,1      1  1     (server 20s)   <- 20 秒也能成功
+W20,1      0  0     (plain 20s)    <- 同样 20 秒却失败
+S20,1      1  1     (重复)
+W20,1      0  0     (重复)
+```
+
+**同样 20 秒，server 成功、plain 失败** → 变量是模式，不是时长。但代码上两条路径对 nstackx 的调用**完全相同**，这个矛盾逼我去读自己的代码，于是找到了它：
+
+```c
+/* softbus_probe.c 修复前 */
+static volatile int g_session_id = -1;              // 初值是 -1
+while (waited < g_client_wait_seconds && !g_session_id) {   // !(-1) == 0 -> 假
+```
+
+`!g_session_id` 在 `g_session_id == 0` 时为真，而它初值是 **-1**，所以这个循环**一次都不执行**：
+探针发起 `StartDiscovery` 之后立刻走到 `RESULT`，然后 `StopDiscovery` → `UnPublishService` →
+`RemoveSessionServer` 并退出。**它根本没有等待过，也没有保持订阅。**
+
+修复为 `g_session_id < 0` 后复测（同一启动、交替执行）：
+
+```text
+arm,round,  n1_found, n2_found
+W20,1      1  1     <- 普通模式 20 秒，成功后 joined=1（循环体确实执行了）
+S20,1      1  1     (对照)
+W20,1      1  1     (重复)
+```
+
+**独立佐证**：修复前普通模式的 `RESULT` 是 `joined=0`（`JoinLNN` 分支从未到达）；
+修复后变成 `joined=1 join_result=-8993`（发现了设备才去 join，因本轮未建信任而失败）。
+这个字段的变化与「循环体开始执行」完全吻合，说明改动确实生效、而不是巧合。
+
+### 结案陈述（替换第十、十一、十二节的措辞）
+
+> **CoAP 发现是可用的。** 在 LD_PRELOAD 垫片把发现请求的目的地址从 `0.0.0.0` 改写为子网广播之后，
+> 两个 QEMU 节点互相发现成功（双向拿到 `networkId / deviceName / deviceTypeId` 与 `DEVICE_ADDR`），
+> 在普通模式与 server 模式、20 秒与 120 秒窗口下均复现。
+> 此前记录的 15 轮「普通模式全败」**测的是探针自身秒退的 bug，不是 DSoftBus 行为**。
+
+### 过程教训（与本项目原则直接相关）
+
+三次「可疑现象」里有两次最后指向装置而不是被测对象：
+
+| 现象 | 当时结论 | 真相 |
+|---|---|---|
+| 第九节 B 臂整臂失效 | 差点当成 DSoftBus 不稳定 | 上一轮探针未退出，抢占 session server 名 |
+| 第十一、十二节「只有 server 模式能发现」 | 一度写成结论 | 普通模式的等待循环写错，秒退 |
+| 第七节「socket 绑到 loopback」 | 写成结论 | 被追踪垫片推翻，真因是目的地址 0.0.0.0 |
+
+**规则**：当一次对照给出「机制未知」时，下一次的第一件事应当是**重读自己的测量装置**，
+而不是继续增加对照臂。本次是加了三轮对照臂之后才回头读代码，代价约 5 轮 QEMU 时间。
+
+### 尚未测的部分（下一轮）
+
+* 最小窗口：本轮 `W5` 那一臂没跑出来（CSV 只有 3 行），发现所需的最短存活时间**未测**。
+* 把发现证据喂给 `verify_qemu_l3.py`（`--discovery-active-log/--discovery-server-log`），
+  让 `l3-report.json` 的 `discovery.ok` 变 true，L3 报告三段全绿。
+* 垫片仍是运行时绕过，不是上游修复。

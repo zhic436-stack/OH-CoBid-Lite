@@ -1,0 +1,6 @@
+﻿arm,round,n1_eth0_tx_pre,n1_eth0_tx_post,n1_udp_in_pre,n1_udp_in_post,n1_rewrite_pre,n1_rewrite_post,n1_devfound,n2_eth0_tx_pre,n2_eth0_tx_post,n2_udp_in_pre,n2_udp_in_post,n2_rewrite_pre,n2_rewrite_post,n2_devfound
+C,1,69,109,48,96,,24,1,69,111,49,97,,24,1
+S20,1,163,204,144,192,,24,1,163,206,145,193,,24,1
+W20,1,258,302,240,288,,24,0,258,306,241,289,,24,0
+S20,1,355,396,336,384,,24,1,357,400,337,385,,24,1
+W20,1,450,494,432,480,,24,0,452,500,433,481,,24,0

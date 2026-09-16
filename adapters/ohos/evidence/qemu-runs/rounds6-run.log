@@ -1,0 +1,10 @@
+﻿START 2026-09-16T08:54:30.1752511+08:00
+pair-pids 2
+prov12346 LOGIN_OK=True ROOT_OK=True IP_OK=True SN_OK=True
+prov12347 LOGIN_OK=True ROOT_OK=True IP_OK=True SN_OK=True
+so12346 Match          : True
+probe12346 Match          : True
+so12347 Match          : True
+probe12347 Match          : True
+STAGE decisive: C(server120) + S20 vs W20 interleaved
+STAGE done

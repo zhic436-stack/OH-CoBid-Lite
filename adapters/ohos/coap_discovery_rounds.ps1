@@ -45,7 +45,19 @@ function Send-Node {
     param([int]$Port, [string[]]$Command, [int]$DelayMs = 1500, [int]$ReadSec = 30, [switch]$NoMarker)
     $arguments = @{ Port = $Port; Command = $Command; CommandDelayMs = $DelayMs; ReadTimeoutSec = $ReadSec }
     if ($NoMarker) { $arguments.NoCompletionMarker = $true }
-    return (& $serial @arguments | Out-String)
+    # A serial connection can be dropped by the guest mid-run ("An existing
+    # connection was forcibly closed"), which used to abort a whole arm and
+    # produce data that looks like a result but is a harness failure.
+    for ($attempt = 1; $attempt -le 3; $attempt++) {
+        try {
+            return (& $serial @arguments | Out-String)
+        } catch {
+            Write-Host "  (serial $Port attempt $attempt failed: $($_.Exception.Message))" -ForegroundColor DarkYellow
+            Start-Sleep -Seconds 4
+        }
+    }
+    Write-Warning "serial $Port unresponsive after 3 attempts; round data will be empty."
+    return ''
 }
 
 function Get-Metrics {
@@ -82,6 +94,14 @@ foreach ($arm in $Arms) {
             Send-Node -Port $Port1 -Command @('/root/softbus_probe > /tmp/probe1.log 2>&1 &') -NoMarker -DelayMs 2000 -ReadSec 10 | Out-Null
             Start-Sleep -Seconds $GapSec
             Send-Node -Port $Port2 -Command @('/root/softbus_probe > /tmp/probe2.log 2>&1 &') -NoMarker -DelayMs 2000 -ReadSec 10 | Out-Null
+        } elseif ($arm -match '^S(\d+)$') {
+            # Server mode with an explicit lifetime: the decisive control that
+            # separates "mode matters" from "lifetime matters"
+            # (softbus_probe server <seconds>).
+            $secs = $Matches[1]
+            Send-Node -Port $Port1 -Command @("/root/softbus_probe server $secs > /tmp/probe1.log 2>&1 &") -NoMarker -DelayMs 2000 -ReadSec 10 | Out-Null
+            Start-Sleep -Seconds $GapSec
+            Send-Node -Port $Port2 -Command @("/root/softbus_probe server $secs > /tmp/probe2.log 2>&1 &") -NoMarker -DelayMs 2000 -ReadSec 10 | Out-Null
         } elseif ($arm -match '^W(\d+)$') {
             # Window-boundary arm: both nodes run the plain client with an explicit
             # lifetime in seconds (softbus_probe wait <seconds>).
