@@ -3665,3 +3665,184 @@ DSoftBus 会把 `CreateSessionServer` 收到的 listener 指针**長期持有**�
 把**通信层固定为常量**，只让 **Agent 协商策略**成为变量，跑「双节点 + 30 任务 + baseline」。
 不扩三节点、不做 worker、不碰真机——这些都是扩展，不是主线。
 理由（可直接答辩）：否则「性能提升到底来自通信优化还是协商算法」不可回答。
+---
+
+## 会话 80（2026-09-16）｜推送冻结版本到 gitcode + Phase 2 侦察（发现一个必须先拍板的障碍）
+
+### 一、push 完成（按会诊意见：先推冻结版本，不用 --tags）
+- 推送前本地检查：tag `bridge-channel-v1.0-verified` 是 **annotated**（`git cat-file -t` → `tag`）；`git rev-list -n1` → `cb285c326964ad97e026fa21cb071faad8631bc6`；全库只有这一个 tag；工作树无未提交的**追踪**文件（提交后）。
+- 补交 `24b1d0f`：把**被验收的桥二进制**（内嵌 `BRIDGE_BUILD_ID=cb285c3`）与 WORKLOG 会话 75–79 一并入库，使仓库里的二进制与冻结版本的源码一一对应。
+- `git push origin main` → `8825457..24b1d0f main -> main`（exit 0）
+- `git push origin bridge-channel-v1.0-verified` → `* [new tag] bridge-channel-v1.0-verified -> bridge-channel-v1.0-verified`（exit 0）
+- 未使用 `--tags`（避免把实验中的临时 tag 一起推上去）。
+
+### 二、Phase 2 侦察结论（现状与缺口）
+
+**已有：**
+- `tools/run_cross_device_g3.py` 是薄 CLI；判据预登记在 `src/ohcobid/experiments/cross_device.py:37-53`，**写死 3 任务 / 1 seed / 18 runs**（这是 L4 最小 G3 的登记，**不能改**，Phase 2 必须另起一份登记）。
+- 结果文件 `results/l4_cross_device.json` 结构：顶层 `metrics[]` 为**扁平逐次记录**，每条含 `llm_calls / input_tokens / output_tokens / total_tokens / messages_sent / bytes_sent / retries / transport_failures / broadcast_drops` 等运行期计数；`network.transport` 会回写 `loopback`/`dsoftbus` 自证来源。
+
+**三个缺口（对应会诊提出的三点）：**
+1. **没有绑定冻结通信版本**——结果文件里没有 tag / bridge commit / bridge build id，无法证明数据是在 `cb285c3` 上跑的。
+2. `llm_calls` 已是运行期计数，但没有一个显式的 `actual_llm_calls` 字段与来源说明；需要把「来自运行日志」这件事写进结果文件本身。
+3. **没有逐任务落盘**（只有扁平 metrics，没有 input/bids/messages/result/metrics/build_id），答辩问「token 数怎么来的」时无法回溯。
+
+### 三、新障碍（必须先拍板才能开跑）
+
+**实验是 3 个 Agent，冻结的桥只给了 2 个设备端点。**
+
+证据：
+- `src/ohcobid/experiments/factory.py:14-16,48,50` —— 三个 Agent：`agent_A` / `agent_B` / `agent_C`。
+- `src/ohcobid/experiments/transports.py:70-79` —— **每个 Agent 各建一个 gateway**；缺任何一个就**硬报错**（`TransportModeUnavailable`，绝不退回环回）。
+- `src/ohcobid/transport/dsoftbus.py:387-405` —— `build_gateway_from_env(node_id=...)` 读的是**单一** `OHCOBID_DSOFTBUS_HOST`/`OHCOBID_DSOFTBUS_PORT`（默认 9527），**没有 per-node 配置**；三个 Agent 会指向同一个端点。
+- 冻结的桥（`cb285c3`）提供的是 **2** 个设备端点（19627 / 19628 ↔ 两台 QEMU 节点），DSoftBus 会话是**点对点**的。
+
+→ 结论：**「G3 的 3 个 Agent 全跑真跨设备」在 2 节点下不成立**，不是配置没写对，而是端点数不够。这与会诊说的「不扩三节点」直接冲突。
+
+### 四、可选路径
+| 方案 | 内容 | 代价 |
+|---|---|---|
+| **A（推荐打底）** | 30 任务 × 6 方法 × 1 seed = **180 runs，用 loopback** 跑基线；通信层冻结在**软件栈**层面，跨设备能力由已验证的桥**单独主张** | 最短路径；结果文件自带 `transport=loopback`，不构成过头话 |
+| **B（紧随其后的跨设备数据点）** | 给 dsoftbus 传输加 per-node 配置（`OHCOBID_DSOFTBUS_HOST_<node>`），把 G3 降到 **2 个 Agent** 经真桥跑一份 30 任务 | 需改 Agent 配置与数据集口径，属行为改动，要新 commit + 重验 |
+| C | 扩到 3 个 QEMU 节点 | 外部会诊明确暂缓 |
+| D | 3 Agent 里 2 个走桥、1 个在进程内 | 混合口径，最容易说不清，不建议 |
+
+### 五、本轮未做（纪律）
+- 未改任何实验代码；未改 `cross_device.py` 的 3 任务登记；未开跑。
+- 未修 `BRIDGE_SESSION_NOT_CONFIRMED`（会诊已明确：冻结外处理）。
+---
+
+## 会话 81（2026-09-16）｜Phase 2-A 最小管线补丁落地并实跑验证（commit 10db27c）
+
+### 〇、外部会诊拍板（新窗口）
+选 **A 路线**：30 任务 × 6 方法 × 1 seed = **180 runs 用 loopback** 跑基线；跨设备能力由已验证的冻结桥**单独主张**。
+明确否决 B/C/D，并给出三条禁止事项：不扩三节点、不为「跨设备」改 G3 定义（A+B+C 不得降成 A+B）、不再优化通信底座。
+
+### 一、三个管线缺口的最小落地（会诊 Step 1–2）
+| # | 文件 | 字段 / 行为 |
+|---|---|---|
+| 1 | `src/ohcobid/experiments/baseline.py`（**新增，50 行**） | `COMMUNICATION_BASELINE = {tag: bridge-channel-v1.0-verified, commit: cb285c3, build_id: cb285c3}`；`experiment_meta(transport)` → `{git_commit, bridge_tag, bridge_build_id, transport}`；`repo_commit()` 用 `git rev-parse --short HEAD`，失败回落 `unknown`。**不做**环境采集/容器信息/硬件拓扑。 |
+| 2 | `src/ohcobid/evaluation/metrics.py` | `TaskMetrics.to_dict()` 增 `actual_llm_calls`（= `llm_calls`）与 `llm_calls_source="runtime_log"`；**原名 llm_calls 保留**，避免既有统计脚本失效。来源已核实：`aggregate_llm_usage` → `client.usage_summary()["calls"]`，是运行期计数器，不是配置声明。 |
+| 3 | `src/ohcobid/experiments/runner.py` | 新增 `dump_task_record()`：每个运行单元落 `results/<name>_tasks/<task_id>_<method>_seed<N>.json`，含 `task_id / method / seed / input / expected / result / messages / metrics / build_id / experiment_meta`；`run_experiment` 新增 `dump_tasks: bool = True`；`RunReport` 增 `experiment_meta` 字段并进 `to_dict()`；一轮开始时解析一次版本绑定。 |
+
+**commit 粒度**：三处合为一个提交 `10db27c`（`feat(experiments):`）。理由：它们共同定义「一份实验数据的自证能力」，拆开会让中间态的结果文件缺字段；且不改任何实验语义（不加臂、不改任务、不改判据）。
+
+### 二、实跑验证（命令与结果）
+```
+python -m ohcobid.experiments --name patchcheck --limit 1 --seeds 0 \
+    --transport loopback --output-dir results/_patchcheck --trace-dir logs/_patchcheck
+```
+- 顶层：`experiment_meta = {"git_commit":"205b756","bridge_tag":"bridge-channel-v1.0-verified","bridge_build_id":"cb285c3","transport":"loopback"}` ✅
+- 逐次记录：`llm_calls=1 / actual_llm_calls=1 / llm_calls_source="runtime_log"` ✅
+- 逐任务文件：**6 个**（1 任务 × 6 方法），字段 `[build_id, expected, experiment_meta, input, messages, method, metrics, result, seed, task_id]` ✅
+- 验证后已删除 `results/_patchcheck` 与 `logs/_patchcheck`，不留垃圾。
+
+### 三、踩坑（值得记住）
+用模板字符串写 Python 补丁时，**Python docstring 里的 RST 双反引号 `` 会截断 TS 模板字符串**，后续内容被解析成 tagged template → 运行期报 `"... is not a function`。规避：补丁载荷里一律不用反引号，注释改用「」或纯文本。
+
+### 四、待拍板（阻塞 Step 3–4）
+会诊 Step 4「跑 180 runs」未指定 LLM 口径。可选：
+- **真实模型**（`frozen_v1.json` 声明 `model=deepseek-chat`，与既有 900 runs 口径一致）：约 180 × 1–6 次调用，成本可控但确要花钱；
+- **mock**（`build_mock_agents`，完全离线）：零成本，但只能验证管线，不能产出可写进材料的性能数字。
+既有 `results/real_*` 与 `mock_*` 两套并存，说明历史上两种都跑过。**需用户/会诊确认后再启动 180 runs。**
+---
+
+## 会话 82（2026-09-16）｜Phase 2-A 预登记 + 起跑 180 runs（真实 DeepSeek）
+
+### 一、发现并处理一个闸门冲突（本轮最值得记的一点）
+主实验冻结文件 `configs/frozen_v1.json` 的 `sample.seeds = [0,1,2,3,4]`、`runs_expected = 900`，
+而 `frozen.py:102` 会**强制校验 seeds**、`frozen.py:105-113` 校验 runs_expected。
+Phase 2-A 是 1 seed / 180 runs，**直接挂主实验那份会被闸门拒绝**（`__main__.py:192` 的 `verify_frozen` → `FrozenViolation` → 退出码 2）。
+
+处理：**不改主实验冻结文件**（那是已登记口径，改了就是事后改判据），**另立一份独立登记**：
+- `src/ohcobid/experiments/configs/frozen_phase2A_v1.json`（新）：数据集 sha256 / 方法集 / 模型 / debate_rounds 与主实验**完全一致**，仅 `sample` 为 `seeds=[0], runs_expected=180`。文件里显式写了与 `frozen_v1.json` 的关系（不替代）。
+- `docs/phase2A-registration.md`（新）：参数表、运行命令、**失败处理原则**（允许重试与如实记录；禁止删任务/换 seed/改 prompt/改 method/改数据集/改模型）、口径边界（loopback，不得表述为跨设备；非 OH 真机）。
+
+### 二、真实模型预检（1 任务 x 6 方法，`--limit 1 --warmup-epochs 0 --real`）
+`mean_total_tokens=71`、`mean_duration_ms=893`、`task_success_rate=1.0`。
+对照 mock 的 `mean_duration_ms=0.49` —— 确认走的是真实 DeepSeek（`.env` 有 OHCOBID_LLM_* 与 DEEPSEEK_* 凭据）。预检产物已删除，不留垃圾。
+
+### 三、提交与起跑
+- `4a92b08` `docs(experiments): Phase 2-A 预登记 + 独立冻结配置` → 已 push（`10db27c..4a92b08`）。
+- 正式运行（后台作业 `pwsh-28`）：
+  ```
+  python -m ohcobid.experiments --name phase2A_baseline_v1 --real \
+      --frozen src/ohcobid/experiments/configs/frozen_phase2A_v1.json \
+      --seeds 0 --output-dir results/phase2A_baseline_v1 \
+      --trace-dir logs/phase2A_baseline_v1 --transport loopback
+  ```
+- 90 秒后仍在运行 → **冻结闸门通过**（闸门在热身之前，失败是秒退），热身已开始。
+---
+
+## 会话 83（2026-09-16）｜Phase 2-A 180 runs 完成：管线全绿，方向与 900 runs 一致
+
+### 〇、身份（第一优先检查，通过）
+结果文件顶层 `experiment_meta`：
+`{"git_commit": "4a92b08", "bridge_tag": "bridge-channel-v1.0-verified", "bridge_build_id": "cb285c3", "transport": "loopback"}`
+—— `git_commit` 正是启动 Phase 2-A 的代码状态；`network.transport=loopback` 与 `experiment_meta.transport` 互相印证。**三个管线补丁在正式运行中全部生效。**
+
+### 一、完整性（通过）
+- `results/phase2A_baseline_v1/phase2A_baseline_v1_tasks/` **180 个文件**（期望 180）
+- 覆盖 **30 个不同 task_id**；每个方法各 30 次（G0/G1/G2/G3_full/G3_no_calibration/G3_no_cross_check）
+- **180 / 180** 条记录都带 `actual_llm_calls` 与 `llm_calls_source=runtime_log`
+
+### 二、summary 逐方法（真实 DeepSeek，1 seed，30 任务）
+| 方法 | 成功率 | llm_calls | total_tokens | messages_sent | bytes_sent | undetected_error_rate | objection_rate |
+|---|---|---|---|---|---|---|---|
+| G0_single | 0.9333 | 1 | 127.0 | 0 | 0 | 0.0667 | 0.0 |
+| G1_independent | 0.9333 | 3 | 536.3 | 0 | 0 | 0.0667 | 0.0 |
+| G2_debate | **0.9667** | 6 | 1410.1 | 3.0 | 1021.1 | 0.0333 | 0.0 |
+| **G3_ohcobid_full** | 0.9333 | **1** | **126.6** | 4.27 | 920.5 | **0.0** | 0.0667 |
+| G3_no_calibration | 0.9333 | 1 | 127.0 | 4.27 | 921.2 | 0.0 | 0.0667 |
+| G3_no_cross_check | 0.9333 | 1 | 126.9 | 3.0 | 665.1 | 0.0667 | 0.0 |
+
+### 三、与 900 runs 主实验的方向对照
+| 指标 | Phase 2-A（180 runs，1 seed） | 900 runs 主实验 | 判定 |
+|---|---|---|---|
+| G3 vs Debate：llm_calls | 1 vs 6 = **−5** | −5（显著） | **方向与数值一致** |
+| G3 vs Debate：total_tokens | 126.6 vs 1410.1 = **−1283.5** | −1243（显著） | **方向一致，量级相近** |
+| G3 vs Debate：success | 0.9333 vs 0.9667 = **−0.0333（恰好 1 个任务）** | +0.0000 | 单 seed 下差 1 题，**不得表述为「打平」或「更优」** |
+| G3 vs Debate：messages_sent | 4.27 vs 3.0 = **+1.27** | +1（显著，反直觉） | **反直觉现象复现** |
+| 消融方向（登记判据） | full 0.9333 ≥ no_calibration 0.9333 | —— | **成立** |
+
+### 四、失败分布（11 / 180 = 6.11%）
+**按任务**：`resource_002` ×5、`resource_003` ×5、`resource_004` ×1。
+**按性质**：`F4_verifiable` ×10（validator 判「价值不是最优」，如 实际 13 / 最优 15）、`F1_schema` ×1（Debate 未能解析出 JSON）。
+**`F3_execution` 执行层失败 = 0** —— 180 次真实调用里没有一次是模型/通信层面的失败，管线健康。
+
+**关键解读**：`resource_002` / `resource_003` 在**除 Debate 外的 5 个方法里全部失败**（同样落在最优值上一题之差），属**任务级难度**，不是方法缺陷；Debate 靠自然语言来回恰好做对了这两题，这正是它成功率 +0.0333 的唯一来源。
+
+### 五、一条干净可用的机制证据
+`undetected_error_rate`：G3_full = **0.0**，而 G3_no_cross_check = 0.0667（= 2/30）。
+即**开 cross-check 时全部错误都被检出，关掉后一个都没检出**。这是本轮最适合写进材料的消融对照。
+
+### 六、口径边界（写死，材料里不得越界）
+- 本轮 `transport=loopback`，**不得表述为跨设备实验**；跨设备能力由 tag `bridge-channel-v1.0-verified` 单独主张。
+- 环境是 openEuler Embedded 兼容栈 + QEMU，**不是 OpenHarmony 真机**。
+- **1 个 seed，不做统计推断**（无 p 值、无显著性）：900 runs 主实验负责科学结论，180 runs 负责交付可信度与管线复现。
+- 失败未做任何处理：没有删任务、没有换 seed、没有改 prompt/method——与 `docs/phase2A-registration.md` 的登记一致。
+---
+
+## 会话 84（2026-09-16）｜Phase 2-A 封版：artifact 入库 + 报告成文（commit 2c9f26b）
+
+### 一、产物提交（185 files，0.52 MB）
+`results/phase2A_baseline_v1/`：
+- `phase2A_baseline_v1.json`（147 KB）——运行器**原始产出**（顶层 experiment_meta / network / summary / metrics[]）
+- `phase2A_baseline_v1_tasks/`（180 个文件）——**原始产出**，逐运行记录
+- `summary.json` / `metadata.json`——**派生视图**（从原始产出抽取，可随时重建）
+- `README.md`——artifact 结构说明 + 版本绑定 + 口径边界
+
+**一处按证据偏离会诊建议**：会诊建议目录名为 `summary.json / task_records/ / metadata.json`。这里**只新增派生视图，不改名原始产物**——原始文件名与结构是运行器当场写下的，改名会破坏它作为 as-produced artifact 的属性，而这正是本轮补三个管线字段要保护的东西。派生视图可重建（`.codex-build/gen_phase2a_views.py`），原始产出不能。理由已写进 artifact README。
+
+### 二、报告成文：`docs/phase2A-report.md`
+八节：实验目的 / 配置 / 运行环境与版本绑定 / 指标表 / 与 900 runs 比较 / 失败分析 / 限制说明 / 复现方式。
+三个可进材料的亮点按会诊口径写死：
+1. **成本优势稳定复现**（最强）：llm_calls −5、total_tokens −1283.5，与主实验同方向同量级；
+2. **messages_sent +1 的取舍解释**：优化目标是最小化昂贵的大模型调用，不是最小化消息数量；
+3. **cross-check 消融**：未检出错误率 0.0 vs 0.0667 —— 表述为**提升错误识别能力**，**不写「提升准确率」**。
+
+成功率差异采用会诊给定的稳表述：「单 seed 验证轮中，Debate 在两个资源约束任务上取得额外正确结果，使得成功率高于 G3 约 3.3 个百分点；该差异来自少量任务实例，不用于替代多 seed 主实验结论。」——既不写「打平」，也不写「优于」。
+
+### 三、下一阶段（会诊拍板）
+**不再扩大实验**。顺序：Phase 2-A artifact 整理（本轮完成）→ PPT 实验叙事 → 录制/准备系统演示 → 时间充裕再做双节点 demo。
+三条禁止：不为修正 G3 0.9333 去改 prompt；不为提高成功率偷偷加 seed；不再碰冻结的通信底座。
