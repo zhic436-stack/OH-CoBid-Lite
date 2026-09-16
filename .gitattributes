@@ -1,3 +1,4 @@
 # Evidence must be committed byte-for-byte: these are raw run logs that a
 # verdict is derived from, so Git must not rewrite their line endings.
 adapters/ohos/evidence/** -text
+docs/evidence/** -text
