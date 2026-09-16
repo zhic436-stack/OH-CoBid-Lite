@@ -1,0 +1,44 @@
+[
+  {
+    "port": 19627,
+    "accepted": true,
+    "go": true,
+    "attempts": 0,
+    "hello_reply": null,
+    "discover_reply": null,
+    "first_reply_kind": null,
+    "send_message_id": "cross-19627-1789545152",
+    "send_ack_ok": false,
+    "recv_frames": [],
+    "raw_tx_len": 0,
+    "raw_variant_lens": [],
+    "raw_rx_len": null,
+    "raw_rx_hex": "",
+    "raw_rx_ascii": "",
+    "error": null,
+    "frames_seen": [
+      "send_ok"
+    ]
+  },
+  {
+    "port": 19628,
+    "accepted": true,
+    "go": true,
+    "attempts": 0,
+    "hello_reply": null,
+    "discover_reply": null,
+    "first_reply_kind": null,
+    "send_message_id": "cross-19628-1789545152",
+    "send_ack_ok": false,
+    "recv_frames": [],
+    "raw_tx_len": 0,
+    "raw_variant_lens": [],
+    "raw_rx_len": null,
+    "raw_rx_hex": "",
+    "raw_rx_ascii": "",
+    "error": null,
+    "frames_seen": [
+      "send_ok"
+    ]
+  }
+]

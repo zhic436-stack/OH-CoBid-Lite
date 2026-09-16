@@ -1,0 +1,1 @@
+C:\Program Files\qemu\qemu-system-aarch64.exe: -chardev socket,id=br1,host=127.0.0.1,port=19627,reconnect=5: Invalid parameter 'reconnect'

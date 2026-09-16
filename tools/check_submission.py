@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import subprocess
 from pathlib import Path
@@ -137,12 +138,46 @@ def _check_l3_claim(root: Path) -> dict[str, Any]:
     }
 
 
+def _load_evidence_checker(root: Path):
+    spec = importlib.util.spec_from_file_location(
+        "_ohcobid_evidence_citations",
+        root / "tools" / "check_evidence_citations.py",
+    )
+    if spec is None or spec.loader is None:
+        return None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def _check_evidence_citations(root: Path) -> dict[str, Any]:
+    """Every claim must be backed by a registered, present, committed artifact."""
+    module = _load_evidence_checker(root)
+    if module is None:
+        return {
+            "name": "evidence-citations",
+            "ok": False,
+            "required": True,
+            "detail": "tools/check_evidence_citations.py not loadable",
+        }
+    report = module.evaluate(root)
+    problems = report.get("problems", [])
+    return {
+        "name": "evidence-citations",
+        "ok": bool(report.get("ok")),
+        "required": True,
+        "detail": problems[0] if problems else report.get("detail", ""),
+        "problem_count": len(problems),
+    }
+
+
 def build_report(root: Path) -> dict[str, Any]:
     checks = [_check_file(root, relative) for relative in REQUIRED_FILES]
     checks.append(_check_media(root))
     checks.append(_check_figures(root))
     checks.append(_check_tracked_secrets(root))
     checks.append(_check_l3_claim(root))
+    checks.append(_check_evidence_citations(root))
     ready = all(check["ok"] for check in checks if check["required"])
     return {
         "submission_ready": ready,

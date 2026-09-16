@@ -1,0 +1,175 @@
+{
+  "schema": "ohcobid-evidence-citations/1",
+  "updated": "2026-09-16",
+  "note": [
+    "断言 → 证据目录 → 期望裁决 的机器可读索引。",
+    "每条 citation 由 tools/check_evidence_citations.py 在磁盘上逐条核对；",
+    "提交面文档（README.md / docs / deliverables / adapters / results 下的 .md）里引用到的 qemu-runs/<目录>",
+    "必须在本文件登记，否则校验失败。WORKLOG.md 是追加式历史，不纳入扫描。",
+    "「反例」条目也在这里登记：失败的运行同样是证据，登记后才能防止它被误当成成功的证据引用。"
+  ],
+  "citations": [
+    {
+      "id": "l3-device-trust-and-directed-chain",
+      "claim": "L3：双 QEMU 节点设备互信（hichain 配对成功且双方各自写入对端 UDID）与定向消息链（会话打开、SEND_OK、17 字节载荷完整到达）成立",
+      "doc": "adapters/ohos/evidence/L3-REPORT.md",
+      "dir": "adapters/ohos/evidence/qemu-runs/run-20260916-092052",
+      "expect": [
+        {
+          "artifact": "l3-report.json",
+          "kind": "json_path_eq",
+          "path": "ok",
+          "value": true
+        },
+        {
+          "artifact": "l3-report.json",
+          "kind": "json_path_eq",
+          "path": "sources_differ",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": "l3-first-green-run",
+      "claim": "L3 首次跑通的那一轮（一条命令跑出来的完整一轮，发现段当时仍未通过）",
+      "doc": "docs/handoff_to_dsh.md",
+      "dir": "adapters/ohos/evidence/qemu-runs/run-20260915-124932",
+      "expect": [
+        {
+          "artifact": "l3-report.json",
+          "kind": "json_path_eq",
+          "path": "ok",
+          "value": true
+        },
+        {
+          "artifact": "l3-report.json",
+          "kind": "json_path_eq",
+          "path": "discovery.ok",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": "bridge-roundtrip-discover",
+      "claim": "宿主→客户机→宿主 一次完整往返成立（本报告二节的预登记判据：两个端口各自 HOST_DONE devices=True）",
+      "doc": "adapters/ohos/evidence/BRIDGE-CHANNEL-REPORT.md",
+      "dir": "adapters/ohos/evidence/qemu-runs/20260916-123832-bridge",
+      "expect": [
+        {
+          "artifact": "verdict.txt",
+          "kind": "text_contains",
+          "value": "CHANNEL_OK=True"
+        },
+        {
+          "artifact": "verdict.txt",
+          "kind": "text_contains",
+          "value": "VERDICT=BRIDGE_CHANNEL_VERIFIED"
+        },
+        {
+          "artifact": "host-bridge.log",
+          "kind": "text_contains",
+          "value": "HOST_ACCEPT port=19627"
+        },
+        {
+          "artifact": "host-bridge.log",
+          "kind": "text_contains",
+          "value": "HOST_DONE port=19627 devices=True"
+        },
+        {
+          "artifact": "host-bridge.log",
+          "kind": "text_contains",
+          "value": "HOST_DONE port=19628 devices=True"
+        }
+      ]
+    },
+    {
+      "id": "bridge-roundtrip-discover-wrong-dir-rejected",
+      "claim": "反例：12:31 那次运行只有 HOST_DISCOVER、没有 HOST_DONE，判 FAILED。本报告曾把证据目录误写成这个目录，登记在此以防再被当成成功证据引用",
+      "doc": "adapters/ohos/evidence/BRIDGE-CHANNEL-REPORT.md",
+      "dir": "adapters/ohos/evidence/qemu-runs/20260916-123124-bridge",
+      "expect": [
+        {
+          "artifact": "verdict.txt",
+          "kind": "text_contains",
+          "value": "CHANNEL_OK=False"
+        },
+        {
+          "artifact": "verdict.txt",
+          "kind": "text_contains",
+          "value": "VERDICT=BRIDGE_CHANNEL_FAILED"
+        },
+        {
+          "artifact": "host-bridge.log",
+          "kind": "text_absent",
+          "value": "HOST_DONE"
+        }
+      ]
+    },
+    {
+      "id": "bridge-six-criteria",
+      "claim": "桥通道现行验收判据：六项跑前预登记判据全部 PASS",
+      "doc": "docs/通信底座冻结-v1.0.md",
+      "dir": "adapters/ohos/evidence/qemu-runs/20260916-200336-bridge",
+      "expect": [
+        {
+          "artifact": "verdict.txt",
+          "kind": "text_contains",
+          "value": "CHANNEL_OK=True"
+        },
+        {
+          "artifact": "verdict.txt",
+          "kind": "text_contains",
+          "value": "OPEN_OK(send_ack=2)=PASS"
+        },
+        {
+          "artifact": "verdict.txt",
+          "kind": "text_contains",
+          "value": "CALLBACK_ENTER=2=PASS"
+        },
+        {
+          "artifact": "verdict.txt",
+          "kind": "text_contains",
+          "value": "CALLBACK_BODY=2=PASS"
+        },
+        {
+          "artifact": "verdict.txt",
+          "kind": "text_contains",
+          "value": "TTY_FORWARD=2=PASS"
+        },
+        {
+          "artifact": "verdict.txt",
+          "kind": "text_contains",
+          "value": "recv_frames=2=PASS"
+        },
+        {
+          "artifact": "verdict.txt",
+          "kind": "text_contains",
+          "value": "bad_frames=0=PASS"
+        },
+        {
+          "artifact": "verdict.txt",
+          "kind": "text_contains",
+          "value": "VERDICT=BRIDGE_CHANNEL_VERIFIED"
+        }
+      ]
+    },
+    {
+      "id": "serial-recv-enotsock-diagnosis",
+      "claim": "方向性诊断：宿主发出的 229 字节被客户机 UART 硬件计数器记为 rx:229，而桥日志一条数据行都没有 → recv()/send() 用在字符设备上必然失败",
+      "doc": "adapters/ohos/evidence/BRIDGE-CHANNEL-REPORT.md",
+      "dir": "adapters/ohos/evidence/qemu-runs/20260916-122135-serial-diag",
+      "expect": [
+        {
+          "artifact": "verdict.txt",
+          "kind": "text_contains",
+          "value": "rx:229"
+        },
+        {
+          "artifact": "verdict.txt",
+          "kind": "text_contains",
+          "value": "HOST_RAW_RX_LEN=32"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+﻿START 2026-09-16T09:50:42.6875693+08:00
+pair started (virtio-serial)
+deploy 12346 softbus_bridge: Match          : True
+deploy 12347 softbus_bridge: Match          : True
+deploy 12346 fixbind.so: Match          : True
+deploy 12347 fixbind.so: Match          : True
+STAGE softbus with shim
+STAGE virtio-serial devices in guest
+vports: ls -l /dev/vport* /dev/virtio-ports/* 2>&1 | head -6 | ls: cannot access '/dev/vport*': No such file or directory | ls: cannot access '/dev/virtio-ports/*': No such file or directory
+STAGE bridge over char device
+start: /root/softbus_bridge /dev/vport0p1 300 > /tmp/b.log 2>&1 & echo  STARTED STARTED
+bridge: grep -E "SESSION_SERVER|PUBLISH_REQUEST|DISCOVERY_REQUEST|BRIDGEE_CHANNEL|BRIDGE_OPEN_FAILED|DEVICE_FOUND" /tmp/b.log | SESSION_SERVER result=0 | PUBLISH_REQUEST result=0 | DISCOVERY_REQUEST result=0 | BRIDGE_OPEN_FAILED path=/dev/vport0p1 errno=2
+STAGE python over virtio-serial
+py: CONNECTED to 127.0.0.1:19627
+py: DISCOVER_RETURNED n=0
+py: CLOSED
+bridge-after: grep -E "BRIDGE_CLIENT|BRIDGE_DISCOVER" /tmp/b.log | head -4
+STAGE done

@@ -16,7 +16,15 @@
 
 ## 二、判定（预先登记的判据：宿主收到 `devices` 应答）
 
-证据目录：`evidence/qemu-runs/20260916-123124-bridge/`
+证据目录：`evidence/qemu-runs/20260916-123832-bridge/`
+
+> **引用更正（2026-09-16）**：本节原先写的是 `20260916-123124-bridge`。那个目录的
+> `verdict.txt` 是 `CHANNEL_OK=False / VERDICT=BRIDGE_CHANNEL_FAILED`，`host-bridge.log` 里
+> 只有 `HOST_DISCOVER`、**没有**下面引用的 `HOST_DONE ... devices=True` —— 拿失败运行去支撑
+> 「已验证」的结论，是证据链里最不能留的错。逐行比对 `host-bridge.log` 后确认本节证据实际来自
+> `20260916-123832-bridge`（12:38 起跑、12:39 落判，`CHANNEL_OK=True`）。错因是落笔时把目录名
+> 写成了相邻一次的失败运行。现在成功那条与失败的反例**都已登记**进 `evidence/citations.json`，
+> 由 `tools/check_evidence_citations.py` 逐条核对，「拿失败运行当成功证据」不再依赖人眼。
 
     宿主侧（host-bridge.log / host-bridge.json）
       HOST_LISTEN port=19627 / port=19628
@@ -40,6 +48,8 @@
    字符设备不是 socket，`recv()` 立即以 ENOTSOCK 失败返回 -1；叠加为修「桥秒退」而加的
    EOF 容忍重试，故障形态变成**每 100ms 静默重试、永不报错、永不读到**。
    证据：宿主发 229 字节、客人 UART `rx:229`（硬件计数器完全对上），而桥日志**一条数据行都没有**。
+   证据目录：`evidence/qemu-runs/20260916-122135-serial-diag/`（`verdict.txt` 同时给出宿主侧
+   `HOST_RAW_RX_LEN=32` 与客人侧 `tx:32 rx:229`——两个来源各记各的，不互相顶替）。
    修法：统一改用 `read`/`write`（socket 上二者与 `recv`/`send(...,0)` 等价），
    并让首次读错误必须打印 `BRIDGE_READ_ERROR errno=N`——重试必须伴随可观测的失败信号。
 
@@ -90,3 +100,21 @@
 静默对端必须判失败、原始字节数不得为空成功、go 之前一个字节都不许发、
 线上字节必须匹配桥的解析标记、以及 hello 不得被当作需要应答的握手
 （产品契约见 `src/ohcobid/transport/dsoftbus.py`：hello 只发不等，`discover`→`devices` 才是活性判据）。
+
+## 九、证据引用索引（机器可核验）
+
+本报告在提交面引用的每一个证据目录都登记在 `evidence/citations.json`，
+由 `tools/check_evidence_citations.py` 核对「断言 → 目录 → 期望裁决 → 是否已入库」：
+
+| 章节 | 证据目录 | 期望裁决 |
+|---|---|---|
+| 二 | `evidence/qemu-runs/20260916-123832-bridge/` | `CHANNEL_OK=True`、`VERDICT=BRIDGE_CHANNEL_VERIFIED`、两个端口各 `HOST_DONE ... devices=True` |
+| 二（反例，曾被误引） | `evidence/qemu-runs/20260916-123124-bridge/` | `CHANNEL_OK=False`、`VERDICT=BRIDGE_CHANNEL_FAILED`，且 `host-bridge.log` **不含** `HOST_DONE` |
+| 三 | `evidence/qemu-runs/20260916-122135-serial-diag/` | 客人 UART `rx:229`、宿主 `HOST_RAW_RX_LEN=32` |
+
+    python tools/check_evidence_citations.py
+
+**本报告的现行验收判据已升级为六项跑前预登记判据**（`OPEN_OK` / `CALLBACK_ENTER` /
+`CALLBACK_BODY` / `TTY_FORWARD` / `recv_frames` / `bad_frames=0`），那一轮证据在
+`evidence/qemu-runs/20260916-200336-bridge/`，登记在 `bridge-six-criteria` 条目下。
+本报告一至八节记录的是**六项判据之前**的通道打通过程，两者不要混引。

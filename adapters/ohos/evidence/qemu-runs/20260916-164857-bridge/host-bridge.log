@@ -1,0 +1,9 @@
+HOST_LISTEN port=19628
+HOST_LISTEN port=19627
+HOST_ACCEPT port=19627
+HOST_ACCEPT port=19628
+HOST_DISCOVER port=19628 devices=1 reply={"kind": "devices", "devices": [{"device_id": "D4735E3A265E16EEE03F59718B9B5D03019C07D8B6C51F90DA3A666EEC13AB3", "device_name": "openEuler", "device_type": 175, "network_id": "D4735E3A265E16EEE03F59718B9B5D03019C07D8B6C51F90DA3A666EEC13AB3", "trusted": false}]}
+HOST_DISCOVER port=19627 devices=1 reply={"kind": "devices", "devices": [{"device_id": "4E07408562BEDB8B60CE05C1DECFE3AD16B72230967DE01F640B7E4729B49FC", "device_name": "openEuler", "device_type": 175, "network_id": "4E07408562BEDB8B60CE05C1DECFE3AD16B72230967DE01F640B7E4729B49FC", "trusted": false}]}
+HOST_DONE port=19628 devices=True
+HOST_DONE port=19627 devices=True
+HOST_RESULT [{"port": 19627, "accepted": true, "go": true, "attempts": 1, "hello_reply": null, "discover_reply": {"kind": "devices", "devices": [{"device_id": "4E07408562BEDB8B60CE05C1DECFE3AD16B72230967DE01F640B7E4729B49FC", "device_name": "openEuler", "device_type": 175, "network_id": "4E07408562BEDB8B60CE05C1DECFE3AD16B72230967DE01F640B7E4729B49FC", "trusted": false}]}, "first_reply_kind": "devices", "send_message_id": null, "send_ack_ok": null, "recv_frames": [], "raw_tx_len": 0, "raw_variant_lens": [], "raw_rx_len": null, "raw_rx_hex": "", "raw_rx_ascii": "", "error": null}, {"port": 19628, "accepted": true, "go": true, "attempts": 1, "hello_reply": null, "discover_reply": {"kind": "devices", "devices": [{"device_id": "D4735E3A265E16EEE03F59718B9B5D03019C07D8B6C51F90DA3A666EEC13AB3", "device_name": "openEuler", "device_type": 175, "network_id": "D4735E3A265E16EEE03F59718B9B5D03019C07D8B6C51F90DA3A666EEC13AB3", "trusted": false}]}, "first_reply_kind": "devices", "send_message_id": null, "send_ack_ok": null, "recv_frames": [], "raw_tx_len": 0, "raw_variant_lens": [], "raw_rx_len": null, "raw_rx_hex": "", "raw_rx_ascii": "", "error": null}]

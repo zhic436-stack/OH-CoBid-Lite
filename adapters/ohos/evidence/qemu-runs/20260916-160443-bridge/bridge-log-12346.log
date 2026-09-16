@@ -1,0 +1,67 @@
+﻿cat /tmp/br.log
+PEER ip=192.168.10.3 port=44453
+[TRAN]CreateSessionServer: pkgName=ohcobid_bridge, sessionName=ohcobid_session
+[LNN]NodeStateCbCount is 10
+[LNN]BusCenterClientInit init OK!
+[DISC]Init success as client side
+[TRAN]init tcp direct channel success.
+[CONN]proxy auth byteSize[39992], messageSize[4096]
+[TRAN]trans udp channel manager init success.
+[TRAN]init trans client success
+[TRAN]ReCreateSessionServerToServer
+[TRAN]ReCreateSessionServerToServer ok
+[COMM]softbus server register service success!
+
+[COMM]softbus sdk frame init success.
+[TRAN]session name [ohcobid_session], pkg name [ohcobid_bridge]
+[TRAN]CreateSessionServer ok: ret=0
+SESSION_SERVER result=0
+[COMM]exist same pkg name
+[COMM]Add CheckPkgNameInfo failed.
+[COMM]SoftBusClientStub::OnReceived, code = 265
+[DISC]Sdk OnPublishSuccess, publishId = 123
+PUBLISH_OK id=123
+[DISC]PublishService send request ret = 0!
+PUBLISH_REQUEST result=0
+[COMM]exist same pkg name
+[COMM]Add CheckPkgNameInfo failed.
+[COMM]SoftBusClientStub::OnReceived, code = 262
+[DISC]Sdk OnDiscoverySuccess, subscribeId = 123
+DISCOVERY_OK id=123
+DISCOVERY_REQUEST result=0
+BRIDGE_RAW_MODE path=/dev/ttyS0 tcsetattr=0 errno=2
+BRIDGE_TERMIOS icanon=0 echo=0 isig=0 vmin=1 vtime=0
+BRIDGE_CHANNEL path=/dev/ttyS0 seconds=240
+[COMM]SoftBusClientStub::OnReceived, code = 264
+[DISC]Sdk OnDeviceFound, capabilityBitmap = 192
+DEVICE_FOUND networkId=4E07408562BEDB8B60CE05C1DECFE3AD16B72230967DE01F640B7E4729B49FC deviceName=openEuler deviceTypeId=175 ip=192.168.10.3 port=44453
+[COMM]exist same pkg name
+[COMM]Add CheckPkgNameInfo failed.
+BRIDGE_JOIN_REQUEST ip=192.168.10.3 result=0
+[COMM]SoftBusClientStub::OnReceived, code = 267
+JOIN_DONE networkId=877c7c98eaf6425a86122e2240924c22892227d601ff4d081c46f0a69a7187cc result=0
+[COMM]SoftBusClientStub::OnReceived, code = 256
+[CONN]create pthread now.
+[CONN]StartBaseClient SUCCESS
+[TRAN]create sdk listener success.
+[CONN]AddTrigger fd:5 success, current fdcount:1, module:4, triggerType:0
+[TRAN]TransOnSessionOpened: sessionName=ohcobid_session, flag=2, isServer=1, type=1
+[TRAN]AcceptSessionAsServer
+[TRAN]AcceptSessionAsServer ok
+SESSION_OPENED id=1 result=0 outbound=-1
+[TRAN]TransOnSessionOpened ok
+[CONN]ThreadPoolWorker Start
+[TRAN]OpenSession: mySessionName=ohcobid_session, peerSessionName=ohcobid_session
+[TRAN]OpenSession ok: sessionId=2, channelId=1, channelType = 0
+BRIDGE_OPEN_SESSION id=2 peer=877c7c98eaf6425a86122e2240924c22892227d601ff4d081c46f0a69a7187cc
+[TRAN]SendBytes: sessionId=2
+BRIDGE_SEND message_id=cross-19627-1789546003 bytes=113 result=-10992 session=2
+[COMM]SoftBusClientStub::OnReceived, code = 256
+[CONN]AddTrigger fd:7 success, current fdcount:2, module:4, triggerType:0
+[TRAN]TransOnSessionOpened: sessionName=ohcobid_session, flag=2, isServer=0, type=1
+SESSION_OPENED id=2 result=0 outbound=2
+[TRAN]TransOnSessionOpened ok
+[32mqemu-aarch64 ~[m # [Kprintf 'OHCOBID_%s\n' CMD_DONE
+OHCOBID_CMD_DONE
+
+

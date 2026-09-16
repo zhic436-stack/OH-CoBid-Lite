@@ -3,20 +3,41 @@
 This directory stores reproducible evidence for the two-node
 openEuler Embedded + QEMU + DSoftBus spike.
 
-**Current status: the L3 device-trust and directed-message chain passes.**
-Read `L3-REPORT.md` first; it carries the claim boundary, the exact
-reproduction sequence and the evidence index. The machine-readable verdict
-is `qemu-runs/l3-report.json`.
+**Current status: L3 is closed — all three sections green, and every section's
+evidence comes from the same run.** Read `L3-REPORT.md` first: section 十四 is
+the current acceptance wording, while sections 一–十三 are the dated trail that
+led there (and include claims this project later overturned). The
+machine-readable verdict is `qemu-runs/l3-report.json`.
 
 What is **not** claimed:
 
-* CoAP service discovery (`DEVICE_FOUND`) is still `found=0` on both nodes,
-  so the plan's "both nodes discover each other and print networkId /
-  deviceName / deviceTypeId" criterion is not met and the Python
-  `discover()` path is unverified.
+* The Python `discover()` path is still **not** wired to this link. Discovery was
+  closed at the C-probe level (double-ended `DEVICE_FOUND` carrying `networkId` /
+  `deviceName` / `deviceTypeId`, each side reporting the other's UDID), not
+  through `ohcobid.transport.dsoftbus.discover()`.
+* Discovery depends on the `LD_PRELOAD` shim (`adapters/ohos/fixbind.c`): the same
+  orchestration command with `-NoShim` fails the discovery section, which is the
+  control experiment for the shim's necessity.
 * L4 (cross-device G3 pipeline) has no artifact yet.
 * Everything here is the openEuler Embedded DSoftBus-compatible stack on
   QEMU, never OpenHarmony hardware.
+
+## Evidence citations
+
+Every claim above is registered in `citations.json` (`claim -> run directory ->
+expected verdict`) and checked against the files on disk by:
+
+    python tools/check_evidence_citations.py
+
+A run directory cited by a submission-facing document must be registered there,
+and every file inside a registered directory must be committed — otherwise the
+citation dangles for anyone who clones the repository.
+
+Directory names: `qemu-runs/<YYYYMMDD-HHMMSS>-<kind>/` are individual runs from
+the orchestration scripts. **Failed runs are kept on purpose** — they are the
+record behind the "hypotheses we had to overturn" sections, and several are
+registered as explicit counter-examples. Only the `verdict.txt` / `l3-report.json`
+inside each run says which is which.
 
 ## Required artifacts
 

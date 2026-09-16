@@ -1,0 +1,17 @@
+﻿START 2026-09-16T09:53:23.1073846+08:00
+pair started (pci-serial)
+deploy 12346 softbus_bridge: Match          : True
+deploy 12346 fixbind.so: Match          : True
+deploy 12347 softbus_bridge: Match          : True
+deploy 12347 fixbind.so: Match          : True
+STAGE ttyS devices
+ttys: ls -l /dev/ttyS* 2>&1 | head -4; cat /proc/tty/driver/serial 2>//dev/null | head -4 | crw--w---- 1 root root 4, 64 Jan  1  1970 /dev/ttyS0 | crw--w---- 1 root root 4, 65 Jan  1  1970 /dev/ttyS1 | crw--w---- 1 root root 4, 66 Jan  1  1970 /dev/ttyS2 | crw--w---- 1 root root 4, 67 Jan  1  1970 /dev/ttyS3
+STAGE bridge on /dev/ttyS1
+start: STARTED
+bridge: grep -E "SESSION_SERVER|BRIDGE_RAW_MODE|BRIDGE_CHANNEL|BRIDGE_OPPEN_FAILED|DEVICE_FOUND" /tmp/b.log | SESSION_SERVER result=0 | BRIDGE_CHANNEL path=/dev/ttyS1 seconds=300
+STAGE python
+py: CONNECTED to 127.0.0.1:19627
+py: DISCOVER_RETURNED n=0
+py: CLOSED
+bridge-after: grep -E "BRIDGE_CLIENT|BRIDGE_DISCOVER" /tmp/b.log | head -4
+STAGE done

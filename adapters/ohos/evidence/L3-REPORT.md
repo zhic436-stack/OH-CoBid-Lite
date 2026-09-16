@@ -19,6 +19,12 @@ rootfs SHA256：`194690ee4df41e72d436fcaefaf7cdaddc513da037cb48ff0ff3e8e03ecc5fa
 
 机器可读验收报告：`qemu-runs/l3-report.json`（`ok: true`，其中 `discovery.ok: false` 单独列出）。
 
+> **本表是 2026-09-15 当时的状态快照，不是 L3 的现行口径。**
+> 其中「CoAP 设备发现（`DEVICE_FOUND`）❌ 未达成」「Python 侧 `discover()` ❌ 未验证」
+> 两项已在 **【十四】L3 结案**（2026-09-16）被取代：垫片接入编排脚本后三段全绿且证据同源，
+> `discovery.ok = True`。**引用 L3 状态时以【十四】的《L3 验收口径（现行）》表为准**，
+> 本表只用于说明当时的进展与当时的判断。
+
 ### 边界声明（必须随结论一起引用）
 
 1. 这是 **openEuler Embedded 的 DSoftBus 兼容栈**，**不是 OpenHarmony 兼容栈验证（非真机）**。
