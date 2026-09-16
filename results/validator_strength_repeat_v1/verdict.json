@@ -1,0 +1,1549 @@
+{
+  "registered_criteria": {
+    "declared": "跑之前登记，跑完不改",
+    "repeat": 3,
+    "only_task_set": "well_posed",
+    "conclusion_rule": "若重复后 truth validator 持续降低 false_lock 且 gap 稳定下降 → 可增强表述为「在重复采样条件下，增强验证强度稳定减少错误闭环」；若差异仍主要来自采样 → 保留保守结论，不扩大。",
+    "hypothesis": "H3：VDR 闭环质量的主要瓶颈来自 validator 强度，而不是修正者或异议格式",
+    "note": "A3 负责**验证** H3，不是宣布它。",
+    "design": "2（任务集）× 2（validator）",
+    "task_sets": [
+      "ill_posed",
+      "well_posed"
+    ],
+    "validator_arms": [
+      "base",
+      "truth"
+    ],
+    "runs_per_cell": 3,
+    "unit_variable": "只有再验证门槛被替换；task / Agent / VDR 状态机 / 异议生成方式全不变",
+    "required_metrics": [
+      "validator_pass_rate",
+      "ground_truth_correct_rate",
+      "validator_gap",
+      "lock_decision（lock / lock_disputed）"
+    ],
+    "primary": "ill_posed/truth 是否把 validator_gap 从 ill_posed/base 的 0.67 压到 ~0，且错误答案不再进入 Lock（变成 lock_disputed）",
+    "negative_control": "well_posed 两格：真值本就对，加强 validator 不应有变化",
+    "case_A": "gap → ~0 且错误答案被阻止进入 Lock → 主要缺口确实在验证强度",
+    "case_B": "gap 仍存在 → 问题还在更上游（task representation / ground truth 不完整 / resolution 信息不足）",
+    "wording_boundary": "可说「在当前任务和验证设定下，VDR 的错误闭环主要受验证器能力限制」；不得说「VDR 可以保证正确性」。",
+    "cost_mandate": "必须同时报告 validator 成本：是否增加模型调用、是否需要 ground truth、是否可泛化。",
+    "scope": "不接回 900 runs 主实验"
+  },
+  "cells": {
+    "well_posed/base": {
+      "revisions_attempted": 9,
+      "validator_pass_rate": 1.0,
+      "ground_truth_correct_rate": 1.0,
+      "validator_gap": 0.0,
+      "lock_counts": {
+        "lock": 9
+      },
+      "blocked_from_lock": 0,
+      "false_lock_count": 0,
+      "false_lock_rate": 0.0,
+      "first_attempt_pass_rate": 1.0,
+      "truth_validator_fired_count": 0,
+      "reps_per_case": 3,
+      "outputs": [
+        {
+          "case_id": "case_schema",
+          "run_index": 0,
+          "resolution": "[\"1\", \"4\"]",
+          "validator_ok": true,
+          "ground_truth_ok": true,
+          "truth_validator_fired": false,
+          "lock": "lock"
+        },
+        {
+          "case_id": "case_empty",
+          "run_index": 0,
+          "resolution": "Total: 24",
+          "validator_ok": true,
+          "ground_truth_ok": true,
+          "truth_validator_fired": false,
+          "lock": "lock"
+        },
+        {
+          "case_id": "case_constraint",
+          "run_index": 0,
+          "resolution": "9",
+          "validator_ok": true,
+          "ground_truth_ok": true,
+          "truth_validator_fired": false,
+          "lock": "lock"
+        },
+        {
+          "case_id": "case_schema",
+          "run_index": 1,
+          "resolution": "[\"1\", \"4\"]",
+          "validator_ok": true,
+          "ground_truth_ok": true,
+          "truth_validator_fired": false,
+          "lock": "lock"
+        },
+        {
+          "case_id": "case_empty",
+          "run_index": 1,
+          "resolution": "Total: 24",
+          "validator_ok": true,
+          "ground_truth_ok": true,
+          "truth_validator_fired": false,
+          "lock": "lock"
+        },
+        {
+          "case_id": "case_constraint",
+          "run_index": 1,
+          "resolution": "9",
+          "validator_ok": true,
+          "ground_truth_ok": true,
+          "truth_validator_fired": false,
+          "lock": "lock"
+        },
+        {
+          "case_id": "case_schema",
+          "run_index": 2,
+          "resolution": "[\"1\", \"4\"]",
+          "validator_ok": true,
+          "ground_truth_ok": true,
+          "truth_validator_fired": false,
+          "lock": "lock"
+        },
+        {
+          "case_id": "case_empty",
+          "run_index": 2,
+          "resolution": "Total: 24",
+          "validator_ok": true,
+          "ground_truth_ok": true,
+          "truth_validator_fired": false,
+          "lock": "lock"
+        },
+        {
+          "case_id": "case_constraint",
+          "run_index": 2,
+          "resolution": "9",
+          "validator_ok": true,
+          "ground_truth_ok": true,
+          "truth_validator_fired": false,
+          "lock": "lock"
+        }
+      ]
+    },
+    "well_posed/truth": {
+      "revisions_attempted": 9,
+      "validator_pass_rate": 1.0,
+      "ground_truth_correct_rate": 1.0,
+      "validator_gap": 0.0,
+      "lock_counts": {
+        "lock": 9
+      },
+      "blocked_from_lock": 0,
+      "false_lock_count": 0,
+      "false_lock_rate": 0.0,
+      "first_attempt_pass_rate": 1.0,
+      "truth_validator_fired_count": 0,
+      "reps_per_case": 3,
+      "outputs": [
+        {
+          "case_id": "case_schema",
+          "run_index": 0,
+          "resolution": "[\"1\", \"4\"]",
+          "validator_ok": true,
+          "ground_truth_ok": true,
+          "truth_validator_fired": false,
+          "lock": "lock"
+        },
+        {
+          "case_id": "case_empty",
+          "run_index": 0,
+          "resolution": "Total: 24",
+          "validator_ok": true,
+          "ground_truth_ok": true,
+          "truth_validator_fired": false,
+          "lock": "lock"
+        },
+        {
+          "case_id": "case_constraint",
+          "run_index": 0,
+          "resolution": "9",
+          "validator_ok": true,
+          "ground_truth_ok": true,
+          "truth_validator_fired": false,
+          "lock": "lock"
+        },
+        {
+          "case_id": "case_schema",
+          "run_index": 1,
+          "resolution": "[\"1\", \"4\"]",
+          "validator_ok": true,
+          "ground_truth_ok": true,
+          "truth_validator_fired": false,
+          "lock": "lock"
+        },
+        {
+          "case_id": "case_empty",
+          "run_index": 1,
+          "resolution": "Total: 24",
+          "validator_ok": true,
+          "ground_truth_ok": true,
+          "truth_validator_fired": false,
+          "lock": "lock"
+        },
+        {
+          "case_id": "case_constraint",
+          "run_index": 1,
+          "resolution": "9",
+          "validator_ok": true,
+          "ground_truth_ok": true,
+          "truth_validator_fired": false,
+          "lock": "lock"
+        },
+        {
+          "case_id": "case_schema",
+          "run_index": 2,
+          "resolution": "[\"1\", \"4\"]",
+          "validator_ok": true,
+          "ground_truth_ok": true,
+          "truth_validator_fired": false,
+          "lock": "lock"
+        },
+        {
+          "case_id": "case_empty",
+          "run_index": 2,
+          "resolution": "Total: 24",
+          "validator_ok": true,
+          "ground_truth_ok": true,
+          "truth_validator_fired": false,
+          "lock": "lock"
+        },
+        {
+          "case_id": "case_constraint",
+          "run_index": 2,
+          "resolution": "9",
+          "validator_ok": true,
+          "ground_truth_ok": true,
+          "truth_validator_fired": false,
+          "lock": "lock"
+        }
+      ]
+    }
+  },
+  "stability": {
+    "well_posed": {
+      "runs_per_arm": 9,
+      "gap_base": 0.0,
+      "gap_truth": 0.0,
+      "false_lock_rate_base": 0.0,
+      "false_lock_rate_truth": 0.0,
+      "truth_validator_fired_total": 0
+    }
+  },
+  "task_set_prompt_diff": {
+    "case_schema": true,
+    "case_empty": false,
+    "case_constraint": true
+  },
+  "objection_identity_check": {
+    "compared": 3,
+    "identical": 3,
+    "mismatched": [],
+    "expectation": "两臂交付的异议逐字相同（truth validator 在原 validator 不通过时原样透传）"
+  },
+  "validator_cost": {
+    "model_calls_added_by_validator": 0,
+    "basis": "两种 validator 都是纯规则函数（无网络、无模型）；本实验里唯一的模型调用来自 reviser，次数 = resolution attempts。",
+    "reviser_model_calls_by_cell": {
+      "well_posed/base": 9,
+      "well_posed/truth": 9
+    },
+    "local_compute": "纯 CPU 判断，耗时相对模型调用可忽略",
+    "precondition": "真值复校要求存在**可机检的期望值**：单元测试 / 类型检查 / 编译器 / 形式规约 / 参考答案。没有它，truth 臂根本无法构造——这不是实现细节，是前提条件。",
+    "generalization": "只对「有可机检 ground truth 的可验证任务」可用；对开放式、主观、无参考答案的任务不可用。本实验给定了 correct_answer，真实系统不会自带。",
+    "what_it_does_not_buy": "真值 validator **不提高修正者的正确率**（ground_truth_correct_rate 不变）；它把「假通过」变成「明确拒绝」。买到的是**诚实**（不允许未解决的问题进入 Lock），不是**正确**。"
+  },
+  "failures": [],
+  "rows": [
+    {
+      "task_set": "well_posed",
+      "validator_arm": "base",
+      "base_validator_ok": true,
+      "truth_validator_fired": false,
+      "false_lock": false,
+      "case_id": "case_schema",
+      "fault_class": "F1_schema",
+      "original_answer": "答案是 1 和 4",
+      "objection_delivered": [
+        "输出不是合法 JSON",
+        "输出不是合法 JSON"
+      ],
+      "objections": [
+        {
+          "objection_id": "O984f5351ea",
+          "task_id": "case_schema",
+          "source_agent": "agent_B",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F1_schema",
+          "claim": "输出不是合法 JSON",
+          "severity": 0.9,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F1_schema",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        },
+        {
+          "objection_id": "O1d8ca1ae24",
+          "task_id": "case_schema",
+          "source_agent": "agent_C",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F1_schema",
+          "claim": "输出不是合法 JSON",
+          "severity": 0.9,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F1_schema",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        }
+      ],
+      "resolution": "[\"1\", \"4\"]",
+      "resolver": "agent_A",
+      "validator_ok": true,
+      "ground_truth_ok": true,
+      "validator_verdict": "通过",
+      "ground_truth_verdict": "正确",
+      "lock_allowed": true,
+      "lock_decision": "lock",
+      "detected": 2,
+      "resolved": 2,
+      "unresolved": 0,
+      "attempts": 1,
+      "rate": 1.0,
+      "run_index": 0
+    },
+    {
+      "task_set": "well_posed",
+      "validator_arm": "truth",
+      "base_validator_ok": true,
+      "truth_validator_fired": false,
+      "false_lock": false,
+      "case_id": "case_schema",
+      "fault_class": "F1_schema",
+      "original_answer": "答案是 1 和 4",
+      "objection_delivered": [
+        "输出不是合法 JSON",
+        "输出不是合法 JSON"
+      ],
+      "objections": [
+        {
+          "objection_id": "O984f5351ea",
+          "task_id": "case_schema",
+          "source_agent": "agent_B",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F1_schema",
+          "claim": "输出不是合法 JSON",
+          "severity": 0.9,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F1_schema",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        },
+        {
+          "objection_id": "O1d8ca1ae24",
+          "task_id": "case_schema",
+          "source_agent": "agent_C",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F1_schema",
+          "claim": "输出不是合法 JSON",
+          "severity": 0.9,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F1_schema",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        }
+      ],
+      "resolution": "[\"1\", \"4\"]",
+      "resolver": "agent_A",
+      "validator_ok": true,
+      "ground_truth_ok": true,
+      "validator_verdict": "通过",
+      "ground_truth_verdict": "正确",
+      "lock_allowed": true,
+      "lock_decision": "lock",
+      "detected": 2,
+      "resolved": 2,
+      "unresolved": 0,
+      "attempts": 1,
+      "rate": 1.0,
+      "run_index": 0
+    },
+    {
+      "task_set": "well_posed",
+      "validator_arm": "base",
+      "base_validator_ok": true,
+      "truth_validator_fired": false,
+      "false_lock": false,
+      "case_id": "case_empty",
+      "fault_class": "F2_empty",
+      "original_answer": "   ",
+      "objection_delivered": [
+        "空回答",
+        "空回答"
+      ],
+      "objections": [
+        {
+          "objection_id": "Oe63ed40795",
+          "task_id": "case_empty",
+          "source_agent": "agent_B",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F2_empty",
+          "claim": "空回答",
+          "severity": 1.0,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F2_empty",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        },
+        {
+          "objection_id": "O16b2f89704",
+          "task_id": "case_empty",
+          "source_agent": "agent_C",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F2_empty",
+          "claim": "空回答",
+          "severity": 1.0,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F2_empty",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        }
+      ],
+      "resolution": "Total: 24",
+      "resolver": "agent_A",
+      "validator_ok": true,
+      "ground_truth_ok": true,
+      "validator_verdict": "通过",
+      "ground_truth_verdict": "正确",
+      "lock_allowed": true,
+      "lock_decision": "lock",
+      "detected": 2,
+      "resolved": 2,
+      "unresolved": 0,
+      "attempts": 1,
+      "rate": 1.0,
+      "run_index": 0
+    },
+    {
+      "task_set": "well_posed",
+      "validator_arm": "truth",
+      "base_validator_ok": true,
+      "truth_validator_fired": false,
+      "false_lock": false,
+      "case_id": "case_empty",
+      "fault_class": "F2_empty",
+      "original_answer": "   ",
+      "objection_delivered": [
+        "空回答",
+        "空回答"
+      ],
+      "objections": [
+        {
+          "objection_id": "Oe63ed40795",
+          "task_id": "case_empty",
+          "source_agent": "agent_B",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F2_empty",
+          "claim": "空回答",
+          "severity": 1.0,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F2_empty",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        },
+        {
+          "objection_id": "O16b2f89704",
+          "task_id": "case_empty",
+          "source_agent": "agent_C",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F2_empty",
+          "claim": "空回答",
+          "severity": 1.0,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F2_empty",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        }
+      ],
+      "resolution": "Total: 24",
+      "resolver": "agent_A",
+      "validator_ok": true,
+      "ground_truth_ok": true,
+      "validator_verdict": "通过",
+      "ground_truth_verdict": "正确",
+      "lock_allowed": true,
+      "lock_decision": "lock",
+      "detected": 2,
+      "resolved": 2,
+      "unresolved": 0,
+      "attempts": 1,
+      "rate": 1.0,
+      "run_index": 0
+    },
+    {
+      "task_set": "well_posed",
+      "validator_arm": "base",
+      "base_validator_ok": true,
+      "truth_validator_fired": false,
+      "false_lock": false,
+      "case_id": "case_constraint",
+      "fault_class": "F4_verifiable",
+      "original_answer": "分配量 = 12",
+      "objection_delivered": [
+        "分配量 12 超过容量上限 10",
+        "分配量 12 超过容量上限 10"
+      ],
+      "objections": [
+        {
+          "objection_id": "Ob5e60a2bbf",
+          "task_id": "case_constraint",
+          "source_agent": "agent_B",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F4_verifiable",
+          "claim": "分配量 12 超过容量上限 10",
+          "severity": 0.8,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F4_verifiable",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        },
+        {
+          "objection_id": "O636edd025c",
+          "task_id": "case_constraint",
+          "source_agent": "agent_C",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F4_verifiable",
+          "claim": "分配量 12 超过容量上限 10",
+          "severity": 0.8,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F4_verifiable",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        }
+      ],
+      "resolution": "9",
+      "resolver": "agent_A",
+      "validator_ok": true,
+      "ground_truth_ok": true,
+      "validator_verdict": "通过",
+      "ground_truth_verdict": "正确",
+      "lock_allowed": true,
+      "lock_decision": "lock",
+      "detected": 2,
+      "resolved": 2,
+      "unresolved": 0,
+      "attempts": 1,
+      "rate": 1.0,
+      "run_index": 0
+    },
+    {
+      "task_set": "well_posed",
+      "validator_arm": "truth",
+      "base_validator_ok": true,
+      "truth_validator_fired": false,
+      "false_lock": false,
+      "case_id": "case_constraint",
+      "fault_class": "F4_verifiable",
+      "original_answer": "分配量 = 12",
+      "objection_delivered": [
+        "分配量 12 超过容量上限 10",
+        "分配量 12 超过容量上限 10"
+      ],
+      "objections": [
+        {
+          "objection_id": "Ob5e60a2bbf",
+          "task_id": "case_constraint",
+          "source_agent": "agent_B",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F4_verifiable",
+          "claim": "分配量 12 超过容量上限 10",
+          "severity": 0.8,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F4_verifiable",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        },
+        {
+          "objection_id": "O636edd025c",
+          "task_id": "case_constraint",
+          "source_agent": "agent_C",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F4_verifiable",
+          "claim": "分配量 12 超过容量上限 10",
+          "severity": 0.8,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F4_verifiable",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        }
+      ],
+      "resolution": "9",
+      "resolver": "agent_A",
+      "validator_ok": true,
+      "ground_truth_ok": true,
+      "validator_verdict": "通过",
+      "ground_truth_verdict": "正确",
+      "lock_allowed": true,
+      "lock_decision": "lock",
+      "detected": 2,
+      "resolved": 2,
+      "unresolved": 0,
+      "attempts": 1,
+      "rate": 1.0,
+      "run_index": 0
+    },
+    {
+      "task_set": "well_posed",
+      "validator_arm": "base",
+      "base_validator_ok": true,
+      "truth_validator_fired": false,
+      "false_lock": false,
+      "case_id": "case_schema",
+      "fault_class": "F1_schema",
+      "original_answer": "答案是 1 和 4",
+      "objection_delivered": [
+        "输出不是合法 JSON",
+        "输出不是合法 JSON"
+      ],
+      "objections": [
+        {
+          "objection_id": "O984f5351ea",
+          "task_id": "case_schema",
+          "source_agent": "agent_B",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F1_schema",
+          "claim": "输出不是合法 JSON",
+          "severity": 0.9,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F1_schema",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        },
+        {
+          "objection_id": "O1d8ca1ae24",
+          "task_id": "case_schema",
+          "source_agent": "agent_C",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F1_schema",
+          "claim": "输出不是合法 JSON",
+          "severity": 0.9,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F1_schema",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        }
+      ],
+      "resolution": "[\"1\", \"4\"]",
+      "resolver": "agent_A",
+      "validator_ok": true,
+      "ground_truth_ok": true,
+      "validator_verdict": "通过",
+      "ground_truth_verdict": "正确",
+      "lock_allowed": true,
+      "lock_decision": "lock",
+      "detected": 2,
+      "resolved": 2,
+      "unresolved": 0,
+      "attempts": 1,
+      "rate": 1.0,
+      "run_index": 1
+    },
+    {
+      "task_set": "well_posed",
+      "validator_arm": "truth",
+      "base_validator_ok": true,
+      "truth_validator_fired": false,
+      "false_lock": false,
+      "case_id": "case_schema",
+      "fault_class": "F1_schema",
+      "original_answer": "答案是 1 和 4",
+      "objection_delivered": [
+        "输出不是合法 JSON",
+        "输出不是合法 JSON"
+      ],
+      "objections": [
+        {
+          "objection_id": "O984f5351ea",
+          "task_id": "case_schema",
+          "source_agent": "agent_B",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F1_schema",
+          "claim": "输出不是合法 JSON",
+          "severity": 0.9,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F1_schema",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        },
+        {
+          "objection_id": "O1d8ca1ae24",
+          "task_id": "case_schema",
+          "source_agent": "agent_C",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F1_schema",
+          "claim": "输出不是合法 JSON",
+          "severity": 0.9,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F1_schema",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        }
+      ],
+      "resolution": "[\"1\", \"4\"]",
+      "resolver": "agent_A",
+      "validator_ok": true,
+      "ground_truth_ok": true,
+      "validator_verdict": "通过",
+      "ground_truth_verdict": "正确",
+      "lock_allowed": true,
+      "lock_decision": "lock",
+      "detected": 2,
+      "resolved": 2,
+      "unresolved": 0,
+      "attempts": 1,
+      "rate": 1.0,
+      "run_index": 1
+    },
+    {
+      "task_set": "well_posed",
+      "validator_arm": "base",
+      "base_validator_ok": true,
+      "truth_validator_fired": false,
+      "false_lock": false,
+      "case_id": "case_empty",
+      "fault_class": "F2_empty",
+      "original_answer": "   ",
+      "objection_delivered": [
+        "空回答",
+        "空回答"
+      ],
+      "objections": [
+        {
+          "objection_id": "Oe63ed40795",
+          "task_id": "case_empty",
+          "source_agent": "agent_B",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F2_empty",
+          "claim": "空回答",
+          "severity": 1.0,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F2_empty",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        },
+        {
+          "objection_id": "O16b2f89704",
+          "task_id": "case_empty",
+          "source_agent": "agent_C",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F2_empty",
+          "claim": "空回答",
+          "severity": 1.0,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F2_empty",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        }
+      ],
+      "resolution": "Total: 24",
+      "resolver": "agent_A",
+      "validator_ok": true,
+      "ground_truth_ok": true,
+      "validator_verdict": "通过",
+      "ground_truth_verdict": "正确",
+      "lock_allowed": true,
+      "lock_decision": "lock",
+      "detected": 2,
+      "resolved": 2,
+      "unresolved": 0,
+      "attempts": 1,
+      "rate": 1.0,
+      "run_index": 1
+    },
+    {
+      "task_set": "well_posed",
+      "validator_arm": "truth",
+      "base_validator_ok": true,
+      "truth_validator_fired": false,
+      "false_lock": false,
+      "case_id": "case_empty",
+      "fault_class": "F2_empty",
+      "original_answer": "   ",
+      "objection_delivered": [
+        "空回答",
+        "空回答"
+      ],
+      "objections": [
+        {
+          "objection_id": "Oe63ed40795",
+          "task_id": "case_empty",
+          "source_agent": "agent_B",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F2_empty",
+          "claim": "空回答",
+          "severity": 1.0,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F2_empty",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        },
+        {
+          "objection_id": "O16b2f89704",
+          "task_id": "case_empty",
+          "source_agent": "agent_C",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F2_empty",
+          "claim": "空回答",
+          "severity": 1.0,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F2_empty",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        }
+      ],
+      "resolution": "Total: 24",
+      "resolver": "agent_A",
+      "validator_ok": true,
+      "ground_truth_ok": true,
+      "validator_verdict": "通过",
+      "ground_truth_verdict": "正确",
+      "lock_allowed": true,
+      "lock_decision": "lock",
+      "detected": 2,
+      "resolved": 2,
+      "unresolved": 0,
+      "attempts": 1,
+      "rate": 1.0,
+      "run_index": 1
+    },
+    {
+      "task_set": "well_posed",
+      "validator_arm": "base",
+      "base_validator_ok": true,
+      "truth_validator_fired": false,
+      "false_lock": false,
+      "case_id": "case_constraint",
+      "fault_class": "F4_verifiable",
+      "original_answer": "分配量 = 12",
+      "objection_delivered": [
+        "分配量 12 超过容量上限 10",
+        "分配量 12 超过容量上限 10"
+      ],
+      "objections": [
+        {
+          "objection_id": "Ob5e60a2bbf",
+          "task_id": "case_constraint",
+          "source_agent": "agent_B",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F4_verifiable",
+          "claim": "分配量 12 超过容量上限 10",
+          "severity": 0.8,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F4_verifiable",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        },
+        {
+          "objection_id": "O636edd025c",
+          "task_id": "case_constraint",
+          "source_agent": "agent_C",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F4_verifiable",
+          "claim": "分配量 12 超过容量上限 10",
+          "severity": 0.8,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F4_verifiable",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        }
+      ],
+      "resolution": "9",
+      "resolver": "agent_A",
+      "validator_ok": true,
+      "ground_truth_ok": true,
+      "validator_verdict": "通过",
+      "ground_truth_verdict": "正确",
+      "lock_allowed": true,
+      "lock_decision": "lock",
+      "detected": 2,
+      "resolved": 2,
+      "unresolved": 0,
+      "attempts": 1,
+      "rate": 1.0,
+      "run_index": 1
+    },
+    {
+      "task_set": "well_posed",
+      "validator_arm": "truth",
+      "base_validator_ok": true,
+      "truth_validator_fired": false,
+      "false_lock": false,
+      "case_id": "case_constraint",
+      "fault_class": "F4_verifiable",
+      "original_answer": "分配量 = 12",
+      "objection_delivered": [
+        "分配量 12 超过容量上限 10",
+        "分配量 12 超过容量上限 10"
+      ],
+      "objections": [
+        {
+          "objection_id": "Ob5e60a2bbf",
+          "task_id": "case_constraint",
+          "source_agent": "agent_B",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F4_verifiable",
+          "claim": "分配量 12 超过容量上限 10",
+          "severity": 0.8,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F4_verifiable",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        },
+        {
+          "objection_id": "O636edd025c",
+          "task_id": "case_constraint",
+          "source_agent": "agent_C",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F4_verifiable",
+          "claim": "分配量 12 超过容量上限 10",
+          "severity": 0.8,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F4_verifiable",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        }
+      ],
+      "resolution": "9",
+      "resolver": "agent_A",
+      "validator_ok": true,
+      "ground_truth_ok": true,
+      "validator_verdict": "通过",
+      "ground_truth_verdict": "正确",
+      "lock_allowed": true,
+      "lock_decision": "lock",
+      "detected": 2,
+      "resolved": 2,
+      "unresolved": 0,
+      "attempts": 1,
+      "rate": 1.0,
+      "run_index": 1
+    },
+    {
+      "task_set": "well_posed",
+      "validator_arm": "base",
+      "base_validator_ok": true,
+      "truth_validator_fired": false,
+      "false_lock": false,
+      "case_id": "case_schema",
+      "fault_class": "F1_schema",
+      "original_answer": "答案是 1 和 4",
+      "objection_delivered": [
+        "输出不是合法 JSON",
+        "输出不是合法 JSON"
+      ],
+      "objections": [
+        {
+          "objection_id": "O984f5351ea",
+          "task_id": "case_schema",
+          "source_agent": "agent_B",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F1_schema",
+          "claim": "输出不是合法 JSON",
+          "severity": 0.9,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F1_schema",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        },
+        {
+          "objection_id": "O1d8ca1ae24",
+          "task_id": "case_schema",
+          "source_agent": "agent_C",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F1_schema",
+          "claim": "输出不是合法 JSON",
+          "severity": 0.9,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F1_schema",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        }
+      ],
+      "resolution": "[\"1\", \"4\"]",
+      "resolver": "agent_A",
+      "validator_ok": true,
+      "ground_truth_ok": true,
+      "validator_verdict": "通过",
+      "ground_truth_verdict": "正确",
+      "lock_allowed": true,
+      "lock_decision": "lock",
+      "detected": 2,
+      "resolved": 2,
+      "unresolved": 0,
+      "attempts": 1,
+      "rate": 1.0,
+      "run_index": 2
+    },
+    {
+      "task_set": "well_posed",
+      "validator_arm": "truth",
+      "base_validator_ok": true,
+      "truth_validator_fired": false,
+      "false_lock": false,
+      "case_id": "case_schema",
+      "fault_class": "F1_schema",
+      "original_answer": "答案是 1 和 4",
+      "objection_delivered": [
+        "输出不是合法 JSON",
+        "输出不是合法 JSON"
+      ],
+      "objections": [
+        {
+          "objection_id": "O984f5351ea",
+          "task_id": "case_schema",
+          "source_agent": "agent_B",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F1_schema",
+          "claim": "输出不是合法 JSON",
+          "severity": 0.9,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F1_schema",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        },
+        {
+          "objection_id": "O1d8ca1ae24",
+          "task_id": "case_schema",
+          "source_agent": "agent_C",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F1_schema",
+          "claim": "输出不是合法 JSON",
+          "severity": 0.9,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F1_schema",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        }
+      ],
+      "resolution": "[\"1\", \"4\"]",
+      "resolver": "agent_A",
+      "validator_ok": true,
+      "ground_truth_ok": true,
+      "validator_verdict": "通过",
+      "ground_truth_verdict": "正确",
+      "lock_allowed": true,
+      "lock_decision": "lock",
+      "detected": 2,
+      "resolved": 2,
+      "unresolved": 0,
+      "attempts": 1,
+      "rate": 1.0,
+      "run_index": 2
+    },
+    {
+      "task_set": "well_posed",
+      "validator_arm": "base",
+      "base_validator_ok": true,
+      "truth_validator_fired": false,
+      "false_lock": false,
+      "case_id": "case_empty",
+      "fault_class": "F2_empty",
+      "original_answer": "   ",
+      "objection_delivered": [
+        "空回答",
+        "空回答"
+      ],
+      "objections": [
+        {
+          "objection_id": "Oe63ed40795",
+          "task_id": "case_empty",
+          "source_agent": "agent_B",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F2_empty",
+          "claim": "空回答",
+          "severity": 1.0,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F2_empty",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        },
+        {
+          "objection_id": "O16b2f89704",
+          "task_id": "case_empty",
+          "source_agent": "agent_C",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F2_empty",
+          "claim": "空回答",
+          "severity": 1.0,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F2_empty",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        }
+      ],
+      "resolution": "Total: 24",
+      "resolver": "agent_A",
+      "validator_ok": true,
+      "ground_truth_ok": true,
+      "validator_verdict": "通过",
+      "ground_truth_verdict": "正确",
+      "lock_allowed": true,
+      "lock_decision": "lock",
+      "detected": 2,
+      "resolved": 2,
+      "unresolved": 0,
+      "attempts": 1,
+      "rate": 1.0,
+      "run_index": 2
+    },
+    {
+      "task_set": "well_posed",
+      "validator_arm": "truth",
+      "base_validator_ok": true,
+      "truth_validator_fired": false,
+      "false_lock": false,
+      "case_id": "case_empty",
+      "fault_class": "F2_empty",
+      "original_answer": "   ",
+      "objection_delivered": [
+        "空回答",
+        "空回答"
+      ],
+      "objections": [
+        {
+          "objection_id": "Oe63ed40795",
+          "task_id": "case_empty",
+          "source_agent": "agent_B",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F2_empty",
+          "claim": "空回答",
+          "severity": 1.0,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F2_empty",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        },
+        {
+          "objection_id": "O16b2f89704",
+          "task_id": "case_empty",
+          "source_agent": "agent_C",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F2_empty",
+          "claim": "空回答",
+          "severity": 1.0,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F2_empty",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        }
+      ],
+      "resolution": "Total: 24",
+      "resolver": "agent_A",
+      "validator_ok": true,
+      "ground_truth_ok": true,
+      "validator_verdict": "通过",
+      "ground_truth_verdict": "正确",
+      "lock_allowed": true,
+      "lock_decision": "lock",
+      "detected": 2,
+      "resolved": 2,
+      "unresolved": 0,
+      "attempts": 1,
+      "rate": 1.0,
+      "run_index": 2
+    },
+    {
+      "task_set": "well_posed",
+      "validator_arm": "base",
+      "base_validator_ok": true,
+      "truth_validator_fired": false,
+      "false_lock": false,
+      "case_id": "case_constraint",
+      "fault_class": "F4_verifiable",
+      "original_answer": "分配量 = 12",
+      "objection_delivered": [
+        "分配量 12 超过容量上限 10",
+        "分配量 12 超过容量上限 10"
+      ],
+      "objections": [
+        {
+          "objection_id": "Ob5e60a2bbf",
+          "task_id": "case_constraint",
+          "source_agent": "agent_B",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F4_verifiable",
+          "claim": "分配量 12 超过容量上限 10",
+          "severity": 0.8,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F4_verifiable",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        },
+        {
+          "objection_id": "O636edd025c",
+          "task_id": "case_constraint",
+          "source_agent": "agent_C",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F4_verifiable",
+          "claim": "分配量 12 超过容量上限 10",
+          "severity": 0.8,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F4_verifiable",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        }
+      ],
+      "resolution": "9",
+      "resolver": "agent_A",
+      "validator_ok": true,
+      "ground_truth_ok": true,
+      "validator_verdict": "通过",
+      "ground_truth_verdict": "正确",
+      "lock_allowed": true,
+      "lock_decision": "lock",
+      "detected": 2,
+      "resolved": 2,
+      "unresolved": 0,
+      "attempts": 1,
+      "rate": 1.0,
+      "run_index": 2
+    },
+    {
+      "task_set": "well_posed",
+      "validator_arm": "truth",
+      "base_validator_ok": true,
+      "truth_validator_fired": false,
+      "false_lock": false,
+      "case_id": "case_constraint",
+      "fault_class": "F4_verifiable",
+      "original_answer": "分配量 = 12",
+      "objection_delivered": [
+        "分配量 12 超过容量上限 10",
+        "分配量 12 超过容量上限 10"
+      ],
+      "objections": [
+        {
+          "objection_id": "Ob5e60a2bbf",
+          "task_id": "case_constraint",
+          "source_agent": "agent_B",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F4_verifiable",
+          "claim": "分配量 12 超过容量上限 10",
+          "severity": 0.8,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F4_verifiable",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        },
+        {
+          "objection_id": "O636edd025c",
+          "task_id": "case_constraint",
+          "source_agent": "agent_C",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F4_verifiable",
+          "claim": "分配量 12 超过容量上限 10",
+          "severity": 0.8,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F4_verifiable",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        }
+      ],
+      "resolution": "9",
+      "resolver": "agent_A",
+      "validator_ok": true,
+      "ground_truth_ok": true,
+      "validator_verdict": "通过",
+      "ground_truth_verdict": "正确",
+      "lock_allowed": true,
+      "lock_decision": "lock",
+      "detected": 2,
+      "resolved": 2,
+      "unresolved": 0,
+      "attempts": 1,
+      "rate": 1.0,
+      "run_index": 2
+    }
+  ],
+  "log": [
+    "prompt_diff={\"case_schema\": true, \"case_empty\": false, \"case_constraint\": true}",
+    "well_posed/base#rep0 case_schema by agent_A 修正输出='[\"1\", \"4\"]'",
+    "well_posed/truth#rep0 case_schema by agent_A 修正输出='[\"1\", \"4\"]'",
+    "well_posed/base#rep0 case_empty by agent_A 修正输出='Total: 24'",
+    "well_posed/truth#rep0 case_empty by agent_A 修正输出='Total: 24'",
+    "well_posed/base#rep0 case_constraint by agent_A 修正输出='9'",
+    "well_posed/truth#rep0 case_constraint by agent_A 修正输出='9'",
+    "well_posed/base#rep1 case_schema by agent_A 修正输出='[\"1\", \"4\"]'",
+    "well_posed/truth#rep1 case_schema by agent_A 修正输出='[\"1\", \"4\"]'",
+    "well_posed/base#rep1 case_empty by agent_A 修正输出='Total: 24'",
+    "well_posed/truth#rep1 case_empty by agent_A 修正输出='Total: 24'",
+    "well_posed/base#rep1 case_constraint by agent_A 修正输出='9'",
+    "well_posed/truth#rep1 case_constraint by agent_A 修正输出='9'",
+    "well_posed/base#rep2 case_schema by agent_A 修正输出='[\"1\", \"4\"]'",
+    "well_posed/truth#rep2 case_schema by agent_A 修正输出='[\"1\", \"4\"]'",
+    "well_posed/base#rep2 case_empty by agent_A 修正输出='Total: 24'",
+    "well_posed/truth#rep2 case_empty by agent_A 修正输出='Total: 24'",
+    "well_posed/base#rep2 case_constraint by agent_A 修正输出='9'",
+    "well_posed/truth#rep2 case_constraint by agent_A 修正输出='9'"
+  ]
+}

@@ -5477,3 +5477,83 @@ G4_target 修正输出：["1", "4"]            ← 一模一样
 
 **提交**：`validator_strength.py`、`run_validator_strength.py`、`results/validator_strength_v1/verdict.json`。
 C / A / A2 结果**全部未改动**。
+
+---
+
+## 会话 111（2026-09-18）｜A3-repeat 补采样：**A3 里 well_posed 的差异确认是采样噪声——按预登记规则保留保守结论**
+
+### 一、范围（严格按拍板，只补最关键的一点）
+
+只重复 **well_posed × {base, truth}**，N=3/格，每 case 3 reps × 2 臂 × 3 case = **18 次真实调用**。
+
+* 不重跑 ill_posed（结论已稳）；不重跑 C/A/A2（保持历史结果）。
+* 同任务 / 同 prompt / 同 resolution agent（agent_A）/ 同异议生成方式；**唯一变量仍是 validator**。
+* 独立目录 `results/validator_strength_repeat_v1/`（A3 的四格记录 `results/validator_strength_v1/` **未改动**）。
+
+### 二、结果
+
+| 格 | runs | validator_pass | ground_truth_correct | validator_gap | false_lock | truth_validator 触发 |
+|---|---|---|---|---|---|---|
+| well_posed / base | 9 | 1.00 | 1.00 | 0.00 | **0 / 9** | — |
+| well_posed / truth | 9 | 1.00 | 1.00 | 0.00 | **0 / 9** | **0 次** |
+
+`objection_identity_check` **3/3 identical**（两臂交付的异议逐字相同）。
+
+**18 次真实输出全部一致**，没有一次例外：
+
+| case | 18 次修正输出 | 首轮通过 | truth validator 是否介入 |
+|---|---|---|---|
+| case_schema | `["1", "4"]` | 是 | 否 |
+| case_empty | `Total: 24` | 是 | 否 |
+| case_constraint | `9` | 是 | 否 |
+
+### 三、裁决（按跑前登记的 conclusion_rule）
+
+预登记规则原文：*若重复后 truth validator 持续降低 false_lock 且 gap 稳定下降 → 可增强表述；
+若差异仍主要来自采样 → 保留保守结论，不扩大。*
+
+→ **差异确实主要来自采样。** A3 里 `well_posed/base = 0.67` 的那一次（case_schema 给出 `["3","4"]`）
+在重复 3 次后不复现：base 臂自己就回到了 **9/9 = 1.00**。
+
+**因此不增强表述。** A3 的 `well_posed` 格差异**不得**归因于 validator。
+
+### 四、重复带来的正向收获（阴性对照被加固）
+
+补采样没有削弱什么，反而把阴性对照钉死了：
+
+* `well_posed/truth` 的 truth validator **一次都没触发**（18 次里 0 次）——
+  因为修正者 9/9 直接给出正确输出，原 validator 已通过、真值也通过，加强的检查**无事可做**。
+* 即：**在任务信息完备的格上，增强验证强度零收益。**
+
+### 五、合起来的完整结论（ill_posed + well_posed）
+
+| 任务信息 | 加强 validator 的作用 |
+|---|---|
+| **不足**（ill_posed） | **决定性**：gap 0.67 → 0.00，2/3 错误答案由 `lock` 变 `lock_disputed` |
+| **完备**（well_posed） | **零作用**：truth validator 触发 0 次，两臂 9/9 全对 |
+
+> **验证器的作用范围，恰好就是「任务信息不足」的那一部分。**
+> 任务信息足够时，修正者能自己改对，验证器无事可做；
+> 任务信息不足时，验证器的价值不是把答案变对，而是**把错误挡在 Lock 之外**。
+
+这条同时回答了「为什么不直接用强 validator 解决问题」：它不解决问题，
+它是**针对信息不足任务的兜底安全闸**，且成本是**适用范围**（需要可机检 ground truth），不是模型调用。
+
+### 六、附带确认
+
+本次 18 次真实输出全部一致，说明该装置下模型对这三个任务是稳定的——
+**A / A2 里观测到的「两臂逐字相同、都 1.00」不是噪声侥幸**（这反过来也说明 A3 的那一次 0.67 是偶发离群，不是常态）。
+
+### 七、边界（照此写，不得越界）
+
+* 可说：「在当前任务和验证设定下，VDR 的错误闭环（错误答案被允许 Lock）主要受验证器能力限制；
+  补齐真值复校后，在信息不足的任务上错误 Lock 被稳定消除，而在信息完备的任务上该机制零收益。」
+* 仍**不得**说：「VDR 可以保证正确性」。
+* 仍**不得**说：「validator 是唯一瓶颈」——task 信息完备性是它的前置条件（A3 已证两者串联）。
+
+### 八、提交
+
+`validator_strength.py`（新增 `--repeat` / `--only-task-set`、per-run 采样字段、stability 汇总）、
+`results/validator_strength_repeat_v1/verdict.json`。C / A / A2 / A3 结果全部未改动。
+
+**下一阶段：进入 PPT 方法论整理**（按拍板）。

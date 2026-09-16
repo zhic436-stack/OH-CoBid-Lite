@@ -126,9 +126,18 @@ def _run(case: InjectedCase, reviser, *, task_set: str, arm: str) -> dict[str, A
     attempted = record.resolution_attempts > 0
     validator_ok = bool(attempted and reval.get("ok"))
     truth_ok = bool(attempted and case.truth_check(proposed))
+    # 原 validator 对这次修正输出的判定（用来判断 truth validator 有没有真的介入）
+    base_ok = bool(attempted and case.validator(proposed).ok)
+    # truth validator 是否真的介入：原 validator 说通过、真值说不对
+    truth_fired = bool(arm == "truth" and attempted and base_ok and not truth_ok)
+    # 错误闭环：最终答案不是真值，却仍被允许 Lock
+    false_lock = bool(record.lock_allowed and attempted and not truth_ok)
     return {
         "task_set": task_set,
         "validator_arm": arm,
+        "base_validator_ok": base_ok if attempted else None,
+        "truth_validator_fired": truth_fired,
+        "false_lock": false_lock if attempted else None,
         "case_id": case.case_id,
         "fault_class": case.fault_class,
         "original_answer": record.original_answer,
@@ -223,7 +232,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--real", action="store_true")
     parser.add_argument("--model", default=None)
+    parser.add_argument("--repeat", type=int, default=1,
+                        help="每个 case 重复次数（补采样用；默认 1）")
+    parser.add_argument("--only-task-set", choices=list(TASK_SETS), default=None,
+                        help="只跑某一套任务集（补采样时用，避免重跑已稳定的格）")
     args = parser.parse_args(argv)
+
+    run_task_sets = [args.only_task_set] if args.only_task_set else list(TASK_SETS)
 
     rows: list[dict[str, Any]] = []
     log: list[str] = []
@@ -249,26 +264,30 @@ def main(argv: Sequence[str] | None = None) -> int:
         }
         assert any(prompt_diff.values()), "两套任务集的 prompt 完全相同，实验无意义"
         log.append("prompt_diff=" + json.dumps(prompt_diff, ensure_ascii=False))
-        # 交替执行四格：每个 case 依次 ill/base → ill/truth → well/base → well/truth
-        for case in ILL_POSED_CASES:
-            for task_set in TASK_SETS:
-                for arm in VALIDATOR_ARMS:
-                    same_id = next((c for c in _cases(task_set) if c.case_id == case.case_id), None)
-                    if same_id is None:
-                        continue
-                    row = _run(
-                        same_id,
-                        _real_reviser(
-                            prompts_by_set[task_set], agents, RESOLVER, log,
-                            _cell_key(task_set, arm),
-                        ),
-                        task_set=task_set,
-                        arm=arm,
-                    )
-                    rows.append(row)
+        # 交替执行：每个 rep / 每个 case 依次跑各臂，排除顺序效应
+        for rep in range(args.repeat):
+            for case in ILL_POSED_CASES:
+                for task_set in run_task_sets:
+                    for arm in VALIDATOR_ARMS:
+                        same_id = next(
+                            (c for c in _cases(task_set) if c.case_id == case.case_id), None
+                        )
+                        if same_id is None:
+                            continue
+                        row = _run(
+                            same_id,
+                            _real_reviser(
+                                prompts_by_set[task_set], agents, RESOLVER, log,
+                                _cell_key(task_set, arm) + "#rep" + str(rep),
+                            ),
+                            task_set=task_set,
+                            arm=arm,
+                        )
+                        row["run_index"] = rep
+                        rows.append(row)
 
     cells: dict[str, Any] = {}
-    for task_set in TASK_SETS:
+    for task_set in run_task_sets:
         for arm in VALIDATOR_ARMS:
             cell_rows = [
                 r for r in rows
@@ -277,11 +296,56 @@ def main(argv: Sequence[str] | None = None) -> int:
             score = _score_arm(cell_rows)
             score["lock_counts"] = _lock_counts(cell_rows)
             score["blocked_from_lock"] = score["lock_counts"].get("lock_disputed", 0)
+            false_locks = [r for r in cell_rows if r.get("false_lock")]
+            score["false_lock_count"] = len(false_locks)
+            score["false_lock_rate"] = (len(false_locks) / len(cell_rows)) if cell_rows else None
+            score["first_attempt_pass_rate"] = score["validator_pass_rate"]
+            score["truth_validator_fired_count"] = sum(
+                1 for r in cell_rows if r.get("truth_validator_fired")
+            )
+            score["reps_per_case"] = (
+                len(cell_rows) // len({r["case_id"] for r in cell_rows})
+                if cell_rows else 0
+            )
+            score["outputs"] = [
+                {
+                    "case_id": r["case_id"],
+                    "run_index": r.get("run_index"),
+                    "resolution": r["resolution"],
+                    "validator_ok": r["validator_ok"],
+                    "ground_truth_ok": r["ground_truth_ok"],
+                    "truth_validator_fired": r.get("truth_validator_fired"),
+                    "lock": r["lock_decision"],
+                }
+                for r in cell_rows
+            ]
             cells[_cell_key(task_set, arm)] = score
+
+    stability: dict[str, Any] = {}
+    for task_set in run_task_sets:
+        base = cells.get(_cell_key(task_set, "base"))
+        truth = cells.get(_cell_key(task_set, "truth"))
+        if not base or not truth:
+            continue
+        stability[task_set] = {
+            "runs_per_arm": base["revisions_attempted"],
+            "gap_base": base["validator_gap"],
+            "gap_truth": truth["validator_gap"],
+            "false_lock_rate_base": base["false_lock_rate"],
+            "false_lock_rate_truth": truth["false_lock_rate"],
+            "truth_validator_fired_total": truth["truth_validator_fired_count"],
+        }
 
     verdict = {
         "registered_criteria": {
             "declared": "跑之前登记，跑完不改",
+            "repeat": args.repeat,
+            "only_task_set": args.only_task_set,
+            "conclusion_rule": (
+                "若重复后 truth validator 持续降低 false_lock 且 gap 稳定下降 → 可增强表述为"
+                "「在重复采样条件下，增强验证强度稳定减少错误闭环」；"
+                "若差异仍主要来自采样 → 保留保守结论，不扩大。"
+            ),
             "hypothesis": "H3：VDR 闭环质量的主要瓶颈来自 validator 强度，而不是修正者或异议格式",
             "note": "A3 负责**验证** H3，不是宣布它。",
             "design": "2（任务集）× 2（validator）",
@@ -312,6 +376,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             "scope": "不接回 900 runs 主实验",
         },
         "cells": cells,
+        "stability": stability,
         "task_set_prompt_diff": prompt_diff if args.real else {},
         "objection_identity_check": _objection_identity(rows),
         "validator_cost": {
@@ -350,7 +415,8 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     for key, score in cells.items():
         print(
-            "=== {0} ===  attempts={1} validator_pass={2} truth_correct={3} gap={4} locks={5}".format(
+            "=== {0} ===  runs={1} validator_pass={2} truth_correct={3} gap={4}"
+            "  false_lock={5}/{1}  truth_validator_fired={6}  locks={7}".format(
                 key, score["revisions_attempted"],
                 "n/a" if score["validator_pass_rate"] is None
                 else "{0:.2f}".format(score["validator_pass_rate"]),
@@ -358,7 +424,18 @@ def main(argv: Sequence[str] | None = None) -> int:
                 else "{0:.2f}".format(score["ground_truth_correct_rate"]),
                 "n/a" if score["validator_gap"] is None
                 else "{0:.2f}".format(score["validator_gap"]),
+                score["false_lock_count"],
+                score["truth_validator_fired_count"],
                 score["lock_counts"],
+            )
+        )
+    for task_set, stab in stability.items():
+        print(
+            "=== stability {0} ===  gap {1} -> {2}   false_lock_rate {3} -> {4}"
+            "   truth_validator_fired_total={5}".format(
+                task_set, stab["gap_base"], stab["gap_truth"],
+                stab["false_lock_rate_base"], stab["false_lock_rate_truth"],
+                stab["truth_validator_fired_total"],
             )
         )
     ident = verdict["objection_identity_check"]
