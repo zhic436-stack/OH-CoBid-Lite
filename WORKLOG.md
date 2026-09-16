@@ -3234,3 +3234,38 @@ DSoftBus 会把 `CreateSessionServer` 收到的 listener 指针**長期持有**�
 2. 🔴 **回调内禁止阻塞 I/O**：改成「回调入队 + worker 线程写 tty」。
 3. 🔴 完成静默失败清单里剩下的 🔍 项（2/5/7/9/10）。
 4. 第二阶段：sessionName 运行时打印校验、回调线程模型改造、三节点设计。
+
+---
+
+## 会话 71（2026-09-16）· 离线审计完成：5 项里 3 项 PASS、1 项需补打点、**1 项发现真风险**
+
+按会诊的 Step 1 做纯静态审计（零 QEMU 成本），逐项给结论与证据行号。
+
+### ✅ PASS（3 项）
+| # | 项 | 证据 | 结论 |
+|---|---|---|---|
+| 7 | 重复 `CreateSessionServer` | `CreateSessionServer` 全文**只出现 1 次**（`softbus_bridge.c:264`）；`RemoveSessionServer` 出现 2 次（643 / 677）属**两条退出路径**，不是重复注册 | 无重复注册 |
+| 5 | `networkId` 跨轮缓存 | `g_peer_network_id` 是静态缓冲（:79），只在 `OnJoinResult` 里 `strncpy` 写入（:207），随后被 `OpenSession` 使用（:447）；**没有任何文件持久化/复用旧值**，每次运行都由 JoinLNN 重新取 | 不会用到过期 networkId |
+| 10 | 错误码被包装吞掉 | DSoftBus 返回值全部**原样打印**：`SESSION_OPENED result=%d`(:157)、`JOIN_DONE networkId=%s result=%d`(:212)、`SESSION_SERVER/PUBLISH_REQUEST/DISCOVERY_REQUEST result=%d`(:265/267/269)、`BRIDGE_JOIN_REQUEST result=%d`(:428)、`BRIDGE_JOIN_FAILED result=%d`(:437)、`BRIDGE_SEND ... result=%d`(:510)。`-10992` 这类码不会被吞 | 保持现状，不要包装 |
+
+### 🔍 需补（1 项，便宜）
+| # | 项 | 问题 | 处置 |
+|---|---|---|---|
+| 2 | sessionName 运行时原文 | 静态看是自洽的：注册用 `(PACKAGE_NAME="ohcobid_bridge", LOCAL_SESSION_NAME="ohcobid_session")`(:46/47/264)，打开用 `OpenSession(LOCAL="ohcobid_session", TARGET="ohcobid_session")`(:86/446)。**但日志里没有任何一行打印运行时的 pkg/session 原文**——现有 `BRIDGE_OPEN_SESSION` 只打印 peer networkId(:448) | 补两行运行期打点：`CREATE_SERVER pkg=[%s] session=[%s]` 与 `OPEN_SESSION local=[%s] peer=[%s]`（按会诊要求，不信宏） |
+
+### 🔴 发现真风险（1 项，本轮新增）
+| # | 项 | 问题 | 处置 |
+|---|---|---|---|
+| 9 | `SendBytes` 后缓冲区立即释放 | `softbus_bridge.c:492` `malloc` → `:509` `SendBytes(...)` → **`:513` `free(payload)`，紧跟在发送返回之后**。若 DSoftBus 走异步发送，这会让它在真正读缓冲时拿到已释放内存 | 改为**常驻静态发送缓冲**（或用后不释放/延迟释放）。代价极低，但要和「回调去阻塞化」一起做，避免连续两次改动污染同一轮验证 |
+
+### 叙事修正（采纳会诊意见，提高严谨度）
+- **不再写**「根因是 listener 栈变量」。
+- 改为：「**已定位高度疑似根因**为 DSoftBus 异步持有的 Session Listener 生命周期错误——listener 曾位于 `StartBus()` 调用栈中，导致异步回调阶段存在悬垂指针风险；现已修复为进程生命周期对象，**等待双节点验证**。」
+- 只有在重跑出现 `RECEIVED > 0` 之后，才升级为「根因确认」。工程评审更认这种严谨度。
+
+### 下一轮「接收路径稳定化提交」的范围（一次改完，再开 QEMU）
+1. `static` 化（已完成，`3e2c3a8`）
+2. `SendBytes` 缓冲改为常驻静态（本轮新发现）
+3. 回调去阻塞化：回调只「复制 + 入队」，独立 worker 线程写 tty
+4. 补 sessionName 运行期打点（#2）
+——然后**只跑一个变量**：`RECEIVED > 0?`。不要在那一轮同时改别的。
