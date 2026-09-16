@@ -4116,3 +4116,42 @@ DevEco Studio 安装 + 工程 + **华为开发者实名签名** + ArkUI 页面 +
 
 ### 五、待用户拍板
 是否装 `adb`（~15 MB）并开做方案 A。
+---
+
+## 会话 92（2026-09-16）｜实现「HarmonyOS 端侧协同控制台」MVP（H5 原型）
+
+### 〇、会诊修正的定位
+不再叫 Dashboard，定位为 **HarmonyOS 端侧协同控制台（H5 Prototype）**，
+系统链条补全为：**OpenHarmony 分布式场景 → MatePad（用户交互终端）→ DSoftBus 兼容层 → 多 Agent 协商系统 → Agent A/B/C 在异构节点协商**。
+明确不做 ArkUI；先 PC 跑通，再放平板；不碰实验链与冻结底座。
+
+### 一、新增 `tools/dashboard_server.py`（18 KB，**纯 Python 标准库，零新依赖**）
+- **只读**：只读 `results/phase2A_baseline_v1/phase2A_baseline_v1_tasks/*.json`；
+  **不 import ohcobid、不启动实验进程、不改任何实验代码、不碰通信底座**。
+- 三个接口：`/api/whoami`（回真实 User-Agent 并识别终端类型）、`/api/tasks`（30 个任务）、`/api/replay?task=<id>`（回放载荷）。
+- 把 `result.trace` 的文本行正则解析成结构化步骤（Bid / Score / Allocation / Cross-check / Lock）。
+- 前端单页内联，**无构建步骤**；四屏结构：① 终端身份 ② 设备拓扑与分层 ③ 协商回放（自动逐行动画）④ 成本对比。
+
+### 二、实跑验证（不是"看起来对"）
+三个接口实测：PAGE 200 / 11812 bytes；`/api/tasks` 返回 **30** 个任务；`/api/replay?task=resource_001` 返回 bids=3 / alloc=agent_A / checks=2 / lock，
+G3 成本 1 call / 141 tok，Debate 6 call / 2633 tok，`experiment_meta` 带冻结版本绑定（`bridge_tag=bridge-channel-v1.0-verified`、`build_id=cb285c3`、`transport=loopback`）。
+
+浏览器实测两轮：
+- **第一轮暴露一个真问题**：成本表 / 拓扑 / 步骤三块全空，但选择框和提示语有内容。
+  根因：**服务进程在改代码之前就启动了，`PAGE` 是模块级常量，编辑后的文件没被加载**（旧代码无自动回放）。
+  → 重启服务后正常。**教训：改这个脚本后必须重启进程，热改不生效。**
+- **第二轮渲染完整**：拓扑 ASCII 图、成本表（LLM 调用 1 vs 6 / tokens 144 vs 978 / 协作消息 4 vs 3）、协商回放（Bid×3 → Score×3 → Allocation → Cross-check×2 → Lock → 答案 + 判定）全部正确。
+- 截图：`C:\Users\21828\.dsh\data\browser\snapshots\shot-1789566502063-df47d638.png`
+
+### 三、顺带修掉的一个 UX 问题
+初版要手动点「开始协商」才渲染；已改为**进页面自动回放第一条**，并支持切换任务自动重放。
+（也正因为改了这个，才暴露出上面那个"服务未重启"的问题——修对了才发现前面是空页。）
+
+### 四、口径（页面上同样显示，不只写在文档里）
+- 本控制台**不参与协商计算**，仅可视化回放已落盘产物；
+- 「访问终端」一栏取自浏览器**真实 User-Agent**（PC 上显示 Windows 桌面浏览器，平板上会显示 HarmonyOS 终端）——不是硬编码；
+- 回放数据 `transport=loopback`，**不主张跨设备**；跨设备由 tag `bridge-channel-v1.0-verified` 单独主张；
+- 运行环境 openEuler Embedded + DSoftBus 兼容栈 + QEMU，**不是 OpenHarmony 真机**。
+
+### 五、未做
+未装 adb（PC 阶段不需要）；未做 ArkUI/HAP；未碰实验链与冻结底座。
