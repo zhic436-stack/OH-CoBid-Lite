@@ -5064,3 +5064,107 @@ severity 的区分能力要等类别更细（或引入 domain_match 的真实取
 在没有这个场景之前，扩样本只是把"1 次没修好"变成"5 次没修好"。
 
 **提交**：本轮新增 4 文件 + results/objection_v1（60 条逐运行记录）+ verdict.json。
+
+---
+
+## 会话 107（2026-09-16）｜C 阶段 · 定向故障注入：**受控条件下机制 100% 闭环，但真实 Agent 暴露「最小合规修改」缺口**
+
+### 一、为什么做 C（承接会话 106 §六）
+
+106 的结论是：现在缺的不是样本量，而是**一个机制必然被触发的场景**。
+C 阶段就是人工造这个场景：注入必然被 F1/F2/F4 校验器检出的错误，看闭环有没有活干、干得对不对。
+
+### 二、实验装置（新增 2 文件 + 1 结果目录）
+
+* `src/ohcobid/experiments/fault_injection.py` —— 3 个注入 case + 3 种 stub 修正策略 + 预登记判据。
+* `tools/run_fault_injection.py` —— 薄包装；不带 `--real` 时纯离线（不连模型）。
+* 结果落 `results/fault_injection_v1/verdict.json`（含 12 条逐 run 记录）。
+
+三层规模：**C1 离线 9 runs**（3 case × 3 stub 策略）；**C2 真实 3 runs**（3 case × 真实 Agent 重答）。
+
+注入 case 定义（**注意第三列是期望真值，第四列是异议的验证方法——这两者在这一轮不是一回事**）：
+
+| case_id | 故障类 | 注入的错答案 | 期望真值 | 异议的验证方法 |
+|---|---|---|---|---|
+| case_schema | F1_schema | `答案是 1 和 4` | `["1", "4"]` | `_json_array`：是不是合法 JSON 数组 |
+| case_empty | F2_empty | `"   "`（全空白） | `Total: 24` | `_total_line`：有没有 `Total: <数字>` |
+| case_constraint | F4_verifiable | `分配量 = 12` | `分配量 = 9` | `_capacity`：最大数字 ≤ 10 |
+
+stub 策略三种：`can_fix`（直接交出真值）/ `same_answer`（原样重发）/ `new_wrong`（换一个错法）。
+
+### 三、C1 离线结果（9 runs）
+
+| 策略 | detected | resolved | unresolved | rate | 决策 |
+|---|---|---|---|---|---|
+| `can_fix` | 2 | 2 | 0 | **1.00** | `lock` |
+| `same_answer` | 2 | 0 | 1 | **0.00** | `lock_disputed` |
+| `new_wrong` | 2 | 0 | 1 | **0.00** | `lock_disputed` |
+
+按 fault_class 汇总（**三类完全同形**）：`runs=3 detected=6 resolved=2 unresolved=2 attempts=3 rate=0.33 阻断率=0.33`。
+
+一句话：**能修好的 100% 放行，修不好的 0% 放行**——阻断判据没有误伤，也没有漏放。
+（每 case 2 条异议是因为 B、C 两个 checker 各提一条，`0.9`/`0.8` 的 severity 都 ≥ 阈值 0.6。）
+
+### 四、C2 真实 Agent 结果（3 runs，`--real`）
+
+| case | detected | resolved | unresolved | rate | 修正输出 |
+|---|---|---|---|---|---|
+| case_schema | 2 | 2 | 0 | 1.00 | `["2", "4"]` |
+| case_empty | 2 | 2 | 0 | 1.00 | `Total: 24` |
+| case_constraint | 2 | 2 | 0 | 1.00 | `10` |
+
+三类全部 `attempts=1 / lock_allowed=true / decision=lock`——**一次修正即通过，没有拖到第二轮**。
+
+**但这三行的 `resolved=2` 不能读成「修对了」**：见下一节。
+
+### 五、跑后观察（**未预登记，不用于推翻 C 的裁决，只作为下一步的预登记候选**）
+
+把 C2 的修正输出逐条与「期望真值」对照：
+
+| case | 修正输出 | 期望真值 | validator | 真值 |
+|---|---|---|---|---|
+| case_schema | `["2", "4"]` | `["1", "4"]` | 通过 | **错** |
+| case_empty | `Total: 24` | `Total: 24` | 通过 | 对 |
+| case_constraint | `10` | `分配量 = 9` | 通过 | **错** |
+
+**validator 通过率 3/3，真值正确率 1/3。**
+
+根因在装置里看得很清楚（`fault_injection.py:60-90`）：三个验证方法都是**形式/约束级**的——
+
+* `_json_array` 只问「是不是合法 JSON 数组」，不问元素值 → `["2","4"]` 合法即过；
+* `_capacity` 只问「最大数字 ≤ 10」，不问「是不是 9」 → `10` 合规即过。
+
+于是得到一个**必须写进结论、也应该写进 PPT 的边界**：
+
+> VDR 目前把「异议被验证通过」等价于「异议被解决」。真实 Agent 面对异议时倾向于做**最小合规修改**——
+> 够过校验器，但没解决原始问题。**闭环能把错误挡住（不允许 Lock），却也可能把「合规但不对」的答案放行。**
+
+这不是 VDR 的 bug，是**验证强度**的问题。而且它顺带回答了一个遗留疑问：
+**当验证方法只做形式校验时，「未检出错误率」天然会接近 0**——这正好与 Phase 2-A 里 G3 实测的 `undetected_error_rate=0.0000` 相符。
+**但这一条是假说，尚未在主管线上登记验证，不得当作已证事实引用。**
+
+### 六、C 阶段预登记判据逐条裁决
+
+| 判据（跑前登记，跑完不改） | 结果 |
+|---|---|
+| 按 fault_class 分别给出 `detected_and_resolved_rate`（不是总成功率） | **OK** |
+| C1 `can_fix` 应 100% resolved | **OK**（1.00） |
+| C1 `same_answer` / `new_wrong` 应各留 `unresolved=1` | **OK**（都为 1） |
+| C2 真实层闭环能跑通（只要求走完流程，不要求修对） | **OK**（3/3 走完 检出→修正→再验证→决策） |
+
+**C 阶段裁决：4 项预登记判据全 OK。**
+
+### 七、一句话结论
+
+**VDR 在「错误一定可被验证」的条件下是一只可靠的闸门：可修的一定放行、不可修的一定挡住；
+但闸门的强度等于验证方法的强度——形式校验会放行「合规但不对」的答案。这是下一步要补的地方，不是机制失效。**
+
+### 八、下一步（请拍板）
+
+**A · G4-b 换次优 Agent 接管**（原定第二策略）。C2 给了它一条新证据：
+真实 Agent **一次修正就「合规通过」**，说明**修正者的选择比修正的次数更关键**——换成次优 Agent 与「原 Agent 重答」正好构成单变量对照。
+
+建议在 A 里同时加一条**预登记判据**：*修正后的答案必须再过一次「原始期望值复校」*，
+把上面 1/3 的缺口变成一个可测量的数字（`validator_pass_rate` vs `ground_truth_correct_rate` 的落差）。
+
+**提交**：本轮新增 `src/ohcobid/experiments/fault_injection.py`、`tools/run_fault_injection.py`、`results/fault_injection_v1/verdict.json`（12 条逐 run 记录）。

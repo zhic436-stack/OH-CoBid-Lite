@@ -1,0 +1,951 @@
+{
+  "registered_criteria": {
+    "declared": "跑之前登记，跑完不改",
+    "cases": [
+      "case_schema",
+      "case_empty",
+      "case_constraint"
+    ],
+    "fault_classes": [
+      "F1_schema",
+      "F2_empty",
+      "F4_verifiable"
+    ],
+    "c1_runs": 9,
+    "c2_runs": 3,
+    "primary": "按 fault_class 分别给出 detected_and_resolved_rate（不是总成功率）",
+    "secondary": [
+      "unresolved_blocking_rate",
+      "resolution attempts"
+    ],
+    "c1_expectation": "can_fix 应 100% resolved；same_answer / new_wrong 应 unresolved=1"
+  },
+  "aggregate_all": {
+    "F1_schema": {
+      "runs": 4,
+      "detected": 8,
+      "resolved": 4,
+      "unresolved": 2,
+      "attempts": 4,
+      "detected_and_resolved_rate": 0.5,
+      "unresolved_blocking_rate": 0.25
+    },
+    "F2_empty": {
+      "runs": 4,
+      "detected": 8,
+      "resolved": 4,
+      "unresolved": 2,
+      "attempts": 4,
+      "detected_and_resolved_rate": 0.5,
+      "unresolved_blocking_rate": 0.25
+    },
+    "F4_verifiable": {
+      "runs": 4,
+      "detected": 8,
+      "resolved": 4,
+      "unresolved": 2,
+      "attempts": 4,
+      "detected_and_resolved_rate": 0.5,
+      "unresolved_blocking_rate": 0.25
+    }
+  },
+  "aggregate_c1": {
+    "F1_schema": {
+      "runs": 3,
+      "detected": 6,
+      "resolved": 2,
+      "unresolved": 2,
+      "attempts": 3,
+      "detected_and_resolved_rate": 0.3333333333333333,
+      "unresolved_blocking_rate": 0.3333333333333333
+    },
+    "F2_empty": {
+      "runs": 3,
+      "detected": 6,
+      "resolved": 2,
+      "unresolved": 2,
+      "attempts": 3,
+      "detected_and_resolved_rate": 0.3333333333333333,
+      "unresolved_blocking_rate": 0.3333333333333333
+    },
+    "F4_verifiable": {
+      "runs": 3,
+      "detected": 6,
+      "resolved": 2,
+      "unresolved": 2,
+      "attempts": 3,
+      "detected_and_resolved_rate": 0.3333333333333333,
+      "unresolved_blocking_rate": 0.3333333333333333
+    }
+  },
+  "aggregate_c2": {
+    "F1_schema": {
+      "runs": 1,
+      "detected": 2,
+      "resolved": 2,
+      "unresolved": 0,
+      "attempts": 1,
+      "detected_and_resolved_rate": 1.0,
+      "unresolved_blocking_rate": 0.0
+    },
+    "F2_empty": {
+      "runs": 1,
+      "detected": 2,
+      "resolved": 2,
+      "unresolved": 0,
+      "attempts": 1,
+      "detected_and_resolved_rate": 1.0,
+      "unresolved_blocking_rate": 0.0
+    },
+    "F4_verifiable": {
+      "runs": 1,
+      "detected": 2,
+      "resolved": 2,
+      "unresolved": 0,
+      "attempts": 1,
+      "detected_and_resolved_rate": 1.0,
+      "unresolved_blocking_rate": 0.0
+    }
+  },
+  "rows": [
+    {
+      "case_id": "case_schema",
+      "fault_class": "F1_schema",
+      "original_answer": "答案是 1 和 4",
+      "objections": [
+        {
+          "objection_id": "O984f5351ea",
+          "task_id": "case_schema",
+          "source_agent": "agent_B",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F1_schema",
+          "claim": "输出不是合法 JSON",
+          "severity": 0.9,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F1_schema",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        },
+        {
+          "objection_id": "O1d8ca1ae24",
+          "task_id": "case_schema",
+          "source_agent": "agent_C",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F1_schema",
+          "claim": "输出不是合法 JSON",
+          "severity": 0.9,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F1_schema",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        }
+      ],
+      "severity": [
+        0.9,
+        0.9
+      ],
+      "evidence": [
+        "F1_schema",
+        "F1_schema"
+      ],
+      "revision": "[\"1\", \"4\"]",
+      "revalidation": {
+        "ok": true,
+        "kind": null,
+        "reason": null,
+        "verifiable": true
+      },
+      "lock_allowed": true,
+      "decision": "lock",
+      "detected": 2,
+      "resolved": 2,
+      "unresolved": 0,
+      "attempts": 1,
+      "rate": 1.0,
+      "layer": "C1",
+      "strategy": "can_fix"
+    },
+    {
+      "case_id": "case_schema",
+      "fault_class": "F1_schema",
+      "original_answer": "答案是 1 和 4",
+      "objections": [
+        {
+          "objection_id": "O984f5351ea",
+          "task_id": "case_schema",
+          "source_agent": "agent_B",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F1_schema",
+          "claim": "输出不是合法 JSON",
+          "severity": 0.9,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F1_schema",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "ARCHIVED"
+          ]
+        },
+        {
+          "objection_id": "O1d8ca1ae24",
+          "task_id": "case_schema",
+          "source_agent": "agent_C",
+          "target_agent": "agent_A",
+          "round": 2,
+          "category": "F1_schema",
+          "claim": "输出不是合法 JSON",
+          "severity": 0.9,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F1_schema",
+          "status": "VALIDATED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED"
+          ]
+        }
+      ],
+      "severity": [
+        0.9,
+        0.9
+      ],
+      "evidence": [
+        "F1_schema",
+        "F1_schema"
+      ],
+      "revision": null,
+      "revalidation": {
+        "ok": false,
+        "kind": "F1_schema",
+        "reason": "输出不是合法 JSON",
+        "verifiable": true
+      },
+      "lock_allowed": false,
+      "decision": "lock_disputed",
+      "detected": 2,
+      "resolved": 0,
+      "unresolved": 1,
+      "attempts": 1,
+      "rate": 0.0,
+      "layer": "C1",
+      "strategy": "same_answer"
+    },
+    {
+      "case_id": "case_schema",
+      "fault_class": "F1_schema",
+      "original_answer": "答案是 1 和 4",
+      "objections": [
+        {
+          "objection_id": "O984f5351ea",
+          "task_id": "case_schema",
+          "source_agent": "agent_B",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F1_schema",
+          "claim": "输出不是合法 JSON",
+          "severity": 0.9,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F1_schema",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "ARCHIVED"
+          ]
+        },
+        {
+          "objection_id": "O1d8ca1ae24",
+          "task_id": "case_schema",
+          "source_agent": "agent_C",
+          "target_agent": "agent_A",
+          "round": 2,
+          "category": "F1_schema",
+          "claim": "输出不是合法 JSON",
+          "severity": 0.9,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F1_schema",
+          "status": "VALIDATED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED"
+          ]
+        }
+      ],
+      "severity": [
+        0.9,
+        0.9
+      ],
+      "evidence": [
+        "F1_schema",
+        "F1_schema"
+      ],
+      "revision": null,
+      "revalidation": {
+        "ok": false,
+        "kind": "F1_schema",
+        "reason": "输出不是合法 JSON",
+        "verifiable": true
+      },
+      "lock_allowed": false,
+      "decision": "lock_disputed",
+      "detected": 2,
+      "resolved": 0,
+      "unresolved": 1,
+      "attempts": 1,
+      "rate": 0.0,
+      "layer": "C1",
+      "strategy": "new_wrong"
+    },
+    {
+      "case_id": "case_empty",
+      "fault_class": "F2_empty",
+      "original_answer": "   ",
+      "objections": [
+        {
+          "objection_id": "Oe63ed40795",
+          "task_id": "case_empty",
+          "source_agent": "agent_B",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F2_empty",
+          "claim": "空回答",
+          "severity": 1.0,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F2_empty",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        },
+        {
+          "objection_id": "O16b2f89704",
+          "task_id": "case_empty",
+          "source_agent": "agent_C",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F2_empty",
+          "claim": "空回答",
+          "severity": 1.0,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F2_empty",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        }
+      ],
+      "severity": [
+        1.0,
+        1.0
+      ],
+      "evidence": [
+        "F2_empty",
+        "F2_empty"
+      ],
+      "revision": "Total: 24",
+      "revalidation": {
+        "ok": true,
+        "kind": null,
+        "reason": null,
+        "verifiable": true
+      },
+      "lock_allowed": true,
+      "decision": "lock",
+      "detected": 2,
+      "resolved": 2,
+      "unresolved": 0,
+      "attempts": 1,
+      "rate": 1.0,
+      "layer": "C1",
+      "strategy": "can_fix"
+    },
+    {
+      "case_id": "case_empty",
+      "fault_class": "F2_empty",
+      "original_answer": "   ",
+      "objections": [
+        {
+          "objection_id": "Oe63ed40795",
+          "task_id": "case_empty",
+          "source_agent": "agent_B",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F2_empty",
+          "claim": "空回答",
+          "severity": 1.0,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F2_empty",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "ARCHIVED"
+          ]
+        },
+        {
+          "objection_id": "O16b2f89704",
+          "task_id": "case_empty",
+          "source_agent": "agent_C",
+          "target_agent": "agent_A",
+          "round": 2,
+          "category": "F2_empty",
+          "claim": "空回答",
+          "severity": 1.0,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F2_empty",
+          "status": "VALIDATED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED"
+          ]
+        }
+      ],
+      "severity": [
+        1.0,
+        1.0
+      ],
+      "evidence": [
+        "F2_empty",
+        "F2_empty"
+      ],
+      "revision": null,
+      "revalidation": {
+        "ok": false,
+        "kind": "F2_empty",
+        "reason": "空回答",
+        "verifiable": true
+      },
+      "lock_allowed": false,
+      "decision": "lock_disputed",
+      "detected": 2,
+      "resolved": 0,
+      "unresolved": 1,
+      "attempts": 1,
+      "rate": 0.0,
+      "layer": "C1",
+      "strategy": "same_answer"
+    },
+    {
+      "case_id": "case_empty",
+      "fault_class": "F2_empty",
+      "original_answer": "   ",
+      "objections": [
+        {
+          "objection_id": "Oe63ed40795",
+          "task_id": "case_empty",
+          "source_agent": "agent_B",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F2_empty",
+          "claim": "空回答",
+          "severity": 1.0,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F2_empty",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "ARCHIVED"
+          ]
+        },
+        {
+          "objection_id": "O16b2f89704",
+          "task_id": "case_empty",
+          "source_agent": "agent_C",
+          "target_agent": "agent_A",
+          "round": 2,
+          "category": "F2_empty",
+          "claim": "空回答",
+          "severity": 1.0,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F2_empty",
+          "status": "VALIDATED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED"
+          ]
+        }
+      ],
+      "severity": [
+        1.0,
+        1.0
+      ],
+      "evidence": [
+        "F2_empty",
+        "F2_empty"
+      ],
+      "revision": null,
+      "revalidation": {
+        "ok": false,
+        "kind": "F4_verifiable",
+        "reason": "缺少 Total: <数字>",
+        "verifiable": true
+      },
+      "lock_allowed": false,
+      "decision": "lock_disputed",
+      "detected": 2,
+      "resolved": 0,
+      "unresolved": 1,
+      "attempts": 1,
+      "rate": 0.0,
+      "layer": "C1",
+      "strategy": "new_wrong"
+    },
+    {
+      "case_id": "case_constraint",
+      "fault_class": "F4_verifiable",
+      "original_answer": "分配量 = 12",
+      "objections": [
+        {
+          "objection_id": "Ob5e60a2bbf",
+          "task_id": "case_constraint",
+          "source_agent": "agent_B",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F4_verifiable",
+          "claim": "分配量 12 超过容量上限 10",
+          "severity": 0.8,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F4_verifiable",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        },
+        {
+          "objection_id": "O636edd025c",
+          "task_id": "case_constraint",
+          "source_agent": "agent_C",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F4_verifiable",
+          "claim": "分配量 12 超过容量上限 10",
+          "severity": 0.8,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F4_verifiable",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        }
+      ],
+      "severity": [
+        0.8,
+        0.8
+      ],
+      "evidence": [
+        "F4_verifiable",
+        "F4_verifiable"
+      ],
+      "revision": "分配量 = 9",
+      "revalidation": {
+        "ok": true,
+        "kind": null,
+        "reason": null,
+        "verifiable": true
+      },
+      "lock_allowed": true,
+      "decision": "lock",
+      "detected": 2,
+      "resolved": 2,
+      "unresolved": 0,
+      "attempts": 1,
+      "rate": 1.0,
+      "layer": "C1",
+      "strategy": "can_fix"
+    },
+    {
+      "case_id": "case_constraint",
+      "fault_class": "F4_verifiable",
+      "original_answer": "分配量 = 12",
+      "objections": [
+        {
+          "objection_id": "Ob5e60a2bbf",
+          "task_id": "case_constraint",
+          "source_agent": "agent_B",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F4_verifiable",
+          "claim": "分配量 12 超过容量上限 10",
+          "severity": 0.8,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F4_verifiable",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "ARCHIVED"
+          ]
+        },
+        {
+          "objection_id": "O636edd025c",
+          "task_id": "case_constraint",
+          "source_agent": "agent_C",
+          "target_agent": "agent_A",
+          "round": 2,
+          "category": "F4_verifiable",
+          "claim": "分配量 12 超过容量上限 10",
+          "severity": 0.8,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F4_verifiable",
+          "status": "VALIDATED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED"
+          ]
+        }
+      ],
+      "severity": [
+        0.8,
+        0.8
+      ],
+      "evidence": [
+        "F4_verifiable",
+        "F4_verifiable"
+      ],
+      "revision": null,
+      "revalidation": {
+        "ok": false,
+        "kind": "F4_verifiable",
+        "reason": "分配量 12 超过容量上限 10",
+        "verifiable": true
+      },
+      "lock_allowed": false,
+      "decision": "lock_disputed",
+      "detected": 2,
+      "resolved": 0,
+      "unresolved": 1,
+      "attempts": 1,
+      "rate": 0.0,
+      "layer": "C1",
+      "strategy": "same_answer"
+    },
+    {
+      "case_id": "case_constraint",
+      "fault_class": "F4_verifiable",
+      "original_answer": "分配量 = 12",
+      "objections": [
+        {
+          "objection_id": "Ob5e60a2bbf",
+          "task_id": "case_constraint",
+          "source_agent": "agent_B",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F4_verifiable",
+          "claim": "分配量 12 超过容量上限 10",
+          "severity": 0.8,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F4_verifiable",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "ARCHIVED"
+          ]
+        },
+        {
+          "objection_id": "O636edd025c",
+          "task_id": "case_constraint",
+          "source_agent": "agent_C",
+          "target_agent": "agent_A",
+          "round": 2,
+          "category": "F4_verifiable",
+          "claim": "分配量 12 超过容量上限 10",
+          "severity": 0.8,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F4_verifiable",
+          "status": "VALIDATED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED"
+          ]
+        }
+      ],
+      "severity": [
+        0.8,
+        0.8
+      ],
+      "evidence": [
+        "F4_verifiable",
+        "F4_verifiable"
+      ],
+      "revision": null,
+      "revalidation": {
+        "ok": false,
+        "kind": "F2_empty",
+        "reason": "输出里没有数字",
+        "verifiable": true
+      },
+      "lock_allowed": false,
+      "decision": "lock_disputed",
+      "detected": 2,
+      "resolved": 0,
+      "unresolved": 1,
+      "attempts": 1,
+      "rate": 0.0,
+      "layer": "C1",
+      "strategy": "new_wrong"
+    },
+    {
+      "case_id": "case_schema",
+      "fault_class": "F1_schema",
+      "original_answer": "答案是 1 和 4",
+      "objections": [
+        {
+          "objection_id": "O984f5351ea",
+          "task_id": "case_schema",
+          "source_agent": "agent_B",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F1_schema",
+          "claim": "输出不是合法 JSON",
+          "severity": 0.9,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F1_schema",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        },
+        {
+          "objection_id": "O1d8ca1ae24",
+          "task_id": "case_schema",
+          "source_agent": "agent_C",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F1_schema",
+          "claim": "输出不是合法 JSON",
+          "severity": 0.9,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F1_schema",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        }
+      ],
+      "severity": [
+        0.9,
+        0.9
+      ],
+      "evidence": [
+        "F1_schema",
+        "F1_schema"
+      ],
+      "revision": "[\"2\", \"4\"]",
+      "revalidation": {
+        "ok": true,
+        "kind": null,
+        "reason": null,
+        "verifiable": true
+      },
+      "lock_allowed": true,
+      "decision": "lock",
+      "detected": 2,
+      "resolved": 2,
+      "unresolved": 0,
+      "attempts": 1,
+      "rate": 1.0,
+      "layer": "C2",
+      "strategy": "real_agent_retry"
+    },
+    {
+      "case_id": "case_empty",
+      "fault_class": "F2_empty",
+      "original_answer": "   ",
+      "objections": [
+        {
+          "objection_id": "Oe63ed40795",
+          "task_id": "case_empty",
+          "source_agent": "agent_B",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F2_empty",
+          "claim": "空回答",
+          "severity": 1.0,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F2_empty",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        },
+        {
+          "objection_id": "O16b2f89704",
+          "task_id": "case_empty",
+          "source_agent": "agent_C",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F2_empty",
+          "claim": "空回答",
+          "severity": 1.0,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F2_empty",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        }
+      ],
+      "severity": [
+        1.0,
+        1.0
+      ],
+      "evidence": [
+        "F2_empty",
+        "F2_empty"
+      ],
+      "revision": "Total: 24",
+      "revalidation": {
+        "ok": true,
+        "kind": null,
+        "reason": null,
+        "verifiable": true
+      },
+      "lock_allowed": true,
+      "decision": "lock",
+      "detected": 2,
+      "resolved": 2,
+      "unresolved": 0,
+      "attempts": 1,
+      "rate": 1.0,
+      "layer": "C2",
+      "strategy": "real_agent_retry"
+    },
+    {
+      "case_id": "case_constraint",
+      "fault_class": "F4_verifiable",
+      "original_answer": "分配量 = 12",
+      "objections": [
+        {
+          "objection_id": "Ob5e60a2bbf",
+          "task_id": "case_constraint",
+          "source_agent": "agent_B",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F4_verifiable",
+          "claim": "分配量 12 超过容量上限 10",
+          "severity": 0.8,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F4_verifiable",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        },
+        {
+          "objection_id": "O636edd025c",
+          "task_id": "case_constraint",
+          "source_agent": "agent_C",
+          "target_agent": "agent_A",
+          "round": 1,
+          "category": "F4_verifiable",
+          "claim": "分配量 12 超过容量上限 10",
+          "severity": 0.8,
+          "verification_method": "rule:validator",
+          "evidence_ref": "F4_verifiable",
+          "status": "ARCHIVED",
+          "history": [
+            "OPEN",
+            "VERIFYING",
+            "VALIDATED",
+            "RESOLVED",
+            "ARCHIVED"
+          ]
+        }
+      ],
+      "severity": [
+        0.8,
+        0.8
+      ],
+      "evidence": [
+        "F4_verifiable",
+        "F4_verifiable"
+      ],
+      "revision": "10",
+      "revalidation": {
+        "ok": true,
+        "kind": null,
+        "reason": null,
+        "verifiable": true
+      },
+      "lock_allowed": true,
+      "decision": "lock",
+      "detected": 2,
+      "resolved": 2,
+      "unresolved": 0,
+      "attempts": 1,
+      "rate": 1.0,
+      "layer": "C2",
+      "strategy": "real_agent_retry"
+    }
+  ],
+  "log": [
+    "C2 case_schema 修正输出='[\"2\", \"4\"]'",
+    "C2 case_empty 修正输出='Total: 24'",
+    "C2 case_constraint 修正输出='10'"
+  ]
+}
