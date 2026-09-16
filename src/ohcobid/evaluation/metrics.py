@@ -78,6 +78,12 @@ class TaskMetrics:
     def to_dict(self) -> dict:
         payload = asdict(self)
         payload["total_tokens"] = self.total_tokens
+        # llm_calls 采集自 LLM 客户端的运行期用量计数器（见 aggregate_llm_usage
+        # -> client.usage_summary()["calls"]），不是配置里声明的次数。这里给出同值的
+        # 显式别名与来源说明，让「这个数字怎么来的」在数据文件里就能回答；原名保留，
+        # 以免既有统计脚本失效。
+        payload["actual_llm_calls"] = self.llm_calls
+        payload["llm_calls_source"] = "runtime_log"
         return payload
 
     @classmethod

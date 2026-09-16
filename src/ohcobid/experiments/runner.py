@@ -36,13 +36,14 @@ from pathlib import Path
 from typing import Sequence
 
 from ..agents.agent import Agent
-from ..baselines.base import BaseMethod, MethodResult
+from ..baselines.base import BaseMethod, MethodResult, MethodResult
 from ..evaluation.metrics import TaskMetrics, collect_metrics, judge, summarize
 from ..evaluation.trace import TraceWriter
 from ..protocol.cross_check import FatalErrorKind
 from ..tasks.schemas import TaskSpec
 from ..transport.loopback import LoopbackNetwork
 
+from .baseline import experiment_meta
 from .transports import make_transports
 
 __all__ = ["RunReport", "run_experiment", "warmup_calibration", "profile_snapshot"]
@@ -75,6 +76,9 @@ class RunReport:
     calibration: dict | None = None
     #: 本次实验的网络条件（延迟 / 丢包），用于鲁棒性实验的可追溯性
     network: dict | None = None
+    #: 最小版本绑定：实验代码 commit + 冻结通信底座（tag / build_id）+ 传输模式。
+    #: 使任何一份数据都能自证「跑在哪个版本上」，无需翻阅提交历史。
+    experiment_meta: dict | None = None
 
     def to_dict(self) -> dict:
         return {
@@ -86,6 +90,7 @@ class RunReport:
             "summary": self.summary,
             "calibration": self.calibration,
             "network": self.network,
+            "experiment_meta": self.experiment_meta,
             "metrics": [item.to_dict() for item in self.metrics],
         }
 
@@ -157,6 +162,7 @@ def run_experiment(
     transport_mode: str = "loopback",
     env_file: str | None = None,
     interleave: bool = True,
+    dump_tasks: bool = True,
 ) -> RunReport:
     """执行全部组合，落盘并返回报告。
 
@@ -177,6 +183,10 @@ def run_experiment(
 
     collected: list[TaskMetrics] = []
     writer = TraceWriter(trace_dir, name=name) if trace_dir is not None else None
+    # 版本绑定在一轮开始时解析一次：整轮数据必须自证跑在同一份实验代码 +
+    # 同一个冻结通信底座上。
+    meta = experiment_meta(transport_mode)
+    output_path = Path(output_dir)
     consecutive_failures = 0
     recent_failures: deque[bool] = deque(maxlen=FAILURE_WINDOW)
 
@@ -195,6 +205,17 @@ def run_experiment(
         collected.append(metrics)
         if writer is not None:
             writer.write(metrics, result)
+        if dump_tasks:
+            dump_task_record(
+                output_path,
+                name,
+                task=task,
+                method_name=method.name,
+                seed=seed,
+                result=result,
+                metrics=metrics,
+                meta=meta,
+            )
 
         # 健康检查：外部服务不可用时**提前止损**。两道闸，缺一不可：
         #
@@ -239,8 +260,9 @@ def run_experiment(
             # loopback = 同进程环回，dsoftbus = 经设备侧桥。
             "transport": transport_mode,
         },
+        experiment_meta=meta,
     )
-    _save(report, Path(output_dir))
+    _save(report, output_path)
     return report
 
 
@@ -331,6 +353,41 @@ def _run_once(
         llm_clients=[agent.llm for agent in agents],
     )
     return metrics, result
+
+
+def dump_task_record(
+    directory: Path,
+    name: str,
+    *,
+    task: TaskSpec,
+    method_name: str,
+    seed: int,
+    result: MethodResult,
+    metrics: TaskMetrics,
+    meta: dict | None,
+) -> Path:
+    """把一个运行单元的原始痕迹落盘。
+
+    主结果文件是「方法 × 任务」的汇总；答辩问「这个 token 数怎么来的」时需要的却是
+    单次运行的输入 / 产出 / 计量。一个运行单元一个文件，不做目录树设计——能回溯就够。
+    """
+    safe = "_".join([task.task_id, method_name, "seed" + str(seed)])
+    path = directory / (name + "_tasks") / (safe + ".json")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = {
+        "task_id": task.task_id,
+        "method": method_name,
+        "seed": seed,
+        "input": task.to_public_dict(),
+        "expected": task.expected,
+        "result": result.to_dict(),
+        "messages": list(result.trace),
+        "metrics": metrics.to_dict(),
+        "build_id": (meta or {}).get("bridge_build_id"),
+        "experiment_meta": dict(meta or {}),
+    }
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    return path
 
 
 def _save(report: RunReport, directory: Path) -> Path:
