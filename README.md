@@ -5,6 +5,11 @@
 本仓库是 **2026 开源鸿蒙大学生创新大赛 · 赛道一（系统与技术创新赛道）** 的参赛作品，对应华为命题
 **「面向 OpenHarmony 的多 Agent 自主协商系统」**（命题底座：OpenHarmony 6.0.0.1 Release）。
 
+> **文档入口**：第一次打开请先看 [docs/README.md](docs/README.md) —— 它按「我想做什么」导航
+> （5 分钟入门 / 验证实验 / 了解通信可靠性 / 准备答辩），不必从头翻 13 篇文档。
+> 想直接看系统跑：[tools/demo_g3.py](tools/demo_g3.py)，执行 `python tools/demo_g3.py` 离线秒级出结果
+> （Bid → 打分 → 分配 → 互检 → 出答案 + 同任务成本对照）。
+
 ## 一、是什么
 
 OH-CoBid Lite 运行在 OpenHarmony 分布式设备环境中。每个 Agent 绑定一台设备，其局部信息、
@@ -318,11 +323,15 @@ PYTHONPATH=src python -m ohcobid.experiments --real --seeds 0 --llm-bid --name c
 │   ├── evaluation/     # 指标、聚合、trace 日志、答案库
 │   └── experiments/    # runner、Agent 组装、命令行入口
 ├── datasets/           # 任务数据集（tasks_v1.json）
-├── docs/               # architecture.md / protocol.md / experiment_spec.md
-├── adapters/ohos/      # OpenHarmony 侧适配层：桥接协议规格 + ArkTS 网关骨架
+├── docs/               # 文档入口见 docs/README.md（按用途导航的索引）
+├── adapters/ohos/      # OpenHarmony 侧适配层：DSoftBus 桥 + QEMU 验收证据
+├── tools/              # 演示与产物工具（demo_g3.py / run_cross_device_g3.py / statistics_report.py）
+├── deliverables/       # 作品简介 / 视频脚本 / 项目文档（答辩 pptx 为内部草稿，不入库）
 ├── tests/              # 离线测试（pytest -q）
 ├── logs/               # 运行 trace（.log 可读 + .jsonl 结构化）
-└── results/            # 实验结果 JSON
+├── results/            # 实验结果 JSON（索引见 results/README.md）
+├── WORKLOG.md          # 全过程记录（追加式，不改历史）
+└── README.md           # 本文件
 ```
 
 ## 十、状态
