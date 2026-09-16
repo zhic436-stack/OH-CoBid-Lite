@@ -3269,3 +3269,63 @@ DSoftBus 会把 `CreateSessionServer` 收到的 listener 指针**長期持有**�
 3. 回调去阻塞化：回调只「复制 + 入队」，独立 worker 线程写 tty
 4. 补 sessionName 运行期打点（#2）
 ——然后**只跑一个变量**：`RECEIVED > 0?`。不要在那一轮同时改别的。
+
+---
+
+## 会话 72（2026-09-16）· 第三轮会诊：采纳 3 项流程改进（提交拆分 / 四元组判据 / 先冻结双节点）
+
+外部会诊确认 Step 1 审计结果，并对「稳定化提交」的**做法**提出三点改进。已全部采纳，下面是可直接执行的决议。
+
+### 一、提交必须拆分：行为改变 vs 观测增强（采纳）
+
+**不要**把「接收链路稳定化」和「加日志」混成一个提交。拆成两个：
+
+1. `fix(dsoftbus): stabilize async object lifetime and callback path`
+   - listener 生命周期（已完成，`3e2c3a8`）
+   - **发送缓冲所有权**（新发现，`softbus_bridge.c:492 → 509 → 513`）
+   - callback 去阻塞化（复制+入队，worker 写 tty）
+2. `chore(debug): add runtime session identity logs`
+   - `CREATE_SERVER pkg=[%s] session=[%s]`、`OPEN_SESSION local=[%s] peer=[%s]`（按 #2 要求打印运行值，不信宏）
+
+**理由（采纳原话要点）**：验证若失败，必须能分清「哪些改动改变了行为」「哪些只是增强了观测」。混在一起就分不清了。
+
+### 二、判据从「一个布尔」升级为「四元组 + 分支诊断」（采纳，价值最高）
+
+不再只看 `RECEIVED > 0`。预登记四个计数器：
+
+| 计数器 | 含义 |
+|---|---|
+`OPEN_OK` | `OnSessionOpened(result=0)` 触发次数（两端合计） |
+`SEND_OK` | `SendBytes` 返回 0 的次数 |
+`RECEIVED` | `OnBytesReceived` 触发次数 |
+`TTY_FORWARD` | 收到的字节成功转发给宿主（宿主侧 `recv_seen`）的次数 |
+
+理想：四项都 = 2（两端各一次）。三种偏态各自指向不同结论：
+
+| 观测 | 结论 | 下一步 |
+|---|---|---|
+`SEND_OK=2, RECEIVED=2, TTY_FORWARD=0` | **DSoftBus 已恢复**，问题只剩 worker→tty 这一段 | 查 worker 线程/写 tty 路径 |
+`SEND_OK=2, RECEIVED=0` | **listener/buffer 不是唯一原因** | 回头查 sessionName / callback 注册 / server 匹配 |
+「第一次成功，之后失败」 | 典型生命周期/状态复用问题 | 优先查 buffer、callback 线程、session 状态复用 |
+
+### 三、先冻结双节点，不要立刻扩三节点（采纳，改变计划）
+
+**如果 `RECEIVED > 0` 出现，不要马上做三设备。** 先固定：
+- 双节点
+- 30 任务实验环境
+- OH-CoBid Lite baseline
+
+理由（采纳原话）：**比赛评审更看重「一个稳定可复现的系统」，而不是「一个功能很多但偶发失败的系统」。**
+
+这与方案自身的 W1 原则一致（「如果三设备通信还没有稳定，可以先降级为 2 Device MVP」），也与用户「先推动项目整体」的指示一致。
+
+### 四、架构边界（记录，不在本轮实施）
+- **`static char send_buffer[]` 只作当前双节点验证期的短期方案**，可接受、不要为完美架构拖慢验证。
+- 长期结构应是**发送队列 + worker**（Agent → SendQueue → DSoftBus Worker → SendBytes），因为三节点/多 Agent 并发下静态缓冲会**并发覆盖、串包**。
+- 这与 callback 去阻塞化用的是**同一个 worker 模型**，将来一起演进，不重复造。
+
+### 五、当前冻结状态（截至本轮）
+- **已排除**：网络 / LNN / hichain / auth 端口 / sessionId 覆盖 / 注册重复 / networkId 缓存 / 错误码吞没。
+- **高风险已定位**：① listener 生命周期（已修，待验证）② send buffer 所有权（**待修**）。
+- **已提前修正**：callback 阻塞模型（待改造为队列 + worker）。
+- 共同根因类别已可命名：**异步所有权错误（async ownership bug）**——把生命周期不足的对象交给异步框架。这条可作为工程原则写进文档与答辩。
