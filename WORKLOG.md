@@ -4027,3 +4027,47 @@ Q1「这不就是个 Python 多 Agent 项目吗」/ Q2「900 runs 是跨设备�
 
 ### 四、作品入口（会诊点名的最大短板）
 已具备，无需新增：`docs/使用手册.md` §2 一条命令 + 根 README 顶部入口 + `tools/demo_g3.py`（离线秒级、无需凭据）+ `docs/README.md` 按用途导航。陌生人不必看 WORKLOG 即可运行 demo。
+---
+
+## 会话 90（2026-09-16）｜按会诊三条拍板执行：demo 体现分布式设备 + MatePad 边界说明
+
+### 一、诊断（会诊第 3 条：检查 demo 是否只像普通 Python 多 Agent）
+实测 `tools/demo_g3.py` 原状，**缺口确认**：
+| 检查项 | 原状 |
+|---|---|
+| agent/device 映射 | ✅ 有（`agent_A device=device_agent_A`）——但只是顺带打印，视觉很弱 |
+| capability | ⚪ 拿得到（`Agent.capability`）但**没打印** |
+| **transport 字段** | ❌ **没有** |
+| **OpenHarmony 关联说明** | ❌ **没有**（只有末尾一句"数字不得当结论"） |
+
+→ 结论：**原 demo 确实像普通多 Agent 演示**，会诊的怀疑成立。
+
+### 二、已修（`tools/demo_g3.py`，3 处）
+1. **[2/4] 段改为「Agent 与设备的绑定」表**：设备 / Agent / 能力值 / 冷启动四列，标题写明
+   「每个 Agent 归属一台设备，不是同进程里的线程」。
+2. **新增 Transport 行与口径边界行**：
+   `Transport 传输后端 = loopback（同进程环回）—— 算法实验固定此口径；跨设备后端为 DSoftBus 兼容栈（另见 tag bridge-channel-v1.0-verified）`
+   `口径边界 = 运行环境 openEuler Embedded 22.03-LTS-SP4 + DSoftBus 3.1 兼容栈 + QEMU，不是 OpenHarmony 真机；本演示不主张跨设备`
+3. **结尾新增「为什么这属于 OpenHarmony 系统创新赛道」**：
+   分布式设备基础设施 → 多设备 Agent 协作网络 → 本项目研究该环境下降低协商成本；
+   **DSoftBus 是基础设施，创新在 Agent 协商机制本身。**
+
+**故意没做**：没有改 `device_id`（会诊示例里的 `Device-01`）。改它会动 Agent 身份与提示词，**属于实验链改动**，按纪律禁止。
+
+### 三、MatePad 定位写入两份文档（会诊第 1 条）
+采用会诊给定的措辞，定位为**边界说明，不是卖点**：
+- `docs/openharmony关联证据.md` 新增 §3.4「展示设备定位」
+- `docs/demo_plan.md` 新增 §3「演示设备与口径」（原 §3 顺延为 §4）
+
+统一表述：
+> 本项目使用 HarmonyOS 商用设备作为演示终端，用于展示面向分布式设备场景的交互形态。
+> 当前核心 Agent 协商逻辑与通信验证运行于 QEMU/openEuler Embedded + DSoftBus 兼容环境中，MatePad 11 不作为核心运行节点。
+
+并写明**不要写成**「用于展示目标场景」（易被误读成"已实现"）。
+同时附上实物证据（`USB\VID_12D1&PID_107D\DXQBB22215202972`，MI_00=WPD DBY-W09 / MI_02=ADB Interface 正常 / MI_03=HDB 缺驱动 Code 28），并注明**我们未在其上部署任何本项目组件**。
+
+### 四、会诊第 2 条
+**不再投入真机迁移**——已记入文档与记忆，L1 不做。
+
+### 五、纪律
+未改实验链、未改冻结内容、未改 `device_id`；`pytest -q` 退出码 0（仍全绿）。
