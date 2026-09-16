@@ -65,6 +65,12 @@ def build_methods(
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="OH-CoBid Lite 对照实验")
     parser.add_argument("--name", default="e2e", help="实验名（决定输出文件名）")
+    parser.add_argument(
+        "--transport",
+        default="loopback",
+        choices=["loopback", "dsoftbus"],
+        help="Agent 间传输：loopback=同进程环回（默认）；dsoftbus=经设备侧桥（需 OHCOBID_DSOFTBUS_HOST）",
+    )
     parser.add_argument("--tasks", default=DEFAULT_TASKS, help="测试任务集 JSON 路径")
     parser.add_argument("--seeds", default="0", help="逗号分隔的 seed 列表，如 0,1,2")
     parser.add_argument("--output-dir", default="results")
@@ -177,6 +183,8 @@ def main(argv: list[str] | None = None) -> int:
             agents=agents,
             seed=1,
             epochs=args.warmup_epochs,
+            transport_mode=args.transport,
+            env_file=args.env_file,
         )
         print(
             f"校准档案（热身 {args.warmup_epochs} 轮 × {len(train_tasks)} 个训练任务）："
@@ -192,6 +200,8 @@ def main(argv: list[str] | None = None) -> int:
         output_dir=args.output_dir,
         trace_dir=args.trace_dir,
         reset_profiles=False,  # 主实验冻结校准档案
+        transport_mode=args.transport,
+        env_file=args.env_file,
     )
 
     print(f"实验 {report.name}：{report.runs} 次运行，{len(report.methods)} 个方法")

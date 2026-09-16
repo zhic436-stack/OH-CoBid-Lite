@@ -3006,3 +3006,44 @@ openEuler 侧的 L3/L4 结论**不可平移**到 OH。
 - **结论**：真实未闭合缺口**仅 1 项** —— 决赛展示材料（PPT/视频/PDF），按用户要求延后。checker 现输出 **16 OK / 1 PENDING**，`submission_ready=False`。
 - **重要提醒（记给后续接手者）**：`tools/check_submission.py` 的必需项里**没有 LICENSE**，所以「16 OK」**不等于**开源合规完整；本次的 LICENSE 与 README 许可证章节都是人工核对后补的。同类未覆盖项还有：依赖许可证、源码文件头 SPDX/版权行、第三方素材授权。
 - **本次未动**：`adapters/oh-build/` 与若干 `adapters/ohos/evidence/qemu-runs/` 未跟踪目录，以及 `adapters/ohos/*` 的既有修改，保持工作区原样。
+
+---
+
+## 会话 64（2026-09-16）· t2 完成：把「跨设备」那根线真正接上（captain 接管）
+
+### 一、根因（有行号）
+- `src/ohcobid/experiments/runner.py` 原来把 Agent 间传输**写死**成 `LoopbackNetwork`（改动前 :263-269）。
+- 设备侧 `src/ohcobid/transport/dsoftbus.py` 里 `DSoftBusTransport`（:344）与 `build_gateway_from_env`（:387，读 `OHCOBID_DSOFTBUS_HOST` / `OHCOBID_DSOFTBUS_PORT`，默认 9527）**早就写好了，却从未被实验用到**，CLI 也没有任何开关。
+- 结论：跨设备实验缺的是**宿主侧这一根线**，不是设备侧。
+
+### 二、改动
+1. **新增 `src/ohcobid/experiments/transports.py`** —— 传输选择接缝。`make_transports(agents, seed=..., mode="loopback"|"dsoftbus")`；默认 `loopback` 时构造结果与改动前**逐字节一致**。选 `dsoftbus` 但环境里没有设备配置时抛 `TransportModeUnavailable`，**显式失败、绝不悄悄退回环回**——否则结果文件会看起来像跨设备实验，实际却是同进程环回，这正是本项目最不能容忍的一类过头话。
+2. **`runner.py`** —— `_run_once` / `run_experiment` / `warmup_calibration` 三个函数都加 `transport_mode` 与 `env_file` 参数并透传；结果文件的 `network` 里新增 `transport` 字段，**让每份数据自证它是怎么来的**。热身也走同一传输（否则跨设备实验里热身是环回、正式跑是设备侧，两边不是一回事）。
+3. **`__main__.py`** —— 新增 `--transport {loopback,dsoftbus}` 开关（默认 loopback）。
+4. **新增 `src/ohcobid/experiments/cross_device.py`** —— L4 跨设备最小 G3 的判据**预登记**与裁决写回。判据写死在模块里、跑之前就存在；结果文件回写判据原文 + 逐条裁决 + `criteria_passed`。
+5. **新增 `tools/run_cross_device_g3.py`** —— 一键入口。
+6. **新增 `tests/test_cross_device_runner.py`** —— 8 项离线测试（不需要 QEMU、不触网）：判据已预登记、判据与 transport 回写、结构与 `l4_min_g3.json` 同构、transport 不匹配会被抓、summary 缺字段会被抓、环回传输按 agent_id 键控、未知模式被拒、**dsoftbus 无配置时显式报错而不是退回环回**。
+
+### 三、实测证据
+```
+python -m pytest -q tests/test_cross_device_runner.py   ->  8 passed
+python -m pytest -q                                    ->  276 passed（268 旧 + 8 新，无回归）
+python tools/run_cross_device_g3.py                    ->  实验 l4_cross_device：18 次运行
+  [PASS] task_count == 3        task_count=3
+  [PASS] seeds == [0]           seeds=[0]
+  [PASS] runs == 18             runs=18
+  [PASS] methods 与登记一致     6 个方法全中
+  [PASS] 结果文件回写 transport  network.transport=loopback
+  [PASS] 每个方法都有完整 summary 字段   缺字段的方法=无
+  [PASS] 消融方向：full >= no_calibration  full=1.0 no_calibration=0.333
+  criteria_passed=True
+```
+- 产出 `results/l4_cross_device.json`（18 runs）。
+
+### 四、诚实边界（重要，不要误引用）
+- **本次跑的是 `loopback`（同进程环回），不是跨设备**。结果文件里 `network.transport` 明确写着 `loopback`，`transport_run.scope` 也写明口径是 OpenHarmony 兼容栈（openEuler Embedded + DSoftBus）经 QEMU 桥，**不是 OpenHarmony 真机**。
+- 真正跑 `--transport dsoftbus` 需要设备侧桥先就绪；在它没有实测通过之前，**不得把这份 loopback 数据当成跨设备结果**对外引用。
+- 这一步的价值是：**跨设备这条路现在是「一条命令」，而不是「一堆没接上的零件」**。
+
+### 五、踩坑（写给下一个接手的人）
+- 用脚本生成 Python 源码时，**JS 单引号字符串里出现单引号会把源码写坏**：本次 `f"...{', '.join(X)}"` 被截断成两行，`py_compile` 直接报 `f-string: expecting a valid expression after '{'`。教训：生成 Python 时一律只用双引号，不要嵌套单引号。修完两处后 `py_compile` 通过。

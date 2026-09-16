@@ -43,6 +43,8 @@ from ..protocol.cross_check import FatalErrorKind
 from ..tasks.schemas import TaskSpec
 from ..transport.loopback import LoopbackNetwork
 
+from .transports import make_transports
+
 __all__ = ["RunReport", "run_experiment", "warmup_calibration", "profile_snapshot"]
 
 #: 连续失败达到该值即中止。抓的是"服务彻底挂了"（断网后一路 100% 失败）。
@@ -109,6 +111,8 @@ def warmup_calibration(
     agents: Sequence[Agent],
     seed: int = 0,
     epochs: int = 1,
+    transport_mode: str = "loopback",
+    env_file: str | None = None,
 ) -> dict[str, dict]:
     """热身阶段：在训练任务上积累校准档案。
 
@@ -122,7 +126,18 @@ def warmup_calibration(
 
     for _ in range(max(1, epochs)):
         for task in tasks:
-            _run_once(method, task, agents, seed, reset_profiles=False, observe=True)
+            _run_once(
+                method,
+                task,
+                agents,
+                seed,
+                reset_profiles=False,
+                observe=True,
+                # 热身也必须走同一个传输，否则跨设备实验里热身是环回、
+                # 正式跑是设备侧，两边不是一回事。
+                transport_mode=transport_mode,
+                env_file=env_file,
+            )
 
     return profile_snapshot(agents)
 
@@ -139,6 +154,8 @@ def run_experiment(
     reset_profiles: bool = True,
     network_latency: float = 0.0,
     network_drop: float = 0.0,
+    transport_mode: str = "loopback",
+    env_file: str | None = None,
     interleave: bool = True,
 ) -> RunReport:
     """执行全部组合，落盘并返回报告。
@@ -172,6 +189,8 @@ def run_experiment(
             reset_profiles=reset_profiles,
             network_latency=network_latency,
             network_drop=network_drop,
+            transport_mode=transport_mode,
+            env_file=env_file,
         )
         collected.append(metrics)
         if writer is not None:
@@ -213,7 +232,13 @@ def run_experiment(
         summary=summarize(collected),
         metrics=collected,
         calibration=profile_snapshot(agents),
-        network={"latency_seconds": network_latency, "drop_probability": network_drop},
+        network={
+            "latency_seconds": network_latency,
+            "drop_probability": network_drop,
+            # 结果文件必须自证「这份数据是怎么来的」：
+            # loopback = 同进程环回，dsoftbus = 经设备侧桥。
+            "transport": transport_mode,
+        },
     )
     _save(report, Path(output_dir))
     return report
@@ -253,6 +278,8 @@ def _run_once(
     observe: bool = False,
     network_latency: float = 0.0,
     network_drop: float = 0.0,
+    transport_mode: str = "loopback",
+    env_file: str | None = None,
 ) -> tuple[TaskMetrics, MethodResult]:
     """跑一个任务。"""
     for agent in agents:
@@ -260,13 +287,16 @@ def _run_once(
             agent.profile.reset()
         agent.llm.reset_usage()  # AI 成本按任务独立核算
 
-    loopback = LoopbackNetwork(
-        seed=seed, latency_seconds=network_latency, drop_probability=network_drop
+    # 传输不在这里写死：选择走 .transports.make_transports（默认 loopback，
+    # 行为与改动前逐字节一致；跨设备实验才需要 dsoftbus）。
+    transports = make_transports(
+        agents,
+        seed=seed,
+        latency_seconds=network_latency,
+        drop_probability=network_drop,
+        mode=transport_mode,
+        env_file=env_file,
     )
-    transports = {
-        agent.agent_id: loopback.node(agent.agent_id, ack_timeout=1.0, max_retries=2)
-        for agent in agents
-    }
     for transport in transports.values():
         transport.start()
 
