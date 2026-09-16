@@ -201,7 +201,18 @@ static void OnBytesReceived(int session_id, const void *data, unsigned int data_
     frame[used] = '\0';
     printf("CALLBACK_BODY result=ok frame_bytes=%d\n", used);
     fflush(stdout);
-    (void)SendFrame(g_channel_fd, frame);
+    /* The return value used to be discarded, which made two very different
+     * failures indistinguishable in the logs:
+     *   result=0  -> the bytes left this process. If the host still reports
+     *                nothing, the frame was lost after the tty (host parser,
+     *                timing, or a competing writer).
+     *   result=-1 -> our own write() failed (bad fd, closed tty, short write).
+     * errno is only meaningful when the write failed, so it is reported as 0 on
+     * success instead of leaking whatever errno happened to be left behind. */
+    int forwarded = SendFrame(g_channel_fd, frame);
+    printf("TTY_FORWARD_ATTEMPT fd=%d bytes=%d result=%d errno=%d\n",
+        g_channel_fd, used, forwarded, forwarded == 0 ? 0 : errno);
+    fflush(stdout);
     free(frame);
 }
 

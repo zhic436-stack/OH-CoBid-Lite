@@ -110,7 +110,7 @@ def raw_probe(conn, record, total_seconds=60, repeats=3, window=6):
     )
 
 
-def serve(port, go_file, deadline, results, raw=False):
+def serve(port, go_file, deadline, results, raw=False, send_test=False):
     record = {
         "port": port,
         "accepted": False,
@@ -119,6 +119,9 @@ def serve(port, go_file, deadline, results, raw=False):
         "hello_reply": None,
         "discover_reply": None,
         "first_reply_kind": None,
+        "send_message_id": None,
+        "send_ack_ok": None,
+        "recv_frames": [],
         "raw_tx_len": 0,
         "raw_variant_lens": [],
         "raw_rx_len": None,
@@ -167,6 +170,59 @@ def serve(port, go_file, deadline, results, raw=False):
             if raw:
                 raw_probe(conn, record, total_seconds=max(30, int(deadline - time.time())))
                 break
+            if send_test:
+                # Ask the guest bridge to put a real message on the DSoftBus toward the
+                # peer. The send_ok reply only proves the local bridge accepted it; a
+                # recv frame on the OTHER node's channel is the actual cross-device proof.
+                msg = {
+                    "message_id": "cross-%d-%d" % (port, int(time.time())),
+                    "sender": "agent_A",
+                    "receiver": "agent_B",
+                    "payload": "CROSS_DEVICE_PAYLOAD",
+                }
+                record["send_message_id"] = msg["message_id"]
+                conn.sendall(encode({"kind": "send", "to": "agent_B", "message": msg}))
+                print("HOST_SENT port=" + str(port) + " message_id=" + msg["message_id"], flush=True)
+                ack_deadline = time.time() + 30
+                while time.time() < ack_deadline and record.get("send_ack_ok") is None:
+                    try:
+                        frame = read_frame(conn)
+                    except (socket.timeout, OSError):
+                        frame = None
+                    if frame is None:
+                        continue
+                    record.setdefault("frames_seen", []).append(frame.get("kind"))
+                    if frame.get("kind") == "send_ok":
+                        record["send_ack_ok"] = bool(frame.get("ok"))
+                        print("HOST_SEND_ACK port=" + str(port) + " ok="
+                              + str(record["send_ack_ok"]), flush=True)
+                    elif frame.get("kind") == "recv":
+                        record.setdefault("recv_frames", []).append(frame)
+                        print("HOST_RECV port=" + str(port) + " message="
+                              + json.dumps(frame.get("message"))[:140], flush=True)
+                # keep the channel open long enough for the peer's message to arrive here
+                recv_deadline = time.time() + 25
+                while time.time() < recv_deadline:
+                    try:
+                        frame = read_frame(conn)
+                    except socket.timeout:
+                        # A read timeout means "nothing arrived in this 4s slice",
+                        # NOT "the stream is over". Breaking here collapsed the 25s
+                        # cross-device window into ~4s of silence and silently
+                        # dropped the peer's frame: in the 2026-09-16 19:37 run the
+                        # device logged CALLBACK_ENTER=2 on both nodes while the host
+                        # recorded recv_frames=[]. Keep waiting until the deadline;
+                        # only a real socket error ends the window early.
+                        continue
+                    except OSError:
+                        break
+                    if frame is None:
+                        continue
+                    if frame.get("kind") == "recv":
+                        record.setdefault("recv_frames", []).append(frame)
+                        print("HOST_RECV port=" + str(port) + " message="
+                              + json.dumps(frame.get("message"))[:140], flush=True)
+                break
             # hello is fire-and-forget: src/ohcobid/transport/dsoftbus.py sends it in
             # connect() and dispatches only recv/send_ok/devices - there is no ack, and
             # the guest bridge likewise only logs it. discover is the call that actually
@@ -214,6 +270,8 @@ def main():
     parser.add_argument("--go-file", required=True)
     parser.add_argument("--seconds", type=int, default=240)
     parser.add_argument("--out", required=True)
+    parser.add_argument("--send-test", action="store_true",
+                        help="push one send frame and watch for a cross-device recv")
     parser.add_argument("--raw", action="store_true",
                         help="send a fixed pattern and report raw bytes received")
     args = parser.parse_args()
@@ -222,7 +280,8 @@ def main():
     threads = []
     for port in args.port:
         thread = threading.Thread(
-            target=serve, args=(port, args.go_file, deadline, results, args.raw)
+            target=serve,
+            args=(port, args.go_file, deadline, results, args.raw, args.send_test),
         )
         thread.daemon = True
         threads.append(thread)
