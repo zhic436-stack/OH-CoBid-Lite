@@ -1,0 +1,360 @@
+"""VDR：Verifiable Disagreement Resolution（可验证分歧闭环机制）。
+
+范式定位（这是本模块与主流多 Agent 协作的区别）
+------------------------------------------------
+* **共识驱动**：多个 Agent → 投票 → 多数意见 → 输出。它问的是「大家为什么同意」。
+* **冲突驱动（本项目走这条）**：多个 Agent → 提出方案 → 寻找冲突 → 验证冲突 →
+  解决冲突 → 收敛。它问的是「反对的人能不能证明自己」。
+
+**目标不是让所有 Agent 达成共识。** 核心目标是：
+
+    不要求观点一致，只要求关键有效反对被验证并闭环解决。
+
+三条边界（写死，别越界）
+------------------------
+1. 本模块是**纯逻辑**：不读文件、不发网络、不调用任何 LLM、不 import 任务注册表。
+2. **不修改** `protocol/cross_check.py` / `protocol/locking.py` / `baselines/cobid.py`，
+   只 import 它们已有的语义（`CheckStatus` / `CrossCheckResult` / `FatalErrorKind`）。
+   既有臂 `G3_ohcobid_full` 的行为**逐字节不变**。
+3. 只处理**可验证分歧**：无法指回证据的反对（`DISPUTED`）被记录但**不阻断**——
+   这正是「只接受能指回证据的异议」这条既有原则的落地。
+
+与 G3 的关系
+------------
+G3（冻结，不动）：Bid → Score → Cross-check（一次）→ Lock
+VDR（新，独立）：Bid → Score → Cross-check → [分歧闭环] → Lock
+
+实测动机（`results/phase2A_baseline_v1/summary.json`）：G3 的
+`error_rate=0.0667` 而 `undetected_error_rate=0.0000`——**检出 100%、解决 0%**。
+G3 现在会"发现错误 → 标记 disputed → 照样锁定"。VDR 要补的就是这一环。
+"""
+
+from __future__ import annotations
+
+import hashlib
+from collections.abc import Callable, Sequence
+from dataclasses import dataclass, field
+from typing import Any
+
+from .cross_check import CheckStatus, CheckOutcome, FatalErrorKind, cross_check, evaluate_answer
+
+#: 阻断阈值：有效反对的权重达到它才允许阻断 Lock。
+BLOCKING_THRESHOLD = 0.6
+
+#: 硬上限——不是可调参数，是终止性证明的一部分。
+MAX_ROUNDS = 2
+RESOLUTION_BUDGET = 1
+
+
+class ObjectionStatus:
+    """一条异议的生命周期状态（单向、不可回退）。"""
+
+    OPEN = "OPEN"
+    VERIFYING = "VERIFYING"
+    VALIDATED = "VALIDATED"
+    REJECTED = "REJECTED"
+    RESOLVED = "RESOLVED"
+    ARCHIVED = "ARCHIVED"
+
+
+#: F1–F4 的严重度规则表（规则判定，**不花模型调用**）。
+#: 执行类问题（F3）不是"答案错"，所以严重度低，不足以阻断 Lock。
+SEVERITY_BY_KIND: dict[str, float] = {
+    FatalErrorKind.F2_EMPTY: 1.0,
+    FatalErrorKind.F1_SCHEMA: 0.9,
+    FatalErrorKind.F4_VERIFIABLE: 0.8,
+    FatalErrorKind.F3_EXECUTION: 0.3,
+}
+DEFAULT_SEVERITY = 0.5
+
+
+def severity_of(kind: str | None) -> float:
+    """把可验证错误类型映射成严重度。"""
+    return SEVERITY_BY_KIND.get(kind or "", DEFAULT_SEVERITY)
+
+
+def _objection_id(task_id: str, source: str, target: str, category: str, claim: str) -> str:
+    """按内容哈希生成异议 ID —— 同一条异议因此天然去重、不可重复开。"""
+    raw = "|".join((task_id, source, target, category, claim))
+    return "O" + hashlib.sha1(raw.encode("utf-8")).hexdigest()[:10]
+
+
+@dataclass
+class Objection:
+    """一条结构化的、可审计的异议。"""
+
+    objection_id: str
+    task_id: str
+    source_agent: str
+    target_agent: str
+    round: int
+    category: str
+    claim: str
+    severity: float
+    verification_method: str
+    evidence_ref: str
+    status: str = ObjectionStatus.OPEN
+    history: list[str] = field(default_factory=list)
+
+    def transition(self, status: str) -> None:
+        """状态迁移并留痕（history 就是给评委看的生命周期证据）。"""
+        if status == self.status:
+            return
+        self.status = status
+        self.history.append(status)
+
+    @property
+    def is_resolved(self) -> bool:
+        return self.status in (ObjectionStatus.RESOLVED, ObjectionStatus.ARCHIVED)
+
+    def to_payload(self) -> dict[str, Any]:
+        return {
+            "objection_id": self.objection_id,
+            "task_id": self.task_id,
+            "source_agent": self.source_agent,
+            "target_agent": self.target_agent,
+            "round": self.round,
+            "category": self.category,
+            "claim": self.claim,
+            "severity": round(self.severity, 4),
+            "verification_method": self.verification_method,
+            "evidence_ref": self.evidence_ref,
+            "status": self.status,
+            "history": list(self.history),
+        }
+
+
+def effective_weight(
+    objection: Objection,
+    reliability: float = 1.0,
+    domain_match: float = 1.0,
+) -> float:
+    """`effective_weight = severity × reliability × domain_match`。
+
+    ⚠️ 在**任务隔离协议**下（本项目主实验口径）`reliability` 恒为 1.0，
+    因此它退化为 `severity × domain_match`——**报告里必须这么写**，
+    不能假装跨任务可靠性对主臂结果有贡献（跨任务累积只属于 G4_reliability 扩展臂）。
+    """
+    return objection.severity * reliability * domain_match
+
+
+def is_blocking(
+    objection: Objection,
+    threshold: float = BLOCKING_THRESHOLD,
+    reliability: float = 1.0,
+    domain_match: float = 1.0,
+) -> bool:
+    """只有「已验证 + 权重够高」的异议才阻断 Lock。"""
+    if objection.status != ObjectionStatus.VALIDATED:
+        return False
+    return effective_weight(objection, reliability, domain_match) >= threshold
+
+
+@dataclass
+class VDRRecord:
+    """一次 VDR 的完整可审计记录。
+
+    用户明确要求留齐四样：**原方案 / 异议 / 修正 / 再验证结果**。
+    """
+
+    task_id: str
+    proposer: str
+    original_answer: Any
+    objections: tuple[Objection, ...]
+    revision: Any = None
+    revision_by: str | None = None
+    revalidation: dict[str, Any] | None = None
+    rounds: int = 0
+    resolution_attempts: int = 0
+    lock_allowed: bool = True
+    unresolved_at_lock: int = 0
+    disputed: int = 0
+
+    # 计数一律看 **history**，不能看当前 status：
+    # 异议是单向状态机，RESOLVED 之后会被 ARCHIVED（终态），
+    # 若按 status 计数，"已解决"会永远统计成 0——demo 第二版踩过这个坑。
+
+    @property
+    def resolved_count(self) -> int:
+        """曾经走到 RESOLVED 的异议数（不论它现在是否已归档）。"""
+        return sum(1 for o in self.objections if ObjectionStatus.RESOLVED in o.history)
+
+    @property
+    def validated_count(self) -> int:
+        """曾经被验证成立的异议数。"""
+        return sum(1 for o in self.objections if ObjectionStatus.VALIDATED in o.history)
+
+    @property
+    def detected_count(self) -> int:
+        """被检出（已验证为真）的异议数——即「发现了几个真问题」。"""
+        return self.validated_count
+
+    @property
+    def detected_and_resolved_rate(self) -> float | None:
+        """**主指标**：被检出的有效异议里，最终有多少被解决。
+
+        没有任何有效异议时返回 `None`（该 run 不计入平均）——
+        否则"0 个异议"会被算成 100% 或 0%，两种都是错的。
+        """
+        d = self.detected_count
+        if d == 0:
+            return None
+        return self.resolved_count / d
+
+    def to_payload(self) -> dict[str, Any]:
+        return {
+            "task_id": self.task_id,
+            "proposer": self.proposer,
+            "original_answer": self.original_answer,
+            "objections": [o.to_payload() for o in self.objections],
+            "revision": self.revision,
+            "revision_by": self.revision_by,
+            "revalidation": self.revalidation,
+            "rounds": self.rounds,
+            "resolution_attempts": self.resolution_attempts,
+            "lock_allowed": self.lock_allowed,
+            "unresolved_at_lock": self.unresolved_at_lock,
+            "disputed": self.disputed,
+            "detected_count": self.detected_count,
+            "resolved_count": self.resolved_count,
+            "detected_and_resolved_rate": self.detected_and_resolved_rate,
+        }
+
+
+Reviser = Callable[[Objection, Any], Any]
+
+
+def run_vdr(
+    task_id: str,
+    proposer: str,
+    original_answer: Any,
+    checkers: Sequence[str],
+    validator: Callable[[Any], CheckOutcome],
+    revise: Reviser | None = None,
+    *,
+    reviser_id: str | None = None,
+    threshold: float = BLOCKING_THRESHOLD,
+    max_rounds: int = MAX_ROUNDS,
+    resolution_budget: int = RESOLUTION_BUDGET,
+    reliability: float = 1.0,
+    domain_match: float = 1.0,
+    disputed_blocks: bool = False,
+) -> VDRRecord:
+    """跑一次「可验证分歧闭环」。
+
+    终止性（有界，不是"跑跑看"）：
+      1. `round` 严格递增且 `max_rounds` 是硬上限；
+      2. 异议 ID 由内容哈希决定，已归档的 ID **不可再次 OPEN**（集合单调增长）；
+      3. 每次 Resolution 消耗一个 `resolution_budget` 单位。
+      → 循环次数 ≤ min(max_rounds, resolution_budget + 1)。无死循环可能。
+    """
+    if max_rounds < 1:
+        raise ValueError("max_rounds 必须 >= 1")
+    if resolution_budget < 0:
+        raise ValueError("resolution_budget 必须 >= 0")
+
+    objections: dict[str, Objection] = {}
+    archived: set[str] = set()
+    answer = original_answer
+    revision: Any = None
+    revision_by: str | None = None
+    revalidation: dict[str, Any] | None = None
+    rounds = 0
+    attempts = 0
+    disputed = 0
+
+    while rounds < max_rounds:
+        rounds += 1
+
+        # ---- 1) 发现 + 验证分歧（规则驱动，0 次模型调用） ----
+        for checker in checkers:
+            outcome = evaluate_answer(answer, validator)
+            result = cross_check(checker, proposer, outcome)
+            if result.status == CheckStatus.PASS:
+                continue
+            if result.status == CheckStatus.DISPUTED:
+                # 无法指回证据的反对：记录但不阻断（"我觉得不好"不算数）。
+                disputed += 1
+                continue
+            oid = _objection_id(
+                task_id, checker, proposer, result.evidence or "", result.objection or ""
+            )
+            if oid in archived:
+                continue  # 已归档的异议不允许重开
+            obj = Objection(
+                objection_id=oid,
+                task_id=task_id,
+                source_agent=checker,
+                target_agent=proposer,
+                round=rounds,
+                category=result.evidence or "unknown",
+                claim=result.objection or "结果不符合验证规则",
+                severity=severity_of(result.evidence),
+                verification_method="rule:validator",
+                evidence_ref=result.evidence or "unknown",
+            )
+            obj.history.append(ObjectionStatus.OPEN)
+            obj.transition(ObjectionStatus.VERIFYING)
+            # 验证依据：异议由 validator 直接产出，因此成立即 VALIDATED。
+            obj.transition(ObjectionStatus.VALIDATED)
+            objections[oid] = obj
+
+        # ---- 2) 阻断判定（Lock 的唯一门槛） ----
+        blockers = [
+            o for o in objections.values() if is_blocking(o, threshold, reliability, domain_match)
+        ]
+        if disputed and disputed_blocks and not blockers:
+            blockers = []
+        if not blockers:
+            break
+
+        # ---- 3) 解决（Resolution）：只在确有阻断性异议时才花预算 ----
+        if attempts >= resolution_budget or revise is None:
+            break
+        attempts += 1
+        target = max(blockers, key=lambda o: o.severity)
+        candidate = revise(target, answer)
+        if candidate is None:
+            # 修正失败：该异议归档，不再重开（保证有界）
+            target.transition(ObjectionStatus.ARCHIVED)
+            archived.add(target.objection_id)
+            break
+
+        # ---- 4) 再验证（Re-validation）----
+        reval = evaluate_answer(candidate, validator)
+        revalidation = reval.to_payload()
+        if reval.ok:
+            answer = candidate
+            revision = candidate
+            revision_by = reviser_id or proposer
+            # 修正后的答案若已满足某些异议所依据的规则，那些异议就算**已解决**。
+            # 注意：不能只关闭被选中的那一条——同一轮里其它针对旧答案的异议会因此悬空，
+            # 结果就是「修正成功却仍然阻断 Lock」。demo 第一版正是踩了这个坑（见 WORKLOG 会话 104）。
+            # 边界：v1 里所有 checker 共用同一个 validator，所以一次复验对所有异议都成立；
+            # 将来若不同 checker 用不同规则，必须逐条按各自规则复验。
+            for other in objections.values():
+                if other.status == ObjectionStatus.VALIDATED:
+                    other.transition(ObjectionStatus.RESOLVED)
+                    other.transition(ObjectionStatus.ARCHIVED)
+                    archived.add(other.objection_id)
+        else:
+            target.transition(ObjectionStatus.ARCHIVED)
+            archived.add(target.objection_id)
+
+    pending = [
+        o for o in objections.values() if is_blocking(o, threshold, reliability, domain_match)
+    ]
+    return VDRRecord(
+        task_id=task_id,
+        proposer=proposer,
+        original_answer=original_answer,
+        objections=tuple(objections.values()),
+        revision=revision,
+        revision_by=revision_by,
+        revalidation=revalidation,
+        rounds=rounds,
+        resolution_attempts=attempts,
+        lock_allowed=not pending,
+        unresolved_at_lock=len(pending),
+        disputed=disputed,
+    )

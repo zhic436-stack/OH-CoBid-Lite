@@ -4814,3 +4814,78 @@ tests/test_objection_isolation.py           # ★ 护栏：证明既有链没被
 2. **reliability 走 A 还是 B**（A：主臂恒为 1.0、另开扩展臂；B：主臂就启用跨任务累积）——我推荐 **A**。
 3. **Resolution 的尝试顺序**：(a) 带异议重问选中者 → (b) 换次优 Agent。先做 (a) 还是两条一起做？我推荐**先做 (a)，(b) 作为消融臂**。
 4. **本轮是否先只做 demo**（不接 runner、不跑实验），确认机制成立后再决定是否跑小规模实验？我推荐**是**。
+
+---
+
+## 会话 104（2026-09-16）｜VDR 第一步落地：核心模块 + 离线 demo（**跑起来就抓出两个设计缺陷**）
+
+### 〇、命名与范式（按会诊拍板改）
+
+- 机制名由 "Objection Loop" 改为 **VDR（Verifiable Disagreement Resolution）**，中文「可验证分歧闭环机制」。
+  `Objection` 保留为**对象名**（一条异议），VDR 是**机制名**。
+- 范式定位写进模块 docstring：**从「共识驱动」转向「冲突驱动」**。
+  - 共识驱动问「大家为什么同意」；冲突驱动问「**反对的人能不能证明自己**」。
+  - 目标**不是**让所有 Agent 达成共识，而是：**不要求观点一致，只要求关键有效反对被验证并闭环解决。**
+
+### 一、交付物（两个新文件，既有代码零改动）
+
+| 文件 | 内容 |
+|---|---|
+| `src/ohcobid/protocol/vdr.py` | Objection 数据类 + 单向状态机 + F1–F4 严重度规则表 + `effective_weight`/`is_blocking` + `run_vdr` 闭环 + `VDRRecord`（含主指标） |
+| `tools\demo_vdr.py` | 离线 demo：4 个场景，不调 LLM、不读写 `results/`，<1 秒 |
+
+`git status` 只有这两个新文件：**`cross_check.py` / `locking.py` / `cobid.py` / `calibration.py` / `frozen_v1.json` 一行未动。**
+
+### 二、★ demo 跑起来就抓出两个缺陷（这正是"先做 demo"的价值）
+
+**缺陷 1：修正成功 ≠ 解除阻断**
+第一版实现里，Resolution 成功只关闭**被选中的那一条**异议，同一轮里其它针对**旧答案**的异议全部悬空。
+结果：场景 A 声称"闭环成立"，实际输出却是 `阻断 Lock（未解决=1）`——**自称的结论与自己的输出相反**。
+修法：修正后把"已满足其依据规则的"已验证异议**一并关闭**（v1 里所有 checker 共用同一 validator，
+所以一次复验对全部异议成立；将来若 checker 规则不同必须逐条复验）。修完场景 A：resolved=2、unresolved=0。
+
+**缺陷 2：主指标被状态机吃掉了**
+`resolved_count` 原来按**当前 status** 计数，而 RESOLVED 之后会立刻转 ARCHIVED（终态），
+于是"已解决"**永远统计成 0**——**主指标 `detected_and_resolved_rate` 直接被污染**。
+修法：所有计数一律看 **history**。
+→ 这两条再次印证项目那句老话：**机制"实现了"不等于机制"生效了"**。demo 这一步不能跳过。
+
+### 三、demo 实测输出（关键行）
+
+```
+场景 A · 闭环成立           已检出 2 / 已解决 2 / 检出-解决率 100% / 未解决 0 → 允许 Lock
+场景 B · 不可验证的反对     已检出 0 / disputed 2 / 未解决 0            → 允许 Lock
+场景 C · 修正拿不出合格结果  已检出 2 / 已解决 0 / 检出-解决率 0%  / 未解决 1 → 阻断 Lock
+```
+
+| 场景 | G3 行为（现状） | VDR 行为 | 修正调用 |
+|---|---|---|---|
+| A 闭环成立 | `lock_disputed`（不解决） | `lock`（异议 RESOLVED → ARCHIVED） | 1 次 |
+| B 不可验证 | `lock_disputed` | `lock`（DISPUTED **不阻断**） | 0 次 |
+| C 修正无效 | `lock_disputed` | **阻断 Lock**（未解决 = 1） | 1 次 |
+
+**B 场景是一条新的语义差别**：既有 G3 把"无法验证的反对"一律标成 `lock_disputed`；
+VDR 按「反对者举证」原则——**拿不出证据的反对不阻断收敛**，只记录。
+
+### 四、主指标已进数据结构
+
+`VDRRecord.detected_and_resolved_rate`：被检出的有效异议里最终被解决的比例；
+**没有任何有效异议时返回 `None`**（该 run 不计入平均），避免把"0 个异议"错算成 100% 或 0%。
+
+### 五、终止性（有界，可单测）
+
+`MAX_ROUNDS=2`、`RESOLUTION_BUDGET=1`、异议 ID 由内容哈希决定且**已归档不可重开**（集合单调）
+→ 循环次数 ≤ min(2, 1+1) = 2。demo 实测：A rounds=2、B rounds=1、C rounds=1，无异常。
+
+### 六、残留反对（本轮新增一条）
+
+**v1 的阻断门槛实际由「可验证性」把关，不是 severity**：当前 OBJECTION 的 severity 恒 ≥0.6
+（F2=1.0 / F1=0.9 / F4=0.8），所以阈值 0.6 对真实数据是"惰性"的。
+severity 的区分能力要等类别更细（或引入 domain_match 的真实取值）才生效。
+→ 已写进 demo 输出与本文，**不假装它对结果有贡献**。
+
+### 七、下一步（按用户给的顺序）
+
+`demo ✅ → 单测 → 护栏测试 → 再评估是否接入实验`
+下一步做 `tests/test_vdr.py`（状态机 / 终止性 / 阻断判据 / 指标计数）与
+`tests/test_vdr_isolation.py`（锁四个既有文件的 sha256 + `frozen_v1.json` 逐字段不变）。
