@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "name": "ohcobid-frozen-v1",
+  "declared_at": "2026-09-16",
+  "claim_boundary": "openEuler Embedded 22.03-LTS-SP4 + DSoftBus 兼容栈 + QEMU + LD_PRELOAD shim；不是 OpenHarmony 真机",
+  "dataset": {
+    "path": "datasets/tasks_v1.json",
+    "sha256": "e2502ef08a3c59e2f18ae28362ebc91bfa2c7d0427a378aaaa545798b1ae933e",
+    "bytes": 22147,
+    "task_count": 30,
+    "categories": [
+      "math",
+      "constraint",
+      "resource",
+      "extraction",
+      "conflict",
+      "planning"
+    ],
+    "size_note": "6 类 x 5 实例 = 30，对齐方案「30-Task E2E Gate」；N 的最终值由 W3 power analysis 决定"
+  },
+  "sample": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "task_count": 30,
+    "runs_expected": 900,
+    "debate_rounds": 1
+  },
+  "methods": [
+    "G0_single",
+    "G1_independent",
+    "G2_debate",
+    "G3_ohcobid_full",
+    "G3_ohcobid_no_cross_check",
+    "G3_ohcobid_no_calibration"
+  ],
+  "model": {
+    "name": "deepseek-chat",
+    "temperature": 0,
+    "note": "temperature 仅声明，CLI 层不可校验"
+  },
+  "budget": {
+    "calls_per_task": {
+      "G0_single": 1,
+      "G1_independent": 3,
+      "G2_debate": 6,
+      "G3_ohcobid_full": 1,
+      "G3_ohcobid_no_cross_check": 1,
+      "G3_ohcobid_no_calibration": 1
+    },
+    "total_calls_expected": 1950,
+    "source": "results/real_5seeds_explore.json（真实 DeepSeek，900 runs）",
+    "note": "G3 为规则化 Bid，不额外调用 LLM；--llm-bid 口径单独计量，不用于主实验"
+  },
+  "statistics": {
+    "primary": "task-level paired comparison（先按 task 聚合，再比较）",
+    "multiple_comparison": "bonferroni",
+    "alpha": 0.05,
+    "alpha_corrected": 0.016666666666666666,
+    "comparisons": [
+      "G3 vs G0",
+      "G3 vs G1",
+      "G3 vs G2"
+    ],
+    "implementation": "evaluation/statistics.py + experiments/power_report.py"
+  },
+  "declared": {
+    "exploration_policy": "explore-cold-start 开启（修复冷启动死锁之后）",
+    "bid": "规则化 Bid（非 LLM-Bid）",
+    "calibration": "主实验冻结校准档案 reset_profiles=False；热身轮数见 --warmup-epochs",
+    "cross_check": "Cross-check 规则见 docs/protocol.md",
+    "source_of_truth": "results/real_5seeds_explore.json 为主实验；results/README.md 为结论索引",
+    "transport": "loopback（同进程环回）；跨设备 dsoftbus 结果另存并单独标注"
+  }
+}

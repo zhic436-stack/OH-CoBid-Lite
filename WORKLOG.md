@@ -3047,3 +3047,22 @@ python tools/run_cross_device_g3.py                    ->  实验 l4_cross_devic
 
 ### 五、踩坑（写给下一个接手的人）
 - 用脚本生成 Python 源码时，**JS 单引号字符串里出现单引号会把源码写坏**：本次 `f"...{', '.join(X)}"` 被截断成两行，`py_compile` 直接报 `f-string: expecting a valid expression after '{'`。教训：生成 Python 时一律只用双引号，不要嵌套单引号。修完两处后 `py_compile` 通过。
+
+---
+
+## 会话 65（2026-09-16）· W3 冻结闸门落地（新增 --frozen，不一致即拒绝启动）
+
+- 背景：方案「三十一、W3」要求冻结 12 项，但仓库里**没有任何可执行的冻结机制**（全仓 grep frozen 只命中 dataclass）。本次补齐这个机制空白。
+- **新增 `src/ohcobid/experiments/frozen.py`**：把冻结配置分成两类——`enforce`（机器可校验：数据集 sha256 / 任务数 / seeds / Debate 轮数 / 方法集 / 期望 runs / 模型名）与 `declared`（CLI 层拿不到的量：Bid 规则、Calibration、Cross-check 规则、探索策略…）。declared 项在校验报告里**显式标成 unverifiable**，不假装被校验过。
+- **新增 `src/ohcobid/experiments/configs/frozen_v1.json`**：数值全部来自**已存档的真实结果**，不是猜测——数据集 sha256 与字节数取自 `datasets/tasks_v1.json`；每方法 LLM 调用数（G0=1 / G1=3 / G2=6 / G3_*=1）与 total_calls_expected=1950 取自 `results/real_5seeds_explore.json`（真实 DeepSeek，900 runs）。**注意 G3 是规则化 Bid，不额外调 LLM**，与方案 §十九 示例里的「G3 = 5 calls」不同，以实测为准。
+- **`__main__.py` 新增 `--frozen <path>`**：在**热身之前**校验，任何一项不一致直接 `return 2`，绝不「跑完再说」。这是方案 W3「禁止根据测试结果修改实验设计」的可执行版本。
+- **新增 `tests/test_frozen_config.py`（13 项离线测试）**：配置加载/缺字段/schema 版本、数据集哈希、任务数增减、seeds、Debate 轮数、模型、方法集、declared 项必须标 unverifiable。
+- 实测证据：
+  - 全量离线回归 **289 passed（276 旧 + 13 新）**，无回归。
+  - 拒绝路径：`--frozen ... --seeds 0 --limit 3` → 打印「冻结校验失败：… dataset.task_count 不一致：配置=30 实际=3 | sample.seeds 不一致 | sample.runs_expected 不一致」，`EXIT_MISMATCH=2`。
+  - 通过路径：`--frozen ... --seeds 0,1,2,3,4 --limit 30 --debate-rounds 1 --model deepseek-chat` → 「冻结配置 ohcobid-frozen-v1 校验通过；config_sha256=cc03e4ee…」，逐条列出 7 项已校验 + 6 项声明·未校验。
+
+### 一处必须说明的方案冲突（未擅自改动）
+- 方案 §十三 写「6 类 × 20 实例 = 120 tasks」，我原计划（C1）也照此扩数据集；但 `src/ohcobid/tasks/registry.py:3-8` 的模块注释记录了 **2026-09-13 与用户确认过的决定**：120 在「1 人 + 剩余工期」条件下不可达，收敛为 **6 类 × 5 = 30**，对齐方案自身的 30-Task E2E Gate。
+- 处理方式：**没有擅自扩到 120**。冻结配置里把 N 记成可配置字段（`dataset.task_count` + `sample.runs_expected`），并在 `dataset.size_note` 写明「最终 N 由 W3 power analysis 决定」。等 power analysis 出结果再改配置、重新冻结即可，不需要改代码。
+- 结论：这条需要用户拍板——是维持 30，还是按 §十三 扩到 120。

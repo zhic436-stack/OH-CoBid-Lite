@@ -71,6 +71,11 @@ def main(argv: list[str] | None = None) -> int:
         choices=["loopback", "dsoftbus"],
         help="Agent 间传输：loopback=同进程环回（默认）；dsoftbus=经设备侧桥（需 OHCOBID_DSOFTBUS_HOST）",
     )
+    parser.add_argument(
+        "--frozen",
+        default=None,
+        help="W3 冻结配置路径；给了就校验，不一致直接拒绝启动",
+    )
     parser.add_argument("--tasks", default=DEFAULT_TASKS, help="测试任务集 JSON 路径")
     parser.add_argument("--seeds", default="0", help="逗号分隔的 seed 列表，如 0,1,2")
     parser.add_argument("--output-dir", default="results")
@@ -172,6 +177,45 @@ def main(argv: list[str] | None = None) -> int:
     )
     if args.no_debate:
         methods = [method for method in methods if not isinstance(method, DebateMethod)]
+
+    if args.frozen:
+        from .frozen import (
+            FrozenConfigError,
+            FrozenViolation,
+            load_frozen,
+            verify_frozen,
+        )
+
+        # W3 纪律的可执行版本：不一致就拒绝启动，而不是「跑完再说」。
+        try:
+            frozen = load_frozen(args.frozen)
+            frozen_report = verify_frozen(
+                frozen,
+                dataset_path=tasks_path,
+                tasks=tasks,
+                seeds=seeds,
+                debate_rounds=args.debate_rounds,
+                methods=[method.name for method in methods],
+                model=args.model,
+            )
+        except (FrozenConfigError, FrozenViolation) as exc:
+            print("冻结校验失败：" + str(exc))
+            return 2
+        print(
+            "冻结配置 "
+            + str(frozen.get("name"))
+            + " 校验通过；config_sha256="
+            + str(frozen.get("_config_sha256"))
+        )
+        for item in frozen_report["verified"]:
+            print("  [已校验] " + str(item["field"]))
+        for item in frozen_report["declared_only"]:
+            print(
+                "  [声明·未校验] "
+                + str(item["field"])
+                + " = "
+                + json.dumps(item["value"], ensure_ascii=False)
+            )
 
     if train_tasks:
         snapshot = warmup_calibration(
