@@ -14,7 +14,7 @@ separates completed engineering work from unverified environment claims.
 | 1. QEMU environment | **COMPLETED** | QEMU 11.1.0 installed; official openEuler Embedded 22.03 LTS SP4 image SHA256-verified; both nodes boot and ping each other | Keep the environment reproducible |
 | 2. L3 two-node DSoftBus | **PASSED — TRUST + DISCOVERY + DIRECTED CHAIN** | hichain P2P group join completes on both sides with the peer UDID (`addId`); `JOIN_DONE result=0`; `SESSION_OPENED result=0` on both nodes; directed payload `OHCOBID_L3_PROBE` arrives intact. Machine-readable report: `adapters/ohos/evidence/qemu-runs/l3-report.json` | Close CoAP discovery (`DEVICE_FOUND` is still `found=0`), then run L4 |
 | 3. Bridge and observability | **PARTIAL** | Python bridge tests pass; Zig cross-compiler and real QEMU probe are runnable | Use the probe only after device trust succeeds |
-| 4. L4 minimal G3 | **NOT STARTED** | No cross-device G3 execution artifact exists | Run the 3-task G3 connectivity proof only after L3 passes |
+| 4. L4 minimal G3 | **OFFLINE MINIMAL DONE (2026-09-16)** | `results/l4_min_g3.json`: 3 tasks x 1 seed, mock LLM. G3_ohcobid_full success 1.000 / undetected-error 0.000; ablation `no_calibration` drops to 0.333 with objection rate 0.67; G0_single undetected-error 0.667 | Cross-device G3 (over the DSoftBus bridge) still open: the bridge `send` is a stub returning ok=false |
 | 5. Submission package | **DEFERRED** | `deliverables/README.md` records the owner decision; PPT/video draft files are internal only | Finish OpenHarmony implementation, then create and review the final PPT/video |
 
 ## Current claim boundary
