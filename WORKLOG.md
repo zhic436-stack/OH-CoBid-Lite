@@ -3174,3 +3174,63 @@ DSoftBus 会把 `CreateSessionServer` 收到的 listener 指针**長期持有**�
 - Zig 交叉编译重新编译桥 + 部署 + 重跑一次跨设备实验，看 `recv_seen` 是否 > 0（此前一直为 0）。
 - 给桥补 5 条打点（CREATE_SERVER_BEGIN/RESULT、ON_SESSION_OPENED、ON_BYTES_RECEIVED、ON_SESSION_CLOSED），并打印**运行时**的 pkg/session 名原文（不信宏）。
 - `run_bridge_channel.ps1` 加**硬超时 + 输出实时落盘**（本轮有任务静默挂死 2.5 小时）。
+
+---
+
+## 会话 70（2026-09-16）· 外部会诊第 2 轮：DSoftBus 接入层审计结论（含新的必修项）
+
+外部（更强模型）复核了我们的定位，并给出**接入层审计清单**。以下为可直接执行的结论，按优先级排列。
+
+### A. 已确认「不是我自造轮子」的部分
+- **A2**：`OpenSession()` 只表示「请求创建 session」，**不等于可通信**；真正的成功信号是 `OnSessionOpened(result=0)`。我们现在「等回调记下的 id == 自己 OpenSession 返回的 id 再发」是**正确模型**，不是权宜之计。
+- **A3**：推荐顺序 `CreateSessionServer → PublishService → StartDiscovery → JoinLNN → OpenSession → SendBytes`。我们当前正是这个顺序，**无需改**。
+
+### B. 🔴 新的必修项（本轮新增，尚未修）
+
+**B2 — 回调里禁止阻塞 I/O（最高优先，且就在我们代码里）**
+- 现状：`OnBytesReceived` **直接 `write()` 到 tty**（`/dev/ttyS0`），这是一次**阻塞 I/O**，发生在 DSoftBus 自己的 callback worker 线程上。
+- 风险：阻塞该 worker 会影响**后续**所有回调（`OnBytesReceived` / `OnSessionClosed` / `OnSessionOpened`）。**注意**：它不能解释「第一次就不触发」，但能解释「触发一次后再无下文」，也是目前剩下的最强候选。
+- 应该改成：**回调只做「复制数据 + 入队」**，由**独立 worker 线程**负责写 tty。回调内禁止：文件 IO / 网络 IO / tty IO / 大块 malloc / LLM 调用。
+
+**A1 — 跨线程传递 sessionId 需要原子性**
+- 回调线程与发送线程**可能不是同一个线程**；我们现在只是普通变量赋值。建议加 mutex / atomic / memory barrier。
+
+### C. 静默失败审计清单（拿来逐条对照我们的代码）
+| # | 模式 | 我们的状态 |
+|---|---|---|
+| 1 | 回调结构体生命周期（栈 → 悬垂） | ✅ 已修（会话 68/69，5 个对象全部 static） |
+| 2 | sessionName 不一致（注册名 vs 发送名） | 🔍 待打印运行时原文核对（不信宏） |
+| 3 | listener 注册太晚（OpenSession 之后才 CreateSessionServer） | ✅ 我们是最早注册 |
+| 4 | sessionId 混用（入站覆盖出站） | ✅ 已修（`g_outbound_session`） |
+| 5 | **networkId 不是永久 ID**（重新入网会变），不要缓存旧值 | 🔍 待查我们是否跨轮缓存 |
+| 6 | 回调线程阻塞（同 B2） | 🔴 **待修** |
+| 7 | 重复 `CreateSessionServer` 同名 | 🔍 待查 |
+| 8 | 字符串生命周期（栈上名字传给 DSoftBus） | ✅ 我们全用字符串字面量 |
+| 9 | **缓冲区生命周期**：`SendBytes` 后不要立刻 `free`（可能异步发送） | 🔍 待查 |
+| 10 | 错误码被吞（-1 被包装成 false） | 🔍 待查 |
+
+### D. 三节点扩展原则（留给 W1 后半段）
+- `networkId`：**每设备唯一**，不是每对一份。
+- `groupId`：**认证组共享**（A/B/C 同一组）。
+- `CreateSessionServer`：**每个节点都要注册**。
+- `Publish`/`Discovery`：**三节点全部都要**，形成 A↔B、A↔C、B↔C 互相发现。
+
+### E. 研究口径（影响 PPT/答辩，**照此写，不要包装成「性能提升」**）
+外部给出的稳表述（建议直接采用）：
+> OH-CoBid Lite 在保持协商质量基本不变的情况下，通过结构化 Bid 机制减少大模型调用次数和 token 消耗，实现面向端侧部署场景的成本优化。
+
+两条禁令：
+- **不要说「比 Debate 更好」**——质量没有显著提升（差恰好为 0），这么说会被打。
+- **不要把「消息数 +1」说成缺陷**。我们的目标从来不是减少通信次数，而是减少 **LLM 调用**与 **token**；多一条消息属于**协作协议开销**。建议表述：
+> Cross-check 引入轻量验证通信，但验证内容采用结构化消息，相比自然语言交互仍保持低字节开销。
+
+### F. 技术故事（比赛材料定位，值得采纳）
+不是「我做了一个 Agent 系统」，而是：
+> 面向端侧资源约束环境的多 Agent 自主协商框架，并针对**分布式通信、回调生命周期与 LLM 成本**做了系统优化。
+与「系统与技术创新赛道」匹配度更高。
+
+### G. 下一步执行顺序（外部给的优先级，已采纳）
+1. 🔴 **static 修复后重跑双节点**（验证 `recv_seen>0`）。
+2. 🔴 **回调内禁止阻塞 I/O**：改成「回调入队 + worker 线程写 tty」。
+3. 🔴 完成静默失败清单里剩下的 🔍 项（2/5/7/9/10）。
+4. 第二阶段：sessionName 运行时打印校验、回调线程模型改造、三节点设计。
