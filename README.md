@@ -65,6 +65,19 @@ DISPUTED（不可验证）─────────────────►
            Lock 允许  ／  lock_disputed 阻断
 ```
 
+## 实际运行画面
+
+| 只读控制台（数据来自 `results/phase2A_baseline_v1/`） | 一次协商的六步 |
+|---|---|
+| ![系统总览](docs/assets/demo_01_overview.png) | ![协商过程](docs/assets/demo_02_negotiation.png) |
+
+| VDR 异议生命周期（`OPEN → VERIFYING → VALIDATED → RESOLVED → ARCHIVED`） | G3 与 VDR 的逐场景对比 |
+|---|---|
+| ![VDR 生命周期](docs/assets/demo_03_vdr_lifecycle.png) | ![G3 vs VDR](docs/assets/demo_04_lock_disputed.png) |
+
+> 四张图都由仓库内已有命令真实产出（`python tools/demo_vdr.py` 与只读控制台，均离线、不调用 LLM），
+> 复现方式见 [`docs/assets/README.md`](docs/assets/README.md)。
+
 ## Quick Start
 
 > PowerShell 下先执行 `$env:PYTHONPATH = "src"`，再去掉下面命令开头的 `PYTHONPATH=src`。
