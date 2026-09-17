@@ -12,6 +12,7 @@ from ohcobid.experiments.frozen import (
     FrozenViolation,
     load_frozen,
     sha256_file,
+    sha256_text_file,
     verify_frozen,
 )
 
@@ -50,7 +51,8 @@ def test_shipped_config_loads_and_hashes_the_real_dataset():
     frozen = _frozen()
     assert frozen["name"] == "ohcobid-frozen-v1"
     assert frozen["_config_sha256"]
-    assert frozen["dataset"]["sha256"] == sha256_file(DATASET)
+    assert frozen["dataset"]["sha256"] == sha256_text_file(DATASET)
+    assert frozen["dataset"]["hash_mode"] == "text_lf_normalized"
 
 
 def test_shipped_config_passes_on_matching_run_parameters():
@@ -71,6 +73,32 @@ def test_declared_fields_are_marked_unverifiable():
     for item in report["declared_only"]:
         assert item["verifiable"] is False
         assert item["reason"]
+
+
+def test_same_content_different_newline_hashes_equal(tmp_path):
+    """回归：同一份内容、不同换行格式，文本指纹必须一致。
+
+    背景（2026-09-17 实测）：原实现按**原始字节**哈希，冻结指纹是在 Windows 的 CRLF
+    工作树上登记的，于是任何一次 git clone（检出 LF）都会让 dataset.sha256 校验失败——
+    本机绿、克隆红。修法：文本指纹统一 CRLF->LF 归一化。
+    """
+    crlf = tmp_path / "crlf.txt"
+    lf = tmp_path / "lf.txt"
+    crlf.write_bytes(b"a\r\nb\r\n")
+    lf.write_bytes(b"a\nb\n")
+    assert sha256_text_file(crlf) == sha256_text_file(lf)
+    # 原始字节哈希仍然对换行敏感 —— 保留给确实需要字节一致性的场合
+    assert sha256_file(crlf) != sha256_file(lf)
+
+
+def test_crlf_copy_of_dataset_still_verifies(tmp_path):
+    """端到端回归：把数据集整体转成 CRLF 后，冻结校验依然通过。"""
+    crlf_copy = tmp_path / "tasks_crlf.json"
+    lf_bytes = DATASET.read_bytes().replace(b"\r\n", b"\n")
+    crlf_copy.write_bytes(lf_bytes.replace(b"\n", b"\r\n"))
+    report = verify_frozen(_frozen(), **_args(dataset_path=crlf_copy))
+    assert report["ok"] is True
+    assert report["problems"] == []
 
 
 def test_dataset_content_change_is_rejected(tmp_path):

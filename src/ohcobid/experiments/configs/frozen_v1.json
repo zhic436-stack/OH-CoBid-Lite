@@ -5,8 +5,9 @@
   "claim_boundary": "openEuler Embedded 22.03-LTS-SP4 + DSoftBus 兼容栈 + QEMU + LD_PRELOAD shim；不是 OpenHarmony 真机",
   "dataset": {
     "path": "datasets/tasks_v1.json",
-    "sha256": "e2502ef08a3c59e2f18ae28362ebc91bfa2c7d0427a378aaaa545798b1ae933e",
-    "bytes": 22147,
+    "hash_mode": "text_lf_normalized",
+    "sha256": "240dcf746f0094c6d4acd226445f83886f418efb310b2b04af48f10abfaba367",
+    "bytes": 21377,
     "task_count": 30,
     "categories": [
       "math",

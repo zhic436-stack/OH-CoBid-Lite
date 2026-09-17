@@ -73,6 +73,7 @@
 |---|---|
 | [`execution_status.md`](execution_status.md) | 阶段计划与当前进度 |
 | [`openharmony-base-plan.md`](openharmony-base-plan.md) | 命题底座可行性评估与本机构建机方案 |
+| [`retrospective.md`](retrospective.md) | **复现环境复盘**：跨平台差异（换行 / 编码）造成过的假性失败与修法 |
 
 ---
 

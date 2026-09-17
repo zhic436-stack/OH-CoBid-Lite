@@ -7,8 +7,9 @@
   "relation_to_main_frozen": "不替代 configs/frozen_v1.json。后者是 900 runs（5 seeds）主实验的登记；本文件是 Phase 2-A 复现轮（1 seed / 180 runs）的独立登记。两者数据集哈希、方法集、模型、debate_rounds 一致，仅 sample 不同。",
   "dataset": {
     "path": "datasets/tasks_v1.json",
-    "sha256": "e2502ef08a3c59e2f18ae28362ebc91bfa2c7d0427a378aaaa545798b1ae933e",
-    "bytes": 22147,
+    "hash_mode": "text_lf_normalized",
+    "sha256": "240dcf746f0094c6d4acd226445f83886f418efb310b2b04af48f10abfaba367",
+    "bytes": 21377,
     "task_count": 30,
     "categories": [
       "math",

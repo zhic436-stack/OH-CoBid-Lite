@@ -33,8 +33,25 @@ class FrozenViolation(RuntimeError):
     """运行参数与冻结配置不一致。按 W3 纪律，此时必须拒绝启动。"""
 
 
+#: 文本指纹的规范化模式：CRLF -> LF。
+#: 冻结指纹保护的是「**内容**没变」，不是「某个操作系统里的**字节表现**没变」——
+#: 同一份数据在 Windows 检出是 CRLF、在 Linux/macOS 检出是 LF，内容完全一致。
+HASH_MODE_TEXT_LF = "text_lf_normalized"
+
+
 def sha256_file(path: str | Path) -> str:
+    """**原始字节**哈希。对换行敏感，只用于确实需要字节一致性的场合。"""
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def sha256_text_file(path: str | Path) -> str:
+    """**文本内容**哈希：先把 CRLF 归一为 LF 再哈希。
+
+    同一份内容无论在 Windows（CRLF）还是 Linux/macOS（LF）检出，指纹都一致。
+    与 ``tests/test_vdr_isolation.py`` 的 ``sha256_normalized`` 采用同一套规范化。
+    """
+    data = Path(path).read_bytes().replace(b"\r\n", b"\n")
+    return hashlib.sha256(data).hexdigest()
 
 
 def load_frozen(path: str | Path) -> dict[str, Any]:
@@ -56,7 +73,7 @@ def load_frozen(path: str | Path) -> dict[str, Any]:
         raise FrozenConfigError(
             "冻结配置 schema_version=" + str(version) + "，本模块只认 " + str(CONFIG_SCHEMA_VERSION)
         )
-    payload["_config_sha256"] = sha256_file(target)
+    payload["_config_sha256"] = sha256_text_file(target)
     payload["_config_path"] = str(target)
     return payload
 
@@ -97,7 +114,9 @@ def verify_frozen(
     dataset = frozen.get("dataset") or {}
     sample = frozen.get("sample") or {}
 
-    _check(report, "dataset.sha256", dataset.get("sha256"), sha256_file(dataset_path))
+    _check(report, "dataset.sha256", dataset.get("sha256"), sha256_text_file(dataset_path))
+    if dataset.get("hash_mode") is not None:
+        _check(report, "dataset.hash_mode", dataset.get("hash_mode"), HASH_MODE_TEXT_LF)
     _check(report, "dataset.task_count", dataset.get("task_count"), len(tasks))
     _check(report, "sample.seeds", list(sample.get("seeds") or []), list(seeds))
     _check(report, "sample.debate_rounds", sample.get("debate_rounds", frozen.get("debate_rounds")), debate_rounds)

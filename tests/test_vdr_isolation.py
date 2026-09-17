@@ -40,7 +40,11 @@ REGISTERED_SHA256 = {
     "src/ohcobid/protocol/locking.py": "c920ffbc2b145a983027652d636ab2f8be321511d22b08c1f85121e5b6c3b1b4",
     "src/ohcobid/baselines/cobid.py": "073c190995273c2ce378627447dbe72e67f3612ee0f3a7bb46943afbddba6105",
     "src/ohcobid/agents/calibration.py": "4d2caf73762efc4bcc96b17076966a6027171dc8f95ad5eb26b82e82a90c0c1d",
-    "src/ohcobid/experiments/configs/frozen_v1.json": "cc03e4ee37abf7b9353cf1e87f77fc622ab624fbabb88eb42bbe675e35f4feac",
+    # 2026-09-17 **有意更新**（不是绕过）：冻结闸门把指纹从「原始字节哈希」改为
+    # 「文本内容哈希」（CRLF→LF 归一化），本配置因此多了 hash_mode 字段、sha256 与 bytes 随之更新。
+    # 见 docs/retrospective.md 与 WORKLOG 会话 133。语义字段（方法集 / runs 数 / 任务数）未变，
+    # 由本文件的 test_l1_frozen_config_semantics_are_locked 继续把关。
+    "src/ohcobid/experiments/configs/frozen_v1.json": "e5e9d3258b64a4324d7366d647812c879b3b7c9e0971598f9577202f3a304825",
 }
 
 #: 冻结主实验配置的口径（`frozen_v1.json` 语义层面也要锁住，防止"改了再改回去"绕开 hash）。
