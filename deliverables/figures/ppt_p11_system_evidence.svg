@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="Segoe UI, PingFang SC, sans-serif">
+<rect width="1280" height="720" fill="#F9FFFF"/>
+<text x="48" y="52" font-size="26" fill="#12304A" font-weight="bold">系统实现：从协议到终端的完整证据链</text>
+<text x="48" y="80" font-size="13" fill="#4E6A82">机制挂载在完整系统上，而不是孤立的离线脚本里</text>
+
+<rect x="140" y="104" width="600" height="72" rx="12" fill="#FFFFFF" stroke="#B8E3FF" stroke-width="1.5"/>
+<text x="168" y="136" font-size="16" fill="#12304A" font-weight="bold">OpenHarmony 终端</text>
+<text x="168" y="160" font-size="12" fill="#4E6A82">HarmonyOS 用户侧交互入口</text>
+<rect x="780" y="104" width="440" height="72" rx="12" fill="#DBF3FF"/>
+<text x="804" y="134" font-size="11" fill="#0077CC" font-weight="bold">证据</text>
+<text x="804" y="158" font-size="12.5" fill="#334E68">服务端访问日志：来源 IP + UA 原文</text>
+<line x1="440" y1="176" x2="440" y2="192" stroke="#B8E3FF" stroke-width="2"/>
+
+<rect x="140" y="192" width="600" height="72" rx="12" fill="#FFFFFF" stroke="#B8E3FF" stroke-width="1.5"/>
+<text x="168" y="224" font-size="16" fill="#12304A" font-weight="bold">DSoftBus 通信</text>
+<text x="168" y="248" font-size="12" fill="#4E6A82">双节点双向消息传输</text>
+<rect x="780" y="192" width="440" height="72" rx="12" fill="#DBF3FF"/>
+<text x="804" y="222" font-size="11" fill="#0077CC" font-weight="bold">证据</text>
+<text x="804" y="246" font-size="12.5" fill="#334E68">六项预登记判据全部通过（桥已验收冻结）</text>
+<line x1="440" y1="264" x2="440" y2="280" stroke="#B8E3FF" stroke-width="2"/>
+
+<rect x="140" y="280" width="600" height="72" rx="12" fill="#FFFFFF" stroke="#B8E3FF" stroke-width="1.5"/>
+<text x="168" y="312" font-size="16" fill="#12304A" font-weight="bold">CoBid 协商协议</text>
+<text x="168" y="336" font-size="12" fill="#4E6A82">Bid → Cross-check → Lock</text>
+<rect x="780" y="280" width="440" height="72" rx="12" fill="#DBF3FF"/>
+<text x="804" y="310" font-size="11" fill="#0077CC" font-weight="bold">证据</text>
+<text x="804" y="334" font-size="12.5" fill="#334E68">主实验冻结配置 + 30 任务数据集</text>
+<line x1="440" y1="352" x2="440" y2="368" stroke="#B8E3FF" stroke-width="2"/>
+
+<rect x="140" y="368" width="600" height="72" rx="12" fill="#FFFFFF" stroke="#0077CC" stroke-width="2"/>
+<text x="168" y="400" font-size="16" fill="#12304A" font-weight="bold">VDR 分歧闭环</text>
+<text x="168" y="424" font-size="12" fill="#4E6A82">有效反对进入生命周期管理</text>
+<rect x="780" y="368" width="440" height="72" rx="12" fill="#DBF3FF"/>
+<text x="804" y="398" font-size="11" fill="#0077CC" font-weight="bold">证据</text>
+<text x="804" y="422" font-size="12.5" fill="#334E68">四轮单变量消融（独立实验目录）</text>
+<line x1="440" y1="440" x2="440" y2="456" stroke="#B8E3FF" stroke-width="2"/>
+
+<rect x="140" y="456" width="600" height="72" rx="12" fill="#0077CC"/>
+<text x="168" y="488" font-size="16" fill="#FFFFFF" font-weight="bold">可靠收敛证据</text>
+<text x="168" y="512" font-size="12" fill="#DBF3FF">错误被检出；未解决的有效反对阻止锁定</text>
+<rect x="780" y="456" width="440" height="72" rx="12" fill="#DBF3FF" stroke="#0077CC" stroke-width="2"/>
+<text x="804" y="486" font-size="11" fill="#0077CC" font-weight="bold">证据</text>
+<text x="804" y="510" font-size="12.5" fill="#334E68">四轮消融记录 + 11 项隔离护栏测试</text>
+
+<rect x="140" y="548" width="1080" height="76" rx="14" fill="#12304A"/>
+<text x="680" y="596" font-size="19" fill="#FFFFFF" text-anchor="middle" font-weight="bold">VDR 不是独立替代系统，而是挂载在协商协议上的冲突处理机制。</text>
+
+<text x="48" y="668" font-size="12" fill="#4E6A82">相比基线通信成本降低 83%（预登记实验）　·　跨设备能力由已验收的通信桥单独主张，不计入主实验口径</text>
+</svg>
