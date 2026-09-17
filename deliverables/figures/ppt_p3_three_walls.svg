@@ -52,5 +52,5 @@
 <rect x="648" y="580" width="584" height="56" rx="12" fill="#0077CC"/>
 <text x="664" y="602" font-size="13" fill="#DBF3FF" font-weight="bold">VDR 的优化目标</text>
 <text x="664" y="622" font-size="13" fill="#FFFFFF">发现有效反对 → 要求证据 → 阻止未解决结论</text>
-<text x="640" y="672" font-size="14" fill="#4E6A82" text-anchor="middle">两者是优化目标不同，不是谁更高级 —— 本工作不主张用 VDR 替代 Debate</text>
+<text x="640" y="672" font-size="14" fill="#4E6A82" text-anchor="middle">Debate 解决的是观点融合问题；VDR 解决的是冲突处理问题 —— 两者目标不同，不是谁更高级</text>
 </svg>

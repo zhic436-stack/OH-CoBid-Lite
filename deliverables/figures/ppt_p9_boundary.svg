@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="Segoe UI, PingFang SC, sans-serif">
+<rect width="1280" height="720" fill="#F9FFFF"/>
+<text x="48" y="52" font-size="26" fill="#12304A" font-weight="bold">VDR 的边界：安全约束，而非自动求解器</text>
+<text x="48" y="80" font-size="13" fill="#4E6A82">我们用实验划出了它做到什么、以及它不替代什么</text>
+
+<rect x="64" y="112" width="520" height="320" rx="14" fill="#FFFFFF" stroke="#0077CC" stroke-width="2"/>
+<text x="92" y="152" font-size="18" fill="#0077CC" font-weight="bold">VDR 提供</text>
+<rect x="92" y="176" width="464" height="68" rx="10" fill="#DBF3FF"/>
+<text x="112" y="204" font-size="15" fill="#12304A" font-weight="bold">有效反对进入管理流程</text>
+<text x="112" y="228" font-size="12" fill="#334E68">不再只是一次性的 pass / fail 判定</text>
+<rect x="92" y="258" width="464" height="68" rx="10" fill="#DBF3FF"/>
+<text x="112" y="286" font-size="15" fill="#12304A" font-weight="bold">未解决的问题阻止 Lock</text>
+<text x="112" y="310" font-size="12" fill="#334E68">lock_disputed 是一个明确、可审计的出口</text>
+<rect x="92" y="340" width="464" height="68" rx="10" fill="#DBF3FF"/>
+<text x="112" y="368" font-size="15" fill="#12304A" font-weight="bold">冲突过程可审计</text>
+<text x="112" y="392" font-size="12" fill="#334E68">异议生命周期完整留痕：提出 / 验证 / 解决 / 归档</text>
+
+<rect x="696" y="112" width="520" height="320" rx="14" fill="#FFFFFF" stroke="#B8E3FF" stroke-width="1.5"/>
+<text x="724" y="152" font-size="18" fill="#4E6A82" font-weight="bold">VDR 不替代</text>
+<rect x="724" y="176" width="464" height="68" rx="10" fill="#E8F0F7"/>
+<text x="744" y="204" font-size="15" fill="#334E68" font-weight="bold">推理能力</text>
+<text x="744" y="228" font-size="12" fill="#4E6A82">生成正确答案仍然取决于模型本身</text>
+<rect x="724" y="258" width="464" height="68" rx="10" fill="#E8F0F7"/>
+<text x="744" y="286" font-size="15" fill="#334E68" font-weight="bold">任务信息</text>
+<text x="744" y="310" font-size="12" fill="#4E6A82">任务里没有的信息，机制变不出来</text>
+<rect x="724" y="340" width="464" height="68" rx="10" fill="#E8F0F7"/>
+<text x="744" y="368" font-size="15" fill="#334E68" font-weight="bold">强验证器</text>
+<text x="744" y="392" font-size="12" fill="#4E6A82">验证强度是前置条件，不由 VDR 提供</text>
+
+<rect x="64" y="460" width="1152" height="92" rx="14" fill="#0077CC"/>
+<text x="640" y="516" font-size="26" fill="#FFFFFF" text-anchor="middle" font-weight="bold">VDR 管理「不确定性」，不创造「缺失信息」。</text>
+
+<text x="640" y="592" font-size="14" fill="#334E68" text-anchor="middle">所以它的代价是「适用范围」——需要可机检的期望值 —— 而不是模型调用。</text>
+<text x="640" y="624" font-size="14" fill="#4E6A82" text-anchor="middle">把它想成安全带，而不是更强的引擎。</text>
+</svg>

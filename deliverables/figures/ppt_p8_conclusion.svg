@@ -38,8 +38,9 @@
 <text x="788" y="242" font-size="13" fill="#334E68">· 验证能力 —— 决定错误能否被发现</text>
 <text x="788" y="270" font-size="13" fill="#334E68">· 有限冲突闭环 —— 未解决的有效反对不允许锁定</text>
 <line x1="788" y1="292" x2="1204" y2="292" stroke="#B8E3FF" stroke-width="1.5"/>
-<text x="788" y="322" font-size="14" fill="#0077CC" font-weight="bold">三者共同决定可靠收敛边界</text>
-<text x="788" y="352" font-size="11.5" fill="#4E6A82">必要条件 ≠ 充分条件；概念模型，不是定量公式</text>
+<text x="788" y="320" font-size="14" fill="#0077CC" font-weight="bold">三者共同决定可靠收敛边界</text>
+<text x="788" y="346" font-size="11.5" fill="#4E6A82">①②③ 在本实验设置下被排除；④ 解释了主要差异</text>
+<text x="788" y="368" font-size="11.5" fill="#4E6A82">不主张它是唯一因素；必要条件 ≠ 充分条件</text>
 
 <rect x="64" y="414" width="1152" height="230" rx="16" fill="#12304A"/>
 <text x="640" y="492" font-size="27" fill="#FFFFFF" text-anchor="middle" font-weight="bold">VDR 不是让 Agent 更会回答，</text>

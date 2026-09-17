@@ -39,7 +39,8 @@
 <line x1="948" y1="434" x2="948" y2="450" stroke="#0077CC" stroke-width="2" marker-end="url(#ah4)"/>
 <rect x="752" y="454" width="392" height="50" rx="10" fill="#DBF3FF" stroke="#0077CC" stroke-width="2"/>
 <text x="948" y="485" font-size="15" fill="#12304A" text-anchor="middle" font-weight="bold">解决 / 阻断</text>
-<text x="948" y="532" font-size="13.5" fill="#334E68" text-anchor="middle">未解决之前，不允许锁定结论</text>
+<text x="948" y="530" font-size="13.5" fill="#334E68" text-anchor="middle">未解决之前，不允许锁定结论</text>
+<text x="948" y="554" font-size="12.5" fill="#4E6A82" text-anchor="middle">创新点在流程管理，不在「验证」本身</text>
 
 <rect x="64" y="592" width="1152" height="92" rx="14" fill="#0077CC"/>
 <text x="640" y="630" font-size="27" fill="#FFFFFF" text-anchor="middle" font-weight="bold">把 disagreement 从异常状态变成系统状态</text>
