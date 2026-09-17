@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="Segoe UI, PingFang SC, sans-serif">
+<rect width="1280" height="720" fill="#F9FFFF"/>
+<text x="48" y="52" font-size="26" fill="#12304A" font-weight="bold">实验不是为了证明有效，而是为了排除错误解释</text>
+<text x="48" y="80" font-size="13" fill="#4E6A82">上一页说「我们排除了什么」；这一页说「为什么这些排除可信」</text>
+
+<rect x="64" y="112" width="352" height="352" rx="14" fill="#FFFFFF" stroke="#B8E3FF" stroke-width="1.5"/>
+<rect x="88" y="140" width="44" height="44" rx="12" fill="#0077CC"/>
+<text x="110" y="170" font-size="20" fill="#FFFFFF" text-anchor="middle" font-weight="bold">1</text>
+<text x="152" y="170" font-size="21" fill="#12304A" font-weight="bold">单变量</text>
+<text x="88" y="226" font-size="13.5" fill="#334E68">每一轮只改变一个因素</text>
+<rect x="88" y="252" width="304" height="48" rx="10" fill="#DBF3FF"/>
+<text x="108" y="281" font-size="12.5" fill="#334E68">修正者：原 Agent ↔ 次优 Agent</text>
+<rect x="88" y="310" width="304" height="48" rx="10" fill="#DBF3FF"/>
+<text x="108" y="339" font-size="12.5" fill="#334E68">异议表达：基础 ↔ 增强</text>
+<rect x="88" y="368" width="304" height="48" rx="10" fill="#DBF3FF"/>
+<text x="108" y="397" font-size="12.5" fill="#334E68">验证强度：形式校验 ↔ 真值复校</text>
+
+<rect x="464" y="112" width="352" height="352" rx="14" fill="#FFFFFF" stroke="#B8E3FF" stroke-width="1.5"/>
+<rect x="488" y="140" width="44" height="44" rx="12" fill="#0077CC"/>
+<text x="510" y="170" font-size="20" fill="#FFFFFF" text-anchor="middle" font-weight="bold">2</text>
+<text x="552" y="170" font-size="21" fill="#12304A" font-weight="bold">隔离</text>
+<text x="488" y="226" font-size="13.5" fill="#334E68">新机制只加不改，不动原系统</text>
+<rect x="488" y="252" width="304" height="48" rx="10" fill="#DBF3FF"/>
+<text x="508" y="281" font-size="12.5" fill="#334E68">frozen_v1 主实验配置未动</text>
+<rect x="488" y="310" width="304" height="48" rx="10" fill="#DBF3FF"/>
+<text x="508" y="339" font-size="12.5" fill="#334E68">G3 的 A+B+C 定义未改</text>
+<rect x="488" y="368" width="304" height="48" rx="10" fill="#DBF3FF"/>
+<text x="508" y="397" font-size="12.5" fill="#334E68">独立结果目录 + 隔离护栏测试</text>
+
+<rect x="864" y="112" width="352" height="352" rx="14" fill="#FFFFFF" stroke="#B8E3FF" stroke-width="1.5"/>
+<rect x="888" y="140" width="44" height="44" rx="12" fill="#0077CC"/>
+<text x="910" y="170" font-size="20" fill="#FFFFFF" text-anchor="middle" font-weight="bold">3</text>
+<text x="952" y="170" font-size="21" fill="#12304A" font-weight="bold">可复现</text>
+<text x="888" y="226" font-size="13.5" fill="#334E68">每个结论都能指回一条 trace</text>
+<rect x="888" y="252" width="304" height="48" rx="10" fill="#DBF3FF"/>
+<text x="908" y="281" font-size="12.5" fill="#334E68">objection 生命周期</text>
+<rect x="888" y="310" width="304" height="48" rx="10" fill="#DBF3FF"/>
+<text x="908" y="339" font-size="12.5" fill="#334E68">resolution 的产出原文</text>
+<rect x="888" y="368" width="304" height="48" rx="10" fill="#DBF3FF"/>
+<text x="908" y="397" font-size="12.5" fill="#334E68">validator 判定与 lock 决策</text>
+
+<rect x="64" y="500" width="1152" height="92" rx="14" fill="#0077CC"/>
+<text x="640" y="556" font-size="25" fill="#FFFFFF" text-anchor="middle" font-weight="bold">每一条结论都能指回一次运行、一条 trace、一个 commit。</text>
+
+<text x="640" y="628" font-size="13.5" fill="#334E68" text-anchor="middle">判据跑前预登记、跑完不改；两臂交替执行以排除顺序效应。</text>
+<text x="640" y="656" font-size="13.5" fill="#4E6A82" text-anchor="middle">护栏：主实验链、通信底座、900 runs 与 Phase 2-A 结果全部未动。</text>
+</svg>

@@ -21,7 +21,7 @@
 <line x1="120" y1="438" x2="544" y2="438" stroke="#B8E3FF" stroke-width="1.5"/>
 <text x="332" y="470" font-size="13.5" fill="#4E6A82" text-anchor="middle">关注的是最终判定（通过 / 失败）</text>
 <text x="332" y="498" font-size="13.5" fill="#4E6A82" text-anchor="middle">反对通常不被当成独立对象管理</text>
-<text x="332" y="530" font-size="13.5" fill="#4E6A82" text-anchor="middle">缺的是 objection lifecycle</text>
+<text x="332" y="530" font-size="13.5" fill="#4E6A82" text-anchor="middle">关注点通常止于结果判定</text>
 
 <rect x="680" y="120" width="536" height="440" rx="14" fill="#FFFFFF" stroke="#0077CC" stroke-width="2"/>
 <text x="948" y="158" font-size="18" fill="#0077CC" text-anchor="middle" font-weight="bold">VDR</text>
