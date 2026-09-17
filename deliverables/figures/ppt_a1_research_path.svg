@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="Segoe UI, PingFang SC, sans-serif">
+<defs>
+<marker id="aa1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#B8E3FF"/>
+</marker>
+</defs>
+<rect width="1280" height="720" fill="#F9FFFF"/>
+<text x="48" y="52" font-size="26" fill="#12304A" font-weight="bold">A1 · 研究路径：我们是怎么走到这里的</text>
+<text x="48" y="80" font-size="13" fill="#4E6A82">这不是结果图，而是假设被逐轮修正的过程 —— 回答「你们是不是一开始就预设 VDR 有效？」</text>
+
+<rect x="140" y="104" width="620" height="68" rx="12" fill="#FFFFFF" stroke="#B8E3FF" stroke-width="1.5"/>
+<text x="168" y="130" font-size="12" fill="#4E6A82" font-weight="bold">最初猜想</text>
+<text x="168" y="156" font-size="15" fill="#12304A" font-weight="bold">多 Agent 数量不足？</text>
+<rect x="800" y="104" width="420" height="68" rx="12" fill="#E8F0F7" stroke="#A9C2D6" stroke-width="1.5"/>
+<text x="824" y="132" font-size="12" fill="#334E68">实验 C · 定向故障注入</text>
+<text x="824" y="156" font-size="14" fill="#4E6A82" font-weight="bold">✕ 排除</text>
+<line x1="450" y1="172" x2="450" y2="188" stroke="#B8E3FF" stroke-width="2" marker-end="url(#aa1)"/>
+
+<rect x="140" y="188" width="620" height="68" rx="12" fill="#FFFFFF" stroke="#B8E3FF" stroke-width="1.5"/>
+<text x="168" y="214" font-size="12" fill="#4E6A82" font-weight="bold">重新定位</text>
+<text x="168" y="240" font-size="15" fill="#12304A" font-weight="bold">修正 Agent 能力不足？</text>
+<rect x="800" y="188" width="420" height="68" rx="12" fill="#E8F0F7" stroke="#A9C2D6" stroke-width="1.5"/>
+<text x="824" y="216" font-size="12" fill="#334E68">实验 A · 换 Resolution Agent</text>
+<text x="824" y="240" font-size="14" fill="#4E6A82" font-weight="bold">✕ 排除</text>
+<line x1="450" y1="256" x2="450" y2="272" stroke="#B8E3FF" stroke-width="2" marker-end="url(#aa1)"/>
+
+<rect x="140" y="272" width="620" height="68" rx="12" fill="#FFFFFF" stroke="#B8E3FF" stroke-width="1.5"/>
+<text x="168" y="298" font-size="12" fill="#4E6A82" font-weight="bold">继续追问</text>
+<text x="168" y="324" font-size="15" fill="#12304A" font-weight="bold">异议表达方式不足？</text>
+<rect x="800" y="272" width="420" height="68" rx="12" fill="#E8F0F7" stroke="#A9C2D6" stroke-width="1.5"/>
+<text x="824" y="300" font-size="12" fill="#334E68">实验 A2 · 增强异议信息量</text>
+<text x="824" y="324" font-size="14" fill="#4E6A82" font-weight="bold">✕ 排除</text>
+<line x1="450" y1="340" x2="450" y2="356" stroke="#B8E3FF" stroke-width="2" marker-end="url(#aa1)"/>
+
+<rect x="140" y="356" width="620" height="68" rx="12" fill="#FFFFFF" stroke="#0077CC" stroke-width="2"/>
+<text x="168" y="382" font-size="12" fill="#0077CC" font-weight="bold">最终发现</text>
+<text x="168" y="408" font-size="15" fill="#12304A" font-weight="bold">闭环可靠性取决于信息完备性与验证能力</text>
+<rect x="800" y="356" width="420" height="68" rx="12" fill="#DBF3FF" stroke="#0077CC" stroke-width="2"/>
+<text x="824" y="384" font-size="12" fill="#334E68">实验 A3 · 验证器强度消融</text>
+<text x="824" y="408" font-size="14" fill="#0077CC" font-weight="bold">✓ 定位</text>
+
+<rect x="140" y="452" width="1080" height="88" rx="12" fill="#FFFFFF" stroke="#B8E3FF" stroke-width="1.5"/>
+<text x="168" y="484" font-size="13" fill="#12304A" font-weight="bold">可靠收敛依赖三个必要条件（概念模型，非定量公式）</text>
+<text x="168" y="514" font-size="14" fill="#334E68">任务信息完备性　＋　验证能力　＋　有限冲突管理</text>
+<text x="168" y="534" font-size="11.5" fill="#4E6A82">必要条件 ≠ 充分条件；不主张它是唯一因素。</text>
+
+<rect x="140" y="564" width="1080" height="76" rx="14" fill="#12304A"/>
+<text x="680" y="612" font-size="18" fill="#FFFFFF" text-anchor="middle" font-weight="bold">我们不是先预设 VDR 有效，而是四轮假设修正之后才定位到这条边界。</text>
+
+<text x="48" y="684" font-size="12" fill="#4E6A82">对应 WORKLOG 会话 107–111　·　每轮判据均跑前预登记、跑完不改　·　两臂交替执行</text>
+</svg>
