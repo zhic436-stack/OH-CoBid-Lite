@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="Segoe UI, PingFang SC, sans-serif">
+<rect width="1280" height="720" fill="#F9FFFF"/>
+<text x="48" y="52" font-size="26" fill="#12304A" font-weight="bold">工程约束：这个机制能跑</text>
+<text x="48" y="80" font-size="13" fill="#4E6A82">它的作用不是展示工程量，而是保证冲突处理不会退化成无限讨论</text>
+
+<rect x="64" y="112" width="1152" height="120" rx="14" fill="#FFFFFF" stroke="#B8E3FF" stroke-width="1.5"/>
+<text x="100" y="164" font-size="22" fill="#12304A" font-weight="bold">有界</text>
+<text x="100" y="192" font-size="12" fill="#4E6A82">BOUNDED</text>
+<line x1="300" y1="136" x2="300" y2="208" stroke="#B8E3FF" stroke-width="1.5"/>
+<text x="336" y="162" font-size="14" fill="#334E68">轮数上限 2 · Resolution 预算 1 —— 不存在不终止的可能</text>
+<text x="336" y="194" font-size="12.5" fill="#4E6A82">异议按内容哈希去重；已归档的异议不可重开（集合单调增长）</text>
+
+<rect x="64" y="248" width="1152" height="120" rx="14" fill="#FFFFFF" stroke="#B8E3FF" stroke-width="1.5"/>
+<text x="100" y="300" font-size="22" fill="#12304A" font-weight="bold">低成本</text>
+<text x="100" y="328" font-size="12" fill="#4E6A82">LOW COST</text>
+<line x1="300" y1="272" x2="300" y2="344" stroke="#B8E3FF" stroke-width="1.5"/>
+<text x="336" y="298" font-size="14" fill="#334E68">异议由规则产生 —— 0 次模型调用</text>
+<text x="336" y="330" font-size="12.5" fill="#4E6A82">只有出现阻断性异议才多花 1 次；30 次运行实测平均 1.03 倍</text>
+
+<rect x="64" y="384" width="1152" height="120" rx="14" fill="#FFFFFF" stroke="#B8E3FF" stroke-width="1.5"/>
+<text x="100" y="436" font-size="22" fill="#12304A" font-weight="bold">可审计</text>
+<text x="100" y="464" font-size="12" fill="#4E6A82">AUDITABLE</text>
+<line x1="300" y1="408" x2="300" y2="480" stroke="#B8E3FF" stroke-width="1.5"/>
+<text x="336" y="434" font-size="14" fill="#334E68">完整记录 objection 生命周期：OPEN → VERIFYING → VALIDATED → RESOLVED / ARCHIVED</text>
+<text x="336" y="466" font-size="12.5" fill="#4E6A82">原方案、异议、修正、再验证四样全部留档</text>
+
+<rect x="64" y="528" width="1152" height="96" rx="14" fill="#0077CC"/>
+<text x="640" y="568" font-size="19" fill="#FFFFFF" text-anchor="middle" font-weight="bold">工程约束保证冲突处理不会退化成无限讨论；</text>
+<text x="640" y="600" font-size="19" fill="#FFFFFF" text-anchor="middle" font-weight="bold">而实验重点验证的是「有效反对如何影响最终锁定」。</text>
+
+<text x="640" y="666" font-size="12.5" fill="#4E6A82" text-anchor="middle">状态机细节、非法迁移、归档语义等在备份页 —— 被问到再翻。</text>
+</svg>
