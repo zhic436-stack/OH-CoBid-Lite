@@ -4,7 +4,7 @@ Last updated: 2026-09-15
 
 Handoff owner: dsh
 
-Full handoff notes: [`handoff_to_dsh.md`](handoff_to_dsh.md)
+L3 bring-up retrospective: [`retrospective-l3.md`](retrospective-l3.md)
 
 This is the compact status board for the competition execution plan. It
 separates completed engineering work from unverified environment claims.

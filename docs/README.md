@@ -52,8 +52,7 @@
 | [`openharmony关联证据.md`](openharmony关联证据.md) | **面向 OpenHarmony 的关联证据**：用了什么 / 设计未实现什么 / 不得怎么说 / 答辩问答预案 |
 | [`鸿蒙终端接入证据.md`](鸿蒙终端接入证据.md) | **真机接入证据**：MatePad 11 的 UA 原文、访问日志、网络拓扑、口径边界 |
 | [`通信底座冻结-v1.0.md`](通信底座冻结-v1.0.md) | **主入口**：冻结范围 7 项 / 六项预登记判据 / 实测数字链 / 四层根因分类 / 遗留项 / 引用规则 |
-| [`handoff_to_dsh.md`](handoff_to_dsh.md) | OpenHarmony 侧交接说明（设备侧适配与桥的来龙去脉） |
-| [`retrospective-l3.md`](retrospective-l3.md) | L3 复盘（第 48–50 次会话）：双节点 DSoftBus 第一次打通的完整过程 |
+| [`retrospective-l3.md`](retrospective-l3.md) | L3 复盘：双节点 DSoftBus 第一次打通的完整过程（含失败尝试与根因定位） |
 | `../adapters/ohos/evidence/qemu-runs/*-bridge/` | 验收证据目录：`verdict.txt` / `verdict.json` / `build_id.txt` / 两端原始 bridge 日志 |
 
 ## 四、准备答辩 / 写材料
@@ -64,7 +63,9 @@
 | [`通信底座冻结-v1.0.md`](通信底座冻结-v1.0.md) | 工程故事主线：四层根因 + 两次观测层假象 |
 | [`合规缺口清单.md`](合规缺口清单.md) | 合规对照与剩余缺口 |
 | [`../deliverables/`](../deliverables) | 作品简介 / 视频脚本 / 项目文档（**答辩 pptx 草稿为内部产物，不入库**，见 `deliverables/README.md`） |
-| [`../WORKLOG.md`](../WORKLOG.md) | 全程过程记录（追加式**不改历史**），需要"当时为什么这么决定"时查这里 |
+
+> **说明**：项目的内部过程记录与协作规则**不随公开仓库发布**。公开面只保留可复现的证据链 ——
+> `results/`、`adapters/ohos/evidence/`、`docs/`。需要「当时为什么这么决定」的追溯，请在本机的内部知识层查。
 
 ## 五、开发与协作（历史归档）
 
@@ -72,7 +73,6 @@
 |---|---|
 | [`execution_status.md`](execution_status.md) | 阶段计划与当前进度 |
 | [`openharmony-base-plan.md`](openharmony-base-plan.md) | 命题底座可行性评估与本机构建机方案 |
-| [`外部会诊交接.md`](外部会诊交接.md) | 给外部技术参谋的自包含背景（项目口径、已完成事实、当前卡点） |
 
 ---
 
@@ -90,10 +90,8 @@ docs/
 ├── ohos_native_design.md      OpenHarmony 能力利用设计
 ├── openharmony-base-plan.md   底座可行性评估与构建机方案
 ├── execution_status.md        阶段与进度
-├── handoff_to_dsh.md          OpenHarmony 侧交接说明
-├── retrospective-l3.md        L3 复盘（会话 48–50）
-├── 合规缺口清单.md              合规对照
-└── 外部会诊交接.md              外部参谋上下文
+├── retrospective-l3.md        L3 复盘（双节点 DSoftBus 首次打通）
+└── 合规缺口清单.md              合规对照
 ```
 
 **本文件只做导航，不移动任何历史文档**（移动会放大 diff、打断既有引用）；分层是导航问题，不是文件位置问题。

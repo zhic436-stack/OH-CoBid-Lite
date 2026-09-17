@@ -39,3 +39,7 @@ deliverables/OH-CoBid-Lite-答辩草稿-v*.pptx
 # 第三方 agent 工具的本地配置与缓存
 .rivet/
 .rivet-config.json
+
+# 内部知识层（过程记录 / 协作规则）：不进公开仓库，仅保留在本机
+.project_memory/
+AGENTS.md

@@ -32,7 +32,7 @@
     {
       "id": "l3-first-green-run",
       "claim": "L3 首次跑通的那一轮（一条命令跑出来的完整一轮，发现段当时仍未通过）",
-      "doc": "docs/handoff_to_dsh.md",
+      "doc": "docs/retrospective-l3.md",
       "dir": "adapters/ohos/evidence/qemu-runs/run-20260915-124932",
       "expect": [
         {
