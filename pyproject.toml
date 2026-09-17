@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "ohcobid"
 version = "0.1.0"
-description = "OH-CoBid Lite: OpenHarmony 分布式设备上的轻量多 Agent 自主协商与可验证协作系统"
+description = "OH-CoBid-Lite: OpenHarmony 分布式设备上的轻量多 Agent 自主协商与可验证协作系统"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "Apache-2.0" }

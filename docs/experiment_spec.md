@@ -7,7 +7,7 @@
 | **G0** | Single Agent | 一个 Agent 独立作答，完全不协作的下界 |
 | **G1** | Independent Multi-Agent | 每个 Agent 独立作答 + 多数投票汇总 |
 | **G2** | Debate | 固定轮数讨论（`rounds` 可配；**方案对齐值为 1 轮 = 6 calls/task**，H2 成立与否取决于此） |
-| **G3** | OH-CoBid Lite | Bid → Calibration → Allocation → Cross-check → Lock |
+| **G3** | OH-CoBid-Lite | Bid → Calibration → Allocation → Cross-check → Lock |
 
 消融实验（方案第十二节，主实验只保留两个）：
 
