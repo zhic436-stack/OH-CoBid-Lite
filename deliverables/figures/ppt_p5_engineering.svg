@@ -7,8 +7,8 @@
 <text x="100" y="164" font-size="22" fill="#12304A" font-weight="bold">有界</text>
 <text x="100" y="192" font-size="12" fill="#4E6A82">BOUNDED</text>
 <line x1="300" y1="136" x2="300" y2="208" stroke="#B8E3FF" stroke-width="1.5"/>
-<text x="336" y="162" font-size="14" fill="#334E68">轮数上限 2 · Resolution 预算 1 —— 不存在不终止的可能</text>
-<text x="336" y="194" font-size="12.5" fill="#4E6A82">异议按内容哈希去重；已归档的异议不可重开（集合单调增长）</text>
+<text x="336" y="162" font-size="14" fill="#334E68">冲突处理具有明确的终止条件 —— 不存在不终止的可能</text>
+<text x="336" y="194" font-size="12.5" fill="#4E6A82">轮数上限 + Resolution 预算 + 异议按内容哈希去重（归档后不可重开）</text>
 
 <rect x="64" y="248" width="1152" height="120" rx="14" fill="#FFFFFF" stroke="#B8E3FF" stroke-width="1.5"/>
 <text x="100" y="300" font-size="22" fill="#12304A" font-weight="bold">低成本</text>

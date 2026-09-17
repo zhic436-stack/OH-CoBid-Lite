@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="Segoe UI, PingFang SC, sans-serif">
+<rect width="1280" height="720" fill="#F9FFFF"/>
+<text x="48" y="52" font-size="26" fill="#12304A" font-weight="bold">适用场景：有明确验证标准的任务</text>
+<text x="48" y="80" font-size="13" fill="#4E6A82">不绑定行业；关键是任务本身能不能给出可机检的验证依据</text>
+
+<rect x="64" y="112" width="352" height="304" rx="14" fill="#FFFFFF" stroke="#B8E3FF" stroke-width="1.5"/>
+<text x="92" y="164" font-size="22" fill="#12304A" font-weight="bold">代码审查</text>
+<line x1="92" y1="186" x2="388" y2="186" stroke="#B8E3FF" stroke-width="1.5"/>
+<text x="92" y="224" font-size="14" fill="#334E68">发现潜在的错误修改，</text>
+<text x="92" y="248" font-size="14" fill="#334E68">并在被合并之前阻断。</text>
+<text x="92" y="308" font-size="12" fill="#0077CC" font-weight="bold">验证依据</text>
+<text x="92" y="334" font-size="13.5" fill="#334E68">单元测试 · 类型检查 · 编译</text>
+<text x="92" y="368" font-size="12.5" fill="#4E6A82">校验器能说清「哪里坏了」</text>
+
+<rect x="464" y="112" width="352" height="304" rx="14" fill="#FFFFFF" stroke="#B8E3FF" stroke-width="1.5"/>
+<text x="492" y="164" font-size="22" fill="#12304A" font-weight="bold">数据分析</text>
+<line x1="492" y1="186" x2="788" y2="186" stroke="#B8E3FF" stroke-width="1.5"/>
+<text x="492" y="224" font-size="14" fill="#334E68">避免错误的结论</text>
+<text x="492" y="248" font-size="14" fill="#334E68">被固化成报告。</text>
+<text x="492" y="308" font-size="12" fill="#0077CC" font-weight="bold">验证依据</text>
+<text x="492" y="334" font-size="13.5" fill="#334E68">可复算的指标与口径</text>
+<text x="492" y="368" font-size="12.5" fill="#4E6A82">口径不一致可以被明确指回</text>
+
+<rect x="864" y="112" width="352" height="304" rx="14" fill="#FFFFFF" stroke="#B8E3FF" stroke-width="1.5"/>
+<text x="892" y="164" font-size="22" fill="#12304A" font-weight="bold">知识问答</text>
+<line x1="892" y1="186" x2="1188" y2="186" stroke="#B8E3FF" stroke-width="1.5"/>
+<text x="892" y="224" font-size="14" fill="#334E68">保留无法确认的问题，</text>
+<text x="892" y="248" font-size="14" fill="#334E68">而不是给出一个确定的错答案。</text>
+<text x="892" y="308" font-size="12" fill="#0077CC" font-weight="bold">验证依据</text>
+<text x="892" y="334" font-size="13.5" fill="#334E68">可检索的来源</text>
+<text x="892" y="368" font-size="12.5" fill="#4E6A82">无来源的反对只记录、不阻断</text>
+
+<rect x="64" y="448" width="1152" height="92" rx="14" fill="#0077CC"/>
+<text x="640" y="504" font-size="23" fill="#FFFFFF" text-anchor="middle" font-weight="bold">适用于具有明确验证标准或反馈闭环的任务。</text>
+
+<text x="640" y="584" font-size="13.5" fill="#334E68" text-anchor="middle">不主张通用性：没有验证依据的任务，机制无从判定「反对是否成立」。</text>
+<text x="640" y="614" font-size="12.5" fill="#4E6A82" text-anchor="middle">这一点与 P9 的边界一致 —— 代价是适用范围，不是模型调用。</text>
+</svg>
