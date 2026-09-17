@@ -17,6 +17,7 @@
 <rect x="64" y="530" width="1152" height="88" rx="14" fill="#DBF3FF" stroke="#B8E3FF" stroke-width="1.5"/>
 <text x="640" y="584" font-size="26" fill="#12304A" text-anchor="middle" font-weight="bold">为什么发现了问题，却无法让系统变正确？</text>
 
-<text x="64" y="672" font-size="13" fill="#4E6A82">G3 基线　·　30 tasks × 1 seed　·　错误照常被锁定，锁定行为没有变化</text>
-<text x="1216" y="672" font-size="13" fill="#4E6A82" text-anchor="end">OH-CoBid　·　2026 开源鸿蒙大学生创新大赛</text>
+<text x="64" y="660" font-size="12.5" fill="#4E6A82">口径说明：以上是 G3 基线在本次实验条件下（30 tasks × 1 seed）的实测值，</text>
+<text x="64" y="682" font-size="12.5" fill="#4E6A82">不是对所有多 Agent 系统的普遍断言；该基线原有锁定行为未因异议出现而变化。</text>
+<text x="1216" y="660" font-size="12.5" fill="#4E6A82" text-anchor="end">OH-CoBid　·　2026 开源鸿蒙大学生创新大赛</text>
 </svg>

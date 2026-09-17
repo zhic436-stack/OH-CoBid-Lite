@@ -6,10 +6,10 @@
 </defs>
 <rect width="1280" height="720" fill="#F9FFFF"/>
 <text x="64" y="58" font-size="30" fill="#12304A" font-weight="bold">这不是普通验证</text>
-<text x="64" y="88" font-size="14" fill="#4E6A82">普通验证是一次性的判定；VDR 把分歧本身变成系统要管理的状态</text>
+<text x="64" y="88" font-size="14" fill="#4E6A82">传统验证通常关注最终判定；VDR 把反对意见本身作为需要管理的对象</text>
 
 <rect x="64" y="120" width="536" height="440" rx="14" fill="#FFFFFF" stroke="#B8E3FF" stroke-width="1.5"/>
-<text x="332" y="158" font-size="18" fill="#4E6A82" text-anchor="middle" font-weight="bold">普通验证</text>
+<text x="332" y="158" font-size="18" fill="#4E6A82" text-anchor="middle" font-weight="bold">传统验证</text>
 <rect x="136" y="182" width="392" height="56" rx="10" fill="#E8F0F7" stroke="#A9C2D6" stroke-width="1.5"/>
 <text x="332" y="216" font-size="15" fill="#334E68" text-anchor="middle">答案</text>
 <line x1="332" y1="238" x2="332" y2="264" stroke="#4E6A82" stroke-width="2" marker-end="url(#ah4)"/>
@@ -19,9 +19,9 @@
 <rect x="136" y="354" width="392" height="56" rx="10" fill="#E8F0F7" stroke="#A9C2D6" stroke-width="1.5"/>
 <text x="332" y="388" font-size="15" fill="#334E68" text-anchor="middle">通过 / 失败</text>
 <line x1="120" y1="438" x2="544" y2="438" stroke="#B8E3FF" stroke-width="1.5"/>
-<text x="332" y="470" font-size="13.5" fill="#4E6A82" text-anchor="middle">一次性判定，不通过就结束</text>
-<text x="332" y="498" font-size="13.5" fill="#4E6A82" text-anchor="middle">分歧被当作「异常状态」处理</text>
-<text x="332" y="530" font-size="13.5" fill="#4E6A82" text-anchor="middle">系统不记得自己曾经错过在哪</text>
+<text x="332" y="470" font-size="13.5" fill="#4E6A82" text-anchor="middle">关注的是最终判定（通过 / 失败）</text>
+<text x="332" y="498" font-size="13.5" fill="#4E6A82" text-anchor="middle">反对通常不被当成独立对象管理</text>
+<text x="332" y="530" font-size="13.5" fill="#4E6A82" text-anchor="middle">缺的是 objection lifecycle</text>
 
 <rect x="680" y="120" width="536" height="440" rx="14" fill="#FFFFFF" stroke="#0077CC" stroke-width="2"/>
 <text x="948" y="158" font-size="18" fill="#0077CC" text-anchor="middle" font-weight="bold">VDR</text>

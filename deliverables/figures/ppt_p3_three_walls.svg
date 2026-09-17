@@ -5,47 +5,52 @@
 </marker>
 </defs>
 <rect width="1280" height="720" fill="#F9FFFF"/>
-<text x="48" y="52" font-size="26" fill="#12304A" font-weight="bold">共识不等于正确：多 Agent 辩论的三堵墙</text>
-<text x="48" y="80" font-size="13" fill="#4E6A82">传统流程的隐含假设：多说几轮 → 更接近正确</text>
+<text x="48" y="50" font-size="26" fill="#12304A" font-weight="bold">共识不等于正确：多 Agent 辩论的三堵墙</text>
+<text x="48" y="78" font-size="13" fill="#4E6A82">传统流程的隐含假设：多说几轮 → 更接近正确</text>
 
-<rect x="48" y="104" width="400" height="500" rx="14" fill="#FFFFFF" stroke="#B8E3FF" stroke-width="1.5"/>
-<text x="248" y="136" font-size="13" fill="#4E6A82" text-anchor="middle" font-weight="bold">传统多 Agent 流程</text>
-<rect x="88" y="152" width="320" height="52" rx="10" fill="#DBF3FF" stroke="#B8E3FF" stroke-width="1.5"/>
-<text x="248" y="184" font-size="15" fill="#12304A" text-anchor="middle">Agent A 提出答案</text>
-<line x1="248" y1="204" x2="248" y2="226" stroke="#4E6A82" stroke-width="2" marker-end="url(#ah3)"/>
-<rect x="88" y="230" width="320" height="52" rx="10" fill="#DBF3FF" stroke="#B8E3FF" stroke-width="1.5"/>
-<text x="248" y="262" font-size="15" fill="#12304A" text-anchor="middle">Agent B 表示同意</text>
-<line x1="248" y1="282" x2="248" y2="304" stroke="#4E6A82" stroke-width="2" marker-end="url(#ah3)"/>
-<rect x="88" y="308" width="320" height="52" rx="10" fill="#DBF3FF" stroke="#B8E3FF" stroke-width="1.5"/>
-<text x="248" y="340" font-size="15" fill="#12304A" text-anchor="middle">Consensus 达成共识</text>
-<line x1="248" y1="360" x2="248" y2="384" stroke="#4E6A82" stroke-width="2" marker-end="url(#ah3)"/>
-<rect x="88" y="388" width="320" height="104" rx="10" fill="#E8F0F7" stroke="#A9C2D6" stroke-width="1.5"/>
-<text x="248" y="424" font-size="21" fill="#334E68" text-anchor="middle" font-weight="bold">共识 ≠ 正确</text>
-<text x="248" y="452" font-size="12.5" fill="#4E6A82" text-anchor="middle">互相点头，也可能</text>
-<text x="248" y="472" font-size="12.5" fill="#4E6A82" text-anchor="middle">是三方一起错</text>
-<text x="248" y="556" font-size="13" fill="#4E6A82" text-anchor="middle">说得多 ≠ 更接近正确</text>
+<rect x="48" y="100" width="400" height="452" rx="14" fill="#FFFFFF" stroke="#B8E3FF" stroke-width="1.5"/>
+<text x="248" y="130" font-size="13" fill="#4E6A82" text-anchor="middle" font-weight="bold">传统多 Agent 流程</text>
+<rect x="88" y="146" width="320" height="50" rx="10" fill="#DBF3FF" stroke="#B8E3FF" stroke-width="1.5"/>
+<text x="248" y="177" font-size="15" fill="#12304A" text-anchor="middle">Agent A 提出答案</text>
+<line x1="248" y1="196" x2="248" y2="218" stroke="#4E6A82" stroke-width="2" marker-end="url(#ah3)"/>
+<rect x="88" y="222" width="320" height="50" rx="10" fill="#DBF3FF" stroke="#B8E3FF" stroke-width="1.5"/>
+<text x="248" y="253" font-size="15" fill="#12304A" text-anchor="middle">Agent B 表示同意</text>
+<line x1="248" y1="272" x2="248" y2="294" stroke="#4E6A82" stroke-width="2" marker-end="url(#ah3)"/>
+<rect x="88" y="298" width="320" height="50" rx="10" fill="#DBF3FF" stroke="#B8E3FF" stroke-width="1.5"/>
+<text x="248" y="329" font-size="15" fill="#12304A" text-anchor="middle">Consensus 达成共识</text>
+<line x1="248" y1="348" x2="248" y2="370" stroke="#4E6A82" stroke-width="2" marker-end="url(#ah3)"/>
+<rect x="88" y="374" width="320" height="96" rx="10" fill="#E8F0F7" stroke="#A9C2D6" stroke-width="1.5"/>
+<text x="248" y="408" font-size="20" fill="#334E68" text-anchor="middle" font-weight="bold">共识 ≠ 正确</text>
+<text x="248" y="434" font-size="12" fill="#4E6A82" text-anchor="middle">互相点头，也可能</text>
+<text x="248" y="454" font-size="12" fill="#4E6A82" text-anchor="middle">是三方一起错</text>
+<text x="248" y="510" font-size="13" fill="#4E6A82" text-anchor="middle">说得多 ≠ 更接近正确</text>
 
-<rect x="488" y="104" width="744" height="152" rx="12" fill="#FFFFFF" stroke="#B8E3FF" stroke-width="1.5"/>
-<text x="520" y="140" font-size="19" fill="#12304A" font-weight="bold">① 无限争论</text>
-<text x="520" y="172" font-size="14" fill="#334E68">A 反对 B，B 反对「A 的反对」，轮数无界</text>
-<rect x="520" y="192" width="130" height="30" rx="15" fill="#0077CC"/>
-<text x="585" y="212" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="bold">已处理</text>
-<text x="668" y="212" font-size="13" fill="#334E68">有界性：轮数上限 · Resolution 预算 · 异议哈希去重 · 归档不可重开</text>
+<rect x="488" y="100" width="744" height="146" rx="12" fill="#FFFFFF" stroke="#B8E3FF" stroke-width="1.5"/>
+<text x="520" y="136" font-size="19" fill="#12304A" font-weight="bold">① 无限争论</text>
+<text x="520" y="166" font-size="14" fill="#334E68">A 反对 B，B 反对「A 的反对」，轮数无界</text>
+<rect x="520" y="184" width="120" height="28" rx="14" fill="#0077CC"/>
+<text x="580" y="203" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="bold">已处理</text>
+<text x="656" y="203" font-size="12.5" fill="#334E68">有界性：轮数上限 · 预算 · 哈希去重 · 归档不可重开</text>
 
-<rect x="488" y="272" width="744" height="152" rx="12" fill="#FFFFFF" stroke="#B8E3FF" stroke-width="1.5"/>
-<text x="520" y="308" font-size="19" fill="#12304A" font-weight="bold">② 共识假象</text>
-<text x="520" y="340" font-size="14" fill="#334E68">A 同意 B、B 同意 C、C 同意 A —— 三方一起错</text>
-<rect x="520" y="360" width="130" height="30" rx="15" fill="#0077CC"/>
-<text x="585" y="380" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="bold">已处理</text>
-<text x="668" y="380" font-size="13" fill="#334E68">举证责任：不能被明确规则验证的反对只记录、不阻断</text>
+<rect x="488" y="262" width="744" height="146" rx="12" fill="#FFFFFF" stroke="#B8E3FF" stroke-width="1.5"/>
+<text x="520" y="298" font-size="19" fill="#12304A" font-weight="bold">② 共识假象</text>
+<text x="520" y="328" font-size="14" fill="#334E68">A 同意 B、B 同意 C、C 同意 A —— 三方一起错</text>
+<rect x="520" y="346" width="120" height="28" rx="14" fill="#0077CC"/>
+<text x="580" y="365" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="bold">已处理</text>
+<text x="656" y="365" font-size="12.5" fill="#334E68">举证责任：不能被规则验证的反对只记录、不阻断</text>
 
-<rect x="488" y="440" width="744" height="152" rx="12" fill="#FFFFFF" stroke="#B8E3FF" stroke-width="1.5"/>
-<text x="520" y="476" font-size="19" fill="#12304A" font-weight="bold">③ 强势压制</text>
-<text x="520" y="508" font-size="14" fill="#334E68">能力最强的 Agent 让所有人跟它走</text>
-<rect x="520" y="528" width="130" height="30" rx="15" fill="#E8F0F7" stroke="#A9C2D6" stroke-width="1.5"/>
-<text x="585" y="548" font-size="13" fill="#4E6A82" text-anchor="middle" font-weight="bold">尚未处理</text>
-<text x="668" y="548" font-size="13" fill="#334E68">主实验守 task-isolated 口径，刻意排除了可靠性加权</text>
+<rect x="488" y="424" width="744" height="146" rx="12" fill="#FFFFFF" stroke="#B8E3FF" stroke-width="1.5"/>
+<text x="520" y="460" font-size="19" fill="#12304A" font-weight="bold">③ 强势压制</text>
+<text x="520" y="490" font-size="14" fill="#334E68">能力最强的 Agent 让所有人跟它走</text>
+<rect x="520" y="508" width="120" height="28" rx="14" fill="#E8F0F7" stroke="#A9C2D6" stroke-width="1.5"/>
+<text x="580" y="527" font-size="13" fill="#4E6A82" text-anchor="middle" font-weight="bold">尚未处理</text>
+<text x="656" y="527" font-size="12.5" fill="#334E68">主实验守 task-isolated 口径，刻意排除可靠性加权</text>
 
-<rect x="48" y="624" width="1184" height="64" rx="12" fill="#0077CC"/>
-<text x="640" y="663" font-size="20" fill="#FFFFFF" text-anchor="middle" font-weight="bold">Debate 的目标是产生共识；VDR 的目标是不让未经解决的有效反对被忽略。</text>
+<rect x="48" y="580" width="584" height="56" rx="12" fill="#E8F0F7" stroke="#A9C2D6" stroke-width="1.5"/>
+<text x="64" y="602" font-size="13" fill="#4E6A82" font-weight="bold">Debate 的优化目标</text>
+<text x="64" y="622" font-size="13" fill="#334E68">多个观点 → 寻找共同答案</text>
+<rect x="648" y="580" width="584" height="56" rx="12" fill="#0077CC"/>
+<text x="664" y="602" font-size="13" fill="#DBF3FF" font-weight="bold">VDR 的优化目标</text>
+<text x="664" y="622" font-size="13" fill="#FFFFFF">发现有效反对 → 要求证据 → 阻止未解决结论</text>
+<text x="640" y="672" font-size="14" fill="#4E6A82" text-anchor="middle">两者是优化目标不同，不是谁更高级 —— 本工作不主张用 VDR 替代 Debate</text>
 </svg>

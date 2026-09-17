@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="Segoe UI, PingFang SC, sans-serif">
+<defs>
+<marker id="ah8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#4E6A82"/>
+</marker>
+</defs>
+<rect width="1280" height="720" fill="#F9FFFF"/>
+<text x="48" y="50" font-size="26" fill="#12304A" font-weight="bold">四轮消融后的结论：问题不在 Agent 数量，而在闭环条件</text>
+<text x="48" y="78" font-size="13" fill="#4E6A82">每一轮都是单变量对照；判据跑前预登记、跑完不改</text>
+
+<rect x="110" y="106" width="620" height="56" rx="12" fill="#E8F0F7" stroke="#A9C2D6" stroke-width="1.5"/>
+<text x="374" y="141" font-size="15" fill="#334E68" text-anchor="middle">① 增加 Agent 数量</text>
+<rect x="638" y="118" width="72" height="32" rx="16" fill="#FFFFFF" stroke="#A9C2D6" stroke-width="1.5"/>
+<text x="674" y="139" font-size="14" fill="#4E6A82" text-anchor="middle" font-weight="bold">否</text>
+<line x1="420" y1="162" x2="420" y2="178" stroke="#4E6A82" stroke-width="2" marker-end="url(#ah8)"/>
+
+<rect x="160" y="180" width="520" height="56" rx="12" fill="#E8F0F7" stroke="#A9C2D6" stroke-width="1.5"/>
+<text x="374" y="215" font-size="15" fill="#334E68" text-anchor="middle">② 修正者能力</text>
+<rect x="588" y="192" width="72" height="32" rx="16" fill="#FFFFFF" stroke="#A9C2D6" stroke-width="1.5"/>
+<text x="624" y="213" font-size="14" fill="#4E6A82" text-anchor="middle" font-weight="bold">否</text>
+<line x1="420" y1="236" x2="420" y2="252" stroke="#4E6A82" stroke-width="2" marker-end="url(#ah8)"/>
+
+<rect x="210" y="254" width="420" height="56" rx="12" fill="#E8F0F7" stroke="#A9C2D6" stroke-width="1.5"/>
+<text x="374" y="289" font-size="15" fill="#334E68" text-anchor="middle">③ 异议表达方式</text>
+<rect x="538" y="266" width="72" height="32" rx="16" fill="#FFFFFF" stroke="#A9C2D6" stroke-width="1.5"/>
+<text x="574" y="287" font-size="14" fill="#4E6A82" text-anchor="middle" font-weight="bold">否</text>
+<line x1="420" y1="310" x2="420" y2="326" stroke="#4E6A82" stroke-width="2" marker-end="url(#ah8)"/>
+
+<rect x="235" y="328" width="370" height="56" rx="12" fill="#0077CC"/>
+<text x="374" y="363" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="bold">④ 验证能力 + 任务信息</text>
+<rect x="513" y="340" width="72" height="32" rx="16" fill="#FFFFFF"/>
+<text x="549" y="361" font-size="14" fill="#0077CC" text-anchor="middle" font-weight="bold">是</text>
+
+<rect x="760" y="106" width="472" height="278" rx="14" fill="#FFFFFF" stroke="#0077CC" stroke-width="2"/>
+<text x="788" y="146" font-size="17" fill="#0077CC" font-weight="bold">结论</text>
+<text x="788" y="182" font-size="14.5" fill="#12304A" font-weight="bold">可靠收敛依赖三个必要条件</text>
+<text x="788" y="214" font-size="13" fill="#334E68">· 任务信息完备性 —— 决定答案能否被改对</text>
+<text x="788" y="242" font-size="13" fill="#334E68">· 验证能力 —— 决定错误能否被发现</text>
+<text x="788" y="270" font-size="13" fill="#334E68">· 有限冲突闭环 —— 未解决的有效反对不允许锁定</text>
+<line x1="788" y1="292" x2="1204" y2="292" stroke="#B8E3FF" stroke-width="1.5"/>
+<text x="788" y="322" font-size="14" fill="#0077CC" font-weight="bold">三者共同决定可靠收敛边界</text>
+<text x="788" y="352" font-size="11.5" fill="#4E6A82">必要条件 ≠ 充分条件；概念模型，不是定量公式</text>
+
+<rect x="64" y="414" width="1152" height="230" rx="16" fill="#12304A"/>
+<text x="640" y="492" font-size="27" fill="#FFFFFF" text-anchor="middle" font-weight="bold">VDR 不是让 Agent 更会回答，</text>
+<text x="640" y="536" font-size="27" fill="#FFFFFF" text-anchor="middle" font-weight="bold">而是让系统不会忽略已经出现的有效反对。</text>
+<text x="640" y="586" font-size="13.5" fill="#B8E3FF" text-anchor="middle">—— 这一句是整场希望被记住的话</text>
+</svg>
