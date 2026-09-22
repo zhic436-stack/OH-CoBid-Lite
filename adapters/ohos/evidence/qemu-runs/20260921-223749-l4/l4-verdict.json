@@ -1,0 +1,7 @@
+{
+  "ok": true,
+  "result": "results\\l4-dsoftbus-mock-20260921-223749.json",
+  "relay": "adapters\\ohos\\evidence\\qemu-runs\\20260921-223749-l4\\l4-relay.json",
+  "config_sha256": "08884a2664ec3d09f4d615b9b7aa4c041aef74790ee4ef39613b54cdfec084dd",
+  "problems": []
+}

@@ -1,6 +1,6 @@
 # Execution status
 
-Last updated: 2026-09-15
+Last updated: 2026-09-21
 
 Handoff owner: dsh
 
@@ -12,14 +12,14 @@ separates completed engineering work from unverified environment claims.
 | Phase | Status | Authoritative evidence | Next gate |
 |---|---|---|---|
 | 1. QEMU environment | **COMPLETED** | QEMU 11.1.0 installed; official openEuler Embedded 22.03 LTS SP4 image SHA256-verified; both nodes boot and ping each other | Keep the environment reproducible |
-| 2. L3 two-node DSoftBus | **PASSED — TRUST + DISCOVERY + DIRECTED CHAIN** | hichain P2P group join completes on both sides with the peer UDID (`addId`); `JOIN_DONE result=0`; `SESSION_OPENED result=0` on both nodes; directed payload `OHCOBID_L3_PROBE` arrives intact. Machine-readable report: `adapters/ohos/evidence/qemu-runs/l3-report.json` | Close CoAP discovery (`DEVICE_FOUND` is still `found=0`), then run L4 |
-| 3. Bridge and observability | **PARTIAL** | Python bridge tests pass; Zig cross-compiler and real QEMU probe are runnable | Use the probe only after device trust succeeds |
-| 4. L4 minimal G3 | **OFFLINE MINIMAL DONE (2026-09-16)** | `results/l4_min_g3.json`: 3 tasks x 1 seed, mock LLM. G3_ohcobid_full success 1.000 / undetected-error 0.000; ablation `no_calibration` drops to 0.333 with objection rate 0.67; G0_single undetected-error 0.667 | Cross-device G3 (over the DSoftBus bridge) still open: the bridge `send` is a stub returning ok=false |
-| 5. Submission package | **DEFERRED** | `deliverables/README.md` records the owner decision; PPT/video draft files are internal only | Finish OpenHarmony implementation, then create and review the final PPT/video |
+| 2. L3 two-node DSoftBus | **PASSED — TRUST + DISCOVERY + DIRECTED CHAIN** | `qemu-runs/run-20260916-092052/l3-report.json` has `ok=true`: hichain trust, bidirectional `DEVICE_FOUND`, session open, and directed payload all come from one run | Re-establish trust after a reboot before L4 |
+| 3. Bridge and observability | **PASSED FOR L4 MOCK** | `qemu-runs/20260921-223749-l4/l4-verdict.json` is `ok=true`; the device bridge serialises concurrent callback writes before they enter the virtio stream | Keep the runtime artifact and its source/binary revision together |
+| 4. L4 minimal G3 | **PASSED — QEMU COMPATIBILITY STACK (MOCK DECISIONS)** | `results/l4-dsoftbus-mock-20260921-223749.json`: 18 runs, `transport=dsoftbus`, `criteria_passed=true`; relay records 76 cross-device sends and 76 receives with zero rejected sends and zero invalid runtime frames | Optional: run the separate real-model gate; do not overwrite this artifact |
+| 5. Submission package | **READY WITH VIDEO; FINAL REVIEW PENDING** | The committed 1280×720 / 189.4s video decodes fully; required docs and evidence checks pass | Run the clean-clone rehearsal after L4 evidence is committed |
 
 ## Current claim boundary
 
-- Verified level: **L1 bridge validation plus QEMU L2 infrastructure plus the L3 device-trust and directed-message chain**.
+- Verified level: **L1 bridge validation plus QEMU L2 infrastructure, L3 device trust/discovery/directed chain, and L4 mock-decision G3 communication participation**.
 - QEMU L2: two nodes boot, have unique SN values, join the same virtual LAN, ping each other, and start DSoftBus 3.1.
 - L3 device trust: hichain P2P group join completes with a mutually confirmed
   peer UDID. The earlier `HC_ERR_JSON_FAIL (8193)` was an unescaped
@@ -27,7 +27,7 @@ separates completed engineering work from unverified environment claims.
   callback. Details: `adapters/ohos/evidence/L3-REPORT.md`.
 - L3 directed chain: `JoinLNN result=0`, session open on both nodes, and the
   17-byte payload arrives intact in both directions.
-- L3 **CoAP discovery now passes** in the same run as the rest: both nodes report
+- L3 **CoAP discovery passes** in the same run as the rest: both nodes report
   `DEVICE_FOUND` with the peer's `networkId`/`deviceName`/`deviceTypeId`, and the two
   network ids are each other's UDID. It requires the `LD_PRELOAD` shim
   (`fixbind.so`) because this image sends discovery requests to `0.0.0.0`;
@@ -36,8 +36,11 @@ separates completed engineering work from unverified environment claims.
   (`ok=true`, `sources_differ=false` — all three sections cite one run's logs).
 - Trust state lives in `/data/data/deviceauth` inside the initramfs and does
   not survive a reboot; the group join has to be repeated per boot.
-- Offline regression baseline: **260 passed**.
-- L4 must remain marked incomplete until its own runtime evidence exists.
+- L4 runtime evidence: `adapters/ohos/evidence/qemu-runs/20260921-223749-l4/l4-verdict.json`
+  is `ok=true`; its paired result is `results/l4-dsoftbus-mock-20260921-223749.json`.
+  It records 76 cross-device sends/receives and zero rejected sends or invalid runtime
+  frames. Agent decisions are mock decisions in this artifact.
+- Offline regression and L4 relay integration are run before each branch handoff.
 - QEMU/openEuler Embedded is a DSoftBus-compatible evaluation environment, not
   a substitute for claiming verified OpenHarmony hardware.
 

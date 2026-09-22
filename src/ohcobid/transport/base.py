@@ -207,6 +207,10 @@ class Transport(abc.ABC):
     ACK、超时、重试、统计由基类统一处理。
     """
 
+    #: 环回后端的 ``False`` 表示可重试的模拟丢包；设备网关的 ``False``
+    #: 则表示已收到明确拒绝。子类按其线缆语义选择是否立即失败。
+    _immediate_reject_on_wire_false = False
+
     def __init__(
         self,
         node_id: str,
@@ -300,9 +304,26 @@ class Transport(abc.ABC):
                 with self._lock:
                     self._acks[message.message_id] = ack_event
 
-            self._wire_put(message)
+            delivered = self._wire_put(message)
             self._stats.messages_sent += 1
             self._stats.bytes_sent += message.size_bytes()
+
+            # ``False`` means the wire backend has a definite negative result
+            # (for example DSoftBus returned send_ok=false). Waiting for an ACK
+            # after that would turn a diagnosable rejection into a misleading
+            # timeout, and ``require_ack=False`` used to report it as success.
+            if delivered is False and self._immediate_reject_on_wire_false:
+                with self._lock:
+                    self._acks.pop(message.message_id, None)
+                self._stats.failures += 1
+                return SendResult(
+                    message_id=message.message_id,
+                    ok=False,
+                    acked=False,
+                    attempts=attempts,
+                    latency_ms=(time.perf_counter() - started) * 1000.0,
+                    error="wire rejected",
+                )
 
             if not self.require_ack:
                 latency = (time.perf_counter() - started) * 1000.0

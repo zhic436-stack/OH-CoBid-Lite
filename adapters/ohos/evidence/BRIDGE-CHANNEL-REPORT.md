@@ -79,8 +79,9 @@
 
 1. 本报告验证的是**传输通道**：`devices=[]` 是因为本轮没有跑 CoAP 发现，`HOST_DISCOVER devices=0`
    表示桥如实回报「当前 0 个设备」。**不等于发现了对端**——发现能力另见 L3 报告。
-2. 桥的 `send` 仍是桩（`BRIDGE_SEND_UNSUPPORTED`，回 `ok:false`）；会话（session）尚未接入桥，
-   因此 **L4 最小端到端（3 任务 × 1 seed × G3）尚未开始**。
+2. 本报告对应的早期桥版本中，`send` 仍是桩（`BRIDGE_SEND_UNSUPPORTED`）。后续 C 桥已接入
+   DSoftBus session，并在 `20260921-223749-l4` 完成 L4 mock 协商验收；请以该运行目录的
+   `node*-l4-bridge.log`、`l4-relay.json` 与 `l4-verdict.json` 为准。
 3. 全部结论仅适用于 **openEuler Embedded 的 DSoftBus 兼容栈跑在 QEMU 上**，
    **不是 OpenHarmony 真机**。
 4. 通道依赖 QEMU chardev 与 `pci-serial`：真机上应改用真实串口/USB 转串口或网络通道，行为需重测。

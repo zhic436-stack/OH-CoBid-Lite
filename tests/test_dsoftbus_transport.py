@@ -221,8 +221,8 @@ def test_send_failure_is_reported_not_raised(gateway_server):
         transport_b.stop()
 
 
-def test_gateway_unreachable_returns_false_not_raises():
-    """网关整个不可达：``_wire_put`` 必须降级为 False，而不是让实验崩掉。"""
+def test_gateway_unreachable_is_reported_as_a_failed_send():
+    """网关不可达必须记录失败，不能在 require_ack=False 下伪装成成功。"""
 
     class DeadGateway:
         def send_message(self, message):
@@ -241,8 +241,9 @@ def test_gateway_unreachable_returns_false_not_raises():
     transport.start()
     try:
         result = transport.send(_make_message("agent_A", "agent_B"))
-        assert result.ok  # require_ack=False 时不等待 ACK
-        assert transport.stats().failures == 0
+        assert result.ok is False
+        assert result.error == "wire rejected"
+        assert transport.stats().failures == 1
     finally:
         transport.stop()
 

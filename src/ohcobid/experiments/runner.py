@@ -33,7 +33,7 @@ import time
 from collections import deque
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Sequence
+from typing import Mapping, Sequence
 
 from ..agents.agent import Agent
 from ..baselines.base import BaseMethod, MethodResult, MethodResult
@@ -118,6 +118,7 @@ def warmup_calibration(
     epochs: int = 1,
     transport_mode: str = "loopback",
     env_file: str | None = None,
+    transport_config: str | Path | Mapping[str, object] | None = None,
 ) -> dict[str, dict]:
     """热身阶段：在训练任务上积累校准档案。
 
@@ -142,6 +143,7 @@ def warmup_calibration(
                 # 正式跑是设备侧，两边不是一回事。
                 transport_mode=transport_mode,
                 env_file=env_file,
+                transport_config=transport_config,
             )
 
     return profile_snapshot(agents)
@@ -161,6 +163,7 @@ def run_experiment(
     network_drop: float = 0.0,
     transport_mode: str = "loopback",
     env_file: str | None = None,
+    transport_config: str | Path | Mapping[str, object] | None = None,
     interleave: bool = True,
     dump_tasks: bool = True,
 ) -> RunReport:
@@ -201,6 +204,7 @@ def run_experiment(
             network_drop=network_drop,
             transport_mode=transport_mode,
             env_file=env_file,
+            transport_config=transport_config,
         )
         collected.append(metrics)
         if writer is not None:
@@ -302,6 +306,7 @@ def _run_once(
     network_drop: float = 0.0,
     transport_mode: str = "loopback",
     env_file: str | None = None,
+    transport_config: str | Path | Mapping[str, object] | None = None,
 ) -> tuple[TaskMetrics, MethodResult]:
     """跑一个任务。"""
     for agent in agents:
@@ -318,6 +323,7 @@ def _run_once(
         drop_probability=network_drop,
         mode=transport_mode,
         env_file=env_file,
+        transport_config=transport_config,
     )
     for transport in transports.values():
         transport.start()

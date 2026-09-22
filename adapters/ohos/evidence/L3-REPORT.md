@@ -133,8 +133,8 @@ RECEIVED id=1 len=17 payload=OHCOBID_L3_PROBE
    `coap start passive publish` / `active discovery`，但客户端 `found=0`。
    需要确认广播是否真的跨越了 QEMU `-netdev socket` 链路。
 2. **Python `discover()`** 依赖第 1 项。
-3. **L4 最小端到端**（3 tasks × 1 seed × G3，真实 DeepSeek）尚未开始，
-   必须等 L3 边界写清楚之后再做。
+3. **L4 最小端到端**随后已在 `20260921-223749-l4` 完成：3 tasks × 6 组别，宿主 Python
+   mock 决策经双 QEMU DSoftBus 兼容栈转发。真实 DeepSeek、ArkTS 与 OpenHarmony 真机仍未验证。
 4. 信任状态不持久：`/data/data` 在 initramfs 中，重启需重跑第 3 步。
    若要减少重复劳动，应把"建群 + 加入"固化进 `run_qemu_l3.ps1`。
 
@@ -641,7 +641,8 @@ adapters/ohos/run_qemu_l3.ps1
 
 * 最小发现窗口未测（本轮工具已支持 `softbus_probe wait <秒>`／`server <秒>`，`W5` 那臂当时未跑出）。
 * Python 侧 `discover()` 尚未接到这条链路（本次验收是 C 探针级别的证明）。
-* L4 最小端到端（3 tasks × 1 seed × G3，真实 DeepSeek）未开始。
+* L4 最小端到端已在后续 `20260921-223749-l4` 以 mock 决策完成；真实 DeepSeek、ArkTS 与
+  OpenHarmony 真机仍未开始。
 
 ## 十五、Python ↔ 设备桥：通道打通、桥已写出、卡在 -998（2026-09-16）
 

@@ -262,8 +262,9 @@ class TcpGatewayClient(DSoftBusGateway):
                 with self._lock:
                     ok = self._send_results.pop(expected, True)
                 return bool(ok)
-            # 网关没回执：当作"无法判断"，按投递成功处理（与 Transport 的 None 语义一致）
-            return True
+            # 网关没有回执时投递状态未知。L4 不能把未知写成成功；返回 False
+            # 让 Transport 立即记录 wire rejected，而不是伪造一次成功发送。
+            return False
         finally:
             with self._lock:
                 self._acks.pop(expected, None)
@@ -281,6 +282,7 @@ class TcpGatewayClient(DSoftBusGateway):
         结果不是实时视图。真实部署时上游需要接受这种"最终一致"。
         """
         self._devices.clear()
+        self._devices_ready.clear()
         self._send({"kind": "discover"})
         self._devices_ready.wait(self.timeout)
         return list(self._devices)
@@ -348,6 +350,8 @@ class DSoftBusTransport(Transport):
     这也正是当初把传输层做成可插拔的收益：**协议一次都不用改**。
     """
 
+    _immediate_reject_on_wire_false = True
+
     def __init__(
         self,
         node_id: str,
@@ -400,8 +404,10 @@ def build_gateway_from_env(
     port_text = get_setting("OHCOBID_DSOFTBUS_PORT", default="9527", env_file=env_file)
     try:
         port = int(port_text)
-    except ValueError:
-        port = 9527
+    except ValueError as exc:
+        raise ValueError("OHCOBID_DSOFTBUS_PORT 必须是整数") from exc
+    if not 1 <= port <= 65535:
+        raise ValueError("OHCOBID_DSOFTBUS_PORT 必须在 1..65535")
     return TcpGatewayClient(node_id=node_id, host=host, port=port)
 
 

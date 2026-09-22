@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import os
 import subprocess
 from pathlib import Path
 from typing import Any
@@ -50,19 +51,58 @@ def _check_media(root: Path) -> dict[str, Any]:
         key=lambda path: path.stat().st_mtime,
         reverse=True,
     )
-    current = str(found[0].relative_to(root)) if found else ""
+    current_path = found[0] if found else None
+    current = str(current_path.relative_to(root)) if current_path else ""
     superseded = len(found) - 1 if found else 0
     detail = current or "no final PPT, video, or PDF; material creation deferred"
     if superseded:
         detail += f"; {superseded} older draft(s) present"
+    video_detail = _verify_video(current_path) if current_path and current_path.suffix.lower() in {".mp4", ".mov"} else None
+    ok = bool(found) and (video_detail is None or bool(video_detail["ok"]))
+    if video_detail is not None:
+        detail += "; " + video_detail["detail"]
     return {
         "name": "deliverables/video-or-slides",
-        "ok": bool(found),
+        "ok": ok,
         "required": True,
         "detail": detail,
         "current": current,
         "superseded_count": superseded,
     }
+
+
+def _verify_video(path: Path) -> dict[str, Any]:
+    """Check that the submitted video has metadata and can decode completely."""
+    try:
+        probe = subprocess.run(
+            [
+                "ffprobe", "-v", "error", "-show_entries",
+                "format=duration:stream=codec_type,width,height", "-of", "json", str(path),
+            ],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=False,
+        )
+        payload = json.loads(probe.stdout) if probe.returncode == 0 else {}
+    except (FileNotFoundError, json.JSONDecodeError) as exc:
+        return {"ok": False, "detail": "cannot inspect video: " + str(exc)}
+    video = next((stream for stream in payload.get("streams", []) if stream.get("codec_type") == "video"), None)
+    duration = float((payload.get("format") or {}).get("duration") or 0)
+    width = int((video or {}).get("width") or 0)
+    height = int((video or {}).get("height") or 0)
+    if video is None or duration <= 0 or width <= 0 or height <= 0:
+        return {"ok": False, "detail": "video metadata is incomplete"}
+    decoded = subprocess.run(
+        ["ffmpeg", "-v", "error", "-i", str(path), "-f", "null", os.devnull],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        check=False,
+    )
+    if decoded.returncode != 0:
+        return {"ok": False, "detail": "video decode failed: " + decoded.stderr[-300:].strip()}
+    return {"ok": True, "detail": f"video {width}x{height}, {duration:.1f}s, full decode passed"}
 
 
 def _check_figures(root: Path) -> dict[str, Any]:
@@ -124,15 +164,38 @@ def _check_l3_claim(root: Path) -> dict[str, Any]:
             "detail": "verification checklist missing",
         }
 
+    report_path = (
+        root
+        / "adapters"
+        / "ohos"
+        / "evidence"
+        / "qemu-runs"
+        / "run-20260916-092052"
+        / "l3-report.json"
+    )
+    try:
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        report = {}
     text = checklist.read_text(encoding="utf-8", errors="replace")
-    expected_pending = "L3 双机验证" in text and "❌ 未做" in text
+    l3_row = next(
+        (line for line in text.splitlines() if "L3 双机验证" in line and line.lstrip().startswith("|")),
+        "",
+    )
+    verified = (
+        report.get("ok") is True
+        and (report.get("device_trust") or {}).get("ok") is True
+        and (report.get("directed_chain") or {}).get("ok") is True
+        and (report.get("discovery") or {}).get("ok") is True
+        and "已通过" in l3_row
+    )
     return {
         "name": "L3-claim-discipline",
-        "ok": expected_pending,
+        "ok": verified,
         "required": True,
         "detail": (
-            "L3 remains explicitly pending"
-            if expected_pending
+            "L3 report verifies trust, directed chain, and discovery; scope remains QEMU compatibility stack"
+            if verified
             else "L3 status is missing or overclaimed"
         ),
     }

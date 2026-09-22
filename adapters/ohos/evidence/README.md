@@ -18,7 +18,12 @@ What is **not** claimed:
 * Discovery depends on the `LD_PRELOAD` shim (`adapters/ohos/fixbind.c`): the same
   orchestration command with `-NoShim` fails the discovery section, which is the
   control experiment for the shim's necessity.
-* L4 (cross-device G3 pipeline) has no artifact yet.
+* L4 has one separately verified **mock-decision** QEMU runtime artifact:
+  `qemu-runs/20260921-223749-l4/l4-verdict.json` is `ok=true`, paired with
+  `results/l4-dsoftbus-mock-20260921-223749.json`. It shows 76 cross-device sends
+  and 76 receives, with zero rejected sends and zero invalid runtime frames. The
+  Python Agents still run on the host; this is communication participation evidence,
+  not device-side Agent execution.
 * Everything here is the openEuler Embedded DSoftBus-compatible stack on
   QEMU, never OpenHarmony hardware.
 

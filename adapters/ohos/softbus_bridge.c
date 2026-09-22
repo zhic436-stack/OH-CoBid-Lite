@@ -7,10 +7,9 @@
  * actually installed in the image (the same includes softbus_probe.c proves out),
  * instead of the guessed header paths in dsoftbus_gateway.c.
  *
- * Implemented now:  hello, discover  -> devices
- * Not yet:          send            -> answers send_ok{ok:false} on purpose, so
- *                                    the Python side counts a drop instead of
- *                                    believing a message was delivered.
+ * Implemented now:  hello, discover -> devices, send -> DSoftBus SendBytes,
+ *                   and DSoftBus callbacks -> framed recv replies. Concurrent
+ *                   callback writes are serialised before entering virtio-serial.
  *
  * trusted is always false for now. CoAP discovery only proves a device is
  * *visible*; claiming trusted without a real trust check is exactly the mistake
@@ -30,6 +29,7 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <netinet/in.h>
+#include <pthread.h>
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -69,6 +69,10 @@ static int g_device_count;
  * The session primitives are the ones softbus_probe.c already proved working in L3
  * (JoinLNN -> OpenSession -> SendBytes, plus OnBytesReceived on the listener). */
 static int g_channel_fd = -1;
+/* DSoftBus invokes receive callbacks from its worker threads.  Each callback
+ * emits a length-prefixed frame to the one virtio serial stream, which makes
+ * header+body atomicity a protocol requirement, not an optimisation. */
+static pthread_mutex_t g_channel_write_lock = PTHREAD_MUTEX_INITIALIZER;
 static volatile int g_session_id = -1;
 /* The session we opened ourselves. OnSessionOpened fires for inbound sessions too, and
  * letting those overwrite the id made each side send on the session the PEER had opened
@@ -374,10 +378,16 @@ static int SendFrame(int fd, const char *payload)
     header[1] = (unsigned char)((length >> 16) & 0xFF);
     header[2] = (unsigned char)((length >> 8) & 0xFF);
     header[3] = (unsigned char)(length & 0xFF);
-    if (WriteFully(fd, header, sizeof(header)) != 0) {
+    int result = 0;
+    if (pthread_mutex_lock(&g_channel_write_lock) != 0) {
         return -1;
     }
-    return WriteFully(fd, payload, length);
+    if (WriteFully(fd, header, sizeof(header)) != 0 ||
+        WriteFully(fd, payload, length) != 0) {
+        result = -1;
+    }
+    (void)pthread_mutex_unlock(&g_channel_write_lock);
+    return result;
 }
 
 /* Minimal extraction: the bridge only needs top-level string scalars, and the

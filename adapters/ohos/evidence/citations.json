@@ -1,6 +1,6 @@
 {
   "schema": "ohcobid-evidence-citations/1",
-  "updated": "2026-09-16",
+  "updated": "2026-09-21",
   "note": [
     "断言 → 证据目录 → 期望裁决 的机器可读索引。",
     "每条 citation 由 tools/check_evidence_citations.py 在磁盘上逐条核对；",
@@ -168,6 +168,44 @@
           "artifact": "verdict.txt",
           "kind": "text_contains",
           "value": "HOST_RAW_RX_LEN=32"
+        }
+      ]
+    },
+    {
+      "id": "l4-qemu-mock-g3-cross-device",
+      "claim": "L4：三名宿主 Python Agent 的 mock 决策 G3 通过两台 QEMU/openEuler DSoftBus 桥参与跨设备通信；18 个场景的配对结果为 criteria_passed=true，relay 记录 76 次跨设备发送和 76 次接收，且没有发送拒绝或运行期无效帧。该证据不主张 OpenHarmony 真机或设备侧 Agent 执行。",
+      "doc": "docs/execution_status.md",
+      "dir": "adapters/ohos/evidence/qemu-runs/20260921-223749-l4",
+      "expect": [
+        {
+          "artifact": "l4-verdict.json",
+          "kind": "json_path_eq",
+          "path": "ok",
+          "value": true
+        },
+        {
+          "artifact": "l4-relay.json",
+          "kind": "json_path_eq",
+          "path": "summary.cross_device_sent",
+          "value": 76
+        },
+        {
+          "artifact": "l4-relay.json",
+          "kind": "json_path_eq",
+          "path": "summary.cross_device_received",
+          "value": 76
+        },
+        {
+          "artifact": "l4-relay.json",
+          "kind": "json_path_eq",
+          "path": "summary.send_rejected",
+          "value": 0
+        },
+        {
+          "artifact": "l4-relay.json",
+          "kind": "json_path_eq",
+          "path": "summary.invalid_frames",
+          "value": 0
         }
       ]
     }

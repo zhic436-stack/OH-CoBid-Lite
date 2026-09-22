@@ -3,7 +3,7 @@
 > **用途**：设备条件具备后照此逐项执行。每一步都写明**应该看到什么**，
 > 所以它同时是验收标准与排错索引。
 >
-> **当前状态：QEMU 双节点的 L3 设备信任与定向链路已通过；CoAP 发现仍未通过。**
+> **当前状态：QEMU 双节点的 L3 信任、CoAP 发现与定向链路已通过。**
 > 两个 QEMU 节点可以启动、互 ping、各自拉起 DSoftBus 3.1；
 > hichain P2P 群组加入两端 `result=0` 且互认对端 UDID；`JoinLNN` 返回 0，
 > session 双端建立，定向消息完整到达（`OHCOBID_L3_PROBE`）。
@@ -20,8 +20,8 @@
 |---|---|---|
 | **L1 桩验证** | 假网关 + Python 侧全链路 | ✅ **已通过**（8 项测试） |
 | **L2 单机验证** | ArkTS 网关能编译、能起、能连本机 Python | ⚠️ QEMU 环境与 DSoftBus 服务已启动；ArkTS 网关仍未验证 |
-| **L3 双机验证** | 两台设备发现 → 绑定 → 传一条消息 | ⚠️ **部分通过**：绑定（设备信任）与定向传消息已通过；CoAP 发现 `found=0` 未通过 |
-| **L4 端到端** | 2–3 台设备跑通一次完整协商（G3 全流程） | ❌ 未做 |
+| **L3 双机验证** | 两台设备发现 → 绑定 → 传一条消息 | ✅ **已通过（QEMU 兼容栈）**：同一运行中的信任、CoAP `DEVICE_FOUND` 与定向消息均已验证；ArkTS / OpenHarmony 真机仍未验证 |
+| **L4 端到端** | 2–3 台设备跑通一次完整协商（G3 全流程） | ✅ **已通过（双 QEMU DSoftBus 兼容栈、宿主 Python mock 决策）**：18 个 task/group 单元，跨设备收发 76/76；真机、ArkTS 与真实模型尚未验证 |
 
 **答辩时请如实报告到哪一级。** 把 L1 说成 L4 是最容易翻车的地方。
 
@@ -108,7 +108,9 @@
 
 ## 四、L4 端到端（一次完整协商）
 
-三台设备（或两台 + 本机 loopback 一个节点）跑 `--real` 模式的一次 G3 全流程。
+已完成的最小 L4 运行采用两台 QEMU 节点承载 DSoftBus 网关，三个 Agent 决策进程在宿主 Python 运行，并使用 mock 模型跑完 3 个任务 × 6 个实验组别。可复查的命令、桥日志、relay 摘要和机读判定在 `evidence/qemu-runs/20260921-223749-l4/`；验收脚本为 `tools/check_l4_evidence.py`。
+
+下列 `--real` 命令保留为**真实模型复验入口**，不是已经完成的真机结论：
 
 **关键观测点**（用本项目已有的指标口径）：
 
@@ -125,7 +127,7 @@ PYTHONPATH=src python -m ohcobid.experiments --real --seeds 0 --limit 6 --name o
 | `undetected_error_rate` | 与 loopback 下同量级 |
 | `task_success_rate` | 与 loopback 下同量级 |
 
-**这才是"面向 OpenHarmony"的实证。** 到此才算真正跑通命题要求。
+这一步可将当前“QEMU DSoftBus 兼容栈 + 宿主 Agent”的运输层实证，进一步扩展为真实模型复验；仍不能替代 OpenHarmony 真机与 ArkTS Agent 的验证。
 
 ---
 
@@ -155,9 +157,9 @@ PYTHONPATH=src python -m ohcobid.experiments --real --seeds 0 --limit 6 --name o
 | ArkTS 算法与 Python 实现的**行为一致性** | 同上（逐行转写交叉验证） |
 | 断包恢复 | 9 项测试 |
 
-**未验证的**：ArkTS 能否编译、真机上的发现/绑定/传输；
-QEMU 侧的 CoAP 发现与 L4 端到端。已经验证的是 QEMU 侧的设备绑定（信任）
-与定向传输，见 [`evidence/L3-REPORT.md`](evidence/L3-REPORT.md)。
+**未验证的**：ArkTS 能否编译、真机上的发现/绑定/传输，以及真实模型下的 L4 复验。
+已验证的是 QEMU 侧设备绑定（信任）、CoAP 发现、定向传输，以及通过 DSoftBus 运输层的 L4 mock 协商；
+见 [`evidence/L3-REPORT.md`](evidence/L3-REPORT.md) 与 `evidence/qemu-runs/20260921-223749-l4/`。
 
 ---
 
@@ -208,7 +210,9 @@ python .\adapters\ohos\verify_qemu_l3.py `
 ```
 
 > **信任状态不持久**：群组数据落在 `/data/data/deviceauth`（initramfs），
-> 每次重启 QEMU 都要重跑第 4 步。要注意 CoAP 发现（`DEVICE_FOUND`）**仍未通过**。
+> 每次重启 QEMU 都要重跑第 4 步。CoAP `DEVICE_FOUND` 已在
+> `run-20260916-092052/l3-report.json` 的同一运行中通过；Python `discover()`
+> 尚未直接接入该探针路径。
 
 > ⚠️ **本节修正了先前的一个错误判断。** 我曾认为"模拟器触发不了软总线、必须真机"——
 > 更准确的说法是：**DevEco 应用模拟器**确实不行，但
@@ -278,10 +282,9 @@ qemu-system-aarch64 -M virt-4.0 -m 1G -cpu cortex-a57 -nographic \
 
 ### 对项目的意义
 
-**这可能是把 OpenHarmony 从"设计完成"推进到"有跨设备实证"的关键路径。**
-它把 L3 / L4 从"等设备条件"变成"可尝试"。
+**这已把项目从“设计完成”推进到有跨设备运输层实证。**
+L3 与 L4 的 QEMU 兼容栈验收均已完成；下一阶段是以真机/ArkTS 消除运行边界。
 
-**建议优先级：高于继续打磨其他材料。**
+**建议优先级：在提交前优先补强真机/ArkTS 边界证据。**
 
-**但仍保留止损线**：若 48 小时内卡在「镜像构建」或「软总线服务起不来」，
-就退回当前的诚实定位（设计完成 + 桥接层已验证 + 清单就绪），不要无限投入。
+**仍保留止损线**：若真机环境在限定时间内无法打通，应保持当前的诚实定位（QEMU DSoftBus 兼容栈已验证、真机待验证），不要将兼容栈结果表述为真机结果。

@@ -20,7 +20,9 @@
 
 from __future__ import annotations
 
-from typing import Sequence
+import json
+from pathlib import Path
+from typing import Any, Mapping, Sequence
 
 from ..agents.agent import Agent
 from ..transport.base import Transport
@@ -33,6 +35,52 @@ class TransportModeUnavailable(RuntimeError):
     """选了设备侧传输，但当前环境里没有设备侧配置。"""
 
 
+class TransportConfigError(ValueError):
+    """每 Agent DSoftBus 端点配置的格式或覆盖范围不正确。"""
+
+
+def load_transport_config(
+    source: str | Path | Mapping[str, Any], agents: Sequence[Agent]
+) -> dict[str, dict[str, Any]]:
+    """读取 L4 传输配置，并要求它恰好覆盖本轮 Agent。
+
+    该配置取代全局 ``OHCOBID_DSOFTBUS_HOST/PORT``，从而让一个实验中的
+    Agent 能稳定连接到不同设备网关。全局环境变量仍为旧命令兼容保留。
+    """
+    if isinstance(source, (str, Path)):
+        try:
+            raw = json.loads(Path(source).read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise TransportConfigError("无法读取 transport config: " + str(exc)) from exc
+    else:
+        raw = dict(source)
+    if raw.get("schema_version") != 1 or not isinstance(raw.get("agents"), dict):
+        raise TransportConfigError("transport config 必须包含 schema_version=1 和 agents 对象")
+    entries = raw["agents"]
+    expected = {agent.agent_id for agent in agents}
+    actual = set(entries)
+    if actual != expected:
+        raise TransportConfigError(
+            "transport config 的 Agent 必须与本轮完全一致；缺少="
+            + ",".join(sorted(expected - actual))
+            + " 多出="
+            + ",".join(sorted(actual - expected))
+        )
+    normalized: dict[str, dict[str, Any]] = {}
+    for agent_id in sorted(expected):
+        entry = entries[agent_id]
+        if not isinstance(entry, dict):
+            raise TransportConfigError(agent_id + " 的端点必须是对象")
+        host = entry.get("host")
+        port = entry.get("port")
+        if not isinstance(host, str) or not host:
+            raise TransportConfigError(agent_id + " 缺少 host")
+        if not isinstance(port, int) or not 1 <= port <= 65535:
+            raise TransportConfigError(agent_id + " 的 port 必须在 1..65535")
+        normalized[agent_id] = {"host": host, "port": port}
+    return normalized
+
+
 def make_transports(
     agents: Sequence[Agent],
     *,
@@ -41,6 +89,7 @@ def make_transports(
     drop_probability: float = 0.0,
     mode: str = "loopback",
     env_file: str | None = None,
+    transport_config: str | Path | Mapping[str, Any] | None = None,
 ) -> dict[str, Transport]:
     """按 ``mode`` 为每个 Agent 建一个传输。
 
@@ -65,15 +114,35 @@ def make_transports(
             for agent in agents
         }
 
-    from ..transport.dsoftbus import DSoftBusTransport, build_gateway_from_env
+    from ..transport.dsoftbus import (
+        DSoftBusTransport,
+        GatewayUnavailable,
+        TcpGatewayClient,
+        build_gateway_from_env,
+    )
 
     transports: dict[str, Transport] = {}
     missing: list[str] = []
+    endpoints = load_transport_config(transport_config, agents) if transport_config else None
     for agent in agents:
-        gateway = build_gateway_from_env(node_id=agent.agent_id, env_file=env_file)
+        if endpoints is not None:
+            endpoint = endpoints[agent.agent_id]
+            gateway = TcpGatewayClient(
+                node_id=agent.agent_id, host=endpoint["host"], port=endpoint["port"]
+            )
+        else:
+            gateway = build_gateway_from_env(node_id=agent.agent_id, env_file=env_file)
         if gateway is None:
             missing.append(agent.agent_id)
             continue
+        try:
+            gateway.connect()
+        except GatewayUnavailable as exc:
+            for transport in transports.values():
+                transport.stop()
+            raise TransportModeUnavailable(
+                "无法连接 dsoftbus 网关（不会退回 loopback）：" + str(exc)
+            ) from exc
         transports[agent.agent_id] = DSoftBusTransport(
             agent.agent_id, gateway=gateway
         )

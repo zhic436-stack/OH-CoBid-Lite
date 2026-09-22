@@ -196,13 +196,13 @@ if ($VirtioSerialHostPort1 -gt 0 -or $VirtioSerialHostPort2 -gt 0) {
     $chardevTail = if ($BridgeHostListen) { '' } else { ',server=on,wait=off' }
     if ($VirtioSerialHostPort1 -gt 0) {
         $net1 += @(
-            '-chardev', "socket,id=br1,host=127.0.0.1,port=$VirtioSerialHostPort1,$chardevTail",
+            '-chardev', "socket,id=br1,host=127.0.0.1,port=$VirtioSerialHostPort1$chardevTail",
             '-device', 'pci-serial,chardev=br1'
         )
     }
     if ($VirtioSerialHostPort2 -gt 0) {
         $net2 += @(
-            '-chardev', "socket,id=br2,host=127.0.0.1,port=$VirtioSerialHostPort2,$chardevTail",
+            '-chardev', "socket,id=br2,host=127.0.0.1,port=$VirtioSerialHostPort2$chardevTail",
             '-device', 'pci-serial,chardev=br2'
         )
     }

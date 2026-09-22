@@ -103,11 +103,22 @@ Python 侧统一走**字节通道**，正是为了不为大小分叉。
 | `OHCOBID_DSOFTBUS_HOST` | 网关地址。**未设置时 `build_gateway_from_env` 返回 `None`**，实验干净地退回离线 loopback |
 | `OHCOBID_DSOFTBUS_PORT` | 网关端口，默认 `9527` |
 
+### L4 每 Agent 端点配置
+
+`l4_transport.json` 是 L4 的公开拓扑：Agent A 接到 `qemu_node_1`，Agent B/C 接到
+`qemu_node_2`。传入 `--transport dsoftbus --transport-config adapters/ohos/l4_transport.json`
+时，配置必须恰好覆盖本轮全部 Agent；缺失、未知 Agent 或非法端口会在实验开始前失败，
+不会退回 loopback。全局环境变量仅保留给旧的单端点命令。
+
+这里的 Agent 决策进程运行在宿主 Python；QEMU 节点提供 DSoftBus 消息跨设备转发。
+因此 L4 运行证据只能支持“跨设备通信参与协商”，不能支持“Agent 在 OpenHarmony 设备侧运行”。
+
 ## 六、QEMU 双节点 L3 验证入口
 
 | 脚本 | 用途 |
 |---|---|
 | `run_qemu_l3.ps1` | **一条命令跑完 L3**：启动双节点 → 配置 → 部署 → 建群+加入 → 定向链路 → 验收。支持 `-DryRun` / `-KeepRunning` / `-SkipProvision` / `-SkipDeploy` / `-Stop` |
+| `run_l4_cross_device.ps1` | 在已完成 L3 信任的双节点上启动 L4 relay、G3 和证据校验；不清理全局进程 |
 | `run_qemu_pair.ps1` | 校验镜像、启动两个 QEMU 节点、记录 PID/串口端口/日志路径，可用 `-Stop` 只停止本脚本启动的实例。`-NetworkMode Socket` 是本机唯一可用的二层模式（Multicast 会 `can't bind 230.0.0.1`）；`-VirtioSerialHostPortN` + `-BridgeHostListen` 给每节点挂一个 pci-serial 通道（客户机侧就是 `/dev/ttyS0`，ttyS1..3 是无驱动的空节点） |
 | `send_qemu_serial.ps1` | 连接一个 QEMU 串口，执行初始化命令并保存完整回显 |
 | `expect_qemu_serial.ps1` | 按"看到什么再发什么"的方式驱动串口，供下面两个脚本使用 |
@@ -136,7 +147,7 @@ Python 侧统一走**字节通道**，正是为了不为大小分叉。
 | 参考实现（假网关） | ✅ `tests/test_dsoftbus_transport.py::FakeGatewayServer` |
 | **ArkTS 侧网关 `DSoftBusGateway.ets`** | ⚠️ **已写出骨架，但未在设备上编译或运行** |
 | 端到端设备验证 | ❌ 未做——缺一台运行 **OpenHarmony 6.0.0.1** 的设备与 DevEco 工程 |
-| **C 侧 QEMU 网关与 L3 证据脚本** | ⚠️ **已实现骨架与验收工具，未在 QEMU 中编译或运行** |
+| **C 侧 QEMU 网关、L3/L4 证据脚本** | ✅ 已在双 QEMU 兼容栈编译、部署并运行；L4 通过 DSoftBus 传输完成 3 任务 × 6 组别的 mock 协商验收，详见 `evidence/qemu-runs/20260921-223749-l4/`。Agent 决策仍在宿主 Python，非 OpenHarmony 兼容栈验证（非真机） |
 | **QEMU 双节点运行环境** | ✅ QEMU 11.1.0 + 官方 SP4 镜像；双节点启动、互 ping、DSoftBus 3.1 服务启动 |
 | **QEMU L3 device trust** | ✅ 已通过——hichain P2P 群组加入双端 `result=0`，互认对端 UDID |
 | **QEMU L3 定向链路** | ✅ 已通过——`JoinLNN result=0`、双端 `SESSION_OPENED result=0`、`OHCOBID_L3_PROBE` 完整到达 |

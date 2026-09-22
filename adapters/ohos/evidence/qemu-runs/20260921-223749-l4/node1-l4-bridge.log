@@ -1,0 +1,281 @@
+cat /tmp/l4_bridge.log
+PEER ip=192.168.10.3 port=46279
+BRIDGE_BUILD_ID=c7ee091 listener=static buffer=static probes=CALLBACK_ENTER,CALLBACK_BODY
+[TRAN]CreateSessionServer: pkgName=ohcobid_bridge, sessionName=ohcobid_session
+[LNN]NodeStateCbCount is 10
+[LNN]BusCenterClientInit init OK!
+[DISC]Init success as client side
+[TRAN]init tcp direct channel success.
+[CONN]proxy auth byteSize[39992], messageSize[4096]
+[TRAN]trans udp channel manager init success.
+[TRAN]init trans client success
+[TRAN]ReCreateSessionServerToServer
+[TRAN]ReCreateSessionServerToServer ok
+[COMM]softbus server register service success!
+
+[COMM]softbus sdk frame init success.
+[TRAN]session name [ohcobid_session], pkg name [ohcobid_bridge]
+[TRAN]CreateSessionServer ok: ret=0
+SESSION_SERVER result=0
+[COMM]exist same pkg name
+[COMM]Add CheckPkgNameInfo failed.
+[COMM]SoftBusClientStub::OnReceived, code = 265
+[DISC]Sdk OnPublishSuccess, publishId = 123
+PUBLISH_OK id=123
+[DISC]PublishService send request ret = 0!
+PUBLISH_REQUEST result=0
+[COMM]exist same pkg name
+[COMM]Add CheckPkgNameInfo failed.
+[COMM]SoftBusClientStub::OnReceived, code = 262
+[DISC]Sdk OnDiscoverySuccess, subscribeId = 123
+DISCOVERY_OK id=123
+DISCOVERY_REQUEST result=0
+BRIDGE_RAW_MODE path=/dev/ttyS0 tcsetattr=0 errno=2
+BRIDGE_TERMIOS icanon=0 echo=0 isig=0 vmin=1 vtime=0
+BRIDGE_CHANNEL path=/dev/ttyS0 seconds=1800
+[COMM]SoftBusClientStub::OnReceived, code = 264
+[DISC]Sdk OnDeviceFound, capabilityBitmap = 192
+DEVICE_FOUND networkId=4E07408562BEDB8B60CE05C1DECFE3AD16B72230967DE01F640B7E4729B49FC deviceName=openEuler deviceTypeId=175 ip=192.168.10.3 port=46279
+[COMM]exist same pkg name
+[COMM]Add CheckPkgNameInfo failed.
+BRIDGE_JOIN_REQUEST ip=192.168.10.3 result=0
+[COMM]SoftBusClientStub::OnReceived, code = 267
+JOIN_DONE networkId=9955cefef7ced5f5be3c0bc1a52cc5a207c031f1f8920e2dbe349855b15e9798 result=0
+[TRAN]OpenSession: mySessionName=ohcobid_session, peerSessionName=ohcobid_session
+[TRAN]OpenSession ok: sessionId=1, channelId=0, channelType = 0
+BRIDGE_OPEN_SESSION id=1 peer=9955cefef7ced5f5be3c0bc1a52cc5a207c031f1f8920e2dbe349855b15e9798
+[COMM]SoftBusClientStub::OnReceived, code = 256
+[CONN]create pthread now.
+[CONN]StartBaseClient SUCCESS
+[TRAN]create sdk listener success.
+[CONN]AddTrigger fd:5 success, current fdcount:1, module:4, triggerType:0
+[TRAN]TransOnSessionOpened: sessionName=ohcobid_session, flag=2, isServer=0, type=1
+SESSION_OPENED id=1 result=0 outbound=1
+[TRAN]TransOnSessionOpened ok
+[CONN]ThreadPoolWorker Start
+[TRAN]SendBytes: sessionId=1
+BRIDGE_SEND message_id=7c2be3fe07b0 payload_len=191 result=0 session=1
+[TRAN]SendBytes: sessionId=1
+BRIDGE_SEND message_id=7c2be3fe07b0 payload_len=191 result=0 session=1
+[COMM]SoftBusClientStub::OnReceived, code = 256
+[CONN]AddTrigger fd:7 success, current fdcount:2, module:4, triggerType:0
+[TRAN]TransOnSessionOpened: sessionName=ohcobid_session, flag=2, isServer=1, type=1
+[TRAN]AcceptSessionAsServer
+[TRAN]AcceptSessionAsServer ok
+SESSION_OPENED id=2 result=0 outbound=1
+[TRAN]TransOnSessionOpened ok
+CALLBACK_ENTER id=2 len=191
+CALLBACK_BODY result=ok frame_bytes=231 raw_len=191 normalized_len=191 trim_nul=0
+TTY_FORWARD_ATTEMPT fd=4 bytes=231 result=0 errno=0
+[TRAN]head not enough, recv biz head next time.
+CALLBACK_ENTER id=2 len=188
+CALLBACK_BODY result=ok frame_bytes=228 raw_len=188 normalized_len=188 trim_nul=0
+TTY_FORWARD_ATTEMPT fd=4 bytes=228 result=0 errno=0
+[TRAN]head not enough, recv biz head next time.
+[TRAN]SendBytes: sessionId=1
+BRIDGE_SEND message_id=01089169b1e0 payload_len=232 result=0 session=1
+[TRAN]SendBytes: sessionId=1
+BRIDGE_SEND message_id=01089169b1e0 payload_len=232 result=0 session=1
+CALLBACK_ENTER id=2 len=240
+CALLBACK_BODY result=ok frame_bytes=280 raw_len=240 normalized_len=240 trim_nul=0
+TTY_FORWARD_ATTEMPT fd=4 bytes=280 result=0 errno=0
+[TRAN]head not enough, recv biz head next time.
+CALLBACK_ENTER id=2 len=240
+CALLBACK_BODY result=ok frame_bytes=280 raw_len=240 normalized_len=240 trim_nul=0
+TTY_FORWARD_ATTEMPT fd=4 bytes=280 result=0 errno=0
+[TRAN]head not enough, recv biz head next time.
+[TRAN]SendBytes: sessionId=1
+BRIDGE_SEND message_id=22d41853e5cc payload_len=181 result=0 session=1
+[TRAN]SendBytes: sessionId=1
+BRIDGE_SEND message_id=22d41853e5cc payload_len=181 result=0 session=1
+[TRAN]SendBytes: sessionId=1
+BRIDGE_SEND message_id=0c3e3f051058 payload_len=232 result=0 session=1
+[TRAN]SendBytes: sessionId=1
+BRIDGE_SEND message_id=0c3e3f051058 payload_len=232 result=0 session=1
+CALLBACK_ENTER id=2 len=240
+CALLBACK_BODY result=ok frame_bytes=280 raw_len=240 normalized_len=240 trim_nul=0
+TTY_FORWARD_ATTEMPT fd=4 bytes=280 result=0 errno=0
+[TRAN]head not enough, recv biz head next time.
+CALLBACK_ENTER id=2 len=240
+CALLBACK_BODY result=ok frame_bytes=280 raw_len=240 normalized_len=240 trim_nul=0
+TTY_FORWARD_ATTEMPT fd=4 bytes=280 result=0 errno=0
+[TRAN]head not enough, recv biz head next time.
+[TRAN]SendBytes: sessionId=1
+BRIDGE_SEND message_id=46b1196e0038 payload_len=232 result=0 session=1
+[TRAN]SendBytes: sessionId=1
+BRIDGE_SEND message_id=46b1196e0038 payload_len=232 result=0 session=1
+CALLBACK_ENTER id=2 len=241
+CALLBACK_BODY result=ok frame_bytes=281 raw_len=241 normalized_len=241 trim_nul=0
+TTY_FORWARD_ATTEMPT fd=4 bytes=281 result=0 errno=0
+[TRAN]head not enough, recv biz head next time.
+CALLBACK_ENTER id=2 len=240
+CALLBACK_BODY result=ok frame_bytes=280 raw_len=240 normalized_len=240 trim_nul=0
+[TRAN]SendBytes: sessionId=1
+BRIDGE_SEND message_id=2ae15650fca1 payload_len=181 result=0 session=1
+TTY_FORWARD_ATTEMPT fd=4 bytes=280 result=0 errno=0
+[TRAN]head not enough, recv biz head next time.
+[TRAN]SendBytes: sessionId=1
+BRIDGE_SEND message_id=2ae15650fca1 payload_len=181 result=0 session=1
+[TRAN]SendBytes: sessionId=1
+BRIDGE_SEND message_id=867bef508939 payload_len=191 result=0 session=1
+[TRAN]SendBytes: sessionId=1
+BRIDGE_SEND message_id=867bef508939 payload_len=191 result=0 session=1
+CALLBACK_ENTER id=2 len=191
+CALLBACK_BODY result=ok frame_bytes=231 raw_len=191 normalized_len=191 trim_nul=0
+TTY_FORWARD_ATTEMPT fd=4 bytes=231 result=0 errno=0
+[TRAN]head not enough, recv biz head next time.
+CALLBACK_ENTER id=2 len=190
+CALLBACK_BODY result=ok frame_bytes=230 raw_len=190 normalized_len=190 trim_nul=0
+TTY_FORWARD_ATTEMPT fd=4 bytes=230 result=0 errno=0
+[TRAN]head not enough, recv biz head next time.
+[TRAN]SendBytes: sessionId=1
+BRIDGE_SEND message_id=885309c89d92 payload_len=242 result=0 session=1
+[TRAN]SendBytes: sessionId=1
+BRIDGE_SEND message_id=885309c89d92 payload_len=242 result=0 session=1
+CALLBACK_ENTER id=2 len=242
+CALLBACK_BODY result=ok frame_bytes=282 raw_len=242 normalized_len=242 trim_nul=0
+TTY_FORWARD_ATTEMPT fd=4 bytes=282 result=0 errno=0
+[TRAN]head not enough, recv biz head next time.
+CALLBACK_ENTER id=2 len=242
+CALLBACK_BODY result=ok frame_bytes=282 raw_len=242 normalized_len=242 trim_nul=0
+TTY_FORWARD_ATTEMPT fd=4 bytes=282 result=0 errno=0
+[TRAN]SendBytes: sessionId=1
+BRIDGE_SEND message_id=e57ca40f835d payload_len=181 result=0 session=1
+[TRAN]head not enough, recv biz head next time.
+[TRAN]SendBytes: sessionId=1
+BRIDGE_SEND message_id=e57ca40f835d payload_len=181 result=0 session=1
+CALLBACK_ENTER id=2 len=299
+CALLBACK_BODY result=ok frame_bytes=339 raw_len=299 normalized_len=299 trim_nul=0
+TTY_FORWARD_ATTEMPT fd=4 bytes=339 result=0 errno=0
+[TRAN]head not enough, recv biz head next time.
+[TRAN]SendBytes: sessionId=1
+BRIDGE_SEND message_id=414c82d758d7 payload_len=188 result=0 session=1
+CALLBACK_ENTER id=2 len=301
+CALLBACK_BODY result=ok frame_bytes=341 raw_len=301 normalized_len=301 trim_nul=0
+TTY_FORWARD_ATTEMPT fd=4 bytes=341 result=0 errno=0
+[TRAN]SendBytes: sessionId=1
+BRIDGE_SEND message_id=0bc99e074d8c payload_len=189 result=0 session=1
+[TRAN]head not enough, recv biz head next time.
+[TRAN]SendBytes: sessionId=1
+BRIDGE_SEND message_id=a2eb49678c71 payload_len=242 result=0 session=1
+[TRAN]SendBytes: sessionId=1
+BRIDGE_SEND message_id=a2eb49678c71 payload_len=242 result=0 session=1
+CALLBACK_ENTER id=2 len=242
+CALLBACK_BODY result=ok frame_bytes=282 raw_len=242 normalized_len=242 trim_nul=0
+TTY_FORWARD_ATTEMPT fd=4 bytes=282 result=0 errno=0
+[TRAN]head not enough, recv biz head next time.
+CALLBACK_ENTER id=2 len=242
+CALLBACK_BODY result=ok frame_bytes=282 raw_len=242 normalized_len=242 trim_nul=0
+TTY_FORWARD_ATTEMPT fd=4 bytes=282 result=0 errno=0
+[TRAN]head not enough, recv biz head next time.
+[TRAN]SendBytes: sessionId=1
+BRIDGE_SEND message_id=934270003725 payload_len=242 result=0 session=1
+[TRAN]SendBytes: sessionId=1
+BRIDGE_SEND message_id=934270003725 payload_len=242 result=0 session=1
+CALLBACK_ENTER id=2 len=242
+CALLBACK_BODY result=ok frame_bytes=282 raw_len=242 normalized_len=242 trim_nul=0
+TTY_FORWARD_ATTEMPT fd=4 bytes=282 result=0 errno=0
+[TRAN]head not enough, recv biz head next time.
+CALLBACK_ENTER id=2 len=241
+CALLBACK_BODY result=ok frame_bytes=281 raw_len=241 normalized_len=241 trim_nul=0
+TTY_FORWARD_ATTEMPT fd=4 bytes=281 result=0 errno=0
+[TRAN]SendBytes: sessionId=1
+BRIDGE_SEND message_id=ffd39326de18 payload_len=181 result=0 session=1
+[TRAN]head not enough, recv biz head next time.
+[TRAN]SendBytes: sessionId=1
+BRIDGE_SEND message_id=ffd39326de18 payload_len=181 result=0 session=1
+CALLBACK_ENTER id=2 len=300
+CALLBACK_BODY result=ok frame_bytes=340 raw_len=300 normalized_len=300 trim_nul=0
+[TRAN]SendBytes: sessionId=1
+BRIDGE_SEND message_id=9e2f3d259e9b payload_len=189 result=0 session=1
+TTY_FORWARD_ATTEMPT fd=4 bytes=340 result=0 errno=0
+[TRAN]head not enough, recv biz head next time.
+CALLBACK_ENTER id=2 len=301
+CALLBACK_BODY result=ok frame_bytes=341 raw_len=301 normalized_len=301 trim_nul=0
+TTY_FORWARD_ATTEMPT fd=4 bytes=341 result=0 errno=0
+[TRAN]head not enough, recv biz head next time.
+[TRAN]SendBytes: sessionId=1
+BRIDGE_SEND message_id=d8fc52a76e4f payload_len=189 result=0 session=1
+[TRAN]SendBytes: sessionId=1
+BRIDGE_SEND message_id=23262fcef8af payload_len=191 result=0 session=1
+[TRAN]SendBytes: sessionId=1
+BRIDGE_SEND message_id=23262fcef8af payload_len=191 result=0 session=1
+CALLBACK_ENTER id=2 len=190
+CALLBACK_BODY result=ok frame_bytes=230 raw_len=190 normalized_len=190 trim_nul=0
+TTY_FORWARD_ATTEMPT fd=4 bytes=230 result=0 errno=0
+[TRAN]head not enough, recv biz head next time.
+CALLBACK_ENTER id=2 len=191
+CALLBACK_BODY result=ok frame_bytes=231 raw_len=191 normalized_len=191 trim_nul=0
+TTY_FORWARD_ATTEMPT fd=4 bytes=231 result=0 errno=0
+[TRAN]head not enough, recv biz head next time.
+[TRAN]SendBytes: sessionId=1
+BRIDGE_SEND message_id=88e457fd73ae payload_len=237 result=0 session=1
+[TRAN]SendBytes: sessionId=1
+BRIDGE_SEND message_id=88e457fd73ae payload_len=237 result=0 session=1
+CALLBACK_ENTER id=2 len=241
+CALLBACK_BODY result=ok frame_bytes=281 raw_len=241 normalized_len=241 trim_nul=0
+TTY_FORWARD_ATTEMPT fd=4 bytes=281 result=0 errno=0
+[TRAN]head not enough, recv biz head next time.
+CALLBACK_ENTER id=2 len=241
+CALLBACK_BODY result=ok frame_bytes=281 raw_len=241 normalized_len=241 trim_nul=0
+TTY_FORWARD_ATTEMPT fd=4 bytes=281 result=0 errno=0
+[TRAN]SendBytes: sessionId=1
+BRIDGE_SEND message_id=429277d58407 payload_len=180 result=0 session=1
+[TRAN]head not enough, recv biz head next time.
+[TRAN]SendBytes: sessionId=1
+BRIDGE_SEND message_id=429277d58407 payload_len=180 result=0 session=1
+CALLBACK_ENTER id=2 len=300
+CALLBACK_BODY result=ok frame_bytes=340 raw_len=300 normalized_len=300 trim_nul=0
+[TRAN]SendBytes: sessionId=1
+BRIDGE_SEND message_id=e22b727283ae payload_len=189 result=0 session=1
+TTY_FORWARD_ATTEMPT fd=4 bytes=340 result=0 errno=0
+[TRAN]head not enough, recv biz head next time.
+CALLBACK_ENTER id=2 len=301
+CALLBACK_BODY result=ok frame_bytes=341 raw_len=301 normalized_len=301 trim_nul=0
+TTY_FORWARD_ATTEMPT fd=4 bytes=341 result=0 errno=0
+[TRAN]head not enough, recv biz head next time.
+[TRAN]SendBytes: sessionId=1
+BRIDGE_SEND message_id=530e476f927a payload_len=189 result=0 session=1
+[TRAN]SendBytes: sessionId=1
+BRIDGE_SEND message_id=c89f7c027603 payload_len=237 result=0 session=1
+[TRAN]SendBytes: sessionId=1
+BRIDGE_SEND message_id=c89f7c027603 payload_len=237 result=0 session=1
+CALLBACK_ENTER id=2 len=241
+CALLBACK_BODY result=ok frame_bytes=281 raw_len=241 normalized_len=241 trim_nul=0
+TTY_FORWARD_ATTEMPT fd=4 bytes=281 result=0 errno=0
+[TRAN]head not enough, recv biz head next time.
+CALLBACK_ENTER id=2 len=242
+CALLBACK_BODY result=ok frame_bytes=282 raw_len=242 normalized_len=242 trim_nul=0
+TTY_FORWARD_ATTEMPT fd=4 bytes=282 result=0 errno=0
+[TRAN]head not enough, recv biz head next time.
+[TRAN]SendBytes: sessionId=1
+BRIDGE_SEND message_id=876d3770a85e payload_len=237 result=0 session=1
+[TRAN]SendBytes: sessionId=1
+BRIDGE_SEND message_id=876d3770a85e payload_len=237 result=0 session=1
+CALLBACK_ENTER id=2 len=241
+CALLBACK_BODY result=ok frame_bytes=281 raw_len=241 normalized_len=241 trim_nul=0
+TTY_FORWARD_ATTEMPT fd=4 bytes=281 result=0 errno=0
+[TRAN]head not enough, recv biz head next time.
+CALLBACK_ENTER id=2 len=242
+CALLBACK_BODY result=ok frame_bytes=282 raw_len=242 normalized_len=242 trim_nul=0
+TTY_FORWARD_ATTEMPT fd=4 bytes=282 result=0 errno=0
+[TRAN]head not enough, recv biz head next time.
+[TRAN]SendBytes: sessionId=1
+BRIDGE_SEND message_id=1da2d36bef0f payload_len=181 result=0 session=1
+[TRAN]SendBytes: sessionId=1
+BRIDGE_SEND message_id=1da2d36bef0f payload_len=181 result=0 session=1
+CALLBACK_ENTER id=2 len=301
+CALLBACK_BODY result=ok frame_bytes=341 raw_len=301 normalized_len=301 trim_nul=0
+[TRAN]SendBytes: sessionId=1
+BRIDGE_SEND message_id=9a2cd6d3f951 payload_len=189 result=0 session=1
+TTY_FORWARD_ATTEMPT fd=4 bytes=341 result=0 errno=0
+[TRAN]head not enough, recv biz head next time.
+CALLBACK_ENTER id=2 len=301
+CALLBACK_BODY result=ok frame_bytes=341 raw_len=301 normalized_len=301 trim_nul=0
+TTY_FORWARD_ATTEMPT fd=4 bytes=341 result=0 errno=0
+[TRAN]head not enough, recv biz head next time.
+[TRAN]SendBytes: sessionId=1
+BRIDGE_SEND message_id=4960e6482d72 payload_len=189 result=0 session=1
+[32mqemu-aarch64 ~[m # [Kprintf 'OHCOBID_%s\n' CMD_DONE
+OHCOBID_CMD_DONE
+[32mqemu-aarch64 ~[m # [K

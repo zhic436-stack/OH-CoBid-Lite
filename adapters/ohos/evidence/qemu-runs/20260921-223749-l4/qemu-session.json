@@ -1,0 +1,18 @@
+{
+    "started_at":  "2026-09-21T22:37:55.2886857+08:00",
+    "kernel":  "D:\\oee-img\\zImage",
+    "rootfs":  "D:\\oee-img\\openeuler-image-qemu-aarch64-20240807202916.rootfs.cpio.gz",
+    "rootfs_sha256":  "194690ee4df41e72d436fcaefaf7cdaddc513da037cb48ff0ff3e8e03ecc5fae",
+    "node1":  {
+                  "pid":  50976,
+                  "serial_port":  12346,
+                  "serial_log":  "D:\\OH-CoBid-Lite\\adapters\\ohos\\evidence\\qemu-runs\\20260921-223750\\node1.serial.log",
+                  "stderr_log":  "D:\\OH-CoBid-Lite\\adapters\\ohos\\evidence\\qemu-runs\\20260921-223750\\node1.stderr.log"
+              },
+    "node2":  {
+                  "pid":  35596,
+                  "serial_port":  12347,
+                  "serial_log":  "D:\\OH-CoBid-Lite\\adapters\\ohos\\evidence\\qemu-runs\\20260921-223750\\node2.serial.log",
+                  "stderr_log":  "D:\\OH-CoBid-Lite\\adapters\\ohos\\evidence\\qemu-runs\\20260921-223750\\node2.stderr.log"
+              }
+}

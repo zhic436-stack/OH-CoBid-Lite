@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "scope": "L4 compatibility-stack topology. Python Agents run on the host; qemu_node_1 and qemu_node_2 are DSoftBus bridge endpoints.",
+  "agents": {
+    "agent_A": {
+      "host": "127.0.0.1",
+      "port": 19527,
+      "device_node": "qemu_node_1"
+    },
+    "agent_B": {
+      "host": "127.0.0.1",
+      "port": 19528,
+      "device_node": "qemu_node_2"
+    },
+    "agent_C": {
+      "host": "127.0.0.1",
+      "port": 19528,
+      "device_node": "qemu_node_2"
+    }
+  }
+}

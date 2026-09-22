@@ -14,7 +14,9 @@ from ohcobid.experiments.cross_device import (
     evaluate_criteria,
 )
 from ohcobid.experiments.transports import (
+    TransportConfigError,
     TransportModeUnavailable,
+    load_transport_config,
     make_transports,
 )
 
@@ -95,3 +97,23 @@ def test_dsoftbus_without_device_config_raises_instead_of_silently_falling_back(
     )
     with pytest.raises(TransportModeUnavailable):
         make_transports([_FakeAgent("agent_A")], seed=0, mode="dsoftbus")
+
+
+def test_transport_config_requires_every_agent_and_valid_ports() -> None:
+    agents = [_FakeAgent("agent_A"), _FakeAgent("agent_B")]
+    with pytest.raises(TransportConfigError, match="Agent"):
+        load_transport_config(
+            {"schema_version": 1, "agents": {"agent_A": {"host": "127.0.0.1", "port": 19527}}},
+            agents,
+        )
+    with pytest.raises(TransportConfigError, match="port"):
+        load_transport_config(
+            {
+                "schema_version": 1,
+                "agents": {
+                    "agent_A": {"host": "127.0.0.1", "port": 0},
+                    "agent_B": {"host": "127.0.0.1", "port": 19528},
+                },
+            },
+            agents,
+        )

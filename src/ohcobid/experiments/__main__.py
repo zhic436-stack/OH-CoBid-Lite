@@ -108,6 +108,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--model", default=None, help="覆盖模型名（默认取 .env 配置）")
     parser.add_argument("--env-file", default=".env", help="凭据文件路径")
     parser.add_argument(
+        "--transport-config",
+        default=None,
+        help="L4 每 Agent 网关 JSON；dsoftbus 下优先于 OHCOBID_DSOFTBUS_HOST/PORT。",
+    )
+    parser.add_argument(
         "--limit",
         type=int,
         default=0,
@@ -229,6 +234,7 @@ def main(argv: list[str] | None = None) -> int:
             epochs=args.warmup_epochs,
             transport_mode=args.transport,
             env_file=args.env_file,
+            transport_config=args.transport_config,
         )
         print(
             f"校准档案（热身 {args.warmup_epochs} 轮 × {len(train_tasks)} 个训练任务）："
@@ -246,6 +252,7 @@ def main(argv: list[str] | None = None) -> int:
         reset_profiles=False,  # 主实验冻结校准档案
         transport_mode=args.transport,
         env_file=args.env_file,
+        transport_config=args.transport_config,
     )
 
     print(f"实验 {report.name}：{report.runs} 次运行，{len(report.methods)} 个方法")
