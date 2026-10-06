@@ -242,7 +242,7 @@ struct Index {
           }.margin({ top: 12 })
           this.card('服务端访问记录（取证）', this.accessText)
           if (this.costRows.length > 0) {
-            this.bars('方法对比（随包快照 · phase2A baseline）：调用次数 / 平均 tokens', this.costRows)
+            this.bars('方法对比（随包快照 · phase2A 管线复现轮，非效果对照）：调用次数 / 平均 tokens', this.costRows)
           }
           if (this.taskLine.length > 0) { this.card('任务清单', this.taskLine) }
           Text('口径：UA/访问记录只能证明该终端访问过控制台，不能作为 Agent 在该设备上运行的证据。')
