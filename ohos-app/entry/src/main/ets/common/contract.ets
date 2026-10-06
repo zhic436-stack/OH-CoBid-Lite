@@ -42,7 +42,7 @@ export function barRows(costText: string): string[][] {
   Object.keys(methods).forEach((k: string) => {
     const m = methods[k] as Record<string, Object>;
     const calls = Number(m.mean_llm_calls ?? m.calls ?? 0);
-    const toks = Number(m.mean_tokens ?? m.tokens ?? 0);
+    const toks = Number(m.mean_total_tokens ?? m.mean_tokens ?? m.tokens ?? 0);
     rows.push([k, calls.toFixed(2), toks.toFixed(1)]);
   });
   return rows;

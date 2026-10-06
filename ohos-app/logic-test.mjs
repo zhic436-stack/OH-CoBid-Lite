@@ -49,6 +49,9 @@ const rows = mod.barRows(fs.readFileSync(path.join(raw, 'cost-snapshot.json'), '
 chk('方法对比行非空', rows.length > 0, rows.length);
 chk('每行三列', rows.every((r) => r.length === 3), JSON.stringify(rows[0] ?? []));
 chk('tokens 列可转数字', rows.every((r) => !Number.isNaN(Number(r[2]))), JSON.stringify(rows.map((r) => r[2])));
+chk('tokens 与调用次数都有正值（字段名对齐）',
+  rows.some((r) => Number(r[2]) > 0) && rows.some((r) => Number(r[1]) > 0),
+  JSON.stringify(rows.slice(0, 3)));
 
 const tl = mod.taskLine(fs.readFileSync(path.join(raw, 'tasks-snapshot.json'), 'utf8'));
 chk('任务清单行含任务数', /\d+ 个任务/.test(tl), tl);
