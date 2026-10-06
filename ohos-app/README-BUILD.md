@@ -1,4 +1,4 @@
-# ohos-app：HarmonyOS 交互终端（原生 ArkTS 工程）
+﻿# ohos-app：HarmonyOS 交互终端（原生 ArkTS 工程）
 
 ## 这是什么
 
@@ -72,3 +72,9 @@ hdc install entry/build/default/outputs/default/entry-default-signed.hap
 
 平板浏览器打开 `http://<主机IP>:8001` 即可看到同一份控制台数据——但**这不是本工程的目标**，
 本工程的目标是让它在鸿蒙设备上作为原生应用运行。见 [`../docs/TABLET-RUNBOOK.md`](../docs/TABLET-RUNBOOK.md)。
+
+## 关于 hvigorw（包装脚本）
+
+本工程**未提交** `hvigorw` / `hvigorw.bat` / `hvigor/hvigor-wrapper.js` —— 这三个是 DevEco 按本机 SDK 版本生成的包装脚本，版本相关，不适合跨机提交。
+首次用 DevEco Studio 打开 `ohos-app/` 时，它会自动 Sync 并生成；若提示缺失，点一次 Sync 或从任一新建工程复制即可。
+构建命令按 `hvigorw assembleHap ...` 执行（见上文）。
