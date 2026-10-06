@@ -22,3 +22,16 @@
 | 「Critic 与 Planner 必须不同模型家族」「同轮互不可见」 | 代码：`engine/team_builder.py` | **设计意图**：实验指标里**没有** family 维度，尚未被数据验证 |
 | 「VDR 把『没人反对』和『已经解决』分开」 | 代码 + 状态机 | 设计意图；实验只观测到个位数异议 |
 | native OpenHarmony 端到端执行 | 无 | **未做**，任何材料不得暗示已完成 |
+
+## 附：产物可复算性（2026-10-07 实测，见 `docs/DATA-COVERAGE-AUDIT.md` 与 `results/ablation-2x2-seed0/`）
+
+| 事实 | 证据 | 对外怎么用 |
+|---|---|---|
+| **成本侧（调用数 / tokens）可从仓库 per-task 复算，且与 `summary.json` 完全一致**：`G0` 1 次 / **127.0**，`G1` 3 次 / **536.27**，`G2` 6 次 / **1410.13** | `python tools/ablation_2x2.py --analyze-existing` → `results/ablation-2x2-seed0/analysis.json` | ✅ 可以直接主张"同成功率下调用数与 tokens 的差异" |
+| **per-task 产物里没有"成功/正确"字段**（探测 `passed / correct / is_correct / success / task_success / score` 六键，全为 None） | 同上 | ⚠️ 引用 0.9333 / 1.000 时必须注明"判定与聚合环节不在本仓库" |
+| **per-task 无 `family` 字段**（312/312 行缺失） | 同上 | ⚠️ 异构家族在补跑前只能写"设计意图" |
+| **2×2 消融缺格**：`exploration` 维度在 per-task 层完全不存在（仅顶层 `mock_expl_*.json`）；`cross_check` 只有 seed 0 两格 | 同上 + `docs/DATA-COVERAGE-AUDIT.md` | ⚠️ 不得写"2×2 交互效应已验证" |
+| 仓库内 per-task 仅覆盖 **seed 0**；900 次（5 seed）的 per-task **不在仓库** | 同上 | ⚠️ 主结果表按 `作品简介.md` 原文引用并注明这一点 |
+
+**补跑方案（把后三项一次补齐）**：`2 × 2 × 30 × seed0 = 120 次`，分析器与预登记已就位
+（`tools/ablation_2x2.py`，产物落 `results/ablation-2x2-seed0/`）。

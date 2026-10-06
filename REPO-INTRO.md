@@ -14,6 +14,10 @@ OH-CoBid-Lite 是一个多 Agent 自主协商与执行系统。它不追求「�
 
 工程上还有几处刻意的取舍：token 计量分 fact / computed / estimated 三级，供应商不返回的指标写 unknown 而不填 0；预算策略即使写成 enforce 也会被降级为影子模式并留痕；可恢复 run 带 workflow_fingerprint 保护，代码变了就拒绝静默恢复。仓库同时收录协商内核的全部实现与运行证据（engine/），以及收敛后的提交包。
 
+## 产物可复算性（一句话）
+
+成本侧（调用数 / tokens）可从仓库 per-task 产物复算且与汇总一致；成功率与 family 维度的判定环节不在仓库，2×2 消融尚缺格 —— 详见 `docs/DATA-COVERAGE-AUDIT.md` 与 `docs/CLAIM-EVIDENCE-MATRIX.md`。
+
 ## 关键词
 
 `多 Agent` `自主协商` `异议驱动` `VDR` `异构模型家族` `证据门控` `Plan Lock` `Review Gate` `只读闭包审计` `token 计量纪律` `OpenHarmony` `DSoftBus` `QEMU` `openEuler Embedded` `L3` `L4` `可恢复 run` `Python`
