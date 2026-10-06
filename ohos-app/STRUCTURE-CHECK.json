@@ -219,6 +219,136 @@
       "name": "Index.ets 声明组件",
       "ok": true,
       "detail": ""
+    },
+    {
+      "name": "ArkTS 文件数 >= 3",
+      "ok": true,
+      "detail": "4"
+    },
+    {
+      "name": "括号配平 {}: entry/src/main/ets/entryability/EntryAbility.ets",
+      "ok": true,
+      "detail": "5/5"
+    },
+    {
+      "name": "括号配平 (): entry/src/main/ets/entryability/EntryAbility.ets",
+      "ok": true,
+      "detail": "6/6"
+    },
+    {
+      "name": "括号配平 []: entry/src/main/ets/entryability/EntryAbility.ets",
+      "ok": true,
+      "detail": "0/0"
+    },
+    {
+      "name": "import 只用 @ohos.* 或相对路径: entry/src/main/ets/entryability/EntryAbility.ets",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "括号配平 {}: entry/src/main/ets/pages/Index.ets",
+      "ok": true,
+      "detail": "99/99"
+    },
+    {
+      "name": "括号配平 (): entry/src/main/ets/pages/Index.ets",
+      "ok": true,
+      "detail": "224/224"
+    },
+    {
+      "name": "括号配平 []: entry/src/main/ets/pages/Index.ets",
+      "ok": true,
+      "detail": "27/27"
+    },
+    {
+      "name": "import 只用 @ohos.* 或相对路径: entry/src/main/ets/pages/Index.ets",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "括号配平 {}: entry/src/ohosTest/ets/test/Ability.test.ets",
+      "ok": true,
+      "detail": "12/12"
+    },
+    {
+      "name": "括号配平 (): entry/src/ohosTest/ets/test/Ability.test.ets",
+      "ok": true,
+      "detail": "30/30"
+    },
+    {
+      "name": "括号配平 []: entry/src/ohosTest/ets/test/Ability.test.ets",
+      "ok": true,
+      "detail": "1/1"
+    },
+    {
+      "name": "import 只用 @ohos.* 或相对路径: entry/src/ohosTest/ets/test/Ability.test.ets",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "括号配平 {}: entry/src/ohosTest/ets/test/List.test.ets",
+      "ok": true,
+      "detail": "1/1"
+    },
+    {
+      "name": "括号配平 (): entry/src/ohosTest/ets/test/List.test.ets",
+      "ok": true,
+      "detail": "2/2"
+    },
+    {
+      "name": "括号配平 []: entry/src/ohosTest/ets/test/List.test.ets",
+      "ok": true,
+      "detail": "0/0"
+    },
+    {
+      "name": "import 只用 @ohos.* 或相对路径: entry/src/ohosTest/ets/test/List.test.ets",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Index.ets 无 Web 组件",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Index.ets 含 @Entry",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Index.ets 含 @Component",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Index.ets 定义/使用 card(",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Index.ets 定义/使用 bars(",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Index.ets 定义/使用 loadOffline(",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Index.ets 定义/使用 loadOfflineData(",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Index.ets 定义/使用 refresh(",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Index.ets 定义/使用 runOnce(",
+      "ok": true,
+      "detail": ""
     }
   ],
   "ok": true

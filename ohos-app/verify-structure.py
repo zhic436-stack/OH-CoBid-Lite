@@ -79,6 +79,34 @@ def main():
     chk("Index.ets 用原生 http（未用 Web 组件）", ("@ohos.net.http" in idx) and ("Web(" not in idx))
     chk("Index.ets 声明组件", "@Entry" in idx and "@Component" in idx)
 
+
+
+    # ---- ArkTS 静态检查（没有编译器时，至少把"能不能编译"的前置条件查一遍）----
+    ets_dir = os.path.join(APP, "entry", "src", "main", "ets")
+    ets_files = []
+    for base, _d, names in os.walk(ets_dir):
+        ets_files += [os.path.join(base, n) for n in names if n.endswith(".ets")]
+    ets_dir2 = os.path.join(APP, "entry", "src", "ohosTest", "ets")
+    for base, _d, names in os.walk(ets_dir2):
+        ets_files += [os.path.join(base, n) for n in names if n.endswith(".ets")]
+
+    chk("ArkTS 文件数 >= 3", len(ets_files) >= 3, str(len(ets_files)))
+    for f in ets_files:
+        rel = os.path.relpath(f, APP).replace(os.sep, "/")
+        src = io.open(f, encoding="utf-8").read()
+        for pair in (("{}", "{", "}"), ("()", "(", ")"), ("[]", "[", "]")):
+            chk("括号配平 %s: %s" % (pair[0], rel), src.count(pair[1]) == src.count(pair[2]),
+                "%d/%d" % (src.count(pair[1]), src.count(pair[2])))
+        imports = re.findall(r"import\s+\w+\s+from\s+'([^']+)'", src)
+        bad = [i for i in imports if not (i.startswith("@ohos.") or i.startswith("./") or i.startswith("../"))]
+        chk("import 只用 @ohos.* 或相对路径: %s" % rel, not bad, str(bad))
+    idx = io.open(os.path.join(ets_dir, "pages", "Index.ets"), encoding="utf-8").read()
+    chk("Index.ets 无 Web 组件", "Web(" not in idx)
+    for deco in ("@Entry", "@Component"):
+        chk("Index.ets 含 %s" % deco, deco in idx)
+    for b in ("card(", "bars(", "loadOffline(", "loadOfflineData(", "refresh(", "runOnce("):
+        chk("Index.ets 定义/使用 %s" % b, b in idx)
+
     dst = os.path.join(APP, "STRUCTURE-CHECK.json")
     io.open(dst, "w", encoding="utf-8", newline="\n").write(json.dumps(out, ensure_ascii=False, indent=2) + "\n")
     print("checks=%d failed=%d -> %s" % (len(out["checks"]), sum(1 for c in out["checks"] if not c["ok"]), dst))

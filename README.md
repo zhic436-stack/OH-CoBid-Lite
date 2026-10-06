@@ -31,7 +31,7 @@
 | **1 对 6** | 同样的成功率，G3 一个任务调一次模型，一轮 Debate 调六次 | 同上主结果表 |
 | **170.0 对 1413.4** | 平均 tokens，G3 约为 G2 Debate 的 **1/8** | 同上主结果表 |
 | **0.9333 → 1.0000** | 冷启动死锁修复前后：修复前 30 任务 × 2 种子的 60 次任务全被同一个 Agent 抢走，修完参与分布正常 | 同上 |
-| **HarmonyOS 终端** | **原生 ArkTS 应用**（ArkUI + `@ohos.net.http`，无 WebView）：连接主机只读控制台、查看 Transport / Agent 拓扑 / Consensus·Lock、一键拉**服务端访问留证**、**离线演示**（随包真实快照）、**发起一次协商**（需主机 `--allow-run`，二次确认，主机侧留审计）。工程完整性 **41 项** + 契约测试 **15 项** 全绿 |
+| **HarmonyOS 终端** | **原生 ArkTS 应用**（ArkUI + `@ohos.net.http`，无 WebView）：连接主机只读控制台、查看 Transport / Agent 拓扑 / Consensus·Lock、一键拉**服务端访问留证**、**离线演示**（随包真实快照）、**发起一次协商**（需主机 `--allow-run`，二次确认，主机侧留审计）。工程完整性 **70 项** + 契约测试 **15 项** 全绿 |
 | **verified** | QEMU 上 L3 双端：hichain 信任 + CoAP 发现 + 双向 17 字节定向载荷；L4 最小 G3 `criteria_passed = true`（决策为 mock） | [`adapters/ohos/evidence/qemu-runs/`](adapters/ohos/evidence/qemu-runs)、[`results/l4-dsoftbus-formal-20261006.json`](results/l4-dsoftbus-formal-20261006.json) |
 
 主结果表（仓库内文档原文，不是转述）：
@@ -298,7 +298,7 @@ $env:PYTHONPATH = "src"
 ### 快速验证（不需要平板，现在就能跑）
 
 ```bash
-python ohos-app/verify-structure.py   # 工程完整性 39 项
+python ohos-app/verify-structure.py   # 工程完整性 70 项
 python ohos-app/contract-test.py      # App 与主机接口契约 15 项
 ```
 
