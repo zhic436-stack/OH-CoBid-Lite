@@ -290,6 +290,14 @@ Windows PowerShell 下若直接跑脚本，先设一次路径：
 $env:PYTHONPATH = "src"
 ```
 
+## 在 HarmonyOS 平板上运行（零签名）
+
+主机侧：`python tools/dashboard_v2_server.py --host 0.0.0.0 --port 8001`
+平板侧：浏览器打开 `http://<主机局域网IP>:8001`
+
+平板上的这一步是**交互与展示**；协商与实验都运行在主机侧。完整步骤、防火墙与留证方式见
+[`docs/TABLET-RUNBOOK.md`](docs/TABLET-RUNBOOK.md)；要装成 App（出 HAP）见 [`ohos-app/README-BUILD.md`](ohos-app/README-BUILD.md)。
+
 ## 快速开始
 
 ```bash

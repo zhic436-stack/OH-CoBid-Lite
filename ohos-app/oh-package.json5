@@ -1,0 +1,8 @@
+{
+  "modelVersion": "5.0.0",
+  "description": "OH-CoBid-Lite 交互终端（HarmonyOS 侧）",
+  "dependencies": {},
+  "devDependencies": {
+    "@ohos/hypium": "1.0.19"
+  }
+}
