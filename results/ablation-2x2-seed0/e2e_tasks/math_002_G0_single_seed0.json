@@ -1,0 +1,63 @@
+{
+  "task_id": "math_002",
+  "method": "G0_single",
+  "seed": 0,
+  "input": {
+    "task_id": "math_002",
+    "category": "math",
+    "prompt": "计算 39 - 57 的结果。只需输出数字。"
+  },
+  "expected": -18,
+  "result": {
+    "method": "G0_single",
+    "task_id": "math_002",
+    "answer_text": "-18",
+    "selected_agent": "agent_A",
+    "decision": null,
+    "statuses": {},
+    "trace": [
+      "agent_A（设备 device_agent_A）独立作答",
+      "LLM 调用耗时 4829.9 ms"
+    ],
+    "error": null
+  },
+  "messages": [
+    "agent_A（设备 device_agent_A）独立作答",
+    "LLM 调用耗时 4829.9 ms"
+  ],
+  "metrics": {
+    "method": "G0_single",
+    "task_id": "math_002",
+    "category": "math",
+    "seed": 0,
+    "correct": true,
+    "error_kind": null,
+    "quality_reason": null,
+    "error_detected": null,
+    "messages_sent": 0,
+    "messages_received": 0,
+    "bytes_sent": 0,
+    "bytes_received": 0,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": null,
+    "llm_calls": 1,
+    "input_tokens": 70,
+    "output_tokens": 2,
+    "duration_ms": 4829.949300037697,
+    "selected_agent": "agent_A",
+    "decision": null,
+    "objection_count": 0,
+    "total_tokens": 72,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "fa1be65",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

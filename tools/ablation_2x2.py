@@ -17,7 +17,7 @@ import re
 import sys
 
 OH = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(OH, "results", "ablation-2x2-seed0")
+OUT = os.path.join(OH, "results", "ablation-2x2-seed0-analysis")  # 与分析目标目录分离：harness 独占 -seed0/，分析产物写 -analysis/
 
 ARM_RE = re.compile(r"^(?P<task>[a-z]+_\d+)_(?P<arm>[A-Za-z0-9_]+?)_seed(?P<seed>\d+)\.json$")
 
