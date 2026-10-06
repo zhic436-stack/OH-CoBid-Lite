@@ -1,99 +1,140 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="1180" viewBox="0 0 1760 1180" role="img" aria-label="OH-CoBid-Lite module map">
-<rect width="1760" height="1180" fill="#08182A"/>
-<rect x="16" y="16" width="1728" height="1148" rx="18" fill="none" stroke="#4C9BFF" stroke-width="2.5"/>
-<text x="52" y="68" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="30" fill="#E9F3FC" font-weight="700" text-anchor="start">OH-CoBid-Lite · 模块与功能全图</text>
-<text x="52" y="98" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#93B6D0" font-weight="normal" text-anchor="start">一个目标进去，十四个步骤走完，每一步都有产物；左边是协商内核，右边是 OpenHarmony 与交付</text>
-<text x="1708" y="68" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#00D1FF" font-weight="700" text-anchor="end">REV 2026-10-06</text>
-<rect x="730" y="494" width="300" height="132" rx="18" fill="#0B2A44" stroke="#00D1FF" stroke-width="2.4"/>
-<text x="880" y="530" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="25" fill="#E9F3FC" font-weight="700" text-anchor="middle">OH-CoBid-Lite</text>
-<text x="880" y="556" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#93B6D0" font-weight="normal" text-anchor="middle">多 Agent 自主协商内核</text>
-<text x="880" y="580" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#00D1FF" font-weight="700" text-anchor="middle">共享事实，不共享脑子</text>
-<text x="880" y="604" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93B6D0" font-weight="normal" text-anchor="middle">不要求共识，只解决有证据的反对</text>
-<rect x="52" y="150" width="470" height="118" rx="11" fill="#0E2740" stroke="#1B4A70" stroke-width="1.4"/>
-<rect x="52" y="150" width="470" height="4" rx="2" fill="#2FD08A"/>
-<text x="66" y="180" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#2FD08A" font-weight="700" text-anchor="start">团队与调度</text>
-<text x="66" y="202" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· 动态组队 + 三级调度</text>
-<text x="66" y="219" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· 四维人才库：能力/家族/成本/健康</text>
-<text x="66" y="236" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· 必须真跑过一次 completion 才 AVAILABLE</text>
-<text x="66" y="253" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· 异构家族硬约束（Critic≠Planner、两两不同）</text>
-<path d="M 522 209 C 615 209, 635 530, 728 530" fill="none" stroke="#2FD08A" stroke-width="2.4" opacity="0.85"/>
-<rect x="52" y="290" width="470" height="118" rx="11" fill="#0E2740" stroke="#1B4A70" stroke-width="1.4"/>
-<rect x="52" y="290" width="470" height="4" rx="2" fill="#2FD08A"/>
-<text x="66" y="320" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#2FD08A" font-weight="700" text-anchor="start">认知与证据</text>
-<text x="66" y="342" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· 盲批判：同轮互不可见</text>
-<text x="66" y="359" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· 证据门控：无证据的反对永不生效</text>
-<text x="66" y="376" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· VDR 异议生命周期（有界、可归档）</text>
-<text x="66" y="393" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· 历史校准 + 交叉检查</text>
-<path d="M 522 349 C 615 349, 635 544, 728 544" fill="none" stroke="#2FD08A" stroke-width="2.4" opacity="0.85"/>
-<rect x="52" y="430" width="470" height="118" rx="11" fill="#0E2740" stroke="#1B4A70" stroke-width="1.4"/>
-<rect x="52" y="430" width="470" height="4" rx="2" fill="#F0A63C"/>
-<text x="66" y="460" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#F0A63C" font-weight="700" text-anchor="start">权限与流程</text>
-<text x="66" y="482" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· Plan Lock：锁权限不锁措辞</text>
-<text x="66" y="499" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· Review Gate：独立验收，≤4 次/任务</text>
-<text x="66" y="516" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· 修复回环 / 重规划回环（预算显式）</text>
-<text x="66" y="533" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· 终态恰一次提交（单一权威）</text>
-<path d="M 522 489 C 615 489, 635 558, 728 558" fill="none" stroke="#F0A63C" stroke-width="2.4" opacity="0.85"/>
-<rect x="52" y="570" width="470" height="118" rx="11" fill="#0E2740" stroke="#1B4A70" stroke-width="1.4"/>
-<rect x="52" y="570" width="470" height="4" rx="2" fill="#00D1FF"/>
-<text x="66" y="600" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#00D1FF" font-weight="700" text-anchor="start">工程底座</text>
-<text x="66" y="622" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· gateway.py：envelope 永不抛</text>
-<text x="66" y="639" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· registry.py / team_builder.py</text>
-<text x="66" y="656" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· resource_locks / worker_runtime</text>
-<text x="66" y="673" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· 可恢复 run（workflow_fingerprint 保护）</text>
-<path d="M 522 629 C 615 629, 635 572, 728 572" fill="none" stroke="#00D1FF" stroke-width="2.4" opacity="0.85"/>
-<rect x="52" y="710" width="470" height="118" rx="11" fill="#0E2740" stroke="#1B4A70" stroke-width="1.4"/>
-<rect x="52" y="710" width="470" height="4" rx="2" fill="#B79BFF"/>
-<text x="66" y="740" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#B79BFF" font-weight="700" text-anchor="start">度量与审计</text>
-<text x="66" y="762" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· token 三级：fact/computed/estimated</text>
-<text x="66" y="779" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· 影子预算：enforce 也降级留痕</text>
-<text x="66" y="796" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· 只读闭包审计 R1–R11</text>
-<text x="66" y="813" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· event_log / run_store / 调用台账</text>
-<path d="M 522 769 C 615 769, 635 586, 728 586" fill="none" stroke="#B79BFF" stroke-width="2.4" opacity="0.85"/>
-<rect x="1238" y="150" width="470" height="118" rx="11" fill="#0E2740" stroke="#1B4A70" stroke-width="1.4"/>
-<rect x="1238" y="150" width="470" height="4" rx="2" fill="#4C9BFF"/>
-<text x="1252" y="180" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#4C9BFF" font-weight="700" text-anchor="start">传输与协议</text>
-<text x="1252" y="202" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· 桥接协议：4 字节大端长度 + JSON 分帧</text>
-<text x="1252" y="219" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· loopback ⇄ DSoftBus 可插拔，协议不改一行</text>
-<text x="1252" y="236" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· ArkTS 网关：DSoftBusGateway.ets</text>
-<text x="1252" y="253" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· 8 项离线测试：分帧/路由/ACK/广播/降级</text>
-<path d="M 1238 209 C 1145 209, 1125 536, 1032 536" fill="none" stroke="#4C9BFF" stroke-width="2.4" opacity="0.85"/>
-<rect x="1238" y="290" width="470" height="118" rx="11" fill="#0E2740" stroke="#1B4A70" stroke-width="1.4"/>
-<rect x="1238" y="290" width="470" height="4" rx="2" fill="#5EEAD4"/>
-<text x="1252" y="320" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#5EEAD4" font-weight="700" text-anchor="start">OpenHarmony 兼容栈</text>
-<text x="1252" y="342" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· QEMU 双节点 + openEuler Embedded</text>
-<text x="1252" y="359" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· hichain 信任 + CoAP 发现（fixbind shim）</text>
-<text x="1252" y="376" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· L3：信任+发现+双向定向载荷 verified</text>
-<text x="1252" y="393" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· L4 最小 G3：criteria_passed = true</text>
-<path d="M 1238 349 C 1145 349, 1125 550, 1032 550" fill="none" stroke="#5EEAD4" stroke-width="2.4" opacity="0.85"/>
-<rect x="1238" y="430" width="470" height="118" rx="11" fill="#0E2740" stroke="#1B4A70" stroke-width="1.4"/>
-<rect x="1238" y="430" width="470" height="4" rx="2" fill="#2FD08A"/>
-<text x="1252" y="460" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#2FD08A" font-weight="700" text-anchor="start">实验与复现</text>
-<text x="1252" y="482" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· 30 任务 × 5 种子 × 6 方法 = 900 次</text>
-<text x="1252" y="499" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· G3 1.000 成功率 / 1 次调用 / 170.0 tokens</text>
-<text x="1252" y="516" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· G2 Debate 1.000 / 6 次调用 / 1413.4 tokens</text>
-<text x="1252" y="533" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· 冻结配置 + 配对 bootstrap + Bonferroni</text>
-<path d="M 1238 489 C 1145 489, 1125 564, 1032 564" fill="none" stroke="#2FD08A" stroke-width="2.4" opacity="0.85"/>
-<rect x="1238" y="570" width="470" height="118" rx="11" fill="#0E2740" stroke="#1B4A70" stroke-width="1.4"/>
-<rect x="1238" y="570" width="470" height="4" rx="2" fill="#00D1FF"/>
-<text x="1252" y="600" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#00D1FF" font-weight="700" text-anchor="start">展示与交付</text>
-<text x="1252" y="622" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· 只读控制台 v1 / v2（不重跑实验）</text>
-<text x="1252" y="639" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· 三模式离线演示（provider_calls = 0）</text>
-<text x="1252" y="656" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· 收敛提交包 converged-submission-rc2</text>
-<text x="1252" y="673" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· AtomGit 双分支 + 2 个 tag</text>
-<path d="M 1238 629 C 1145 629, 1125 578, 1032 578" fill="none" stroke="#00D1FF" stroke-width="2.4" opacity="0.85"/>
-<rect x="52" y="1010" width="1656" height="118" rx="12" fill="#0E2740" stroke="#1B4A70"/>
-<text x="70" y="1038" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#00D1FF" font-weight="700" text-anchor="start">数字底座（都在仓库里可查）</text>
-<text x="70" y="1078" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="21" fill="#00D1FF" font-weight="700" text-anchor="start">24 / 24</text>
-<text x="70" y="1102" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">闭包审计 R1–R11</text>
-<text x="339" y="1078" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="21" fill="#00D1FF" font-weight="700" text-anchor="start">900</text>
-<text x="339" y="1102" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">真实模型运行</text>
-<text x="608" y="1078" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="21" fill="#00D1FF" font-weight="700" text-anchor="start">1 对 6</text>
-<text x="608" y="1102" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">同成功率下模型调用</text>
-<text x="877" y="1078" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="21" fill="#00D1FF" font-weight="700" text-anchor="start">170.0 对 1413.4</text>
-<text x="877" y="1102" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">平均 tokens</text>
-<text x="1146" y="1078" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="21" fill="#00D1FF" font-weight="700" text-anchor="start">414 / 84 / 159</text>
-<text x="1146" y="1102" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">py 文件 / 测试 / 文档</text>
-<text x="1415" y="1078" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="21" fill="#00D1FF" font-weight="700" text-anchor="start">L3 + L4</text>
-<text x="1415" y="1102" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">verified（QEMU）</text>
-<text x="70" y="1122" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#7FA6C4" font-weight="normal" text-anchor="start">边界：设备作交互入口；真机部署未做；缓存命中率 = unknown（供应商未返回）；不给 token 百分比</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1560" viewBox="0 0 1800 1560" role="img" aria-label="OH-CoBid-Lite module map">
+<rect width="1800" height="1560" fill="#08182A"/>
+<rect x="16" y="16" width="1768" height="1528" rx="18" fill="none" stroke="#4C9BFF" stroke-width="2.5"/>
+<text x="52" y="68" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="30" fill="#E9F3FC" font-weight="700" text-anchor="start">OH-CoBid-Lite · 模块与功能全图（14 模块 / 56 功能点）</text>
+<text x="52" y="98" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#93B6D0" font-weight="normal" text-anchor="start">左边是协商内核，右边是 OpenHarmony 与交付；每个功能点都能在 engine/ 或本仓找到出处</text>
+<text x="1748" y="68" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#00D1FF" font-weight="700" text-anchor="end">REV 2026-10-06</text>
+<rect x="735" y="585" width="330" height="150" rx="18" fill="#0B2A44" stroke="#00D1FF" stroke-width="2.4"/>
+<text x="900" y="626" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" fill="#E9F3FC" font-weight="700" text-anchor="middle">OH-CoBid-Lite</text>
+<text x="900" y="654" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#93B6D0" font-weight="normal" text-anchor="middle">多 Agent 自主协商内核</text>
+<text x="900" y="682" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#00D1FF" font-weight="700" text-anchor="middle">共享事实，不共享脑子</text>
+<text x="900" y="706" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93B6D0" font-weight="normal" text-anchor="middle">不要求共识，只解决有证据的反对</text>
+<text x="900" y="728" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93B6D0" font-weight="normal" text-anchor="middle">程序控制秩序与权限 · 模型提供认知</text>
+<rect x="52" y="138" width="500" height="118" rx="11" fill="#0E2740" stroke="#1B4A70" stroke-width="1.4"/>
+<rect x="52" y="138" width="500" height="4" rx="2" fill="#2FD08A"/>
+<text x="66" y="166" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#2FD08A" font-weight="700" text-anchor="start">① 团队组建与调度</text>
+<text x="66" y="187" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· 动态组队：一次任务只临时组一个小项目组</text>
+<text x="66" y="204" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· 三级调度：任务 → 小组 → 具体 Agent</text>
+<text x="66" y="221" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· 四维人才库：能力 / 家族 / 成本 / 健康</text>
+<text x="66" y="238" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· 真跑过一次最小 completion 才进 AVAILABLE</text>
+<rect x="52" y="272" width="500" height="118" rx="11" fill="#0E2740" stroke="#1B4A70" stroke-width="1.4"/>
+<rect x="52" y="272" width="500" height="4" rx="2" fill="#2FD08A"/>
+<text x="66" y="300" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#2FD08A" font-weight="700" text-anchor="start">② 异构认知约束</text>
+<text x="66" y="321" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· Critic 与 Planner 必须不同模型家族</text>
+<text x="66" y="338" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· Critic 之间两两不同（防同源同错）</text>
+<text x="66" y="355" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· 同轮互不可见：没有「跟着说」这条路</text>
+<text x="66" y="372" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· team_builder.py 里是硬约束，不是提示词</text>
+<rect x="52" y="406" width="500" height="118" rx="11" fill="#0E2740" stroke="#1B4A70" stroke-width="1.4"/>
+<rect x="52" y="406" width="500" height="4" rx="2" fill="#F0A63C"/>
+<text x="66" y="434" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#F0A63C" font-weight="700" text-anchor="start">③ 异议生命周期 VDR</text>
+<text x="66" y="455" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· OPEN → VERIFYING → VALIDATED → RESOLVED/ARCHIVED</text>
+<text x="66" y="472" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· 无证据的反对永不生效</text>
+<text x="66" y="489" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· 有未解决 VALIDATED ⇒ 只能 lock_disputed</text>
+<text x="66" y="506" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· 有界：MAX_ROUNDS=2 / RESOLUTION_BUDGET=1 / 哈希去重</text>
+<rect x="52" y="540" width="500" height="118" rx="11" fill="#0E2740" stroke="#1B4A70" stroke-width="1.4"/>
+<rect x="52" y="540" width="500" height="4" rx="2" fill="#F0A63C"/>
+<text x="66" y="568" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#F0A63C" font-weight="700" text-anchor="start">④ 计划权限与流程</text>
+<text x="66" y="589" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· Plan Lock：锁的是「谁有权决定可以执行」</text>
+<text x="66" y="606" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· Review Gate：独立验收，≤ 4 次/任务</text>
+<text x="66" y="623" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· 修复回环 / 重规划回环，预算显式声明</text>
+<text x="66" y="640" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· 终态恰一次提交：单一权威路径</text>
+<rect x="52" y="674" width="500" height="118" rx="11" fill="#0E2740" stroke="#1B4A70" stroke-width="1.4"/>
+<rect x="52" y="674" width="500" height="4" rx="2" fill="#00D1FF"/>
+<text x="66" y="702" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#00D1FF" font-weight="700" text-anchor="start">⑤ 上下文与记忆纪律</text>
+<text x="66" y="723" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· context_manager / context_pack / context_metrics</text>
+<text x="66" y="740" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· append-only：从不挖掉已发上下文重写</text>
+<text x="66" y="757" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· estimated_prefix_stability 自证没破坏缓存条件</text>
+<text x="66" y="774" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· context_boundary：边界明确，不靠猜</text>
+<rect x="52" y="808" width="500" height="118" rx="11" fill="#0E2740" stroke="#1B4A70" stroke-width="1.4"/>
+<rect x="52" y="808" width="500" height="4" rx="2" fill="#00D1FF"/>
+<text x="66" y="836" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#00D1FF" font-weight="700" text-anchor="start">⑥ 调用契约与网关</text>
+<text x="66" y="857" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· gateway.py：call() 永远返回 envelope，不抛</text>
+<text x="66" y="874" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· 失败带 error.kind，上层看不到各家返回体差异</text>
+<text x="66" y="891" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· 流式 / 直连 / 方言差异由 gateway 吸收</text>
+<text x="66" y="908" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· provider_policy：按家族与成本选路</text>
+<rect x="52" y="942" width="500" height="118" rx="11" fill="#0E2740" stroke="#1B4A70" stroke-width="1.4"/>
+<rect x="52" y="942" width="500" height="4" rx="2" fill="#B79BFF"/>
+<text x="66" y="970" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#B79BFF" font-weight="700" text-anchor="start">⑦ 可观测与台账</text>
+<text x="66" y="991" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· event_log：事件级留痕</text>
+<text x="66" y="1008" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· run_store：run 级别可追溯</text>
+<text x="66" y="1025" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· 调用台账：request_id / agent_id / family / model / step</text>
+<text x="66" y="1042" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· structural_metrics：结构指标可算</text>
+<rect x="1248" y="138" width="500" height="118" rx="11" fill="#0E2740" stroke="#1B4A70" stroke-width="1.4"/>
+<rect x="1248" y="138" width="500" height="4" rx="2" fill="#4C9BFF"/>
+<text x="1262" y="166" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#4C9BFF" font-weight="700" text-anchor="start">⑧ 传输与桥接协议</text>
+<text x="1262" y="187" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· 4 字节大端长度 + UTF-8 JSON 显式分帧</text>
+<text x="1262" y="204" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· loopback ⇄ DSoftBus 可插拔，协议一行不改</text>
+<text x="1262" y="221" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· ArkTS 网关 DSoftBusGateway.ets 只接协议</text>
+<text x="1262" y="238" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· 8 项离线测试：分帧 / 路由 / ACK / 广播 / 降级</text>
+<rect x="1248" y="272" width="500" height="118" rx="11" fill="#0E2740" stroke="#1B4A70" stroke-width="1.4"/>
+<rect x="1248" y="272" width="500" height="4" rx="2" fill="#5EEAD4"/>
+<text x="1262" y="300" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#5EEAD4" font-weight="700" text-anchor="start">⑨ OpenHarmony 兼容栈</text>
+<text x="1262" y="321" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· QEMU 双节点 + openEuler Embedded 22.03-LTS-SP4</text>
+<text x="1262" y="338" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· hichain 信任建立 + CoAP 发现（fixbind shim）</text>
+<text x="1262" y="355" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· L3：双向 17 字节定向载荷，verified = true</text>
+<text x="1262" y="372" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· L4 最小 G3：criteria_passed = true（mock 决策）</text>
+<rect x="1248" y="406" width="500" height="118" rx="11" fill="#0E2740" stroke="#1B4A70" stroke-width="1.4"/>
+<rect x="1248" y="406" width="500" height="4" rx="2" fill="#2FD08A"/>
+<text x="1262" y="434" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#2FD08A" font-weight="700" text-anchor="start">⑩ 实验与统计复现</text>
+<text x="1262" y="455" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· 30 任务 × 5 种子 × 6 方法 = 900 次真实运行</text>
+<text x="1262" y="472" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· 按任务聚合 + 配对 bootstrap + Bonferroni 校正</text>
+<text x="1262" y="489" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· 冻结配置 frozen_v1.json，改 N 只改配置不改代码</text>
+<text x="1262" y="506" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· G3 1.000 / 1 次调用 / 170.0 tokens</text>
+<rect x="1248" y="540" width="500" height="118" rx="11" fill="#0E2740" stroke="#1B4A70" stroke-width="1.4"/>
+<rect x="1248" y="540" width="500" height="4" rx="2" fill="#2FD08A"/>
+<text x="1262" y="568" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#2FD08A" font-weight="700" text-anchor="start">⑪ 离线替身与质量门</text>
+<text x="1262" y="589" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· fake_models：替身模型让协议可离线全量验证</text>
+<text x="1262" y="606" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· 84 个测试文件覆盖门控、契约、回环、终态</text>
+<text x="1262" y="623" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· verify_* 系列：就绪 / 编排 / 结构指标自检</text>
+<text x="1262" y="640" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· tools/check_*：提交材料与证据引用自检</text>
+<rect x="1248" y="674" width="500" height="118" rx="11" fill="#0E2740" stroke="#1B4A70" stroke-width="1.4"/>
+<rect x="1248" y="674" width="500" height="4" rx="2" fill="#B79BFF"/>
+<text x="1262" y="702" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#B79BFF" font-weight="700" text-anchor="start">⑫ 审计与取证</text>
+<text x="1262" y="723" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· 只读闭包审计 R1–R11（24 / 24 通过）</text>
+<text x="1262" y="740" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· audit_run_evidence / audit_runstore_impact</text>
+<text x="1262" y="757" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· canonical_trajectory：轨迹规范化，回放保真</text>
+<text x="1262" y="774" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· evidence digest：证据指纹可比对</text>
+<rect x="1248" y="808" width="500" height="118" rx="11" fill="#0E2740" stroke="#1B4A70" stroke-width="1.4"/>
+<rect x="1248" y="808" width="500" height="4" rx="2" fill="#FF8FB1"/>
+<text x="1262" y="836" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#FF8FB1" font-weight="700" text-anchor="start">⑬ 金丝雀与就绪预检</text>
+<text x="1262" y="857" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· canary_readiness：跑真实模型前的就绪判定</text>
+<text x="1262" y="874" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· canary_orchestration：金丝雀编排与留痕</text>
+<text x="1262" y="891" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· preflight / verify_models：凭据与模型可用性</text>
+<text x="1262" y="908" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· 供应商异常（404/503）有专门韧性与留痕测试</text>
+<rect x="1248" y="942" width="500" height="118" rx="11" fill="#0E2740" stroke="#1B4A70" stroke-width="1.4"/>
+<rect x="1248" y="942" width="500" height="4" rx="2" fill="#00D1FF"/>
+<text x="1262" y="970" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#00D1FF" font-weight="700" text-anchor="start">⑭ 项目流水线与交付物</text>
+<text x="1262" y="991" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· project_builder / pipeline / runner 三段式</text>
+<text x="1262" y="1008" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· 交付物真的写进工作区并物化（不是截图）</text>
+<text x="1262" y="1025" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· project-diff.json / .patch 可复核差异</text>
+<text x="1262" y="1042" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">· 收敛提交包 + AtomGit 双分支 + 2 个 tag</text>
+<path d="M 552 197 C 633 197, 652 600, 733 600" fill="none" stroke="#2FD08A" stroke-width="2.2" opacity="0.8"/>
+<path d="M 552 331 C 633 331, 652 620, 733 620" fill="none" stroke="#2FD08A" stroke-width="2.2" opacity="0.8"/>
+<path d="M 552 465 C 633 465, 652 640, 733 640" fill="none" stroke="#F0A63C" stroke-width="2.2" opacity="0.8"/>
+<path d="M 552 599 C 633 599, 652 660, 733 660" fill="none" stroke="#F0A63C" stroke-width="2.2" opacity="0.8"/>
+<path d="M 552 733 C 633 733, 652 680, 733 680" fill="none" stroke="#00D1FF" stroke-width="2.2" opacity="0.8"/>
+<path d="M 552 867 C 633 867, 652 700, 733 700" fill="none" stroke="#00D1FF" stroke-width="2.2" opacity="0.8"/>
+<path d="M 552 1001 C 633 1001, 652 720, 733 720" fill="none" stroke="#B79BFF" stroke-width="2.2" opacity="0.8"/>
+<path d="M 1248 197 C 1167 197, 1148 600, 1067 600" fill="none" stroke="#4C9BFF" stroke-width="2.2" opacity="0.8"/>
+<path d="M 1248 331 C 1167 331, 1148 620, 1067 620" fill="none" stroke="#5EEAD4" stroke-width="2.2" opacity="0.8"/>
+<path d="M 1248 465 C 1167 465, 1148 640, 1067 640" fill="none" stroke="#2FD08A" stroke-width="2.2" opacity="0.8"/>
+<path d="M 1248 599 C 1167 599, 1148 660, 1067 660" fill="none" stroke="#2FD08A" stroke-width="2.2" opacity="0.8"/>
+<path d="M 1248 733 C 1167 733, 1148 680, 1067 680" fill="none" stroke="#B79BFF" stroke-width="2.2" opacity="0.8"/>
+<path d="M 1248 867 C 1167 867, 1148 700, 1067 700" fill="none" stroke="#FF8FB1" stroke-width="2.2" opacity="0.8"/>
+<path d="M 1248 1001 C 1167 1001, 1148 720, 1067 720" fill="none" stroke="#00D1FF" stroke-width="2.2" opacity="0.8"/>
+<rect x="52" y="1370" width="1696" height="140" rx="12" fill="#0E2740" stroke="#1B4A70"/>
+<text x="70" y="1400" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#00D1FF" font-weight="700" text-anchor="start">数字底座（都在仓库里可查）</text>
+<text x="70" y="1442" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="21" fill="#00D1FF" font-weight="700" text-anchor="start">24 / 24</text>
+<text x="70" y="1466" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">闭包审计 R1–R11</text>
+<text x="346" y="1442" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="21" fill="#00D1FF" font-weight="700" text-anchor="start">900</text>
+<text x="346" y="1466" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">真实模型运行</text>
+<text x="622" y="1442" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="21" fill="#00D1FF" font-weight="700" text-anchor="start">1 对 6</text>
+<text x="622" y="1466" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">同成功率下模型调用</text>
+<text x="898" y="1442" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="21" fill="#00D1FF" font-weight="700" text-anchor="start">170.0 对 1413.4</text>
+<text x="898" y="1466" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">平均 tokens</text>
+<text x="1174" y="1442" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="21" fill="#00D1FF" font-weight="700" text-anchor="start">414 / 84 / 159</text>
+<text x="1174" y="1466" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">py 文件 / 测试 / 文档</text>
+<text x="1450" y="1442" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="21" fill="#00D1FF" font-weight="700" text-anchor="start">L3 + L4</text>
+<text x="1450" y="1466" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">verified（QEMU）</text>
+<text x="70" y="1492" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#7FA6C4" font-weight="normal" text-anchor="start">边界：HarmonyOS 终端作交互入口；未在真机部署；缓存命中率 = unknown（供应商未返回）；不给 token 百分比</text>
 </svg>
