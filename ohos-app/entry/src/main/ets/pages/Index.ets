@@ -113,6 +113,29 @@ struct Index {
     }
   }
 
+  /** 在主机侧发起一次协商（固定命令、零 provider 调用；主机必须带 --allow-run 启动） */
+  private async runOnce(): Promise<void> {
+    this.status = '已请求主机发起一次协商…';
+    try {
+      const raw = await this.get('/api/run-once?confirm=yes');
+      const code = raw.split('|')[0];
+      const body = raw.substring(raw.indexOf('|') + 1);
+      if (code === '403') {
+        this.status = '主机未开放运行端点（需以 --allow-run 启动控制台）';
+      } else if (code !== '200') {
+        this.status = `发起失败，主机返回 ${code}`;
+      } else {
+        const r = JSON.parse(body) as Record<string, Object>;
+        const audit = (r.audit ?? {}) as Record<string, Object>;
+        this.status = `主机侧协商完成：exit_code=${audit.exit_code ?? '-'}`;
+        this.accessText = JSON.stringify(audit).substring(0, 600);
+        await this.refresh();
+      }
+    } catch (e) {
+      this.status = `发起失败：${(e as Error).message}`;
+    }
+  }
+
   @Builder
   card(title: string, body: string) {
     Column() {
@@ -155,6 +178,14 @@ struct Index {
           this.card('Consensus / Lock', this.consensusText)
           Row() {
             Button('刷新').fontSize(14).onClick(() => { this.refresh(); })
+            Button('发起协商').fontSize(14).margin({ left: 10 }).onClick(() => {
+              AlertDialog.show({
+                title: '发起一次协商',
+                message: '将在主机侧执行一次离线协商演示（零模型调用），并写入服务端审计。',
+                primaryButton: { value: '取消', action: () => {} },
+                secondaryButton: { value: '确认发起', action: () => { this.runOnce(); } }
+              });
+            })
             Button('离线演示').fontSize(14).margin({ left: 10 }).onClick(() => {
               const ctx = getContext(this) as common.UIAbilityContext;
               this.loadOffline(ctx);

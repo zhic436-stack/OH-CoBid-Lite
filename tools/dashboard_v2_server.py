@@ -23,7 +23,9 @@
 from __future__ import annotations
 
 import argparse
+import datetime
 import json
+import subprocess
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -43,6 +45,32 @@ ACCESS_LOG_LIMIT = 200
 
 def _non_loopback_log() -> list[dict[str, Any]]:
     return [e for e in ACCESS_LOG if not str(e.get("remote", "")).startswith("127.")]
+
+
+# ---- 受控运行端点（默认关闭；只跑固定命令；每次调用留审计）----------------
+ALLOW_RUN = False  # 由 --allow-run 打开
+RUN_AUDIT = Path(__file__).resolve().parent.parent / "logs" / "run-once-audit.jsonl"
+RUN_COMMAND = ["python", "tools/demo_g3.py"]   # 固定命令：离线演示，零 provider 调用
+
+
+def run_once(remote: str, user_agent: str) -> dict[str, Any]:
+    """执行固定命令并留服务端审计。不接受任何外部参数，杜绝命令注入。"""
+    started = datetime.now().isoformat(timespec="seconds")
+    proc = subprocess.run(RUN_COMMAND, cwd=str(Path(__file__).resolve().parent.parent),
+                          capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
+    rec = {
+        "started_at": started,
+        "remote": remote,
+        "user_agent": user_agent,
+        "path": "/api/run-once",
+        "command": " ".join(RUN_COMMAND),
+        "exit_code": proc.returncode,
+        "output_tail": ((proc.stdout or "") + (proc.stderr or ""))[-800:],
+    }
+    RUN_AUDIT.parent.mkdir(parents=True, exist_ok=True)
+    with RUN_AUDIT.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    return rec
 
 
 def overview() -> dict[str, Any]:
@@ -170,6 +198,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="OH-CoBid 展示层 v2（只读控制台）")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8001)
+    parser.add_argument("--allow-run", action="store_true",
+                       help="允许 /api/run-once（默认关闭；只跑固定命令并留审计）")
     args = parser.parse_args(argv)
 
     httpd = ThreadingHTTPServer((args.host, args.port), Handler)

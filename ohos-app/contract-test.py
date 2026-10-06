@@ -45,6 +45,15 @@ def main():
         code2, al = get("/api/access-log")
         checks.append(("GET /api/access-log -> 200", code2 == 200, str(code2)))
         checks.append(("access-log 返回记录（对象或数组）", isinstance(al, (list, dict)), str(len(al))))
+        # 受控运行端点：默认关闭（另外用 --allow-run 起的实例才开放）
+        try:
+            get("/api/run-once?confirm=yes")
+            checks.append(("默认关闭时 /api/run-once 应被拒", False, "unexpected 200"))
+        except urllib.error.HTTPError as e:
+            checks.append(("默认关闭时 /api/run-once 返回 403", e.code == 403, str(e.code)))
+        except Exception as e:                                        # noqa: BLE001
+            checks.append(("默认关闭时 /api/run-once 返回 403", False, str(e)[:40]))
+
         # 离线快照与真实接口同构
         snap = os.path.join(ROOT, "ohos-app", "entry", "src", "main", "resources", "rawfile", "overview-snapshot.json")
         if os.path.exists(snap):
