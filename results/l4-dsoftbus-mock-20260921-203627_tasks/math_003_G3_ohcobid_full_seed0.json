@@ -1,0 +1,82 @@
+{
+  "task_id": "math_003",
+  "method": "G3_ohcobid_full",
+  "seed": 0,
+  "input": {
+    "task_id": "math_003",
+    "category": "math",
+    "prompt": "计算 63 + 52 的结果。只需输出数字。"
+  },
+  "expected": 115,
+  "result": {
+    "method": "G3_ohcobid_full",
+    "task_id": "math_003",
+    "answer_text": "116",
+    "selected_agent": "agent_A",
+    "decision": "lock_disputed",
+    "statuses": {
+      "agent_B": "disputed",
+      "agent_C": "disputed"
+    },
+    "trace": [
+      "Bid agent_A = 1.0000",
+      "Bid agent_B = 0.6201",
+      "Bid agent_C = 0.7077",
+      "Score agent_A = 1.6678",
+      "Score agent_B = 0.9214",
+      "Score agent_C = 1.1514",
+      "Allocation -> agent_A",
+      "Cross-check agent_B: 未收到结果（F3）",
+      "Cross-check agent_C: 未收到结果（F3）",
+      "Lock -> lock_disputed"
+    ],
+    "error": null
+  },
+  "messages": [
+    "Bid agent_A = 1.0000",
+    "Bid agent_B = 0.6201",
+    "Bid agent_C = 0.7077",
+    "Score agent_A = 1.6678",
+    "Score agent_B = 0.9214",
+    "Score agent_C = 1.1514",
+    "Allocation -> agent_A",
+    "Cross-check agent_B: 未收到结果（F3）",
+    "Cross-check agent_C: 未收到结果（F3）",
+    "Lock -> lock_disputed"
+  ],
+  "metrics": {
+    "method": "G3_ohcobid_full",
+    "task_id": "math_003",
+    "category": "math",
+    "seed": 0,
+    "correct": false,
+    "error_kind": "F4_verifiable",
+    "quality_reason": "期望 115.0，实际 116.0",
+    "error_detected": false,
+    "messages_sent": 4,
+    "messages_received": 2,
+    "bytes_sent": 809,
+    "bytes_received": 484,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 4,
+    "mean_latency_ms": 2506.9676999992225,
+    "llm_calls": 1,
+    "input_tokens": 5,
+    "output_tokens": 1,
+    "duration_ms": 20075.404900009744,
+    "selected_agent": "agent_A",
+    "decision": "lock_disputed",
+    "objection_count": 0,
+    "total_tokens": 6,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "c7ee091",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "dsoftbus"
+  }
+}
