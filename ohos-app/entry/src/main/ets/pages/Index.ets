@@ -12,6 +12,7 @@ import http from '@ohos.net.http';
 import resourceManager from '@ohos.resourceManager';
 import common from '@ohos.app.ability.common';
 import util from '@ohos.util';
+import { base, runOncePath, parseOverview, overviewLines } from '../common/contract';
 
 const DEFAULT_HOST: string = '192.168.43.236';
 const DEFAULT_PORT: string = '8001';
@@ -39,7 +40,7 @@ struct Index {
   @State taskLine: string = '';
 
   private base(): string {
-    return `http://${this.host.trim()}:${this.port.trim()}`;
+    return base(this.host, this.port);
   }
 
   private async get(path: string): Promise<string> {
@@ -119,7 +120,7 @@ struct Index {
   private async runOnce(): Promise<void> {
     this.status = '已请求主机发起一次协商…';
     try {
-      const raw = await this.get('/api/run-once?confirm=yes');
+      const raw = await this.get(runOncePath());
       const code = raw.split('|')[0];
       const body = raw.substring(raw.indexOf('|') + 1);
       if (code === '403') {
