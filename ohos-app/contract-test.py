@@ -54,6 +54,32 @@ def main():
         except Exception as e:                                        # noqa: BLE001
             checks.append(("默认关闭时 /api/run-once 返回 403", False, str(e)[:40]))
 
+        # 第 13/14 项：开启 --allow-run 的实例上，端点可跑且写审计
+        srv2 = subprocess.Popen([sys.executable, os.path.join(ROOT, "tools", "dashboard_v2_server.py"),
+                                 "--host", "127.0.0.1", "--port", str(PORT + 1), "--allow-run"],
+                                cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        try:
+            for _ in range(40):
+                try:
+                    urllib.request.urlopen("http://127.0.0.1:%d/api/overview" % (PORT + 1), timeout=5)
+                    break
+                except Exception:                                      # noqa: BLE001
+                    time.sleep(0.5)
+            with urllib.request.urlopen("http://127.0.0.1:%d/api/run-once?confirm=yes" % (PORT + 1),
+                                        timeout=240) as r3:
+                body = json.loads(r3.read().decode("utf-8"))
+            checks.append(("开启后 /api/run-once -> 200", r3.status == 200, str(r3.status)))
+            checks.append(("run-once 返回审计记录",
+                           isinstance(body.get("audit"), dict) and body["audit"].get("exit_code") == 0,
+                           str(body.get("audit", {}).get("exit_code"))))
+            audit = os.path.join(ROOT, "logs", "run-once-audit.jsonl")
+            checks.append(("审计文件落盘", os.path.exists(audit),
+                           str(os.path.getsize(audit)) + "B" if os.path.exists(audit) else "missing"))
+        except Exception as e:                                         # noqa: BLE001
+            checks.append(("开启后 /api/run-once -> 200", False, str(e)[:60]))
+        finally:
+            srv2.terminate()
+
         # 离线快照与真实接口同构
         snap = os.path.join(ROOT, "ohos-app", "entry", "src", "main", "resources", "rawfile", "overview-snapshot.json")
         if os.path.exists(snap):
