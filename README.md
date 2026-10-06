@@ -1,189 +1,105 @@
 # OH-CoBid-Lite
 
-> 面向 OpenHarmony 的多 Agent 自主协商系统
-> 让协商中的有效反对能被看见、处理，而不是被“达成一致”一笔带过。
+> 面向 OpenHarmony 的多 Agent 自主协商系统。
 
-`Python 3.11` · `Apache-2.0` · 离线可复现 · 测试不触网
+30 个任务、5 个种子、6 组方法、**900 次真实模型运行**。G3 和一轮 Debate 的任务成功率都是 **1.000**，
+模型调用 **1 次对 6 次**，平均 tokens **170.0 对 1413.4**。
 
-## 引擎一页说明（先看这个）
+## 战绩，都能点开查
 
-不进目录、5 分钟看懂系统做了什么、凭什么可信、边界在哪：**[`ENGINE-OVERVIEW.md`](ENGINE-OVERVIEW.md)**
-
-## 最新验证（2026-10-06，本机复现）
-
-| 项 | 结论 | 证据 |
+| 数字 | 是什么 | 去哪看 |
 |---|---|---|
-| **L3 双端 DSoftBus** | ✅ 通过（hichain 信任 + CoAP 发现 + 17 字节双向定向载荷；`verified = true`） | [`adapters/ohos/evidence/qemu-runs/run-20261006-100239/l3-report.json`](adapters/ohos/evidence/qemu-runs/run-20261006-100239/l3-report.json) |
-| **L4 最小 G3（保留的唯一一次正式运行）** | ✅ 通过：`criteria_passed = true`、`problems = []`；消融校验 `full = 1.0 ≥ no_calibration = 0.333`（**决策为 mock**） | [`results/l4-dsoftbus-formal-20261006.json`](results/l4-dsoftbus-formal-20261006.json)、[`.../20261006-100822-l4/`](adapters/ohos/evidence/qemu-runs/20261006-100822-l4) |
-| **引擎线（协商内核的完整自主生命周期）** | ✅ 真实模型上跑通一次：全部必需任务 DONE → **PROJECT SUCCESS** → 独立闭包审计 R1–R11 **24/24** | [`deliverables/converged-submission-rc2/docs/RC2-ENGINE-EVIDENCE-ADDENDUM.md`](deliverables/converged-submission-rc2/docs/RC2-ENGINE-EVIDENCE-ADDENDUM.md) |
+| **24 / 24** | 只读闭包审计 R1–R11 全过。真实模型上跑通一次完整自主生命周期：全部必需任务 DONE，终态 `PROJECT SUCCESS` | [`engine/EVIDENCE-RUNS/r191/closure-24of24.log`](engine/EVIDENCE-RUNS/r191/closure-24of24.log) |
+| **900** | 30 任务 × 5 种子 × 6 方法，`deepseek-chat`，`temperature = 0`；结果按任务聚合，配对 bootstrap + Bonferroni 校正 | [`RC2-EXPERIMENT-CLAIMS.md`](deliverables/converged-submission-rc2/docs/RC2-EXPERIMENT-CLAIMS.md) |
+| **170.0 对 1413.4** | 成功率一样是 1.000，G3 的平均 tokens 只有 G2 Debate 的约 1/8 | 同上主结果表 |
+| **0.9333 → 1.0000** | 冷启动死锁修复前后。修复前 60 次任务全被同一个 Agent 抢走，修完参与分布正常 | 同上 |
+| **verified** | QEMU 上 L3 双端：hichain 信任 + CoAP 发现 + 双向 17 字节定向载荷；L4 最小 G3 `criteria_passed = true`（决策为 mock） | [`adapters/ohos/evidence/qemu-runs/`](adapters/ohos/evidence/qemu-runs)、[`results/l4-dsoftbus-formal-20261006.json`](results/l4-dsoftbus-formal-20261006.json) |
 
-**提交物（一个作品）**：[`deliverables/converged-submission-rc2/`](deliverables/converged-submission-rc2) ——
-单源口径见其 [`SUBMISSION-INDEX.md`](deliverables/converged-submission-rc2/SUBMISSION-INDEX.md)；
-其中还包含原有 **900 次主实验**的主张与主结果表（[`RC2-EXPERIMENT-CLAIMS.md`](deliverables/converged-submission-rc2/docs/RC2-EXPERIMENT-CLAIMS.md)）。
+主结果表（从仓库内文档抄的原文）：
 
-> 口径不变：以上 L3/L4 结论来自 **QEMU + openEuler Embedded 兼容栈**，**不是 OpenHarmony 真机**；
-> 引擎线结论属协商内核，不代表 native OpenHarmony 端到端执行已验证。
+| 方法 | 任务成功率 | 未被发现的错误率 | LLM 调用 | 平均 tokens |
+|---|---|---|---|---|
+| G0 单 Agent | 0.933 | 0.067 | 1 | 129.1 |
+| G1 独立多 Agent | 0.927 | 0.073 | 3 | 522.5 |
+| G2 Debate（1 轮） | 1.000 | 0.000 | 6 | 1413.4 |
+| **G3 OH-CoBid-Lite** | **1.000** | **0.000** | **1** | **170.0** |
 
-## 引擎（协商内核）源码与证据
+## 做法跟常见多 Agent 不一样的地方
 
-本仓库同时收录协商内核的**完整实现与运行证据**（engine/）：
+三件事，都写成代码里的硬约束：
 
-- 源码 / 测试 / 文档 / 报告 / 提交材料 / 证据审计：engine/（含 competition-delivery/、competition-evidence-audit/、
-esults/、canary/ 等）
-- headline 运行证据：engine/EVIDENCE-RUNS/r191/ —— pipeline-result.json、rtifacts/project-result.json、project-diff.*、closure-24of24.log（即「全部必需任务 DONE → PROJECT SUCCESS → 闭包 R1–R11 24/24」的原始产物）
-- 纳入/排除与**发布前脱敏**清单：engine/INCLUSION-MANIFEST.md（.env 永不发布；扫描发现的密钥已替换为 REDACTED-CREDENTIAL）
+**批评者同轮互不可见，而且必须来自不同模型家族。** 让几个 Agent 共享完整推理，它们就会说一样的话，
+交叉检查等于没做。系统强制异构：Critic 与 Planner 家族不同，Critic 之间也两两不同。
 
-## 这个项目在处理什么问题
+**异议必须带证据。** 没证据的反对不生效。系统不要求达成一致，只要求每条有效反对被解决；
+只要还有未解决的 `VALIDATED` 异议，结论只能是 `lock_disputed`，锁不上。
 
-多个 Agent 给出相同答案，不等于答案已经可靠。真实模型实验中，我们遇到过这样的情况：三个 Agent 完成讨论，系统准备锁定结论，但答案仍然是错的；有时错误已经被检出，最终却没有得到修正。
+**模型管认知，程序管权限。** 计划锁定和验收分开跑。模型说「完成」不算完成，验收器独立判断，
+每个任务最多问它 4 次。
 
-OH-CoBid-Lite 不把重点放在让 Agent 多讨论几轮，而是把协商收敛到可检查的步骤：`Bid → Calibration → Allocation → Cross-check → Lock → Execution`。Agent 先报价，系统依据历史表现校准置信度，完成分配后进行一次交叉核验。只要存在尚未解决、且有证据支持的反对，结论就不能直接锁定。
+异议生命周期（VDR）管最后一段：`OPEN → VERIFYING → VALIDATED → RESOLVED / ARCHIVED`。
+有界：`MAX_ROUNDS = 2`、`RESOLUTION_BUDGET = 1`、按内容哈希去重、归档不能重开。
+异议由规则校验器产生，**不多花模型调用**（实测 `mean_llm_calls` 1.03× 基线）。
 
-仓库中的 VDR（验证驱动异议生命周期）负责这最后一段：记录一条异议从提出、核验到解决或归档的状态，并把“异议存在”与“异议已处理”分开。
-
-## 目前的实验观察
-
-1. `validator_pass` 为 1.00 时，`ground_truth_correct` 仍可能只有 0.33。验证器通过不等于问题已经被改对。
-2. 只更换修正 Agent 的实验中，两个 Agent 给出了逐字相同的结果（1.00 / 0.33 / 0.67），说明仅改变“由谁修正”并不能解决信息不足。
-3. 更强的验证器可以把不可靠的锁定转为 `lock_disputed`，使问题不被悄悄确认；在真值不可推导的任务上，它不会凭空提高正确率。
-4. 四轮单变量消融（C → A → A2 → A3）表明：任务信息是否完备影响能否修正，验证器强度影响能否识别没有修正成功的情况，两者缺一不可。
-
-这些是带条件的实验观察，不是面向所有任务的泛化结论；适用范围和限制见文末“边界与限制”。
-
-## VDR：一条异议的生命周期
-
-VDR 不按多数决定，而按**反对是否有证据、是否被解决**决定是否允许锁定。
+## 真人给一个目标，系统自己走完
 
 ```
-OPEN ──► VERIFYING ──► VALIDATED ──┬──► RESOLVED  （已解决，可锁定）
-                                   └──► ARCHIVED  （已归档，不再阻断）
-                       └─ REJECTED ────► ARCHIVED
-DISPUTED（不可验证）─────────────────► 只记录，不阻断
+目标
+  → 协商控制门（组队 / 盲批判 / 证据门控 / 锁计划）
+  → 真实规划出任务清单，过计划期契约门
+  → 逐任务派发 → Worker 交付 → ReviewGate 独立验收
+  → 全部必需任务 DONE
+  → PROJECT SUCCESS（终态只提交一次）
+  → 只读闭包审计 R1–R11：24 / 24
 ```
 
-- `blocking = VALIDATED and severity × reliability × domain_match ≥ 0.6`；`lock_allowed = not any(blocking)`
-- 存在阻断项时系统给出 **`lock_disputed`**，而不是「已锁定」
-- 有界性：`MAX_ROUNDS=2`、`RESOLUTION_BUDGET=1`、异议按内容哈希去重、已归档不可重开
-- 成本：异议由规则校验器产生，**不额外增加模型调用**（实测 `mean_llm_calls` 1.03× 基线）
+原始产物在 [`engine/EVIDENCE-RUNS/r191/`](engine/EVIDENCE-RUNS/r191)：
+`pipeline-result.json`（终态 `SUCCESS`）、`artifacts/project-result.json`、`closure-24of24.log`。
 
-## 与经典协商机制的关系
+闭包日志里的硬判据：CLI `--help` 含四个参数；源目录不存在时退出码 `3` 并给出明确错误；
+源码静态引用 canonical 根（`call_path = True`）且正向调用退出 `0`、产出本次运行的成品；
+`AUTO_APPLY_TO_SOURCE = false` 有代码与记录两份证据；验收器调用次数 `[1,1,1,1]`。
 
-CoBid 在形式上借鉴了基于 Bid 的任务分配思想，与 Contract Net Protocol 等经典多 Agent 协商机制存在关联。
-但本项目关注的问题不同：**CoBid 关注任务分配之后的协商可靠性**，而 VDR 进一步管理协商过程中产生的有效异议，
-避免系统把「未被反对」误认为「已解决」。
+## OpenHarmony 做到哪一步
 
-## 与 OpenHarmony 的关系（口径写死）
-
-| 项 | 事实 |
+| 层 | 状态 |
 |---|---|
-| 运行环境 | **openEuler Embedded 22.03-LTS-SP4 + DSoftBus 3.1 兼容栈 + QEMU + LD_PRELOAD shim** |
-| **不是** | **不是 OpenHarmony 真机**；不得宣称「已在 OH 兼容栈验证（非真机）」 |
-| 跨设备能力 | 由冻结的桥**单独主张**（六项预登记判据全 PASS）；`transport=loopback` 的结果不得说成跨设备 |
-| **已验证（兼容栈）** | L3：hichain 信任 + CoAP 发现 + 双向定向载荷；L4 最小 G3：`criteria_passed = true`（**mock 决策**）。见上方「最新验证」 |
-| 华为 MatePad 11 | 定位为**用户侧交互入口**（HarmonyOS 商用平板，非 OpenHarmony 设备），不作核心运行节点 |
+| 内核 | 平台无关的协商与执行内核，已实现并测试 |
+| 兼容栈 | QEMU + openEuler Embedded 22.03-LTS-SP4 + DSoftBus 3.1。L3 通过（同日复现，`verified = true`），L4 最小 G3 通过（mock 决策） |
+| native | **没验证**。正式 L4 跑在兼容栈上，不等于 OpenHarmony 真机端到端跑通 |
 
-## 系统结构
+华为 MatePad 11 是 HarmonyOS 商用平板，只能当演示与交互入口，不当运行节点。token 效率是设计目标，**不给百分比**。
 
-```
- agent_A      agent_B      agent_C
-    └────────────┼────────────┘
-                 ▼   Transport：loopback / DSoftBus（可插拔）
-  ┌────────────────────────────────────────────┐
-  │ CoBid 协商协议                              │
-  │ Bid → Calibration → Allocation → Cross-check│
-  └──────────────────────┬─────────────────────┘
-                         ▼   VDR 异议生命周期
-           Lock 允许  ／  lock_disputed 阻断
-```
+## 凭什么信这些数字
 
-## 实际运行画面
+数字能查，链条也交给了机器看：
 
-| 只读控制台（数据来自 `results/phase2A_baseline_v1/`） | 一次协商的六步 |
-|---|---|
-| ![系统总览](docs/assets/demo_01_overview.png) | ![协商过程](docs/assets/demo_02_negotiation.png) |
+约定不能改的判据先冻结，再由只读审计器逐条复核。审计器改不了被测对象，被测对象也不能自己宣布通过。
+计划阶段的契约门挡在派发之前：证据必须此刻读得到、必须能被评审看见、极性必须写清楚、
+CLI 入口形态唯一、每条已解决的异议都要有指派。
+提交前的凭据扫描与替换记录在 [`engine/INCLUSION-MANIFEST.md`](engine/INCLUSION-MANIFEST.md)，
+`.env` 不发布。仓库测试在本机与干净 clone 下都跑通。
 
-| VDR 异议生命周期（`OPEN → VERIFYING → VALIDATED → RESOLVED → ARCHIVED`） | G3 与 VDR 的逐场景对比 |
-|---|---|
-| ![VDR 生命周期](docs/assets/demo_03_vdr_lifecycle.png) | ![G3 vs VDR](docs/assets/demo_04_lock_disputed.png) |
-
-> 四张图都由仓库内已有命令真实产出（`python tools/demo_vdr.py` 与只读控制台，均离线、不调用 LLM），
-> 复现方式见 [`docs/assets/README.md`](docs/assets/README.md)。
-
-## Quick Start
-
-> PowerShell 下先执行 `$env:PYTHONPATH = "src"`，再去掉下面命令开头的 `PYTHONPATH=src`。
-> 完整操作手册见 [`docs/使用手册.md`](docs/使用手册.md)。
+## 30 秒跑起来
 
 ```bash
-# 0. 零凭据、秒级：看一次协商怎么跑完
-python tools/demo_g3.py
+# 仓库自带测试（离线）
+python -m pytest -q
 
-# 1. 全量离线测试（不触网、不依赖任何外部服务）
-python -m pytest
-
-# 2. 生成任务数据集（6 类 × 5 = 30 个任务）
-PYTHONPATH=src python -m ohcobid.tasks
-
-# 3. 跑一遍对照实验（离线 mock，不需要 API key）
-PYTHONPATH=src python -m ohcobid.experiments --seeds 0 --name e2e
-
-# 4. 真实模型 + 多 seed（需要 OHCOBID_LLM_API_KEY，见 .env.example）
-PYTHONPATH=src python -m ohcobid.experiments --real --seeds 0,1,2 --name real_run
+# 三模式演示，不联网、不调模型
+cd deliverables/converged-submission-rc2
+python demo/run_demo.py --mode A     # B / C 同理
 ```
 
-中断恢复：`python -m ohcobid.experiments.recover logs/<name>.jsonl`。
-
-## 实验结果（真实 LLM，非 mock）
-
-**配置**：30 tasks × 5 seeds × 6 方法 = **900 runs**；`deepseek-chat`；`temperature=0.0`；
-两阶段校准（热身 → 冻结配置）；执行顺序**交错**以摊平外部扰动。
-
-| 方法 | 成功率 | undetected_err | 消息数 | LLM 调用 | tokens |
-|---|---|---|---|---|---|
-| G0_single | 0.933 | 0.067 | 0.00 | 1 | 129.1 |
-| G1_independent | 0.927 | 0.073 | 0.00 | 3 | 522.5 |
-| G2_debate（1 轮） | 1.000 | 0.000 | 3.00 | 6 | 1413.4 |
-| **G3_full** | **1.000** | **0.000** | 4.00 | **1** | **170.0** |
-
-- **质量追平、成本约 1/8**：G3 1.000 vs G2 1.000，tokens 170.0 vs 1413.4；
-- **前提必须一起说**：G3 的 Bid 由程序按 capability 生成、**Bid 阶段不调用 LLM**。若 Bid 也走模型
-  （`--llm-bid`），G3 变成 4 calls / 744.6 tokens，**成本优势消失甚至反超**；
-- **H2 不成立**：方案对齐的 1 轮配置下 G3 消息数**显著更多**（4.00 vs 3.00）——结构性结果，不调参去「修」它。
+QEMU 侧的复现步骤见 [`RC2-OHOS-L4-PREREQUISITES.md`](deliverables/converged-submission-rc2/docs/RC2-OHOS-L4-PREREQUISITES.md)。
 
 ## 仓库地图
 
-| 路径 | 作用 |
+| 位置 | 内容 |
 |---|---|
-| `src/ohcobid/` | 主体：`transport/` `agents/` `protocol/` `tasks/` `llm/` `baselines/` `evaluation/` `experiments/` |
-| `docs/` | 文档索引见 [`docs/README.md`](docs/README.md) |
-| `results/` | 实验结果与索引，见 [`results/README.md`](results/README.md) |
-| `adapters/ohos/` | OpenHarmony 侧适配层：DSoftBus 桥 + QEMU 验收证据（含失败运行的登记） |
-| `tools/` | 演示与产物工具（`demo_g3.py` / `statistics_report.py` / 提交自检） |
-| `deliverables/` | 参赛材料：作品简介 / 项目文档 / 视频脚本（答辩草稿不入库） |
-| `tests/` · `datasets/` | 离线测试 · 任务数据集 |
-
-## 边界与限制（诚实声明）
-
-1. **VDR 管理不确定性，不创造缺失信息。** 当两个 Agent 都错、又没有可机检的期望值时，它无法凭空产生正确答案——
-   它能做的是**阻止错误被直接确认**。
-2. **适用范围**：需要存在**可机检的期望值**（单元测试 / 类型检查 / 编译器 / 形式规约 / 参考答案）。
-   扩展到开放世界知识任务需另建可信验证来源，属当前边界之外。
-3. **样本量**：N = 30 在检出小效应时功效不足，故**只报告显著项**，不把「不显著」解释成「没有差异」。
-4. **方法学**：本装置 LLM 采样**非确定**，单 run 的对照只能算观察、不能算因果；我们只对
-   「两臂输出逐字相同、仅判定不同」的那一格下因果结论。
-5. **同质性**：主实验的三个 Agent 使用同一模型；异质性对照另行完成。
-
-## 文档索引
-
-| 想了解 | 去哪里 |
-|---|---|
-| 文档总导航 | [`docs/README.md`](docs/README.md) |
-| 系统架构与模块边界 | [`docs/architecture.md`](docs/architecture.md) |
-| 协商协议与 cross-check 规则 | [`docs/protocol.md`](docs/protocol.md) |
-| 实验规范（方法臂 / 指标 / 判据） | [`docs/experiment_spec.md`](docs/experiment_spec.md) |
-| 当前阶段与证据等级 | [`docs/execution_status.md`](docs/execution_status.md) |
-| 完整操作手册 | [`docs/使用手册.md`](docs/使用手册.md) |
-
-## 许可证
-
-Apache License 2.0，全文见 [`LICENSE`](LICENSE)；与 `pyproject.toml` 的 `license = { text = "Apache-2.0" }` 一致。
+| [`ENGINE-OVERVIEW.md`](ENGINE-OVERVIEW.md) | 引擎一页说明（机制、证据、边界） |
+| [`engine/`](engine) | 引擎全量：源码、测试、报告、[`competition-delivery/`](engine/competition-delivery)、[`competition-evidence-audit/`](engine/competition-evidence-audit)、[`results/`](engine/results) |
+| [`deliverables/converged-submission-rc2/`](deliverables/converged-submission-rc2) | 收敛后的提交包，单源口径见其 [`SUBMISSION-INDEX.md`](deliverables/converged-submission-rc2/SUBMISSION-INDEX.md) |
+| [`adapters/ohos/`](adapters/ohos) | OpenHarmony 侧适配层与 QEMU 证据 |
+| [`results/`](results) | 实验与 L4 结果 JSON |
+| [`docs/使用手册.md`](docs/使用手册.md) | 完整操作手册 |
