@@ -75,6 +75,21 @@
 审计与取证 / 金丝雀与就绪预检 / 项目流水线与交付物）。
 每条功能点都能在 `engine/` 或本仓对应文件里找到出处，底部是六个可查的数字。
 
+<details open>
+<summary><b>同样内容的文字版（图片不渲染时看这里）</b></summary>
+
+| 模块 | 功能点 | 模块 | 功能点 |
+|---|---|---|---|
+| **① 团队组建与调度** | 动态组队：一次任务只临时组一个小项目组<br>三级调度：任务 → 小组 → 具体 Agent<br>四维人才库：能力 / 家族 / 成本 / 健康<br>真跑过一次最小 completion 才进 AVAILABLE | **⑧ 传输与桥接协议** | 4 字节大端长度 + UTF-8 JSON 显式分帧<br>loopback ⇄ DSoftBus 可插拔，协议一行不改<br>ArkTS 网关 `DSoftBusGateway.ets` 只接协议<br>8 项离线测试：分帧 / 路由 / ACK / 广播 / 降级 |
+| **② 异构认知约束** | Critic 与 Planner 必须不同模型家族<br>Critic 之间两两不同（防同源同错）<br>同轮互不可见：没有「跟着说」这条路<br>`team_builder.py` 里是硬约束，不是提示词 | **⑨ OpenHarmony 兼容栈** | QEMU 双节点 + openEuler Embedded 22.03-LTS-SP4<br>hichain 信任建立 + CoAP 发现（`fixbind` shim）<br>L3：双向 17 字节定向载荷，`verified = true`<br>L4 最小 G3：`criteria_passed = true`（mock 决策） |
+| **③ 异议生命周期 VDR** | `OPEN → VERIFYING → VALIDATED → RESOLVED / ARCHIVED`<br>无证据的反对永不生效<br>有未解决 `VALIDATED` ⇒ 只能 `lock_disputed`<br>有界：`MAX_ROUNDS=2` / `RESOLUTION_BUDGET=1` / 哈希去重 | **⑩ 实验与统计复现** | 30 任务 × 5 种子 × 6 方法 = **900 次**真实运行<br>按任务聚合 + 配对 bootstrap + Bonferroni 校正<br>冻结配置 `frozen_v1.json`，改 N 只改配置不改代码<br>G3 **1.000** / 1 次调用 / **170.0** tokens |
+| **④ 计划权限与流程** | Plan Lock：锁的是「谁有权决定可以执行」<br>Review Gate：独立验收，≤ 4 次/任务<br>修复回环 / 重规划回环，预算显式声明<br>终态恰一次提交：单一权威路径 | **⑪ 离线替身与质量门** | `fake_models`：替身模型让协议可离线全量验证<br>**84** 个测试文件覆盖门控、契约、回环、终态<br>`verify_*` 系列：就绪 / 编排 / 结构指标自检<br>`tools/check_*`：提交材料与证据引用自检 |
+| **⑤ 上下文与记忆纪律** | `context_manager` / `context_pack` / `context_metrics`<br>append-only：从不挖掉已发上下文重写<br>`estimated_prefix_stability` 自证没破坏缓存条件<br>`context_boundary`：边界明确，不靠猜 | **⑫ 审计与取证** | 只读闭包审计 R1–R11（**24 / 24** 通过）<br>`audit_run_evidence` / `audit_runstore_impact`<br>`canonical_trajectory`：轨迹规范化，回放保真<br>evidence digest：证据指纹可比对 |
+| **⑥ 调用契约与网关** | `gateway.py`：`call()` 永远返回 envelope，不抛<br>失败带 `error.kind`，上层看不到各家返回体差异<br>流式 / 直连 / 方言差异由 gateway 吸收<br>`provider_policy`：按家族与成本选路 | **⑬ 金丝雀与就绪预检** | `canary_readiness`：跑真实模型前的就绪判定<br>`canary_orchestration`：金丝雀编排与留痕<br>`preflight` / `verify_models`：凭据与模型可用性<br>供应商异常（404/503）有专项韧性与留痕测试 |
+| **⑦ 可观测与台账** | `event_log`：事件级留痕<br>`run_store`：run 级别可追溯<br>调用台账：`request_id` / `agent_id` / `family` / `model` / `step`<br>`structural_metrics`：结构指标可算 | **⑭ 项目流水线与交付物** | `project_builder` / `pipeline` / `runner` 三段式<br>交付物真的写进工作区并物化（不是截图）<br>`project-diff.json` / `.patch` 可复核差异<br>收敛提交包 + AtomGit 双分支 + 2 个 tag |
+
+</details>
+
 ## 创新点（八项，逐条挂证据）
 
 ### 一 · 我们不求共识，只求「每条有证据的反对都被解决」
