@@ -1,0 +1,3855 @@
+{
+  "schema_version": 1,
+  "scope": "Python Agents run on the host. QEMU openEuler Embedded + DSoftBus bridges carry inter-node messages; this is not OpenHarmony device-side Agent execution.",
+  "topology": {
+    "agent_A": {
+      "device_node": "qemu_node_1",
+      "gateway_port": 19527
+    },
+    "agent_B": {
+      "device_node": "qemu_node_2",
+      "gateway_port": 19528
+    },
+    "agent_C": {
+      "device_node": "qemu_node_2",
+      "gateway_port": 19528
+    }
+  },
+  "events": [
+    {
+      "ts": 1790000855.389,
+      "event": "device_connected",
+      "node": "qemu_node_1"
+    },
+    {
+      "ts": 1790000858.404,
+      "event": "device_connected",
+      "node": "qemu_node_2"
+    },
+    {
+      "ts": 1790000955.48,
+      "event": "agent_connected",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1"
+    },
+    {
+      "ts": 1790000955.482,
+      "event": "agent_connected",
+      "agent_id": "agent_B",
+      "node": "qemu_node_2"
+    },
+    {
+      "ts": 1790000955.504,
+      "event": "agent_connected",
+      "agent_id": "agent_C",
+      "node": "qemu_node_2"
+    },
+    {
+      "ts": 1790000955.566,
+      "event": "agent_disconnected",
+      "agent_id": "agent_A"
+    },
+    {
+      "ts": 1790000955.629,
+      "event": "agent_disconnected",
+      "agent_id": "agent_B"
+    },
+    {
+      "ts": 1790000955.691,
+      "event": "agent_disconnected",
+      "agent_id": "agent_C"
+    },
+    {
+      "ts": 1790000955.694,
+      "event": "agent_connected",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1"
+    },
+    {
+      "ts": 1790000955.707,
+      "event": "agent_connected",
+      "agent_id": "agent_B",
+      "node": "qemu_node_2"
+    },
+    {
+      "ts": 1790000955.723,
+      "event": "agent_connected",
+      "agent_id": "agent_C",
+      "node": "qemu_node_2"
+    },
+    {
+      "ts": 1790000955.786,
+      "event": "agent_disconnected",
+      "agent_id": "agent_A"
+    },
+    {
+      "ts": 1790000955.849,
+      "event": "agent_disconnected",
+      "agent_id": "agent_B"
+    },
+    {
+      "ts": 1790000955.91,
+      "event": "agent_disconnected",
+      "agent_id": "agent_C"
+    },
+    {
+      "ts": 1790000955.926,
+      "event": "agent_connected",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1"
+    },
+    {
+      "ts": 1790000955.941,
+      "event": "agent_connected",
+      "agent_id": "agent_B",
+      "node": "qemu_node_2"
+    },
+    {
+      "ts": 1790000955.957,
+      "event": "agent_connected",
+      "agent_id": "agent_C",
+      "node": "qemu_node_2"
+    },
+    {
+      "ts": 1790000955.957,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "afa3a7582eb4",
+      "kind": "result",
+      "sender": "agent_A",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 191,
+      "sha256": "d7a71c87afac0e727640b2a09754000b4449b595be794c9e1a5eb38d91ff2be7"
+    },
+    {
+      "ts": 1790000957.166,
+      "event": "send_confirmed",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1",
+      "message_id": "afa3a7582eb4",
+      "ok": true
+    },
+    {
+      "ts": 1790000957.166,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "afa3a7582eb4",
+      "kind": "result",
+      "sender": "agent_A",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 191,
+      "sha256": "56888b41a828fa3093b51faaacc0fa7cd733d5805bb398fa9a7df0bc3271ba6d"
+    },
+    {
+      "ts": 1790000957.17,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "afa3a7582eb4",
+      "kind": "result",
+      "sender": "agent_A",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 191,
+      "sha256": "d7a71c87afac0e727640b2a09754000b4449b595be794c9e1a5eb38d91ff2be7"
+    },
+    {
+      "ts": 1790000957.175,
+      "event": "send_confirmed",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1",
+      "message_id": "afa3a7582eb4",
+      "ok": true
+    },
+    {
+      "ts": 1790000957.175,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "00bcbb03d5d0",
+      "kind": "result",
+      "sender": "agent_B",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 191,
+      "sha256": "4c57c317c5d042fc8d41d3a61e0ee27506158da82a76388f1ba64709708ef781"
+    },
+    {
+      "ts": 1790000957.189,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "afa3a7582eb4",
+      "kind": "result",
+      "sender": "agent_A",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 191,
+      "sha256": "56888b41a828fa3093b51faaacc0fa7cd733d5805bb398fa9a7df0bc3271ba6d"
+    },
+    {
+      "ts": 1790000958.191,
+      "event": "send_confirmed",
+      "agent_id": "agent_B",
+      "node": "qemu_node_2",
+      "message_id": "00bcbb03d5d0",
+      "ok": true
+    },
+    {
+      "ts": 1790000958.191,
+      "event": "send_requested",
+      "route": "local",
+      "message_id": "00bcbb03d5d0",
+      "kind": "result",
+      "sender": "agent_B",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 191,
+      "sha256": "c4e0640e28c157058159427acfaeb6d44611d4c1a2f633eb9d3b818552ec82c8"
+    },
+    {
+      "ts": 1790000958.194,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "00bcbb03d5d0",
+      "kind": "result",
+      "sender": "agent_B",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 191,
+      "sha256": "4c57c317c5d042fc8d41d3a61e0ee27506158da82a76388f1ba64709708ef781"
+    },
+    {
+      "ts": 1790000958.196,
+      "event": "recv_delivered",
+      "route": "local",
+      "message_id": "00bcbb03d5d0",
+      "kind": "result",
+      "sender": "agent_B",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 191,
+      "sha256": "c4e0640e28c157058159427acfaeb6d44611d4c1a2f633eb9d3b818552ec82c8"
+    },
+    {
+      "ts": 1790000958.196,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "675f10b05900",
+      "kind": "result",
+      "sender": "agent_C",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 191,
+      "sha256": "8c950238e5614a33661b168e97e9df2735f5e1f693664b36ee9d702c0ece112a"
+    },
+    {
+      "ts": 1790000958.207,
+      "event": "send_confirmed",
+      "agent_id": "agent_C",
+      "node": "qemu_node_2",
+      "message_id": "675f10b05900",
+      "ok": true
+    },
+    {
+      "ts": 1790000958.207,
+      "event": "send_requested",
+      "route": "local",
+      "message_id": "675f10b05900",
+      "kind": "result",
+      "sender": "agent_C",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 191,
+      "sha256": "eb9be813db1bed0c2afa869a48d4b1274776869648d6acf16c23e214bffb5652"
+    },
+    {
+      "ts": 1790000958.207,
+      "event": "recv_delivered",
+      "route": "local",
+      "message_id": "675f10b05900",
+      "kind": "result",
+      "sender": "agent_C",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 191,
+      "sha256": "eb9be813db1bed0c2afa869a48d4b1274776869648d6acf16c23e214bffb5652"
+    },
+    {
+      "ts": 1790000958.209,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "675f10b05900",
+      "kind": "result",
+      "sender": "agent_C",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 191,
+      "sha256": "8c950238e5614a33661b168e97e9df2735f5e1f693664b36ee9d702c0ece112a"
+    },
+    {
+      "ts": 1790000958.263,
+      "event": "agent_disconnected",
+      "agent_id": "agent_A"
+    },
+    {
+      "ts": 1790000958.326,
+      "event": "agent_disconnected",
+      "agent_id": "agent_B"
+    },
+    {
+      "ts": 1790000958.373,
+      "event": "agent_disconnected",
+      "agent_id": "agent_C"
+    },
+    {
+      "ts": 1790000958.389,
+      "event": "agent_connected",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1"
+    },
+    {
+      "ts": 1790000958.405,
+      "event": "agent_connected",
+      "agent_id": "agent_B",
+      "node": "qemu_node_2"
+    },
+    {
+      "ts": 1790000958.421,
+      "event": "agent_connected",
+      "agent_id": "agent_C",
+      "node": "qemu_node_2"
+    },
+    {
+      "ts": 1790000958.421,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "190f8bbe2e6a",
+      "kind": "bid",
+      "sender": "agent_A",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 232,
+      "sha256": "c13427d35752bd66a1af34d548382677b1f92438aaf026d0d7ae82a21943b3d2"
+    },
+    {
+      "ts": 1790000958.427,
+      "event": "send_confirmed",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1",
+      "message_id": "190f8bbe2e6a",
+      "ok": true
+    },
+    {
+      "ts": 1790000958.427,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "190f8bbe2e6a",
+      "kind": "bid",
+      "sender": "agent_A",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 232,
+      "sha256": "57f047c0ad766af93ed1c4c6a10d24061936371299862621101112e675ee000f"
+    },
+    {
+      "ts": 1790000958.43,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "190f8bbe2e6a",
+      "kind": "bid",
+      "sender": "agent_A",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 232,
+      "sha256": "c13427d35752bd66a1af34d548382677b1f92438aaf026d0d7ae82a21943b3d2"
+    },
+    {
+      "ts": 1790000958.434,
+      "event": "send_confirmed",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1",
+      "message_id": "190f8bbe2e6a",
+      "ok": true
+    },
+    {
+      "ts": 1790000958.434,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "6fb7717076e0",
+      "kind": "bid",
+      "sender": "agent_B",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 241,
+      "sha256": "3a38f82d7c4b64b55cb9d5f9d3c80e6c092df9eed5346fbb97b85bace7f9a932"
+    },
+    {
+      "ts": 1790000958.443,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "6fb7717076e0",
+      "kind": "bid",
+      "sender": "agent_B",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 241,
+      "sha256": "3a38f82d7c4b64b55cb9d5f9d3c80e6c092df9eed5346fbb97b85bace7f9a932"
+    },
+    {
+      "ts": 1790000958.443,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "190f8bbe2e6a",
+      "kind": "bid",
+      "sender": "agent_A",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 232,
+      "sha256": "57f047c0ad766af93ed1c4c6a10d24061936371299862621101112e675ee000f"
+    },
+    {
+      "ts": 1790000958.444,
+      "event": "send_confirmed",
+      "agent_id": "agent_B",
+      "node": "qemu_node_2",
+      "message_id": "6fb7717076e0",
+      "ok": true
+    },
+    {
+      "ts": 1790000958.444,
+      "event": "send_requested",
+      "route": "local",
+      "message_id": "6fb7717076e0",
+      "kind": "bid",
+      "sender": "agent_B",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 241,
+      "sha256": "243073b6443d15c83952a08d32e708de2e5541e7ec44f8b4a80d3364ace312b1"
+    },
+    {
+      "ts": 1790000958.445,
+      "event": "recv_delivered",
+      "route": "local",
+      "message_id": "6fb7717076e0",
+      "kind": "bid",
+      "sender": "agent_B",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 241,
+      "sha256": "243073b6443d15c83952a08d32e708de2e5541e7ec44f8b4a80d3364ace312b1"
+    },
+    {
+      "ts": 1790000958.445,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "f3516554f507",
+      "kind": "bid",
+      "sender": "agent_C",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 240,
+      "sha256": "9c749e7a6fed7fb256c040af60a09f7fbef8424a045a4556b245443588ac24f2"
+    },
+    {
+      "ts": 1790000958.457,
+      "event": "send_confirmed",
+      "agent_id": "agent_C",
+      "node": "qemu_node_2",
+      "message_id": "f3516554f507",
+      "ok": true
+    },
+    {
+      "ts": 1790000958.457,
+      "event": "send_requested",
+      "route": "local",
+      "message_id": "f3516554f507",
+      "kind": "bid",
+      "sender": "agent_C",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 240,
+      "sha256": "7ba9fd782305539d07f1c2bc400458d044546d988516c59a0635cc29c6501f5e"
+    },
+    {
+      "ts": 1790000958.457,
+      "event": "recv_delivered",
+      "route": "local",
+      "message_id": "f3516554f507",
+      "kind": "bid",
+      "sender": "agent_C",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 240,
+      "sha256": "7ba9fd782305539d07f1c2bc400458d044546d988516c59a0635cc29c6501f5e"
+    },
+    {
+      "ts": 1790000958.46,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "f3516554f507",
+      "kind": "bid",
+      "sender": "agent_C",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 240,
+      "sha256": "9c749e7a6fed7fb256c040af60a09f7fbef8424a045a4556b245443588ac24f2"
+    },
+    {
+      "ts": 1790000958.46,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "9fed73d438aa",
+      "kind": "result",
+      "sender": "agent_A",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 181,
+      "sha256": "b2519af484a19c3dbb324d47e78653b76fd57110da7976a662b65ef65440d4d7"
+    },
+    {
+      "ts": 1790000958.464,
+      "event": "send_confirmed",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1",
+      "message_id": "9fed73d438aa",
+      "ok": true
+    },
+    {
+      "ts": 1790000958.465,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "9fed73d438aa",
+      "kind": "result",
+      "sender": "agent_A",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 181,
+      "sha256": "f2cfb3825c2c2dc5d1537501be0f5e39c6da31c65a09f0cd778e7d043a384077"
+    },
+    {
+      "ts": 1790000958.467,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "9fed73d438aa",
+      "kind": "result",
+      "sender": "agent_A",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 181,
+      "sha256": "b2519af484a19c3dbb324d47e78653b76fd57110da7976a662b65ef65440d4d7"
+    },
+    {
+      "ts": 1790000958.471,
+      "event": "send_confirmed",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1",
+      "message_id": "9fed73d438aa",
+      "ok": true
+    },
+    {
+      "ts": 1790000958.472,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "9fed73d438aa",
+      "kind": "result",
+      "sender": "agent_A",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 181,
+      "sha256": "f2cfb3825c2c2dc5d1537501be0f5e39c6da31c65a09f0cd778e7d043a384077"
+    },
+    {
+      "ts": 1790000958.512,
+      "event": "agent_disconnected",
+      "agent_id": "agent_A"
+    },
+    {
+      "ts": 1790000958.528,
+      "event": "agent_disconnected",
+      "agent_id": "agent_B"
+    },
+    {
+      "ts": 1790000958.591,
+      "event": "agent_disconnected",
+      "agent_id": "agent_C"
+    },
+    {
+      "ts": 1790000958.595,
+      "event": "agent_connected",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1"
+    },
+    {
+      "ts": 1790000958.606,
+      "event": "agent_connected",
+      "agent_id": "agent_B",
+      "node": "qemu_node_2"
+    },
+    {
+      "ts": 1790000958.623,
+      "event": "agent_connected",
+      "agent_id": "agent_C",
+      "node": "qemu_node_2"
+    },
+    {
+      "ts": 1790000958.623,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "8f0cd5edd31b",
+      "kind": "bid",
+      "sender": "agent_A",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 232,
+      "sha256": "0a918d355e0b2b352b821b10360f48ab8a948ac97afc259465f27931ea44b032"
+    },
+    {
+      "ts": 1790000958.627,
+      "event": "send_confirmed",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1",
+      "message_id": "8f0cd5edd31b",
+      "ok": true
+    },
+    {
+      "ts": 1790000958.627,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "8f0cd5edd31b",
+      "kind": "bid",
+      "sender": "agent_A",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 232,
+      "sha256": "306127e3651cba50e74b71ceff9177e3092a839104c4953d66ffc244f64ec10f"
+    },
+    {
+      "ts": 1790000958.63,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "8f0cd5edd31b",
+      "kind": "bid",
+      "sender": "agent_A",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 232,
+      "sha256": "0a918d355e0b2b352b821b10360f48ab8a948ac97afc259465f27931ea44b032"
+    },
+    {
+      "ts": 1790000958.633,
+      "event": "send_confirmed",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1",
+      "message_id": "8f0cd5edd31b",
+      "ok": true
+    },
+    {
+      "ts": 1790000958.633,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "9d08aee06799",
+      "kind": "bid",
+      "sender": "agent_B",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 241,
+      "sha256": "87f7f6931f9e791538285cd9a1632b0cd42cc55322d60da038063741647bebf7"
+    },
+    {
+      "ts": 1790000958.637,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "8f0cd5edd31b",
+      "kind": "bid",
+      "sender": "agent_A",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 232,
+      "sha256": "306127e3651cba50e74b71ceff9177e3092a839104c4953d66ffc244f64ec10f"
+    },
+    {
+      "ts": 1790000958.64,
+      "event": "send_confirmed",
+      "agent_id": "agent_B",
+      "node": "qemu_node_2",
+      "message_id": "9d08aee06799",
+      "ok": true
+    },
+    {
+      "ts": 1790000958.64,
+      "event": "send_requested",
+      "route": "local",
+      "message_id": "9d08aee06799",
+      "kind": "bid",
+      "sender": "agent_B",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 241,
+      "sha256": "9e2c386d1a4e81e343fb9d8e53f025ebaea00698284d1dc891bdf961508a0935"
+    },
+    {
+      "ts": 1790000958.64,
+      "event": "recv_delivered",
+      "route": "local",
+      "message_id": "9d08aee06799",
+      "kind": "bid",
+      "sender": "agent_B",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 241,
+      "sha256": "9e2c386d1a4e81e343fb9d8e53f025ebaea00698284d1dc891bdf961508a0935"
+    },
+    {
+      "ts": 1790000958.64,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "c6fabc83bdc8",
+      "kind": "bid",
+      "sender": "agent_C",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 240,
+      "sha256": "8cd07547f4c03936d37fcfd0eb034c5aee7221bd402eae0b54b62666a96e8086"
+    },
+    {
+      "ts": 1790000958.642,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "9d08aee06799",
+      "kind": "bid",
+      "sender": "agent_B",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 241,
+      "sha256": "87f7f6931f9e791538285cd9a1632b0cd42cc55322d60da038063741647bebf7"
+    },
+    {
+      "ts": 1790000958.646,
+      "event": "send_confirmed",
+      "agent_id": "agent_C",
+      "node": "qemu_node_2",
+      "message_id": "c6fabc83bdc8",
+      "ok": true
+    },
+    {
+      "ts": 1790000958.646,
+      "event": "send_requested",
+      "route": "local",
+      "message_id": "c6fabc83bdc8",
+      "kind": "bid",
+      "sender": "agent_C",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 240,
+      "sha256": "a3b536bcab7a2c47f957f2e7da9fb52b9f7fe1dd5dd602302f3fd90020d48a8d"
+    },
+    {
+      "ts": 1790000958.646,
+      "event": "recv_delivered",
+      "route": "local",
+      "message_id": "c6fabc83bdc8",
+      "kind": "bid",
+      "sender": "agent_C",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 240,
+      "sha256": "a3b536bcab7a2c47f957f2e7da9fb52b9f7fe1dd5dd602302f3fd90020d48a8d"
+    },
+    {
+      "ts": 1790000958.648,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "c6fabc83bdc8",
+      "kind": "bid",
+      "sender": "agent_C",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 240,
+      "sha256": "8cd07547f4c03936d37fcfd0eb034c5aee7221bd402eae0b54b62666a96e8086"
+    },
+    {
+      "ts": 1790000958.7,
+      "event": "agent_disconnected",
+      "agent_id": "agent_A"
+    },
+    {
+      "ts": 1790000958.763,
+      "event": "agent_disconnected",
+      "agent_id": "agent_B"
+    },
+    {
+      "ts": 1790000958.825,
+      "event": "agent_disconnected",
+      "agent_id": "agent_C"
+    },
+    {
+      "ts": 1790000958.828,
+      "event": "agent_connected",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1"
+    },
+    {
+      "ts": 1790000958.841,
+      "event": "agent_connected",
+      "agent_id": "agent_B",
+      "node": "qemu_node_2"
+    },
+    {
+      "ts": 1790000958.857,
+      "event": "agent_connected",
+      "agent_id": "agent_C",
+      "node": "qemu_node_2"
+    },
+    {
+      "ts": 1790000958.857,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "ac9d5fb94d9a",
+      "kind": "bid",
+      "sender": "agent_A",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 232,
+      "sha256": "e08384c58c347addb50953b3d7317ba166d215552ba797c46a0adb2fa40f03d9"
+    },
+    {
+      "ts": 1790000958.861,
+      "event": "send_confirmed",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1",
+      "message_id": "ac9d5fb94d9a",
+      "ok": true
+    },
+    {
+      "ts": 1790000958.861,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "ac9d5fb94d9a",
+      "kind": "bid",
+      "sender": "agent_A",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 232,
+      "sha256": "b279c85755f2ecb7a95bca502438980ac3cef9d6c66d8c631cdd87062e0b9296"
+    },
+    {
+      "ts": 1790000958.864,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "ac9d5fb94d9a",
+      "kind": "bid",
+      "sender": "agent_A",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 232,
+      "sha256": "e08384c58c347addb50953b3d7317ba166d215552ba797c46a0adb2fa40f03d9"
+    },
+    {
+      "ts": 1790000958.868,
+      "event": "send_confirmed",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1",
+      "message_id": "ac9d5fb94d9a",
+      "ok": true
+    },
+    {
+      "ts": 1790000958.868,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "4296dfc4f49d",
+      "kind": "bid",
+      "sender": "agent_B",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 241,
+      "sha256": "cdb533b893ea48d132ca10978172ea4b635293970db7d7ae319c32c042ec46ed"
+    },
+    {
+      "ts": 1790000958.874,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "ac9d5fb94d9a",
+      "kind": "bid",
+      "sender": "agent_A",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 232,
+      "sha256": "b279c85755f2ecb7a95bca502438980ac3cef9d6c66d8c631cdd87062e0b9296"
+    },
+    {
+      "ts": 1790000958.877,
+      "event": "send_confirmed",
+      "agent_id": "agent_B",
+      "node": "qemu_node_2",
+      "message_id": "4296dfc4f49d",
+      "ok": true
+    },
+    {
+      "ts": 1790000958.878,
+      "event": "send_requested",
+      "route": "local",
+      "message_id": "4296dfc4f49d",
+      "kind": "bid",
+      "sender": "agent_B",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 241,
+      "sha256": "50ebb099683b0e18199312cd40f1c48dd0fe4e4e963fd8f632bd252d5b7d0a25"
+    },
+    {
+      "ts": 1790000958.878,
+      "event": "recv_delivered",
+      "route": "local",
+      "message_id": "4296dfc4f49d",
+      "kind": "bid",
+      "sender": "agent_B",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 241,
+      "sha256": "50ebb099683b0e18199312cd40f1c48dd0fe4e4e963fd8f632bd252d5b7d0a25"
+    },
+    {
+      "ts": 1790000958.878,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "97a5e7d492b1",
+      "kind": "bid",
+      "sender": "agent_C",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 239,
+      "sha256": "5835094604986f9ac7432ac4918b74808f5ff2345311990d15eea32b6bd6cc0b"
+    },
+    {
+      "ts": 1790000958.88,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "4296dfc4f49d",
+      "kind": "bid",
+      "sender": "agent_B",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 241,
+      "sha256": "cdb533b893ea48d132ca10978172ea4b635293970db7d7ae319c32c042ec46ed"
+    },
+    {
+      "ts": 1790000958.883,
+      "event": "send_confirmed",
+      "agent_id": "agent_C",
+      "node": "qemu_node_2",
+      "message_id": "97a5e7d492b1",
+      "ok": true
+    },
+    {
+      "ts": 1790000958.884,
+      "event": "send_requested",
+      "route": "local",
+      "message_id": "97a5e7d492b1",
+      "kind": "bid",
+      "sender": "agent_C",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 239,
+      "sha256": "a656645458e9b9e901f6fdb4ea6bce7f89e07851fbc598c9e45cbfb77c3259e0"
+    },
+    {
+      "ts": 1790000958.884,
+      "event": "recv_delivered",
+      "route": "local",
+      "message_id": "97a5e7d492b1",
+      "kind": "bid",
+      "sender": "agent_C",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 239,
+      "sha256": "a656645458e9b9e901f6fdb4ea6bce7f89e07851fbc598c9e45cbfb77c3259e0"
+    },
+    {
+      "ts": 1790000958.887,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "97a5e7d492b1",
+      "kind": "bid",
+      "sender": "agent_C",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 239,
+      "sha256": "5835094604986f9ac7432ac4918b74808f5ff2345311990d15eea32b6bd6cc0b"
+    },
+    {
+      "ts": 1790000958.887,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "90bc19515756",
+      "kind": "result",
+      "sender": "agent_A",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 181,
+      "sha256": "da997a7af3e062bc637d8abaad74aca46a507449417487a61daeab59564d8f31"
+    },
+    {
+      "ts": 1790000958.893,
+      "event": "send_confirmed",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1",
+      "message_id": "90bc19515756",
+      "ok": true
+    },
+    {
+      "ts": 1790000958.893,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "90bc19515756",
+      "kind": "result",
+      "sender": "agent_A",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 181,
+      "sha256": "9978d22cd5863b7ca8d0f37c9b689b385f7629f0e158d0b4b75169d57bea3511"
+    },
+    {
+      "ts": 1790000958.895,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "90bc19515756",
+      "kind": "result",
+      "sender": "agent_A",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 181,
+      "sha256": "da997a7af3e062bc637d8abaad74aca46a507449417487a61daeab59564d8f31"
+    },
+    {
+      "ts": 1790000958.903,
+      "event": "send_confirmed",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1",
+      "message_id": "90bc19515756",
+      "ok": true
+    },
+    {
+      "ts": 1790000958.907,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "90bc19515756",
+      "kind": "result",
+      "sender": "agent_A",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 181,
+      "sha256": "9978d22cd5863b7ca8d0f37c9b689b385f7629f0e158d0b4b75169d57bea3511"
+    },
+    {
+      "ts": 1790000958.95,
+      "event": "agent_disconnected",
+      "agent_id": "agent_A"
+    },
+    {
+      "ts": 1790000959.013,
+      "event": "agent_disconnected",
+      "agent_id": "agent_B"
+    },
+    {
+      "ts": 1790000959.029,
+      "event": "agent_disconnected",
+      "agent_id": "agent_C"
+    },
+    {
+      "ts": 1790000959.044,
+      "event": "agent_connected",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1"
+    },
+    {
+      "ts": 1790000959.06,
+      "event": "agent_connected",
+      "agent_id": "agent_B",
+      "node": "qemu_node_2"
+    },
+    {
+      "ts": 1790000959.076,
+      "event": "agent_connected",
+      "agent_id": "agent_C",
+      "node": "qemu_node_2"
+    },
+    {
+      "ts": 1790000959.138,
+      "event": "agent_disconnected",
+      "agent_id": "agent_A"
+    },
+    {
+      "ts": 1790000959.201,
+      "event": "agent_disconnected",
+      "agent_id": "agent_B"
+    },
+    {
+      "ts": 1790000959.264,
+      "event": "agent_disconnected",
+      "agent_id": "agent_C"
+    },
+    {
+      "ts": 1790000959.28,
+      "event": "agent_connected",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1"
+    },
+    {
+      "ts": 1790000959.294,
+      "event": "agent_connected",
+      "agent_id": "agent_B",
+      "node": "qemu_node_2"
+    },
+    {
+      "ts": 1790000959.309,
+      "event": "agent_connected",
+      "agent_id": "agent_C",
+      "node": "qemu_node_2"
+    },
+    {
+      "ts": 1790000959.371,
+      "event": "agent_disconnected",
+      "agent_id": "agent_A"
+    },
+    {
+      "ts": 1790000959.433,
+      "event": "agent_disconnected",
+      "agent_id": "agent_B"
+    },
+    {
+      "ts": 1790000959.496,
+      "event": "agent_disconnected",
+      "agent_id": "agent_C"
+    },
+    {
+      "ts": 1790000959.513,
+      "event": "agent_connected",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1"
+    },
+    {
+      "ts": 1790000959.513,
+      "event": "agent_connected",
+      "agent_id": "agent_B",
+      "node": "qemu_node_2"
+    },
+    {
+      "ts": 1790000959.527,
+      "event": "agent_connected",
+      "agent_id": "agent_C",
+      "node": "qemu_node_2"
+    },
+    {
+      "ts": 1790000959.528,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "b00554fd45f0",
+      "kind": "result",
+      "sender": "agent_A",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 191,
+      "sha256": "99796011738c4bc8bdfe244cc2252b41491dc047a943389890828f01591f6369"
+    },
+    {
+      "ts": 1790000959.532,
+      "event": "send_confirmed",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1",
+      "message_id": "b00554fd45f0",
+      "ok": true
+    },
+    {
+      "ts": 1790000959.532,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "b00554fd45f0",
+      "kind": "result",
+      "sender": "agent_A",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 191,
+      "sha256": "415830f4a7313a001dca62c33ebbac3a1105ae6a118fa23354227d7cd85ad24b"
+    },
+    {
+      "ts": 1790000959.534,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "b00554fd45f0",
+      "kind": "result",
+      "sender": "agent_A",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 191,
+      "sha256": "99796011738c4bc8bdfe244cc2252b41491dc047a943389890828f01591f6369"
+    },
+    {
+      "ts": 1790000959.541,
+      "event": "send_confirmed",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1",
+      "message_id": "b00554fd45f0",
+      "ok": true
+    },
+    {
+      "ts": 1790000959.542,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "3de5cbfeee4e",
+      "kind": "result",
+      "sender": "agent_B",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 190,
+      "sha256": "923b6c0cfa92a29b3c98f7606d3bb991599a18c29897664b33b02413a422a1b4"
+    },
+    {
+      "ts": 1790000959.548,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "3de5cbfeee4e",
+      "kind": "result",
+      "sender": "agent_B",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 190,
+      "sha256": "923b6c0cfa92a29b3c98f7606d3bb991599a18c29897664b33b02413a422a1b4"
+    },
+    {
+      "ts": 1790000959.552,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "b00554fd45f0",
+      "kind": "result",
+      "sender": "agent_A",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 191,
+      "sha256": "415830f4a7313a001dca62c33ebbac3a1105ae6a118fa23354227d7cd85ad24b"
+    },
+    {
+      "ts": 1790000959.553,
+      "event": "send_confirmed",
+      "agent_id": "agent_B",
+      "node": "qemu_node_2",
+      "message_id": "3de5cbfeee4e",
+      "ok": true
+    },
+    {
+      "ts": 1790000959.553,
+      "event": "send_requested",
+      "route": "local",
+      "message_id": "3de5cbfeee4e",
+      "kind": "result",
+      "sender": "agent_B",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 190,
+      "sha256": "974e884c7b7d169e1d17438bc14d4d3cce69ba245fd3207d2d75215f2812badf"
+    },
+    {
+      "ts": 1790000959.553,
+      "event": "recv_delivered",
+      "route": "local",
+      "message_id": "3de5cbfeee4e",
+      "kind": "result",
+      "sender": "agent_B",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 190,
+      "sha256": "974e884c7b7d169e1d17438bc14d4d3cce69ba245fd3207d2d75215f2812badf"
+    },
+    {
+      "ts": 1790000959.553,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "b5940366cabe",
+      "kind": "result",
+      "sender": "agent_C",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 189,
+      "sha256": "4419fae3c32deee92981b26ab88589f464216a53ad53d455e09c7f1f66dc1c87"
+    },
+    {
+      "ts": 1790000959.557,
+      "event": "send_confirmed",
+      "agent_id": "agent_C",
+      "node": "qemu_node_2",
+      "message_id": "b5940366cabe",
+      "ok": true
+    },
+    {
+      "ts": 1790000959.557,
+      "event": "send_requested",
+      "route": "local",
+      "message_id": "b5940366cabe",
+      "kind": "result",
+      "sender": "agent_C",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 189,
+      "sha256": "55c7d6905203be2d4f288415a3e920f85b8d08c8d6b25eb211ea50251abfd792"
+    },
+    {
+      "ts": 1790000959.557,
+      "event": "recv_delivered",
+      "route": "local",
+      "message_id": "b5940366cabe",
+      "kind": "result",
+      "sender": "agent_C",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 189,
+      "sha256": "55c7d6905203be2d4f288415a3e920f85b8d08c8d6b25eb211ea50251abfd792"
+    },
+    {
+      "ts": 1790000959.56,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "b5940366cabe",
+      "kind": "result",
+      "sender": "agent_C",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 189,
+      "sha256": "4419fae3c32deee92981b26ab88589f464216a53ad53d455e09c7f1f66dc1c87"
+    },
+    {
+      "ts": 1790000959.623,
+      "event": "agent_disconnected",
+      "agent_id": "agent_A"
+    },
+    {
+      "ts": 1790000959.685,
+      "event": "agent_disconnected",
+      "agent_id": "agent_B"
+    },
+    {
+      "ts": 1790000959.732,
+      "event": "agent_disconnected",
+      "agent_id": "agent_C"
+    },
+    {
+      "ts": 1790000959.734,
+      "event": "agent_connected",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1"
+    },
+    {
+      "ts": 1790000959.735,
+      "event": "agent_connected",
+      "agent_id": "agent_B",
+      "node": "qemu_node_2"
+    },
+    {
+      "ts": 1790000959.747,
+      "event": "agent_connected",
+      "agent_id": "agent_C",
+      "node": "qemu_node_2"
+    },
+    {
+      "ts": 1790000959.747,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "e54083309974",
+      "kind": "bid",
+      "sender": "agent_A",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 242,
+      "sha256": "dc44ee288693c479416ff1201a44de31be809c4d0a1692205dafc1196b50d414"
+    },
+    {
+      "ts": 1790000959.752,
+      "event": "send_confirmed",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1",
+      "message_id": "e54083309974",
+      "ok": true
+    },
+    {
+      "ts": 1790000959.753,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "e54083309974",
+      "kind": "bid",
+      "sender": "agent_A",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 242,
+      "sha256": "28efa3116b36e10d33d015dd29a1eda7797b4569ff2073a506510cb7de8ec706"
+    },
+    {
+      "ts": 1790000959.755,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "e54083309974",
+      "kind": "bid",
+      "sender": "agent_A",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 242,
+      "sha256": "dc44ee288693c479416ff1201a44de31be809c4d0a1692205dafc1196b50d414"
+    },
+    {
+      "ts": 1790000959.758,
+      "event": "send_confirmed",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1",
+      "message_id": "e54083309974",
+      "ok": true
+    },
+    {
+      "ts": 1790000959.758,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "f562bffba0d5",
+      "kind": "bid",
+      "sender": "agent_B",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 241,
+      "sha256": "434f2b9205cee6727a302fb7e673ea09deac3de7270d263cafffb3acce74aa15"
+    },
+    {
+      "ts": 1790000959.768,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "f562bffba0d5",
+      "kind": "bid",
+      "sender": "agent_B",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 241,
+      "sha256": "434f2b9205cee6727a302fb7e673ea09deac3de7270d263cafffb3acce74aa15"
+    },
+    {
+      "ts": 1790000959.778,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "e54083309974",
+      "kind": "bid",
+      "sender": "agent_A",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 242,
+      "sha256": "28efa3116b36e10d33d015dd29a1eda7797b4569ff2073a506510cb7de8ec706"
+    },
+    {
+      "ts": 1790000959.779,
+      "event": "send_confirmed",
+      "agent_id": "agent_B",
+      "node": "qemu_node_2",
+      "message_id": "f562bffba0d5",
+      "ok": true
+    },
+    {
+      "ts": 1790000959.779,
+      "event": "send_requested",
+      "route": "local",
+      "message_id": "f562bffba0d5",
+      "kind": "bid",
+      "sender": "agent_B",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 241,
+      "sha256": "b3111c0d33533b12300978dacf3c34411c3cd0e5521291224fb65b80d00fb6cc"
+    },
+    {
+      "ts": 1790000959.779,
+      "event": "recv_delivered",
+      "route": "local",
+      "message_id": "f562bffba0d5",
+      "kind": "bid",
+      "sender": "agent_B",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 241,
+      "sha256": "b3111c0d33533b12300978dacf3c34411c3cd0e5521291224fb65b80d00fb6cc"
+    },
+    {
+      "ts": 1790000959.779,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "91261aa32ac5",
+      "kind": "bid",
+      "sender": "agent_C",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 242,
+      "sha256": "61307e3b6dd34afb5c6acf72edd87292e1e173dce0279531097691e321320d2d"
+    },
+    {
+      "ts": 1790000959.784,
+      "event": "send_confirmed",
+      "agent_id": "agent_C",
+      "node": "qemu_node_2",
+      "message_id": "91261aa32ac5",
+      "ok": true
+    },
+    {
+      "ts": 1790000959.784,
+      "event": "send_requested",
+      "route": "local",
+      "message_id": "91261aa32ac5",
+      "kind": "bid",
+      "sender": "agent_C",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 242,
+      "sha256": "7dd3e6a517cc7d8fe6ced5181b460a823339ceb01a089c6cd3635df67303ebf3"
+    },
+    {
+      "ts": 1790000959.784,
+      "event": "recv_delivered",
+      "route": "local",
+      "message_id": "91261aa32ac5",
+      "kind": "bid",
+      "sender": "agent_C",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 242,
+      "sha256": "7dd3e6a517cc7d8fe6ced5181b460a823339ceb01a089c6cd3635df67303ebf3"
+    },
+    {
+      "ts": 1790000959.787,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "91261aa32ac5",
+      "kind": "bid",
+      "sender": "agent_C",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 242,
+      "sha256": "61307e3b6dd34afb5c6acf72edd87292e1e173dce0279531097691e321320d2d"
+    },
+    {
+      "ts": 1790000959.787,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "e5ee1ce5c95e",
+      "kind": "result",
+      "sender": "agent_A",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 180,
+      "sha256": "a5ae6c35026eb80ce68b636e602fa3f9979a518b9b234f8e198ae6403a2dbd79"
+    },
+    {
+      "ts": 1790000959.792,
+      "event": "send_confirmed",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1",
+      "message_id": "e5ee1ce5c95e",
+      "ok": true
+    },
+    {
+      "ts": 1790000959.792,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "e5ee1ce5c95e",
+      "kind": "result",
+      "sender": "agent_A",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 180,
+      "sha256": "01ce00d3c8175e969c87ff4d7e6d321de227251ed9592d41aef23488ca5eb067"
+    },
+    {
+      "ts": 1790000959.798,
+      "event": "send_confirmed",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1",
+      "message_id": "e5ee1ce5c95e",
+      "ok": true
+    },
+    {
+      "ts": 1790000960.107,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "e5ee1ce5c95e",
+      "kind": "result",
+      "sender": "agent_A",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 180,
+      "sha256": "a5ae6c35026eb80ce68b636e602fa3f9979a518b9b234f8e198ae6403a2dbd79"
+    },
+    {
+      "ts": 1790000960.107,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "7919e00f00cd",
+      "kind": "cross_check",
+      "sender": "agent_B",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 301,
+      "sha256": "48af768b8bd282d40599c178cd9c6605eb5f6b30f29b74ea81a75954221b1c30"
+    },
+    {
+      "ts": 1790000960.109,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "e5ee1ce5c95e",
+      "kind": "result",
+      "sender": "agent_A",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 180,
+      "sha256": "01ce00d3c8175e969c87ff4d7e6d321de227251ed9592d41aef23488ca5eb067"
+    },
+    {
+      "ts": 1790000960.118,
+      "event": "send_confirmed",
+      "agent_id": "agent_B",
+      "node": "qemu_node_2",
+      "message_id": "7919e00f00cd",
+      "ok": true
+    },
+    {
+      "ts": 1790000960.122,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "7919e00f00cd",
+      "kind": "cross_check",
+      "sender": "agent_B",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 301,
+      "sha256": "48af768b8bd282d40599c178cd9c6605eb5f6b30f29b74ea81a75954221b1c30"
+    },
+    {
+      "ts": 1790000960.122,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "18b57e437a5f",
+      "kind": "ack",
+      "sender": "agent_A",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 189,
+      "sha256": "7eaf159140bd15e42c9ddde07c1ff85c2cb70d7be60fe53cddfa6e88ce2bc5dc"
+    },
+    {
+      "ts": 1790000960.126,
+      "event": "send_confirmed",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1",
+      "message_id": "18b57e437a5f",
+      "ok": true
+    },
+    {
+      "ts": 1790000960.128,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "18b57e437a5f",
+      "kind": "ack",
+      "sender": "agent_A",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 189,
+      "sha256": "7eaf159140bd15e42c9ddde07c1ff85c2cb70d7be60fe53cddfa6e88ce2bc5dc"
+    },
+    {
+      "ts": 1790000960.128,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "d4e3d23f0883",
+      "kind": "cross_check",
+      "sender": "agent_C",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 301,
+      "sha256": "91e24babaad6c4cf844e5a705b2ca2c3da4fa89f25a947a279685fc001e0899e"
+    },
+    {
+      "ts": 1790000960.134,
+      "event": "send_confirmed",
+      "agent_id": "agent_C",
+      "node": "qemu_node_2",
+      "message_id": "d4e3d23f0883",
+      "ok": true
+    },
+    {
+      "ts": 1790000960.137,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "d4e3d23f0883",
+      "kind": "cross_check",
+      "sender": "agent_C",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 301,
+      "sha256": "91e24babaad6c4cf844e5a705b2ca2c3da4fa89f25a947a279685fc001e0899e"
+    },
+    {
+      "ts": 1790000960.137,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "9f65f60d0296",
+      "kind": "ack",
+      "sender": "agent_A",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 189,
+      "sha256": "e82c3b279bdda295960968f0f64935a74c6d6da5b2a83cbf0699dd359a7502ac"
+    },
+    {
+      "ts": 1790000960.147,
+      "event": "send_confirmed",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1",
+      "message_id": "9f65f60d0296",
+      "ok": true
+    },
+    {
+      "ts": 1790000960.15,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "9f65f60d0296",
+      "kind": "ack",
+      "sender": "agent_A",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 189,
+      "sha256": "e82c3b279bdda295960968f0f64935a74c6d6da5b2a83cbf0699dd359a7502ac"
+    },
+    {
+      "ts": 1790000960.201,
+      "event": "agent_disconnected",
+      "agent_id": "agent_A"
+    },
+    {
+      "ts": 1790000960.248,
+      "event": "agent_disconnected",
+      "agent_id": "agent_B"
+    },
+    {
+      "ts": 1790000960.263,
+      "event": "agent_disconnected",
+      "agent_id": "agent_C"
+    },
+    {
+      "ts": 1790000960.278,
+      "event": "agent_connected",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1"
+    },
+    {
+      "ts": 1790000960.294,
+      "event": "agent_connected",
+      "agent_id": "agent_B",
+      "node": "qemu_node_2"
+    },
+    {
+      "ts": 1790000960.294,
+      "event": "agent_connected",
+      "agent_id": "agent_C",
+      "node": "qemu_node_2"
+    },
+    {
+      "ts": 1790000960.295,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "f576672a82f2",
+      "kind": "bid",
+      "sender": "agent_A",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 241,
+      "sha256": "9f44bc30b9cc2e8dfb004ad9fad2c02bdc20c313f617aa41b2b39ccd0a56aeef"
+    },
+    {
+      "ts": 1790000960.301,
+      "event": "send_confirmed",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1",
+      "message_id": "f576672a82f2",
+      "ok": true
+    },
+    {
+      "ts": 1790000960.301,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "f576672a82f2",
+      "kind": "bid",
+      "sender": "agent_A",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 241,
+      "sha256": "02a3cf68867c72ab21f6d171e66945c9bfb62a56e1ea6ae61703c757097f202b"
+    },
+    {
+      "ts": 1790000960.305,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "f576672a82f2",
+      "kind": "bid",
+      "sender": "agent_A",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 241,
+      "sha256": "9f44bc30b9cc2e8dfb004ad9fad2c02bdc20c313f617aa41b2b39ccd0a56aeef"
+    },
+    {
+      "ts": 1790000960.307,
+      "event": "send_confirmed",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1",
+      "message_id": "f576672a82f2",
+      "ok": true
+    },
+    {
+      "ts": 1790000960.308,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "742358263ab8",
+      "kind": "bid",
+      "sender": "agent_B",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 242,
+      "sha256": "e6c6176f4cf35b857fa736a0433c9effd44f3c1a030a35da822456bf7d58455d"
+    },
+    {
+      "ts": 1790000960.315,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "f576672a82f2",
+      "kind": "bid",
+      "sender": "agent_A",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 241,
+      "sha256": "02a3cf68867c72ab21f6d171e66945c9bfb62a56e1ea6ae61703c757097f202b"
+    },
+    {
+      "ts": 1790000960.318,
+      "event": "send_confirmed",
+      "agent_id": "agent_B",
+      "node": "qemu_node_2",
+      "message_id": "742358263ab8",
+      "ok": true
+    },
+    {
+      "ts": 1790000960.318,
+      "event": "send_requested",
+      "route": "local",
+      "message_id": "742358263ab8",
+      "kind": "bid",
+      "sender": "agent_B",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 242,
+      "sha256": "3ff0c6e2292dcc0e0ebf8fd0b3a79bc2f8bae11691ee396cf9d48da9fa9e922c"
+    },
+    {
+      "ts": 1790000960.318,
+      "event": "recv_delivered",
+      "route": "local",
+      "message_id": "742358263ab8",
+      "kind": "bid",
+      "sender": "agent_B",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 242,
+      "sha256": "3ff0c6e2292dcc0e0ebf8fd0b3a79bc2f8bae11691ee396cf9d48da9fa9e922c"
+    },
+    {
+      "ts": 1790000960.319,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "4490476f0de3",
+      "kind": "bid",
+      "sender": "agent_C",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 242,
+      "sha256": "90af82d41df043eb8bc61b06b9bbccd70bd001765bd257a940c6433221f37dd2"
+    },
+    {
+      "ts": 1790000960.32,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "742358263ab8",
+      "kind": "bid",
+      "sender": "agent_B",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 242,
+      "sha256": "e6c6176f4cf35b857fa736a0433c9effd44f3c1a030a35da822456bf7d58455d"
+    },
+    {
+      "ts": 1790000960.325,
+      "event": "send_confirmed",
+      "agent_id": "agent_C",
+      "node": "qemu_node_2",
+      "message_id": "4490476f0de3",
+      "ok": true
+    },
+    {
+      "ts": 1790000960.325,
+      "event": "send_requested",
+      "route": "local",
+      "message_id": "4490476f0de3",
+      "kind": "bid",
+      "sender": "agent_C",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 242,
+      "sha256": "163b80dff2add1241242b715a4cc9bc061c2ee5121d7cb6b0cc524073ddc4b56"
+    },
+    {
+      "ts": 1790000960.326,
+      "event": "recv_delivered",
+      "route": "local",
+      "message_id": "4490476f0de3",
+      "kind": "bid",
+      "sender": "agent_C",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 242,
+      "sha256": "163b80dff2add1241242b715a4cc9bc061c2ee5121d7cb6b0cc524073ddc4b56"
+    },
+    {
+      "ts": 1790000960.328,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "4490476f0de3",
+      "kind": "bid",
+      "sender": "agent_C",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 242,
+      "sha256": "90af82d41df043eb8bc61b06b9bbccd70bd001765bd257a940c6433221f37dd2"
+    },
+    {
+      "ts": 1790000960.387,
+      "event": "agent_disconnected",
+      "agent_id": "agent_A"
+    },
+    {
+      "ts": 1790000960.45,
+      "event": "agent_disconnected",
+      "agent_id": "agent_B"
+    },
+    {
+      "ts": 1790000960.497,
+      "event": "agent_disconnected",
+      "agent_id": "agent_C"
+    },
+    {
+      "ts": 1790000960.53,
+      "event": "agent_connected",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1"
+    },
+    {
+      "ts": 1790000960.531,
+      "event": "agent_connected",
+      "agent_id": "agent_B",
+      "node": "qemu_node_2"
+    },
+    {
+      "ts": 1790000960.531,
+      "event": "agent_connected",
+      "agent_id": "agent_C",
+      "node": "qemu_node_2"
+    },
+    {
+      "ts": 1790000960.531,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "7d903b037cb3",
+      "kind": "bid",
+      "sender": "agent_A",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 242,
+      "sha256": "f8b713687bd0a3fa6914aa90540dd8cdcde81de3f2dc7e67e5955e034addd162"
+    },
+    {
+      "ts": 1790000960.537,
+      "event": "send_confirmed",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1",
+      "message_id": "7d903b037cb3",
+      "ok": true
+    },
+    {
+      "ts": 1790000960.537,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "7d903b037cb3",
+      "kind": "bid",
+      "sender": "agent_A",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 242,
+      "sha256": "66766c9595eb07141df1e1fb4acf32fa8dd884864c83f35849549d64f51f4117"
+    },
+    {
+      "ts": 1790000960.54,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "7d903b037cb3",
+      "kind": "bid",
+      "sender": "agent_A",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 242,
+      "sha256": "f8b713687bd0a3fa6914aa90540dd8cdcde81de3f2dc7e67e5955e034addd162"
+    },
+    {
+      "ts": 1790000960.542,
+      "event": "send_confirmed",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1",
+      "message_id": "7d903b037cb3",
+      "ok": true
+    },
+    {
+      "ts": 1790000960.542,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "7f9d8af30b15",
+      "kind": "bid",
+      "sender": "agent_B",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 242,
+      "sha256": "dd7c1b366c1fcd40ac87f0d5508fb74f8a835a3a158ef14dacbf1b0d6361372f"
+    },
+    {
+      "ts": 1790000960.548,
+      "event": "send_confirmed",
+      "agent_id": "agent_B",
+      "node": "qemu_node_2",
+      "message_id": "7f9d8af30b15",
+      "ok": true
+    },
+    {
+      "ts": 1790000960.549,
+      "event": "send_requested",
+      "route": "local",
+      "message_id": "7f9d8af30b15",
+      "kind": "bid",
+      "sender": "agent_B",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 242,
+      "sha256": "01b60918ae3598adeeab20a0b98ea7d6742046372cfbf0a8afc73edde857ac7d"
+    },
+    {
+      "ts": 1790000960.549,
+      "event": "recv_delivered",
+      "route": "local",
+      "message_id": "7f9d8af30b15",
+      "kind": "bid",
+      "sender": "agent_B",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 242,
+      "sha256": "01b60918ae3598adeeab20a0b98ea7d6742046372cfbf0a8afc73edde857ac7d"
+    },
+    {
+      "ts": 1790000960.549,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "e9ce48a1a679",
+      "kind": "bid",
+      "sender": "agent_C",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 242,
+      "sha256": "72feadbf62bd28967d7629878b7007435855bea3b8ac8c6a2c2c06f0db623d22"
+    },
+    {
+      "ts": 1790000960.551,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "7f9d8af30b15",
+      "kind": "bid",
+      "sender": "agent_B",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 242,
+      "sha256": "dd7c1b366c1fcd40ac87f0d5508fb74f8a835a3a158ef14dacbf1b0d6361372f"
+    },
+    {
+      "ts": 1790000960.559,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "e9ce48a1a679",
+      "kind": "bid",
+      "sender": "agent_C",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 242,
+      "sha256": "72feadbf62bd28967d7629878b7007435855bea3b8ac8c6a2c2c06f0db623d22"
+    },
+    {
+      "ts": 1790000960.561,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "7d903b037cb3",
+      "kind": "bid",
+      "sender": "agent_A",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 242,
+      "sha256": "66766c9595eb07141df1e1fb4acf32fa8dd884864c83f35849549d64f51f4117"
+    },
+    {
+      "ts": 1790000960.561,
+      "event": "send_confirmed",
+      "agent_id": "agent_C",
+      "node": "qemu_node_2",
+      "message_id": "e9ce48a1a679",
+      "ok": true
+    },
+    {
+      "ts": 1790000960.561,
+      "event": "send_requested",
+      "route": "local",
+      "message_id": "e9ce48a1a679",
+      "kind": "bid",
+      "sender": "agent_C",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 242,
+      "sha256": "01cb2d3bafff17e7595aec7a5007354fd0b21cd5e7e68b18e4493b77c19f55d6"
+    },
+    {
+      "ts": 1790000960.562,
+      "event": "recv_delivered",
+      "route": "local",
+      "message_id": "e9ce48a1a679",
+      "kind": "bid",
+      "sender": "agent_C",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 242,
+      "sha256": "01cb2d3bafff17e7595aec7a5007354fd0b21cd5e7e68b18e4493b77c19f55d6"
+    },
+    {
+      "ts": 1790000960.562,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "fe283360edff",
+      "kind": "result",
+      "sender": "agent_A",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 181,
+      "sha256": "7f162be7f07ddbeccc24e3e1d5809886f1bbfce464cdd4818c8bad23e057c988"
+    },
+    {
+      "ts": 1790000960.567,
+      "event": "send_confirmed",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1",
+      "message_id": "fe283360edff",
+      "ok": true
+    },
+    {
+      "ts": 1790000960.567,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "fe283360edff",
+      "kind": "result",
+      "sender": "agent_A",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 181,
+      "sha256": "acaf45358740103e5860405152c2c36c78cb423edf92944c5030f1bd2e2d24db"
+    },
+    {
+      "ts": 1790000960.57,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "fe283360edff",
+      "kind": "result",
+      "sender": "agent_A",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 181,
+      "sha256": "7f162be7f07ddbeccc24e3e1d5809886f1bbfce464cdd4818c8bad23e057c988"
+    },
+    {
+      "ts": 1790000960.572,
+      "event": "send_confirmed",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1",
+      "message_id": "fe283360edff",
+      "ok": true
+    },
+    {
+      "ts": 1790000960.572,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "43e0d0c55e0e",
+      "kind": "cross_check",
+      "sender": "agent_B",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 301,
+      "sha256": "68710a1c35a9dc0b4cdc65a064748ef3051a8a6b67147d8d852e505141c0e323"
+    },
+    {
+      "ts": 1790000960.576,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "fe283360edff",
+      "kind": "result",
+      "sender": "agent_A",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 181,
+      "sha256": "acaf45358740103e5860405152c2c36c78cb423edf92944c5030f1bd2e2d24db"
+    },
+    {
+      "ts": 1790000960.58,
+      "event": "send_confirmed",
+      "agent_id": "agent_B",
+      "node": "qemu_node_2",
+      "message_id": "43e0d0c55e0e",
+      "ok": true
+    },
+    {
+      "ts": 1790000960.583,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "43e0d0c55e0e",
+      "kind": "cross_check",
+      "sender": "agent_B",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 301,
+      "sha256": "68710a1c35a9dc0b4cdc65a064748ef3051a8a6b67147d8d852e505141c0e323"
+    },
+    {
+      "ts": 1790000960.583,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "ff99af1440f5",
+      "kind": "ack",
+      "sender": "agent_A",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 188,
+      "sha256": "b3f8bed02996add6f24c0662228fe013c5fcd164cea736e9c5b631d5ad975b49"
+    },
+    {
+      "ts": 1790000960.588,
+      "event": "send_confirmed",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1",
+      "message_id": "ff99af1440f5",
+      "ok": true
+    },
+    {
+      "ts": 1790000960.59,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "ff99af1440f5",
+      "kind": "ack",
+      "sender": "agent_A",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 188,
+      "sha256": "b3f8bed02996add6f24c0662228fe013c5fcd164cea736e9c5b631d5ad975b49"
+    },
+    {
+      "ts": 1790000960.59,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "6ac5765f5e1c",
+      "kind": "cross_check",
+      "sender": "agent_C",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 301,
+      "sha256": "a8169455fe74e478161e13ff166f6d9d00ff3763033dde53ab54cd89ea5ef291"
+    },
+    {
+      "ts": 1790000960.6,
+      "event": "send_confirmed",
+      "agent_id": "agent_C",
+      "node": "qemu_node_2",
+      "message_id": "6ac5765f5e1c",
+      "ok": true
+    },
+    {
+      "ts": 1790000960.604,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "6ac5765f5e1c",
+      "kind": "cross_check",
+      "sender": "agent_C",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 301,
+      "sha256": "a8169455fe74e478161e13ff166f6d9d00ff3763033dde53ab54cd89ea5ef291"
+    },
+    {
+      "ts": 1790000960.604,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "926cb823afef",
+      "kind": "ack",
+      "sender": "agent_A",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 189,
+      "sha256": "20324d44c498cb9b1bb4b62e70937ecd6688a0bd04d821997050f3303c3e4476"
+    },
+    {
+      "ts": 1790000960.608,
+      "event": "send_confirmed",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1",
+      "message_id": "926cb823afef",
+      "ok": true
+    },
+    {
+      "ts": 1790000960.611,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "926cb823afef",
+      "kind": "ack",
+      "sender": "agent_A",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 189,
+      "sha256": "20324d44c498cb9b1bb4b62e70937ecd6688a0bd04d821997050f3303c3e4476"
+    },
+    {
+      "ts": 1790000960.669,
+      "event": "agent_disconnected",
+      "agent_id": "agent_A"
+    },
+    {
+      "ts": 1790000960.716,
+      "event": "agent_disconnected",
+      "agent_id": "agent_B"
+    },
+    {
+      "ts": 1790000960.73,
+      "event": "agent_disconnected",
+      "agent_id": "agent_C"
+    },
+    {
+      "ts": 1790000960.746,
+      "event": "agent_connected",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1"
+    },
+    {
+      "ts": 1790000960.747,
+      "event": "agent_connected",
+      "agent_id": "agent_B",
+      "node": "qemu_node_2"
+    },
+    {
+      "ts": 1790000960.762,
+      "event": "agent_connected",
+      "agent_id": "agent_C",
+      "node": "qemu_node_2"
+    },
+    {
+      "ts": 1790000960.824,
+      "event": "agent_disconnected",
+      "agent_id": "agent_A"
+    },
+    {
+      "ts": 1790000960.888,
+      "event": "agent_disconnected",
+      "agent_id": "agent_B"
+    },
+    {
+      "ts": 1790000960.951,
+      "event": "agent_disconnected",
+      "agent_id": "agent_C"
+    },
+    {
+      "ts": 1790000960.967,
+      "event": "agent_connected",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1"
+    },
+    {
+      "ts": 1790000960.982,
+      "event": "agent_connected",
+      "agent_id": "agent_B",
+      "node": "qemu_node_2"
+    },
+    {
+      "ts": 1790000960.983,
+      "event": "agent_connected",
+      "agent_id": "agent_C",
+      "node": "qemu_node_2"
+    },
+    {
+      "ts": 1790000961.045,
+      "event": "agent_disconnected",
+      "agent_id": "agent_A"
+    },
+    {
+      "ts": 1790000961.107,
+      "event": "agent_disconnected",
+      "agent_id": "agent_B"
+    },
+    {
+      "ts": 1790000961.17,
+      "event": "agent_disconnected",
+      "agent_id": "agent_C"
+    },
+    {
+      "ts": 1790000961.185,
+      "event": "agent_connected",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1"
+    },
+    {
+      "ts": 1790000961.201,
+      "event": "agent_connected",
+      "agent_id": "agent_B",
+      "node": "qemu_node_2"
+    },
+    {
+      "ts": 1790000961.201,
+      "event": "agent_connected",
+      "agent_id": "agent_C",
+      "node": "qemu_node_2"
+    },
+    {
+      "ts": 1790000961.202,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "28212f3ddc26",
+      "kind": "result",
+      "sender": "agent_A",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 191,
+      "sha256": "df5bd65b06c9641256ed2ac0648b3345cb43250294157201cfcf409873398e7d"
+    },
+    {
+      "ts": 1790000961.207,
+      "event": "send_confirmed",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1",
+      "message_id": "28212f3ddc26",
+      "ok": true
+    },
+    {
+      "ts": 1790000961.207,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "28212f3ddc26",
+      "kind": "result",
+      "sender": "agent_A",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 191,
+      "sha256": "9e311afea8fc8e1356b5f46b5b6e0467632bb04faf4213b0e3c73a93da7303e9"
+    },
+    {
+      "ts": 1790000961.209,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "28212f3ddc26",
+      "kind": "result",
+      "sender": "agent_A",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 191,
+      "sha256": "df5bd65b06c9641256ed2ac0648b3345cb43250294157201cfcf409873398e7d"
+    },
+    {
+      "ts": 1790000961.215,
+      "event": "send_confirmed",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1",
+      "message_id": "28212f3ddc26",
+      "ok": true
+    },
+    {
+      "ts": 1790000961.216,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "394177458190",
+      "kind": "result",
+      "sender": "agent_B",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 191,
+      "sha256": "1e67251e4897cd88a45db2ec6b233848d3b16824a04e12bc5407f12c43a58c5c"
+    },
+    {
+      "ts": 1790000961.223,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "394177458190",
+      "kind": "result",
+      "sender": "agent_B",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 191,
+      "sha256": "1e67251e4897cd88a45db2ec6b233848d3b16824a04e12bc5407f12c43a58c5c"
+    },
+    {
+      "ts": 1790000961.232,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "28212f3ddc26",
+      "kind": "result",
+      "sender": "agent_A",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 191,
+      "sha256": "9e311afea8fc8e1356b5f46b5b6e0467632bb04faf4213b0e3c73a93da7303e9"
+    },
+    {
+      "ts": 1790000961.232,
+      "event": "send_confirmed",
+      "agent_id": "agent_B",
+      "node": "qemu_node_2",
+      "message_id": "394177458190",
+      "ok": true
+    },
+    {
+      "ts": 1790000961.232,
+      "event": "send_requested",
+      "route": "local",
+      "message_id": "394177458190",
+      "kind": "result",
+      "sender": "agent_B",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 191,
+      "sha256": "1b8d0c4b81767a9244ee1b79b07127e49c0a592234f13dc7e89e61029947752b"
+    },
+    {
+      "ts": 1790000961.233,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "ab5b4fe537de",
+      "kind": "result",
+      "sender": "agent_C",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 190,
+      "sha256": "7d6b68539bef23ffcff7c14cae4472ddd04e17cbede0382cc866223eb5c5d7d2"
+    },
+    {
+      "ts": 1790000961.233,
+      "event": "recv_delivered",
+      "route": "local",
+      "message_id": "394177458190",
+      "kind": "result",
+      "sender": "agent_B",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 191,
+      "sha256": "1b8d0c4b81767a9244ee1b79b07127e49c0a592234f13dc7e89e61029947752b"
+    },
+    {
+      "ts": 1790000961.237,
+      "event": "send_confirmed",
+      "agent_id": "agent_C",
+      "node": "qemu_node_2",
+      "message_id": "ab5b4fe537de",
+      "ok": true
+    },
+    {
+      "ts": 1790000961.237,
+      "event": "send_requested",
+      "route": "local",
+      "message_id": "ab5b4fe537de",
+      "kind": "result",
+      "sender": "agent_C",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 190,
+      "sha256": "0607e1af27a14dd229a22a6041448762e5034a063f9009765741b3a577356afd"
+    },
+    {
+      "ts": 1790000961.238,
+      "event": "recv_delivered",
+      "route": "local",
+      "message_id": "ab5b4fe537de",
+      "kind": "result",
+      "sender": "agent_C",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 190,
+      "sha256": "0607e1af27a14dd229a22a6041448762e5034a063f9009765741b3a577356afd"
+    },
+    {
+      "ts": 1790000961.24,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "ab5b4fe537de",
+      "kind": "result",
+      "sender": "agent_C",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 190,
+      "sha256": "7d6b68539bef23ffcff7c14cae4472ddd04e17cbede0382cc866223eb5c5d7d2"
+    },
+    {
+      "ts": 1790000961.294,
+      "event": "agent_disconnected",
+      "agent_id": "agent_A"
+    },
+    {
+      "ts": 1790000961.355,
+      "event": "agent_disconnected",
+      "agent_id": "agent_B"
+    },
+    {
+      "ts": 1790000961.419,
+      "event": "agent_disconnected",
+      "agent_id": "agent_C"
+    },
+    {
+      "ts": 1790000961.434,
+      "event": "agent_connected",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1"
+    },
+    {
+      "ts": 1790000961.449,
+      "event": "agent_connected",
+      "agent_id": "agent_B",
+      "node": "qemu_node_2"
+    },
+    {
+      "ts": 1790000961.464,
+      "event": "agent_connected",
+      "agent_id": "agent_C",
+      "node": "qemu_node_2"
+    },
+    {
+      "ts": 1790000961.464,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "ecd73dabd14e",
+      "kind": "bid",
+      "sender": "agent_A",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 237,
+      "sha256": "d6d1da8d9cc2246a82ef69ba0b3b432190eef42a13242f606d1d7afaf68fc625"
+    },
+    {
+      "ts": 1790000961.469,
+      "event": "send_confirmed",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1",
+      "message_id": "ecd73dabd14e",
+      "ok": true
+    },
+    {
+      "ts": 1790000961.469,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "ecd73dabd14e",
+      "kind": "bid",
+      "sender": "agent_A",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 237,
+      "sha256": "9297c8e06f5f7cdde5923ca6dd02f51e56d30c3e4586fa85e182837f7dea6437"
+    },
+    {
+      "ts": 1790000961.471,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "ecd73dabd14e",
+      "kind": "bid",
+      "sender": "agent_A",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 237,
+      "sha256": "d6d1da8d9cc2246a82ef69ba0b3b432190eef42a13242f606d1d7afaf68fc625"
+    },
+    {
+      "ts": 1790000961.48,
+      "event": "send_confirmed",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1",
+      "message_id": "ecd73dabd14e",
+      "ok": true
+    },
+    {
+      "ts": 1790000961.48,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "431f8f1df55a",
+      "kind": "bid",
+      "sender": "agent_B",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 242,
+      "sha256": "0d5af490a829188c3818ccdf347b32334c1dbd0ded18ff5305b7276bebfb07f0"
+    },
+    {
+      "ts": 1790000961.49,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "431f8f1df55a",
+      "kind": "bid",
+      "sender": "agent_B",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 242,
+      "sha256": "0d5af490a829188c3818ccdf347b32334c1dbd0ded18ff5305b7276bebfb07f0"
+    },
+    {
+      "ts": 1790000961.492,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "ecd73dabd14e",
+      "kind": "bid",
+      "sender": "agent_A",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 237,
+      "sha256": "9297c8e06f5f7cdde5923ca6dd02f51e56d30c3e4586fa85e182837f7dea6437"
+    },
+    {
+      "ts": 1790000961.492,
+      "event": "send_confirmed",
+      "agent_id": "agent_B",
+      "node": "qemu_node_2",
+      "message_id": "431f8f1df55a",
+      "ok": true
+    },
+    {
+      "ts": 1790000961.492,
+      "event": "send_requested",
+      "route": "local",
+      "message_id": "431f8f1df55a",
+      "kind": "bid",
+      "sender": "agent_B",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 242,
+      "sha256": "f19c9ad1585f760c165bddb1d5a6126d1d29d00a9f71d6a729be2cf904d16293"
+    },
+    {
+      "ts": 1790000961.492,
+      "event": "recv_delivered",
+      "route": "local",
+      "message_id": "431f8f1df55a",
+      "kind": "bid",
+      "sender": "agent_B",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 242,
+      "sha256": "f19c9ad1585f760c165bddb1d5a6126d1d29d00a9f71d6a729be2cf904d16293"
+    },
+    {
+      "ts": 1790000961.492,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "c89c4a8e4f18",
+      "kind": "bid",
+      "sender": "agent_C",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 242,
+      "sha256": "0fca831a4860ccd19068503ebc8a669e5f9fdc061a7f1a096f73a49ac0d29e20"
+    },
+    {
+      "ts": 1790000961.502,
+      "event": "send_confirmed",
+      "agent_id": "agent_C",
+      "node": "qemu_node_2",
+      "message_id": "c89c4a8e4f18",
+      "ok": true
+    },
+    {
+      "ts": 1790000961.502,
+      "event": "send_requested",
+      "route": "local",
+      "message_id": "c89c4a8e4f18",
+      "kind": "bid",
+      "sender": "agent_C",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 242,
+      "sha256": "c43d209a019cfe64505973493e3c014ffc7807da56c15c9b5b5b82033afbc4db"
+    },
+    {
+      "ts": 1790000961.502,
+      "event": "recv_delivered",
+      "route": "local",
+      "message_id": "c89c4a8e4f18",
+      "kind": "bid",
+      "sender": "agent_C",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 242,
+      "sha256": "c43d209a019cfe64505973493e3c014ffc7807da56c15c9b5b5b82033afbc4db"
+    },
+    {
+      "ts": 1790000961.506,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "c89c4a8e4f18",
+      "kind": "bid",
+      "sender": "agent_C",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 242,
+      "sha256": "0fca831a4860ccd19068503ebc8a669e5f9fdc061a7f1a096f73a49ac0d29e20"
+    },
+    {
+      "ts": 1790000961.506,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "613bca655d78",
+      "kind": "result",
+      "sender": "agent_A",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 181,
+      "sha256": "f95095da9e529e21039dd0680252810bf18109efd9b1d9f75be523519e0581f3"
+    },
+    {
+      "ts": 1790000961.512,
+      "event": "send_confirmed",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1",
+      "message_id": "613bca655d78",
+      "ok": true
+    },
+    {
+      "ts": 1790000961.512,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "613bca655d78",
+      "kind": "result",
+      "sender": "agent_A",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 181,
+      "sha256": "d64cfe5a95ccdd5b9463027c3c22aae6ba2e3975077afdfce3bff698449a2258"
+    },
+    {
+      "ts": 1790000961.515,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "613bca655d78",
+      "kind": "result",
+      "sender": "agent_A",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 181,
+      "sha256": "f95095da9e529e21039dd0680252810bf18109efd9b1d9f75be523519e0581f3"
+    },
+    {
+      "ts": 1790000961.519,
+      "event": "send_confirmed",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1",
+      "message_id": "613bca655d78",
+      "ok": true
+    },
+    {
+      "ts": 1790000961.519,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "06020b0b8fa2",
+      "kind": "cross_check",
+      "sender": "agent_B",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 301,
+      "sha256": "4a57eda323c9b034b9d2ada1844cca0862e55556efb3b6bcf83eb9407eb29a81"
+    },
+    {
+      "ts": 1790000961.531,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "613bca655d78",
+      "kind": "result",
+      "sender": "agent_A",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 181,
+      "sha256": "d64cfe5a95ccdd5b9463027c3c22aae6ba2e3975077afdfce3bff698449a2258"
+    },
+    {
+      "ts": 1790000961.531,
+      "event": "send_confirmed",
+      "agent_id": "agent_B",
+      "node": "qemu_node_2",
+      "message_id": "06020b0b8fa2",
+      "ok": true
+    },
+    {
+      "ts": 1790000961.534,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "06020b0b8fa2",
+      "kind": "cross_check",
+      "sender": "agent_B",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 301,
+      "sha256": "4a57eda323c9b034b9d2ada1844cca0862e55556efb3b6bcf83eb9407eb29a81"
+    },
+    {
+      "ts": 1790000961.535,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "530cf2a2dc96",
+      "kind": "ack",
+      "sender": "agent_A",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 189,
+      "sha256": "3953a34a7528e2bc916e9bd44816b7c1d034c997bd96edc6602270c5023db7ac"
+    },
+    {
+      "ts": 1790000961.54,
+      "event": "send_confirmed",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1",
+      "message_id": "530cf2a2dc96",
+      "ok": true
+    },
+    {
+      "ts": 1790000961.543,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "530cf2a2dc96",
+      "kind": "ack",
+      "sender": "agent_A",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 189,
+      "sha256": "3953a34a7528e2bc916e9bd44816b7c1d034c997bd96edc6602270c5023db7ac"
+    },
+    {
+      "ts": 1790000961.544,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "e1e727e7002e",
+      "kind": "cross_check",
+      "sender": "agent_C",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 301,
+      "sha256": "899f41f474ca351f00b5de2c1b63c14874ed66839edee39f8f1941b7173cd5da"
+    },
+    {
+      "ts": 1790000961.549,
+      "event": "send_confirmed",
+      "agent_id": "agent_C",
+      "node": "qemu_node_2",
+      "message_id": "e1e727e7002e",
+      "ok": true
+    },
+    {
+      "ts": 1790000961.554,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "e1e727e7002e",
+      "kind": "cross_check",
+      "sender": "agent_C",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 301,
+      "sha256": "899f41f474ca351f00b5de2c1b63c14874ed66839edee39f8f1941b7173cd5da"
+    },
+    {
+      "ts": 1790000961.554,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "423cb83a31c9",
+      "kind": "ack",
+      "sender": "agent_A",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 189,
+      "sha256": "ab9cebc2131fc514d11c520c150f2d20b826f238b50471e18eff005f7c178155"
+    },
+    {
+      "ts": 1790000961.564,
+      "event": "send_confirmed",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1",
+      "message_id": "423cb83a31c9",
+      "ok": true
+    },
+    {
+      "ts": 1790000961.567,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "423cb83a31c9",
+      "kind": "ack",
+      "sender": "agent_A",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 189,
+      "sha256": "ab9cebc2131fc514d11c520c150f2d20b826f238b50471e18eff005f7c178155"
+    },
+    {
+      "ts": 1790000961.621,
+      "event": "agent_disconnected",
+      "agent_id": "agent_A"
+    },
+    {
+      "ts": 1790000961.668,
+      "event": "agent_disconnected",
+      "agent_id": "agent_B"
+    },
+    {
+      "ts": 1790000961.684,
+      "event": "agent_disconnected",
+      "agent_id": "agent_C"
+    },
+    {
+      "ts": 1790000961.7,
+      "event": "agent_connected",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1"
+    },
+    {
+      "ts": 1790000961.716,
+      "event": "agent_connected",
+      "agent_id": "agent_B",
+      "node": "qemu_node_2"
+    },
+    {
+      "ts": 1790000961.731,
+      "event": "agent_connected",
+      "agent_id": "agent_C",
+      "node": "qemu_node_2"
+    },
+    {
+      "ts": 1790000961.732,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "ccdf83920f72",
+      "kind": "bid",
+      "sender": "agent_A",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 237,
+      "sha256": "1428f4a97289961ba5587108e029b0a6e30a85533decf5667c9aaa362d6a6188"
+    },
+    {
+      "ts": 1790000961.745,
+      "event": "send_confirmed",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1",
+      "message_id": "ccdf83920f72",
+      "ok": true
+    },
+    {
+      "ts": 1790000961.745,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "ccdf83920f72",
+      "kind": "bid",
+      "sender": "agent_A",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 237,
+      "sha256": "1f6844436db07989e440dc0b7e96185b347a6f399921a266d1e751be7cc04b6b"
+    },
+    {
+      "ts": 1790000961.748,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "ccdf83920f72",
+      "kind": "bid",
+      "sender": "agent_A",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 237,
+      "sha256": "1428f4a97289961ba5587108e029b0a6e30a85533decf5667c9aaa362d6a6188"
+    },
+    {
+      "ts": 1790000961.755,
+      "event": "send_confirmed",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1",
+      "message_id": "ccdf83920f72",
+      "ok": true
+    },
+    {
+      "ts": 1790000961.755,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "dc01edf59a10",
+      "kind": "bid",
+      "sender": "agent_B",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 242,
+      "sha256": "ba1267ad4fa35d15a7d80ea60f665c7b23e258690158819b94e5867ea64d2c78"
+    },
+    {
+      "ts": 1790000961.767,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "dc01edf59a10",
+      "kind": "bid",
+      "sender": "agent_B",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 242,
+      "sha256": "ba1267ad4fa35d15a7d80ea60f665c7b23e258690158819b94e5867ea64d2c78"
+    },
+    {
+      "ts": 1790000961.778,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "ccdf83920f72",
+      "kind": "bid",
+      "sender": "agent_A",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 237,
+      "sha256": "1f6844436db07989e440dc0b7e96185b347a6f399921a266d1e751be7cc04b6b"
+    },
+    {
+      "ts": 1790000961.779,
+      "event": "send_confirmed",
+      "agent_id": "agent_B",
+      "node": "qemu_node_2",
+      "message_id": "dc01edf59a10",
+      "ok": true
+    },
+    {
+      "ts": 1790000961.779,
+      "event": "send_requested",
+      "route": "local",
+      "message_id": "dc01edf59a10",
+      "kind": "bid",
+      "sender": "agent_B",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 242,
+      "sha256": "5568d3cfe2cb706a3487654032a2e18476552608d9a976ec48654d20e1a1756e"
+    },
+    {
+      "ts": 1790000961.779,
+      "event": "recv_delivered",
+      "route": "local",
+      "message_id": "dc01edf59a10",
+      "kind": "bid",
+      "sender": "agent_B",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 242,
+      "sha256": "5568d3cfe2cb706a3487654032a2e18476552608d9a976ec48654d20e1a1756e"
+    },
+    {
+      "ts": 1790000961.779,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "262cc19e0acc",
+      "kind": "bid",
+      "sender": "agent_C",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 242,
+      "sha256": "2c491e26a93515564005b66cd787e5cffe6ebca724a5911dcf31ae005bf9dbc1"
+    },
+    {
+      "ts": 1790000961.786,
+      "event": "send_confirmed",
+      "agent_id": "agent_C",
+      "node": "qemu_node_2",
+      "message_id": "262cc19e0acc",
+      "ok": true
+    },
+    {
+      "ts": 1790000961.786,
+      "event": "send_requested",
+      "route": "local",
+      "message_id": "262cc19e0acc",
+      "kind": "bid",
+      "sender": "agent_C",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 242,
+      "sha256": "c4671daa675e135776d8c75bf097bea7d4d2914f1264b0ea646cc2c939c6ceb1"
+    },
+    {
+      "ts": 1790000961.786,
+      "event": "recv_delivered",
+      "route": "local",
+      "message_id": "262cc19e0acc",
+      "kind": "bid",
+      "sender": "agent_C",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 242,
+      "sha256": "c4671daa675e135776d8c75bf097bea7d4d2914f1264b0ea646cc2c939c6ceb1"
+    },
+    {
+      "ts": 1790000961.788,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "262cc19e0acc",
+      "kind": "bid",
+      "sender": "agent_C",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 242,
+      "sha256": "2c491e26a93515564005b66cd787e5cffe6ebca724a5911dcf31ae005bf9dbc1"
+    },
+    {
+      "ts": 1790000961.839,
+      "event": "agent_disconnected",
+      "agent_id": "agent_A"
+    },
+    {
+      "ts": 1790000961.901,
+      "event": "agent_disconnected",
+      "agent_id": "agent_B"
+    },
+    {
+      "ts": 1790000961.964,
+      "event": "agent_disconnected",
+      "agent_id": "agent_C"
+    },
+    {
+      "ts": 1790000961.968,
+      "event": "agent_connected",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1"
+    },
+    {
+      "ts": 1790000961.968,
+      "event": "agent_connected",
+      "agent_id": "agent_B",
+      "node": "qemu_node_2"
+    },
+    {
+      "ts": 1790000961.968,
+      "event": "agent_connected",
+      "agent_id": "agent_C",
+      "node": "qemu_node_2"
+    },
+    {
+      "ts": 1790000961.968,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "08710c89d326",
+      "kind": "bid",
+      "sender": "agent_A",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 237,
+      "sha256": "e779d9a5e585a5f19b5fe50e3441b12e771282524dab83f65fe217eb6974d801"
+    },
+    {
+      "ts": 1790000961.972,
+      "event": "send_confirmed",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1",
+      "message_id": "08710c89d326",
+      "ok": true
+    },
+    {
+      "ts": 1790000961.972,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "08710c89d326",
+      "kind": "bid",
+      "sender": "agent_A",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 237,
+      "sha256": "c04542c2dbaa34179f4983319f7f0384fd06fc3e45a52015e59dca5dc27795cb"
+    },
+    {
+      "ts": 1790000961.974,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "08710c89d326",
+      "kind": "bid",
+      "sender": "agent_A",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 237,
+      "sha256": "e779d9a5e585a5f19b5fe50e3441b12e771282524dab83f65fe217eb6974d801"
+    },
+    {
+      "ts": 1790000961.977,
+      "event": "send_confirmed",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1",
+      "message_id": "08710c89d326",
+      "ok": true
+    },
+    {
+      "ts": 1790000961.977,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "b2df42377c38",
+      "kind": "bid",
+      "sender": "agent_B",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 242,
+      "sha256": "80d7e1c741591a568b6d0d6e3605a3879e6406ea85d6fda979b4e7528adc5be9"
+    },
+    {
+      "ts": 1790000961.984,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "08710c89d326",
+      "kind": "bid",
+      "sender": "agent_A",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 237,
+      "sha256": "c04542c2dbaa34179f4983319f7f0384fd06fc3e45a52015e59dca5dc27795cb"
+    },
+    {
+      "ts": 1790000961.987,
+      "event": "send_confirmed",
+      "agent_id": "agent_B",
+      "node": "qemu_node_2",
+      "message_id": "b2df42377c38",
+      "ok": true
+    },
+    {
+      "ts": 1790000961.987,
+      "event": "send_requested",
+      "route": "local",
+      "message_id": "b2df42377c38",
+      "kind": "bid",
+      "sender": "agent_B",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 242,
+      "sha256": "8db7e6ec0690657c25c2152118324bdfba640095f950ee8b59011725ea364f55"
+    },
+    {
+      "ts": 1790000961.987,
+      "event": "recv_delivered",
+      "route": "local",
+      "message_id": "b2df42377c38",
+      "kind": "bid",
+      "sender": "agent_B",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 242,
+      "sha256": "8db7e6ec0690657c25c2152118324bdfba640095f950ee8b59011725ea364f55"
+    },
+    {
+      "ts": 1790000961.988,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "8f0005a92c2d",
+      "kind": "bid",
+      "sender": "agent_C",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 242,
+      "sha256": "17e68c6c8322aa50d4ee02104b13481ff37ad5f6befc261f3a536ed632725969"
+    },
+    {
+      "ts": 1790000961.989,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "b2df42377c38",
+      "kind": "bid",
+      "sender": "agent_B",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 242,
+      "sha256": "80d7e1c741591a568b6d0d6e3605a3879e6406ea85d6fda979b4e7528adc5be9"
+    },
+    {
+      "ts": 1790000961.994,
+      "event": "send_confirmed",
+      "agent_id": "agent_C",
+      "node": "qemu_node_2",
+      "message_id": "8f0005a92c2d",
+      "ok": true
+    },
+    {
+      "ts": 1790000961.994,
+      "event": "send_requested",
+      "route": "local",
+      "message_id": "8f0005a92c2d",
+      "kind": "bid",
+      "sender": "agent_C",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 242,
+      "sha256": "00b3171603aece61630e678782f9567d8f7327063cb5f896356c3e343ffea770"
+    },
+    {
+      "ts": 1790000961.994,
+      "event": "recv_delivered",
+      "route": "local",
+      "message_id": "8f0005a92c2d",
+      "kind": "bid",
+      "sender": "agent_C",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_2",
+      "bytes": 242,
+      "sha256": "00b3171603aece61630e678782f9567d8f7327063cb5f896356c3e343ffea770"
+    },
+    {
+      "ts": 1790000961.995,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "8f0005a92c2d",
+      "kind": "bid",
+      "sender": "agent_C",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 242,
+      "sha256": "17e68c6c8322aa50d4ee02104b13481ff37ad5f6befc261f3a536ed632725969"
+    },
+    {
+      "ts": 1790000961.995,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "a835556067da",
+      "kind": "result",
+      "sender": "agent_A",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 181,
+      "sha256": "513d0fd32bc727201b77b2228ce133b23e695aa41601a9ca8cade3a46dd561c4"
+    },
+    {
+      "ts": 1790000962.001,
+      "event": "send_confirmed",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1",
+      "message_id": "a835556067da",
+      "ok": true
+    },
+    {
+      "ts": 1790000962.001,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "a835556067da",
+      "kind": "result",
+      "sender": "agent_A",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 181,
+      "sha256": "d769af29f118700f5a5a70bebee3bece74491fe24afd735eec2464eb7cbc363b"
+    },
+    {
+      "ts": 1790000962.003,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "a835556067da",
+      "kind": "result",
+      "sender": "agent_A",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 181,
+      "sha256": "513d0fd32bc727201b77b2228ce133b23e695aa41601a9ca8cade3a46dd561c4"
+    },
+    {
+      "ts": 1790000962.006,
+      "event": "send_confirmed",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1",
+      "message_id": "a835556067da",
+      "ok": true
+    },
+    {
+      "ts": 1790000962.006,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "b424a4166905",
+      "kind": "cross_check",
+      "sender": "agent_B",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 300,
+      "sha256": "603f90bd798c38cdb4c165ac84494f10d438c448efbbbdd086ba029dad0a5c99"
+    },
+    {
+      "ts": 1790000962.012,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "a835556067da",
+      "kind": "result",
+      "sender": "agent_A",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 181,
+      "sha256": "d769af29f118700f5a5a70bebee3bece74491fe24afd735eec2464eb7cbc363b"
+    },
+    {
+      "ts": 1790000962.013,
+      "event": "send_confirmed",
+      "agent_id": "agent_B",
+      "node": "qemu_node_2",
+      "message_id": "b424a4166905",
+      "ok": true
+    },
+    {
+      "ts": 1790000962.016,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "b424a4166905",
+      "kind": "cross_check",
+      "sender": "agent_B",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 300,
+      "sha256": "603f90bd798c38cdb4c165ac84494f10d438c448efbbbdd086ba029dad0a5c99"
+    },
+    {
+      "ts": 1790000962.017,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "532ab85f0226",
+      "kind": "ack",
+      "sender": "agent_A",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 189,
+      "sha256": "06129c175557c4e02b56e6ff1d0b7b7fe024bdfadcf74cb7cf49cb7c3e41b33f"
+    },
+    {
+      "ts": 1790000962.025,
+      "event": "send_confirmed",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1",
+      "message_id": "532ab85f0226",
+      "ok": true
+    },
+    {
+      "ts": 1790000962.029,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "532ab85f0226",
+      "kind": "ack",
+      "sender": "agent_A",
+      "receiver": "agent_B",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 189,
+      "sha256": "06129c175557c4e02b56e6ff1d0b7b7fe024bdfadcf74cb7cf49cb7c3e41b33f"
+    },
+    {
+      "ts": 1790000962.029,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "42384fd5021f",
+      "kind": "cross_check",
+      "sender": "agent_C",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 301,
+      "sha256": "90c043eaafee7cb60a2eeb7ffe4054ac8450ebc59e4b522d574c6a6943e978fc"
+    },
+    {
+      "ts": 1790000962.039,
+      "event": "send_confirmed",
+      "agent_id": "agent_C",
+      "node": "qemu_node_2",
+      "message_id": "42384fd5021f",
+      "ok": true
+    },
+    {
+      "ts": 1790000962.043,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "42384fd5021f",
+      "kind": "cross_check",
+      "sender": "agent_C",
+      "receiver": "agent_A",
+      "sender_node": "qemu_node_2",
+      "receiver_node": "qemu_node_1",
+      "bytes": 301,
+      "sha256": "90c043eaafee7cb60a2eeb7ffe4054ac8450ebc59e4b522d574c6a6943e978fc"
+    },
+    {
+      "ts": 1790000962.043,
+      "event": "send_requested",
+      "route": "cross_device",
+      "message_id": "fefe3bc78189",
+      "kind": "ack",
+      "sender": "agent_A",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 189,
+      "sha256": "7cbda966b8c310a830bc98426718b76d12abc7e6680b96980f3bd2731f7618e0"
+    },
+    {
+      "ts": 1790000962.052,
+      "event": "send_confirmed",
+      "agent_id": "agent_A",
+      "node": "qemu_node_1",
+      "message_id": "fefe3bc78189",
+      "ok": true
+    },
+    {
+      "ts": 1790000962.055,
+      "event": "recv_delivered",
+      "route": "cross_device",
+      "message_id": "fefe3bc78189",
+      "kind": "ack",
+      "sender": "agent_A",
+      "receiver": "agent_C",
+      "sender_node": "qemu_node_1",
+      "receiver_node": "qemu_node_2",
+      "bytes": 189,
+      "sha256": "7cbda966b8c310a830bc98426718b76d12abc7e6680b96980f3bd2731f7618e0"
+    },
+    {
+      "ts": 1790000962.105,
+      "event": "agent_disconnected",
+      "agent_id": "agent_A"
+    },
+    {
+      "ts": 1790000962.15,
+      "event": "agent_disconnected",
+      "agent_id": "agent_B"
+    },
+    {
+      "ts": 1790000962.181,
+      "event": "agent_disconnected",
+      "agent_id": "agent_C"
+    },
+    {
+      "ts": 1790000962.344,
+      "event": "invalid_frame",
+      "source": "device",
+      "node": "qemu_node_1",
+      "reason": "OSError"
+    },
+    {
+      "ts": 1790000962.344,
+      "event": "invalid_frame",
+      "source": "device",
+      "node": "qemu_node_2",
+      "reason": "OSError"
+    }
+  ],
+  "summary": {
+    "agent_connects": 54,
+    "device_connects": 2,
+    "cross_device_sent": 76,
+    "cross_device_received": 76,
+    "local_delivered": 24,
+    "send_rejected": 0,
+    "invalid_frames": 2
+  }
+}

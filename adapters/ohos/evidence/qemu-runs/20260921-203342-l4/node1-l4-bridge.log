@@ -1,0 +1,25 @@
+﻿cat /tmp/l4_bridge.log
+PEER ip=192.168.10.3 port=44845
+BRIDGE_BUILD_ID=cb285c3 listener=static buffer=static probes=CALLBACK_ENTER,CALLBACK_BODY
+[TRAN]CreateSessionServer: pkgName=ohcobid_bridge, sessionName=ohcobid_session
+[LNN]NodeStateCbCount is 10
+[LNN]BusCenterClientInit init OK!
+[DISC]Init success as client side
+[TRAN]init tcp direct channel success.
+[CONN]proxy auth byteSize[39992], messageSize[4096]
+[TRAN]trans udp channel manager init success.
+[TRAN]init trans client success
+[TRAN]ReCreateSessionServerToServer
+[TRAN]ReCreateSessionServerToServer ok
+[COMM]softbus server register service success!
+
+[COMM]softbus sdk frame init success.
+[TRAN]session name [ohcobid_session], pkg name [ohcobid_bridge]
+[TRAN]SessionServer is already created in server
+[TRAN]CreateSessionServer ok: ret=0
+SESSION_SERVER result=0
+[COMM]exist same pkg name
+[COMM]Add CheckPkgNameInfo failed.
+[32mqemu-aarch64 ~[m # [Kprintf 'OHCOBID_%s\n' CMD_DONE
+OHCOBID_CMD_DONE
+

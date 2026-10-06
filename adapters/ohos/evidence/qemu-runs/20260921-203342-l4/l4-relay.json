@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "scope": "Python Agents run on the host. QEMU openEuler Embedded + DSoftBus bridges carry inter-node messages; this is not OpenHarmony device-side Agent execution.",
+  "topology": {
+    "agent_A": {
+      "device_node": "qemu_node_1",
+      "gateway_port": 19527
+    },
+    "agent_B": {
+      "device_node": "qemu_node_2",
+      "gateway_port": 19528
+    },
+    "agent_C": {
+      "device_node": "qemu_node_2",
+      "gateway_port": 19528
+    }
+  },
+  "events": [],
+  "summary": {
+    "agent_connects": 0,
+    "device_connects": 0,
+    "cross_device_sent": 0,
+    "cross_device_received": 0,
+    "local_delivered": 0,
+    "send_rejected": 0,
+    "invalid_frames": 0
+  }
+}
