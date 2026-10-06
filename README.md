@@ -28,6 +28,7 @@
 - [Roadmap](#roadmap)
 - [里程碑](#里程碑)
 - [参与与反馈](#参与与反馈)
+- [仓库地图](#仓库地图)
 - [许可与致谢](#许可与致谢)
 
 ## 它解决什么痛
@@ -195,20 +196,6 @@ CLI 入口形态唯一、每条已解决的异议都要有 `coverage` 指派。
 - **900 次实验是 loopback。** 跨设备能力由冻结的桥单独主张，不能把 loopback 的结果说成跨设备。
 - **PPT 是 HTML/PPTX 两版，PDF 还没导出**（缺外部 renderer）；像素级视觉 QA 仍需人眼过一遍。
 - **引擎与实验的代码已冻结**，后续只做小修与展示，不再新增实验。
-
-## 30 秒跑起来
-
-```bash
-# 仓库自带测试（离线）
-python -m pytest -q
-
-# 三模式演示，不联网、不调模型
-cd deliverables/converged-submission-rc2
-python demo/run_demo.py --mode A     # B / C 同理
-```
-
-QEMU 侧复现步骤见 [`RC2-OHOS-L4-PREREQUISITES.md`](deliverables/converged-submission-rc2/docs/RC2-OHOS-L4-PREREQUISITES.md)；
-引擎前置条件见 [`engine/README.md`](engine/README.md) 与 [`engine/docs/`](engine/docs)。
 
 ## 仓库地图
 
