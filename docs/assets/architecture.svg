@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-label="OH-CoBid-Lite architecture">
+  <defs>
+    <linearGradient id="hd" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#00D1FF"/><stop offset="100%" stop-color="#7C5CFF"/></linearGradient>
+    <linearGradient id="b1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#12304A"/><stop offset="100%" stop-color="#0E2740"/></linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#0B1F33"/>
+  <rect x="0" y="0" width="1280" height="6" fill="url(#hd)"/>
+  <text x="48" y="62" fill="#F2F7FF" font-family="Segoe UI, Helvetica, Arial" font-size="34" font-weight="700">OH-CoBid-Lite 架构</text>
+  <text x="48" y="94" fill="#9FC2DE" font-family="Segoe UI, Helvetica, Arial" font-size="19">模型提供认知 · 程序控制秩序与权限 · 平台无关内核 + 可插拔传输</text>
+
+  <g font-family="Segoe UI, Helvetica, Arial">
+    <!-- 入口 -->
+    <g transform="translate(48,130)"><rect width="1184" height="72" rx="12" fill="url(#b1)" stroke="#1E5A82"/>
+      <text x="24" y="30" fill="#00D1FF" font-size="18" font-weight="700">0 · 入口</text>
+      <text x="24" y="56" fill="#D6E6F5" font-size="17">人类给一个目标（CLI：--objective / --source-project-path / --run-root / --run-id）</text>
+      <text x="880" y="46" fill="#9FC2DE" font-size="15">HarmonyOS 终端 = 交互入口（展示）</text></g>
+
+    <!-- 协商控制门 -->
+    <g transform="translate(48,222)"><rect width="1184" height="150" rx="12" fill="url(#b1)" stroke="#2F81F7"/>
+      <text x="24" y="32" fill="#00D1FF" font-size="18" font-weight="700">1 · 协商控制门（程序）</text>
+      <g fill="#0A2233" stroke="#1E5A82">
+        <rect x="24" y="48" width="270" height="82" rx="10"/><rect x="314" y="48" width="270" height="82" rx="10"/>
+        <rect x="604" y="48" width="270" height="82" rx="10"/><rect x="894" y="48" width="266" height="82" rx="10"/></g>
+      <g fill="#D6E6F5" font-size="16">
+        <text x="42" y="80">动态组队（三级调度）</text><text x="42" y="106" fill="#9FC2DE" font-size="14">四维人才库 · 真跑过一次才 AVAILABLE</text>
+        <text x="332" y="80">盲批判 + 强制异构家族</text><text x="332" y="106" fill="#9FC2DE" font-size="14">Critic ≠ Planner 家族，Critic 两两不同</text>
+        <text x="622" y="80">证据门控</text><text x="622" y="106" fill="#9FC2DE" font-size="14">无证据的反对永不生效</text>
+        <text x="912" y="80">计划锁定 Plan Lock</text><text x="912" y="106" fill="#9FC2DE" font-size="14">锁的是权限，不是措辞</text></g></g>
+
+    <!-- 规划与准入 -->
+    <g transform="translate(48,392)"><rect width="1184" height="118" rx="12" fill="url(#b1)" stroke="#1E5A82"/>
+      <text x="24" y="32" fill="#00D1FF" font-size="18" font-weight="700">2 · 规划与准入（真实模型）</text>
+      <text x="24" y="62" fill="#D6E6F5" font-size="17">规划器产出任务清单 → 计划期契约门：证据此刻可读 · 能被评审看见 · 极性声明式 · CLI 入口唯一 · 覆盖指派完整</text>
+      <text x="24" y="92" fill="#9FC2DE" font-size="15">门不过 ⇒ 不进执行。把「看起来跑通了」挡在派发之前（约 25 个专项测试钉着）</text></g>
+
+    <!-- 执行与验收 -->
+    <g transform="translate(48,530)"><rect width="760" height="150" rx="12" fill="url(#b1)" stroke="#1E5A82"/>
+      <text x="24" y="32" fill="#00D1FF" font-size="18" font-weight="700">3 · 执行与验收</text>
+      <g fill="#0A2233" stroke="#1E5A82">
+        <rect x="24" y="48" width="222" height="82" rx="10"/><rect x="262" y="48" width="222" height="82" rx="10"/><rect x="500" y="48" width="236" height="82" rx="10"/></g>
+      <g fill="#D6E6F5" font-size="16">
+        <text x="42" y="80">派发 · 认领 · 资源锁</text><text x="42" y="106" fill="#9FC2DE" font-size="14">串行化，抢不到同一份</text>
+        <text x="280" y="80">Worker Runtime</text><text x="280" y="106" fill="#9FC2DE" font-size="14">交付物真落地</text>
+        <text x="518" y="80">ReviewGate 独立验收</text><text x="518" y="106" fill="#9FC2DE" font-size="14">≤ 4 次/任务（实测 [1,1,1,1]）</text></g></g>
+
+    <!-- 终态与审计 + 侧栏 -->
+    <g transform="translate(824,530)"><rect width="408" height="150" rx="12" fill="url(#b1)" stroke="#7C5CFF"/>
+      <text x="24" y="32" fill="#B79BFF" font-size="18" font-weight="700">4 · 终态与只读审计</text>
+      <text x="24" y="64" fill="#D6E6F5" font-size="16">PROJECT SUCCESS（恰一次提交）</text>
+      <text x="24" y="92" fill="#D6E6F5" font-size="16">闭包审计 R1–R11 = 24 / 24</text>
+      <text x="24" y="120" fill="#9FC2DE" font-size="14">审计器只读，被测对象不能自宣通过</text></g>
+
+    <g transform="translate(48,300)" opacity="0"><rect width="0" height="0"/></g>
+  </g>
+  <text x="48" y="706" fill="#5E86A8" font-family="Segoe UI, Helvetica, Arial" font-size="14">贯穿层：VDR 异议生命周期 · token 计量（fact/computed/estimated）· 可恢复 run（workflow_fingerprint 保护）· 证据留痕</text>
+</svg>

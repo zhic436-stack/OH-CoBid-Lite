@@ -13,6 +13,7 @@
 
 - [它解决什么痛](#它解决什么痛)
 - [战绩，都能点开查](#战绩都能点开查)
+- [架构与创新点](#架构与创新点)
 - [十六个硬点：它到底强在哪](#十六个硬点它到底强在哪)
 - [异质认知：让它们「不同」，而不是让它们「都同意」](#异质认知让它们不同而不是让它们都同意)
 - [同样的活，更少的 token：我们把它当工程做](#同样的活更少的-token我们把它当工程做)
@@ -62,6 +63,61 @@
 | G1 独立多 Agent | 0.927 | 0.073 | 3 | 522.5 |
 | G2 Debate（1 轮） | 1.000 | 0.000 | 6 | 1413.4 |
 | **G3 OH-CoBid-Lite** | **1.000** | **0.000** | **1** | **170.0** |
+
+## 架构与创新点
+
+<p align="center"><img src="docs/assets/architecture.svg" alt="架构" width="100%"></p>
+
+```
+人给一个目标
+        │
+        ▼
+① 协商控制门（程序）      动态组队 · 盲批判+异构家族 · 证据门控 · Plan Lock
+        │
+        ▼
+② 规划与准入（真实模型）   任务清单 → 计划期契约门（不过就不进执行）
+        │
+        ▼
+③ 执行与验收              派发/认领/资源锁 → Worker → ReviewGate（≤4 次/任务）
+        │
+        ▼
+④ 终态与只读审计           PROJECT SUCCESS（恰一次） → R1–R11 闭包审计
+        │
+贯穿层：VDR 异议生命周期 · token 计量 · 可恢复 run · 证据留痕
+```
+
+八处是原创的，或者至少在同类里少见：
+
+**1. 收敛判据不建立在共识上。** 不问「大家同不同意」，只问「每条有证据的反对有没有被解决」。
+有未解决的 `VALIDATED` 异议，结论只能是 `lock_disputed`。这把「没人反对」和「已经解决」彻底分开。
+`engine/vdc_lite.py`
+
+**2. 异构认知是结构约束，不是提示词技巧。** 同轮批评者互不可见；Critic 与 Planner 家族不同；
+Critic 之间两两不同。防的是同源模型同错，而不是「多问几个模型」。
+`engine/team_builder.py`
+
+**3. 权限分离：Plan Lock 与 Review Gate 是两套权限。** 计划锁定管的是「谁有权决定可以执行」，
+验收管的是「交付物是否真的达标」。模型在两边都只能提供认知，不能自宣通过。
+`engine/docs/P1A-Plan-Lock到DAG.md`、`P1D-交叉验收.md`、`engine/review_gate.py`
+
+**4. 双层审计：计划期契约门 + 只读闭包审计。** 前者把不合格的计划挡在执行之前，
+后者在运行结束后独立复核 R1–R11。审计器只读，被测对象改不了它，它也改不了被测对象。
+`engine/planner_dispatch.py`、`engine/_closure_final.py`、`engine/EVIDENCE-RUNS/r191/closure-24of24.log`
+
+**5. 计量纪律：`fact` / `computed` / `estimated` 三级，估计字段必须带 `estimated_` 前缀。**
+供应商不给的指标写 `unknown`，不许填 0。别人的「缓存命中率 95%」我们写 `unknown`，因为真没拿到。
+`engine/0-1A-Token-Accounting.md`
+
+**6. 可恢复 run 带指纹保护。** 恢复走 `workflow_fingerprint`：代码变了，旧 run 拒绝静默恢复，
+逼你显式处理，而不是拿着错的血缘继续跑。`engine/vdc_resumable.py`、`engine/docs/P0-可恢复Run.md`
+
+**7. 平台无关内核 + 可插拔传输，同一套协议换后端。** 传输从 loopback 换到 DSoftBus，
+Bid/Calibration/Allocation/Cross-check/Lock 一行都不用改；桥接协议本身有 8 项离线测试覆盖
+（分帧、路由、ACK、广播、降级）。`src/ohcobid/transport/dsoftbus.py`、`adapters/ohos/README.md`
+
+**8. 把「没有 Python 绑定的平台 API」接成可离线验证的契约。** ArkTS 侧只做一件事：
+把同一套桥接协议接到 DSoftBus 上。所以设备没到位时，协议、实验、指标全都能继续跑。
+`adapters/ohos/DSoftBusGateway.ets`、`adapters/ohos/README.md`
 
 ## 十六个硬点：它到底强在哪
 
@@ -186,16 +242,16 @@ CLI 入口形态唯一、每条已解决的异议都要有 `coverage` 指派。
 计划期契约门挡在派发之前：证据必须此刻读得到、必须能被评审看见、极性必须写清楚、CLI 入口形态唯一、
 每条已解决的异议都要有 `coverage` 指派。这些门的作用是让「看起来跑通了」在执行前就露馅。
 
-## 限制与已知问题（先写在这里）
+## 边界与口径
 
-- **native OpenHarmony 没验证。** 正式 L4 跑在 QEMU + openEuler Embedded 兼容栈上，
-  不等于 OpenHarmony 真机端到端跑通。华为 MatePad 11 是 HarmonyOS 商用平板，只能当演示与交互入口。
-- **L4 的决策是 mock。** `criteria_passed = true` 成立，但那条链路里的 agent 决策不是真实模型输出。
-- **缓存命中率：unknown。** 理由见上一节；供应商不返回这个字段，我们不填数。
-- **不给 token 百分比。** token 效率是设计目标，我们没有可对外的 A/B 百分比数字，所以不写。
-- **900 次实验是 loopback。** 跨设备能力由冻结的桥单独主张，不能把 loopback 的结果说成跨设备。
-- **PPT 是 HTML/PPTX 两版，PDF 还没导出**（缺外部 renderer）；像素级视觉 QA 仍需人眼过一遍。
-- **引擎与实验的代码已冻结**，后续只做小修与展示，不再新增实验。
+| 项 | 说明 |
+|---|---|
+| 设备角色 | 本项目使用 HarmonyOS 终端作为用户侧交互入口，展示分布式 Agent 协商过程；核心协商实验与通信验证运行于 OpenHarmony 兼容环境（openEuler Embedded + DSoftBus 兼容栈 + QEMU）中 |
+| 真机 | 未在 OpenHarmony 真机部署 |
+| L4 决策 | `criteria_passed = true`，其中 agent 决策为 mock |
+| 缓存命中率 | 供应商未返回该字段 ⇒ 记为 `unknown`，不填数 |
+| token | 只给表格与来源，不给百分比 |
+| 主实验 | 900 次运行在 loopback 上完成，跨设备能力由冻结的桥单独主张 |
 
 ## 仓库地图
 
