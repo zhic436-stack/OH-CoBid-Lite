@@ -1,0 +1,74 @@
+# 鸿蒙侧证据清单（一页看全）
+
+本页把「鸿蒙侧到底做了什么、怎么复核、什么还没做」一次说清。所有数字都由**可复跑的命令**产生，
+命令都在仓库里；没有一条是"声称"。
+
+## 1. 30 秒复核（不需要平板、不需要 DevEco）
+
+```bash
+python ohos-app/verify-structure.py    # 工程完整性：42 项
+python ohos-app/contract-test.py       # App 与主机的接口契约：15 项（含端点两态 + 审计落盘）
+```
+
+当前结果：**42 / 42 通过**、**15 / 15 通过**。
+
+## 2. 工程实体（`ohos-app/`，Stage 模型）
+
+| 必需件 | 文件 |
+|---|---|
+| 工程级 | `build-profile.json5`、`oh-package.json5`、`hvigorfile.ts`、`hvigor/hvigor-config.json5` |
+| 应用级 | `AppScope/app.json5`（bundleName / 版本 / 图标 / 名称）、`AppScope/resources/base/media/app_icon.png` |
+| 模块级 | `entry/build-profile.json5`、`entry/oh-package.json5`、`entry/hvigorfile.ts` |
+| 清单 | `entry/src/main/module.json5`（`type=entry`、**deviceTypes 含 tablet**、**INTERNET 权限**） |
+| 代码 | `entry/src/main/ets/entryability/EntryAbility.ets`、`entry/src/main/ets/pages/Index.ets` |
+| 资源 | `element/string.json`、`element/color.json`、`profile/main_pages.json`、`media/icon.png`、`media/startIcon.png`、`rawfile/*.json` |
+| 测试 | `entry/src/ohosTest/module.json5`、`ets/test/List.test.ets`、`ets/test/Ability.test.ets`（hypium 4 条） |
+
+## 3. App 是什么（原生，不是 WebView）
+
+`Index.ets` 使用 **ArkUI 原生组件 + `@ohos.net.http`**，校验器**断言**了它不含 `Web(` 组件。五个能力：
+
+| 能力 | 说明 |
+|---|---|
+| 连接主机 | 输入主机 IP/端口，拉 `/api/overview`，原生渲染 Transport / Agent 拓扑 / Consensus·Lock |
+| 刷新 | 重新拉取 |
+| **访问留证** | 拉 `/api/access-log`，显示服务端记录的访问者（服务端证据，不靠前端自述） |
+| **离线演示** | 读随包 `rawfile/overview-snapshot.json`（**真实数据快照**：`transport=loopback`、`agents=[agent_A,agent_B,agent_C]`、`consensus={decision:lock,…}`），设备无网也能展示 |
+| **发起协商** | 二次确认后调 `/api/run-once?confirm=yes`；主机侧执行**固定命令**（`tools/demo_g3.py`，离线、零模型调用）并回显 `exit_code` |
+
+## 4. 主机侧受控端点（安全设计）
+
+| 项 | 事实 |
+|---|---|
+| 默认状态 | **关闭**：未加 `--allow-run` 启动 ⇒ `403 {"error":"run endpoint disabled"}`（有测试断言） |
+| 开启方式 | `python tools/dashboard_v2_server.py --host 0.0.0.0 --port 8001 --allow-run` |
+| 二次确认 | 缺 `?confirm=yes` ⇒ `400` |
+| 命令注入面 | **无**：接受 0 个外部参数，只跑固定的 `["python", "tools/demo_g3.py"]` |
+| 服务端审计 | 每次调用追加写 `logs/run-once-audit.jsonl`：`started_at / remote / user_agent / path / command / exit_code / output_tail` |
+
+## 5. 到 HAP 的路
+
+| 步骤 | 状态 |
+|---|---|
+| 构建脚本 | `ohos-app/build-hap.ps1`：有工具链就 `hvigorw assembleHap` 并落 `BUILD.log` + 打印 HAP 的 sha256；没有就打印精确指引 |
+| SDK 来源（实测） | **公开可下、无需登录**：`https://repo.huaweicloud.com/openharmony/os/5.0.0-Release/ohos-sdk-windows_linux-public.tar.gz`（HTTP 200，约 2.48 GB） |
+| DevEco / 命令行工具 | `developer.huawei.com` 直连 **403**（需浏览器/登录）、ohpm 仓库 **401** ⇒ `hvigorw`/`ohpm`/`hdc` 走 DevEco |
+| 签名 | **必须有华为开发者账号**（DevEco 自动签名）；无账号出不了可安装包 |
+| 本机编译状态 | **尚未编译过**（本机无 DevEco/工具链）。一旦工具链就位即补 `BUILD.log` 与 HAP 哈希，**不会提前声称已编译** |
+
+## 6. 平板运行手册
+
+```powershell
+# 一条命令：取局域网 IP、放行防火墙 8001、起控制台（含 --allow-run）
+powershell -ExecutionPolicy Bypass -File ohos-app\demo-tablet.ps1
+```
+然后：DevEco 打开 `ohos-app/` → 自动签名 → 运行；App 里主机地址填脚本打印的那个 IP。
+详见 [`TABLET-RUNBOOK.md`](TABLET-RUNBOOK.md) 与 [`../ohos-app/README-BUILD.md`](../ohos-app/README-BUILD.md)。
+
+## 7. 边界（对外一律这样写，不得改写）
+
+- 本项目使用 HarmonyOS 终端作为**用户侧交互入口**，展示分布式 Agent 协商过程；
+  核心协商实验与通信验证运行于 OpenHarmony 兼容环境（openEuler Embedded + DSoftBus 兼容栈 + QEMU）中。
+- **未在 OpenHarmony 真机部署**；不声称 native OpenHarmony 端到端执行已验证；不声称 Agent 在平板上执行。
+- L4 的 agent 决策为 **mock**；缓存命中率因供应商未返回而记为 `unknown`；不提供 token 百分比。
+- 访问记录（UA / 来源 IP）**只能**证明该终端访问过控制台，不作为 Agent 在该设备上运行的证据。
