@@ -43,6 +43,8 @@
 | G2 Debate（1 轮） | 1.000 | 0.000 | 6 | 1413.4 |
 | **G3 OH-CoBid-Lite** | **1.000** | **0.000** | **1** | **170.0** |
 
+> **数字出处**：本页头牌表出自 `deliverables/作品简介.md` 主结果表（900 次、5 seed）；仓库内另有一套 `results/phase2A_baseline_v1/summary.json`（180 次、1 seed），**两套在 G3 成功率上互相矛盾（1.000 vs 0.9333）**。引用前必读 [`docs/NUMBER-PROVENANCE.md`](docs/NUMBER-PROVENANCE.md)。
+
 ## 架构：模块与功能全图
 
 <p align="center"><img src="docs/assets/architecture.png" alt="模块与功能全图" width="100%"></p>
