@@ -1,0 +1,7 @@
+{
+  "ok": true,
+  "result": "results\\l4-dsoftbus-formal-20261006.json",
+  "relay": "D:\\OH-CoBid-Lite\\adapters\\ohos\\evidence\\qemu-runs\\20261006-100822-l4\\l4-relay.json",
+  "config_sha256": "08884a2664ec3d09f4d615b9b7aa4c041aef74790ee4ef39613b54cdfec084dd",
+  "problems": []
+}

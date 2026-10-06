@@ -1,0 +1,232 @@
+Task math_001  [G0_single]  seed=0
+  agent_A（设备 device_agent_A）独立作答
+  LLM 调用耗时 0.0 ms
+  判定: 正确
+  LLM: 1 次调用, 6 tokens（输入 5 / 输出 1）
+  通信: 发出 0 条 / 0 字节, 重试 0, 失败 0
+  耗时: 0.0 ms
+
+Task math_001  [G1_independent]  seed=0
+  agent_A（设备 device_agent_A）独立作答
+  agent_B（设备 device_agent_B）独立作答
+  agent_C（设备 device_agent_C）独立作答
+  汇总规则：多数投票，共 2 种不同答案
+  判定: 正确
+  LLM: 3 次调用, 18 tokens（输入 15 / 输出 3）
+  通信: 发出 0 条 / 0 字节, 重试 0, 失败 0
+  耗时: 0.1 ms
+
+Task math_001  [G2_debate]  seed=0
+  agent_A 初始作答
+  agent_B 初始作答
+  agent_C 初始作答
+  第 1 轮讨论完成
+  最终汇总：多数投票（2 种不同答案）
+  判定: 正确
+  LLM: 6 次调用, 84 tokens（输入 78 / 输出 6）
+  通信: 发出 3 条 / 504 字节, 重试 0, 失败 0
+  耗时: 19.8 ms
+
+Task math_001  [G3_ohcobid_full]  seed=0
+  Bid agent_A = 1.0000
+  Bid agent_B = 0.6791
+  Bid agent_C = 0.7869
+  Score agent_A = 0.9809
+  Score agent_B = 1.4126
+  Score agent_C = 1.0420
+  Allocation -> agent_B
+  Cross-check agent_A -> pass
+  Cross-check agent_C -> pass
+  Lock -> lock
+  判定: 正确
+  LLM: 1 次调用, 6 tokens（输入 5 / 输出 1）
+  通信: 发出 4 条 / 799 字节, 重试 0, 失败 0
+  耗时: 30.3 ms
+
+Task math_001  [G3_ohcobid_no_cross_check]  seed=0
+  Bid agent_A = 1.0000
+  Bid agent_B = 0.6791
+  Bid agent_C = 0.7869
+  Score agent_A = 0.9809
+  Score agent_B = 1.4126
+  Score agent_C = 1.0420
+  Allocation -> agent_B
+  消融：跳过 Cross-check
+  Lock -> lock
+  判定: 正确
+  LLM: 1 次调用, 6 tokens（输入 5 / 输出 1）
+  通信: 发出 3 条 / 644 字节, 重试 0, 失败 0
+  耗时: 42.3 ms
+
+Task math_001  [G3_ohcobid_no_calibration]  seed=0
+  Bid agent_A = 1.0000
+  Bid agent_B = 0.6791
+  Bid agent_C = 0.7869
+  Score agent_A = 1.7000
+  Score agent_B = 1.0917
+  Score agent_C = 1.2568
+  Allocation -> agent_A
+  Cross-check agent_B -> pass
+  Cross-check agent_C -> pass
+  Lock -> lock
+  判定: 正确
+  LLM: 1 次调用, 6 tokens（输入 5 / 输出 1）
+  通信: 发出 4 条 / 802 字节, 重试 0, 失败 0
+  耗时: 343.2 ms
+
+Task math_002  [G0_single]  seed=0
+  agent_A（设备 device_agent_A）独立作答
+  LLM 调用耗时 0.0 ms
+  判定: 错误（F4_verifiable）
+  说明: 期望 -18.0，实际 -17.0
+  LLM: 1 次调用, 6 tokens（输入 5 / 输出 1）
+  通信: 发出 0 条 / 0 字节, 重试 0, 失败 0
+  耗时: 0.1 ms
+
+Task math_002  [G1_independent]  seed=0
+  agent_A（设备 device_agent_A）独立作答
+  agent_B（设备 device_agent_B）独立作答
+  agent_C（设备 device_agent_C）独立作答
+  汇总规则：多数投票，共 2 种不同答案
+  判定: 正确
+  LLM: 3 次调用, 18 tokens（输入 15 / 输出 3）
+  通信: 发出 0 条 / 0 字节, 重试 0, 失败 0
+  耗时: 0.1 ms
+
+Task math_002  [G2_debate]  seed=0
+  agent_A 初始作答
+  agent_B 初始作答
+  agent_C 初始作答
+  第 1 轮讨论完成
+  最终汇总：多数投票（1 种不同答案）
+  判定: 正确
+  LLM: 6 次调用, 84 tokens（输入 78 / 输出 6）
+  通信: 发出 3 条 / 503 字节, 重试 0, 失败 0
+  耗时: 29.9 ms
+
+Task math_002  [G3_ohcobid_full]  seed=0
+  Bid agent_A = 0.9113
+  Bid agent_B = 0.5654
+  Bid agent_C = 0.7358
+  Score agent_A = 0.8932
+  Score agent_B = 1.1817
+  Score agent_C = 1.0078
+  Allocation -> agent_B
+  Cross-check agent_A -> pass
+  Cross-check agent_C -> pass
+  Lock -> lock
+  判定: 正确
+  LLM: 1 次调用, 6 tokens（输入 5 / 输出 1）
+  通信: 发出 4 条 / 815 字节, 重试 0, 失败 0
+  耗时: 330.6 ms
+
+Task math_002  [G3_ohcobid_no_cross_check]  seed=0
+  Bid agent_A = 0.9113
+  Bid agent_B = 0.5654
+  Bid agent_C = 0.7358
+  Score agent_A = 0.8932
+  Score agent_B = 1.1817
+  Score agent_C = 1.0078
+  Allocation -> agent_B
+  消融：跳过 Cross-check
+  Lock -> lock
+  判定: 正确
+  LLM: 1 次调用, 6 tokens（输入 5 / 输出 1）
+  通信: 发出 3 条 / 657 字节, 重试 0, 失败 0
+  耗时: 31.3 ms
+
+Task math_002  [G3_ohcobid_no_calibration]  seed=0
+  Bid agent_A = 0.9113
+  Bid agent_B = 0.5654
+  Bid agent_C = 0.7358
+  Score agent_A = 1.5486
+  Score agent_B = 0.7895
+  Score agent_C = 1.2087
+  Allocation -> agent_A
+  Cross-check agent_B -> objection
+  Cross-check agent_C -> objection
+  Lock -> lock_disputed
+  判定: 错误（F4_verifiable）
+  说明: 期望 -18.0，实际 -17.0
+  LLM: 1 次调用, 6 tokens（输入 5 / 输出 1）
+  通信: 发出 8 条 / 1722 字节, 重试 0, 失败 0
+  耗时: 719.7 ms
+
+Task math_003  [G0_single]  seed=0
+  agent_A（设备 device_agent_A）独立作答
+  LLM 调用耗时 0.0 ms
+  判定: 错误（F4_verifiable）
+  说明: 期望 115.0，实际 116.0
+  LLM: 1 次调用, 6 tokens（输入 5 / 输出 1）
+  通信: 发出 0 条 / 0 字节, 重试 0, 失败 0
+  耗时: 0.1 ms
+
+Task math_003  [G1_independent]  seed=0
+  agent_A（设备 device_agent_A）独立作答
+  agent_B（设备 device_agent_B）独立作答
+  agent_C（设备 device_agent_C）独立作答
+  汇总规则：多数投票，共 2 种不同答案
+  判定: 正确
+  LLM: 3 次调用, 18 tokens（输入 15 / 输出 3）
+  通信: 发出 0 条 / 0 字节, 重试 0, 失败 0
+  耗时: 0.1 ms
+
+Task math_003  [G2_debate]  seed=0
+  agent_A 初始作答
+  agent_B 初始作答
+  agent_C 初始作答
+  第 1 轮讨论完成
+  最终汇总：多数投票（2 种不同答案）
+  判定: 正确
+  LLM: 6 次调用, 84 tokens（输入 78 / 输出 6）
+  通信: 发出 3 条 / 503 字节, 重试 0, 失败 0
+  耗时: 25.0 ms
+
+Task math_003  [G3_ohcobid_full]  seed=0
+  Bid agent_A = 1.0000
+  Bid agent_B = 0.6201
+  Bid agent_C = 0.7077
+  Score agent_A = 0.9487
+  Score agent_B = 1.3013
+  Score agent_C = 0.9581
+  Allocation -> agent_B
+  Cross-check agent_A -> pass
+  Cross-check agent_C -> pass
+  Lock -> lock
+  判定: 正确
+  LLM: 1 次调用, 6 tokens（输入 5 / 输出 1）
+  通信: 发出 4 条 / 810 字节, 重试 0, 失败 0
+  耗时: 348.6 ms
+
+Task math_003  [G3_ohcobid_no_cross_check]  seed=0
+  Bid agent_A = 1.0000
+  Bid agent_B = 0.6201
+  Bid agent_C = 0.7077
+  Score agent_A = 0.9487
+  Score agent_B = 1.3013
+  Score agent_C = 0.9581
+  Allocation -> agent_B
+  消融：跳过 Cross-check
+  Lock -> lock
+  判定: 正确
+  LLM: 1 次调用, 6 tokens（输入 5 / 输出 1）
+  通信: 发出 3 条 / 652 字节, 重试 0, 失败 0
+  耗时: 23.6 ms
+
+Task math_003  [G3_ohcobid_no_calibration]  seed=0
+  Bid agent_A = 1.0000
+  Bid agent_B = 0.6201
+  Bid agent_C = 0.7077
+  Score agent_A = 1.6678
+  Score agent_B = 0.9214
+  Score agent_C = 1.1514
+  Allocation -> agent_A
+  Cross-check agent_B -> objection
+  Cross-check agent_C -> objection
+  Lock -> lock_disputed
+  判定: 错误（F4_verifiable）
+  说明: 期望 115.0，实际 116.0
+  LLM: 1 次调用, 6 tokens（输入 5 / 输出 1）
+  通信: 发出 8 条 / 1712 字节, 重试 0, 失败 0
+  耗时: 1000.3 ms
+
