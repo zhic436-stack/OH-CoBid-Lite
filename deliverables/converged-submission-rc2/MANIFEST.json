@@ -1,10 +1,10 @@
 {
   "package": "converged-submission-rc2",
-  "revision": 3,
-  "generated_at": "2026-10-07 01:06:18",
+  "revision": 4,
+  "generated_at": "2026-10-07 01:18:24",
   "v1_untouched": true,
   "file_count": 52,
-  "total_bytes": 358607,
+  "total_bytes": 359918,
   "files": [
     {
       "path": "PHASE2C-FINAL-REPORT.md",
@@ -28,8 +28,8 @@
     },
     {
       "path": "RC2-FROZEN.json",
-      "bytes": 8362,
-      "sha256": "be5170d0fdb950136be65c48612e6c521235b3740b195ad45d556045d7ef89da"
+      "bytes": 8393,
+      "sha256": "a1d826ba7931de39adf9c8532e6c3dea04402ed4d4ba5dce389c30e6e079c121"
     },
     {
       "path": "README.md",
@@ -138,8 +138,8 @@
     },
     {
       "path": "docs/RC3-EVIDENCE-DISCIPLINE.md",
-      "bytes": 2502,
-      "sha256": "12061dea7eebdc7758cf28db0ad3db3da7a4b591a16dc7574c762e2f4b7830d1"
+      "bytes": 3782,
+      "sha256": "134016375293bbad9407a095c949459755a8a31f5759ff70d3b3c64279db695b"
     },
     {
       "path": "docs/README-COMPETITION-V1.md",

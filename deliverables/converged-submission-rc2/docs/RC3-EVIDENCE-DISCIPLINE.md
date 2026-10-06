@@ -35,3 +35,29 @@
 本项目使用 HarmonyOS 终端作为**用户侧交互入口**，展示分布式 Agent 协商过程；
 核心协商实验与通信验证运行于 OpenHarmony 兼容环境（openEuler Embedded + DSoftBus 兼容栈 + QEMU）中。
 **未在 OpenHarmony 真机部署**；L4 的 agent 决策为 mock；访问记录（UA/来源 IP）**只能**证明该终端访问过控制台。
+
+## 5. 真实层冒烟（2026-10-07，已入库）
+
+命令（可复跑）：
+
+```powershell
+cd D:\OH-CoBid-Lite; $env:PYTHONPATH='src'
+python -m ohcobid.experiments --real --env-file .env --seeds 0 --limit 3 --output-dir results\ablation-2x2-seed0
+```
+
+实测结果（`exit=0`；3 个任务，全套 6 个臂）：
+
+| 臂 | runs | 任务成功率 | 未发现错误率 | 平均调用 | 平均 tokens |
+|---|---|---|---|---|---|
+| `G3_ohcobid_no_cross_check` | 3 | 1.0 | 0.0 | 1 | 71.33 |
+
+- 产物：`results/ablation-2x2-seed0/e2e_tasks/math_00{1,2,3}_G0_single|G1_independent|G2_debate|G3_ohcobid_full|G3_ohcobid_no_calibration|G3_ohcobid_no_cross_check_seed0.json`
+  （**真实模型的 per-task 产物第一次进仓库**），另有 `e2e.json`（17.3 KB）。
+- 单任务耗时约 4.9 s。
+
+**这条证据能说明什么 / 不能说明什么**
+
+- ✅ 能说明：真实模型路径**通了**（凭据、模型调用、产物落盘、逐臂汇总都成立）；
+- ❌ 不能说明：任何**效果结论**（3 个任务、单 seed，样本量不足）；
+  `exploration × cross_check` 的 2×2 交互仍需补跑（规模已更正为约 **210–420 次调用**，
+  用 `--no-exploration` / `--no-ablation` 两种开关组合，`--no-debate` 可省去 G2 的 6 次/题）。
