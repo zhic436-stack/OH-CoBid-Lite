@@ -30,7 +30,7 @@
 | **成本侧（调用数 / tokens）可从仓库 per-task 复算，且与 `summary.json` 完全一致**：`G0` 1 次 / **127.0**，`G1` 3 次 / **536.27**，`G2` 6 次 / **1410.13** | `python tools/ablation_2x2.py --analyze-existing` → `results/ablation-2x2-seed0/analysis.json` | ✅ 可以直接主张"同成功率下调用数与 tokens 的差异" |
 | **per-task 产物里没有"成功/正确"字段**（探测 `passed / correct / is_correct / success / task_success / score` 六键，全为 None） | 同上 | ⚠️ 引用 0.9333 / 1.000 时必须注明"判定与聚合环节不在本仓库" |
 | **per-task 无 `family` 字段**（312/312 行缺失） | 同上 | ⚠️ 异构家族在补跑前只能写"设计意图" |
-| **2×2 消融缺格**：`exploration` 维度在 per-task 层完全不存在（仅顶层 `mock_expl_*.json`）；`cross_check` 只有 seed 0 两格 | 同上 + `docs/DATA-COVERAGE-AUDIT.md` | ⚠️ 不得写"2×2 交互效应已验证" |
+| **2×2 消融缺格**：`exploration` 与 `cross_check` 两个开关 harness 都有（`--no-exploration` / `--no-ablation`），但**这四格的真实层从未跑过**（per-task 层只有 seed 0 的 cross_check 两格） | 同上 + `docs/DATA-COVERAGE-AUDIT.md` | ⚠️ 不得写"2×2 交互效应已验证" |
 | 仓库内 per-task 仅覆盖 **seed 0**；900 次（5 seed）的 per-task **不在仓库** | 同上 | ⚠️ 主结果表按 `作品简介.md` 原文引用并注明这一点 |
 
 **补跑方案（把后三项一次补齐）**：`2 × 2 × 30 × seed0 = 120 次`，分析器与预登记已就位

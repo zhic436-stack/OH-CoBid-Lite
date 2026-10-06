@@ -57,3 +57,34 @@
 2. 仓库内可复核的对照只有 **seed 0** 的那几格，引用时必须写明 seed 数；
 3. `family` 维度在补跑完成前，只能写成**设计意图**，不得写成已验证事实；
 4. 两套数据（180 次管线复现轮 / 900 次主实验）角色不同，见 `NUMBER-PROVENANCE.md`。
+
+## 5. 更正与已确认的接口（2026-10-07）
+
+**更正**：本文件早先版本写过"exploration 维度在 per-task 层完全不存在、需另写实验"——**不准确**。
+事实是：**实验 harness 一直有这两个开关**，缺的只是"这四格的真实层从未跑过、产物从未入库"。
+
+已确认的 harness 接口（`python -m ohcobid.experiments --help` 实测输出）：
+
+```
+[--real] [--model MODEL] [--env-file ENV_FILE] [--seeds SEEDS] [--limit LIMIT]
+[--output-dir OUTPUT_DIR] [--no-ablation] [--no-exploration] [--explore-cold-start]
+[--agent-models AGENT_MODELS] [--transport {loopback,dsoftbus}] …
+```
+
+- `--no-exploration` ⇒ exploration 关闭臂；
+- `--no-ablation` ⇒ 消融（校准/交叉检查）关闭臂；
+- `--real --env-file .env` ⇒ 真实模型（凭据从 env-file 读；`factory.py` 注明"真实模型（OpenAI 兼容协议，DeepSeek 走这套）"）。
+
+**补跑四条命令（每条一格的 per-task 与汇总）**：
+
+```powershell
+cd D:\OH-CoBid-Lite; $env:PYTHONPATH='src'
+python -m ohcobid.experiments --real --env-file .env --seeds 0 --output-dir results\ablation-2x2-seed0
+python -m ohcobid.experiments --real --env-file .env --seeds 0 --no-exploration --output-dir results\ablation-2x2-seed0
+python -m ohcobid.experiments --real --env-file .env --seeds 0 --no-ablation  --output-dir results\ablation-2x2-seed0
+python -m ohcobid.experiments --real --env-file .env --seeds 0 --no-exploration --no-ablation --output-dir results\ablation-2x2-seed0
+python tools\ablation_2x2.py --analyze-existing
+```
+
+**结论**：补跑不是"新增实验能力"，而是"把仓库自带 harness 的两个开关跑全、产物入库"——
+这比另写实验代码更可辩护。规模约 **120 次调用**（4 格 × 30 题 × seed0）。
