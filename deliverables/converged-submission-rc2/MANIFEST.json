@@ -1,10 +1,10 @@
 {
-  "package": "package-rc2",
-  "derived_from": "package-rc1",
-  "generated_at": "2026-10-06 10:40:10",
+  "package": "converged-submission-rc2",
+  "revision": 3,
+  "generated_at": "2026-10-07 01:06:18",
   "v1_untouched": true,
-  "file_count": 55,
-  "total_bytes": 375962,
+  "file_count": 52,
+  "total_bytes": 358607,
   "files": [
     {
       "path": "PHASE2C-FINAL-REPORT.md",
@@ -28,8 +28,8 @@
     },
     {
       "path": "RC2-FROZEN.json",
-      "bytes": 8339,
-      "sha256": "10feb84d48152db3759f6d5b273c01f3575f515c7452757a249ba6c3f9ce83cf"
+      "bytes": 8362,
+      "sha256": "be5170d0fdb950136be65c48612e6c521235b3740b195ad45d556045d7ef89da"
     },
     {
       "path": "README.md",
@@ -38,8 +38,8 @@
     },
     {
       "path": "SUBMISSION-INDEX.md",
-      "bytes": 6269,
-      "sha256": "558faab9c383d8eb2519ca83608424e5ad606918bd74fec158a2c22f4c446ce8"
+      "bytes": 6404,
+      "sha256": "7c1a9ebe811d2d79d23071ea6f55d8349605be30e8a63ad3e62ee38a37c085ac"
     },
     {
       "path": "demo/DEMO-SCREEN-SCRIPT.md",
@@ -102,11 +102,6 @@
       "sha256": "78191d8e9c4c2481104d989eecb2e2d9edc1875546c367fb5834485eed6ab16b"
     },
     {
-      "path": "docs/DEFENSE-SCRIPT-V1.md",
-      "bytes": 4688,
-      "sha256": "2c453684d727e4d4c2871aded07d6a0379e3dd3a590d7f4873710389adcfbc4c"
-    },
-    {
       "path": "docs/DEMO-PLAN-V1.md",
       "bytes": 3454,
       "sha256": "ade7f00ecdaa074e7df758d348f33a0bbdb9e11ffe0eaa65c03cd1f990e51b2e"
@@ -115,16 +110,6 @@
       "path": "docs/EVIDENCE-HIGHLIGHTS-V1.md",
       "bytes": 4633,
       "sha256": "412c0c878d02d71d1aeaee4e7ba701e751222ffc38e62119cc6bd8cf49847a34"
-    },
-    {
-      "path": "docs/JUDGE-QA-V1.md",
-      "bytes": 7289,
-      "sha256": "9d8aa3f1e5b37ce515323deb09f943b04134d29a78a71b80b569c6151071af97"
-    },
-    {
-      "path": "docs/PPT-STORYBOARD-V1.md",
-      "bytes": 5339,
-      "sha256": "9f472e82d201c69f965f4e07310c676bded66cc9c036e0dd81fee73c48f9359d"
     },
     {
       "path": "docs/PROJECT-DESCRIPTION-V1.md",
@@ -150,6 +135,11 @@
       "path": "docs/RC2-OHOS-L4-PREREQUISITES.md",
       "bytes": 3180,
       "sha256": "9c6389dc7bf630315105de59b4ce83357f44de6e5f8974f27f250b1dbf2b9388"
+    },
+    {
+      "path": "docs/RC3-EVIDENCE-DISCIPLINE.md",
+      "bytes": 2502,
+      "sha256": "12061dea7eebdc7758cf28db0ad3db3da7a4b591a16dc7574c762e2f4b7830d1"
     },
     {
       "path": "docs/README-COMPETITION-V1.md",
@@ -225,11 +215,6 @@
       "path": "presentation/CoBid-Competition-Presentation-V1.pptx",
       "bytes": 113186,
       "sha256": "9f4fa47dd2f79e7d01bef3f0e10639cc980fc098842df1ecaefdb4ff2436ce8f"
-    },
-    {
-      "path": "submission/DEFENSE-CHEATSHEET.md",
-      "bytes": 2699,
-      "sha256": "7d273614f89a9464d34768fd4bc91ee387f87fa9584ca90e807efabca62044b2"
     },
     {
       "path": "submission/SUBMISSION-COPY-FINAL-CANDIDATE.md",

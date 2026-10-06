@@ -46,6 +46,7 @@
 |---|---|
 | `SUBMISSION-INDEX.md` | 本单源索引 |
 | `docs/RC2-ENGINE-EVIDENCE-ADDENDUM.md` | r191 引擎成果并入 + 被取代的过时表述声明 |
+| `docs/RC3-EVIDENCE-DISCIPLINE.md` | **答辩版证据纪律：数字出处 / 两套数据角色 / 三个不能说 / 鸿蒙边界** |
 | `docs/RC2-EXPERIMENT-CLAIMS.md` | **OH 线实验主张并入**（900 次主实验配置 + 主结果表 + 冷启动死锁修复，逐字来源）|
 | `docs/PROJECT-DESCRIPTION-V1.md` / `docs/README-COMPETITION-V1.md` | 作品描述 / 仓库首页文案 |
 | `docs/PROJECT-STATUS-V1.md` / `PHASE2C-FINAL-REPORT.md` | 状态与阶段报告（**受 §5 追加件更新**） |
