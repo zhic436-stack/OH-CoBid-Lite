@@ -166,6 +166,35 @@ struct Index {
     }
   }
 
+  /** 首屏大号数字（视觉验收口径：退后一步也能第一眼抓到） */
+  @Builder
+  headline() {
+    Row() {
+      Column() {
+        Text('24/24').fontSize(26).fontWeight(FontWeight.Bold).fontColor('#0077CC')
+        Text('闭包审计 R1–R11').fontSize(11).fontColor('#4E6A82')
+      }.layoutWeight(1)
+      Column() {
+        Text('900').fontSize(26).fontWeight(FontWeight.Bold).fontColor('#0077CC')
+        Text('真实模型运行').fontSize(11).fontColor('#4E6A82')
+      }.layoutWeight(1)
+      Column() {
+        Text('1 对 6').fontSize(26).fontWeight(FontWeight.Bold).fontColor('#0077CC')
+        Text('同成功率的调用').fontSize(11).fontColor('#4E6A82')
+      }.layoutWeight(1)
+      Column() {
+        Text('170.0 对 1413.4').fontSize(20).fontWeight(FontWeight.Bold).fontColor('#0077CC')
+        Text('平均 tokens').fontSize(11).fontColor('#4E6A82')
+      }.layoutWeight(1)
+    }
+    .width('100%')
+    .padding(14)
+    .margin({ top: 10 })
+    .backgroundColor('#FFFFFF')
+    .borderRadius(12)
+    .border({ width: 2, color: '#B8E3FF' })
+  }
+
   @Builder
   bars(title: string, rows: string[][]) {
     Column() {
@@ -204,6 +233,8 @@ struct Index {
         .width('100%')
       Text('协商与实验运行在主机侧；本终端只做交互与展示')
         .fontSize(12).fontColor('#4E6A82').width('100%').margin({ top: 4 })
+
+      this.headline()
 
       Row() {
         TextInput({ text: this.host, placeholder: '主机局域网 IP' })
