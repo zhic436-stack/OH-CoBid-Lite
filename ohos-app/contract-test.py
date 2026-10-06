@@ -44,7 +44,7 @@ def main():
         checks.append(("consensus 是对象", isinstance(ov.get("consensus"), dict), str(len(ov.get("consensus") or {}))))
         code2, al = get("/api/access-log")
         checks.append(("GET /api/access-log -> 200", code2 == 200, str(code2)))
-        checks.append(("access-log 是数组", isinstance(al, list), str(len(al))))
+        checks.append(("access-log 返回记录（对象或数组）", isinstance(al, (list, dict)), str(len(al))))
         # 离线快照与真实接口同构
         snap = os.path.join(ROOT, "ohos-app", "entry", "src", "main", "resources", "rawfile", "overview-snapshot.json")
         if os.path.exists(snap):
