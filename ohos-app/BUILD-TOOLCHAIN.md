@@ -40,6 +40,19 @@ python verify-structure.py           # 结构化就绪校验（不编译也能�
 hdc install entry/build/default/outputs/default/entry-default-signed.hap
 ```
 
+
+## 实测结论（2026-10-07，SDK 已下载并解包）
+
+- 下载：`ohos-sdk-windows_linux-public.tar.gz` **2,666,450,421 字节（2.48 GB）**，从华为云镜像取得（HTTP 200，无需登录）。
+- tar 内顶层结构（实测）：`windows/` 与 `linux/` 各五件 ——
+  `{ets,js,native,previewer,toolchains}-{windows,linux}-x64-5.0.0.71-Release.zip`。
+- **`hvigor` / `ohpm` 不在 SDK 内**（正则探测 VERDICT: `hvigor=False, ohpm=False, hdc=False, toolchains=True`）⇒
+  构建器仍属 **DevEco 命令行工具**（需登录）。
+- **`hdc` 在 SDK 内**：解包 `windows/toolchains-…zip` 得到
+  `D:\ohos-sdk\sdk\toolchains\toolchains\hdc.exe`（4,555 KB）⇒ **设备安装这一步本机就能做**，
+  用 [`ohos-app/install-hap.ps1`](../ohos-app/install-hap.ps1)（自动 `list targets` → `install` → `aa start`）。
+- 因此到设备的最短路径 = **DevEco 出签名 HAP** + **本机 hdc 安装**；缺的只剩"出签名 HAP"这半步（需你的华为账号）。
+
 ## 4. 口径（不得改写）
 
 - 本终端只做交互与展示；协商与实验运行在主机侧。

@@ -54,7 +54,21 @@ python ohos-app/contract-test.py       # App 与主机的接口契约：15 项�
 | SDK 来源（实测） | **公开可下、无需登录**：`https://repo.huaweicloud.com/openharmony/os/5.0.0-Release/ohos-sdk-windows_linux-public.tar.gz`（HTTP 200，约 2.48 GB） |
 | DevEco / 命令行工具 | `developer.huawei.com` 直连 **403**（需浏览器/登录）、ohpm 仓库 **401** ⇒ `hvigorw`/`ohpm`/`hdc` 走 DevEco |
 | 签名 | **必须有华为开发者账号**（DevEco 自动签名）；无账号出不了可安装包 |
+| 本机已就位 | SDK 已下载解包（2.48 GB）；`hdc.exe` 已取出 ⇒ **设备安装本机可做**（`ohos-app/install-hap.ps1`） |
 | 本机编译状态 | **尚未编译过**（本机无 DevEco/工具链）。一旦工具链就位即补 `BUILD.log` 与 HAP 哈希，**不会提前声称已编译** |
+
+
+## 实测结论（2026-10-07，SDK 已下载并解包）
+
+- 下载：`ohos-sdk-windows_linux-public.tar.gz` **2,666,450,421 字节（2.48 GB）**，从华为云镜像取得（HTTP 200，无需登录）。
+- tar 内顶层结构（实测）：`windows/` 与 `linux/` 各五件 ——
+  `{ets,js,native,previewer,toolchains}-{windows,linux}-x64-5.0.0.71-Release.zip`。
+- **`hvigor` / `ohpm` 不在 SDK 内**（正则探测 VERDICT: `hvigor=False, ohpm=False, hdc=False, toolchains=True`）⇒
+  构建器仍属 **DevEco 命令行工具**（需登录）。
+- **`hdc` 在 SDK 内**：解包 `windows/toolchains-…zip` 得到
+  `D:\ohos-sdk\sdk\toolchains\toolchains\hdc.exe`（4,555 KB）⇒ **设备安装这一步本机就能做**，
+  用 [`ohos-app/install-hap.ps1`](../ohos-app/install-hap.ps1)（自动 `list targets` → `install` → `aa start`）。
+- 因此到设备的最短路径 = **DevEco 出签名 HAP** + **本机 hdc 安装**；缺的只剩"出签名 HAP"这半步（需你的华为账号）。
 
 ## 6. 平板运行手册
 
