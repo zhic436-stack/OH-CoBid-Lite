@@ -7,6 +7,29 @@
 终态 `PROJECT SUCCESS`，独立闭包审计 **24 / 24**；同样 1.000 的任务成功率，模型调用 **1 次对 6 次**，
 平均 tokens **170.0 对 1413.4**。
 
+`Python >= 3.10` · **零运行时依赖** · `Apache-2.0` · 离线可跑测试 · 不联网也能演示
+
+## 目录
+
+- [它解决什么痛](#它解决什么痛)
+- [战绩，都能点开查](#战绩都能点开查)
+- [十六个硬点：它到底强在哪](#十六个硬点它到底强在哪)
+- [异质认知：让它们「不同」，而不是让它们「都同意」](#异质认知让它们不同而不是让它们都同意)
+- [同样的活，更少的 token：我们把它当工程做](#同样的活更少的-token我们把它当工程做)
+- [分工与工作能力：一个人给目标，系统自己走完](#分工与工作能力一个人给目标系统自己走完)
+- [安装](#安装)
+- [快速开始](#快速开始)
+- [配置](#配置)
+- [项目结构](#项目结构)
+- [文档索引](#文档索引)
+- [复现实验与校验](#复现实验与校验)
+- [限制与已知问题](#限制与已知问题)
+- [常见问题](#常见问题)
+- [Roadmap](#roadmap)
+- [里程碑](#里程碑)
+- [参与与反馈](#参与与反馈)
+- [许可与致谢](#许可与致谢)
+
 ## 它解决什么痛
 
 多 Agent 讨论最常见的失败不是聊得不够多，是**聊成了一个人**。让几个 Agent 共享完整推理，
@@ -198,3 +221,161 @@ QEMU 侧复现步骤见 [`RC2-OHOS-L4-PREREQUISITES.md`](deliverables/converged-
 | [`docs/使用手册.md`](docs/使用手册.md) | 完整操作手册 |
 
 Apache-2.0。
+
+## 安装
+
+零运行时依赖，Python 3.10 以上即可。
+
+```bash
+# 1) 只跑测试/演示（推荐，最轻）
+git clone <本仓库地址> && cd OH-CoBid-Lite
+python -m pytest -q            # 仓库自带测试，离线
+
+# 2) 当作包安装（开发模式）
+pip install -e .
+
+# 3) 连测试工具一起装
+pip install -e ".[dev]"
+```
+
+Windows PowerShell 下若直接跑脚本，先设一次路径：
+
+```powershell
+$env:PYTHONPATH = "src"
+```
+
+## 快速开始
+
+```bash
+# 一次协商怎么跑完（零凭据、秒级）
+python tools/demo_g3.py
+
+# 看一条异议的生命周期（离线、不调模型）
+python tools/demo_vdr.py
+
+# 三模式离线演示：不联网、不调模型
+cd deliverables/converged-submission-rc2
+python demo/run_demo.py --mode A     # B / C 同理
+```
+
+只读控制台（数据来自仓库内已有 JSON，不重跑实验）：
+
+```bash
+python tools/dashboard_server.py        # v1
+python tools/dashboard_v2_server.py     # v2（展示层升级版）
+```
+
+## 配置
+
+想接真实模型时才需要配置。复制 `.env.example` 为 `.env`，填三个键：
+
+| 键 | 用途 |
+|---|---|
+| `DEEPSEEK_API_KEY` | 模型访问凭据（**不要提交到仓库**） |
+| `OHCOBID_LLM_BASE_URL` | 模型网关地址（可指向自建中转） |
+| `OHCOBID_LLM_MODEL` | 模型名 |
+
+不配也能跑：上面「快速开始」里的演示与测试全部离线，`provider_calls = 0`。
+
+## 项目结构
+
+```
+OH-CoBid-Lite/
+├── src/ohcobid/          协商协议、VDR 异议生命周期、实验与传输实现
+├── tests/                仓库测试
+├── tools/                demo、只读控制台、证据校验器、L4 relay
+├── adapters/ohos/        OpenHarmony 侧适配层：ArkTS 网关契约、C 探针、QEMU 证据
+├── results/              实验与 L4 结果 JSON
+├── docs/                 设计、实验规格、状态板、复盘
+├── deliverables/         提交物：收敛后的提交包 converged-submission-rc2/
+├── engine/               协商内核全量：源码、测试、文档、报告、证据审计
+├── experiments/          实验定义
+└── datasets/             数据集
+```
+
+## 文档索引
+
+| 文档 | 看什么 |
+|---|---|
+| [`ENGINE-OVERVIEW.md`](ENGINE-OVERVIEW.md) | 引擎一页说明 |
+| [`docs/architecture.md`](docs/architecture.md) | 系统结构 |
+| [`docs/protocol.md`](docs/protocol.md) | 协商协议 |
+| [`docs/experiment_spec.md`](docs/experiment_spec.md) | 实验规格（怎么跑的 900 次） |
+| [`docs/execution_status.md`](docs/execution_status.md) | 执行状态板（含 L3/L4 复现记录） |
+| [`docs/使用手册.md`](docs/使用手册.md) | 完整操作手册 |
+| [`docs/retrospective.md`](docs/retrospective.md)、[`retrospective-l3.md`](docs/retrospective-l3.md) | 复盘 |
+| [`docs/通信底座冻结-v1.0.md`](docs/通信底座冻结-v1.0.md) | 通信底座冻结说明 |
+| [`docs/ohos_native_design.md`](docs/ohos_native_design.md) | OpenHarmony 侧设计（含未做部分） |
+| [`engine/0-1A-Token-Accounting.md`](engine/0-1A-Token-Accounting.md) | token 计量层与数据分级纪律 |
+| [`engine/0-1B-Token-Budget-Shadow.md`](engine/0-1B-Token-Budget-Shadow.md) | 影子预算 |
+| [`engine/docs/P0-可恢复Run.md`](engine/docs/P0-可恢复Run.md) | 可恢复 run |
+| [`engine/docs/P1A-Plan-Lock到DAG.md`](engine/docs/P1A-Plan-Lock到DAG.md) | 计划锁定到 DAG |
+| [`engine/docs/P1D-交叉验收.md`](engine/docs/P1D-交叉验收.md) | 交叉验收 |
+| [`deliverables/converged-submission-rc2/SUBMISSION-INDEX.md`](deliverables/converged-submission-rc2/SUBMISSION-INDEX.md) | 提交面单源口径 |
+
+## 复现实验与校验
+
+仓库自带证据校验器，它们不改任何东西，只检查：
+
+```bash
+python tools/check_submission.py            # 提交材料自检
+python tools/check_l4_evidence.py           # L4 证据自检
+python tools/check_evidence_citations.py    # 证据引用自检
+python tools/run_artifact_checks.ps1        # 产物检查（含演示稿主张核验）
+```
+
+QEMU 侧复现步骤（起两节点 → 重建信任 → L3 自检 → 正式 L4）见
+[`deliverables/converged-submission-rc2/docs/RC2-OHOS-L4-PREREQUISITES.md`](deliverables/converged-submission-rc2/docs/RC2-OHOS-L4-PREREQUISITES.md)；
+主实验的配置与判定见 [`docs/experiment_spec.md`](docs/experiment_spec.md)。
+
+## 常见问题
+
+**Q：为什么叫 Lite？**
+先做能跑通、能复现的最小闭环。协商协议与异议生命周期是完整的，实验规模（30 任务 × 5 种子 × 6 方法）是拍定过的。
+
+**Q：能装在华为平板或 OpenHarmony 真机上跑吗？**
+不能。本项目使用 HarmonyOS 终端作为用户侧交互入口，展示分布式 Agent 协商过程；核心协商实验与通信验证运行于 OpenHarmony 兼容环境（openEuler Embedded + DSoftBus 兼容栈 + QEMU）中。真机部署未做。
+
+**Q：为什么不再多跑几轮实验？**
+实验代码已冻结，结论按任务聚合、配对 bootstrap + Bonferroni 校正。继续加实验只会加方差，不会加可信度。
+
+**Q：token 省了多少？**
+成功率同为 1.000 时，G3 平均 tokens 170.0，G2 Debate 是 1413.4，约 1/8。**不给百分比**，只给这张表和它的来源。
+
+**Q：缓存命中率呢？**
+写 `unknown`。供应商在现有 15 次调用里没返回过 `cached_tokens`，我们按规矩不填 0，也不编一个好看的数字。
+
+**Q：`engine/` 和根目录是什么关系？**
+根目录是 OpenHarmony 这条线（兼容栈实验与适配层）；`engine/` 是协商内核的完整实现与运行证据。两者是同一个作品的两条线。
+
+## Roadmap
+
+- native OpenHarmony 端到端执行：单独评估，目前**未做**，也不在现有结论里。
+- 演示稿 PDF 导出（需外部 renderer）与像素级视觉 QA（人眼）。
+- `engine/` 侧的下一步架构方向（VDC 候选竞争）：**设计已写、代码未实现**，只作为方向出现在叙事里。
+
+## 里程碑
+
+| 时间 | 发生了什么 |
+|---|---|
+| 2026-09 | 通信底座冻结（tag `bridge-channel-v1.0-verified`）；A2/A3 单变量消融跑完；冷启动死锁修复（0.9333 → 1.0000） |
+| 2026-09 | 900 次主实验完成（30 任务 × 5 种子 × 6 方法） |
+| 2026-09-16 | QEMU 双节点 L3 通过：hichain 信任 + CoAP 发现 + 双向定向载荷 |
+| 2026-09-21 | L4 最小 G3 通过（mock 决策） |
+| 2026-10-06 | 引擎线在真实模型上跑通一次完整自主生命周期，闭包审计 **24/24**；同日复现 L3 并执行正式 L4（`criteria_passed = true`） |
+
+## 参与与反馈
+
+- 提交规范、代码风格与测试要求见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
+- 安全问题请按 [`SECURITY.md`](SECURITY.md) 的方式报告，不要开在公开 issue 里。
+- 提 issue 请带上：命令、期望、实际输出，以及 `git rev-parse --short HEAD`。
+
+## 许可与致谢
+
+Apache-2.0，见 [`LICENSE`](LICENSE)。
+
+本项目在通信侧依赖并感谢这些开源成果：OpenHarmony / DSoftBus（分布式软总线）、
+openEuler Embedded（QEMU 评估镜像）、以及华为云 ModelArts/`huaweicloud` 相关开发工具链的支持。
+
+`engine/` 目录为该作品协商内核的实现与运行证据，纳入清单与发布前脱敏记录见
+[`engine/INCLUSION-MANIFEST.md`](engine/INCLUSION-MANIFEST.md)。
