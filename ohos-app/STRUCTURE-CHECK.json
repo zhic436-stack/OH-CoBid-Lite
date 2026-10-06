@@ -71,7 +71,17 @@
       "detail": ""
     },
     {
-      "name": "file:entry/src/main/resources/base/media/startIcon.png",
+      "name": "file:entry/src/ohosTest/module.json5",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "file:entry/src/ohosTest/ets/test/List.test.ets",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "file:entry/src/ohosTest/ets/test/Ability.test.ets",
       "ok": true,
       "detail": ""
     },
