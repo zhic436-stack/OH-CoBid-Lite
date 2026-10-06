@@ -23,7 +23,9 @@
 from __future__ import annotations
 
 import argparse
+import datetime
 import json
+import subprocess
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -43,6 +45,32 @@ ACCESS_LOG_LIMIT = 200
 
 def _non_loopback_log() -> list[dict[str, Any]]:
     return [e for e in ACCESS_LOG if not str(e.get("remote", "")).startswith("127.")]
+
+
+# ---- 受控运行端点（默认关闭；只跑固定命令；每次调用写服务端审计）---------------
+ALLOW_RUN = "--allow-run" in sys.argv      # 需显式开关；默认关闭
+RUN_COMMAND = ["python", "tools/demo_g3.py"]   # 固定命令：离线协商演示，零 provider 调用
+RUN_AUDIT = Path(__file__).resolve().parent.parent / "logs" / "run-once-audit.jsonl"
+
+
+def run_once(remote: str, user_agent: str) -> dict[str, Any]:
+    """执行固定命令并落服务端审计。不接受任何外部参数，杜绝命令注入。"""
+    started = datetime.datetime.now().isoformat(timespec="seconds")
+    proc = subprocess.run(RUN_COMMAND, cwd=str(Path(__file__).resolve().parent.parent),
+                          capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
+    rec = {
+        "started_at": started,
+        "remote": remote,
+        "user_agent": user_agent,
+        "path": "/api/run-once",
+        "command": " ".join(RUN_COMMAND),
+        "exit_code": proc.returncode,
+        "output_tail": ((proc.stdout or "") + (proc.stderr or ""))[-800:],
+    }
+    RUN_AUDIT.parent.mkdir(parents=True, exist_ok=True)
+    with RUN_AUDIT.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    return rec
 
 
 def overview() -> dict[str, Any]:
@@ -163,6 +191,14 @@ class Handler(BaseHTTPRequestHandler):
         if route == "/api/whoami":
             ua = self.headers.get("User-Agent", "")
             return self._json({"client_kind": v1.client_kind(ua), "client_hint": ua})
+        if route == "/api/run-once":
+            if not ALLOW_RUN:
+                return self._json({"error": "run endpoint disabled",
+                                   "hint": "restart with --allow-run"}, 403)
+            if (query.get("confirm") or [""])[0] != "yes":
+                return self._json({"error": "missing confirm=yes"}, 400)
+            rec = run_once(self.client_address[0], self.headers.get("User-Agent", ""))
+            return self._json({"ok": rec["exit_code"] == 0, "audit": rec})
         return self.send_error(404, "not found")
 
 
