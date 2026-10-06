@@ -1,0 +1,84 @@
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+"""结构化就绪校验：不编译也能证明工程"像不像一个能编的 DevEco 工程"。"""
+import io, json, os, re, sys
+
+APP = os.path.dirname(os.path.abspath(__file__))
+
+
+def load_json5(p):
+    t = io.open(p, encoding="utf-8").read()
+    t = re.sub(r"//[^\n]*", "", t)                 # 去行注释
+    t = re.sub(r"/\*.*?\*/", "", t, flags=re.S)   # 去块注释
+    t = re.sub(r",(\s*[}\]])", r"\1", t)          # 去尾逗号
+    return json.loads(t)
+
+
+def main():
+    out = {"checks": [], "ok": True}
+
+    def chk(name, ok, detail=""):
+        out["checks"].append({"name": name, "ok": bool(ok), "detail": detail})
+        if not ok:
+            out["ok"] = False
+
+    need = ["build-profile.json5", "oh-package.json5", "hvigorfile.ts",
+            "hvigor/hvigor-config.json5", "AppScope/app.json5",
+            "AppScope/resources/base/media/app_icon.png",
+            "entry/build-profile.json5", "entry/oh-package.json5", "entry/hvigorfile.ts",
+            "entry/src/main/module.json5",
+            "entry/src/main/ets/entryability/EntryAbility.ets",
+            "entry/src/main/ets/pages/Index.ets",
+            "entry/src/main/resources/base/profile/main_pages.json",
+            "entry/src/main/resources/base/media/icon.png",
+            "entry/src/main/resources/base/media/startIcon.png"]
+    for rel in need:
+        chk("file:" + rel, os.path.exists(os.path.join(APP, rel.replace("/", os.sep))))
+
+    parsed = {}
+    for rel in ["build-profile.json5", "oh-package.json5", "hvigor/hvigor-config.json5",
+                "AppScope/app.json5", "entry/build-profile.json5", "entry/oh-package.json5",
+                "entry/src/main/module.json5", "entry/src/main/resources/base/profile/main_pages.json"]:
+        p = os.path.join(APP, rel.replace("/", os.sep))
+        try:
+            parsed[rel] = load_json5(p)
+            chk("json5-parse:" + rel, True)
+        except Exception as e:                                        # noqa: BLE001
+            chk("json5-parse:" + rel, False, str(e)[:80])
+
+    app = parsed.get("AppScope/app.json5", {}).get("app", {})
+    for k in ("bundleName", "versionCode", "versionName", "icon", "label"):
+        chk("app.json5." + k, bool(app.get(k)), str(app.get(k)))
+
+    mod = parsed.get("entry/src/main/module.json5", {}).get("module", {})
+    chk("module.type==entry", mod.get("type") == "entry", str(mod.get("type")))
+    chk("module.deviceTypes 含 tablet", "tablet" in (mod.get("deviceTypes") or []), str(mod.get("deviceTypes")))
+    chk("module.pages 指向 $profile", mod.get("pages") == "$profile:main_pages", str(mod.get("pages")))
+    perms = [p.get("name") for p in (mod.get("requestPermissions") or [])]
+    chk("权限含 INTERNET", "ohos.permission.INTERNET" in perms, str(perms))
+    abilities = mod.get("abilities") or []
+    chk("有 EntryAbility", any(a.get("name") == "EntryAbility" for a in abilities), str(len(abilities)))
+    chk("srcEntry 指向文件存在",
+        all(os.path.exists(os.path.join(APP, "entry/src/main/ets/entryability/EntryAbility.ets"))
+            for a in abilities if a.get("name") == "EntryAbility"))
+
+    pages = parsed.get("entry/src/main/resources/base/profile/main_pages.json", {}).get("src", [])
+    for pg in pages:
+        chk("page 存在:" + pg, os.path.exists(os.path.join(APP, "entry/src/main/ets", pg + ".ets")))
+
+    prog = parsed.get("build-profile.json5", {})
+    chk("build-profile 有 products", bool((prog.get("app") or {}).get("products")))
+    chk("build-profile 有 modules", bool(prog.get("modules")))
+
+    idx = io.open(os.path.join(APP, "entry/src/main/ets/pages/Index.ets"), encoding="utf-8").read()
+    chk("Index.ets 用原生 http（未用 Web 组件）", ("@ohos.net.http" in idx) and ("Web(" not in idx))
+    chk("Index.ets 声明组件", "@Entry" in idx and "@Component" in idx)
+
+    dst = os.path.join(APP, "STRUCTURE-CHECK.json")
+    io.open(dst, "w", encoding="utf-8", newline="\n").write(json.dumps(out, ensure_ascii=False, indent=2) + "\n")
+    print("checks=%d failed=%d -> %s" % (len(out["checks"]), sum(1 for c in out["checks"] if not c["ok"]), dst))
+    return 0 if out["ok"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

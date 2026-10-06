@@ -1,0 +1,200 @@
+{
+  "checks": [
+    {
+      "name": "file:build-profile.json5",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "file:oh-package.json5",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "file:hvigorfile.ts",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "file:hvigor/hvigor-config.json5",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "file:AppScope/app.json5",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "file:AppScope/resources/base/media/app_icon.png",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "file:entry/build-profile.json5",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "file:entry/oh-package.json5",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "file:entry/hvigorfile.ts",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "file:entry/src/main/module.json5",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "file:entry/src/main/ets/entryability/EntryAbility.ets",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "file:entry/src/main/ets/pages/Index.ets",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "file:entry/src/main/resources/base/profile/main_pages.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "file:entry/src/main/resources/base/media/icon.png",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "file:entry/src/main/resources/base/media/startIcon.png",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "json5-parse:build-profile.json5",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "json5-parse:oh-package.json5",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "json5-parse:hvigor/hvigor-config.json5",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "json5-parse:AppScope/app.json5",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "json5-parse:entry/build-profile.json5",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "json5-parse:entry/oh-package.json5",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "json5-parse:entry/src/main/module.json5",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "json5-parse:entry/src/main/resources/base/profile/main_pages.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "app.json5.bundleName",
+      "ok": true,
+      "detail": "com.ohcobid.lite.terminal"
+    },
+    {
+      "name": "app.json5.versionCode",
+      "ok": true,
+      "detail": "1000000"
+    },
+    {
+      "name": "app.json5.versionName",
+      "ok": true,
+      "detail": "1.0.0"
+    },
+    {
+      "name": "app.json5.icon",
+      "ok": true,
+      "detail": "$media:app_icon"
+    },
+    {
+      "name": "app.json5.label",
+      "ok": true,
+      "detail": "$string:app_name"
+    },
+    {
+      "name": "module.type==entry",
+      "ok": true,
+      "detail": "entry"
+    },
+    {
+      "name": "module.deviceTypes 含 tablet",
+      "ok": true,
+      "detail": "['tablet', 'phone', '2in1']"
+    },
+    {
+      "name": "module.pages 指向 $profile",
+      "ok": true,
+      "detail": "$profile:main_pages"
+    },
+    {
+      "name": "权限含 INTERNET",
+      "ok": true,
+      "detail": "['ohos.permission.INTERNET', 'ohos.permission.GET_NETWORK_INFO']"
+    },
+    {
+      "name": "有 EntryAbility",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "srcEntry 指向文件存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page 存在:pages/Index",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "build-profile 有 products",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "build-profile 有 modules",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Index.ets 用原生 http（未用 Web 组件）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Index.ets 声明组件",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "ok": true
+}
