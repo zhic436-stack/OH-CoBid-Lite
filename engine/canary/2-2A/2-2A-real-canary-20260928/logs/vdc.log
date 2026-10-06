@@ -1,0 +1,21 @@
+   [checkpoint] seq=1  team_built   已调用=0 复用=0
+== 1. Planner ==
+   [checkpoint] seq=2  planner_done   已调用=1 复用=0
+== 2. Critics（互相独立、互不可见）==
+   共 5 条异议
+   [checkpoint] seq=3  critics_done   已调用=2 复用=0
+== 3. Evidence Gate + 判定 ==
+   O-0001 [blocking] deepseek-chat -> REJECTED
+   O-0002 [blocking] deepseek-chat -> REJECTED
+   O-0003 [blocking] deepseek-chat -> REJECTED
+   O-0004 [major] deepseek-chat -> VALIDATED
+   O-0005 [major] deepseek-chat -> VALIDATED
+   [checkpoint] seq=4  evidence_done   已调用=7 复用=0
+== 4. 第 1 轮定向修订（只回应 2 条）==
+   重验 O-0004 -> RESOLVED
+   重验 O-0005 -> VALIDATED
+   [checkpoint] seq=5  repair_done   已调用=10 复用=0
+== 4. 第 2 轮定向修订（只回应 1 条）==
+   重验 O-0005 -> RESOLVED
+   [checkpoint] seq=6  repair_done   已调用=12 复用=0
+   [checkpoint] seq=7  lock   已调用=12 复用=0

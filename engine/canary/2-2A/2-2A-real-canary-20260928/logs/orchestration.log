@@ -1,0 +1,4 @@
+== P1-A 1. Decomposer（最多 1 次模型调用）==
+   分解出 6 个任务
+== P1-A 2. Deterministic Validator ==
+   [问题] NO_ELIGIBLE_AGENT T3 没有 AVAILABLE + role(worker) 合格 + capability(planning,coding,reasoning) 满足的候选 Agent
