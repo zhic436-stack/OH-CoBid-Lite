@@ -206,6 +206,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="OH-CoBid 展示层 v2（只读控制台）")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8001)
+    parser.add_argument("--allow-run", action="store_true",
+                        help="允许 /api/run-once（默认关闭；只跑固定命令并留审计）")
     args = parser.parse_args(argv)
 
     httpd = ThreadingHTTPServer((args.host, args.port), Handler)
