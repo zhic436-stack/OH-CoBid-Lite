@@ -35,6 +35,8 @@ struct Index {
   @State consensusText: string = '';
   @State accessText: string = '';
   @State loading: boolean = false;
+  @State costRows: string[][] = [];
+  @State taskLine: string = '';
 
   private base(): string {
     return `http://${this.host.trim()}:${this.port.trim()}`;
@@ -136,6 +138,50 @@ struct Index {
     }
   }
 
+  /** 离线：用随包快照渲染方法对比与任务清单（不联网、不调模型） */
+  /** 读随包快照：方法对比 + 任务清单 */
+  private loadOfflineData(ctx: common.UIAbilityContext): void {
+    try {
+      const costText = util.TextDecoder.create('utf-8')
+        .decodeWithStream(ctx.resourceManager.getRawFileContentSync('cost-snapshot.json'));
+      const cost = JSON.parse(costText) as Record<string, Object>;
+      const methods = (cost.methods ?? cost) as Record<string, Object>;
+      const rows: string[][] = [];
+      Object.keys(methods).forEach((k: string) => {
+        const m = methods[k] as Record<string, Object>;
+        const calls = Number(m.mean_llm_calls ?? m.calls ?? 0);
+        const toks = Number(m.mean_tokens ?? m.tokens ?? 0);
+        rows.push([k, calls.toFixed(2) + ' 次', toks.toFixed(1)]);
+      });
+      this.costRows = rows;
+
+      const taskText = util.TextDecoder.create('utf-8')
+        .decodeWithStream(ctx.resourceManager.getRawFileContentSync('tasks-snapshot.json'));
+      const tasks = JSON.parse(taskText) as Object[];
+      this.taskLine = `随包任务清单：${tasks.length} 个任务（离线快照，非实时）`;
+    } catch (e) {
+      this.costRows = [];
+      this.taskLine = `离线数据读取失败：${(e as Error).message}`;
+    }
+  }
+
+  @Builder
+  bars(title: string, rows: string[][]) {
+    Column() {
+      Text(title).fontSize(14).fontColor('#12304A').fontWeight(FontWeight.Bold).width('100%')
+      ForEach(rows, (r: string[]) => {
+        Row() {
+          Text(r[0]).fontSize(12).fontColor('#334E68').width(150)
+          Text(r[1]).fontSize(12).fontColor('#0077CC').fontWeight(FontWeight.Bold).width(70)
+          Row().height(14).width(Math.min(280, Number(r[2]) * 0.05 + 6)).backgroundColor('#0077CC').borderRadius(7)
+        }.width('100%').margin({ top: 6 })
+      }, (r: string[]) => r[0])
+    }
+    .padding(14).margin({ top: 10 }).width('100%')
+    .alignItems(HorizontalAlign.Start)
+    .backgroundColor('#FFFFFF').borderRadius(12).border({ width: 1, color: '#B8E3FF' })
+  }
+
   @Builder
   card(title: string, body: string) {
     Column() {
@@ -189,10 +235,15 @@ struct Index {
             Button('离线演示').fontSize(14).margin({ left: 10 }).onClick(() => {
               const ctx = getContext(this) as common.UIAbilityContext;
               this.loadOffline(ctx);
+              this.loadOfflineData(ctx);
             })
             Button('访问留证').fontSize(14).margin({ left: 10 }).onClick(() => { this.loadAccess(); })
           }.margin({ top: 12 })
           this.card('服务端访问记录（取证）', this.accessText)
+          if (this.costRows.length > 0) {
+            this.bars('方法对比（随包快照）：调用次数 / 平均 tokens', this.costRows)
+          }
+          if (this.taskLine.length > 0) { this.card('任务清单', this.taskLine) }
           Text('口径：UA/访问记录只能证明该终端访问过控制台，不能作为 Agent 在该设备上运行的证据。')
             .fontSize(11).fontColor('#4E6A82').width('100%').margin({ top: 12, bottom: 20 })
         }.width('100%')

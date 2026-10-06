@@ -86,6 +86,21 @@
       "detail": ""
     },
     {
+      "name": "file:entry/src/main/resources/rawfile/overview-snapshot.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "file:entry/src/main/resources/rawfile/cost-snapshot.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "file:entry/src/main/resources/rawfile/tasks-snapshot.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "json5-parse:build-profile.json5",
       "ok": true,
       "detail": ""

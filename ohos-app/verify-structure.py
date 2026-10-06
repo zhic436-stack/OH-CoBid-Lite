@@ -33,7 +33,10 @@ def main():
             "entry/src/main/resources/base/media/icon.png",
             "entry/src/ohosTest/module.json5",
             "entry/src/ohosTest/ets/test/List.test.ets",
-            "entry/src/ohosTest/ets/test/Ability.test.ets"]
+            "entry/src/ohosTest/ets/test/Ability.test.ets",
+            "entry/src/main/resources/rawfile/overview-snapshot.json",
+            "entry/src/main/resources/rawfile/cost-snapshot.json",
+            "entry/src/main/resources/rawfile/tasks-snapshot.json"]
     for rel in need:
         chk("file:" + rel, os.path.exists(os.path.join(APP, rel.replace("/", os.sep))))
 
