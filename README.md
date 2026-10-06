@@ -13,7 +13,8 @@
 
 - [它解决什么痛](#它解决什么痛)
 - [战绩，都能点开查](#战绩都能点开查)
-- [架构与创新点](#架构与创新点)
+- [架构（芯片级视图）](#架构芯片级视图)
+- [创新点（八项）](#创新点八项逐条挂证据)
 - [十六个硬点：它到底强在哪](#十六个硬点它到底强在哪)
 - [异质认知：让它们「不同」，而不是让它们「都同意」](#异质认知让它们不同而不是让它们都同意)
 - [同样的活，更少的 token：我们把它当工程做](#同样的活更少的-token我们把它当工程做)
@@ -64,59 +65,71 @@
 | G2 Debate（1 轮） | 1.000 | 0.000 | 6 | 1413.4 |
 | **G3 OH-CoBid-Lite** | **1.000** | **0.000** | **1** | **170.0** |
 
-## 架构与创新点
+## 架构（芯片级视图）
 
-<p align="center"><img src="docs/assets/architecture.svg" alt="架构" width="100%"></p>
+<p align="center"><img src="docs/assets/architecture.svg" alt="架构 floorplan" width="100%"></p>
+
+左列是输入引脚，右列是外设与输出，中间四个功能区自上而下逐级下沉，
+底部「POWER RAIL」是四层都在用的贯穿层（VDR 异议生命周期 / token 计量 / 可恢复 run / 证据留痕）。
 
 ```
-人给一个目标
-        │
-        ▼
-① 协商控制门（程序）      动态组队 · 盲批判+异构家族 · 证据门控 · Plan Lock
-        │
-        ▼
-② 规划与准入（真实模型）   任务清单 → 计划期契约门（不过就不进执行）
-        │
-        ▼
-③ 执行与验收              派发/认领/资源锁 → Worker → ReviewGate（≤4 次/任务）
-        │
-        ▼
-④ 终态与只读审计           PROJECT SUCCESS（恰一次） → R1–R11 闭包审计
-        │
-贯穿层：VDR 异议生命周期 · token 计量 · 可恢复 run · 证据留痕
+入口 ─▶ ZONE A 协商控制门 ─▶ ZONE B 规划与准入 ─▶ ZONE C 执行与验收 ─▶ ZONE D 终态与只读审计
+            组队/盲批/证据门/Plan Lock      契约门 5 项全部过硬          派发·Worker·ReviewGate       PROJECT SUCCESS · 24/24
 ```
 
-八处是原创的，或者至少在同类里少见：
+## 创新点（八项，逐条挂证据）
 
-**1. 收敛判据不建立在共识上。** 不问「大家同不同意」，只问「每条有证据的反对有没有被解决」。
-有未解决的 `VALIDATED` 异议，结论只能是 `lock_disputed`。这把「没人反对」和「已经解决」彻底分开。
+### 一 · 我们不求共识，只求「每条有证据的反对都被解决」
+
+大多数多 Agent 方案的判据是「大家一致了没有」。我们把判据换掉了：
+反对**必须带证据**才生效，有效反对**必须被解决**才允许锁定。
+没证据的反对不会阻断流程，有证据的反对谁也压不下去——只要还存在未解决的 `VALIDATED` 异议，
+结论只能是 `lock_disputed`。这一条把「没人反对」和「已经解决」彻底拆开。
 `engine/vdc_lite.py`
 
-**2. 异构认知是结构约束，不是提示词技巧。** 同轮批评者互不可见；Critic 与 Planner 家族不同；
-Critic 之间两两不同。防的是同源模型同错，而不是「多问几个模型」。
-`engine/team_builder.py`
+### 二 · 异构认知是硬约束，写死在组队逻辑里
 
-**3. 权限分离：Plan Lock 与 Review Gate 是两套权限。** 计划锁定管的是「谁有权决定可以执行」，
-验收管的是「交付物是否真的达标」。模型在两边都只能提供认知，不能自宣通过。
-`engine/docs/P1A-Plan-Lock到DAG.md`、`P1D-交叉验收.md`、`engine/review_gate.py`
+让几个 Agent 共享完整推理，它们就会说一样的话。我们的做法是**结构上不给这条路**：
+同轮批评者互不可见；Critic 与 Planner 必须不同模型家族；Critic 之间两两不同。
+不是「多问几个模型」，是防同源模型同错。`engine/team_builder.py`
 
-**4. 双层审计：计划期契约门 + 只读闭包审计。** 前者把不合格的计划挡在执行之前，
-后者在运行结束后独立复核 R1–R11。审计器只读，被测对象改不了它，它也改不了被测对象。
+### 三 · 两套权限：谁能锁计划 ≠ 谁能判验收
+
+计划锁定（Plan Lock）管的是「谁有权决定这件事可以开始执行」；
+验收（Review Gate）管的是「交付物是否真的达标」。两条线分开跑，
+模型在两边都只能提供认知，说「完成」不算完成。而且验收有上限——每个任务最多问 4 次。
+`engine/docs/P1A-Plan-Lock到DAG.md`、`engine/docs/P1D-交叉验收.md`、`engine/review_gate.py`
+
+### 四 · 双层审计：计划期契约门 + 只读闭包审计
+
+第一层挡在派发之前：证据必须此刻读得到、必须能被评审看见、极性必须声明式、CLI 入口形态唯一、
+每条已解决的异议都要有覆盖指派。第二层在运行结束后独立复核 R1–R11，**审计器是只读的**：
+它改不了被测对象，被测对象也不能自己宣布通过。
 `engine/planner_dispatch.py`、`engine/_closure_final.py`、`engine/EVIDENCE-RUNS/r191/closure-24of24.log`
 
-**5. 计量纪律：`fact` / `computed` / `estimated` 三级，估计字段必须带 `estimated_` 前缀。**
-供应商不给的指标写 `unknown`，不许填 0。别人的「缓存命中率 95%」我们写 `unknown`，因为真没拿到。
-`engine/0-1A-Token-Accounting.md`
+### 五 · 计量纪律：`unknown` 就是 `unknown`
 
-**6. 可恢复 run 带指纹保护。** 恢复走 `workflow_fingerprint`：代码变了，旧 run 拒绝静默恢复，
-逼你显式处理，而不是拿着错的血缘继续跑。`engine/vdc_resumable.py`、`engine/docs/P0-可恢复Run.md`
+token 数据分三级：`fact`（权威响应/台账）、`computed`（我们自己算得准）、`estimated`（必须带 `estimated_` 前缀）。
+供应商不给 `cached_tokens`，我们就写 `unknown`，**不写 0，也不写一个好看的百分比**。
+别人 README 里的「缓存命中率 95%」，在这里是不允许出现的。
+`engine/0-1A-Token-Accounting.md`、`engine/0-1B-Token-Budget-Shadow.md`
 
-**7. 平台无关内核 + 可插拔传输，同一套协议换后端。** 传输从 loopback 换到 DSoftBus，
-Bid/Calibration/Allocation/Cross-check/Lock 一行都不用改；桥接协议本身有 8 项离线测试覆盖
-（分帧、路由、ACK、广播、降级）。`src/ohcobid/transport/dsoftbus.py`、`adapters/ohos/README.md`
+### 六 · 可恢复 run 带指纹锁
 
-**8. 把「没有 Python 绑定的平台 API」接成可离线验证的契约。** ArkTS 侧只做一件事：
-把同一套桥接协议接到 DSoftBus 上。所以设备没到位时，协议、实验、指标全都能继续跑。
+恢复走 `workflow_fingerprint`：代码变了，旧 run **拒绝静默恢复**，逼你显式处理。
+避免的是最隐蔽的一类事故——拿着错的血缘继续跑，还相信自己有可恢复性。
+`engine/vdc_resumable.py`、`engine/docs/P0-可恢复Run.md`
+
+### 七 · 一套协议，换传输不改一行
+
+协商协议与传输解耦：从 loopback 换到 DSoftBus，Bid / Calibration / Allocation / Cross-check / Lock
+一行都不用动。桥接协议本身有 8 项离线测试覆盖分帧、路由、ACK、广播与降级。
+`src/ohcobid/transport/dsoftbus.py`、`adapters/ohos/README.md`
+
+### 八 · 把「没有 Python 绑定的平台 API」接成可离线验证的契约
+
+OpenHarmony 的分布式能力只通过 ArkTS 暴露，没有 Python 绑定。我们的拆法让进度不被设备卡住：
+协议、实验、指标全都能在没有设备的情况下跑完，ArkTS 侧只剩一件事——把同一套协议接到 DSoftBus。
 `adapters/ohos/DSoftBusGateway.ets`、`adapters/ohos/README.md`
 
 ## 十六个硬点：它到底强在哪
