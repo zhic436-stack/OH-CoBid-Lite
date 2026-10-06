@@ -175,6 +175,14 @@ class Handler(BaseHTTPRequestHandler):
         if route == "/assets/app.js":
             return self._file(ASSETS_DIR / "app.js", "application/javascript")
         if route == "/api/overview":
+        if route == "/api/run-once":
+            if not ALLOW_RUN:
+                return self._json({"error": "run endpoint disabled",
+                                   "hint": "restart with --allow-run"}, 403)
+            if (parse_qs(urlparse(self.path).query).get("confirm") or [""])[0] != "yes":
+                return self._json({"error": "missing confirm=yes"}, 400)
+            rec = run_once(self.client_address[0], self.headers.get("User-Agent", ""))
+            return self._json({"ok": rec["exit_code"] == 0, "audit": rec})
             return self._json(overview())
         if route == "/api/tasks":
             return self._json({"tasks": v1.list_tasks(v1.DEFAULT_TASKS_DIR)})
