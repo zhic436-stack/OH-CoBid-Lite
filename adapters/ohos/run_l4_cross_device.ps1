@@ -73,6 +73,11 @@ $checker = Join-Path $root 'tools\check_l4_evidence.py'
 $relayArgs = @($relay, '--transport-config', $TransportConfig,
     '--device', "qemu_node_1=$BridgePort1", '--device', "qemu_node_2=$BridgePort2",
     '--out', $relayOut, '--stop-file', $stopFile, '--seconds', $BridgeSeconds)
+# --- 2026-10-06 H2 修复：PS 5.1 的 Start-Process 在环境里同时存在大小写变体键（NO_PROXY / no_proxy）
+# 时会抛 ArgumentException（Item has already been added），QEMU/桥接进程因此永远起不来。
+# 这里只在本进程内移除重复的小写变体（这些子进程不需要代理变量），不改其它行为。
+try { [Environment]::SetEnvironmentVariable('no_proxy', $null, 'Process') } catch { }
+try { [Environment]::SetEnvironmentVariable('no_proxy_upper', $null, 'Process') } catch { }
 $relayProc = Start-Process -FilePath $Python -ArgumentList $relayArgs -PassThru -WindowStyle Hidden -RedirectStandardOutput $relayLog -RedirectStandardError $relayErr
 
 function Invoke-NodeCommand([int]$Port, [string]$Command, [int]$ReadTimeoutSec = 20) {

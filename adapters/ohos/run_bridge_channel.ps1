@@ -106,6 +106,11 @@ function Test-TcpPortFree([int]$Port) {
     try { $probe.Start(); return $true } catch { return $false } finally { $probe.Stop() }
 }
 
+# --- 2026-10-06 H2 修复：PS 5.1 的 Start-Process 在环境里同时存在大小写变体键（NO_PROXY / no_proxy）
+# 时会抛 ArgumentException（Item has already been added），QEMU/桥接进程因此永远起不来。
+# 这里只在本进程内移除重复的小写变体（这些子进程不需要代理变量），不改其它行为。
+try { [Environment]::SetEnvironmentVariable('no_proxy', $null, 'Process') } catch { }
+try { [Environment]::SetEnvironmentVariable('no_proxy_upper', $null, 'Process') } catch { }
 # Start-Process holds the log open, so plain Get-Content can hit a sharing violation.
 function Get-TextShared([string]$Path) {
     if (-not (Test-Path -LiteralPath $Path)) { return '' }
