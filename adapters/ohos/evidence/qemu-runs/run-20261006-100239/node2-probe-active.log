@@ -1,0 +1,71 @@
+﻿/root/softbus_probe 192.168.10.2 37607; echo PROBE_EOF
+DIRECT_PEER ip=192.168.10.2 port=37607
+[TRAN]CreateSessionServer: pkgName=ohcobid_probe, sessionName=ohcobid_session
+[LNN]NodeStateCbCount is 10
+[LNN]BusCenterClientInit init OK!
+[DISC]Init success as client side
+[TRAN]init tcp direct channel success.
+[CONN]proxy auth byteSize[39992], messageSize[4096]
+[TRAN]trans udp channel manager init success.
+[TRAN]init trans client success
+[TRAN]ReCreateSessionServerToServer
+[TRAN]ReCreateSessionServerToServer ok
+[COMM]softbus server register service success!
+
+[COMM]softbus sdk frame init success.
+[TRAN]session name [ohcobid_session], pkg name [ohcobid_probe]
+[TRAN]CreateSessionServer ok: ret=0
+SESSION_SERVER result=0
+[COMM]exist same pkg name
+[COMM]Add CheckPkgNameInfo failed.
+[COMM]SoftBusClientStub::OnReceived, code = 265
+[DISC]Sdk OnPublishSuccess, publishId = 123
+PUBLISH_OK id=123
+[DISC]PublishService send request ret = 0!
+PUBLISH_REQUEST result=0
+[COMM]exist same pkg name
+[COMM]Add CheckPkgNameInfo failed.
+[COMM]SoftBusClientStub::OnReceived, code = 262
+[DISC]Sdk OnDiscoverySuccess, subscribeId = 123
+DISCOVERY_OK id=123
+DISCOVERY_REQUEST result=0
+[COMM]exist same pkg name
+[COMM]Add CheckPkgNameInfo failed.
+[COMM]SoftBusClientStub::OnReceived, code = 267
+JOIN_DONE networkId=415fcaf33b229f5f835b4867ca47172370e8db5bf9c79d6d501b10466d91d310 result=0
+JOIN_REQUEST ip=192.168.10.2 networkId=415fcaf33b229f5f835b4867ca47172370e8db5bf9c79d6d501b10466d91d310 result=0
+[TRAN]OpenSession: mySessionName=ohcobid_session, peerSessionName=ohcobid_session
+[COMM]SoftBusClientStub::OnReceived, code = 264
+[DISC]Sdk OnDeviceFound, capabilityBitmap = 192
+DEVICE_FOUND networkId=F675676DB57D1B9D1155BBF0CFA1AD15C17509A48510F321C933433E4C7913BD deviceName=openEuler deviceTypeId=175 addrs=1
+DEVICE_ADDR index=0 type=3 ip=192.168.10.2 port=37607
+[TRAN]OpenSession ok: sessionId=1, channelId=0, channelType = 0
+OPEN_SESSION id=1 peer=F675676DB57D1B9D1155BBF0CFA1AD15C17509A48510F321C933433E4C7913BD
+[COMM]SoftBusClientStub::OnReceived, code = 256
+[CONN]create pthread now.
+[CONN]StartBaseClient SUCCESS
+[TRAN]create sdk listener success.
+[CONN]AddTrigger fd:4 success, current fdcount:1, module:4, triggerType:0
+[TRAN]TransOnSessionOpened: sessionName=ohcobid_session, flag=2, isServer=0, type=1
+SESSION_OPENED id=1 result=0
+[TRAN]TransOnSessionOpened ok
+[CONN]ThreadPoolWorker Start
+[TRAN]SendBytes: sessionId=1
+SEND_OK id=1 len=17 result=0
+RECEIVED id=1 len=17 payload=OHCOBID_L3_PROBE
+[TRAN]head not enough, recv biz head next time.
+RESULT found=1 joined=1 join_result=0 session=1 sent=1 received=1
+[TRAN]CloseSession: sessionId=1
+[TRAN]TransCloseTcpDirectChannel, channelId [0]
+[CONN]DelTrigger and node [fd:4] success, current fdcount:0, module:4, triggerType:0
+[CONN]shutdown fd=4
+[TRAN]Delete chanel item success.
+[TRAN]CloseSession ok
+[DISC]StopDiscovery send request ret = 0!
+[DISC]UnPublishService send request ret = 0!
+[TRAN]RemoveSessionServer: pkgName=ohcobid_probe, sessionName=ohcobid_session
+[TRAN]destroy session server [ohcobid_session]
+[TRAN]RemoveSessionServer ok: ret=0
+[IPC LOG ../../depend/ipc/ipc_object_stub.cpp:60]WAITING FOR PREVIOUS IPC
+PROBE_EOF
+[32mqemu-aarch64 ~[m # [K
