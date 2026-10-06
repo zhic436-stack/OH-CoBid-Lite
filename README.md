@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/assets/banner.svg" alt="OH-CoBid-Lite" width="100%"></p>
+<p align="center"><img src="docs/assets/banner.png" alt="OH-CoBid-Lite" width="100%"></p>
 
 # OH-CoBid-Lite
 
@@ -45,7 +45,7 @@
 
 ## 战绩（每个数都能点开查）
 
-<p align="center"><img src="docs/assets/banner.svg" alt="headline numbers" width="100%"></p>
+<p align="center"><img src="docs/assets/banner.png" alt="headline numbers" width="100%"></p>
 
 | 数字 | 是什么 | 证据 |
 |---|---|---|
@@ -67,7 +67,7 @@
 
 ## 架构：模块与功能全图
 
-<p align="center"><img src="docs/assets/architecture.svg" alt="模块与功能全图" width="100%"></p>
+<p align="center"><img src="docs/assets/architecture.png" alt="模块与功能全图" width="100%"></p>
 
 **14 个模块、56 条功能点**。左边七个是协商内核（团队组建与调度 / 异构认知约束 / 异议生命周期 VDR /
 计划权限与流程 / 上下文与记忆纪律 / 调用契约与网关 / 可观测与台账）；
