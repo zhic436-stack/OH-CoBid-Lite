@@ -1,113 +1,918 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="920" viewBox="0 0 1440 920" role="img" aria-label="OH-CoBid-Lite chip-style architecture">
-<defs><linearGradient id="rail" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#00D1FF"/><stop offset="100%" stop-color="#B79BFF"/></linearGradient></defs>
-<rect x="0" y="0" width="1440" height="920" rx="0" fill="#08182A" stroke="#08182A" stroke-width="0.0"/>
-<rect x="20" y="20" width="1400" height="880" rx="16" fill="none" stroke="#17456B" stroke-width="2.0"/>
-<circle cx="20" cy="20" r="4" fill="#17456B"/>
-<circle cx="1420" cy="20" r="4" fill="#17456B"/>
-<circle cx="20" cy="900" r="4" fill="#17456B"/>
-<circle cx="1420" cy="900" r="4" fill="#17456B"/>
-<rect x="20" y="20" width="1400" height="8" rx="4" fill="url(#rail)" stroke="none" stroke-width="0.0"/>
-<text x="52" y="76" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="30" fill="#E8F2FB" font-weight="700" text-anchor="start">OH-CoBid-Lite · 协商内核 floorplan</text>
-<text x="52" y="106" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#8FB3CC" font-weight="normal" text-anchor="start">模型提供认知 · 程序控制秩序与权限 · 平台无关内核 + 可插拔传输</text>
-<text x="1388" y="76" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#00D1FF" font-weight="700" text-anchor="end">REV 2026-10-06</text>
-<text x="1388" y="104" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#8FB3CC" font-weight="normal" text-anchor="end">verified: 24/24 closure · 900 runs · L3 + L4(QEMU)</text>
-<rect x="52" y="150" width="208" height="78" rx="10" fill="#0C2036" stroke="#1E5A82" stroke-width="1.2"/>
-<rect x="52" y="150" width="208" height="3" rx="1" fill="#00D1FF" stroke="#00D1FF" stroke-width="0.0"/>
-<text x="66" y="178" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" fill="#E8F2FB" font-weight="700" text-anchor="start">入口 CLI</text>
-<text x="66" y="202" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#8FB3CC" font-weight="normal" text-anchor="start">objective / source / run-root / run-id</text>
-<text x="270" y="196" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" fill="#00D1FF" font-weight="normal" text-anchor="start">▶</text>
-<rect x="52" y="246" width="208" height="78" rx="10" fill="#0C2036" stroke="#1E5A82" stroke-width="1.2"/>
-<rect x="52" y="246" width="208" height="3" rx="1" fill="#00D1FF" stroke="#00D1FF" stroke-width="0.0"/>
-<text x="66" y="274" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" fill="#E8F2FB" font-weight="700" text-anchor="start">HarmonyOS 终端</text>
-<text x="66" y="298" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#8FB3CC" font-weight="normal" text-anchor="start">用户侧交互入口（展示）</text>
-<text x="270" y="292" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" fill="#00D1FF" font-weight="normal" text-anchor="start">▶</text>
-<rect x="52" y="342" width="208" height="78" rx="10" fill="#0C2036" stroke="#1E5A82" stroke-width="1.2"/>
-<rect x="52" y="342" width="208" height="3" rx="1" fill="#00D1FF" stroke="#00D1FF" stroke-width="0.0"/>
-<text x="66" y="370" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" fill="#E8F2FB" font-weight="700" text-anchor="start">模型网关</text>
-<text x="66" y="394" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#8FB3CC" font-weight="normal" text-anchor="start">gateway.py · envelope 永不抛</text>
-<text x="270" y="388" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" fill="#00D1FF" font-weight="normal" text-anchor="start">▶</text>
-<rect x="1180" y="150" width="208" height="78" rx="10" fill="#0C2036" stroke="#1E5A82" stroke-width="1.2"/>
-<rect x="1180" y="150" width="208" height="3" rx="1" fill="#B79BFF" stroke="#B79BFF" stroke-width="0.0"/>
-<text x="1194" y="178" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" fill="#E8F2FB" font-weight="700" text-anchor="start">传输层</text>
-<text x="1194" y="202" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#8FB3CC" font-weight="normal" text-anchor="start">loopback ／ DSoftBus（可插拔）</text>
-<text x="1154" y="196" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" fill="#B79BFF" font-weight="normal" text-anchor="start">◀</text>
-<rect x="1180" y="246" width="208" height="78" rx="10" fill="#0C2036" stroke="#1E5A82" stroke-width="1.2"/>
-<rect x="1180" y="246" width="208" height="3" rx="1" fill="#B79BFF" stroke="#B79BFF" stroke-width="0.0"/>
-<text x="1194" y="274" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" fill="#E8F2FB" font-weight="700" text-anchor="start">OH 兼容栈</text>
-<text x="1194" y="298" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#8FB3CC" font-weight="normal" text-anchor="start">openEuler Embedded + QEMU</text>
-<text x="1154" y="292" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" fill="#B79BFF" font-weight="normal" text-anchor="start">◀</text>
-<rect x="1180" y="342" width="208" height="78" rx="10" fill="#0C2036" stroke="#1E5A82" stroke-width="1.2"/>
-<rect x="1180" y="342" width="208" height="3" rx="1" fill="#B79BFF" stroke="#B79BFF" stroke-width="0.0"/>
-<text x="1194" y="370" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" fill="#E8F2FB" font-weight="700" text-anchor="start">只读审计器</text>
-<text x="1194" y="394" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#8FB3CC" font-weight="normal" text-anchor="start">_closure_final.py · R1–R11</text>
-<text x="1154" y="388" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" fill="#B79BFF" font-weight="normal" text-anchor="start">◀</text>
-<rect x="292" y="150" width="856" height="150" rx="10" fill="#0C2036" stroke="#1E5A82" stroke-width="1.2"/>
-<rect x="292" y="150" width="3" height="150" rx="1" fill="#00D1FF" stroke="#00D1FF" stroke-width="0.0"/>
-<text x="308" y="176" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" fill="#00D1FF" font-weight="700" text-anchor="start">ZONE A · 协商控制门（程序）</text>
-<rect x="308" y="190" width="197" height="94" rx="8" fill="#0A2233" stroke="#17456B" stroke-width="1.2"/>
-<text x="318" y="214" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#E8F2FB" font-weight="700" text-anchor="start">动态组队</text>
-<text x="318" y="234" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#8FB3CC" font-weight="normal" text-anchor="start">四维人才库</text>
-<text x="318" y="251" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#8FB3CC" font-weight="normal" text-anchor="start">真跑过才 AVAILABLE</text>
-<rect x="517" y="190" width="197" height="94" rx="8" fill="#0A2233" stroke="#17456B" stroke-width="1.2"/>
-<text x="527" y="214" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#E8F2FB" font-weight="700" text-anchor="start">盲批判</text>
-<text x="527" y="234" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#8FB3CC" font-weight="normal" text-anchor="start">同轮互不可见</text>
-<text x="527" y="251" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#8FB3CC" font-weight="normal" text-anchor="start">强制异构家族</text>
-<rect x="726" y="190" width="197" height="94" rx="8" fill="#0A2233" stroke="#17456B" stroke-width="1.2"/>
-<text x="736" y="214" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#E8F2FB" font-weight="700" text-anchor="start">证据门控</text>
-<text x="736" y="234" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#8FB3CC" font-weight="normal" text-anchor="start">无证据的反对</text>
-<text x="736" y="251" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#8FB3CC" font-weight="normal" text-anchor="start">永不生效</text>
-<rect x="935" y="190" width="197" height="94" rx="8" fill="#0A2233" stroke="#17456B" stroke-width="1.2"/>
-<text x="945" y="214" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#E8F2FB" font-weight="700" text-anchor="start">Plan Lock</text>
-<text x="945" y="234" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#8FB3CC" font-weight="normal" text-anchor="start">锁权限</text>
-<text x="945" y="251" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#8FB3CC" font-weight="normal" text-anchor="start">不锁措辞</text>
-<text x="720" y="316" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#17456B" font-weight="normal" text-anchor="middle">▼  计划 / 任务 / 交付 / 终态  逐级下沉</text>
-<rect x="292" y="342" width="856" height="130" rx="10" fill="#0C2036" stroke="#1E5A82" stroke-width="1.2"/>
-<rect x="292" y="342" width="3" height="130" rx="1" fill="#00D1FF" stroke="#00D1FF" stroke-width="0.0"/>
-<text x="308" y="368" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" fill="#00D1FF" font-weight="700" text-anchor="start">ZONE B · 规划与准入（真实模型）</text>
-<rect x="308" y="382" width="197" height="74" rx="8" fill="#0A2233" stroke="#17456B" stroke-width="1.2"/>
-<text x="318" y="406" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#E8F2FB" font-weight="700" text-anchor="start">规划器</text>
-<text x="318" y="426" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#8FB3CC" font-weight="normal" text-anchor="start">产出任务清单</text>
-<rect x="517" y="382" width="197" height="74" rx="8" fill="#0A2233" stroke="#17456B" stroke-width="1.2"/>
-<text x="527" y="406" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#E8F2FB" font-weight="700" text-anchor="start">契约门 · 证据可读</text>
-<text x="527" y="426" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#8FB3CC" font-weight="normal" text-anchor="start">此刻读得到</text>
-<rect x="726" y="382" width="197" height="74" rx="8" fill="#0A2233" stroke="#17456B" stroke-width="1.2"/>
-<text x="736" y="406" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#E8F2FB" font-weight="700" text-anchor="start">契约门 · 证据可见</text>
-<text x="736" y="426" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#8FB3CC" font-weight="normal" text-anchor="start">能被评审看见</text>
-<rect x="935" y="382" width="197" height="74" rx="8" fill="#0A2233" stroke="#17456B" stroke-width="1.2"/>
-<text x="945" y="406" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#E8F2FB" font-weight="700" text-anchor="start">契约门 · 极性 / 入口 / 覆盖</text>
-<text x="945" y="426" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#8FB3CC" font-weight="normal" text-anchor="start">声明式 · 唯一 · 完整</text>
-<text x="720" y="488" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#17456B" font-weight="normal" text-anchor="middle">▼  计划 / 任务 / 交付 / 终态  逐级下沉</text>
-<rect x="292" y="514" width="856" height="116" rx="10" fill="#0C2036" stroke="#1E5A82" stroke-width="1.2"/>
-<rect x="292" y="514" width="3" height="116" rx="1" fill="#00D1FF" stroke="#00D1FF" stroke-width="0.0"/>
-<text x="308" y="540" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" fill="#00D1FF" font-weight="700" text-anchor="start">ZONE C · 执行与验收</text>
-<rect x="308" y="554" width="266" height="60" rx="8" fill="#0A2233" stroke="#17456B" stroke-width="1.2"/>
-<text x="318" y="578" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#E8F2FB" font-weight="700" text-anchor="start">派发 · 认领 · 资源锁</text>
-<text x="318" y="598" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#8FB3CC" font-weight="normal" text-anchor="start">串行化，抢不到同一份</text>
-<rect x="586" y="554" width="266" height="60" rx="8" fill="#0A2233" stroke="#17456B" stroke-width="1.2"/>
-<text x="596" y="578" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#E8F2FB" font-weight="700" text-anchor="start">Worker Runtime</text>
-<text x="596" y="598" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#8FB3CC" font-weight="normal" text-anchor="start">交付物真落地</text>
-<rect x="864" y="554" width="266" height="60" rx="8" fill="#0A2233" stroke="#17456B" stroke-width="1.2"/>
-<text x="874" y="578" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#E8F2FB" font-weight="700" text-anchor="start">ReviewGate</text>
-<text x="874" y="598" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#8FB3CC" font-weight="normal" text-anchor="start">独立验收 · ≤4 次/任务</text>
-<text x="720" y="646" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#17456B" font-weight="normal" text-anchor="middle">▼  计划 / 任务 / 交付 / 终态  逐级下沉</text>
-<rect x="292" y="672" width="856" height="96" rx="10" fill="#0C2036" stroke="#1E5A82" stroke-width="1.2"/>
-<rect x="292" y="672" width="3" height="96" rx="1" fill="#B79BFF" stroke="#B79BFF" stroke-width="0.0"/>
-<text x="308" y="698" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" fill="#B79BFF" font-weight="700" text-anchor="start">ZONE D · 终态与只读审计</text>
-<rect x="308" y="712" width="406" height="40" rx="8" fill="#0A2233" stroke="#17456B" stroke-width="1.2"/>
-<text x="318" y="736" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#E8F2FB" font-weight="700" text-anchor="start">canonical 终态</text>
-<text x="318" y="756" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#8FB3CC" font-weight="normal" text-anchor="start">PROJECT SUCCESS 恰一次</text>
-<rect x="726" y="712" width="406" height="40" rx="8" fill="#0A2233" stroke="#17456B" stroke-width="1.2"/>
-<text x="736" y="736" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#E8F2FB" font-weight="700" text-anchor="start">闭包审计</text>
-<text x="736" y="756" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#8FB3CC" font-weight="normal" text-anchor="start">R1–R11 = 24 / 24</text>
-<rect x="52" y="806" width="1336" height="74" rx="10" fill="#0A2233" stroke="#1E5A82" stroke-width="1.2"/>
-<rect x="52" y="806" width="1336" height="3" rx="1" fill="#B79BFF" stroke="#B79BFF" stroke-width="0.0"/>
-<text x="68" y="834" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#B79BFF" font-weight="700" text-anchor="start">POWER RAIL · 贯穿层（每一层都在用）</text>
-<text x="68" y="858" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#E8F2FB" font-weight="700" text-anchor="start">VDR 异议生命周期</text>
-<text x="68" y="874" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#8FB3CC" font-weight="normal" text-anchor="start">OPEN→VERIFYING→VALIDATED→RESOLVED/ARCHIVED</text>
-<text x="400" y="858" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#E8F2FB" font-weight="700" text-anchor="start">token 计量</text>
-<text x="400" y="874" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#8FB3CC" font-weight="normal" text-anchor="start">fact / computed / estimated（unknown 不写 0）</text>
-<text x="732" y="858" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#E8F2FB" font-weight="700" text-anchor="start">可恢复 run</text>
-<text x="732" y="874" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#8FB3CC" font-weight="normal" text-anchor="start">workflow_fingerprint 保护</text>
-<text x="1064" y="858" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#E8F2FB" font-weight="700" text-anchor="start">证据留痕</text>
-<text x="1064" y="874" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#8FB3CC" font-weight="normal" text-anchor="start">event_log · run_store · 调用台账</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1620" viewBox="0 0 1680 1620" role="img" aria-label="OH-CoBid-Lite layered architecture">
+<defs>
+<marker id="ah_00D1FF" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#00D1FF"/></marker>
+<marker id="ah_2FD08A" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2FD08A"/></marker>
+<marker id="ah_F0A63C" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#F0A63C"/></marker>
+<marker id="ah_B79BFF" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#B79BFF"/></marker>
+<marker id="ah_4C9BFF" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#4C9BFF"/></marker>
+</defs>
+<rect width="1680" height="1620" fill="#08182A"/>
+<rect x="18" y="18" width="1644" height="1584" rx="18" fill="none" stroke="#4C9BFF" stroke-width="2.5"/>
+<text x="56" y="68" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="30" fill="#E9F3FC" font-weight="700" text-anchor="start">OH-CoBid-Lite · 一次自主生命周期的全链路架构</text>
+<text x="56" y="98" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" fill="#93B6D0" font-weight="normal" text-anchor="start">模型提供认知 · 程序控制秩序与权限 · 每一步都有产物 · 每一步都能被复核</text>
+<text x="1624" y="68" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#00D1FF" font-weight="700" text-anchor="end">REV 2026-10-06</text>
+<text x="1624" y="96" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#93B6D0" font-weight="normal" text-anchor="end">闭包 24/24 · 900 runs · L3 verified · L4 verified (QEMU)</text>
+<rect x="40" y="128" width="1600" height="138" rx="12" fill="#0B1E33" stroke="#1B4A70"/>
+<rect x="40" y="128" width="150" height="138" rx="12" fill="#00D1FF" opacity="0.16"/>
+<rect x="40" y="128" width="6" height="138" rx="3" fill="#00D1FF"/>
+<text x="115" y="203" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#00D1FF" font-weight="700" text-anchor="middle">入口层</text>
+<rect x="220" y="150" width="400" height="96" rx="9" fill="#0E2740" stroke="#1B4A70" stroke-width="1.2"/>
+<rect x="220" y="150" width="3.5" height="96" rx="1.5" fill="#00D1FF"/>
+<circle cx="240" cy="170" r="11" fill="#00D1FF"/>
+<text x="240" y="175" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#06121F" font-weight="700" text-anchor="middle">0</text>
+<text x="258" y="176" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" fill="#E9F3FC" font-weight="700" text-anchor="start">人给一个目标</text>
+<text x="234" y="198" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">一条命令，四个参数：objective / source-project-path</text>
+<text x="234" y="214" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">run-root / run-id。不写配置文件也能跑。</text>
+<rect x="660" y="150" width="380" height="96" rx="9" fill="#0E2740" stroke="#1B4A70" stroke-width="1.2"/>
+<rect x="660" y="150" width="3.5" height="96" rx="1.5" fill="#93B6D0"/>
+<text x="674" y="176" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" fill="#E9F3FC" font-weight="700" text-anchor="start">HarmonyOS 终端（交互入口）</text>
+<text x="674" y="198" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">用户侧展示分布式协商过程</text>
+<text x="674" y="214" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">不承担 Agent 计算</text>
+<rect x="1080" y="150" width="540" height="96" rx="9" fill="#0E2740" stroke="#1B4A70" stroke-width="1.2"/>
+<rect x="1080" y="150" width="3.5" height="96" rx="1.5" fill="#00D1FF"/>
+<text x="1094" y="176" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" fill="#E9F3FC" font-weight="700" text-anchor="start">模型网关 gateway.py</text>
+<text x="1094" y="198" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">统一调用契约：call() 永远返回 envelope，不抛异常</text>
+<text x="1094" y="214" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">失败带 error.kind，上层看不到某家返回体长什么样</text>
+<line x1="620" y1="198" x2="658" y2="198" stroke="#00D1FF" stroke-width="2.2" marker-end="url(#ah_00D1FF)"/>
+<rect x="40" y="288" width="1600" height="336" rx="12" fill="#0B1E33" stroke="#1B4A70"/>
+<rect x="40" y="288" width="150" height="336" rx="12" fill="#2FD08A" opacity="0.16"/>
+<rect x="40" y="288" width="6" height="336" rx="3" fill="#2FD08A"/>
+<text x="115" y="462" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#2FD08A" font-weight="700" text-anchor="middle">协商层</text>
+<
+t
+e
+x
+t
+ 
+x
+=
+"
+2
+1
+0
+"
+ 
+y
+=
+"
+3
+1
+8
+"
+ 
+f
+o
+n
+t
+-
+f
+a
+m
+i
+l
+y
+=
+"
+S
+e
+g
+o
+e
+ 
+U
+I
+,
+ 
+H
+e
+l
+v
+e
+t
+i
+c
+a
+,
+ 
+A
+r
+i
+a
+l
+,
+ 
+s
+a
+n
+s
+-
+s
+e
+r
+i
+f
+"
+ 
+f
+o
+n
+t
+-
+s
+i
+z
+e
+=
+"
+1
+4
+.
+5
+"
+ 
+f
+i
+l
+l
+=
+"
+#
+2
+F
+D
+0
+8
+A
+"
+ 
+f
+o
+n
+t
+-
+w
+e
+i
+g
+h
+t
+=
+"
+7
+0
+0
+"
+ 
+t
+e
+x
+t
+-
+a
+n
+c
+h
+o
+r
+=
+"
+s
+t
+a
+r
+t
+"
+>
+Z
+O
+N
+E
+ 
+A
+ 
+·
+ 
+协
+商
+控
+制
+门
+（
+这
+一
+段
+全
+在
+程
+序
+里
+，
+模
+型
+插
+不
+进
+手
+）
+<
+/
+t
+e
+x
+t
+>
+<rect x="210" y="334" width="322" height="118" rx="9" fill="#0E2740" stroke="#1B4A70" stroke-width="1.2"/>
+<rect x="210" y="334" width="3.5" height="118" rx="1.5" fill="#2FD08A"/>
+<circle cx="230" cy="354" r="11" fill="#2FD08A"/>
+<text x="230" y="359" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#06121F" font-weight="700" text-anchor="middle">1</text>
+<text x="248" y="360" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" fill="#E9F3FC" font-weight="700" text-anchor="start">动态组队（三级调度）</text>
+<text x="224" y="382" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">四维人才库：能力/家族/成本/健康</text>
+<text x="224" y="398" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">必须真跑过一次最小 completion 才进 AVAILABLE</text>
+<rect x="552" y="334" width="322" height="118" rx="9" fill="#0E2740" stroke="#1B4A70" stroke-width="1.2"/>
+<rect x="552" y="334" width="3.5" height="118" rx="1.5" fill="#2FD08A"/>
+<circle cx="572" cy="354" r="11" fill="#2FD08A"/>
+<text x="572" y="359" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#06121F" font-weight="700" text-anchor="middle">2</text>
+<text x="590" y="360" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" fill="#E9F3FC" font-weight="700" text-anchor="start">盲批判 + 强制异构</text>
+<text x="566" y="382" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">同轮互不可见：没有「跟着说」这条路</text>
+<text x="566" y="398" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">Critic≠Planner 家族，Critic 两两不同</text>
+<rect x="894" y="334" width="322" height="118" rx="9" fill="#0E2740" stroke="#1B4A70" stroke-width="1.2"/>
+<rect x="894" y="334" width="3.5" height="118" rx="1.5" fill="#2FD08A"/>
+<circle cx="914" cy="354" r="11" fill="#2FD08A"/>
+<text x="914" y="359" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#06121F" font-weight="700" text-anchor="middle">3</text>
+<text x="932" y="360" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" fill="#E9F3FC" font-weight="700" text-anchor="start">证据门控</text>
+<text x="908" y="382" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">无证据的反对永不生效</text>
+<text x="908" y="398" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">反对按「有证据 + 已解决」决定能否锁定</text>
+<rect x="1236" y="334" width="322" height="118" rx="9" fill="#0E2740" stroke="#1B4A70" stroke-width="1.2"/>
+<rect x="1236" y="334" width="3.5" height="118" rx="1.5" fill="#2FD08A"/>
+<circle cx="1256" cy="354" r="11" fill="#2FD08A"/>
+<text x="1256" y="359" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#06121F" font-weight="700" text-anchor="middle">4</text>
+<text x="1274" y="360" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" fill="#E9F3FC" font-weight="700" text-anchor="start">Plan Lock（锁权限）</text>
+<text x="1250" y="382" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">锁的是「谁有权决定可以执行」</text>
+<text x="1250" y="398" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">不锁措辞，不锁内容</text>
+<
+t
+e
+x
+t
+ 
+x
+=
+"
+2
+1
+0
+"
+ 
+y
+=
+"
+4
+8
+4
+"
+ 
+f
+o
+n
+t
+-
+f
+a
+m
+i
+l
+y
+=
+"
+S
+e
+g
+o
+e
+ 
+U
+I
+,
+ 
+H
+e
+l
+v
+e
+t
+i
+c
+a
+,
+ 
+A
+r
+i
+a
+l
+,
+ 
+s
+a
+n
+s
+-
+s
+e
+r
+i
+f
+"
+ 
+f
+o
+n
+t
+-
+s
+i
+z
+e
+=
+"
+1
+4
+.
+5
+"
+ 
+f
+i
+l
+l
+=
+"
+#
+2
+F
+D
+0
+8
+A
+"
+ 
+f
+o
+n
+t
+-
+w
+e
+i
+g
+h
+t
+=
+"
+7
+0
+0
+"
+ 
+t
+e
+x
+t
+-
+a
+n
+c
+h
+o
+r
+=
+"
+s
+t
+a
+r
+t
+"
+>
+Z
+O
+N
+E
+ 
+B
+ 
+·
+ 
+规
+划
+与
+准
+入
+（
+真
+实
+模
+型
+在
+此
+工
+作
+）
+<
+/
+t
+e
+x
+t
+>
+<rect x="210" y="500" width="500" height="104" rx="9" fill="#0E2740" stroke="#1B4A70" stroke-width="1.2"/>
+<rect x="210" y="500" width="3.5" height="104" rx="1.5" fill="#2FD08A"/>
+<circle cx="230" cy="520" r="11" fill="#2FD08A"/>
+<text x="230" y="525" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#06121F" font-weight="700" text-anchor="middle">5</text>
+<text x="248" y="526" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" fill="#E9F3FC" font-weight="700" text-anchor="start">规划器产出任务清单</text>
+<text x="224" y="548" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">真实模型规划：把目标拆成可执行任务，逐条写清验收与证据</text>
+<text x="224" y="564" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">产出直接进入契约门，不先跑再说</text>
+<rect x="730" y="500" width="890" height="104" rx="9" fill="#0E2740" stroke="#1B4A70" stroke-width="1.2"/>
+<rect x="730" y="500" width="3.5" height="104" rx="1.5" fill="#F0A63C"/>
+<circle cx="750" cy="520" r="11" fill="#F0A63C"/>
+<text x="750" y="525" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#06121F" font-weight="700" text-anchor="middle">6</text>
+<text x="768" y="526" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" fill="#E9F3FC" font-weight="700" text-anchor="start">计划期契约门（5 项，全过硬才放行）</text>
+<text x="744" y="548" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">① 证据此刻读得到  ② 证据能被评审看见  ③ 极性声明式（不许含糊）</text>
+<text x="744" y="564" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">④ CLI 入口形态唯一  ⑤ 每条已解决异议都有覆盖指派</text>
+<polygon points="1265,515 1370,546 1265,577 1160,546" fill="#0E2740" stroke="#F0A63C" stroke-width="1.6"/>
+<text x="1265" y="547" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#E9F3FC" font-weight="700" text-anchor="middle">5 项全过？</text>
+<line x1="1250" y1="552" x2="1170" y2="552" stroke="#F0A63C" stroke-width="2.2" marker-end="url(#ah_F0A63C)"/>
+<line x1="1370" y1="546" x2="1560" y2="546" stroke="#F0A63C" stroke-width="2.2" marker-end="url(#ah_F0A63C)"/>
+<text x="1560" y="528" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#F0A63C" font-weight="700" text-anchor="middle">不过 ⇒ 打回计划</text>
+<path d="M 1560 546 C 1600 588, 1600 618, 1560 618" fill="none" stroke="#F0A63C" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ah_F0A63C)"/>
+<rect x="40" y="648" width="1600" height="340" rx="12" fill="#0B1E33" stroke="#1B4A70"/>
+<rect x="40" y="648" width="150" height="340" rx="12" fill="#4C9BFF" opacity="0.16"/>
+<rect x="40" y="648" width="6" height="340" rx="3" fill="#4C9BFF"/>
+<text x="115" y="824" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#4C9BFF" font-weight="700" text-anchor="middle">执行层</text>
+<
+t
+e
+x
+t
+ 
+x
+=
+"
+2
+1
+0
+"
+ 
+y
+=
+"
+6
+7
+8
+"
+ 
+f
+o
+n
+t
+-
+f
+a
+m
+i
+l
+y
+=
+"
+S
+e
+g
+o
+e
+ 
+U
+I
+,
+ 
+H
+e
+l
+v
+e
+t
+i
+c
+a
+,
+ 
+A
+r
+i
+a
+l
+,
+ 
+s
+a
+n
+s
+-
+s
+e
+r
+i
+f
+"
+ 
+f
+o
+n
+t
+-
+s
+i
+z
+e
+=
+"
+1
+4
+.
+5
+"
+ 
+f
+i
+l
+l
+=
+"
+#
+4
+C
+9
+B
+F
+F
+"
+ 
+f
+o
+n
+t
+-
+w
+e
+i
+g
+h
+t
+=
+"
+7
+0
+0
+"
+ 
+t
+e
+x
+t
+-
+a
+n
+c
+h
+o
+r
+=
+"
+s
+t
+a
+r
+t
+"
+>
+Z
+O
+N
+E
+ 
+C
+ 
+·
+ 
+执
+行
+与
+验
+收
+（
+每
+个
+任
+务
+都
+走
+这
+条
+，
+谁
+也
+不
+能
+自
+己
+宣
+布
+完
+成
+）
+<
+/
+t
+e
+x
+t
+>
+<rect x="210" y="694" width="330" height="120" rx="9" fill="#0E2740" stroke="#1B4A70" stroke-width="1.2"/>
+<rect x="210" y="694" width="3.5" height="120" rx="1.5" fill="#4C9BFF"/>
+<circle cx="230" cy="714" r="11" fill="#4C9BFF"/>
+<text x="230" y="719" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#06121F" font-weight="700" text-anchor="middle">7</text>
+<text x="248" y="720" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" fill="#E9F3FC" font-weight="700" text-anchor="start">派发 · 认领 · 资源锁</text>
+<text x="224" y="742" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">任务逐条派发，Worker 认领</text>
+<text x="224" y="758" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">资源锁串行化：抢不到同一份东西</text>
+<text x="224" y="774" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">engine/resource_locks.py</text>
+<rect x="560" y="694" width="330" height="120" rx="9" fill="#0E2740" stroke="#1B4A70" stroke-width="1.2"/>
+<rect x="560" y="694" width="3.5" height="120" rx="1.5" fill="#4C9BFF"/>
+<circle cx="580" cy="714" r="11" fill="#4C9BFF"/>
+<text x="580" y="719" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#06121F" font-weight="700" text-anchor="middle">8</text>
+<text x="598" y="720" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" fill="#E9F3FC" font-weight="700" text-anchor="start">Worker 交付</text>
+<text x="574" y="742" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">交付物真的写进工作区</text>
+<text x="574" y="758" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">写进度实时回传</text>
+<text x="574" y="774" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">engine/worker_runtime.py</text>
+<rect x="910" y="694" width="330" height="120" rx="9" fill="#0E2740" stroke="#1B4A70" stroke-width="1.2"/>
+<rect x="910" y="694" width="3.5" height="120" rx="1.5" fill="#B79BFF"/>
+<circle cx="930" cy="714" r="11" fill="#B79BFF"/>
+<text x="930" y="719" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#06121F" font-weight="700" text-anchor="middle">9</text>
+<text x="948" y="720" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" fill="#E9F3FC" font-weight="700" text-anchor="start">ReviewGate 独立验收</text>
+<text x="924" y="742" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">独立于执行者判断是否达标</text>
+<text x="924" y="758" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">每个任务最多问 4 次</text>
+<text x="924" y="774" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">engine/review_gate.py</text>
+<polygon points="1400,721 1515,754 1400,787 1285,754" fill="#0E2740" stroke="#F0A63C" stroke-width="1.6"/>
+<text x="1400" y="755" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#E9F3FC" font-weight="700" text-anchor="middle">验收通过？</text>
+<line x1="540" y1="754" x2="558" y2="754" stroke="#4C9BFF" stroke-width="2.2" marker-end="url(#ah_4C9BFF)"/>
+<line x1="890" y1="754" x2="908" y2="754" stroke="#4C9BFF" stroke-width="2.2" marker-end="url(#ah_4C9BFF)"/>
+<line x1="1240" y1="754" x2="1284" y2="754" stroke="#B79BFF" stroke-width="2.2" marker-end="url(#ah_B79BFF)"/>
+<text x="1415" y="726" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#F0A63C" font-weight="700" text-anchor="middle">否 ⇒ 修复回环</text>
+<rect x="210" y="838" width="1030" height="128" rx="9" fill="#0E2740" stroke="#1B4A70" stroke-width="1.2"/>
+<rect x="210" y="838" width="3.5" height="128" rx="1.5" fill="#F0A63C"/>
+<circle cx="230" cy="858" r="11" fill="#F0A63C"/>
+<text x="230" y="863" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#06121F" font-weight="700" text-anchor="middle">10</text>
+<text x="248" y="864" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" fill="#E9F3FC" font-weight="700" text-anchor="start">修复 / 重规划（有预算、有留痕）</text>
+<text x="224" y="886" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">验收不过 ⇒ 回环修复；连续不过 ⇒ 升级为重规划，重新走规划与契约门</text>
+<text x="224" y="902" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">止损三件套：验收 ≤4 次/任务 · 重规划预算 4 · VDC 重试预算 2（都是显式声明的，不是硬编码）</text>
+<text x="224" y="918" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">每一次回环都留痕：repair_attempt / replan 记录进 run 台账</text>
+<rect x="1260" y="838" width="360" height="128" rx="9" fill="#0E2740" stroke="#1B4A70" stroke-width="1.2"/>
+<rect x="1260" y="838" width="3.5" height="128" rx="1.5" fill="#2FD08A"/>
+<circle cx="1280" cy="858" r="11" fill="#2FD08A"/>
+<text x="1280" y="863" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#06121F" font-weight="700" text-anchor="middle">11</text>
+<text x="1298" y="864" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" fill="#E9F3FC" font-weight="700" text-anchor="start">全部必需任务 DONE</text>
+<text x="1274" y="886" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">T1–T4 逐条达标</text>
+<text x="1274" y="902" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">没有任何任务靠「跳过」收场</text>
+<path d="M 1400 787 C 1400 823, 1330 838, 1270 838" fill="none" stroke="#F0A63C" stroke-width="2.4" marker-end="url(#ah_F0A63C)"/>
+<path d="M 250 838 C 190 798, 190 748, 250 748" fill="none" stroke="#F0A63C" stroke-width="2.4" stroke-dasharray="7 5" marker-end="url(#ah_F0A63C)"/>
+<text x="150" y="798" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#F0A63C" font-weight="700" text-anchor="middle">重规划回环</text>
+<rect x="40" y="1008" width="1600" height="176" rx="12" fill="#0B1E33" stroke="#1B4A70"/>
+<rect x="40" y="1008" width="150" height="176" rx="12" fill="#B79BFF" opacity="0.16"/>
+<rect x="40" y="1008" width="6" height="176" rx="3" fill="#B79BFF"/>
+<text x="115" y="1102" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#B79BFF" font-weight="700" text-anchor="middle">审计层</text>
+<rect x="210" y="1034" width="380" height="124" rx="9" fill="#0E2740" stroke="#1B4A70" stroke-width="1.2"/>
+<rect x="210" y="1034" width="3.5" height="124" rx="1.5" fill="#B79BFF"/>
+<circle cx="230" cy="1054" r="11" fill="#B79BFF"/>
+<text x="230" y="1059" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#06121F" font-weight="700" text-anchor="middle">12</text>
+<text x="248" y="1060" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" fill="#E9F3FC" font-weight="700" text-anchor="start">canonical 终态提交（恰一次）</text>
+<text x="224" y="1082" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">终态写入只有一个权威路径</text>
+<text x="224" y="1098" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">不允许两处各自宣布「完成」</text>
+<text x="224" y="1114" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">engine/test_runner_terminal_authority.py</text>
+<rect x="610" y="1034" width="470" height="124" rx="9" fill="#0E2740" stroke="#1B4A70" stroke-width="1.2"/>
+<rect x="610" y="1034" width="3.5" height="124" rx="1.5" fill="#B79BFF"/>
+<circle cx="630" cy="1054" r="11" fill="#B79BFF"/>
+<text x="630" y="1059" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#06121F" font-weight="700" text-anchor="middle">13</text>
+<text x="648" y="1060" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" fill="#E9F3FC" font-weight="700" text-anchor="start">只读闭包审计 R1–R11</text>
+<text x="624" y="1082" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">审计器改不了被测对象，被测对象也改不了审计器</text>
+<text x="624" y="1098" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">R1–R11 逐项复核：24 / 24 通过</text>
+<text x="624" y="1114" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">engine/_closure_final.py</text>
+<rect x="1100" y="1034" width="520" height="124" rx="9" fill="#0E2740" stroke="#1B4A70" stroke-width="1.2"/>
+<rect x="1100" y="1034" width="3.5" height="124" rx="1.5" fill="#2FD08A"/>
+<circle cx="1120" cy="1054" r="11" fill="#2FD08A"/>
+<text x="1120" y="1059" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#06121F" font-weight="700" text-anchor="middle">14</text>
+<text x="1138" y="1060" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" fill="#E9F3FC" font-weight="700" text-anchor="start">证据落盘（可复核，不靠截图）</text>
+<text x="1114" y="1082" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">pipeline-result.json · artifacts/project-result.json</text>
+<text x="1114" y="1098" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">closure-24of24.log · project-diff.patch</text>
+<text x="1114" y="1114" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#93B6D0" font-weight="normal" text-anchor="start">engine/EVIDENCE-RUNS/r191/</text>
+<line x1="590" y1="1096" x2="608" y2="1096" stroke="#B79BFF" stroke-width="2.2" marker-end="url(#ah_B79BFF)"/>
+<line x1="1080" y1="1096" x2="1098" y2="1096" stroke="#B79BFF" stroke-width="2.2" marker-end="url(#ah_B79BFF)"/>
+<rect x="40" y="1204" width="1600" height="178" rx="12" fill="#0B1E33" stroke="#1B4A70"/>
+<rect x="40" y="1204" width="150" height="178" rx="12" fill="#00D1FF" opacity="0.16"/>
+<rect x="40" y="1204" width="6" height="178" rx="3" fill="#00D1FF"/>
+<text x="115" y="1299" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#00D1FF" font-weight="700" text-anchor="middle">资产层</text>
+<
+t
+e
+x
+t
+ 
+x
+=
+"
+2
+1
+0
+"
+ 
+y
+=
+"
+1
+2
+3
+2
+"
+ 
+f
+o
+n
+t
+-
+f
+a
+m
+i
+l
+y
+=
+"
+S
+e
+g
+o
+e
+ 
+U
+I
+,
+ 
+H
+e
+l
+v
+e
+t
+i
+c
+a
+,
+ 
+A
+r
+i
+a
+l
+,
+ 
+s
+a
+n
+s
+-
+s
+e
+r
+i
+f
+"
+ 
+f
+o
+n
+t
+-
+s
+i
+z
+e
+=
+"
+1
+4
+"
+ 
+f
+i
+l
+l
+=
+"
+#
+0
+0
+D
+1
+F
+F
+"
+ 
+f
+o
+n
+t
+-
+w
+e
+i
+g
+h
+t
+=
+"
+7
+0
+0
+"
+ 
+t
+e
+x
+t
+-
+a
+n
+c
+h
+o
+r
+=
+"
+s
+t
+a
+r
+t
+"
+>
+这
+些
+不
+是
+装
+饰
+，
+是
+ 
+2
+4
+/
+2
+4
+ 
+能
+成
+立
+的
+底
+座
+<
+/
+t
+e
+x
+t
+>
+<rect x="210" y="1248" width="262" height="110" rx="10" fill="#0E2740" stroke="#1B4A70"/>
+<text x="341" y="1290" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24" fill="#00D1FF" font-weight="700" text-anchor="middle">414</text>
+<text x="341" y="1320" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93B6D0" font-weight="normal" text-anchor="middle">Python 文件 / 55,302 行</text>
+<rect x="490" y="1248" width="262" height="110" rx="10" fill="#0E2740" stroke="#1B4A70"/>
+<text x="621" y="1290" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24" fill="#00D1FF" font-weight="700" text-anchor="middle">84</text>
+<text x="621" y="1320" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93B6D0" font-weight="normal" text-anchor="middle">测试文件</text>
+<rect x="770" y="1248" width="262" height="110" rx="10" fill="#0E2740" stroke="#1B4A70"/>
+<text x="901" y="1290" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24" fill="#00D1FF" font-weight="700" text-anchor="middle">159</text>
+<text x="901" y="1320" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93B6D0" font-weight="normal" text-anchor="middle">篇文档</text>
+<rect x="1050" y="1248" width="262" height="110" rx="10" fill="#0E2740" stroke="#1B4A70"/>
+<text x="1181" y="1290" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24" fill="#00D1FF" font-weight="700" text-anchor="middle">4 / 2</text>
+<text x="1181" y="1320" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93B6D0" font-weight="normal" text-anchor="middle">重规划 / VDC 重试预算</text>
+<rect x="1330" y="1248" width="262" height="110" rx="10" fill="#0E2740" stroke="#1B4A70"/>
+<text x="1461" y="1290" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24" fill="#00D1FF" font-weight="700" text-anchor="middle">fact·computed·estimated</text>
+<text x="1461" y="1320" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93B6D0" font-weight="normal" text-anchor="middle">token 三级纪律</text>
+<rect x="210" y="1398" width="1410" height="66" rx="10" fill="#0E2740" stroke="#1B4A70"/>
+<text x="232" y="1426" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#4C9BFF" font-weight="700" text-anchor="start">平台 / 生态</text>
+<text x="232" y="1448" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93B6D0" font-weight="normal" text-anchor="start">AtomGit 提交仓 zhichen1024/OH-CoBid-Lite（main 与 codex/l4-submission-hardening）· 收敛提交包 deliverables/converged-submission-rc2 · tags: bridge-channel-v1.0-verified / v0.1.0</text>
+<rect x="56" y="1398" width="130" height="66" rx="10" fill="#0E2740" stroke="#1B4A70"/>
+<text x="68" y="1422" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#E9F3FC" font-weight="700" text-anchor="start">图例</text>
+<line x1="68" y1="1438" x2="68" y2="1438" stroke="#2FD08A" stroke-width="2.4"/>
+<line x1="68" y1="1438" x2="68" y2="1438" stroke="#F0A63C" stroke-width="2.4"/>
+<line x1="68" y1="1438" x2="68" y2="1438" stroke="#B79BFF" stroke-width="2.4"/>
+<line x1="68" y1="1438" x2="68" y2="1438" stroke="#4C9BFF" stroke-width="2.4"/>
+<text x="78" y="1442" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" fill="#93B6D0" font-weight="normal" text-anchor="start">绿 推进 · 橙 回环 · 紫 审计 · 蓝 交付</text>
 </svg>
