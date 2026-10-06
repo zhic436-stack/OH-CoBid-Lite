@@ -5,6 +5,21 @@
 
 `Python 3.11` · `Apache-2.0` · 离线可复现 · 测试不触网
 
+## 最新验证（2026-10-06，本机复现）
+
+| 项 | 结论 | 证据 |
+|---|---|---|
+| **L3 双端 DSoftBus** | ✅ 通过（hichain 信任 + CoAP 发现 + 17 字节双向定向载荷；`verified = true`） | [`adapters/ohos/evidence/qemu-runs/run-20261006-100239/l3-report.json`](adapters/ohos/evidence/qemu-runs/run-20261006-100239/l3-report.json) |
+| **L4 最小 G3（保留的唯一一次正式运行）** | ✅ 通过：`criteria_passed = true`、`problems = []`；消融校验 `full = 1.0 ≥ no_calibration = 0.333`（**决策为 mock**） | [`results/l4-dsoftbus-formal-20261006.json`](results/l4-dsoftbus-formal-20261006.json)、[`.../20261006-100822-l4/`](adapters/ohos/evidence/qemu-runs/20261006-100822-l4) |
+| **引擎线（协商内核的完整自主生命周期）** | ✅ 真实模型上跑通一次：全部必需任务 DONE → **PROJECT SUCCESS** → 独立闭包审计 R1–R11 **24/24** | [`deliverables/converged-submission-rc2/docs/RC2-ENGINE-EVIDENCE-ADDENDUM.md`](deliverables/converged-submission-rc2/docs/RC2-ENGINE-EVIDENCE-ADDENDUM.md) |
+
+**提交物（一个作品）**：[`deliverables/converged-submission-rc2/`](deliverables/converged-submission-rc2) ——
+单源口径见其 [`SUBMISSION-INDEX.md`](deliverables/converged-submission-rc2/SUBMISSION-INDEX.md)；
+其中还包含原有 **900 次主实验**的主张与主结果表（[`RC2-EXPERIMENT-CLAIMS.md`](deliverables/converged-submission-rc2/docs/RC2-EXPERIMENT-CLAIMS.md)）。
+
+> 口径不变：以上 L3/L4 结论来自 **QEMU + openEuler Embedded 兼容栈**，**不是 OpenHarmony 真机**；
+> 引擎线结论属协商内核，不代表 native OpenHarmony 端到端执行已验证。
+
 ## 这个项目在处理什么问题
 
 多个 Agent 给出相同答案，不等于答案已经可靠。真实模型实验中，我们遇到过这样的情况：三个 Agent 完成讨论，系统准备锁定结论，但答案仍然是错的；有时错误已经被检出，最终却没有得到修正。
@@ -51,6 +66,7 @@ CoBid 在形式上借鉴了基于 Bid 的任务分配思想，与 Contract Net P
 | 运行环境 | **openEuler Embedded 22.03-LTS-SP4 + DSoftBus 3.1 兼容栈 + QEMU + LD_PRELOAD shim** |
 | **不是** | **不是 OpenHarmony 真机**；不得宣称「已在 OH 兼容栈验证（非真机）」 |
 | 跨设备能力 | 由冻结的桥**单独主张**（六项预登记判据全 PASS）；`transport=loopback` 的结果不得说成跨设备 |
+| **已验证（兼容栈）** | L3：hichain 信任 + CoAP 发现 + 双向定向载荷；L4 最小 G3：`criteria_passed = true`（**mock 决策**）。见上方「最新验证」 |
 | 华为 MatePad 11 | 定位为**用户侧交互入口**（HarmonyOS 商用平板，非 OpenHarmony 设备），不作核心运行节点 |
 
 ## 系统结构
