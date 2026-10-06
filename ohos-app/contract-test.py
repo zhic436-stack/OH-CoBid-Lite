@@ -1,0 +1,66 @@
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+"""契约测试：证明「App 调用的接口与字段」在主机侧真实存在。
+
+App（entry/src/main/ets/pages/Index.ets）读取：
+  · GET /api/overview      → transport / agents / consensus / terminal
+  · GET /api/access-log    → 服务端访问记录（取证）
+本测试在本机起一个临时控制台，逐项断言；不通过则返回非零。
+"""
+import json
+import os
+import subprocess
+import sys
+import time
+import urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PORT = 8799
+BASE = "http://127.0.0.1:%d" % PORT
+
+
+def get(path):
+    with urllib.request.urlopen(BASE + path, timeout=10) as r:
+        return r.status, json.loads(r.read().decode("utf-8"))
+
+
+def main():
+    srv = subprocess.Popen([sys.executable, os.path.join(ROOT, "tools", "dashboard_v2_server.py"),
+                            "--host", "127.0.0.1", "--port", str(PORT)],
+                           cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    checks = []
+    try:
+        for _ in range(30):
+            try:
+                get("/api/overview")
+                break
+            except Exception:                                          # noqa: BLE001
+                time.sleep(0.5)
+        code, ov = get("/api/overview")
+        checks.append(("GET /api/overview -> 200", code == 200, str(code)))
+        for key in ("transport", "agents", "consensus"):
+            checks.append(("overview 含字段 %s" % key, key in ov, str(type(ov.get(key)).__name__)))
+        checks.append(("agents 是数组", isinstance(ov.get("agents"), list), str(len(ov.get("agents") or []))))
+        checks.append(("consensus 是对象", isinstance(ov.get("consensus"), dict), str(len(ov.get("consensus") or {}))))
+        code2, al = get("/api/access-log")
+        checks.append(("GET /api/access-log -> 200", code2 == 200, str(code2)))
+        checks.append(("access-log 是数组", isinstance(al, list), str(len(al))))
+        # 离线快照与真实接口同构
+        snap = os.path.join(ROOT, "ohos-app", "entry", "src", "main", "resources", "rawfile", "overview-snapshot.json")
+        if os.path.exists(snap):
+            s = json.load(open(snap, encoding="utf-8"))
+            for key in ("transport", "agents", "consensus"):
+                checks.append(("离线快照含 %s" % key, key in s, str(s.get(key))[:40]))
+        else:
+            checks.append(("离线快照存在", False, snap))
+    finally:
+        srv.terminate()
+    bad = [c for c in checks if not c[1]]
+    for name, ok, detail in checks:
+        print("%s %s   %s" % ("PASS" if ok else "FAIL", name, detail))
+    print("== %d checks, %d failed ==" % (len(checks), len(bad)))
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

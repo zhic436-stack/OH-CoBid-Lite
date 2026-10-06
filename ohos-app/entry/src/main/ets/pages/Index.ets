@@ -9,6 +9,9 @@
  *   · 不声称 native OpenHarmony 端到端执行已验证。
  */
 import http from '@ohos.net.http';
+import resourceManager from '@ohos.resourceManager';
+import common from '@ohos.app.ability.common';
+import util from '@ohos.util';
 
 const DEFAULT_HOST: string = '192.168.43.236';
 const DEFAULT_PORT: string = '8001';
@@ -90,6 +93,26 @@ struct Index {
     }
   }
 
+  /** 离线演示：读取随包资源，设备无网也能展示真实快照 */
+  private loadOffline(ctx: common.UIAbilityContext): void {
+    try {
+      const data = ctx.resourceManager.getRawFileContentSync('overview-snapshot.json');
+      const text = new util.TextDecoder('utf-8').decodeWithStream(data);
+      const o = JSON.parse(text) as Overview;
+      this.status = '离线演示（随包真实快照，非实时）';
+      this.overviewText = `transport: ${o.transport ?? '-'}`;
+      const agents = o.agents ?? [];
+      this.agentsText = `agents: ${agents.length}${agents.length > 0 ? '  [' + agents.join(', ') + ']' : ''}`;
+      const c = o.consensus ?? {};
+      const keys = Object.keys(c);
+      this.consensusText = keys.length > 0
+        ? keys.map((k: string) => `${k}=${JSON.stringify(c[k]).replace(/"/g, '')}`).join('  ·  ')
+        : 'consensus: -';
+    } catch (e) {
+      this.status = `离线快照读取失败：${(e as Error).message}`;
+    }
+  }
+
   @Builder
   card(title: string, body: string) {
     Column() {
@@ -132,6 +155,10 @@ struct Index {
           this.card('Consensus / Lock', this.consensusText)
           Row() {
             Button('刷新').fontSize(14).onClick(() => { this.refresh(); })
+            Button('离线演示').fontSize(14).margin({ left: 10 }).onClick(() => {
+              const ctx = getContext(this) as common.UIAbilityContext;
+              this.loadOffline(ctx);
+            })
             Button('访问留证').fontSize(14).margin({ left: 10 }).onClick(() => { this.loadAccess(); })
           }.margin({ top: 12 })
           this.card('服务端访问记录（取证）', this.accessText)
