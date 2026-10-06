@@ -58,3 +58,19 @@ hdc install entry/build/default/outputs/default/entry-default-signed.hap
 - 本终端只做交互与展示；协商与实验运行在主机侧。
 - 不声称 native OpenHarmony 端到端执行已验证；不声称 Agent 在平板上执行。
 - 访问记录（UA/来源 IP）只能证明该终端访问过控制台，不作为 Agent 在设备上运行的证据。
+
+## 附：`hvigor` 公开源穷尽记录（2026-10-07 实测，HTTP 状态码为准）
+
+| 源 | 结果 | 说明 |
+|---|---|---|
+| `registry.npmjs.org/@ohos%2Fhvigor` | **404** | 不在 npmjs |
+| `registry.npmmirror.com/@ohos%2Fhvigor` | **404** | 不在 npmmirror |
+| `repo.huaweicloud.com/repository/npm/@ohos/hvigor` | **404** | 华为云 npm 镜像**有** `@ohos/hypium`（200）但**没有** hvigor |
+| `repo.harmonyos.com/npm/@ohos/hvigor` | **401** | 需认证 |
+| `ohpm.openharmony.cn/ohpm/@ohos/hypium` | **401** | 需认证 |
+| `developer.huawei.com/consumer/cn/deveco-studio/` | **403** | 需浏览器/登录 |
+| OpenHarmony SDK（华为云镜像 tar） | **200**（2.48 GB 已下载解包） | 内含 `toolchains`（**hdc.exe 可取**）、`ets/js/native/previewer`；**不含 hvigor/ohpm** |
+
+**结论**：`hvigor`（构建器）与 `ohpm` 属 **DevEco 命令行工具**，公开生态无法获取 ⇒
+"本机不装 DevEco 就编不出 HAP"是**被证实的平台限制**，不是工程缺失。
+可以本机完成的部分已全部完成：SDK、`hdc`（Ver 3.1.0b）、工程、契约测试、安装脚本、演示脚本。
