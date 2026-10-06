@@ -52,6 +52,15 @@ hvigorw assembleHap --mode module -p product=default
 hdc install entry/build/default/outputs/default/entry-default-signed.hap
 ```
 
+## 工具链：实测结论（2026-10-07）
+
+- **OpenHarmony SDK 可公开下载（无需登录）**：
+  `https://repo.huaweicloud.com/openharmony/os/5.0.0-Release/ohos-sdk-windows_linux-public.tar.gz`（HTTP 200，约 **2.48 GB**）
+  备用版本目录：`https://repo.huaweicloud.com/openharmony/os/4.1-Release/`
+- **DevEco Studio 官网对直连返回 403**（需浏览器/登录），ohpm 仓库返回 401（需认证）⇒
+  `hvigorw` / `ohpm` / `hdc` 与**签名**仍走 DevEco + 华为账号那条路。
+- 本机已开始下载上述 SDK 到 `D:\ohos-sdk\`；落地后会核对其中是否自带命令行构建链，能编就编、编不了如实写。
+
 ## 当前状态（如实写）
 
 - 工程结构与编译必需文件**已齐备**（AppScope / module.json5 / oh-package.json5 / hvigorfile / hvigor-config / 图标）。

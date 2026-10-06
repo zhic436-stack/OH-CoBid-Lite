@@ -6,8 +6,8 @@
 
 ```bash
 cd OH-CoBid-Lite
-python tools/dashboard_v2_server.py --host 0.0.0.0 --port 8001
-# 数据只读，来自仓库内已有 results/ 与 JSON，不会重跑实验
+python tools/dashboard_v2_server.py --host 0.0.0.0 --port 8001 --allow-run
+# 数据只读；--allow-run 打开「由平板发起一次协商」的受控端点（默认关闭，只跑固定命令并写审计）
 ```
 
 - `--host 0.0.0.0` 是必须的：默认只监听 `127.0.0.1`，平板访问不到。
