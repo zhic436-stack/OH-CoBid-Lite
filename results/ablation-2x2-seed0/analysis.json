@@ -1,61 +1,293 @@
 {
-  "generated_at": "2026-10-07 01:02:56",
+  "generated_at": "2026-10-07 01:03:38",
   "mode": "analyze-existing",
   "files_scanned": 312,
   "rows_used": 312,
   "cells": {
-    "cross_check=off | seed0": {
-      "n": 42,
-      "distinct_tasks": 30,
-      "success_rate": 0.0,
+    "cross_check=off | seed0 | l4-dsoftbus-formal-20261006_tasks": {
+      "n": 3,
+      "distinct_tasks": 3,
+      "success_rate": null,
+      "success_field_present": 0,
       "undetected_errors": 0,
       "mean_llm_calls": 1.0,
-      "mean_tokens": 92.36
+      "mean_tokens": 6.0
     },
-    "cross_check=on | seed0": {
-      "n": 72,
-      "distinct_tasks": 30,
-      "success_rate": 0.0,
+    "cross_check=off | seed0 | l4-dsoftbus-mock-20260921-203627_tasks": {
+      "n": 3,
+      "distinct_tasks": 3,
+      "success_rate": null,
+      "success_field_present": 0,
       "undetected_errors": 0,
       "mean_llm_calls": 1.0,
-      "mean_tokens": 114.88
+      "mean_tokens": 6.0
     },
-    "cross_check=on/calibration=off | seed0": {
-      "n": 42,
-      "distinct_tasks": 30,
-      "success_rate": 0.0,
+    "cross_check=off | seed0 | l4-dsoftbus-mock-20260921-222734_tasks": {
+      "n": 3,
+      "distinct_tasks": 3,
+      "success_rate": null,
+      "success_field_present": 0,
       "undetected_errors": 0,
       "mean_llm_calls": 1.0,
-      "mean_tokens": 92.43
+      "mean_tokens": 6.0
     },
-    "other:G0_single | seed0": {
-      "n": 42,
-      "distinct_tasks": 30,
-      "success_rate": 0.0,
+    "cross_check=off | seed0 | l4-dsoftbus-mock-20260921-223749_tasks": {
+      "n": 3,
+      "distinct_tasks": 3,
+      "success_rate": null,
+      "success_field_present": 0,
       "undetected_errors": 0,
       "mean_llm_calls": 1.0,
-      "mean_tokens": 92.43
+      "mean_tokens": 6.0
     },
-    "other:G1_independent | seed0": {
-      "n": 42,
-      "distinct_tasks": 30,
-      "success_rate": 0.0,
-      "undetected_errors": 0,
-      "mean_llm_calls": 3.0,
-      "mean_tokens": 388.19
-    },
-    "other:G2_debate | seed0": {
-      "n": 42,
-      "distinct_tasks": 30,
-      "success_rate": 0.0,
-      "undetected_errors": 0,
-      "mean_llm_calls": 6.0,
-      "mean_tokens": 1030.19
-    },
-    "other:G4_objection_loop | seed0": {
+    "cross_check=off | seed0 | phase2A_baseline_v1_tasks": {
       "n": 30,
       "distinct_tasks": 30,
-      "success_rate": 0.0,
+      "success_rate": null,
+      "success_field_present": 0,
+      "undetected_errors": 0,
+      "mean_llm_calls": 1.0,
+      "mean_tokens": 126.9
+    },
+    "cross_check=on | seed0 | l4-dsoftbus-formal-20261006_tasks": {
+      "n": 3,
+      "distinct_tasks": 3,
+      "success_rate": null,
+      "success_field_present": 0,
+      "undetected_errors": 0,
+      "mean_llm_calls": 1.0,
+      "mean_tokens": 6.0
+    },
+    "cross_check=on | seed0 | l4-dsoftbus-mock-20260921-203627_tasks": {
+      "n": 3,
+      "distinct_tasks": 3,
+      "success_rate": null,
+      "success_field_present": 0,
+      "undetected_errors": 0,
+      "mean_llm_calls": 1.0,
+      "mean_tokens": 6.0
+    },
+    "cross_check=on | seed0 | l4-dsoftbus-mock-20260921-222734_tasks": {
+      "n": 3,
+      "distinct_tasks": 3,
+      "success_rate": null,
+      "success_field_present": 0,
+      "undetected_errors": 0,
+      "mean_llm_calls": 1.0,
+      "mean_tokens": 6.0
+    },
+    "cross_check=on | seed0 | l4-dsoftbus-mock-20260921-223749_tasks": {
+      "n": 3,
+      "distinct_tasks": 3,
+      "success_rate": null,
+      "success_field_present": 0,
+      "undetected_errors": 0,
+      "mean_llm_calls": 1.0,
+      "mean_tokens": 6.0
+    },
+    "cross_check=on | seed0 | objection_v1_tasks": {
+      "n": 30,
+      "distinct_tasks": 30,
+      "success_rate": null,
+      "success_field_present": 0,
+      "undetected_errors": 0,
+      "mean_llm_calls": 1.0,
+      "mean_tokens": 146.67
+    },
+    "cross_check=on | seed0 | phase2A_baseline_v1_tasks": {
+      "n": 30,
+      "distinct_tasks": 30,
+      "success_rate": null,
+      "success_field_present": 0,
+      "undetected_errors": 0,
+      "mean_llm_calls": 1.0,
+      "mean_tokens": 126.63
+    },
+    "cross_check=on/calibration=off | seed0 | l4-dsoftbus-formal-20261006_tasks": {
+      "n": 3,
+      "distinct_tasks": 3,
+      "success_rate": null,
+      "success_field_present": 0,
+      "undetected_errors": 0,
+      "mean_llm_calls": 1.0,
+      "mean_tokens": 6.0
+    },
+    "cross_check=on/calibration=off | seed0 | l4-dsoftbus-mock-20260921-203627_tasks": {
+      "n": 3,
+      "distinct_tasks": 3,
+      "success_rate": null,
+      "success_field_present": 0,
+      "undetected_errors": 0,
+      "mean_llm_calls": 1.0,
+      "mean_tokens": 6.0
+    },
+    "cross_check=on/calibration=off | seed0 | l4-dsoftbus-mock-20260921-222734_tasks": {
+      "n": 3,
+      "distinct_tasks": 3,
+      "success_rate": null,
+      "success_field_present": 0,
+      "undetected_errors": 0,
+      "mean_llm_calls": 1.0,
+      "mean_tokens": 6.0
+    },
+    "cross_check=on/calibration=off | seed0 | l4-dsoftbus-mock-20260921-223749_tasks": {
+      "n": 3,
+      "distinct_tasks": 3,
+      "success_rate": null,
+      "success_field_present": 0,
+      "undetected_errors": 0,
+      "mean_llm_calls": 1.0,
+      "mean_tokens": 6.0
+    },
+    "cross_check=on/calibration=off | seed0 | phase2A_baseline_v1_tasks": {
+      "n": 30,
+      "distinct_tasks": 30,
+      "success_rate": null,
+      "success_field_present": 0,
+      "undetected_errors": 0,
+      "mean_llm_calls": 1.0,
+      "mean_tokens": 127.0
+    },
+    "other:G0_single | seed0 | l4-dsoftbus-formal-20261006_tasks": {
+      "n": 3,
+      "distinct_tasks": 3,
+      "success_rate": null,
+      "success_field_present": 0,
+      "undetected_errors": 0,
+      "mean_llm_calls": 1.0,
+      "mean_tokens": 6.0
+    },
+    "other:G0_single | seed0 | l4-dsoftbus-mock-20260921-203627_tasks": {
+      "n": 3,
+      "distinct_tasks": 3,
+      "success_rate": null,
+      "success_field_present": 0,
+      "undetected_errors": 0,
+      "mean_llm_calls": 1.0,
+      "mean_tokens": 6.0
+    },
+    "other:G0_single | seed0 | l4-dsoftbus-mock-20260921-222734_tasks": {
+      "n": 3,
+      "distinct_tasks": 3,
+      "success_rate": null,
+      "success_field_present": 0,
+      "undetected_errors": 0,
+      "mean_llm_calls": 1.0,
+      "mean_tokens": 6.0
+    },
+    "other:G0_single | seed0 | l4-dsoftbus-mock-20260921-223749_tasks": {
+      "n": 3,
+      "distinct_tasks": 3,
+      "success_rate": null,
+      "success_field_present": 0,
+      "undetected_errors": 0,
+      "mean_llm_calls": 1.0,
+      "mean_tokens": 6.0
+    },
+    "other:G0_single | seed0 | phase2A_baseline_v1_tasks": {
+      "n": 30,
+      "distinct_tasks": 30,
+      "success_rate": null,
+      "success_field_present": 0,
+      "undetected_errors": 0,
+      "mean_llm_calls": 1.0,
+      "mean_tokens": 127.0
+    },
+    "other:G1_independent | seed0 | l4-dsoftbus-formal-20261006_tasks": {
+      "n": 3,
+      "distinct_tasks": 3,
+      "success_rate": null,
+      "success_field_present": 0,
+      "undetected_errors": 0,
+      "mean_llm_calls": 3.0,
+      "mean_tokens": 18.0
+    },
+    "other:G1_independent | seed0 | l4-dsoftbus-mock-20260921-203627_tasks": {
+      "n": 3,
+      "distinct_tasks": 3,
+      "success_rate": null,
+      "success_field_present": 0,
+      "undetected_errors": 0,
+      "mean_llm_calls": 3.0,
+      "mean_tokens": 18.0
+    },
+    "other:G1_independent | seed0 | l4-dsoftbus-mock-20260921-222734_tasks": {
+      "n": 3,
+      "distinct_tasks": 3,
+      "success_rate": null,
+      "success_field_present": 0,
+      "undetected_errors": 0,
+      "mean_llm_calls": 3.0,
+      "mean_tokens": 18.0
+    },
+    "other:G1_independent | seed0 | l4-dsoftbus-mock-20260921-223749_tasks": {
+      "n": 3,
+      "distinct_tasks": 3,
+      "success_rate": null,
+      "success_field_present": 0,
+      "undetected_errors": 0,
+      "mean_llm_calls": 3.0,
+      "mean_tokens": 18.0
+    },
+    "other:G1_independent | seed0 | phase2A_baseline_v1_tasks": {
+      "n": 30,
+      "distinct_tasks": 30,
+      "success_rate": null,
+      "success_field_present": 0,
+      "undetected_errors": 0,
+      "mean_llm_calls": 3.0,
+      "mean_tokens": 536.27
+    },
+    "other:G2_debate | seed0 | l4-dsoftbus-formal-20261006_tasks": {
+      "n": 3,
+      "distinct_tasks": 3,
+      "success_rate": null,
+      "success_field_present": 0,
+      "undetected_errors": 0,
+      "mean_llm_calls": 6.0,
+      "mean_tokens": 84.0
+    },
+    "other:G2_debate | seed0 | l4-dsoftbus-mock-20260921-203627_tasks": {
+      "n": 3,
+      "distinct_tasks": 3,
+      "success_rate": null,
+      "success_field_present": 0,
+      "undetected_errors": 0,
+      "mean_llm_calls": 6.0,
+      "mean_tokens": 69.33
+    },
+    "other:G2_debate | seed0 | l4-dsoftbus-mock-20260921-222734_tasks": {
+      "n": 3,
+      "distinct_tasks": 3,
+      "success_rate": null,
+      "success_field_present": 0,
+      "undetected_errors": 0,
+      "mean_llm_calls": 6.0,
+      "mean_tokens": 84.0
+    },
+    "other:G2_debate | seed0 | l4-dsoftbus-mock-20260921-223749_tasks": {
+      "n": 3,
+      "distinct_tasks": 3,
+      "success_rate": null,
+      "success_field_present": 0,
+      "undetected_errors": 0,
+      "mean_llm_calls": 6.0,
+      "mean_tokens": 84.0
+    },
+    "other:G2_debate | seed0 | phase2A_baseline_v1_tasks": {
+      "n": 30,
+      "distinct_tasks": 30,
+      "success_rate": null,
+      "success_field_present": 0,
+      "undetected_errors": 0,
+      "mean_llm_calls": 6.0,
+      "mean_tokens": 1410.13
+    },
+    "other:G4_objection_loop | seed0 | objection_v1_tasks": {
+      "n": 30,
+      "distinct_tasks": 30,
+      "success_rate": null,
+      "success_field_present": 0,
       "undetected_errors": 0,
       "mean_llm_calls": 1.033,
       "mean_tokens": 155.5

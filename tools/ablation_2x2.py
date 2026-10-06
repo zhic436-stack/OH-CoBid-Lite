@@ -40,7 +40,26 @@ def load_metrics(path):
         return None
     m = j.get("metrics") or {}
     res = j.get("result") or {}
+    r = j.get("result") or {}
+    m2 = j.get("metrics") or {}
+    ok = None
+    for k in ("passed", "correct", "is_correct", "success", "task_success", "score"):
+        if k in r:
+            ok = r[k] if not isinstance(r[k], (int, float)) or r[k] <= 1 else r[k]
+            break
+    und = None
+    for src_ in (r, m2):
+        for k in ("undetected_error", "undetected", "missed_error"):
+            if k in src_:
+                und = src_[k]
+                break
+        if und is not None:
+            break
     return {
+        "task_set": os.path.basename(os.path.dirname(path)),
+        "success_raw": ok,
+        "success": ok,
+        "undetected": und,
         "task": j.get("task_id"),
         "arm": j.get("method"),
         "seed": j.get("seed"),
@@ -48,8 +67,6 @@ def load_metrics(path):
         "tokens": m.get("tokens", m.get("total_tokens")),
         "objections": m.get("objections", m.get("objection_count")),
         "family": j.get("family") or m.get("family"),
-        "success": res.get("correct", res.get("success")),
-        "undetected": res.get("undetected_error", res.get("undetected")),
     }
 
 
@@ -68,10 +85,18 @@ def analyze_existing():
             continue
         rows += 1
         cell = "%s | seed%s" % (arm_to_cell(rec["arm"] or m.group("arm")), m.group("seed"))
-        c = cells.setdefault(cell, {"n": 0, "success": 0, "undetected": 0, "calls": [], "tokens": [], "tasks": set()})
+        cell = "%s | %s" % (cell, rec.get("task_set") or "unknown")
+        c = cells.setdefault(cell, {"n": 0, "success": 0, "undetected": 0, "calls": [], "tokens": [], "tasks": set(), "success_known": 0})
         c["n"] += 1
-        if rec["success"] in (True, 1):
-            c["success"] += 1
+        sv = rec.get("success")
+        if isinstance(sv, bool):
+            c["success_known"] += 1
+            if sv:
+                c["success"] += 1
+        elif isinstance(sv, (int, float)):
+            c["success_known"] += 1
+            if sv >= 0.5:
+                c["success"] += 1
         if rec["undetected"] in (True, 1):
             c["undetected"] += 1
         if isinstance(rec["llm_calls"], (int, float)):
@@ -89,7 +114,8 @@ def analyze_existing():
         summary[cell] = {
             "n": c["n"],
             "distinct_tasks": len(c["tasks"]),
-            "success_rate": round(c["success"] / c["n"], 4) if c["n"] else None,
+            "success_rate": (round(c["success"] / c["success_known"], 4) if c["success_known"] else None),
+            "success_field_present": c["success_known"],
             "undetected_errors": c["undetected"],
             "mean_llm_calls": round(sum(c["calls"]) / len(c["calls"]), 3) if c["calls"] else None,
             "mean_tokens": round(sum(c["tokens"]) / len(c["tokens"]), 2) if c["tokens"] else None,
