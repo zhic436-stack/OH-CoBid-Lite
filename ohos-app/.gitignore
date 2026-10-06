@@ -1,0 +1,9 @@
+node_modules/
+oh_modules/
+.hvigor/
+build/
+.clangd
+.clang-format
+.clang-tidy
+local.properties
+*.hap

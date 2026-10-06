@@ -1,33 +1,65 @@
-# ohos-app：HarmonyOS 交互终端（可构建工程）
+# ohos-app：HarmonyOS 交互终端（原生 ArkTS 工程）
 
 ## 这是什么
 
-HarmonyOS 侧的一个**交互终端**：把主机上运行的只读控制台（`tools/dashboard_v2_server.py`）显示出来。
-口径不变：**协商与实验跑在主机侧**，此终端只做交互与展示，不承担 Agent 计算，也不声称 Agent 在平板上执行。
+一个**原生 HarmonyOS 应用**（ArkUI + `@ohos.net.http`，**不使用 Web 组件**）：
+它连到主机侧运行的只读控制台（`tools/dashboard_v2_server.py`），用原生 UI 显示
+Transport、Agent 拓扑、Consensus/Lock 状态，并可一键拉取**服务端访问记录**（取证）。
 
-## 需要什么
+口径（与仓库一致）：**协商与实验运行在主机侧**；本终端只做交互与展示，不承担 Agent 计算，
+不声称 native OpenHarmony 端到端执行已验证。
 
-- DevEco Studio 5.0 及以上（含 HarmonyOS SDK）
-- 一台开启了开发者模式的 HarmonyOS 设备（华为 MatePad 11 可用）
-- 一个华为开发者账号（用于**自动签名**；没有账号则只能看代码、出不了可安装包）
+## 工程结构
 
-## 构建与安装
+```
+ohos-app/
+├── build-profile.json5          ← 工程级构建配置（Stage 模型）
+├── oh-package.json5             ← 工程级依赖
+├── hvigorfile.ts
+├── hvigor/hvigor-config.json5
+├── AppScope/
+│   ├── app.json5                ← bundleName / 版本 / 图标 / 名称
+│   └── resources/base/media/app_icon.png
+└── entry/
+    ├── build-profile.json5
+    ├── oh-package.json5
+    ├── hvigorfile.ts
+    └── src/main/
+        ├── module.json5         ← 模块声明（tablet/phone/2in1 + INTERNET 权限）
+        ├── ets/entryability/EntryAbility.ets
+        ├── ets/pages/Index.ets  ← 原生交互页（HTTP 调 /api/overview 与 /api/access-log）
+        └── resources/base/{element,media,profile}
+```
 
-1. DevEco Studio → `File > Open` → 选本目录 `ohos-app/`（会按 `build-profile.json5` 导入工程）。
-2. 首次打开后进 `File > Project Structure > Signing Configs`，勾选 **Automatically generate signature**（登录华为账号）。
-3. 打开 `entry/src/main/ets/pages/Index.ets`，把 `DEFAULT_URL` 改成你主机的局域网地址，例如
-   `http://192.168.43.236:8001`（主机上先执行 `python tools/dashboard_v2_server.py --host 0.0.0.0 --port 8001`）。
-4. 连接平板（USB），点运行；或在命令行：
+## 三步装到平板
 
+**第 1 步（主机侧）**：起控制台，必须监听所有网卡
+```bash
+cd OH-CoBid-Lite
+python tools/dashboard_v2_server.py --host 0.0.0.0 --port 8001
+```
+记下主机局域网 IP（例如 `192.168.43.236`）。
+
+**第 2 步（你的电脑，需华为账号）**：DevEco Studio 5.0+
+1. `File > Open` → 选本目录 `ohos-app/`
+2. `File > Project Structure > Signing Configs` → 勾 **Automatically generate signature**（此处必须登录华为开发者账号，**这一步我无法代做**）
+3. 打开 `entry/src/main/ets/pages/Index.ets`，把 `DEFAULT_HOST` 改成你的主机 IP
+
+**第 3 步**：连平板（USB，开启开发者模式 + USB 调试）→ 点运行；或命令行：
 ```bash
 cd ohos-app
 hvigorw assembleHap --mode module -p product=default
-# 产物：entry/build/default/outputs/default/entry-default-signed.hap
 hdc install entry/build/default/outputs/default/entry-default-signed.hap
 ```
 
-## 真实状态（写在前面）
+## 当前状态（如实写）
 
-- 本工程按 Stage 模型标准结构提供四件配置（`build-profile.json5` / `module.json5` / `oh-package.json5` / `hvigorfile.ts`）。
-- **尚未在本机编译过**（本机没有 DevEco/HarmonyOS SDK）；编译日志与 HAP 哈希待补。
-- 若只想**立刻在平板上看到系统**，不需要本工程：见 [`docs/TABLET-RUNBOOK.md`](../docs/TABLET-RUNBOOK.md) 的零签名路径。
+- 工程结构与编译必需文件**已齐备**（AppScope / module.json5 / oh-package.json5 / hvigorfile / hvigor-config / 图标）。
+- 本机**没有** HarmonyOS 工具链（无 `hvigorw`/`hdc`/`ohpm`，无 DevEco/SDK），因此**尚未编译过**：
+  HAP 构建日志与产物哈希待你在装好 DevEco 后补（或允许我装命令行工具链后再补）。
+- 签名与设备安装必须用你的华为开发者账号完成；这是平台限制，不是工程缺失。
+
+## 不需要 App 的临时验证路径（仅用于排查网络）
+
+平板浏览器打开 `http://<主机IP>:8001` 即可看到同一份控制台数据——但**这不是本工程的目标**，
+本工程的目标是让它在鸿蒙设备上作为原生应用运行。见 [`../docs/TABLET-RUNBOOK.md`](../docs/TABLET-RUNBOOK.md)。

@@ -1,57 +1,145 @@
 /**
- * OH-CoBid-Lite 交互终端
- * =========================
- * 作用：把本机引擎的只读控制台（tools/dashboard_v2_server.py）显示在 HarmonyOS 终端上。
- * 口径：**协商与实验都跑在主机侧**；此终端只做交互与展示，不承担 Agent 计算。
+ * OH-CoBid-Lite · HarmonyOS 交互终端（原生 ArkUI，不使用 Web 组件）
+ * ==============================================================
+ * 作用：连到**主机侧**运行的只读控制台（tools/dashboard_v2_server.py），
+ *       用原生 UI 显示协商总览与访问留证。
  *
- * 用法：把下面的 CONSOLE_URL 改成你主机在局域网里的地址，例如 http://192.168.43.236:8001
+ * 口径（与仓库一致，不得改写）：
+ *   · 协商与实验运行在主机侧；本终端只做交互与展示，不承担 Agent 计算。
+ *   · 不声称 native OpenHarmony 端到端执行已验证。
  */
-import web_webview from '@ohos.web.webview';
+import http from '@ohos.net.http';
 
-const DEFAULT_URL: string = 'http://192.168.43.236:8001';
+const DEFAULT_HOST: string = '192.168.43.236';
+const DEFAULT_PORT: string = '8001';
+
+interface Overview {
+  transport?: string;
+  agents?: string[];
+  terminal?: Record<string, Object>;
+  consensus?: Record<string, Object>;
+  tasks?: Record<string, Object>;
+}
 
 @Entry
 @Component
 struct Index {
-  private controller: web_webview.WebviewController = new web_webview.WebviewController();
-  @State url: string = DEFAULT_URL;
-  @State input: string = DEFAULT_URL;
-  @State loaded: boolean = false;
-  @State title: string = 'OH-CoBid-Lite 交互终端';
+  @State host: string = DEFAULT_HOST;
+  @State port: string = DEFAULT_PORT;
+  @State status: string = '未连接';
+  @State overviewText: string = '';
+  @State agentsText: string = '';
+  @State consensusText: string = '';
+  @State accessText: string = '';
+  @State loading: boolean = false;
+
+  private base(): string {
+    return `http://${this.host.trim()}:${this.port.trim()}`;
+  }
+
+  private async get(path: string): Promise<string> {
+    const req = http.createHttp();
+    try {
+      const res = await req.request(this.base() + path, {
+        method: http.RequestMethod.GET,
+        connectTimeout: 6000,
+        readTimeout: 6000
+      });
+      return `${res.responseCode}` + '|' + `${res.result}`;
+    } finally {
+      req.destroy();
+    }
+  }
+
+  private async refresh(): Promise<void> {
+    this.loading = true;
+    this.status = '连接中…';
+    try {
+      const raw = await this.get('/api/overview');
+      const code = raw.split('|')[0];
+      const body = raw.substring(raw.indexOf('|') + 1);
+      if (code !== '200') {
+        this.status = `主机返回 ${code}（检查地址与防火墙）`;
+      } else {
+        const o = JSON.parse(body) as Overview;
+        this.status = `已连接 ${this.base()} · 只读`;
+        this.overviewText = `transport: ${o.transport ?? '-'}`;
+        const agents = o.agents ?? [];
+        this.agentsText = `agents: ${agents.length}${agents.length > 0 ? '  [' + agents.join(', ') + ']' : ''}`;
+        const c = o.consensus ?? {};
+        const keys = Object.keys(c);
+        this.consensusText = keys.length > 0
+          ? keys.map((k: string) => `${k}=${JSON.stringify(c[k]).replace(/"/g, '')}`).join('  ·  ')
+          : 'consensus: -';
+      }
+    } catch (e) {
+      this.status = `连接失败：${(e as Error).message}`;
+      this.overviewText = '';
+      this.agentsText = '';
+      this.consensusText = '';
+    }
+    this.loading = false;
+  }
+
+  private async loadAccess(): Promise<void> {
+    try {
+      const raw = await this.get('/api/access-log');
+      this.accessText = raw.substring(raw.indexOf('|') + 1).substring(0, 600);
+    } catch (e) {
+      this.accessText = `取证读取失败：${(e as Error).message}`;
+    }
+  }
+
+  @Builder
+  card(title: string, body: string) {
+    Column() {
+      Text(title).fontSize(14).fontColor('#12304A').fontWeight(FontWeight.Bold).width('100%')
+      Text(body.length > 0 ? body : '—').fontSize(13).fontColor('#334E68').width('100%').margin({ top: 6 })
+    }
+    .padding(14)
+    .margin({ top: 10 })
+    .width('100%')
+    .alignItems(HorizontalAlign.Start)
+    .backgroundColor('#FFFFFF')
+    .borderRadius(12)
+    .border({ width: 1, color: '#B8E3FF' })
+  }
 
   build() {
     Column() {
+      Text('OH-CoBid-Lite · 交互终端').fontSize(20).fontWeight(FontWeight.Bold).fontColor('#12304A')
+        .width('100%')
+      Text('协商与实验运行在主机侧；本终端只做交互与展示')
+        .fontSize(12).fontColor('#4E6A82').width('100%').margin({ top: 4 })
+
       Row() {
-        TextInput({ text: this.input, placeholder: 'http://<主机局域网IP>:8001' })
-          .layoutWeight(1)
-          .fontSize(14)
-          .onChange((v: string) => { this.input = v; })
-        Button('打开')
-          .fontSize(14)
-          .margin({ left: 8 })
-          .onClick(() => { this.url = this.input; this.loaded = false; })
-        Button('刷新')
-          .fontSize(14)
-          .margin({ left: 8 })
-          .onClick(() => { this.controller.refresh(); })
-      }
-      .width('100%')
-      .padding(12)
+        TextInput({ text: this.host, placeholder: '主机局域网 IP' })
+          .layoutWeight(3).fontSize(14).height(40)
+          .onChange((v: string) => { this.host = v; })
+        TextInput({ text: this.port, placeholder: '端口' })
+          .layoutWeight(1).fontSize(14).height(40).margin({ left: 8 })
+          .onChange((v: string) => { this.port = v; })
+        Button(this.loading ? '…' : '连接')
+          .fontSize(14).height(40).margin({ left: 8 })
+          .onClick(() => { this.refresh(); })
+      }.width('100%').margin({ top: 12 })
 
-      Text(this.loaded ? ('已加载：' + this.url) : '正在连接主机控制台…（协商与实验运行于主机侧）')
-        .fontSize(12)
-        .fontColor('#4E6A82')
-        .width('100%')
-        .padding({ left: 12, bottom: 6 })
-
-      Web({ src: this.url, controller: this.controller })
-        .width('100%')
-        .layoutWeight(1)
-        .onPageEnd(() => { this.loaded = true; })
-        .onErrorReceive(() => { this.loaded = false; })
+      Scroll() {
+        Column() {
+          this.card('状态', this.status)
+          this.card('Transport / 指标', this.overviewText)
+          this.card('Agent 拓扑', this.agentsText)
+          this.card('Consensus / Lock', this.consensusText)
+          Row() {
+            Button('刷新').fontSize(14).onClick(() => { this.refresh(); })
+            Button('访问留证').fontSize(14).margin({ left: 10 }).onClick(() => { this.loadAccess(); })
+          }.margin({ top: 12 })
+          this.card('服务端访问记录（取证）', this.accessText)
+          Text('口径：UA/访问记录只能证明该终端访问过控制台，不能作为 Agent 在该设备上运行的证据。')
+            .fontSize(11).fontColor('#4E6A82').width('100%').margin({ top: 12, bottom: 20 })
+        }.width('100%')
+      }.layoutWeight(1).width('100%').margin({ top: 6 })
     }
-    .width('100%')
-    .height('100%')
-    .backgroundColor('#F9FFFF')
+    .width('100%').height('100%').padding(16).backgroundColor('#F9FFFF')
   }
 }
