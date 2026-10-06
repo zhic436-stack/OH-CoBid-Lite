@@ -1,0 +1,36 @@
+{
+  "checksum": "83221b4aa44304110a97d4214bf7e2db7b6feb0baeb7853383dee544a5df9c8f",
+  "event_id": "0006-model_call",
+  "kind": "model_call",
+  "parent": null,
+  "payload": {
+    "canonical_digest": "9dd14b4106b88ebd62f113383d4b39f6bf4c6ee2e289323657ebc25304642b6c",
+    "chars": 41,
+    "dropped_pairs": 0,
+    "estimated_prompt_tokens": 528,
+    "immutable_prefix_hash": "c99abb7a68fcebd92dc31084169cace563d571c4d180170bddfc4864195bdeaa",
+    "kept_pairs": 1,
+    "memo_scheme": 2,
+    "pack": "layered-context@3",
+    "prompt_prefix_hashes": [
+      "c99abb7a68fcebd92dc31084169cace563d571c4d180170bddfc4864195bdeaa",
+      "4f507d2a67ffdecb53050ae463a0895061392566ff8148ad6f7c8f2a69abfdda",
+      "c3893d09a33af9a41e07be7b04f868b3dc0adc92481af53bee6594d451d13060",
+      "395255e416ea18e33d6c627c2fc311ea4f6a82d653ec3f3b2d2f2c6b2a1c8bc5",
+      "18a706a49343692f3f532187d493d34cdddee2f6173e6e06037f85554e6b63d7",
+      "5d1c4966b308823e1d4cb3cef1f13b01b65c9c8ed8280176ebd618efffffe676"
+    ],
+    "renderer_id": "epoch-segment-v1",
+    "semantics_fingerprint": "b70142cd3ef61c97715dce70abe0ce83023819aca17b06807e346fd0ae580587",
+    "step": 2,
+    "usage": {
+      "completion_tokens": 14,
+      "prompt_tokens": 492
+    }
+  },
+  "prev": "0005-pair_pushed",
+  "schema_version": 2,
+  "seq": 6,
+  "stream_id": "T1",
+  "ts": 1790525761.219429
+}

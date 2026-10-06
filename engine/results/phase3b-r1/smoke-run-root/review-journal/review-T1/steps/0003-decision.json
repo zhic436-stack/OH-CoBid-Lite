@@ -1,0 +1,46 @@
+{
+  "checksum": "1b77da0d682c72d4e48f53a1c927b2497816bf4fe15eecf110c5c6e4e917ddb0",
+  "context_pack": {
+    "id": "legacy-full-history",
+    "version": 1
+  },
+  "created_at": 1790835957.883833,
+  "extra": {},
+  "parent_step_id": null,
+  "run_id": "review-T1",
+  "schema_version": 1,
+  "seq": 3,
+  "state_after": {
+    "board_transition": {
+      "from": "REVIEW",
+      "ok": true,
+      "task_id": "T1",
+      "to": "DONE"
+    },
+    "carried_notes": [],
+    "evidence_results": [
+      {
+        "evidence": "python -c pass",
+        "executed": true,
+        "exit_code": 0,
+        "output": "",
+        "passed": true
+      }
+    ],
+    "objections_total": 0,
+    "ok": true,
+    "pre_accept_ok": true,
+    "rejected": [],
+    "repairs_done": 0,
+    "resolved": [],
+    "reviewer_calls_replayed": 0,
+    "reviewer_calls_this_process": 1,
+    "status": "DONE",
+    "unresolved_blocking": [],
+    "unresolved_nonblocking": []
+  },
+  "state_before": {},
+  "status": "OK",
+  "step_id": "decision",
+  "workflow_fingerprint": null
+}

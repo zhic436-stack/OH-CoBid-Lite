@@ -1,0 +1,26 @@
+{
+  "gates": {
+    "qemu_executable_exists": true,
+    "compatible_kernel_exists": false,
+    "rootfs_candidate_or_stageable": false,
+    "usable_init_exists": false,
+    "architecture_compatible": true,
+    "loader_exists": true,
+    "dependencies_satisfiable": true,
+    "harness_launch_contract_understood": false
+  },
+  "BOOT_IMAGE_STAGING_FEASIBLE": false,
+  "blockers": [
+    "compatible_kernel_exists",
+    "rootfs_candidate_or_stageable",
+    "usable_init_exists",
+    "harness_launch_contract_understood"
+  ],
+  "F_class": "F1_KERNEL_MISSING",
+  "recovery_cost": "LARGE",
+  "stop_code": "BOOTABLE_GUEST_FEASIBILITY_BLOCKED_BY_KERNEL",
+  "image_staged": false,
+  "boot_attempts": 0,
+  "why_not_staged": "缺 kernel ⇒ 无法构成可启动 guest（§8：KERNEL_NOT_FOUND ⇒ STOP，不得下载/编译 kernel）",
+  "FORMAL_L4_ENVIRONMENT_PREPARATION_ELIGIBLE": false
+}

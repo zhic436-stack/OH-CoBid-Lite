@@ -1,0 +1,46 @@
+{
+  "launcher_sha256_before": "f38c6350bbd7c55938958cf25ad424b6a45a2ba15f8875804af831445a072baf",
+  "launcher_sha256_after": "bd5f98217448ed5577d2a217b69ad8c2c4e449228f18bf15f54af489cdfafeb8",
+  "binding_seam": "PLANNER_REQUEST",
+  "filesystem_scheme_discovery": false,
+  "old_symbols_removed": {
+    "_RUN_ROOT": true,
+    "_current_scheme": false,
+    "run_directory_discovery": false
+  },
+  "new_binding_present": {
+    "_planner_task(body)": true,
+    "_SCHEME_MARKER": true
+  },
+  "planner_task_fields": [
+    "task_id",
+    "objective",
+    "deliverables",
+    "dependencies",
+    "required_capabilities",
+    "required_tools",
+    "evidence",
+    "affected_resources",
+    "plan_refs"
+  ],
+  "acceptance_absent": true,
+  "static_checks": {
+    "PLANNER_REQUEST binding present": true,
+    "scheme marker present": true,
+    "_RUN_ROOT absent (any occurrence)": true,
+    "_current_scheme absent": false,
+    "run-dir discovery absent": false,
+    "9 canonical fields present": true,
+    "acceptance key absent from task literal": true,
+    "_SCHEME_PROOF present": true
+  },
+  "gate2_note": "首次判据用字面量 \"acceptance\" 命中 assert 语句 ⇒ 假阳性；改为 \"acceptance\": 后为真",
+  "PATCH_PERSISTED": true,
+  "STATIC_PATCH_VERIFICATION": false,
+  "SYNTAX_CHECK": true,
+  "smoke_executed": false,
+  "collector_logical_calls": 0,
+  "transport_attempts": 0,
+  "real_provider_calls": 0,
+  "network_real_calls": 0
+}

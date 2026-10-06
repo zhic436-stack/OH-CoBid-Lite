@@ -1,0 +1,20 @@
+{
+  "checksum": "d67fba66148b7082d47cc109d6c0c72e2f62ede88142c771d7d29350777be67c",
+  "event_id": "0015-observation",
+  "kind": "observation",
+  "parent": "0013-model_call",
+  "payload": {
+    "action": "run_command",
+    "result": {
+      "command": "test -s input/requirements.md && test -s input/component_catalog.json",
+      "kind": "DENIED",
+      "ok": false,
+      "reason": "命中黑名单: &"
+    }
+  },
+  "prev": "0014-denied",
+  "schema_version": 2,
+  "seq": 15,
+  "stream_id": "T1",
+  "ts": 1790612845.3010418
+}

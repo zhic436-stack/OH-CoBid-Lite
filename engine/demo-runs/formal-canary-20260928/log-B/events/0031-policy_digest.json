@@ -1,0 +1,16 @@
+{
+  "checksum": "800e7fb345c23c76ef04be67bef8928bd6ed5d1d35fccdfe8a5dfa449651aa95",
+  "event_id": "0031-policy_digest",
+  "kind": "policy_digest",
+  "parent": null,
+  "payload": {
+    "phase": "end",
+    "policy_digest": "397f434dea0b3bd72c37fccb4071626aa59219c041f45ec551f4cbc07106dc45",
+    "policy_path": "context_policy.json"
+  },
+  "prev": "0030-task_finished",
+  "schema_version": 2,
+  "seq": 31,
+  "stream_id": "stream",
+  "ts": 1790527230.196313
+}

@@ -1,0 +1,16 @@
+{
+  "checksum": "1bbfd339b919061f7fb2a791d3f2719745a21764f258ec2d2bf6cc41ec4b01d3",
+  "event_id": "0019-denied",
+  "kind": "denied",
+  "parent": "0018-model_call",
+  "payload": {
+    "action": "run_command",
+    "command": "test -f input/requirements.md && test -f input/component_catalog.json && find . -maxdepth 1 -type f -printf '%f\\n' | sort",
+    "reason": "命中黑名单: |"
+  },
+  "prev": "0018-model_call",
+  "schema_version": 2,
+  "seq": 19,
+  "stream_id": "T1",
+  "ts": 1790836100.5380895
+}

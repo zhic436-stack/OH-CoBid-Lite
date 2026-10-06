@@ -1,0 +1,10 @@
+{
+  "authority": "provenance_only_not_executable",
+  "bytes": 189,
+  "call_seq": 1,
+  "model": "gpt-5.5",
+  "provider": "lingyu",
+  "raw_text": "{\"tasks\": [{\"task_id\": \"T-A\", \"intent\": \"produce a minimal artifact\", \"assignee_role\": \"worker\", \"required_capability_concept\": \"coding\", \"acceptance\": \"artifact exists and is non-empty\"}]}",
+  "run_id": "orchestration",
+  "sha256": "78f5b344848fad4c09ca98171cb4f4153610772a255d1f0b1af3cca4db7c9085"
+}

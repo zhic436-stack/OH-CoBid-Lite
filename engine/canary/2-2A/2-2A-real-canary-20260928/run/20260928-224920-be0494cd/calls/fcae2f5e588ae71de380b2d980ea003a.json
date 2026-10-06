@@ -1,0 +1,24 @@
+{
+  "agent_id": "glm-4-flash",
+  "checksum": "cd0206e74f0c2eaf5fc235dbef1369cb69a0c02d63c4c2e05e6a80889afdc1aa",
+  "content": "```json\n{\"verdict\":\"REJECTED\",\"reason\":\"方案未提供 execution_plan.json 的 source_analysis 字段内容或引用方式，违反了任务要求该字段必填且执行计划必须基于已验收的阶段一分析。\"}\n```",
+  "context_pack": {
+    "id": "legacy-full-history",
+    "version": 1
+  },
+  "created_at": 1790607174.4593887,
+  "family": "zhipu-glm",
+  "key": "fcae2f5e588ae71de380b2d980ea003a",
+  "memo_scheme": 1,
+  "model": "glm-4-flash",
+  "renderer_id": null,
+  "request_id": "ck-fcae2f5e588a",
+  "run_id": "20260928-224920-be0494cd",
+  "schema_version": 1,
+  "semantics_fingerprint": null,
+  "step_id": "repair_done",
+  "usage": {
+    "completion_tokens": 51,
+    "prompt_tokens": 1932
+  }
+}

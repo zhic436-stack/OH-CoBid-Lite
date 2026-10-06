@@ -1,0 +1,29 @@
+{
+  "status": "DISPATCH_READY",
+  "tasks": [
+    {
+      "task_id": "T1",
+      "objective": "修好 sandbox/port_util.py 里的 get_port，让 sandbox/test_port_util.py 全部通过；保持最小改动，不要改测试文件。",
+      "deliverables": [
+        "sandbox/port_util.py 的修复版"
+      ],
+      "dependencies": [],
+      "required_capabilities": [
+        "coding"
+      ],
+      "required_tools": [
+        "tools"
+      ],
+      "evidence": [
+        "python -m pytest sandbox/test_port_util.py -q"
+      ],
+      "affected_resources": [
+        "sandbox/port_util.py"
+      ],
+      "plan_refs": []
+    }
+  ],
+  "topo_order": [
+    "T1"
+  ]
+}

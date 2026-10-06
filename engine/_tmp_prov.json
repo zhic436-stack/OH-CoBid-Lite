@@ -1,0 +1,12 @@
+[
+  {
+    "agent": "a",
+    "event": "provider_timeout_wall_clock",
+    "caller_wait_bounded": true,
+    "ambiguous": true,
+    "possible_in_flight": true,
+    "timeout_s": 2,
+    "net_timeout_s": 1,
+    "note": "caller wait bounded; underlying provider request may still be in flight; no exactly-once claim"
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "provider_calls": 0,
+  "evidence_domain": "COMPATIBILITY_STACK",
+  "native_openharmony": "NOT_PROVEN",
+  "os_identity": "UNKNOWN",
+  "os_version": "UNKNOWN",
+  "architecture": "UNKNOWN",
+  "qemu_version": "UNKNOWN（qemu 二进制不存在）",
+  "qemu_guest_identity": "UNKNOWN",
+  "dsoftbus_component_version_evidence": "UNKNOWN",
+  "shim_identity_digest": "ec772c3101b31ac25bb42fb544832f1279c9e496ef88452923a1da5561c361fe",
+  "required_binaries": {
+    "qemu-system-aarch64": "ABSENT",
+    "qemu-system-x86_64": "ABSENT",
+    "qemu-img": "ABSENT",
+    "hdc": "ABSENT"
+  },
+  "note": "环境不可用 ⇒ 全部字段 UNKNOWN；不得推断为 native OpenHarmony"
+}

@@ -1,0 +1,20 @@
+{
+  "checksum": "934ef55769ebd49d59a21a56a6be024e1734e3b26d338a074ce3252e78c406b7",
+  "event_id": "0008-observation",
+  "kind": "observation",
+  "parent": "0006-model_call",
+  "payload": {
+    "action": "run_command",
+    "result": {
+      "command": "ls -la && find . -maxdepth 2 -type f -printf '%p\\n' | sort",
+      "kind": "DENIED",
+      "ok": false,
+      "reason": "命中黑名单: |"
+    }
+  },
+  "prev": "0007-denied",
+  "schema_version": 2,
+  "seq": 8,
+  "stream_id": "T1",
+  "ts": 1790836097.1620183
+}

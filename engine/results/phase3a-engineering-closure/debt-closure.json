@@ -1,0 +1,7 @@
+{
+  "D1": "CLOSED — 生产路径观察到 claim→RUNNING→submit→REVIEW→Gate；materialization 接线 + upstream-blocked 不变量通过",
+  "D2": "CLOSED — derive_run_status 依赖可达性传递闭包 + 六类 DAG",
+  "D3": "CLOSED — runner 实际调用 is_terminal_run_status；旧 TERMINAL_OUTCOMES 判断已移除",
+  "D4": "CLOSED — 真实 dispatch 产生 raw artifact；digest 重算一致；顺序隔离通过",
+  "scheduler_bug": "NOT_FOUND (CASE_A)"
+}

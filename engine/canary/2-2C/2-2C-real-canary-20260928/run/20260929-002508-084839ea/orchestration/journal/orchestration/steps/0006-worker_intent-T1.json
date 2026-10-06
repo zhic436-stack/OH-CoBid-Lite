@@ -1,0 +1,21 @@
+{
+  "checksum": "4ad247d3fe5587f5f31131c7399006d9df0e4fc5d6ef97e44207876e9763f924",
+  "context_pack": {
+    "id": "legacy-full-history",
+    "version": 1
+  },
+  "created_at": 1790612840.763016,
+  "extra": {},
+  "parent_step_id": null,
+  "run_id": "orchestration",
+  "schema_version": 1,
+  "seq": 6,
+  "state_after": {
+    "task_digest": "ae023f5f83e16e12a4f7135743005859007f3c766e38fdd4319ff6b94f39fb29",
+    "task_id": "T1"
+  },
+  "state_before": {},
+  "status": "OK",
+  "step_id": "worker_intent-T1",
+  "workflow_fingerprint": null
+}

@@ -1,0 +1,78 @@
+{
+  "generated_at": "2026-09-29 21:54:55",
+  "read_only": true,
+  "source": "从 harness 源码机械提取（非历史描述推测）",
+  "harness_files": {
+    "adapters/ohos/run_l4_cross_device.ps1": {
+      "exists": true,
+      "sha256": "6da3fe01f41d4fcf74a8435b54b81f1f97318c7d97969cd17aeeff05d3115292",
+      "size": 11157
+    },
+    "adapters/ohos/run_bridge_channel.ps1": {
+      "exists": true,
+      "sha256": "0ce66416128b7edc1caf89286fe18975589cc274433edd173fc675f6ed0e025a",
+      "size": 27155
+    },
+    "adapters/ohos/run_qemu_l3.ps1": {
+      "exists": true,
+      "sha256": "ed843501b197c58df2b10475aeb7a4239db50dd7f146bc727ffaf168aac7cbbd",
+      "size": 11641
+    },
+    "adapters/ohos/run_qemu_pair.ps1": {
+      "exists": true,
+      "sha256": "76406acabdd074fa3cf5d74cc881f6032d2e3c835b6932321bb26d9278371653",
+      "size": 11442
+    },
+    "adapters/ohos/bridge_host.py": {
+      "exists": true,
+      "sha256": "ec772c3101b31ac25bb42fb544832f1279c9e496ef88452923a1da5561c361fe",
+      "size": 15104
+    },
+    "tools/l4_gateway_relay.py": {
+      "exists": true,
+      "sha256": "185c2930cbc57bb5a4df0370b38c16e9855fbfd9b2afbb242ab34fbe446f204f",
+      "size": 20380
+    },
+    "tools/check_l4_evidence.py": {
+      "exists": true,
+      "sha256": "4966faf09ec5d89630a4c37cb1c7705fd68e1e2ff5a3e8a86c25cc146d9c7c2f",
+      "size": 3775
+    },
+    "adapters/ohos/l4_transport.json": {
+      "exists": true,
+      "sha256": "08884a2664ec3d09f4d615b9b7aa4c041aef74790ee4ef39613b54cdfec084dd",
+      "size": 502
+    }
+  },
+  "required_binaries": [
+    "qemu-aarch64-20240807202916",
+    "qemu-runs",
+    "qemu-session",
+    "qemu-system-aarch64"
+  ],
+  "expected_images": [
+    "args.raw"
+  ],
+  "env_vars": [
+    "QEMU_SYSTEM_AARCH64"
+  ],
+  "guest_commands": [
+    "serial = Join-Path $PSScriptRoot 'send_qemu_serial.ps1'",
+    "serial.ps1'",
+    "serial -Port $Port -Command $Command -CommandDelayMs 1000 -ReadTim",
+    "serial TTY at a root shell.  Subsequent commands",
+    "hichain_pair'; Name = 'hichain_pair' },",
+    "hichain_pair'; Name = 'hichain_pair' },",
+    "fixbind.so'; Name = 'fixbind.so' },",
+    "fixbind.so'; Name = 'fixbind.so' }",
+    "serial -Port $port -Command 'killall -9 softbus_server_main 2>/dev",
+    "fixbind.so softbus_server_main > /tmp/softbus_server.log 2>&1 &' -C",
+    "hichain_pair host > /tmp/l4_hichain_host.log 2>&1 &' 20 | Out-Null",
+    "serial -Port $SerialPort2 -Attempts 1 -Command \"/root/hichain_pair"
+  ],
+  "host_commands": [],
+  "architectures_referenced": [
+    "qemu-aarch64-20240807202916",
+    "qemu-system-aarch64"
+  ]
+}

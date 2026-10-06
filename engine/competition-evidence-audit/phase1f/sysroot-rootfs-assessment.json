@@ -1,0 +1,25 @@
+{
+  "sysroot": "D:/OH-CoBid-Lite/.codex-build/oee-toolchain/sysroots/aarch64-openeuler-linux",
+  "dir_entry_counts": {
+    "bin": null,
+    "sbin": null,
+    "usr/bin": null,
+    "usr/sbin": null,
+    "lib": 3,
+    "lib64": 44,
+    "usr/lib": 2,
+    "etc": 91,
+    "dev": null,
+    "proc": 0,
+    "sys": 0
+  },
+  "libc_loader": [
+    "lib64/ld-linux-aarch64.so.1"
+  ],
+  "shells": [],
+  "init_candidates": [],
+  "os_release": "ID=openeuler\nNAME=\"openEuler Embedded(openEuler Embedded Reference Distro)\"\nVERSION=\"22.03-LTS-SP4 (openEuler22_03-LTS-SP4)\"\nVERSION_ID=22.03-lts-sp4\nPRETTY_NAME=\"openEuler Embedded(openEuler Embedded Reference Distro) 22.03-LTS-SP4 (openEuler22_03-LTS-SP4)\"\nDISTRO_CODENAME=\"openEuler22_03-LTS-SP4\"\n",
+  "assessment": "SDK_SYSROOT_ONLY",
+  "why": "缺少足以作为 guest rootfs 的完整 userspace（或缺 init/loader/shell）",
+  "rule": "SYSROOT_FOUND != BOOTABLE_ROOTFS_FOUND；ROOTFS_FOUND != BOOTABLE_GUEST_FOUND"
+}

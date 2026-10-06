@@ -1,0 +1,10 @@
+{
+  "gates": "WP-1..WP-8",
+  "rc": 0,
+  "summary": "12 passed in 0.31s",
+  "real_provider_calls_during_proof": 0,
+  "canonical_builder": "vdc_run.prepare / vdc_run.build_agents（planner_dispatch.py:396 同一 builder）",
+  "runner": "run_real_provider_canary_2_2A.py",
+  "runner_digest": "5811d080474e2023880003fb03c5b03969711fbcf0d7aa5a53beaaf566f1ac00",
+  "traversal": "WP-6 用 canonical agents map + fake chat 穿过 2-2 的 KeyError 位置，产出 DISPATCH_READY / >=2 tasks / analysis→plan dependency / Workboard admission 成功"
+}

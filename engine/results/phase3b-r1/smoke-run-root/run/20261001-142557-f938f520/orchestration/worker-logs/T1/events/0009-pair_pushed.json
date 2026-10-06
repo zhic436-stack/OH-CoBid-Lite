@@ -1,0 +1,30 @@
+{
+  "checksum": "ea44396baba3c33e800c7fc17c679cc165e673f372df5d88c56d7005332770cd",
+  "event_id": "0009-pair_pushed",
+  "kind": "pair_pushed",
+  "parent": null,
+  "payload": {
+    "assistant_raw": "{\"action\": \"run_command\", \"command\": \"python -c pass\"}",
+    "command": "python -c pass",
+    "content_sha256": null,
+    "exit_code": 0,
+    "index": 1,
+    "kind": "run_command",
+    "ok": true,
+    "path": null,
+    "request": {
+      "action": "run_command",
+      "command": "python -c pass"
+    },
+    "request_role": "semantic_evidence_only",
+    "serialization": "serialize_assistant",
+    "serialized_matches": true,
+    "sha256": null,
+    "user_raw": "观察结果：{\"ok\": true, \"kind\": \"run_command\", \"command\": \"python -c pass\", \"exit_code\": 0, \"stdout\": \"\", \"stderr\": \"\"}"
+  },
+  "prev": "0008-observation",
+  "schema_version": 2,
+  "seq": 9,
+  "stream_id": "T1",
+  "ts": 1790835957.7458334
+}

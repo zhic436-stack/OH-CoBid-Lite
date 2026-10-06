@@ -1,0 +1,20 @@
+{
+  "checksum": "bd241a36743fe5fdc02c66f73351d34b8743cbaa6b69b5872359a466babb5ad4",
+  "context_pack": {
+    "id": "legacy-full-history",
+    "version": 1
+  },
+  "created_at": 1790612840.8007605,
+  "latest_seq": 0,
+  "latest_step_id": null,
+  "meta": {
+    "kind": "P1-C worker",
+    "task_id": "T1"
+  },
+  "run_id": "worker-T1",
+  "schema_version": 1,
+  "status": "RUNNING",
+  "step_count": 0,
+  "updated_at": 1790612840.8007605,
+  "workflow_fingerprint": null
+}

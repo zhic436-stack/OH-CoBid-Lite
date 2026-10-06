@@ -1,0 +1,15 @@
+{
+  "checksum": "d5e62f88fe894cd3f9e690e0dbfd508e753702eb460a25e9e39ce8048f917ac2",
+  "event_id": "0002-reviewer_brief",
+  "kind": "reviewer_brief",
+  "parent": null,
+  "payload": {
+    "chars": 1884,
+    "round": 1
+  },
+  "prev": "0001-pre_accept",
+  "schema_version": 1,
+  "seq": 2,
+  "stream_id": "T1",
+  "ts": 1790253919.1217008
+}

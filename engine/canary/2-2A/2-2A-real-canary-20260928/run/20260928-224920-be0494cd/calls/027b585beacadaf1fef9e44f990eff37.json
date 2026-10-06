@@ -1,0 +1,24 @@
+{
+  "agent_id": "glm-4-flash",
+  "checksum": "a8944e3c29109debf3c28d66781a09fa77089c25f10b7c9623fd3f76b1f035b5",
+  "content": "```json\n{\"verdict\":\"REJECTED\",\"reason\":\"方案未验证 mandatory 组件是否被纳入 selected_component_ids，也未验证 requirement_traceability 是否覆盖 R1..R6，违反了硬性约束。\"}\n```",
+  "context_pack": {
+    "id": "legacy-full-history",
+    "version": 1
+  },
+  "created_at": 1790607028.0969114,
+  "family": "zhipu-glm",
+  "key": "027b585beacadaf1fef9e44f990eff37",
+  "memo_scheme": 1,
+  "model": "glm-4-flash",
+  "renderer_id": null,
+  "request_id": "ck-027b585beaca",
+  "run_id": "20260928-224920-be0494cd",
+  "schema_version": 1,
+  "semantics_fingerprint": null,
+  "step_id": "critics_done",
+  "usage": {
+    "completion_tokens": 48,
+    "prompt_tokens": 818
+  }
+}

@@ -20,6 +20,15 @@
 > 口径不变：以上 L3/L4 结论来自 **QEMU + openEuler Embedded 兼容栈**，**不是 OpenHarmony 真机**；
 > 引擎线结论属协商内核，不代表 native OpenHarmony 端到端执行已验证。
 
+## 引擎（协商内核）源码与证据
+
+本仓库同时收录协商内核的**完整实现与运行证据**（engine/）：
+
+- 源码 / 测试 / 文档 / 报告 / 提交材料 / 证据审计：engine/（含 competition-delivery/、competition-evidence-audit/、
+esults/、canary/ 等）
+- headline 运行证据：engine/EVIDENCE-RUNS/r191/ —— pipeline-result.json、rtifacts/project-result.json、project-diff.*、closure-24of24.log（即「全部必需任务 DONE → PROJECT SUCCESS → 闭包 R1–R11 24/24」的原始产物）
+- 纳入/排除与**发布前脱敏**清单：engine/INCLUSION-MANIFEST.md（.env 永不发布；扫描发现的密钥已替换为 REDACTED-CREDENTIAL）
+
 ## 这个项目在处理什么问题
 
 多个 Agent 给出相同答案，不等于答案已经可靠。真实模型实验中，我们遇到过这样的情况：三个 Agent 完成讨论，系统准备锁定结论，但答案仍然是错的；有时错误已经被检出，最终却没有得到修正。

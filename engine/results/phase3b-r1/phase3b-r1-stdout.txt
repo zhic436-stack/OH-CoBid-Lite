@@ -1,0 +1,68 @@
+{
+  "run_id": "2-2A-real-canary-20260928",
+  "terminal": "BLOCKED",
+  "real_calls_total": 9,
+  "real_calls_by_model": {
+    "gpt-5.5": {
+      "count": 2,
+      "provider": "lingyu",
+      "family": "openai-gpt"
+    },
+    "deepseek-chat": {
+      "count": 7,
+      "provider": "deepseek",
+      "family": "deepseek"
+    }
+  },
+  "usage_totals": {
+    "input": 16267,
+    "output": 2057,
+    "cached": "unknown",
+    "note": "来自 provider 返回值原样记录；provider 未返回的字段记 unknown"
+  },
+  "budget": {
+    "formula": "vdc(6) + planner(1) + worker(2x6) + repair(2x2x6) + reviewer(2x2)",
+    "limit": 47,
+    "used_logical": 9,
+    "exceeded": false
+  }
+}
+{
+ "file": "D:\\CoBid-Desk\\results\\phase3b-r1\\task3worker-final-zero-provider-smoke.json",
+ "sha256": "b270bcda4b9bd68ba804dc0be87ea800c42b05e509958543a522aa09df631f86",
+ "predicates": {
+  "stub_transport_installed": false,
+  "real_transport_restored": true,
+  "collector_installed": true,
+  "same_process_execution": true,
+  "canonical_runner_identity_preserved": true,
+  "canonical_runner_started": true,
+  "drift_validation_passed": true,
+  "collector_observed_logical_calls": true,
+  "collector_observed_transport_attempts": true,
+  "no_real_provider_calls": false,
+  "no_real_network_calls": true,
+  "canonical_authorities_not_reimplemented": true,
+  "cleanup_gateway_call_restored": true,
+  "cleanup_urlopen_restored": true,
+  "canonical_terminal_reached": true
+ },
+ "counts": {
+  "contract": "phase3b-collector@2",
+  "transport_mode": "REAL",
+  "logical_calls_started": 9,
+  "logical_calls_completed": 9,
+  "logical_calls_failed": 0,
+  "logical_provider_calls": 9,
+  "transport_attempt_count": 9,
+  "transport_failure_count": 0,
+  "real_provider_calls": 9,
+  "cap": 30
+ },
+ "exit": 0,
+ "vdc_lock_state": "LOCK_RESOLVED",
+ "execution_allowed": true,
+ "stub_attempts": 0,
+ "stub_by_role": {},
+ "all_predicates_pass": false
+}

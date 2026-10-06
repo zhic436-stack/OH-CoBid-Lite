@@ -1,0 +1,1 @@
+{"status": "DISPATCH_READY", "tasks": [{"task_id": "T1", "dependencies": [], "required_capabilities": ["coding"], "affected_resources": ["src/a.py", "src/b.py"]}, {"task_id": "T2", "dependencies": ["T1"], "required_capabilities": ["verify"], "affected_resources": ["src/c.py"]}], "topo_order": ["T1", "T2"]}

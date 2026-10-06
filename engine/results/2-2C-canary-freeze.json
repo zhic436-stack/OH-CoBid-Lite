@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "phase": "2-2C",
+  "parent_phase": "2-2A",
+  "parent_freeze_digest": "918a42534c65e74b39f423b412ae9d1fb6d77b8477c66cc20737e2e8c60d9661",
+  "parent_2_2b_root_cause_ruling_digest": "8e689f2fc090ded62d5c5fdae7ee8196c1dac841e326f4f8d04486ba61dfea2f",
+  "parent_2_2b_classification": "RC-C",
+  "run_id": "2-2C-real-canary-20260928",
+  "timestamp": "2026-09-29 00:24:05",
+  "objective_digest": "ae9f07416ada2fb8b900560252a6b5f3f9174f18426778154a67e994f54298f4",
+  "input_digests": {
+    "objective.txt": "ae9f07416ada2fb8b900560252a6b5f3f9174f18426778154a67e994f54298f4",
+    "requirements.md": "5db85a8b855277d98e1a16ee2328254bd074094bf4581eb14787b34050490387",
+    "component_catalog.json": "1f09b5998d3e587c302864d70f08b6e00ab7a9d8076fff6963d5c8a5979c4b20"
+  },
+  "checker_digest": "2df14de7f383a9c151d5d1c0693ec544656b7b060383aee68ad2122c8fd03ab2",
+  "runner_digest": "5811d080474e2023880003fb03c5b03969711fbcf0d7aa5a53beaaf566f1ac00",
+  "runner_module": "run_real_provider_canary_2_2A.py",
+  "capability_contract_version": "role-scoped-execution-capabilities@1",
+  "capability_contract_digest": "6870887550c8931aaad84a40795357f0b38e4dacbe3c016cc5587ebb7944c4d9",
+  "capability_taxonomy_digest": "110c25390fdf659bd349b3cbf2942ec00ff9ed10f9a88fa1fa55318ca61ff7b3",
+  "worker_capability_domain": [
+    "coding",
+    "critique",
+    "logic",
+    "reasoning",
+    "verify"
+  ],
+  "planner_prompt_digest": "745aca4f415c1e56b324c522c740304f2f4b6848b6c717106767fcb1d7521269",
+  "role_eligibility_digest": "d38a8263c66b2a7d63ad24b294c30e9b3f72f784aaaea7aaf886ec472cd56e97",
+  "registry_digest": "9fdf022375ba00f50ec92395998ec42ec1fef8b57e8285a5cfb5f264c7410257",
+  "team_digest": "112946c2c3667d0e9fab39963993b26fcc21e18deb05c8aacde8953be35710a4",
+  "team_assignment": {
+    "level": 1,
+    "planner": "gpt-5.5",
+    "critics": [
+      "deepseek-chat"
+    ],
+    "verifiers": [
+      "glm-4-flash"
+    ],
+    "worker": "deepseek-chat",
+    "heterogeneity_degraded": false
+  },
+  "term_to_agent": {
+    "planner": "gpt-5.5",
+    "worker": "deepseek-chat",
+    "reviewer": "glm-4-flash"
+  },
+  "role_provider_model_map": {
+    "planner": {
+      "model": "gpt-5.5",
+      "provider": "lingyu",
+      "family": "openai-gpt",
+      "real": true
+    },
+    "worker": {
+      "model": "deepseek-chat",
+      "provider": "deepseek",
+      "family": "deepseek",
+      "real": true
+    },
+    "reviewer": {
+      "model": "glm-4-flash",
+      "provider": "zhipu",
+      "family": "zhipu-glm",
+      "real": true
+    }
+  },
+  "heterogeneity_proof": {
+    "critic_families": [
+      "deepseek"
+    ],
+    "heterogeneity_degraded": false,
+    "reviewer_family": "zhipu-glm",
+    "worker_family": "deepseek"
+  },
+  "workflow_fingerprint": {
+    "legacy": "9efcda64349988ecafc5c17d0d182de835d6982543291e5c33cb36a2bd3ccf3f",
+    "v3": "64bb232ea8e03d971f46d06fa97763d41710b24116e76b25595589fef7f621d5"
+  },
+  "memo_call_key_baseline": {
+    "memo_legacy_key": "c6b5e18f0798e35cecbe60761478ecd5",
+    "sf_v3": "b70142cd3ef61c97715dce70abe0ce83023819aca17b06807e346fd0ae580587",
+    "memo_v3_key": "a27fab7a157e97490e4ba25ff7cb17a1",
+    "unchanged": true
+  },
+  "workspace": "D:/CoBid-Desk/canary/2-2C/2-2C-real-canary-20260928/workspace",
+  "run_root": "D:/CoBid-Desk/canary/2-2C/2-2C-real-canary-20260928",
+  "allowed_writes": [
+    "workspace/analysis.json",
+    "workspace/execution_plan.json"
+  ],
+  "forbidden_paths": [
+    "CoBid-Desk core/tests/.project_memory",
+    "D:\\OH-CoBid-Lite",
+    "canary 目录之外",
+    "用户其他目录"
+  ],
+  "max_active_workers": 1,
+  "repair_bound": 2,
+  "review_rounds": 2,
+  "worker_steps": 6,
+  "retry_policy": {
+    "gateway_transport_retry": "既有 retries=1，不新增",
+    "semantic_rerun": false,
+    "whole_canary_rerun": false
+  },
+  "memo_policy": "沿用 memo；新 objective/fixture namespace ⇒ 关键角色应自然产生新 key",
+  "context_policy": "context_policy.json（state_segment.enabled=false）",
+  "call_budget": {
+    "phase": "2-2C",
+    "vdc_logical_max": 12,
+    "vdc_source": "max(team.max_calls_estimate=5, 2-2A 实测 VDC=12)：既有 VDC 协议含bounded repair，估计值为下界且已被实测超过",
+    "planner_decomposer_max": 1,
+    "task_count_bound": 2,
+    "worker_per_task_max": 6,
+    "worker_max": 12,
+    "review_per_task_max": 2,
+    "reviewer_max": 4,
+    "repair_max_rounds": 2,
+    "bounded_repair_max": 24,
+    "logical_max": 53,
+    "theoretical_logical_max": 53,
+    "expected_happy_path_logical_calls": "unknown（worker 实际步数与 VDC 是否触发返修不可预知）；下界 = vdc(≥6) + planner(1) + reviewer(2×1) + worker(2×≥1) = 11",
+    "transport_retry_semantics": "既有 gateway.call(retries=1)：同一 logical call 至多 2 次physical request；逐 call 实际重试数不可观测",
+    "physical_request_envelope": "unknown（≤2× logical = 106）",
+    "unknown_fields": [
+      "physical_requests_per_call",
+      "transport_retry_count",
+      "cached_tokens",
+      "memo_hit"
+    ],
+    "safety_margin": 0,
+    "budget_limit": 53,
+    "budget_formula": "vdc(12) + planner(1) + worker(2x6) + repair(2x2x6) + reviewer(2x2)",
+    "historical_calls_not_counted": {
+      "2-2": 6,
+      "2-2A": 13
+    }
+  },
+  "terminal_rules": [
+    "derive_run_status() 纯函数",
+    "DISPUTED/INVALID/BLOCKED/SUCCESS/RECOVERY_REQUIRED"
+  ],
+  "expected_deliverables": [
+    "workspace/analysis.json",
+    "workspace/execution_plan.json"
+  ],
+  "evidence_labels": [
+    "REAL_PROVIDER_VDC_CONTROL_GATE_OBSERVED",
+    "REAL_PROVIDER_PLANNER_PATH_OBSERVED",
+    "REAL_PROVIDER_DISPATCH_CONTROL_PATH_OBSERVED",
+    "REAL_PROVIDER_WORKER_EXECUTION_PATH_OBSERVED",
+    "REAL_PROVIDER_REVIEW_GATE_OBSERVED",
+    "REAL_PROVIDER_AUTONOMOUS_CONTROL_PATH_OBSERVED"
+  ],
+  "stop_rules": [
+    "CAPABILITY_CONTRACT_REGRESSION",
+    "CAPABILITY_FREEZE_DRIFT",
+    "CANARY_FREEZE_DRIFT",
+    "ZERO_CALL_PREFLIGHT_LEAK",
+    "FULL_REGRESSION_FAILED",
+    "EVIDENCE_INTEGRITY_VIOLATION",
+    "REAL_TEAM_NOT_CONFIGURED",
+    "HETEROGENEITY_GATE_FAILED",
+    "SECRET_EXPOSURE_BLOCKER",
+    "REAL_WORKER_SANDBOX_NOT_PROVEN",
+    "CANARY_MEMO_REPLAYED_CRITICAL_ROLE",
+    "CALL_BUDGET_EXCEEDED",
+    "UNAUTHORIZED_SIDE_EFFECT",
+    "OH_REPO_WRITE_VIOLATION",
+    "RECOVERY_REQUIRED",
+    "WORKFLOW_FINGERPRINT_DRIFT_DURING_RUN",
+    "REAL_PROVIDER_TRANSPORT_FAILURE"
+  ],
+  "pre_registered_differences_from_2_2A": [
+    "capability contract 由 role-blind 全局并集改为 role-scoped worker_capability_domain（role-scoped-execution-capabilities@1）",
+    "Planner prompt 增加 minimal sufficient set 规则与结构化 infeasibility 出口",
+    "新增 parse_infeasibility + DISPATCH_INVALID/PLANNER_CAPABILITY_INFEASIBLE 早退",
+    "新增 role domain / infeasibility / compatibility 等 2-2C artifact 与 CC 测试"
+  ],
+  "frozen_core_hashes": {
+    "run_store.py": "0e3d35cab2f9315efbd5b7dec99ca76cea6bd2e61e2ac60c51f65cdce2019b2b",
+    "workboard.py": "6b8692b9dad0580b668dabb438d61efbaddd0022ce8b893193e22a05c625826e",
+    "resource_locks.py": "76353c288ad5ebc88df5656ec530452bcb53538ba336eff6d5c2a5bfb1bb083e",
+    "worker_runtime.py": "8594ed7f8f2f6a06ca6ca789837f329c3bf9ec2e21c768e7c975523da4961589",
+    "review_gate.py": "a76a98da87edb6eee28785ac7a2d45376e351b747418fd1f9cbaba855221737c",
+    "planner_dispatch.py": "31085315c5f030aea542297ff620e69c8fdfde647e61ffca2839a20eddf8156f",
+    "vdc_lite.py": "a5fd66a53c8c83ad5ec11a6862ba58347bbab47c135223a4d553eee755af1e43",
+    "vdc_resumable.py": "15a31c7e9f439d063520cbec08ccdc9a29acff1cc1d956b45ac70a19a5e72120",
+    "vdc_run.py": "1b4bfcee94f43bed5fe67f77bb8d937ff9322c9da4582e5f98f2c439935470ae",
+    "orchestrator.py": "588e5e63b15b591fecc03a8b1f2e4b9427c9945381cbf2d2bcd9b6c4fd97285b",
+    "gateway.py": "07c9065faa039122dd3a7a6fcf374c2b990a05fe3bf2e06421802957c62c105e",
+    "registry.py": "0b1aeaee97a9e7462131b2a305a8cf80be91403b840bd28c176efb624fffd9ab",
+    "team_builder.py": "e5998a5615a6b530c2811c157c9ad61996893c8aa0ae0e0565d2ec898a998f43",
+    "context_manager.py": "410b8ce79b4d63801bfd71a989642c1d21468730b0d168ae47e371cf7b4d9cb2",
+    "epoch_state.py": "99a1810c2e7fbf95863546fe617e95980fd55f3b3e41b001c52f858d8f03ab3c"
+  },
+  "oh_repo_head_baseline": "121f9506fb31b418028dee655e293e118d56c171",
+  "real_provider_calls_during_freeze": 0,
+  "freeze_digest": "1dada1fde80112a075f70c0f2b52af7e2b93c468bf90a8b6408fee05cb1a94b6"
+}

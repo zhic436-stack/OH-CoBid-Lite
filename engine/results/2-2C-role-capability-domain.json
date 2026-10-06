@@ -1,0 +1,64 @@
+{
+  "phase": "2-2C",
+  "contract_version": "role-scoped-execution-capabilities@1",
+  "derivation": "union(capabilities of all registry agents whose role_eligibility[role] is true)",
+  "filtered_by_available": false,
+  "why_not_filter_by_available": "availability 是运行时状态，不得改变 capability taxonomy 语义",
+  "role_domains": {
+    "planner": [
+      "architecture",
+      "coding",
+      "critique",
+      "logic",
+      "planning",
+      "reasoning",
+      "verify"
+    ],
+    "critic": [
+      "architecture",
+      "cheap",
+      "coding",
+      "critique",
+      "logic",
+      "planning",
+      "reasoning",
+      "verify",
+      "zh_writing"
+    ],
+    "verifier": [
+      "architecture",
+      "cheap",
+      "coding",
+      "critique",
+      "logic",
+      "planning",
+      "reasoning",
+      "verify",
+      "zh_writing"
+    ],
+    "worker": [
+      "coding",
+      "critique",
+      "logic",
+      "reasoning",
+      "verify"
+    ]
+  },
+  "worker_capability_domain": [
+    "coding",
+    "critique",
+    "logic",
+    "reasoning",
+    "verify"
+  ],
+  "workers_declared": [
+    "deepseek-chat"
+  ],
+  "planning_in_worker_domain": false,
+  "planning_holders_all_roles": [
+    "gpt-5.5",
+    "gpt-5.6"
+  ],
+  "planning_holders_worker_role": [],
+  "not_derived_from_single_current_worker": true
+}

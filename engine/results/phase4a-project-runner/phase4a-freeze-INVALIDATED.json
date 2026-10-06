@@ -1,0 +1,8 @@
+{
+  "marker": "INVALIDATED_FREEZE_MANIFEST",
+  "reason": "FULL_REGRESSION_RED",
+  "invalidated_digest": "db4dd6c95a77eae51c456f499884e9ea337cb49f4cbd4ae06e76fc57d93d4675",
+  "invalidated_at": "2026-10-01 18:20:57",
+  "regression_at_invalidation": "9 failed, 505 passed in 54.19s",
+  "note": "在红 regression 上生成的 freeze 无效；全绿后重新生成"
+}

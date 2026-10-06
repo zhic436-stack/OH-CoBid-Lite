@@ -1,0 +1,16 @@
+{
+  "checksum": "7905f23071ab809b8ce16d2b1582f7e34aa52cbbd1414d66f60414fe755eea9d",
+  "event_id": "0010-denied",
+  "kind": "denied",
+  "parent": "0009-model_call",
+  "payload": {
+    "action": "run_command",
+    "command": "ls -la",
+    "reason": "命令不在允许前缀内"
+  },
+  "prev": "0009-model_call",
+  "schema_version": 2,
+  "seq": 10,
+  "stream_id": "T1",
+  "ts": 1790612844.3039644
+}

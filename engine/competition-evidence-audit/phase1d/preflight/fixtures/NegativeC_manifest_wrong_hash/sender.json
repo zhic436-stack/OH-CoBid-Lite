@@ -1,0 +1,1 @@
+{"destination_node_id": "node-B", "environment_id": "ENV-FIX", "message_id": "MSG-FIX-1", "payload_sha256": "20e369b3c96ed4cba8e3ce309dbafa13a1ccb2898481fe1b3ab3329fbf0079c9", "run_id": "RUN-FIX-1", "send_attempt": 1, "send_result": "SENT", "sender_timestamp": 1000.0, "source_node_id": "node-A", "task_id": "TASK-FIX-1", "transport": "dsoftbus"}

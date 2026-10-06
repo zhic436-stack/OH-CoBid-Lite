@@ -1,0 +1,21 @@
+{
+  "stage": "ZERO_PROVIDER_FULL_WIRING_SMOKE",
+  "real_provider_calls": 0,
+  "canonical_components": {
+    "orchestrator": true,
+    "planner_chat_fn_real": true,
+    "planner_id": "gpt-5.5",
+    "worker_model": "deepseek-chat",
+    "reviewer_model": null,
+    "worker_runner_is_default": true,
+    "review_runner_is_default": true,
+    "workspace": true
+  },
+  "collector_attached": true,
+  "counters_separated": true,
+  "task_context_binding": true,
+  "task_context_cleared": true,
+  "terminal_authority_canonical": true,
+  "call_cap_attached": true,
+  "pass": false
+}

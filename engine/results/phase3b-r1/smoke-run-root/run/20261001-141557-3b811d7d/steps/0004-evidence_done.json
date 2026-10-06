@@ -1,0 +1,69 @@
+{
+  "checksum": "943c99b8b977b96c71614ddb95732c8b44de3188240325514beabe25a91df782",
+  "context_pack": {
+    "id": "legacy-full-history",
+    "version": 1
+  },
+  "created_at": 1790835357.4373465,
+  "extra": {
+    "calls": 2,
+    "replayed": 0
+  },
+  "parent_step_id": null,
+  "run_id": "20261001-141557-3b811d7d",
+  "schema_version": 1,
+  "seq": 4,
+  "state_after": {
+    "execution_allowed": null,
+    "ledger": [],
+    "lock": null,
+    "objection_states": {},
+    "objections_total": 0,
+    "phase": "bootstrap",
+    "plan_sha256": "f470dcde2b631aefafb60653e502c74ef376fba425fb57ccefa86a51e090babc",
+    "scheme_chars": 56,
+    "team": {
+      "critic_families": [
+        "deepseek"
+      ],
+      "critics": [
+        "deepseek-chat"
+      ],
+      "heterogeneity_degraded": false,
+      "level": 1,
+      "planner": "gpt-5.5",
+      "verifiers": [
+        "glm-4-flash"
+      ]
+    },
+    "verification_grade": null
+  },
+  "state_before": {
+    "execution_allowed": null,
+    "ledger": [],
+    "lock": null,
+    "objection_states": {},
+    "objections_total": 0,
+    "phase": "bootstrap",
+    "plan_sha256": "f470dcde2b631aefafb60653e502c74ef376fba425fb57ccefa86a51e090babc",
+    "scheme_chars": 56,
+    "team": {
+      "critic_families": [
+        "deepseek"
+      ],
+      "critics": [
+        "deepseek-chat"
+      ],
+      "heterogeneity_degraded": false,
+      "level": 1,
+      "planner": "gpt-5.5",
+      "verifiers": [
+        "glm-4-flash"
+      ]
+    },
+    "verification_grade": null
+  },
+  "status": "OK",
+  "step_id": "evidence_done",
+  "workflow_fingerprint": "9efcda64349988ecafc5c17d0d182de835d6982543291e5c33cb36a2bd3ccf3f"
+}

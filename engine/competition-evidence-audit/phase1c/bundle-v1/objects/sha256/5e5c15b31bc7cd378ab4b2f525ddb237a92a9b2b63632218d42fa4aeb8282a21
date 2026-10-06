@@ -1,0 +1,388 @@
+Evidence directory: D:\OH-CoBid-Lite\adapters\ohos\evidence\qemu-runs\20260921-121032-bridge
+  bridge artifact is current (built 09/16/2026 20:03:30, 15056 bytes)
+[1/7] stopping any previous QEMU pair
+[2/7] waiting for free bridge ports
+  port 19627 free
+  port 19628 free
+[3/7] starting host-side listener
+  HOST_LISTEN port=19627 HOST_LISTEN port=19628
+[4/7] starting QEMU pair (chardev in client mode)
+Starting QEMU node 1 (socket listen :12345, serial :12346)
+Starting QEMU node 2 (socket connect 127.0.0.1:12345, serial :12347)
+
+Both QEMU nodes are running. Session: D:\OH-CoBid-Lite\adapters\ohos\evidence\qemu-runs\session.json
+
+Node 1 serial: 127.0.0.1:12346
+Node 2 serial: 127.0.0.1:12347
+
+Configure each node with:
+  node 1: ip addr add 192.168.10.2/24 dev eth0; ip link set eth0 up; echo 2 > /etc/SN
+  node 2: ip addr add 192.168.10.3/24 dev eth0; ip link set eth0 up; echo 3 > /etc/SN
+
+Then start the matching DSoftBus service in both consoles:
+  DSoftBus 3.2: /system/bin/start_services.sh softbus
+  DSoftBus 3.1: softbus_server_main > log.file &
+Expected: each node prints the peer networkId / deviceName / deviceTypeId.
+Use -Stop to terminate only the two PIDs recorded in session.json.
+[5/7] provisioning nodes
+LOGIN_OK=True
+ROOT_OK=True
+IP_OK=True
+SN_OK=True
+SOFTBUS_STARTED=True
+LOGIN_OK=True
+ROOT_OK=True
+IP_OK=True
+SN_OK=True
+SOFTBUS_STARTED=True
+  deploying softbus_bridge
+Microsoft.PowerShell.Commands.Internal.Format.FormatStartData
+Microsoft.PowerShell.Commands.Internal.Format.GroupStartData
+Microsoft.PowerShell.Commands.Internal.Format.FormatEntryData
+Microsoft.PowerShell.Commands.Internal.Format.GroupEndData
+Microsoft.PowerShell.Commands.Internal.Format.FormatEndData
+Microsoft.PowerShell.Commands.Internal.Format.FormatStartData
+Microsoft.PowerShell.Commands.Internal.Format.GroupStartData
+Microsoft.PowerShell.Commands.Internal.Format.FormatEntryData
+Microsoft.PowerShell.Commands.Internal.Format.GroupEndData
+Microsoft.PowerShell.Commands.Internal.Format.FormatEndData
+  deploying hichain_pair
+Microsoft.PowerShell.Commands.Internal.Format.FormatStartData
+Microsoft.PowerShell.Commands.Internal.Format.GroupStartData
+Microsoft.PowerShell.Commands.Internal.Format.FormatEntryData
+Microsoft.PowerShell.Commands.Internal.Format.GroupEndData
+Microsoft.PowerShell.Commands.Internal.Format.FormatEndData
+Microsoft.PowerShell.Commands.Internal.Format.FormatStartData
+Microsoft.PowerShell.Commands.Internal.Format.GroupStartData
+Microsoft.PowerShell.Commands.Internal.Format.FormatEntryData
+Microsoft.PowerShell.Commands.Internal.Format.GroupEndData
+Microsoft.PowerShell.Commands.Internal.Format.FormatEndData
+  deploying fixbind.so
+Microsoft.PowerShell.Commands.Internal.Format.FormatStartData
+Microsoft.PowerShell.Commands.Internal.Format.GroupStartData
+Microsoft.PowerShell.Commands.Internal.Format.FormatEntryData
+Microsoft.PowerShell.Commands.Internal.Format.GroupEndData
+Microsoft.PowerShell.Commands.Internal.Format.FormatEndData
+Microsoft.PowerShell.Commands.Internal.Format.FormatStartData
+Microsoft.PowerShell.Commands.Internal.Format.GroupStartData
+Microsoft.PowerShell.Commands.Internal.Format.FormatEntryData
+Microsoft.PowerShell.Commands.Internal.Format.GroupEndData
+Microsoft.PowerShell.Commands.Internal.Format.FormatEndData
+  restarting DSoftBus under the fixbind shim
+  establishing device trust (hichain P2P group)
+  node1 auth session port: 33561
+  node2 auth session port: 37441
+  groupId: CE12E0CBD05A5DB37EEB3BD126888D6FF95829AF745C7A640779F8B2AD4DD70F
+  device trust verified (PAIR_JOIN_RESULT result=0)
+[6/7] starting bridge on the guest 16550
+  [node 12347] peer=192.168.10.2 authPort=33561
+  [node 12347] killall -9 softbus_bridge 2>/dev/null; sleep 1; rm -f /tmp/br.loog; (/root/softbus_bridge /dev/ttyS0 240 192.168.10.2 33561 > /tmp/br.log 2>&1 &)); sleep 3; cat /tmp/br.log
+  [node 12347] printf 'OHCOBID_%s\n' CMD_DONE
+  [node 12347] PEER ip=192.168.10.2 port=33561
+  [node 12347] BRIDGE_BUILD_ID=cb285c3 listener=static buffer=static probes=CALLBACK_ENTER,CALLBACK_BODY
+  [node 12347] [TRAN]CreateSessionServer: pkgName=ohcobid_bridge, sessionName=ohcobid_session
+  [node 12347] [LNN]NodeStateCbCount is 10
+  [node 12347] [LNN]BusCenterClientInit init OK!
+  [node 12347] [DISC]Init success as client side
+  [node 12347] [TRAN]init tcp direct channel success.
+  [node 12347] [CONN]proxy auth byteSize[39992], messageSize[4096]
+  [node 12347] [TRAN]trans udp channel manager init success.
+  [node 12347] [TRAN]init trans client success
+  [node 12347] [TRAN]ReCreateSessionServerToServer
+  [node 12347] [TRAN]ReCreateSessionServerToServer ok
+  [node 12347] [COMM]softbus server register service success!
+  [node 12347] [COMM]softbus sdk frame init success.
+  [node 12347] [TRAN]session name [ohcobid_session], pkg name [ohcobid_bridge]
+  [node 12347] [TRAN]CreateSessionServer ok: ret=0
+  [node 12347] SESSION_SERVER result=0
+  [node 12347] [COMM]exist same pkg name
+  [node 12347] [COMM]Add CheckPkgNameInfo failed.
+  [node 12347] [COMM]SoftBusClientStub::OnReceived, code = 265
+  [node 12347] [DISC]Sdk OnPublishSuccess, publishId = 123
+  [node 12347] PUBLISH_OK id=123
+  [node 12347] [DISC]PublishService send request ret = 0!
+  [node 12347] PUBLISH_REQUEST result=0
+  [node 12347] [COMM]exist same pkg name
+  [node 12347] [COMM]Add CheckPkgNameInfo failed.
+  [node 12347] [COMM]SoftBusClientStub::OnReceived, code = 262
+  [node 12347] [DISC]Sdk OnDiscoverySuccess, subscribeId = 123
+  [node 12347] DISCOVERY_OK id=123
+  [node 12347] DISCOVERY_REQUEST result=0
+  [node 12347] BRIDGE_RAW_MODE path=/dev/ttyS0 tcsetattr=0 errno=2
+  [node 12347] BRIDGE_TERMIOS icanon=0 echo=0 isig=0 vmin=1 vtime=0
+  [node 12347] BRIDGE_CHANNEL path=/dev/ttyS0 seconds=240
+  [node 12347] [32mqemu-aarch64 ~[m # [Kprintf 'OHCOBID_%s\n' CMD_DONE
+  [node 12347] OHCOBID_CMD_DONE
+  letting the peer bus settle before the active side joins
+  [node 12346] peer=192.168.10.3 authPort=37441
+  [node 12346] killall -9 softbus_bridge 2>/dev/null; sleep 1; rm -f /tmp/br.loog; (/root/softbus_bridge /dev/ttyS0 240 192.168.10.3 37441 > /tmp/br.log 2>&1 &)); sleep 3; cat /tmp/br.log
+  [node 12346] printf 'OHCOBID_%s\n' CMD_DONE
+  [node 12346] PEER ip=192.168.10.3 port=37441
+  [node 12346] BRIDGE_BUILD_ID=cb285c3 listener=static buffer=static probes=CALLBACK_ENTER,CALLBACK_BODY
+  [node 12346] [TRAN]CreateSessionServer: pkgName=ohcobid_bridge, sessionName=ohcobid_session
+  [node 12346] [LNN]NodeStateCbCount is 10
+  [node 12346] [LNN]BusCenterClientInit init OK!
+  [node 12346] [DISC]Init success as client side
+  [node 12346] [TRAN]init tcp direct channel success.
+  [node 12346] [CONN]proxy auth byteSize[39992], messageSize[4096]
+  [node 12346] [TRAN]trans udp channel manager init success.
+  [node 12346] [TRAN]init trans client success
+  [node 12346] [TRAN]ReCreateSessionServerToServer
+  [node 12346] [TRAN]ReCreateSessionServerToServer ok
+  [node 12346] [COMM]softbus server register service success!
+  [node 12346] [COMM]softbus sdk frame init success.
+  [node 12346] [TRAN]session name [ohcobid_session], pkg name [ohcobid_bridge]
+  [node 12346] [TRAN]CreateSessionServer ok: ret=0
+  [node 12346] SESSION_SERVER result=0
+  [node 12346] [COMM]exist same pkg name
+  [node 12346] [COMM]Add CheckPkgNameInfo failed.
+  [node 12346] [COMM]SoftBusClientStub::OnReceived, code = 265
+  [node 12346] [DISC]Sdk OnPublishSuccess, publishId = 123
+  [node 12346] PUBLISH_OK id=123
+  [node 12346] [DISC]PublishService send request ret = 0!
+  [node 12346] PUBLISH_REQUEST result=0
+  [node 12346] [COMM]exist same pkg name
+  [node 12346] [COMM]Add CheckPkgNameInfo failed.
+  [node 12346] [COMM]SoftBusClientStub::OnReceived, code = 262
+  [node 12346] [DISC]Sdk OnDiscoverySuccess, subscribeId = 123
+  [node 12346] DISCOVERY_OK id=123
+  [node 12346] DISCOVERY_REQUEST result=0
+  [node 12346] BRIDGE_RAW_MODE path=/dev/ttyS0 tcsetattr=0 errno=2
+  [node 12346] BRIDGE_TERMIOS icanon=0 echo=0 isig=0 vmin=1 vtime=0
+  [node 12346] BRIDGE_CHANNEL path=/dev/ttyS0 seconds=240
+  [node 12346] [COMM]SoftBusClientStub::OnReceived, code = 264
+  [node 12346] [DISC]Sdk OnDeviceFound, capabilityBitmap = 192
+  [node 12346] DEVICE_FOUND networkId=4E07408562BEDB8B60CE05C1DECFE3AD16B72230967DE01F640B7E4729B49FC deviceName=openEuler deviceTypeId=175 ip=192.168.10.3 port=37441
+  [node 12346] [32mqemu-aarch64 ~[m # [Kprintf 'OHCOBID_%s\n' CMD_DONE
+  [node 12346] OHCOBID_CMD_DONE
+  channel open on at least one node - host frames released
+[7/7] waiting for the host side
+
+--- guest bridge logs ---
+  [node 12346] cat /tmp/br.log
+  [node 12346] PEER ip=192.168.10.3 port=37441
+  [node 12346] BRIDGE_BUILD_ID=cb285c3 listener=static buffer=static probes=CALLBACK_ENTER,CALLBACK_BODY
+  [node 12346] [TRAN]CreateSessionServer: pkgName=ohcobid_bridge, sessionName=ohcobid_session
+  [node 12346] [LNN]NodeStateCbCount is 10
+  [node 12346] [LNN]BusCenterClientInit init OK!
+  [node 12346] [DISC]Init success as client side
+  [node 12346] [TRAN]init tcp direct channel success.
+  [node 12346] [CONN]proxy auth byteSize[39992], messageSize[4096]
+  [node 12346] [TRAN]trans udp channel manager init success.
+  [node 12346] [TRAN]init trans client success
+  [node 12346] [TRAN]ReCreateSessionServerToServer
+  [node 12346] [TRAN]ReCreateSessionServerToServer ok
+  [node 12346] [COMM]softbus server register service success!
+  [node 12346] [COMM]softbus sdk frame init success.
+  [node 12346] [TRAN]session name [ohcobid_session], pkg name [ohcobid_bridge]
+  [node 12346] [TRAN]CreateSessionServer ok: ret=0
+  [node 12346] SESSION_SERVER result=0
+  [node 12346] [COMM]exist same pkg name
+  [node 12346] [COMM]Add CheckPkgNameInfo failed.
+  [node 12346] [COMM]SoftBusClientStub::OnReceived, code = 265
+  [node 12346] [DISC]Sdk OnPublishSuccess, publishId = 123
+  [node 12346] PUBLISH_OK id=123
+  [node 12346] [DISC]PublishService send request ret = 0!
+  [node 12346] PUBLISH_REQUEST result=0
+  [node 12346] [COMM]exist same pkg name
+  [node 12346] [COMM]Add CheckPkgNameInfo failed.
+  [node 12346] [COMM]SoftBusClientStub::OnReceived, code = 262
+  [node 12346] [DISC]Sdk OnDiscoverySuccess, subscribeId = 123
+  [node 12346] DISCOVERY_OK id=123
+  [node 12346] DISCOVERY_REQUEST result=0
+  [node 12346] BRIDGE_RAW_MODE path=/dev/ttyS0 tcsetattr=0 errno=2
+  [node 12346] BRIDGE_TERMIOS icanon=0 echo=0 isig=0 vmin=1 vtime=0
+  [node 12346] BRIDGE_CHANNEL path=/dev/ttyS0 seconds=240
+  [node 12346] [COMM]SoftBusClientStub::OnReceived, code = 264
+  [node 12346] [DISC]Sdk OnDeviceFound, capabilityBitmap = 192
+  [node 12346] DEVICE_FOUND networkId=4E07408562BEDB8B60CE05C1DECFE3AD16B72230967DE01F640B7E4729B49FC deviceName=openEuler deviceTypeId=175 ip=192.168.10.3 port=37441
+  [node 12346] [COMM]exist same pkg name
+  [node 12346] [COMM]Add CheckPkgNameInfo failed.
+  [node 12346] [COMM]SoftBusClientStub::OnReceived, code = 267
+  [node 12346] JOIN_DONE networkId=de3947a50db37607b35fe96f0dd112b676c4ad0a34cf5932402bb2cd885087ee result=0
+  [node 12346] BRIDGE_JOIN_REQUEST ip=192.168.10.3 result=0
+  [node 12346] [TRAN]OpenSession: mySessionName=ohcobid_session, peerSessionName=ohcobid_session
+  [node 12346] [TRAN]OpenSession ok: sessionId=1, channelId=0, channelType = 0
+  [node 12346] BRIDGE_OPEN_SESSION id=1 peer=de3947a50db37607b35fe96f0dd112b676c4ad0a34cf5932402bb2cd885087ee
+  [node 12346] [COMM]SoftBusClientStub::OnReceived, code = 256
+  [node 12346] [CONN]create pthread now.
+  [node 12346] [CONN]StartBaseClient SUCCESS
+  [node 12346] [TRAN]create sdk listener success.
+  [node 12346] [CONN]AddTrigger fd:5 success, current fdcount:1, module:4, triggerType:0
+  [node 12346] [TRAN]TransOnSessionOpened: sessionName=ohcobid_session, flag=2, isServer=0, type=1
+  [node 12346] SESSION_OPENED id=1 result=0 outbound=1
+  [node 12346] [TRAN]TransOnSessionOpened ok
+  [node 12346] [CONN]ThreadPoolWorker Start
+  [node 12346] [COMM]SoftBusClientStub::OnReceived, code = 256
+  [node 12346] [CONN]AddTrigger fd:7 success, current fdcount:2, module:4, triggerType:0
+  [node 12346] [TRAN]TransOnSessionOpened: sessionName=ohcobid_session, flag=2, isServer=1, type=1
+  [node 12346] [TRAN]AcceptSessionAsServer
+  [node 12346] [TRAN]AcceptSessionAsServer ok
+  [node 12346] SESSION_OPENED id=2 result=0 outbound=1
+  [node 12346] [TRAN]TransOnSessionOpened ok
+  [node 12346] CALLBACK_ENTER id=2 len=112
+  [node 12346] CALLBACK_BODY result=ok frame_bytes=152 raw_len=112 normalized_len=112 trim_nul=0
+  [node 12346] TTY_FORWARD_ATTEMPT fd=4 bytes=152 result=0 errno=0
+  [node 12346] [TRAN]head not enough, recv biz head next time.
+  [node 12346] BRIDGE_SESSION_NOT_CONFIRMED outbound=1 last=2
+  [node 12346] [TRAN]SendBytes: sessionId=1
+  [node 12346] BRIDGE_SEND message_id=cross-19627-1789963953 payload_len=112 result=0 session=1
+  [node 12346] [32mqemu-aarch64 ~[m # [Kprintf 'OHCOBID_%s\n' CMD_DONE
+  [node 12346] OHCOBID_CMD_DONE
+  [node 12347] cat /tmp/br.log
+  [node 12347] PEER ip=192.168.10.2 port=33561
+  [node 12347] BRIDGE_BUILD_ID=cb285c3 listener=static buffer=static probes=CALLBACK_ENTER,CALLBACK_BODY
+  [node 12347] [TRAN]CreateSessionServer: pkgName=ohcobid_bridge, sessionName=ohcobid_session
+  [node 12347] [LNN]NodeStateCbCount is 10
+  [node 12347] [LNN]BusCenterClientInit init OK!
+  [node 12347] [DISC]Init success as client side
+  [node 12347] [TRAN]init tcp direct channel success.
+  [node 12347] [CONN]proxy auth byteSize[39992], messageSize[4096]
+  [node 12347] [TRAN]trans udp channel manager init success.
+  [node 12347] [TRAN]init trans client success
+  [node 12347] [TRAN]ReCreateSessionServerToServer
+  [node 12347] [TRAN]ReCreateSessionServerToServer ok
+  [node 12347] [COMM]softbus server register service success!
+  [node 12347] [COMM]softbus sdk frame init success.
+  [node 12347] [TRAN]session name [ohcobid_session], pkg name [ohcobid_bridge]
+  [node 12347] [TRAN]CreateSessionServer ok: ret=0
+  [node 12347] SESSION_SERVER result=0
+  [node 12347] [COMM]exist same pkg name
+  [node 12347] [COMM]Add CheckPkgNameInfo failed.
+  [node 12347] [COMM]SoftBusClientStub::OnReceived, code = 265
+  [node 12347] [DISC]Sdk OnPublishSuccess, publishId = 123
+  [node 12347] PUBLISH_OK id=123
+  [node 12347] [DISC]PublishService send request ret = 0!
+  [node 12347] PUBLISH_REQUEST result=0
+  [node 12347] [COMM]exist same pkg name
+  [node 12347] [COMM]Add CheckPkgNameInfo failed.
+  [node 12347] [COMM]SoftBusClientStub::OnReceived, code = 262
+  [node 12347] [DISC]Sdk OnDiscoverySuccess, subscribeId = 123
+  [node 12347] DISCOVERY_OK id=123
+  [node 12347] DISCOVERY_REQUEST result=0
+  [node 12347] BRIDGE_RAW_MODE path=/dev/ttyS0 tcsetattr=0 errno=2
+  [node 12347] BRIDGE_TERMIOS icanon=0 echo=0 isig=0 vmin=1 vtime=0
+  [node 12347] BRIDGE_CHANNEL path=/dev/ttyS0 seconds=240
+  [node 12347] [COMM]SoftBusClientStub::OnReceived, code = 264
+  [node 12347] [DISC]Sdk OnDeviceFound, capabilityBitmap = 192
+  [node 12347] DEVICE_FOUND networkId=D4735E3A265E16EEE03F59718B9B5D03019C07D8B6C51F90DA3A666EEC13AB3 deviceName=openEuler deviceTypeId=175 ip=192.168.10.2 port=33561
+  [node 12347] [COMM]SoftBusClientStub::OnReceived, code = 256
+  [node 12347] [CONN]create pthread now.
+  [node 12347] [CONN]StartBaseClient SUCCESS
+  [node 12347] [TRAN]create sdk listener success.
+  [node 12347] [CONN]AddTrigger fd:5 success, current fdcount:1, module:4, triggerType:0
+  [node 12347] [TRAN]TransOnSessionOpened: sessionName=ohcobid_session, flag=2, isServer=1, type=1
+  [node 12347] [TRAN]AcceptSessionAsServer
+  [node 12347] [TRAN]AcceptSessionAsServer ok
+  [node 12347] SESSION_OPENED id=1 result=0 outbound=-1
+  [node 12347] [TRAN]TransOnSessionOpened ok
+  [node 12347] [CONN]ThreadPoolWorker Start
+  [node 12347] [COMM]exist same pkg name
+  [node 12347] [COMM]Add CheckPkgNameInfo failed.
+  [node 12347] BRIDGE_JOIN_REQUEST ip=192.168.10.2 result=0
+  [node 12347] [COMM]SoftBusClientStub::OnReceived, code = 267
+  [node 12347] JOIN_DONE networkId=a189f7b6034572247639350d64ddc28bafa79ad579eb8bcb7722412fa65bcf47 result=0
+  [node 12347] [TRAN]OpenSession: mySessionName=ohcobid_session, peerSessionName=ohcobid_session
+  [node 12347] [TRAN]OpenSession ok: sessionId=2, channelId=1, channelType = 0
+  [node 12347] BRIDGE_OPEN_SESSION id=2 peer=a189f7b6034572247639350d64ddc28bafa79ad579eb8bcb7722412fa65bcf47
+  [node 12347] [COMM]SoftBusClientStub::OnReceived, code = 256
+  [node 12347] [CONN]AddTrigger fd:7 success, current fdcount:2, module:4, triggerType:0
+  [node 12347] [TRAN]TransOnSessionOpened: sessionName=ohcobid_session, flag=2, isServer=0, type=1
+  [node 12347] SESSION_OPENED id=2 result=0 outbound=2
+  [node 12347] [TRAN]TransOnSessionOpened ok
+  [node 12347] [TRAN]SendBytes: sessionId=2
+  [node 12347] BRIDGE_SEND message_id=cross-19628-1789963953 payload_len=112 result=0 session=2
+  [node 12347] CALLBACK_ENTER id=1 len=112
+  [node 12347] CALLBACK_BODY result=ok frame_bytes=152 raw_len=112 normalized_len=112 trim_nul=0
+  [node 12347] TTY_FORWARD_ATTEMPT fd=4 bytes=152 result=0 errno=0
+  [node 12347] [TRAN]head not enough, recv biz head next time.
+  [node 12347] [32mqemu-aarch64 ~[m # [Kprintf 'OHCOBID_%s\n' CMD_DONE
+  [node 12347] OHCOBID_CMD_DONE
+  build identity: node1(port 12346) BRIDGE_BUILD_ID=cb285c3 | node2(port 12347) BRIDGE_BUILD_ID=cb285c3 HEAD=c7ee091cd0d1aa5e408c0590cfe702632a8e2f0e dirty=30
+[
+    {
+        "port":  19627,
+        "accepted":  true,
+        "go":  true,
+        "attempts":  0,
+        "hello_reply":  null,
+        "discover_reply":  null,
+        "first_reply_kind":  null,
+        "send_message_id":  "cross-19627-1789963953",
+        "send_ack_ok":  true,
+        "recv_frames":  [
+                            {
+                                "kind":  "recv",
+                                "from":  "peer",
+                                "message":  {
+                                                "message_id":  "cross-19628-1789963953",
+                                                "sender":  "agent_A",
+                                                "receiver":  "agent_B",
+                                                "payload":  "CROSS_DEVICE_PAYLOAD"
+                                            }
+                            }
+                        ],
+        "bad_frames":  [
+
+                       ],
+        "raw_tx_len":  0,
+        "raw_variant_lens":  [
+
+                             ],
+        "raw_rx_len":  null,
+        "raw_rx_hex":  "",
+        "raw_rx_ascii":  "",
+        "error":  null,
+        "frames_seen":  [
+                            "recv",
+                            "send_ok"
+                        ]
+    },
+    {
+        "port":  19628,
+        "accepted":  true,
+        "go":  true,
+        "attempts":  0,
+        "hello_reply":  null,
+        "discover_reply":  null,
+        "first_reply_kind":  null,
+        "send_message_id":  "cross-19628-1789963953",
+        "send_ack_ok":  true,
+        "recv_frames":  [
+                            {
+                                "kind":  "recv",
+                                "from":  "peer",
+                                "message":  {
+                                                "message_id":  "cross-19627-1789963953",
+                                                "sender":  "agent_A",
+                                                "receiver":  "agent_B",
+                                                "payload":  "CROSS_DEVICE_PAYLOAD"
+                                            }
+                            }
+                        ],
+        "bad_frames":  [
+
+                       ],
+        "raw_tx_len":  0,
+        "raw_variant_lens":  [
+
+                             ],
+        "raw_rx_len":  null,
+        "raw_rx_hex":  "",
+        "raw_rx_ascii":  "",
+        "error":  null,
+        "frames_seen":  [
+                            "send_ok",
+                            "recv"
+                        ]
+    }
+]
+--- pre-registered criteria ---
+  OPEN_OK(send_ack=2)    PASS
+  CALLBACK_ENTER=2       PASS
+  CALLBACK_BODY=2        PASS
+  TTY_FORWARD=2          PASS
+  recv_frames=2          PASS
+  bad_frames=0           PASS
+counters: send_acked=2 recv_seen=2 bad_frames=0 cb_enter=2 cb_body=2 fwd_ok=2
+VERDICT=BRIDGE_CHANNEL_VERIFIED

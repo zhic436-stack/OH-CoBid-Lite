@@ -1,0 +1,19 @@
+{
+  "checksum": "256a1c9ce2ba2bce70b22e3ff3a3059d3945be54997fa33f45e29b991ee56282",
+  "event_id": "0007-observation",
+  "kind": "observation",
+  "parent": "0006-model_call",
+  "payload": {
+    "action": "list_dir",
+    "result": {
+      "detail": "input",
+      "kind": "NOT_FOUND",
+      "ok": false
+    }
+  },
+  "prev": "0006-model_call",
+  "schema_version": 2,
+  "seq": 7,
+  "stream_id": "T1",
+  "ts": 1790612843.1668665
+}

@@ -1,0 +1,36 @@
+Starting QEMU node 1 (socket listen :12345, serial :12346)
+Starting QEMU node 2 (socket connect 127.0.0.1:12345, serial :12347)
+
+Both QEMU nodes are running. Session: D:\OH-CoBid-Lite\adapters\ohos\evidence\qemu-runs\session.json
+
+Node 1 serial: 127.0.0.1:12346
+Node 2 serial: 127.0.0.1:12347
+
+Configure each node with:
+  node 1: ip addr add 192.168.10.2/24 dev eth0; ip link set eth0 up; echo 2 > /etc/SN
+  node 2: ip addr add 192.168.10.3/24 dev eth0; ip link set eth0 up; echo 3 > /etc/SN
+
+Then start the matching DSoftBus service in both consoles:
+  DSoftBus 3.2: /system/bin/start_services.sh softbus
+  DSoftBus 3.1: softbus_server_main > log.file &
+Expected: each node prints the peer networkId / deviceName / deviceTypeId.
+Use -Stop to terminate only the two PIDs recorded in session.json.
+实验 l4-dsoftbus-mock-20260921-203627：18 次运行
+[PASS] task_count == 3 —— task_count=3
+[PASS] seeds == [0] —— seeds=[0]
+[PASS] runs == 18 —— runs=18
+[PASS] methods 与登记一致 —— methods=G0_single,G1_independent,G2_debate,G3_ohcobid_full,G3_ohcobid_no_cross_check,G3_ohcobid_no_calibration
+[PASS] 结果文件回写 transport —— network.transport=dsoftbus 期望=dsoftbus
+[PASS] 每个方法都有完整 summary 字段 —— 缺字段的方法=无
+[PASS] 消融方向：full >= no_calibration —— full=0.3333333333333333 no_calibration=0.3333333333333333
+criteria_passed=True
+{
+  "ok": false,
+  "result": "results\\l4-dsoftbus-mock-20260921-203627.json",
+  "relay": "D:\\OH-CoBid-Lite\\adapters\\ohos\\evidence\\qemu-runs\\20260921-203628-l4\\l4-relay.json",
+  "config_sha256": "08884a2664ec3d09f4d615b9b7aa4c041aef74790ee4ef39613b54cdfec084dd",
+  "problems": [
+    "relay recorded rejected sends",
+    "relay recorded invalid frames"
+  ]
+}

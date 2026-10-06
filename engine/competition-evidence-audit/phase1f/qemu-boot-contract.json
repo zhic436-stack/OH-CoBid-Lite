@@ -1,0 +1,52 @@
+{
+  "generated_at": "2026-09-29 22:07:59",
+  "harness_sources": {
+    "adapters/ohos/run_qemu_l3.ps1": {
+      "sha256": "ed843501b197c58df2b10475aeb7a4239db50dd7f146bc727ffaf168aac7cbbd",
+      "size": 11641
+    },
+    "adapters/ohos/run_qemu_pair.ps1": {
+      "sha256": "76406acabdd074fa3cf5d74cc881f6032d2e3c835b6932321bb26d9278371653",
+      "size": 11442
+    },
+    "adapters/ohos/run_l4_cross_device.ps1": {
+      "sha256": "6da3fe01f41d4fcf74a8435b54b81f1f97318c7d97969cd17aeeff05d3115292",
+      "size": 11157
+    },
+    "adapters/ohos/run_bridge_channel.ps1": {
+      "sha256": "0ce66416128b7edc1caf89286fe18975589cc274433edd173fc675f6ed0e025a",
+      "size": 27155
+    }
+  },
+  "contract": {
+    "qemu_machine": null,
+    "cpu": null,
+    "memory": null,
+    "kernel": null,
+    "initrd": null,
+    "append_cmdline": null,
+    "drive": null,
+    "image_format": null,
+    "net": "socket",
+    "console": "(16550",
+    "qemu_exe_env": "QEMU_SYSTEM_AARCH64"
+  },
+  "kernel_supplied_externally": false,
+  "initrd_required": false,
+  "unknown_fields": [
+    "qemu_machine",
+    "cpu",
+    "memory",
+    "kernel",
+    "initrd",
+    "append_cmdline",
+    "drive",
+    "image_format"
+  ],
+  "qemu_executable": {
+    "path": "C:\\Program Files\\qemu\\qemu-system-aarch64.exe",
+    "exists": true,
+    "sha256": "952f897511177803722efed6fefe79bc3e7e5a51a026112dfc40f9a37fb0dad2"
+  },
+  "note": "从源码正则提取；未探测到的写 None 而非猜测"
+}

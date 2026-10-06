@@ -1,0 +1,49 @@
+{
+  "checker_binding": {
+    "T-A": [
+      "python sandbox/check_ab.py"
+    ],
+    "T-B": [
+      "python -c pass"
+    ],
+    "T-C": [
+      "python -c pass"
+    ]
+  },
+  "states": {
+    "T-A": "BLOCKED",
+    "T-B": "READY",
+    "T-C": "READY"
+  },
+  "trace": [
+    {
+      "T-A": "BLOCKED",
+      "T-B": "READY",
+      "T-C": "READY"
+    }
+  ],
+  "review_gate_invocations": 1,
+  "review_gate_tasks": [
+    "T-A"
+  ],
+  "worker_invocations": [
+    "T-A"
+  ],
+  "reviewer_path_invocations": 0,
+  "provider_transport": "deterministic_fake",
+  "real_provider_calls": 0,
+  "descendants_executed": [],
+  "run_status": {
+    "status": "BLOCKED",
+    "reason": "存在 root blocker，且没有合法前进路径（传递闭包）",
+    "root_blockers": [
+      "T-A"
+    ],
+    "causally_blocked": [
+      "T-B",
+      "T-C"
+    ],
+    "waiting_on": []
+  },
+  "note": "task physical state 与 run-level causal blockage 保持分离；不要求 T-B/T-C 物理变为 BLOCKED"
+}

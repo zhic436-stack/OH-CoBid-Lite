@@ -1,0 +1,43 @@
+{
+  "generated_at": "2026-09-29 01:05:33",
+  "fresh_verification_this_phase": false,
+  "why_not_fresh": "本阶段未重新抓取官方页面（不允许把旧缓存当现行规则）",
+  "prior_recorded_facts": [
+    {
+      "fact": "赛道一报名截止 2026-09-30",
+      "source": "prior_session_live_fetch",
+      "retrieved_at": "2026-09-27（本会话早前）",
+      "needs_reverification": true
+    },
+    {
+      "fact": "赛道一作品提交截止 2026-10-31",
+      "source": "prior_session_live_fetch",
+      "retrieved_at": "2026-09-27（本会话早前）",
+      "needs_reverification": true
+    },
+    {
+      "fact": "线下决赛 2026-11-27",
+      "source": "prior_session_live_fetch",
+      "retrieved_at": "2026-09-27（本会话早前）",
+      "needs_reverification": true
+    }
+  ],
+  "unverified_questions": [
+    "赛道一当前准确名称",
+    "作品提交入口与所需 artifact 清单",
+    "2026-09-30 前是否仍有必须人工完成的注册/平台/队伍/资格动作",
+    "free-topic 与 reference topic 的平台要求是否相同",
+    "OpenHarmony 版本要求是强制还是仅特定题目",
+    "是否允许 compatibility stack / 模拟环境证据"
+  ],
+  "urgent_flag": {
+    "code": "URGENT_HUMAN_ACTION_REQUIRED",
+    "reason": "2026-09-30（报名截止）距当前仅约 2 天，且本阶段未做官方页面复验；若有必须在 09-30 前完成的动作，只能由人工执行。",
+    "agent_must_not_do": [
+      "代为报名",
+      "代为提交",
+      "依据旧缓存宣布规则"
+    ]
+  },
+  "official_rule_ambiguity": "OFFICIAL_RULE_AMBIGUOUS（未复验 ⇒ 不得据此对外声称任何规则）"
+}

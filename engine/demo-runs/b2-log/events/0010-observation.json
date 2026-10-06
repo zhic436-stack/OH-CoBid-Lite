@@ -1,0 +1,20 @@
+{
+  "checksum": "afa53f9730abd47166246eb980af9ebc2261c2b196afa15052a1a5dc3dfd8082",
+  "event_id": "0010-observation",
+  "kind": "observation",
+  "parent": "0008-model_call",
+  "payload": {
+    "action": "read_file",
+    "result": {
+      "content": "\"\"\"待审工件：从配置字典里取出服务监听端口。\"\"\"\n\nDEFAULT_PORT = 8080\n\n\ndef get_port(config):\n    return int(config.get(\"port\") or DEFAULT_PORT)\n",
+      "kind": "read_file",
+      "ok": true,
+      "path": "sandbox/port_util.py"
+    }
+  },
+  "prev": "0009-read_file",
+  "schema_version": 1,
+  "seq": 10,
+  "stream_id": "T1",
+  "ts": 1790266073.5082018
+}

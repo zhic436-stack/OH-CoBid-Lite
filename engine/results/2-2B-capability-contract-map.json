@@ -1,0 +1,259 @@
+{
+  "phase": "2-2B",
+  "real_provider_calls": 0,
+  "source_of_truth_map": {
+    "1_registry_schema": "registry.py + models.json（capabilities / role_eligibility / availability）",
+    "2_agent_capability_validation": "planner_dispatch.validate_capabilities_known",
+    "3_team_builder_gates": "team_builder.build（planner/critic family 异构、LEVEL_RULES、registry.eligible）",
+    "4_task_schema": "planner_dispatch.TASK_FIELDS",
+    "5_planner_prompt": "planner_dispatch.SYS_DECOMPOSE",
+    "6_required_capabilities_generation": "Decomposer 模型自由生成（受词表约束）",
+    "7_eligibility_predicate": "planner_dispatch.candidate_agents / validate_candidates",
+    "8_workboard_payload": "workboard.load_dispatch 原样存 payload（不解释 capability）",
+    "9_workerruntime_assumption": "不读 required_capabilities（只执行任务）",
+    "10_reviewgate_assumption": "不读 capability（用 task.evidence + contract）",
+    "11_fake_demos_tests": "见 historical_source_hits",
+    "12_historical_dispatch_artifacts": [
+      {
+        "artifact": "D:/CoBid-Desk/canary/2-2A/2-2A-real-canary-20260928/run/20260928-224920-be0494cd/orchestration/dispatch.json",
+        "task": "T3",
+        "status": "DISPATCH_INVALID"
+      }
+    ],
+    "13_2_2A_planner_raw": "**未持久化**（观测缺口）",
+    "14_2_2A_locked_scheme": {
+      "chars": 3216,
+      "mentions": {
+        "planning": 0,
+        "plan": 1,
+        "capability": 0
+      }
+    },
+    "15_controlled_inputs": [
+      "component_catalog.json",
+      "objective.txt",
+      "requirements.md"
+    ]
+  },
+  "capabilities": [
+    {
+      "capability_name": "architecture",
+      "declared_by": "registry models[].capabilities",
+      "consumed_by": [
+        "planner_dispatch.capability_universe (producer: 词表给 Decomposer)",
+        "planner_dispatch.validate_capabilities_known (只查在词表内)",
+        "planner_dispatch.candidate_agents/validate_candidates (消费者：AVAILABLE + role=worker + capability 全满足)"
+      ],
+      "semantic_definition": "registry 声明 + 词表呈现；**无独立语义文档**",
+      "hard_or_soft": "hard（不满足则该 task 无候选 ⇒ dispatcher 拒绝开工）",
+      "role_scope": "role-blind（同上）",
+      "examples": [
+        "gpt-5.5"
+      ],
+      "counterexamples": [
+        "deepseek-chat"
+      ],
+      "source_file": "registry(models.json) + planner_dispatch.py",
+      "source_line_or_symbol": "capability_universe",
+      "ambiguity": "none",
+      "evidence_strength": "mechanical"
+    },
+    {
+      "capability_name": "cheap",
+      "declared_by": "registry models[].capabilities",
+      "consumed_by": [
+        "planner_dispatch.capability_universe (producer: 词表给 Decomposer)",
+        "planner_dispatch.validate_capabilities_known (只查在词表内)",
+        "planner_dispatch.candidate_agents/validate_candidates (消费者：AVAILABLE + role=worker + capability 全满足)"
+      ],
+      "semantic_definition": "registry 声明 + 词表呈现；**无独立语义文档**",
+      "hard_or_soft": "hard（不满足则该 task 无候选 ⇒ dispatcher 拒绝开工）",
+      "role_scope": "role-blind（同上）",
+      "examples": [
+        "glm-4-flash"
+      ],
+      "counterexamples": [
+        "deepseek-chat"
+      ],
+      "source_file": "registry(models.json) + planner_dispatch.py",
+      "source_line_or_symbol": "capability_universe",
+      "ambiguity": "none",
+      "evidence_strength": "mechanical"
+    },
+    {
+      "capability_name": "coding",
+      "declared_by": "registry models[].capabilities",
+      "consumed_by": [
+        "planner_dispatch.capability_universe (producer: 词表给 Decomposer)",
+        "planner_dispatch.validate_capabilities_known (只查在词表内)",
+        "planner_dispatch.candidate_agents/validate_candidates (消费者：AVAILABLE + role=worker + capability 全满足)"
+      ],
+      "semantic_definition": "registry 声明 + 词表呈现；**无独立语义文档**",
+      "hard_or_soft": "hard（不满足则该 task 无候选 ⇒ dispatcher 拒绝开工）",
+      "role_scope": "role-blind（同上）",
+      "examples": [
+        "deepseek-chat",
+        "glm-5.3"
+      ],
+      "counterexamples": [],
+      "source_file": "registry(models.json) + planner_dispatch.py",
+      "source_line_or_symbol": "capability_universe",
+      "ambiguity": "none",
+      "evidence_strength": "mechanical"
+    },
+    {
+      "capability_name": "critique",
+      "declared_by": "registry models[].capabilities",
+      "consumed_by": [
+        "planner_dispatch.capability_universe (producer: 词表给 Decomposer)",
+        "planner_dispatch.validate_capabilities_known (只查在词表内)",
+        "planner_dispatch.candidate_agents/validate_candidates (消费者：AVAILABLE + role=worker + capability 全满足)"
+      ],
+      "semantic_definition": "registry 声明 + 词表呈现；**无独立语义文档**",
+      "hard_or_soft": "hard（不满足则该 task 无候选 ⇒ dispatcher 拒绝开工）",
+      "role_scope": "role-blind（同上）",
+      "examples": [
+        "gpt-5.5",
+        "glm-4-flash",
+        "deepseek-chat",
+        "glm-5.3",
+        "glm-4.6",
+        "gpt-5.4",
+        "gpt-5.2"
+      ],
+      "counterexamples": [],
+      "source_file": "registry(models.json) + planner_dispatch.py",
+      "source_line_or_symbol": "capability_universe",
+      "ambiguity": "none",
+      "evidence_strength": "mechanical"
+    },
+    {
+      "capability_name": "logic",
+      "declared_by": "registry models[].capabilities",
+      "consumed_by": [
+        "planner_dispatch.capability_universe (producer: 词表给 Decomposer)",
+        "planner_dispatch.validate_capabilities_known (只查在词表内)",
+        "planner_dispatch.candidate_agents/validate_candidates (消费者：AVAILABLE + role=worker + capability 全满足)"
+      ],
+      "semantic_definition": "registry 声明 + 词表呈现；**无独立语义文档**",
+      "hard_or_soft": "hard（不满足则该 task 无候选 ⇒ dispatcher 拒绝开工）",
+      "role_scope": "role-blind（同上）",
+      "examples": [
+        "deepseek-chat"
+      ],
+      "counterexamples": [],
+      "source_file": "registry(models.json) + planner_dispatch.py",
+      "source_line_or_symbol": "capability_universe",
+      "ambiguity": "none",
+      "evidence_strength": "mechanical"
+    },
+    {
+      "capability_name": "planning",
+      "declared_by": "registry models[].capabilities",
+      "consumed_by": [
+        "planner_dispatch.capability_universe (producer: 词表给 Decomposer)",
+        "planner_dispatch.validate_capabilities_known (只查在词表内)",
+        "planner_dispatch.candidate_agents/validate_candidates (消费者：AVAILABLE + role=worker + capability 全满足)"
+      ],
+      "semantic_definition": "registry 声明 + 词表呈现；**无独立语义文档**",
+      "hard_or_soft": "hard（不满足则该 task 无候选 ⇒ dispatcher 拒绝开工）",
+      "role_scope": "role-blind（词表是全体模型 capabilities 的并集，未按 role 过滤）",
+      "examples": [
+        "gpt-5.5",
+        "gpt-5.6"
+      ],
+      "counterexamples": [
+        "deepseek-chat"
+      ],
+      "source_file": "registry(models.json) + planner_dispatch.py",
+      "source_line_or_symbol": "capability_universe",
+      "ambiguity": "词表（producer）role-blind，而谓词（consumer）role-scoped：同一 token 被提供却不能被执行者满足",
+      "evidence_strength": "mechanical"
+    },
+    {
+      "capability_name": "reasoning",
+      "declared_by": "registry models[].capabilities",
+      "consumed_by": [
+        "planner_dispatch.capability_universe (producer: 词表给 Decomposer)",
+        "planner_dispatch.validate_capabilities_known (只查在词表内)",
+        "planner_dispatch.candidate_agents/validate_candidates (消费者：AVAILABLE + role=worker + capability 全满足)"
+      ],
+      "semantic_definition": "registry 声明 + 词表呈现；**无独立语义文档**",
+      "hard_or_soft": "hard（不满足则该 task 无候选 ⇒ dispatcher 拒绝开工）",
+      "role_scope": "role-blind（同上）",
+      "examples": [
+        "gpt-5.5",
+        "deepseek-chat",
+        "glm-5.3",
+        "glm-4.6",
+        "gpt-5.6",
+        "gpt-5.4",
+        "gpt-5.2"
+      ],
+      "counterexamples": [],
+      "source_file": "registry(models.json) + planner_dispatch.py",
+      "source_line_or_symbol": "capability_universe",
+      "ambiguity": "none",
+      "evidence_strength": "mechanical"
+    },
+    {
+      "capability_name": "verify",
+      "declared_by": "registry models[].capabilities",
+      "consumed_by": [
+        "planner_dispatch.capability_universe (producer: 词表给 Decomposer)",
+        "planner_dispatch.validate_capabilities_known (只查在词表内)",
+        "planner_dispatch.candidate_agents/validate_candidates (消费者：AVAILABLE + role=worker + capability 全满足)"
+      ],
+      "semantic_definition": "registry 声明 + 词表呈现；**无独立语义文档**",
+      "hard_or_soft": "hard（不满足则该 task 无候选 ⇒ dispatcher 拒绝开工）",
+      "role_scope": "role-blind（同上）",
+      "examples": [
+        "gpt-5.5",
+        "deepseek-chat"
+      ],
+      "counterexamples": [],
+      "source_file": "registry(models.json) + planner_dispatch.py",
+      "source_line_or_symbol": "capability_universe",
+      "ambiguity": "none",
+      "evidence_strength": "mechanical"
+    },
+    {
+      "capability_name": "zh_writing",
+      "declared_by": "registry models[].capabilities",
+      "consumed_by": [
+        "planner_dispatch.capability_universe (producer: 词表给 Decomposer)",
+        "planner_dispatch.validate_capabilities_known (只查在词表内)",
+        "planner_dispatch.candidate_agents/validate_candidates (消费者：AVAILABLE + role=worker + capability 全满足)"
+      ],
+      "semantic_definition": "registry 声明 + 词表呈现；**无独立语义文档**",
+      "hard_or_soft": "hard（不满足则该 task 无候选 ⇒ dispatcher 拒绝开工）",
+      "role_scope": "role-blind（同上）",
+      "examples": [
+        "glm-4-flash"
+      ],
+      "counterexamples": [
+        "deepseek-chat"
+      ],
+      "source_file": "registry(models.json) + planner_dispatch.py",
+      "source_line_or_symbol": "capability_universe",
+      "ambiguity": "none",
+      "evidence_strength": "mechanical"
+    }
+  ],
+  "universe": [
+    "architecture",
+    "cheap",
+    "coding",
+    "critique",
+    "logic",
+    "planning",
+    "reasoning",
+    "verify",
+    "zh_writing"
+  ],
+  "vocabulary_role_blind_vs_predicate_role_scoped": {
+    "vocabulary": "capability_universe(doc) = 所有模型 capabilities 的并集",
+    "predicate": "candidate_agents: AVAILABLE + role_eligibility[worker] + required_capabilities ⊆ capabilities",
+    "consequence": "词表含 planner-only 能力（planning）⇒ Decomposer 可产出**结构性无候选**的 task ⇒ NO_ELIGIBLE_AGENT（fail closed，正确）"
+  }
+}

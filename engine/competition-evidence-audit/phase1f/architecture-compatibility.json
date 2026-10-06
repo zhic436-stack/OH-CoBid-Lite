@@ -1,0 +1,16 @@
+{
+  "rows": [
+    {
+      "path": "D:/OH-CoBid-Lite/adapters/ohos/bin/fixbind.so",
+      "arch": "AARCH64",
+      "kind": "userspace_lib"
+    }
+  ],
+  "guest_userspace_arches": [
+    "AARCH64"
+  ],
+  "host_qemu_arch": "AARCH64（qemu-system-aarch64）",
+  "compatible": true,
+  "mixed_arch_detected": false,
+  "note": "ELF e_machine 直接解析（0xB7=AARCH64, 0x3E=X86_64）；未执行任何二进制"
+}

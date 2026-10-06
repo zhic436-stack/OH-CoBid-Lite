@@ -1,0 +1,284 @@
+{
+  "phase": "2-2A",
+  "run_id": "2-2A-real-canary-20260928",
+  "freeze_digest": "918a42534c65e74b39f423b412ae9d1fb6d77b8477c66cc20737e2e8c60d9661",
+  "parent_freeze_digest": "170a18bfbdb93dcf33515a698262760c0843c5d947b85382599bd89c07d59185",
+  "vdc": {
+    "run_dir": "D:\\CoBid-Desk\\results\\phase3b-r1\\smoke-run-root\\run\\20261001-142558-adba50b3",
+    "state": "LOCK_RESOLVED",
+    "execution_allowed": true,
+    "ledger_size": 0,
+    "final_scheme_chars": 490,
+    "error": null
+  },
+  "canonical_binding": {
+    "builder": "vdc_run.prepare -> vdc_run.build_agents",
+    "planner": "gpt-5.5",
+    "critics": [
+      "deepseek-chat"
+    ],
+    "verifiers": [
+      "glm-4-flash"
+    ],
+    "heterogeneity_degraded": false,
+    "agents_key_count": 8,
+    "planner_has_agent_id": true
+  },
+  "orchestration": {
+    "outcome": {
+      "status": "BLOCKED",
+      "reason": "存在 root blocker，且没有合法前进路径（传递闭包）",
+      "root_blockers": [
+        "T1"
+      ],
+      "causally_blocked": [
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "waiting_on": []
+    },
+    "paths": {
+      "run_dir": "D:\\CoBid-Desk\\results\\phase3b-r1\\smoke-run-root\\run\\20261001-142558-adba50b3",
+      "workspace": "D:\\CoBid-Desk\\results\\phase3b-r1\\smoke-run-root\\workspace",
+      "root": "D:\\CoBid-Desk\\results\\phase3b-r1\\smoke-run-root\\run\\20261001-142558-adba50b3\\orchestration",
+      "db": "D:\\CoBid-Desk\\results\\phase3b-r1\\smoke-run-root\\run\\20261001-142558-adba50b3\\orchestration\\workboard.db",
+      "task_dir": "D:\\CoBid-Desk\\results\\phase3b-r1\\smoke-run-root\\run\\20261001-142558-adba50b3\\orchestration\\tasks",
+      "scheme_file": "D:\\CoBid-Desk\\results\\phase3b-r1\\smoke-run-root\\run\\20261001-142558-adba50b3\\orchestration\\scheme.txt",
+      "worker_log_root": "D:\\CoBid-Desk\\results\\phase3b-r1\\smoke-run-root\\run\\20261001-142558-adba50b3\\orchestration\\worker-logs",
+      "review_log_root": "D:\\CoBid-Desk\\results\\phase3b-r1\\smoke-run-root\\run\\20261001-142558-adba50b3\\orchestration\\review-logs",
+      "journal_root": "D:\\CoBid-Desk\\results\\phase3b-r1\\smoke-run-root\\run\\20261001-142558-adba50b3\\orchestration\\journal",
+      "dispatch_file": "D:\\CoBid-Desk\\results\\phase3b-r1\\smoke-run-root\\run\\20261001-142558-adba50b3\\orchestration\\dispatch.json"
+    },
+    "journal_run_dir": "D:\\CoBid-Desk\\results\\phase3b-r1\\smoke-run-root\\run\\20261001-142558-adba50b3\\orchestration\\journal\\orchestration",
+    "resource_blocked": [],
+    "lock_release_attempts": [
+      {
+        "task_id": "T1",
+        "keys": [
+          "input/requirements.md",
+          "input/component_catalog.json",
+          "workspace 根目录结构"
+        ],
+        "result": {
+          "ok": true,
+          "reason": "RELEASED",
+          "released": [
+            "d:/cobid-desk/results/phase3b-r1/smoke-run-root/workspace/input/component_catalog.json",
+            "d:/cobid-desk/results/phase3b-r1/smoke-run-root/workspace/input/requirements.md",
+            "d:/cobid-desk/results/phase3b-r1/smoke-run-root/workspace/workspace 根目录结构"
+          ],
+          "skipped": []
+        }
+      }
+    ]
+  },
+  "terminal": "BLOCKED",
+  "real_calls_total": 9,
+  "real_calls": [
+    {
+      "logical_call_id": 1,
+      "agent_id": "gpt-5.5",
+      "provider": "lingyu",
+      "model": "gpt-5.5",
+      "family": "openai-gpt",
+      "request_digest": "6a8d926beaa323603cf2bba0deb28ed2",
+      "ok": true,
+      "usage": {
+        "input": 4829,
+        "output": 516,
+        "cached": 3840
+      },
+      "response_digest": "a9c4d6574a5216fb4128d169ffdad28e",
+      "source": "provider",
+      "memo_hit": "unknown",
+      "transport_retry_count": "unknown",
+      "latency_s": 53.481,
+      "timestamp": 1790836011.588884
+    },
+    {
+      "logical_call_id": 2,
+      "agent_id": "deepseek-chat",
+      "provider": "deepseek",
+      "model": "deepseek-chat",
+      "family": "deepseek",
+      "request_digest": "c7750007e012bb5c853a77725a3e1fe2",
+      "ok": true,
+      "usage": {
+        "input": 809,
+        "output": 1,
+        "cached": 384
+      },
+      "response_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5",
+      "source": "provider",
+      "memo_hit": "unknown",
+      "transport_retry_count": "unknown",
+      "latency_s": 1.462,
+      "timestamp": 1790836013.057298
+    },
+    {
+      "logical_call_id": 3,
+      "agent_id": "gpt-5.5",
+      "provider": "lingyu",
+      "model": "gpt-5.5",
+      "family": "openai-gpt",
+      "request_digest": "2909e313e5c47bb425c42ff6404f9492",
+      "ok": true,
+      "usage": {
+        "input": 5288,
+        "output": 1341,
+        "cached": 3840
+      },
+      "response_digest": "79c44c6a8a87ff3340f6afe79d6748bb",
+      "source": "provider",
+      "memo_hit": "unknown",
+      "transport_retry_count": "unknown",
+      "latency_s": 82.019,
+      "timestamp": 1790836095.1273346
+    },
+    {
+      "logical_call_id": 4,
+      "agent_id": "deepseek-chat",
+      "provider": "deepseek",
+      "model": "deepseek-chat",
+      "family": "deepseek",
+      "request_digest": "d6f9865aa4f557efb527694d9558c95e",
+      "ok": true,
+      "usage": {
+        "input": 708,
+        "output": 10,
+        "cached": 128
+      },
+      "response_digest": "81f7de72f4758236b6a4ad6e71d2bfe2",
+      "source": "provider",
+      "memo_hit": "unknown",
+      "transport_retry_count": "unknown",
+      "latency_s": 0.924,
+      "timestamp": 1790836096.1356323
+    },
+    {
+      "logical_call_id": 5,
+      "agent_id": "deepseek-chat",
+      "provider": "deepseek",
+      "model": "deepseek-chat",
+      "family": "deepseek",
+      "request_digest": "6200218904cc82e8216aa03d0428da99",
+      "ok": true,
+      "usage": {
+        "input": 749,
+        "output": 35,
+        "cached": 512
+      },
+      "response_digest": "1f19e024f6f04443b468a1f6d0591d96",
+      "source": "provider",
+      "memo_hit": "unknown",
+      "transport_retry_count": "unknown",
+      "latency_s": 0.978,
+      "timestamp": 1790836097.1451538
+    },
+    {
+      "logical_call_id": 6,
+      "agent_id": "deepseek-chat",
+      "provider": "deepseek",
+      "model": "deepseek-chat",
+      "family": "deepseek",
+      "request_digest": "48045bed1501ad82367a5c5b582d80d3",
+      "ok": true,
+      "usage": {
+        "input": 841,
+        "output": 29,
+        "cached": 640
+      },
+      "response_digest": "d27fa96d1a7299fc7b25fe8b69204654",
+      "source": "provider",
+      "memo_hit": "unknown",
+      "transport_retry_count": "unknown",
+      "latency_s": 1.076,
+      "timestamp": 1790836098.2447429
+    },
+    {
+      "logical_call_id": 7,
+      "agent_id": "deepseek-chat",
+      "provider": "deepseek",
+      "model": "deepseek-chat",
+      "family": "deepseek",
+      "request_digest": "6d21c76761a48c27364d67be2c9c00e9",
+      "ok": true,
+      "usage": {
+        "input": 921,
+        "output": 29,
+        "cached": 768
+      },
+      "response_digest": "6b79196c3e60648f9a1504762963d54d",
+      "source": "provider",
+      "memo_hit": "unknown",
+      "transport_retry_count": "unknown",
+      "latency_s": 1.123,
+      "timestamp": 1790836099.3949285
+    },
+    {
+      "logical_call_id": 8,
+      "agent_id": "deepseek-chat",
+      "provider": "deepseek",
+      "model": "deepseek-chat",
+      "family": "deepseek",
+      "request_digest": "8f6c2511a181a21beb0a0820179510c3",
+      "ok": true,
+      "usage": {
+        "input": 1001,
+        "output": 49,
+        "cached": 768
+      },
+      "response_digest": "5912a53e234e7ba7cdf084a0deec5444",
+      "source": "provider",
+      "memo_hit": "unknown",
+      "transport_retry_count": "unknown",
+      "latency_s": 1.059,
+      "timestamp": 1790836100.5032792
+    },
+    {
+      "logical_call_id": 9,
+      "agent_id": "deepseek-chat",
+      "provider": "deepseek",
+      "model": "deepseek-chat",
+      "family": "deepseek",
+      "request_digest": "1663bd033f5b442e1509cee9dad1b5d7",
+      "ok": true,
+      "usage": {
+        "input": 1121,
+        "output": 47,
+        "cached": 896
+      },
+      "response_digest": "de0155cde4106e64ba7f68d1d915bac2",
+      "source": "provider",
+      "memo_hit": "unknown",
+      "transport_retry_count": "unknown",
+      "latency_s": 1.055,
+      "timestamp": 1790836101.6028152
+    }
+  ],
+  "real_calls_by_model": {
+    "gpt-5.5": {
+      "count": 2,
+      "provider": "lingyu",
+      "family": "openai-gpt"
+    },
+    "deepseek-chat": {
+      "count": 7,
+      "provider": "deepseek",
+      "family": "deepseek"
+    }
+  },
+  "usage_totals": {
+    "input": 16267,
+    "output": 2057,
+    "cached": "unknown",
+    "note": "来自 provider 返回值原样记录；provider 未返回的字段记 unknown"
+  },
+  "budget": {
+    "formula": "vdc(6) + planner(1) + worker(2x6) + repair(2x2x6) + reviewer(2x2)",
+    "limit": 47,
+    "used_logical": 9,
+    "exceeded": false
+  }
+}

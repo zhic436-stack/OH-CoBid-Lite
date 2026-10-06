@@ -1,0 +1,73 @@
+{
+  "generated_at": "2026-09-29 22:08:02",
+  "scan_roots": [
+    {
+      "root": "D:\\OH-CoBid-Lite\\.codex-build",
+      "max_depth": 99
+    },
+    {
+      "root": "D:\\OH-CoBid-Lite\\adapters",
+      "max_depth": 99
+    },
+    {
+      "root": "D:\\OH-CoBid-Lite\\tools",
+      "max_depth": 9
+    },
+    {
+      "root": "D:\\OH-CoBid-Lite\\deliverables",
+      "max_depth": 9
+    },
+    {
+      "root": "D:\\OH-CoBid-Lite\\results",
+      "max_depth": 9
+    },
+    {
+      "root": "D:\\OH-CoBid-Lite\\reference",
+      "max_depth": 9
+    }
+  ],
+  "kernel_candidates": [],
+  "kernel_count": 0,
+  "kernel_found": false,
+  "initrd_candidates": [
+    {
+      "path": "D:\\OH-CoBid-Lite\\.codex-build\\oee-toolchain\\sysroots\\aarch64-openeuler-linux\\lib\\modules\\5.10.0\\build\\.config",
+      "size": 108223,
+      "arch": null
+    }
+  ],
+  "uboot": [
+    {
+      "path": "D:\\OH-CoBid-Lite\\.codex-build\\reference\\yocto-meta-openeuler-sp4\\bsp\\meta-hisilicon\\recipes-bsp\\u-boot\\u-boot-common.inc",
+      "size": 799
+    },
+    {
+      "path": "D:\\OH-CoBid-Lite\\.codex-build\\reference\\yocto-meta-openeuler-sp4\\bsp\\meta-hisilicon\\recipes-bsp\\u-boot\\u-boot-configure.inc",
+      "size": 1349
+    },
+    {
+      "path": "D:\\OH-CoBid-Lite\\.codex-build\\reference\\yocto-meta-openeuler-sp4\\bsp\\meta-hisilicon\\recipes-bsp\\u-boot\\u-boot-emmc_2022.07.bb",
+      "size": 1862
+    },
+    {
+      "path": "D:\\OH-CoBid-Lite\\.codex-build\\reference\\yocto-meta-openeuler-sp4\\bsp\\meta-hisilicon\\recipes-bsp\\u-boot\\u-boot-sfc_2022.07.bb",
+      "size": 851
+    },
+    {
+      "path": "D:\\OH-CoBid-Lite\\.codex-build\\reference\\yocto-meta-openeuler-sp4\\bsp\\meta-hisilicon\\recipes-bsp\\u-boot\\u-boot-tools.inc",
+      "size": 3342
+    }
+  ],
+  "images": [
+    {
+      "path": "D:\\OH-CoBid-Lite\\.codex-build\\probe.raw",
+      "size": 240000
+    },
+    {
+      "path": "D:\\OH-CoBid-Lite\\.codex-build\\probe2.raw",
+      "size": 240000
+    }
+  ],
+  "image_count": 2,
+  "note": "kernel_found 只认 >100KB 且文件名匹配内核/CONFIG 的候选；probe*.raw 之类的 240KB 探测数据若命中会被列出并由人工复核"
+}

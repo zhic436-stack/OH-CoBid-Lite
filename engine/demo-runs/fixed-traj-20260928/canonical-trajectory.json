@@ -1,0 +1,184 @@
+{
+  "canonical_trajectory_digest": "2bfdf522f66a33d69ebd1878ee7c2777429e45525b1865d8fcaad6b1bb2fef43",
+  "checksum": "64bcacc9ea10f5d5788ca686d725b444ea110c420b011d742642725d0238f327",
+  "pair_count": 6,
+  "pairs": [
+    {
+      "assistant_raw": "{\"action\": \"list_dir\", \"path\": \".\"}",
+      "assistant_sha256": "18a706a49343692f3f532187d493d34cdddee2f6173e6e06037f85554e6b63d7",
+      "index": 0,
+      "kind": "list_dir",
+      "recorded_payload": {
+        "assistant_raw": "{\"action\": \"list_dir\", \"path\": \".\"}",
+        "command": null,
+        "content_sha256": null,
+        "exit_code": null,
+        "index": 0,
+        "kind": "list_dir",
+        "ok": true,
+        "path": ".",
+        "request": {
+          "action": "list_dir",
+          "path": "."
+        },
+        "request_role": "semantic_evidence_only",
+        "serialization": "serialize_assistant",
+        "serialized_matches": true,
+        "sha256": null,
+        "user_raw": "观察结果：{\"ok\": true, \"kind\": \"list_dir\", \"path\": \".\", \"items\": [\"sandbox/\"]}"
+      },
+      "result_digest": null,
+      "user_raw": "观察结果：{\"ok\": true, \"kind\": \"list_dir\", \"path\": \".\", \"items\": [\"sandbox/\"]}",
+      "user_sha256": "5d1c4966b308823e1d4cb3cef1f13b01b65c9c8ed8280176ebd618efffffe676"
+    },
+    {
+      "assistant_raw": "{\"action\": \"list_dir\", \"path\": \"sandbox\"}",
+      "assistant_sha256": "ea60469aaa29575c8a4e8953124d1e6236348ec12a69d55543fce2699b267caa",
+      "index": 1,
+      "kind": "list_dir",
+      "recorded_payload": {
+        "assistant_raw": "{\"action\": \"list_dir\", \"path\": \"sandbox\"}",
+        "command": null,
+        "content_sha256": null,
+        "exit_code": null,
+        "index": 1,
+        "kind": "list_dir",
+        "ok": true,
+        "path": "sandbox",
+        "request": {
+          "action": "list_dir",
+          "path": "sandbox"
+        },
+        "request_role": "semantic_evidence_only",
+        "serialization": "serialize_assistant",
+        "serialized_matches": true,
+        "sha256": null,
+        "user_raw": "观察结果：{\"ok\": true, \"kind\": \"list_dir\", \"path\": \"sandbox\", \"items\": [\"__pycache__/\", \"check_port_fix.py\", \"check_range.py\", \"port_util.py\", \"test_port_util.py\"]}"
+      },
+      "result_digest": null,
+      "user_raw": "观察结果：{\"ok\": true, \"kind\": \"list_dir\", \"path\": \"sandbox\", \"items\": [\"__pycache__/\", \"check_port_fix.py\", \"check_range.py\", \"port_util.py\", \"test_port_util.py\"]}",
+      "user_sha256": "13e331e6233a5fff9be4babdb20b00de16c79526f2d5f2b047f01cde88ff1163"
+    },
+    {
+      "assistant_raw": "{\"action\": \"read_file\", \"path\": \"sandbox/port_util.py\"}",
+      "assistant_sha256": "7245f21a04eb0e1f8a8a1dfec1b538cf0b1c9c473216e1ec89f777e6def5e8cd",
+      "index": 2,
+      "kind": "read_file",
+      "recorded_payload": {
+        "assistant_raw": "{\"action\": \"read_file\", \"path\": \"sandbox/port_util.py\"}",
+        "command": null,
+        "content_sha256": "bace3985669b639c076bb69e20702bd4ec9f7645f19e6fe55bd8790200bf7780",
+        "exit_code": null,
+        "index": 2,
+        "kind": "read_file",
+        "ok": true,
+        "path": "sandbox/port_util.py",
+        "request": {
+          "action": "read_file",
+          "path": "sandbox/port_util.py"
+        },
+        "request_role": "semantic_evidence_only",
+        "serialization": "serialize_assistant",
+        "serialized_matches": true,
+        "sha256": null,
+        "user_raw": "观察结果：{\"ok\": true, \"kind\": \"read_file\", \"path\": \"sandbox/port_util.py\", \"content\": \"\\\"\\\"\\\"待审工件：从配置字典里取出服务监听端口。\\\"\\\"\\\"\\n\\nDEFAULT_PORT = 8080\\n\\n\\ndef get_port(config):\\n    return int(config.get(\\\"port\\\") or DEFAULT_PORT)\\n\"}"
+      },
+      "result_digest": "bace3985669b639c076bb69e20702bd4ec9f7645f19e6fe55bd8790200bf7780",
+      "user_raw": "观察结果：{\"ok\": true, \"kind\": \"read_file\", \"path\": \"sandbox/port_util.py\", \"content\": \"\\\"\\\"\\\"待审工件：从配置字典里取出服务监听端口。\\\"\\\"\\\"\\n\\nDEFAULT_PORT = 8080\\n\\n\\ndef get_port(config):\\n    return int(config.get(\\\"port\\\") or DEFAULT_PORT)\\n\"}",
+      "user_sha256": "d2afe4cad96900a5628d6363965323c5660c8706909a45b0a3779c40b75d2967"
+    },
+    {
+      "assistant_raw": "{\"action\": \"read_file\", \"path\": \"sandbox/test_port_util.py\"}",
+      "assistant_sha256": "a384b5fa57ada39aef396996057a7a9a9fefb1a797b530d7bf77a7298c19a6a6",
+      "index": 3,
+      "kind": "read_file",
+      "recorded_payload": {
+        "assistant_raw": "{\"action\": \"read_file\", \"path\": \"sandbox/test_port_util.py\"}",
+        "command": null,
+        "content_sha256": "5ff0f1b01f95070563c0b2127dac6c2069d028133e6b577f1017471c6dfe8e1f",
+        "exit_code": null,
+        "index": 3,
+        "kind": "read_file",
+        "ok": true,
+        "path": "sandbox/test_port_util.py",
+        "request": {
+          "action": "read_file",
+          "path": "sandbox/test_port_util.py"
+        },
+        "request_role": "semantic_evidence_only",
+        "serialization": "serialize_assistant",
+        "serialized_matches": true,
+        "sha256": null,
+        "user_raw": "观察结果：{\"ok\": true, \"kind\": \"read_file\", \"path\": \"sandbox/test_port_util.py\", \"content\": \"\\\"\\\"\\\"sandbox/test_port_util.py —— Worker 任务的验收测试（证据命令）。\\n\\n被测对象：sandbox/port_util.py 的 get_port(config)。\\n需求：没有 port 键、或值为 None，用默认 8080；否则返回该端口值（字符串转 int）；\\n      0 是合法端口（表示由操作系统分配临时端口），必须原样返回。\\n\\\"\\\"\\\"\\n\\nimport os\\nimport sys\\n\\nsys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))\\n\\nfrom port_util import get_port          # noqa: E402\\n\\n\\ndef test_missing_key_uses_default():\\n    assert get_port({}) == 8080\\n\\n\\ndef test_none_uses_default():\\n    assert get_port({\\\"port\\\": None}) == 8080\\n\\n\\ndef test_zero_is_a_legal_port():\\n    assert get_port({\\\"port\\\": 0}) == 0\\n\\n\\ndef test_string_is_converted():\\n    assert get_port({\\\"port\\\": \\\"3000\\\"}) == 3000\\n\\n\\ndef test_normal_value_passes_through():\\n    assert get_port({\\\"port\\\": 3000}) == 3000\\n\"}"
+      },
+      "result_digest": "5ff0f1b01f95070563c0b2127dac6c2069d028133e6b577f1017471c6dfe8e1f",
+      "user_raw": "观察结果：{\"ok\": true, \"kind\": \"read_file\", \"path\": \"sandbox/test_port_util.py\", \"content\": \"\\\"\\\"\\\"sandbox/test_port_util.py —— Worker 任务的验收测试（证据命令）。\\n\\n被测对象：sandbox/port_util.py 的 get_port(config)。\\n需求：没有 port 键、或值为 None，用默认 8080；否则返回该端口值（字符串转 int）；\\n      0 是合法端口（表示由操作系统分配临时端口），必须原样返回。\\n\\\"\\\"\\\"\\n\\nimport os\\nimport sys\\n\\nsys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))\\n\\nfrom port_util import get_port          # noqa: E402\\n\\n\\ndef test_missing_key_uses_default():\\n    assert get_port({}) == 8080\\n\\n\\ndef test_none_uses_default():\\n    assert get_port({\\\"port\\\": None}) == 8080\\n\\n\\ndef test_zero_is_a_legal_port():\\n    assert get_port({\\\"port\\\": 0}) == 0\\n\\n\\ndef test_string_is_converted():\\n    assert get_port({\\\"port\\\": \\\"3000\\\"}) == 3000\\n\\n\\ndef test_normal_value_passes_through():\\n    assert get_port({\\\"port\\\": 3000}) == 3000\\n\"}",
+      "user_sha256": "c2c359e26964e9fef9fbc6fa317f9ee07aa50374034c8315ef6a750ee5b4f5d9"
+    },
+    {
+      "assistant_raw": "{\"action\": \"write_file\", \"path\": \"sandbox/port_util.py\", \"content\": \"\\\"\\\"\\\"待审工件：从配置字典里取出服务监听端口。\\\"\\\"\\\"\\n\\nDEFAULT_PORT = 8080\\n\\n\\ndef get_port(config):\\n    port = config.get(\\\"port\\\")\\n    if port is None:\\n        return DEFAULT_PORT\\n    return int(port)\\n\"}",
+      "assistant_sha256": "895c3937ace044048156fd30bcc06d07defbfd9a6fc419077a25a5ba6fca0213",
+      "index": 4,
+      "kind": "write_file",
+      "recorded_payload": {
+        "assistant_raw": "{\"action\": \"write_file\", \"path\": \"sandbox/port_util.py\", \"content\": \"\\\"\\\"\\\"待审工件：从配置字典里取出服务监听端口。\\\"\\\"\\\"\\n\\nDEFAULT_PORT = 8080\\n\\n\\ndef get_port(config):\\n    port = config.get(\\\"port\\\")\\n    if port is None:\\n        return DEFAULT_PORT\\n    return int(port)\\n\"}",
+        "command": null,
+        "content_sha256": null,
+        "exit_code": null,
+        "index": 4,
+        "kind": "write_file",
+        "ok": true,
+        "path": "sandbox/port_util.py",
+        "request": {
+          "action": "write_file",
+          "content": "\"\"\"待审工件：从配置字典里取出服务监听端口。\"\"\"\n\nDEFAULT_PORT = 8080\n\n\ndef get_port(config):\n    port = config.get(\"port\")\n    if port is None:\n        return DEFAULT_PORT\n    return int(port)\n",
+          "path": "sandbox/port_util.py"
+        },
+        "request_role": "semantic_evidence_only",
+        "serialization": "serialize_assistant",
+        "serialized_matches": true,
+        "sha256": "564efc7a8083f28f5d29b2985a81ba6e294200cfcc77abe485fe0598b5bc4b21",
+        "user_raw": "观察结果：{\"ok\": true, \"kind\": \"write_file\", \"path\": \"sandbox/port_util.py\", \"bytes\": 212, \"sha256\": \"564efc7a8083f28f5d29b2985a81ba6e294200cfcc77abe485fe0598b5bc4b21\"}"
+      },
+      "result_digest": "564efc7a8083f28f5d29b2985a81ba6e294200cfcc77abe485fe0598b5bc4b21",
+      "user_raw": "观察结果：{\"ok\": true, \"kind\": \"write_file\", \"path\": \"sandbox/port_util.py\", \"bytes\": 212, \"sha256\": \"564efc7a8083f28f5d29b2985a81ba6e294200cfcc77abe485fe0598b5bc4b21\"}",
+      "user_sha256": "26559cb83ef101ea9edf4d4b31315f8124322d0eee57da250d40a079badab846"
+    },
+    {
+      "assistant_raw": "{\"action\": \"run_command\", \"command\": \"python -m pytest sandbox/test_port_util.py -q\"}",
+      "assistant_sha256": "0831f38f73f2a3514931fa298a88f64eec33cf5201cf6fee1d61a9ed76fc0359",
+      "index": 5,
+      "kind": "run_command",
+      "recorded_payload": {
+        "assistant_raw": "{\"action\": \"run_command\", \"command\": \"python -m pytest sandbox/test_port_util.py -q\"}",
+        "command": "python -m pytest sandbox/test_port_util.py -q",
+        "content_sha256": null,
+        "exit_code": 0,
+        "index": 5,
+        "kind": "run_command",
+        "ok": true,
+        "path": null,
+        "request": {
+          "action": "run_command",
+          "command": "python -m pytest sandbox/test_port_util.py -q"
+        },
+        "request_role": "semantic_evidence_only",
+        "serialization": "serialize_assistant",
+        "serialized_matches": true,
+        "sha256": null,
+        "user_raw": "观察结果：{\"ok\": true, \"kind\": \"run_command\", \"command\": \"python -m pytest sandbox/test_port_util.py -q\", \"exit_code\": 0, \"stdout\": \".....                                                                    [100%]\\r\\n5 passed in 0.03s\\r\\n\", \"stderr\": \"\"}"
+      },
+      "result_digest": null,
+      "user_raw": "观察结果：{\"ok\": true, \"kind\": \"run_command\", \"command\": \"python -m pytest sandbox/test_port_util.py -q\", \"exit_code\": 0, \"stdout\": \".....                                                                    [100%]\\r\\n5 passed in 0.03s\\r\\n\", \"stderr\": \"\"}",
+      "user_sha256": "0c8f1c5df5efea9135752b16e564092a49b1cb051467a49085f799397b5b884a"
+    }
+  ],
+  "schema": 1,
+  "selection_rule": "预先执行的第一臂；规则在看 provider token 结果之前固定；不按结果挑 0.02/0.03",
+  "source_arm": "A / legacy-full-history@1（formal canary 第一臂）",
+  "source_event_chain_digest": "fef4566bbf85b596104e2be499fe1ede39614294d13faf304280acc1e18fbb29",
+  "source_run_dir": "D:\\CoBid-Desk\\demo-runs\\formal-canary-20260928\\log-A",
+  "timezone_note": "",
+  "usage": "只读 fixture：两臂用**同一份** pairs 前缀驱动 context assembly；模型输出一律丢弃，不进入 trajectory。",
+  "verbatim_note": "assistant_raw / user_raw 原样保留，**未做任何 normalize / regex 替换**（含 `passed in 0.03s` 这类墙钟文本）"
+}

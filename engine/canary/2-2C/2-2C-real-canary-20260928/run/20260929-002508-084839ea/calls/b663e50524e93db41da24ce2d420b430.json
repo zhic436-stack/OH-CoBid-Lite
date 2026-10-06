@@ -1,0 +1,24 @@
+{
+  "agent_id": "glm-4-flash",
+  "checksum": "8a5f7b6105e426e209793cc0258dbe79ab5a5afb313787aa7e7252a685f2862f",
+  "content": "```json\n{\n  \"verdict\": \"REJECTED\",\n  \"reason\": \"异议中提到的保证不可核查，因为没有提供 selected_component_ids 或 component_ids 的具体内容。程序执行证据的原始结果没有提供机器可验证的证据来支持这些保证。\"\n}\n```",
+  "context_pack": {
+    "id": "legacy-full-history",
+    "version": 1
+  },
+  "created_at": 1790612778.3369765,
+  "family": "zhipu-glm",
+  "key": "b663e50524e93db41da24ce2d420b430",
+  "memo_scheme": 1,
+  "model": "glm-4-flash",
+  "renderer_id": null,
+  "request_id": "ck-b663e50524e9",
+  "run_id": "20260929-002508-084839ea",
+  "schema_version": 1,
+  "semantics_fingerprint": null,
+  "step_id": "critics_done",
+  "usage": {
+    "completion_tokens": 59,
+    "prompt_tokens": 841
+  }
+}

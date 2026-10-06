@@ -1,0 +1,70 @@
+{
+  "phase": "2-2C",
+  "changes": [
+    {
+      "file": "planner_dispatch.py",
+      "symbol": "CAPABILITY_CONTRACT_VERSION / REQUIRED_CAPABILITIES_DEFINITION / role_capability_domain / worker_capability_domain",
+      "reason": "建立 role-scoped execution capability contract",
+      "semantic_effect": "新增纯函数与常量；capability_universe 保持不变",
+      "why_required": "producer 需要 role-scoped 词表",
+      "expected_tests": [
+        "CC-2",
+        "CC-3",
+        "CC-6",
+        "CC-7"
+      ]
+    },
+    {
+      "file": "planner_dispatch.py",
+      "symbol": "validate_capabilities_known(tasks, doc, role='worker')",
+      "reason": "consumer 侧 role-scoped；区分 UNKNOWN 与 ROLE_DOMAIN",
+      "semantic_effect": "role 外能力由'通过'变为 fail closed",
+      "why_required": "否则 role 外 token 仍会被接受",
+      "expected_tests": [
+        "CC-5",
+        "CC-9",
+        "CC-13",
+        "CC-14"
+      ]
+    },
+    {
+      "file": "planner_dispatch.py",
+      "symbol": "SYS_DECOMPOSE 规则 4 / 4b + dispatch() user message",
+      "reason": "prompt 明确 minimal sufficient set + role domain + infeasibility 出口",
+      "semantic_effect": "只改 prompt 文本与注入的 domain；不改 parse 输入结构",
+      "why_required": "producer contract 是根因所在",
+      "expected_tests": [
+        "CC-8",
+        "CC-10"
+      ]
+    },
+    {
+      "file": "planner_dispatch.py",
+      "symbol": "parse_infeasibility / dispatch() 的 infeasible 早退",
+      "reason": "结构化 infeasibility，不生成 task、不进 Workboard",
+      "semantic_effect": "新增早退分支；正常路径不变",
+      "why_required": "防止为符合词表而低报真实需求",
+      "expected_tests": [
+        "CC-9",
+        "CC-10"
+      ]
+    }
+  ],
+  "not_modified": [
+    "registry/models.json",
+    "team_builder.py",
+    "workboard.py",
+    "worker_runtime.py",
+    "review_gate.py",
+    "run_store.py",
+    "resource_locks.py",
+    "vdc_lite.py",
+    "vdc_run.py",
+    "vdc_resumable.py",
+    "orchestrator.py",
+    "gateway.py",
+    "context_manager.py",
+    "epoch_state.py"
+  ],
+  "scope_second_core_subsystem": false
+}

@@ -1,0 +1,28 @@
+{
+  "generated_at": "2026-09-29 21:54:55",
+  "classification": "D_LARGE_ENVIRONMENT_REBUILD_REQUIRED",
+  "missing_components": [
+    {
+      "component": "bootable openEuler/OpenHarmony guest image",
+      "cost": "LARGE",
+      "why": "image 不存在；且无 sysroot/rootfs 候选"
+    },
+    {
+      "component": "DSoftBus/shim/bridge 已编译工件",
+      "cost": "MEDIUM",
+      "why": "未发现已编译件（源码在 adapters/ohos/）"
+    }
+  ],
+  "cost_scale": [
+    "ZERO",
+    "TINY",
+    "SMALL",
+    "MEDIUM",
+    "LARGE"
+  ],
+  "qemu_available_anywhere": true,
+  "bootable_image_found": false,
+  "sysroot_found": false,
+  "compat_artifacts_found": false,
+  "d_means": "D ⇒ 停止 L4 路线，降级 claim 并进入 competition packaging（§19）"
+}

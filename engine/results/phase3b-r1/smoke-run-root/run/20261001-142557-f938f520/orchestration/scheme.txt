@@ -1,0 +1,1 @@
+{"ok": true, "note": "phase3b deterministic smoke stub"}

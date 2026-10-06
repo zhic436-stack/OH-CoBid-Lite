@@ -1,0 +1,38 @@
+---
+
+## 会话 79（2026-09-16）｜通信底座正式冻结：写死 freeze list + 打 tag + 补运行时证据包
+
+### 一、冻结动作（三件）
+1. **打 tag**：`bridge-channel-v1.0-verified` → 指向 `cb285c326964ad97e026fa21cb071faad8631bc6`（= `cb285c3`，即被部署并验证通过的那个提交）。附注写明六项判据与冻结范围。
+2. **冻结清单文档**：`docs/通信底座冻结-v1.0.md`（commit `c5a801a`，113 行）。含：冻结范围 7 项、跑前预登记判据与实测数字链、四层根因分类（答辩叙事）、观测层两次假象的方法论、遗留项处置、引用规则、**口径边界（openEuler Embedded 兼容栈 QEMU，不是 OH 真机）**。
+3. **运行时证据包**（commit `49095a4`）：
+   - `build_id.txt`：两端 `BRIDGE_BUILD_ID=` + `repo HEAD` + 工作树脏条目数；
+   - `verdict.json`：verdict / channel_ok / 六项判据 / 计数 / build_ids / repo 状态，供下游直接消费，不必解析 printf 文本。
+   两者都是**判定之外**的证据增强，不改判定逻辑、不改通信链路。
+   ⚠️ **这两项新增尚未经实跑验证**（本轮只做了 PS 语法解析检查），下次跑验收时生效并一并核验。
+
+### 二、冻结范围（写死，后续实验一律引用）
+| # | 冻结项 |
+|---|---|
+| 1 | DSoftBus LNN 加入与设备信任（peer 须传 auth session port，不是 5684） |
+| 2 | Session 生命周期（Create → Publish → Discover → Join → Open → Send） |
+| 3 | Listener 存储期（`static const ISessionListener g_listener`） |
+| 4 | 发送缓冲所有权（`static char payload[]`，`SendBytes` 返回后不得立即 `free`） |
+| 5 | 回调→串口转发（`read`/`write`，字符设备上 `recv`/`send` 必 ENOTSOCK） |
+| 6 | 线上帧格式（4 字节大端长度前缀 + 紧凑 JSON；发送长度 = `strlen`，**不含终止符**） |
+| 7 | 宿主帧解析（读超时 ≠ 流结束） |
+
+**引用规则**：后续任何实验必须引用本版本；改动上述任一项即视为新版本，需重走预登记判据。
+
+### 三、遗留项处置（明确不并入 baseline）
+| 项 | 定性 | 处置 |
+|---|---|---|
+| `BRIDGE_SESSION_NOT_CONFIRMED` | 诊断态（入站 `SESSION_OPENED` 覆盖全局出站 session id），非通信正确性问题 | 后续单独 `fix(debug): separate inbound/outbound session state` |
+| `[TRAN]head not enough…` | DSoftBus 传输层内部日志；NUL 修复后仍存在，证明与业务无关 | 不再追查 |
+| `SCRIPT_EXIT=-1` | 末尾串口辅助脚本退出码 | 不影响判定 |
+| `SendFrame` 用 `strlen` 而非显式长度 | 设计债（二进制/protobuf/压缩/加密载荷会失败） | 暂缓，归入健壮性/可复现评分项 |
+
+### 四、下一步（Phase 2）
+把**通信层固定为常量**，只让 **Agent 协商策略**成为变量，跑「双节点 + 30 任务 + baseline」。
+不扩三节点、不做 worker、不碰真机——这些都是扩展，不是主线。
+理由（可直接答辩）：否则「性能提升到底来自通信优化还是协商算法」不可回答。

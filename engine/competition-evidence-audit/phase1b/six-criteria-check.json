@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-09-29 02:08:43",
+  "recovered": true,
+  "criteria_name_candidates": [
+    "c1\n  bash:",
+    "c1\n  gnupg2:",
+    "c2\n  mesa:",
+    "c3\n  less:",
+    "c3\n  nlohmann-json:",
+    "c3\n  rosidl-runtime-py:",
+    "c3\n  rosidl:",
+    "c4\n  libksba:",
+    "c4\n  yajl:",
+    "c5\n  python-cmake-module:",
+    "c5\n  python-pep8:",
+    "c6\n  eigen3-cmake-module:"
+  ],
+  "per_criterion_status": "见 candidates；逐项状态仍需人工确认",
+  "code": null
+}

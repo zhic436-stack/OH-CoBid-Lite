@@ -1,0 +1,24 @@
+{
+  "agent_id": "deepseek-chat",
+  "checksum": "7943b534b11a04aba164f6aa627e09bd7bded3883873a46240145ea5aece24f9",
+  "content": "{\"ok\": true, \"note\": \"phase3b deterministic smoke stub\"}",
+  "context_pack": {
+    "id": "legacy-full-history",
+    "version": 1
+  },
+  "created_at": 1790833100.7025893,
+  "family": "deepseek",
+  "key": "73741af92a9b42348245a681708e36e0",
+  "memo_scheme": 1,
+  "model": "deepseek-chat",
+  "renderer_id": null,
+  "request_id": "ck-73741af92a9b",
+  "run_id": "20261001-133820-792d3c87",
+  "schema_version": 1,
+  "semantics_fingerprint": null,
+  "step_id": "planner_done",
+  "usage": {
+    "completion_tokens": 7,
+    "prompt_tokens": 11
+  }
+}

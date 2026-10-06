@@ -1,0 +1,16 @@
+{
+  "checksum": "6f7666c2189caf2c5803ea67bc0e30aabed6a56a7e3b09479b0b883efdd79308",
+  "created_at": 1790253918.6531737,
+  "latest_seq": 3,
+  "latest_step_id": "decision",
+  "meta": {
+    "kind": "P1-D review",
+    "task_id": "T1"
+  },
+  "run_id": "review-T1",
+  "schema_version": 1,
+  "status": "RUNNING",
+  "step_count": 3,
+  "updated_at": 1790253953.0685508,
+  "workflow_fingerprint": null
+}

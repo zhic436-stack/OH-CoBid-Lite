@@ -1,0 +1,1024 @@
+{
+  "generated_at": "2026-09-29 01:05:33",
+  "current_head": "121f9506fb31b418028dee655e293e118d56c171",
+  "current_branch": "codex/l4-submission-hardening",
+  "tags": [
+    "bridge-channel-v1.0-verified",
+    "v0.1.0"
+  ],
+  "head_pointing_tags": [],
+  "candidate_evidence_commit": null,
+  "counts": {
+    "EXACTLY_BOUND": 0,
+    "PARTIALLY_BOUND": 22,
+    "UNBOUND": 5000,
+    "CONTRADICTED": 0
+  },
+  "total_raw_evidence": 5022,
+  "binding_gaps": [
+    "没有任何 raw evidence 文件内含与 HEAD 相同的 commit SHA"
+  ],
+  "method": "文件内 40-hex SHA 提取 + 与 HEAD/标签比对；**时间接近不算绑定**",
+  "evidence": [
+    {
+      "path": ".rivet-config.json",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/blob.json",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/l4-mock-2.err.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/l4-mock-2.out.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/l4-mock-20260921-174256.err.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/l4-mock-20260921-174256.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/l4-mock-20260921-201138.err.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/l4-mock-20260921-201138.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/l4-mock-20260921-201740.err.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/l4-mock-20260921-201740.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/l4-mock-20260921-202819.err.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/l4-mock-20260921-202819.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/l4-mock-20260921-203627.err.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/l4-mock-20260921-203627.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/l4-mock-20260921-222734.err.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/l4-mock-20260921-222734.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/l4-mock-20260921-223749.err.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/l4-mock-20260921-223749.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/l4-mock.err.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/l4-mock.out.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/l4-qemu-prepare-2.err.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/l4-qemu-prepare-2.out.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/l4-qemu-prepare-3.err.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/l4-qemu-prepare-3.out.log",
+      "referenced_commit": "c7ee091cd0d1aa5e408c0590cfe702632a8e2f0e",
+      "binding": "PARTIALLY_BOUND"
+    },
+    {
+      "path": ".codex-build/l4-qemu-prepare.err.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/l4-qemu-prepare.out.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/l4-reuse-20260921-203341.err.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/l4-reuse-20260921-203341.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/phase2A-run.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/pytest.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/pytest_after.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/pytest_full.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/pytest_vdr.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/pytest_vdr2.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/run-authfix.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/run-final.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/run-final2.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/submission-manifest.json",
+      "referenced_commit": "6862f31a06e6d805f4a35ca1b90fe99097f56537",
+      "binding": "PARTIALLY_BOUND"
+    },
+    {
+      "path": ".codex-build/verify-4tuple-1.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-100.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-101.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-102.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-103.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-104.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-105.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-106.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-97.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-97b.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-98.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-99.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-append-75.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-append-76.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-append-77.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-append-78.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-append-79.md",
+      "referenced_commit": "cb285c326964ad97e026fa21cb071faad8631bc6",
+      "binding": "PARTIALLY_BOUND"
+    },
+    {
+      "path": ".codex-build/worklog-append-80.md",
+      "referenced_commit": "cb285c326964ad97e026fa21cb071faad8631bc6",
+      "binding": "PARTIALLY_BOUND"
+    },
+    {
+      "path": ".codex-build/worklog-append-81.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-append-82.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-append-83.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-append-84.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-append-85.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-append-86.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-append-87.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-append-88.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-append-89.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-append-90.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-append-91.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-append-92.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-append-93.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-append-94.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-append-95.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-append-96.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-append-teams1.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-append-teams10.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-append-teams11.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-append-teams12.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-append-teams13.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-append-teams2.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-append-teams3.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-append-teams4.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-append-teams5.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-append-teams6.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-append-teams7.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-append-teams8.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-append-teams9.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-append.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-append10.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-append2.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-append3.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-append4.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-append5.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-append6.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-append7.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-append8.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog-append9.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog126.tmp.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog127.tmp.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog128.tmp.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog129.tmp.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog130.tmp.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog131.tmp.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog132.tmp.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog133.tmp.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog134.tmp.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog135.tmp.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog136.tmp.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog137.tmp.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog138.tmp.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/worklog139.tmp.md",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/qemu_image_manifest.example.json",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/citations.json",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/bcast-node1-deploy.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/bcast-node2-deploy.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/br-deploy-bridge.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/br-deploy-bridge2.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/br-deploy-so.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/bridge-run.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/coap-errors-12346.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/coap-errors-12347.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/coap-node1-snmp-after.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/coap-node1-snmp-before.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/coap-node2-discovery-snmp.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/coap-node2-sendcount.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/coap2-deploy2.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/coap2-node1-after.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/coap2-node1-before.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/coap2-node1-provision.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/coap2-node2-after.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/coap2-node2-before.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/coap2-node2-bind.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/coap2-node2-net.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/coap2-node2-provision.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/coap3-node2-lo.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/coap4-node2-nolo.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/ctl-12346-provision.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/ctl-12347-provision.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/ctl-deploy-probe.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/ctl-run.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/ctl2-deploy-fixbind.so.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/ctl2-deploy-softbus_bridge.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/ctl2-deploy-softbus_probe.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/ctl2-run.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/ctl3-run.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/ctl4-12346-provision.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/ctl4-12347-provision.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/ctl4-deploy-fixbind.so.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/ctl4-deploy-softbus_bridge.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/ctl4-deploy-softbus_probe.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/ctl4-run.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/fix-deploy-12346-probe.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/fix-deploy-12346-so.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/fix-deploy-12347-probe.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/fix-deploy-12347-so.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/fix-node1-after.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/fix-node1-provision.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/fix-node2-after.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/fix-node2-provision.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/fix-restart-12346.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/fix-restart-12347.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/fix2-deploy1.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/fix2-deploy2.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/fix2-node1-result.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/fix2-node2-result.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/fix3-node1.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/fix3-node2.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/fix4-node1.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/fix4-node2.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/hf-12346-provision.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/hf-12347-provision.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/hostfwd-run.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/l3-node1-authport.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/l3-node1-authsession.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/l3-node1-check.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/l3-node1-diag.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/l3-node1-diag2.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/l3-node1-hichain-deploy.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/l3-node1-hichain-deploy2.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/l3-node1-host-after-join.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/l3-node1-host.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/l3-node1-host2.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/l3-node1-host3.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/l3-node1-probe-after.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/l3-node1-probe-deploy.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/l3-node1-probe-deploy2.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/l3-node1-provision.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/l3-node1-server-log.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/l3-node2-active-server.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/l3-node2-direct-trusted.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/l3-node2-discovery.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/l3-node2-hichain-deploy.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/l3-node2-join-fixedjson.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/l3-node2-probe-deploy.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/l3-node2-probe-deploy2.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/l3-node2-probe-trusted.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/l3-node2-provision.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/l3-report.json",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/l3-shim-run.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/l3-shim-run2.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/manual-run.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    },
+    {
+      "path": ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/node1-broadcast.log",
+      "referenced_commit": null,
+      "binding": "UNBOUND"
+    }
+  ]
+}

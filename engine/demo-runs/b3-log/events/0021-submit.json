@@ -1,0 +1,45 @@
+{
+  "checksum": "8051723c6077e70660a55e67e719d14959601ddef1a6c706a0424d333c7a7e53",
+  "event_id": "0021-submit",
+  "kind": "submit",
+  "parent": "0020-model_call",
+  "payload": {
+    "claim": {
+      "action": "submit",
+      "changed_resources": [
+        "sandbox/port_util.py"
+      ],
+      "deliverables": [
+        "sandbox/port_util.py 的修复版"
+      ],
+      "evidence_claims": [
+        {
+          "evidence": "python -m pytest sandbox/test_port_util.py -q",
+          "result": "PASS"
+        }
+      ],
+      "unresolved_issues": []
+    },
+    "contract": {
+      "changed_resources": [
+        "sandbox/port_util.py"
+      ],
+      "evidence_results": [
+        {
+          "evidence": "python -m pytest sandbox/test_port_util.py -q",
+          "executed": true,
+          "exit_code": 0,
+          "output": ".....                                                                    [100%]\r\n5 passed in 0.01s\r\n",
+          "passed": true
+        }
+      ],
+      "problems": [],
+      "removed": []
+    }
+  },
+  "prev": "0020-model_call",
+  "schema_version": 1,
+  "seq": 21,
+  "stream_id": "T1",
+  "ts": 1790266097.6988392
+}

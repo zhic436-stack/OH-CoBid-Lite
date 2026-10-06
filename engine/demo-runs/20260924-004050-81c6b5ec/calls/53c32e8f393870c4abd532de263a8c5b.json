@@ -1,0 +1,17 @@
+{
+  "agent_id": "deepseek-chat",
+  "checksum": "2c742c9006b6401ee12c95a994de7fb5e7476019d164beddfb8733d337c6631d",
+  "content": "[{\"claim\": \"port=0 会被 or 当成未设置，违反需求（0 是合法端口）\", \"affected_part\": \"get_port 的默认值处理\", \"severity\": \"major\", \"evidence\": {\"kind\": \"rule\", \"target\": \"no_placeholder\"}}]",
+  "created_at": 1790181651.0530863,
+  "family": "deepseek",
+  "key": "53c32e8f393870c4abd532de263a8c5b",
+  "model": "deepseek-chat",
+  "request_id": "ck-53c32e8f3938",
+  "run_id": "20260924-004050-81c6b5ec",
+  "schema_version": 1,
+  "step_id": "planner_done",
+  "usage": {
+    "completion_tokens": 40,
+    "prompt_tokens": 176
+  }
+}

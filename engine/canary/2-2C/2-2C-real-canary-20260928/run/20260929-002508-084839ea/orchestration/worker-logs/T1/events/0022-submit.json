@@ -1,0 +1,44 @@
+{
+  "checksum": "2330938bf21be38dc748a82b1cd0f11f033e8df118da0d0de29ca7dce70e14d8",
+  "event_id": "0022-submit",
+  "kind": "submit",
+  "parent": "0021-model_call",
+  "payload": {
+    "claim": {
+      "action": "submit",
+      "changed_resources": [],
+      "deliverables": [],
+      "evidence_claims": [
+        {
+          "evidence": "test -s input/requirements.md && test -s input/component_catalog.json",
+          "result": "FAIL"
+        }
+      ],
+      "unresolved_issues": [
+        "workspace 根目录为空，input/ 目录不存在，input/requirements.md 与 input/component_catalog.json 均不存在，无法读取或核对任何内容",
+        "允许执行的命令前缀受限，无法运行 ls/test 等命令来进一步探查或验证",
+        "因此无法生成需求约束、mandatory 组件和合法组件 ID 清单，也无法产出 analysis.json / execution_plan.json"
+      ]
+    },
+    "contract": {
+      "changed_resources": [],
+      "evidence_results": [
+        {
+          "evidence": "执行 `test -s input/requirements.md && test -s input/component_catalog.json`，并使用 JSON 解析器成功解析 `input/component_catalog.json`；生成的清单仅包含目录中存在的组件 ID。",
+          "executed": false,
+          "output": "证据命令不被允许执行: 命中黑名单: &",
+          "passed": null
+        }
+      ],
+      "problems": [
+        "deliverables 为空"
+      ],
+      "removed": []
+    }
+  },
+  "prev": "0021-model_call",
+  "schema_version": 2,
+  "seq": 22,
+  "stream_id": "T1",
+  "ts": 1790612847.6384661
+}

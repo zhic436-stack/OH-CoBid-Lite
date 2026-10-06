@@ -1,0 +1,77 @@
+{
+  "document": "CoBid 系统宪法（Permanent Invariants）",
+  "established": "Phase 3A closure（PHASE3A_CLOSED_FROZEN）",
+  "note": "这些已不是实现细节，而是系统宪法的一部分。任何后续阶段（含 Phase 3B）若与之冲突，以本文件为准；修改需显式裁定，不得顺手改动。",
+  "evidence_level_separation": {
+    "label": "PERMANENT_EVIDENCE_LEVEL_SEPARATION",
+    "phase3a_proves": "控制机器本身能完整、正确、fail-closed 地工作（deterministic，provider transport = fake）",
+    "phase3b_tests": "真实异构模型能否在这台机器里完成一次闭环并落到合法 terminal state",
+    "rule": "即使 Phase 3B 失败，也不得倒推 Phase 3A 未完成；两个证据层级永久分开，任何材料不得把二者合并陈述。"
+  },
+  "invariants": [
+    {
+      "id": "INV-1",
+      "name": "claim authority",
+      "statement": "Orchestrator 表达调度意图；WorkerRuntime 拥有 claim authority。",
+      "mechanism": "编排器调用 Worker 时任务仍为 READY；认领由 Worker 自己在 board 上完成",
+      "protection": "test_final_integration_3a.py::test_happy_three_task_e2e (1b: pre_worker_state == READY)"
+    },
+    {
+      "id": "INV-2",
+      "name": "completion authority",
+      "statement": "Worker 不能决定 DONE；ReviewGate 拥有 DONE/BLOCKED authority。",
+      "mechanism": "Worker 提交后状态只能是 REVIEW；DONE/BLOCKED 只由 ReviewGate 裁决产出",
+      "protection": "gate invocation 计数 + canonical derive_run_status；禁止手工写 task state"
+    },
+    {
+      "id": "INV-3",
+      "name": "reviewable-but-unacceptable must reach REVIEW",
+      "statement": "合法但不合格的交付物必须能够到达 REVIEW，然后被 BLOCKED。",
+      "mechanism": "Worker 正常产出 + submission accepted → REVIEW → ReviewGate 真实验收失败 （CHECKER_FAIL）→ BLOCKED",
+      "protection": "test_final_integration_3a.py::test_upstream_blocked_descendants_never_admitted"
+    },
+    {
+      "id": "INV-4",
+      "name": "pre-Review fail-closed",
+      "statement": "非法/空交付物必须在 ReviewGate 之前 fail-closed。",
+      "mechanism": "WorkerRuntime submission contract 拒绝 ⇒ 状态不进入 REVIEW ⇒ Gate 永不被调用",
+      "protection": "test_final_integration_3a.py::test_empty_output_never_reaches_review_gate（gate invocations == 0）"
+    },
+    {
+      "id": "INV-5",
+      "name": "dependency admission",
+      "statement": "上游 BLOCKED 后，下游不能被 claim。",
+      "mechanism": "依赖准入以依赖全部 DONE 为条件；BLOCKED 依赖永久阻止 descendant admission；**task physical state 与 run-level causal reachability 保持分离**（不要求下游物理变为 BLOCKED）",
+      "protection": "test_upstream_blocked_descendants_never_admitted（T-B/T-C claim/worker/gate 全 0）"
+    },
+    {
+      "id": "INV-6",
+      "name": "planner raw is provenance only",
+      "statement": "Planner raw response 是 provenance，不是 executable authority。",
+      "mechanism": "raw 在任何 parse/validation 之前落盘（失败后仍可审计）；可执行 plan 只能经 parse → schema → capability → dispatch 产出",
+      "protection": "test_planner_raw_persistence.py（含 AST 顺序证明）+ test_d4_raw_artifact_produced_by_real_dispatch"
+    },
+    {
+      "id": "INV-7",
+      "name": "gate invocation != model call",
+      "statement": "Gate invocation 和模型调用不是一回事。",
+      "mechanism": "分开统计 review_gate_invocations 与 reviewer_path_invocations；provider_transport 必须显式标注（fake / real）",
+      "protection": "e2e-happy-path.json / e2e-blocked-path.json 的字段与 wording_lock"
+    },
+    {
+      "id": "INV-8",
+      "name": "no model call when program suffices",
+      "statement": "程序已经足以裁决时，不需要额外调用模型。",
+      "mechanism": "程序预验收失败即直接判 BLOCKED，不请 Reviewer 模型",
+      "protection": "blocked 路径实测 gate invocation > 0 且 reviewer 模型调用 = 0（**具体控制路径事实**；不得扩张为系统整体 token 下降已被测量证明）"
+    },
+    {
+      "id": "INV-9",
+      "name": "single terminal authority",
+      "statement": "runner 只认 derive_run_status + is_terminal_run_status，不得自建结束判断。",
+      "mechanism": "run loop 的终态判断统一走 canonical helper；无可用 action 时不得自旋、不得伪造 SUCCESS、不得私判 BLOCKED",
+      "protection": "test_runner_terminal_authority.py（AST 调用链证明） + test_run_status_transitive.py（六类 DAG）"
+    }
+  ],
+  "legacy_fields_kept": {}
+}

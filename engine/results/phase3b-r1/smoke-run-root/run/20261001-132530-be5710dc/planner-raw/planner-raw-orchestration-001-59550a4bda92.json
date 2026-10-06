@@ -1,0 +1,10 @@
+{
+  "authority": "provenance_only_not_executable",
+  "bytes": 267,
+  "call_seq": 1,
+  "model": "gpt-5.5",
+  "provider": "lingyu",
+  "raw_text": "{\"tasks\": [{\"task_id\": \"T-A\", \"objective\": \"TASK-A \\u5199 sandbox/a.txt\", \"deliverables\": [\"sandbox/a.txt\"], \"dependencies\": [], \"required_capabilities\": [\"coding\"], \"required_tools\": [], \"acceptance\": \"sandbox/a.txt \\u5b58\\u5728\\u4e14\\u975e\\u7a7a\"}], \"coverage\": {}}",
+  "run_id": "orchestration",
+  "sha256": "59550a4bda927614a0051fbb718face012e73092d8b2f5882247db450ab8b03e"
+}

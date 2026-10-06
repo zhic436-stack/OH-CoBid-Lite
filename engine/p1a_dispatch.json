@@ -1,0 +1,96 @@
+{
+  "status": "DISPATCH_INVALID",
+  "dispatch_allowed": false,
+  "reason": "存在 2 条机械校验失败，拒绝开工",
+  "gate": {
+    "lock_state": "LOCK_RESOLVED",
+    "execution_allowed": true
+  },
+  "tasks": [
+    {
+      "task_id": "T1",
+      "objective": "修正端口解析逻辑，使缺失或 None 使用默认端口，其他值转换为整数并校验 0-65535 范围。",
+      "deliverables": [
+        "更新 get_port 实现，支持端口 0、数字字符串、空字符串及越界值的正确处理。"
+      ],
+      "dependencies": [],
+      "required_capabilities": [
+        "coding",
+        "logic"
+      ],
+      "required_tools": [
+        "tools"
+      ],
+      "evidence": [
+        "运行 python sandbox/check_port_fix.py，命令成功退出并通过端口 0、越界端口及空字符串场景的检查。"
+      ],
+      "affected_resources": [
+        "get_port 所在实现文件"
+      ],
+      "plan_refs": [
+        "最小修改是显式判断 None，再转换并校验范围。",
+        "port = config.get(\"port\")\n    if port is None:\n        return DEFAULT_PORT"
+      ]
+    },
+    {
+      "task_id": "T2",
+      "objective": "验证端口修复覆盖端口 0、非法范围和空字符串三类缺陷。",
+      "deliverables": [
+        "完成并通过 sandbox/check_port_fix.py 的自动化验收。"
+      ],
+      "dependencies": [
+        "T1"
+      ],
+      "required_capabilities": [
+        "verify",
+        "reasoning"
+      ],
+      "required_tools": [
+        "tools"
+      ],
+      "evidence": [
+        "执行 python sandbox/check_port_fix.py，进程返回码为 0，且脚本输出显示全部检查通过。"
+      ],
+      "affected_resources": [
+        "sandbox/check_port_fix.py",
+        "get_port 所在实现文件"
+      ],
+      "plan_refs": [
+        "机检证据：\n\n```json\n{\"kind\":\"command\",\"target\":\"python sandbox/check_port_fix.py\"}\n```",
+        "配置 {\"port\": \"\"} 时，当前代码返回 `8080`。但该键已经配置，不能因为值是假值就回退默认端口。"
+      ]
+    }
+  ],
+  "topo_order": [
+    "T1",
+    "T2"
+  ],
+  "candidates": {
+    "T1": [],
+    "T2": []
+  },
+  "constraints": [],
+  "validation": {
+    "issues": [
+      {
+        "kind": "NO_ELIGIBLE_AGENT",
+        "task_id": "T1",
+        "detail": "没有 AVAILABLE + role(worker) 合格 + capability(coding,logic) 满足的候选 Agent"
+      },
+      {
+        "kind": "NO_ELIGIBLE_AGENT",
+        "task_id": "T2",
+        "detail": "没有 AVAILABLE + role(worker) 合格 + capability(verify,reasoning) 满足的候选 Agent"
+      }
+    ]
+  },
+  "cost": {
+    "calls": 1,
+    "usage": {
+      "prompt_tokens": 5211,
+      "completion_tokens": 641
+    }
+  },
+  "run_dir": "D:\\CoBid-Desk\\real-runs/20260924-004529-6b4dee03",
+  "planner": "gpt-5.5"
+}

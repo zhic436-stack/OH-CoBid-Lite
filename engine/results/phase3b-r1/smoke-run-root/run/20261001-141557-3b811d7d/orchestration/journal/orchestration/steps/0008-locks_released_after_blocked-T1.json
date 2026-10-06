@@ -1,0 +1,30 @@
+{
+  "checksum": "eaa8eddd8460e597e66a03d63b6be724580ed181d2025813de19818e9710b392",
+  "context_pack": {
+    "id": "legacy-full-history",
+    "version": 1
+  },
+  "created_at": 1790835357.9371786,
+  "extra": {},
+  "parent_step_id": null,
+  "run_id": "orchestration",
+  "schema_version": 1,
+  "seq": 8,
+  "state_after": {
+    "keys": [
+      "sandbox/a.txt"
+    ],
+    "result": {
+      "ok": true,
+      "reason": "RELEASED",
+      "released": [
+        "d:/cobid-desk/results/phase3b-r1/smoke-run-root/workspace/sandbox/a.txt"
+      ],
+      "skipped": []
+    }
+  },
+  "state_before": {},
+  "status": "OK",
+  "step_id": "locks_released_after_blocked-T1",
+  "workflow_fingerprint": null
+}

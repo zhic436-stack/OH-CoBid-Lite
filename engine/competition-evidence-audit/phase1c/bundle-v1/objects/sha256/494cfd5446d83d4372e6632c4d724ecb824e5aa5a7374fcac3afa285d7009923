@@ -1,0 +1,73 @@
+
+---
+
+## 会话 97（2026-09-16）｜证据引用可核验化：修掉「拿失败运行当成功证据」
+
+**起因**：复核提交包时顺手查了证据目录的 Git 跟踪状态，发现三处同类缺陷，全部属于「文档断言 vs 磁盘证据」不一致。
+
+### 一、三处缺陷（都附证据）
+
+**D1 引用错目录（P0）**
+`adapters/ohos/evidence/BRIDGE-CHANNEL-REPORT.md:19` 引用的证据目录是 `qemu-runs/20260916-123124-bridge/`，但该目录：
+- `verdict.txt` = `CHANNEL_OK=False` / `VERDICT=BRIDGE_CHANNEL_FAILED`
+- `host-bridge.log` 只有 `HOST_LISTEN` / `HOST_ACCEPT` / `HOST_DISCOVER`，**没有**报告第 26 行引用的
+  `HOST_DONE port=19627 devices=True`（而那正是第 34 行「`VERDICT=BRIDGE_CHANNEL_VERIFIED`」的依据）
+
+逐行比对 `host-bridge.log`：报告引用那几行只出现在 `20260916-123832-bridge/`（12:38 起跑、12:39 落判，
+`CHANNEL_OK=True`，且**只有它有** `host-bridge.json`）。也就是说，**报告拿一次失败的运行去支撑「已验证」的结论**
+——这是证据链里最不能留的错，评委只要点开目录就能看穿。
+
+**D2 同一能力两处相反表述（P0）**
+- `L3-REPORT.md` 第一节结论表（2026-09-15 快照）写「CoAP 设备发现 ❌ 未达成」
+- `adapters/ohos/evidence/README.md` 的 "What is not claimed" 也写发现仍 `found=0`
+- 但 `L3-REPORT.md` **第十四节**（2026-09-16 结案）已是「三段全绿、证据同源」，`discovery.ok = True`；
+  `docs/handoff_to_dsh.md:109` 也写「结案：已通过」
+
+两边说的都是真话（一个是当时、一个是现在），但**读者无法知道哪个是现行的**——提交包里同一项能力出现两种相反说法。
+
+**D3 证据没入库（P1）**
+330 个 bridge 期证据文件（89 个运行目录）**未被 Git 跟踪**，而 `docs/通信底座冻结-v1.0.md:7`、
+`docs/openharmony关联证据.md:78`、`docs/外部会诊交接.md:38,102` 都在引用它们 → **克隆后引用全部悬空**。
+（l3 期的 `run-*` 目录一直是跟踪的，只有 bridge 期这批漏了。）
+
+### 二、修法
+
+1. **D1** 改引用为 `20260916-123832-bridge`，并在原处留「引用更正」（错因、比对方法、防复发手段）。
+   成功那条与失败的反例**都**登记进索引——失败运行也是证据，登记后它才不会再被误引。
+2. **D2** 按「不改历史、只加指针」处理：`L3-REPORT.md` 第一节加指针指向第十四节的现行口径；
+   `evidence/README.md` 状态段与「未主张」段改为与第十四节一致，并保留三条真实边界
+   （Python `discover()` 仍未接线 / 发现依赖 `LD_PRELOAD` 垫片、`-NoShim` 是必需性对照 / L4 无产物）。
+3. **D3** 全部入库；并加 `.gitattributes` 的 `adapters/ohos/evidence/** -text`，
+   **保证证据按原始字节提交**（校验：`git rev-parse :<path>` == `git hash-object -- <path>`，两个样本均一致）。
+   证据被人为改写行尾，本身就是一种证据污染。
+
+### 三、新增：可执行校验（这类错不再靠人眼）
+
+- `adapters/ohos/evidence/citations.json`：**断言 → 证据目录 → 期望裁决**索引。
+  连反例也登记：`bridge-roundtrip-discover-wrong-dir-rejected` 明确记下
+  「123124 那次只有 `HOST_DISCOVER`、没有 `HOST_DONE`，判 FAILED」。
+- `tools/check_evidence_citations.py`（纯标准库）四条规则：
+  - R1 提交面文档引用的 `qemu-runs/<目录>` 必须已登记（WORKLOG 是追加式历史，不扫描）
+  - R2 每条期望必须在磁盘成立（`text_contains` / `text_absent` / `json_path_eq`）
+  - R3 被引用目录内每个文件必须已被 Git 跟踪（否则克隆后引用悬空）
+  - R4 形如 `qemu-runs/<8位日期>-<6位时间>` 的目录必须真的存在
+- `tools/check_submission.py` 增加 required 项 `evidence-citations`。
+
+**验证输出**：
+
+    python tools\check_evidence_citations.py
+      [OK] l3-device-trust-and-directed-chain              qemu-runs/run-20260916-092052
+      [OK] l3-first-green-run                              qemu-runs/run-20260915-124932
+      [OK] bridge-roundtrip-discover                       qemu-runs/20260916-123832-bridge
+      [OK] bridge-roundtrip-discover-wrong-dir-rejected    qemu-runs/20260916-123124-bridge
+      [OK] bridge-six-criteria                             qemu-runs/20260916-200336-bridge
+      [OK] serial-recv-enotsock-diagnosis                  qemu-runs/20260916-122135-serial-diag
+      evidence_citations_ok=True (6 条断言全部核对通过；6 个被引用的证据目录均已登记)
+
+    python tools\check_submission.py -> 17 OK / 1 PENDING
+      （唯一 PENDING 仍是 deliverables/video-or-slides，属既定延后项）
+
+**提交**：`ea4e263`，已 push（`5031e86..ea4e263`）。
+
+**边界遵守**：未改实验代码、未改 DSoftBus、未改冻结配置、未新增业务功能；
+本轮只动证据的引用、入库与校验。

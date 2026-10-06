@@ -1,0 +1,21 @@
+{
+  "checksum": "51946eff705e3ac38e9b1e58327302029ef541ad4d47d01f1ca77a986aad66aa",
+  "context_pack": {
+    "id": "legacy-full-history",
+    "version": 1
+  },
+  "created_at": 1790835957.8931754,
+  "extra": {},
+  "parent_step_id": null,
+  "run_id": "orchestration",
+  "schema_version": 1,
+  "seq": 9,
+  "state_after": {
+    "rc": 0,
+    "task_id": "T1"
+  },
+  "state_before": {},
+  "status": "OK",
+  "step_id": "review_returned-T1",
+  "workflow_fingerprint": null
+}

@@ -1,0 +1,40 @@
+{
+  "checksum": "615906333c8515171e00db84bde67b61bb88dbacae13fd508c19bdbb519f219e",
+  "event_id": "0004-decision",
+  "kind": "decision",
+  "parent": null,
+  "payload": {
+    "board_transition": {
+      "from": "REVIEW",
+      "ok": true,
+      "task_id": "T1",
+      "to": "DONE"
+    },
+    "carried_notes": [],
+    "evidence_results": [
+      {
+        "evidence": "python -c pass",
+        "executed": true,
+        "exit_code": 0,
+        "output": "",
+        "passed": true
+      }
+    ],
+    "objections_total": 0,
+    "ok": true,
+    "pre_accept_ok": true,
+    "rejected": [],
+    "repairs_done": 0,
+    "resolved": [],
+    "reviewer_calls_replayed": 0,
+    "reviewer_calls_this_process": 1,
+    "status": "DONE",
+    "unresolved_blocking": [],
+    "unresolved_nonblocking": []
+  },
+  "prev": "0003-reviewer_result",
+  "schema_version": 2,
+  "seq": 4,
+  "stream_id": "T1",
+  "ts": 1790835957.886981
+}

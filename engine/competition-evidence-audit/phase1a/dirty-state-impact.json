@@ -1,0 +1,183 @@
+{
+  "generated_at": "2026-09-29 01:36:11",
+  "dirty_count": 24,
+  "by_class": {
+    "EVIDENCE_RELEVANT": 24,
+    "SOURCE_RELEVANT": 0,
+    "DOC_ONLY": 0,
+    "UNRELATED": 0,
+    "UNKNOWN": 0
+  },
+  "affecting_submission_or_evidence": 24,
+  "handled": "只读记录；未 clean / 未 commit / 未修改",
+  "entries": [
+    {
+      "code": "M",
+      "path": "dapters\\ohos\\evidence\\qemu-runs\\session.json",
+      "class": "EVIDENCE_RELEVANT",
+      "affects_submission_source": false,
+      "affects_evidence": true
+    },
+    {
+      "code": "??",
+      "path": "adapters\\ohos\\evidence\\qemu-runs\\20260921-120258-bridge\\",
+      "class": "EVIDENCE_RELEVANT",
+      "affects_submission_source": false,
+      "affects_evidence": true
+    },
+    {
+      "code": "??",
+      "path": "adapters\\ohos\\evidence\\qemu-runs\\20260921-120700-bridge\\",
+      "class": "EVIDENCE_RELEVANT",
+      "affects_submission_source": false,
+      "affects_evidence": true
+    },
+    {
+      "code": "??",
+      "path": "adapters\\ohos\\evidence\\qemu-runs\\20260921-121032-bridge\\",
+      "class": "EVIDENCE_RELEVANT",
+      "affects_submission_source": false,
+      "affects_evidence": true
+    },
+    {
+      "code": "??",
+      "path": "adapters\\ohos\\evidence\\qemu-runs\\20260921-121036\\",
+      "class": "EVIDENCE_RELEVANT",
+      "affects_submission_source": false,
+      "affects_evidence": true
+    },
+    {
+      "code": "??",
+      "path": "adapters\\ohos\\evidence\\qemu-runs\\20260921-173154-l4\\",
+      "class": "EVIDENCE_RELEVANT",
+      "affects_submission_source": false,
+      "affects_evidence": true
+    },
+    {
+      "code": "??",
+      "path": "adapters\\ohos\\evidence\\qemu-runs\\20260921-174257-l4\\",
+      "class": "EVIDENCE_RELEVANT",
+      "affects_submission_source": false,
+      "affects_evidence": true
+    },
+    {
+      "code": "??",
+      "path": "adapters\\ohos\\evidence\\qemu-runs\\20260921-174257\\",
+      "class": "EVIDENCE_RELEVANT",
+      "affects_submission_source": false,
+      "affects_evidence": true
+    },
+    {
+      "code": "??",
+      "path": "adapters\\ohos\\evidence\\qemu-runs\\20260921-201139-l4\\",
+      "class": "EVIDENCE_RELEVANT",
+      "affects_submission_source": false,
+      "affects_evidence": true
+    },
+    {
+      "code": "??",
+      "path": "adapters\\ohos\\evidence\\qemu-runs\\20260921-201140\\",
+      "class": "EVIDENCE_RELEVANT",
+      "affects_submission_source": false,
+      "affects_evidence": true
+    },
+    {
+      "code": "??",
+      "path": "adapters\\ohos\\evidence\\qemu-runs\\20260921-201740-l4\\",
+      "class": "EVIDENCE_RELEVANT",
+      "affects_submission_source": false,
+      "affects_evidence": true
+    },
+    {
+      "code": "??",
+      "path": "adapters\\ohos\\evidence\\qemu-runs\\20260921-201741\\",
+      "class": "EVIDENCE_RELEVANT",
+      "affects_submission_source": false,
+      "affects_evidence": true
+    },
+    {
+      "code": "??",
+      "path": "adapters\\ohos\\evidence\\qemu-runs\\20260921-202819-l4\\",
+      "class": "EVIDENCE_RELEVANT",
+      "affects_submission_source": false,
+      "affects_evidence": true
+    },
+    {
+      "code": "??",
+      "path": "adapters\\ohos\\evidence\\qemu-runs\\20260921-202820\\",
+      "class": "EVIDENCE_RELEVANT",
+      "affects_submission_source": false,
+      "affects_evidence": true
+    },
+    {
+      "code": "??",
+      "path": "adapters\\ohos\\evidence\\qemu-runs\\20260921-203342-l4\\",
+      "class": "EVIDENCE_RELEVANT",
+      "affects_submission_source": false,
+      "affects_evidence": true
+    },
+    {
+      "code": "??",
+      "path": "adapters\\ohos\\evidence\\qemu-runs\\20260921-203628-l4\\",
+      "class": "EVIDENCE_RELEVANT",
+      "affects_submission_source": false,
+      "affects_evidence": true
+    },
+    {
+      "code": "??",
+      "path": "adapters\\ohos\\evidence\\qemu-runs\\20260921-203628\\",
+      "class": "EVIDENCE_RELEVANT",
+      "affects_submission_source": false,
+      "affects_evidence": true
+    },
+    {
+      "code": "??",
+      "path": "adapters\\ohos\\evidence\\qemu-runs\\20260921-222734-l4\\",
+      "class": "EVIDENCE_RELEVANT",
+      "affects_submission_source": false,
+      "affects_evidence": true
+    },
+    {
+      "code": "??",
+      "path": "adapters\\ohos\\evidence\\qemu-runs\\20260921-222735\\",
+      "class": "EVIDENCE_RELEVANT",
+      "affects_submission_source": false,
+      "affects_evidence": true
+    },
+    {
+      "code": "??",
+      "path": "adapters\\ohos\\evidence\\qemu-runs\\20260921-223750\\",
+      "class": "EVIDENCE_RELEVANT",
+      "affects_submission_source": false,
+      "affects_evidence": true
+    },
+    {
+      "code": "??",
+      "path": "results\\l4-dsoftbus-mock-20260921-203627.json",
+      "class": "EVIDENCE_RELEVANT",
+      "affects_submission_source": false,
+      "affects_evidence": true
+    },
+    {
+      "code": "??",
+      "path": "results\\l4-dsoftbus-mock-20260921-203627_tasks\\",
+      "class": "EVIDENCE_RELEVANT",
+      "affects_submission_source": false,
+      "affects_evidence": true
+    },
+    {
+      "code": "??",
+      "path": "results\\l4-dsoftbus-mock-20260921-222734.json",
+      "class": "EVIDENCE_RELEVANT",
+      "affects_submission_source": false,
+      "affects_evidence": true
+    },
+    {
+      "code": "??",
+      "path": "results\\l4-dsoftbus-mock-20260921-222734_tasks\\",
+      "class": "EVIDENCE_RELEVANT",
+      "affects_submission_source": false,
+      "affects_evidence": true
+    }
+  ]
+}

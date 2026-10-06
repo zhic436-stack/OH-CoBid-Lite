@@ -1,0 +1,17 @@
+{
+  "checksum": "a4a62cc52e1dac921c0ae34577e75481a4b590165f2da2d03bff71fc9de6d50f",
+  "event_id": "0003-write_file",
+  "kind": "write_file",
+  "parent": "0002-model_call",
+  "payload": {
+    "bytes": 40,
+    "created": true,
+    "path": "sandbox/a.txt",
+    "sha256": "51807b1ba8caf2dfb715dd929f0230c70402225a875aface4253c2d4c7073f81"
+  },
+  "prev": "0002-model_call",
+  "schema_version": 2,
+  "seq": 3,
+  "stream_id": "T1",
+  "ts": 1790834648.6532764
+}

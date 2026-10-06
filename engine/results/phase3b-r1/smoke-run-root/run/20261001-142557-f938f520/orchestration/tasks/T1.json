@@ -1,0 +1,21 @@
+{
+  "affected_resources": [
+    "sandbox/a.txt"
+  ],
+  "deliverables": [
+    "sandbox/a.txt"
+  ],
+  "dependencies": [],
+  "evidence": [
+    "python -c pass"
+  ],
+  "objective": "写 sandbox/a.txt",
+  "plan_refs": [
+    "{\"ok\": true,"
+  ],
+  "required_capabilities": [
+    "coding"
+  ],
+  "required_tools": [],
+  "task_id": "T1"
+}

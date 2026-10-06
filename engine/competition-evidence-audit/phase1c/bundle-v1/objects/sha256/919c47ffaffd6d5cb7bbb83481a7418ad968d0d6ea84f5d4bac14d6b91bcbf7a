@@ -1,0 +1,30 @@
+fix(bridge): normalize payload length across softbus and tty framing
+
+根因（2026-09-16 parser attribution 实验实锤）：宿主侧那条 __unparsable__ 就是我们自己的
+recv 帧，花括号 2 开 1 闭——少了最后一个 }。缺陷横跨三处：
+
+1. 发端 softbus_bridge.c SendBytes(payload, strlen(payload) + 1) 把 C 字符串的终止 NUL
+   当成协议数据发上了总线（宿主 JSON 112 字节 → 线上 113 字节）。SendBytes 是字节流
+   接口，不是 C 字符串接口。
+2. 收端 OnBytesReceived 按 data_len(=113) 原样 memcpy，把那个 NUL 拷进了要发给宿主的帧
+   （落在 frame[151]）。
+3. SendFrame 用 strlen(payload) 算长度，在 frame[151] 的 NUL 处提前结束，声明长度与实际
+   写入都变 151，末尾那个 } 被静默丢弃 → 宿主收到一条完整、自洽、但不合法的 JSON 帧。
+
+逐项对账（全部实测）：BRIDGE_SEND bytes=113 / CALLBACK_ENTER len=113 / frame_bytes=153 /
+线上头 00000097=151 / body 151 / 2 开 1 闭。DSoftBus 一直打的
+'[TRAN]head not enough, recv biz head next time.' 也与「载荷末尾多一个 NUL」吻合。
+
+改动：
+- A（根治，发端）：SendBytes 只发 strlen(payload) 字节；日志由 bytes= 改为 payload_len=，
+  避免「113」这个含 NUL 的数继续误导后来的读者。
+- B（边界防御，收端）：OnBytesReceived 若末尾字节是 NUL 则只缩短「要转发的长度」，
+  原始 DSoftBus 长度不改写，并打 raw_len/normalized_len/trim_nul 留痕。对端若是
+  softbus_probe、第三个节点或别的语言实现，也不会再被吃掉一个字节。
+- C（SendFrame 改显式长度）暂缓：避免同轮多变量，留作健壮性/可复现评分项。
+
+观测探针全部保留：BRIDGE_BUILD_ID / CALLBACK_ENTER / CALLBACK_BODY / TTY_FORWARD_ATTEMPT。
+run_bridge_channel.ps1：判据改为跑前预登记六项（OPEN_OK / CALLBACK_ENTER / CALLBACK_BODY /
+TTY_FORWARD / recv_frames / bad_frames），客人侧日志提前到判定之前采集，并写进 verdict.txt。
+
+不含：worker 化、加锁、协议改动、三节点扩展。

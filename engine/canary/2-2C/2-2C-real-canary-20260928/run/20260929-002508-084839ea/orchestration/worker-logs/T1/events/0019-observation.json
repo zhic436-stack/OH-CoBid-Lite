@@ -1,0 +1,20 @@
+{
+  "checksum": "8242bb204858ba0997317c31eac842db7fefb9f5d2f7168e42dbdd22b49a5f04",
+  "event_id": "0019-observation",
+  "kind": "observation",
+  "parent": "0017-model_call",
+  "payload": {
+    "action": "run_command",
+    "result": {
+      "command": "test -s input/requirements.md",
+      "kind": "DENIED",
+      "ok": false,
+      "reason": "命令不在允许前缀内"
+    }
+  },
+  "prev": "0018-denied",
+  "schema_version": 2,
+  "seq": 19,
+  "stream_id": "T1",
+  "ts": 1790612846.0436096
+}

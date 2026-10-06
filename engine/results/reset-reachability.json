@@ -1,0 +1,220 @@
+{
+  "F_memo_policy_isolation": {
+    "first_divergent_call": 3,
+    "isolation_mechanism": "call_key 的 body 含 `messages`（run_store.py:376-377）⇒ 不同 prompt 必然不同 key；policy 不进入 sf，也不靠 sf 隔离",
+    "keys_differ": true,
+    "memo_keys": [
+      "f748931781c3bb12f07dc0dd57997e3c",
+      "0e98998f936d50220d7b48d557fd0b2e"
+    ],
+    "policy_not_in_semantics_fingerprint": true,
+    "verdict": "MEMO_POLICY_ISOLATION = PASS"
+  },
+  "G_policy_identity": {
+    "effective_policy_digest_prod": "169bce5e3e509b6634c5b9d91fed05071fcae234093b529f5eddb272f76f3c54",
+    "effective_policy_digest_testonly": "bff0ed5a5345bc0c517dd38cbe0d5ceb0ac2a71e7b47e7f74fa29f2259e8e447",
+    "freeze_can_show_reset_state": {
+      "prod_basis": "explicit_disabled",
+      "testonly_basis": "explicit_enabled"
+    },
+    "historical_run_interpretation": "freeze 里没有 state_segment / reset_reachability 痕迹 ⇒ 按 `legacy_missing_state_segment` 解释：当时配置路径不可达、reset 不可用；**不得**回填成 reset-enabled。",
+    "note": "policy_digest 是审计/freeze identity，**不**自动证明 prompt semantics identity；memo 安全以 F 项的实际碰撞对照为准。",
+    "raw_policy_digest_after": "21980713276ac03366759432a4a31d11ed76785dd872e6905d8a09807ac4ee90",
+    "raw_policy_digest_before": "397f434dea0b3bd72c37fccb4071626aa59219c041f45ec551f4cbc07106dc45",
+    "raw_policy_digest_changed": true
+  },
+  "RCH_1_default_disabled": {
+    "fired_under_max_pressure": false,
+    "reachability": {
+      "active": false,
+      "basis": "explicit_disabled",
+      "note": "本函数只回答『配置路径是否可达、当前是否开启』；不回答『阈值应该是多少』（1-5 明确不做 threshold tuning）。",
+      "reachable_through_loader": true,
+      "reset_enabled": false,
+      "state_segment_keys": [
+        "enabled"
+      ],
+      "state_segment_present_in_policy": true,
+      "supported_keys": {
+        "bool": [
+          "enabled",
+          "reset_on_reject",
+          "reset_on_failure",
+          "reset_on_artifact_churn"
+        ],
+        "int": [
+          "segment_token_budget",
+          "max_deltas",
+          "min_steps_remaining"
+        ],
+        "unknown_keys_are_ignored_with_warning": true
+      }
+    },
+    "reason": null,
+    "resets_on_24_step_fixture": 0,
+    "trigger_states": [
+      "disabled"
+    ],
+    "verdict": "PASS"
+  },
+  "RCH_1b_disabled_vs_unreachable_distinguishable": {
+    "disabled_basis": "explicit_disabled",
+    "legacy_missing_basis": "legacy_missing_state_segment",
+    "legacy_trigger_states": [
+      "disabled",
+      "threshold_unknown"
+    ],
+    "verdict": "PASS"
+  },
+  "RCH_2_explicit_policy_through_real_loader": {
+    "effective_state_segment": {
+      "enabled": true,
+      "max_deltas": 2
+    },
+    "loader_source": "D:\\CoBid-Desk\\test-fixtures\\test_only_reset_policy.json",
+    "reaches_should_reset": true,
+    "reason": "T2: 2 vs 2",
+    "verdict": "PASS"
+  },
+  "RCH_3_multiple_epochs_reachable": {
+    "epoch_sequence": [
+      0,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+    ],
+    "reconciliations_all_match": true,
+    "reset_count": 23,
+    "reset_reasons": [
+      "T2: 2 vs 2",
+      "T2: 2 vs 2",
+      "T2: 2 vs 2",
+      "T2: 2 vs 2",
+      "T2: 2 vs 2",
+      "T2: 2 vs 2",
+      "T2: 2 vs 2",
+      "T2: 2 vs 2",
+      "T2: 2 vs 2",
+      "T2: 2 vs 2",
+      "T2: 2 vs 2",
+      "T2: 2 vs 2",
+      "T2: 2 vs 2",
+      "T2: 2 vs 2",
+      "T2: 2 vs 2",
+      "T2: 2 vs 2",
+      "T2: 2 vs 2",
+      "T2: 2 vs 2",
+      "T2: 2 vs 2",
+      "T2: 2 vs 2",
+      "T2: 2 vs 2",
+      "T2: 2 vs 2",
+      "T2: 2 vs 2"
+    ],
+    "verdict": "PASS"
+  },
+  "RCH_3_note": "只证明 mechanism reachable；**不**证明 threshold good，**不**证明 reset beneficial。",
+  "RCH_4_default_prompt_byte_identical": {
+    "frozen_7step_digest_before": "782dcadf8101ae02b1a0ef6dcf40a4884a14d2da967fb1ffc1308323812573df",
+    "frozen_7step_digest_now": "782dcadf8101ae02b1a0ef6dcf40a4884a14d2da967fb1ffc1308323812573df",
+    "long_horizon_64step_prompt_set_digest_before": "fe3286cafc8a87fd342084b4fe1199dde1ecdbfb2ad28d38142b9cc9397a7827",
+    "long_horizon_64step_prompt_set_digest_now": "fe3286cafc8a87fd342084b4fe1199dde1ecdbfb2ad28d38142b9cc9397a7827",
+    "preflight_all_pass": true,
+    "recorded_replay": {
+      "log-A": "PASS",
+      "log-B": "PASS"
+    },
+    "verdict": "PASS"
+  },
+  "RCH_5_reset_changes_assembly": {
+    "deltas_after_reset": 1,
+    "epoch_default_policy": 0,
+    "epoch_test_policy": 1,
+    "first_reset_call": 1,
+    "max_deltas_threshold": 2,
+    "messages_digest_differ": true,
+    "verdict": "PASS"
+  },
+  "RCH_6_determinism": {
+    "epoch_sequence": [
+      0,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+    ],
+    "identical": true,
+    "verdict": "PASS"
+  },
+  "T5_registered_not_fixed": {
+    "detail": "epoch_state._stats() 把 steps_remaining 恒置 None ⇒ 即使配上 min_steps_remaining，T5 也停在 threshold_unknown、永不触发。",
+    "finding": "T5_OBSERVED_VALUE_NEVER_COMPUTED",
+    "fixed_this_round": false,
+    "why": "修它需要 max_steps 的取值决策，属 reachability 之外的语义变更。"
+  },
+  "all_pass": true,
+  "classification": "PRODUCTION_RESET_REACHABILITY_BROKEN (repaired)",
+  "fingerprints_and_golden_vectors": {
+    "change_reason": "reset configuration reachability repair",
+    "changed_files": [
+      "context_manager.py",
+      "epoch_state.py"
+    ],
+    "memo_legacy_golden": true,
+    "memo_v3_golden": true,
+    "sf_v3_golden": true,
+    "wf_fingerprint_legacy_before": "cf278390e3daa405a14a376bed3075cd3b0c1178deb1af8d3aec9822e9813ea7",
+    "wf_fingerprint_legacy_now": "e26934b8e2cfc0b90e9facdf01c90c49dd508202436c5d3ef2752c590436bfe4",
+    "wf_fingerprint_v3_now": "8a12691721f309c859ea0a49df55c2e07c4ac23227dd6874b87b8f66c3a6a591"
+  },
+  "gate_summary": {
+    "F_memo_policy_isolation": "MEMO_POLICY_ISOLATION = PASS",
+    "RCH_1_default_disabled": "PASS",
+    "RCH_1b_disabled_vs_unreachable_distinguishable": "PASS",
+    "RCH_2_explicit_policy_through_real_loader": "PASS",
+    "RCH_3_multiple_epochs_reachable": "PASS",
+    "RCH_4_default_prompt_byte_identical": "PASS",
+    "RCH_5_reset_changes_assembly": "PASS",
+    "RCH_6_determinism": "PASS"
+  },
+  "probe": "1-5-reset-reachability",
+  "provider_calls": 0
+}

@@ -1,0 +1,10 @@
+{
+  "authority": "provenance_only_not_executable",
+  "bytes": 11,
+  "call_seq": 1,
+  "model": "gpt-5.5",
+  "provider": "lingyu",
+  "raw_text": "{\"ok\":true}",
+  "run_id": "orchestration",
+  "sha256": "4062edaf750fb8074e7e83e0c9028c94e32468a8b6f1614774328ef045150f93"
+}

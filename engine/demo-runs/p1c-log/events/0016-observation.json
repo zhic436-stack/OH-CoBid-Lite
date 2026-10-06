@@ -1,0 +1,20 @@
+{
+  "checksum": "41cc06afb879243786b57eaca0c7ee4b2c3627b8a90005963e51a5fbcbbf3b97",
+  "event_id": "0016-observation",
+  "kind": "observation",
+  "parent": "0014-model_call",
+  "payload": {
+    "action": "read_file",
+    "result": {
+      "content": "\"\"\"VDC 闭环验证用的机器核查器（只做行为断言，不解释含义）。\n\n读取 ROOT/_vdc_scheme.txt（VDC 在执行为命令证据前落盘的当前方案），\n从中取出【最后一个包含 def get_port 的 python 代码块】，在独立进程里执行，\n再对 get_port 的行为做断言。全部断言成立 -> exit 0；否则 -> exit 1 并列出反例。\n\"\"\"\n\nimport os\nimport re\nimport sys\n\nROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))\nSCHEME_PATH = os.path.join(ROOT, \"_vdc_scheme.txt\")\n\nCASES = [\n    ({}, 8080, \"缺少 port 键时用默认端口\"),\n    ({\"port\": None}, 8080, \"port 为 None 时用默认端口\"),\n    ({\"port\": 0}, 0, \"port 为 0（合法端口，不得被当成未设置）\"),\n    ({\"port\": 3000}, 3000, \"port 为 3000\"),\n    ({\"port\": \"8080\"}, 8080, \"port 为字符串 '8080' 时转成 int\"),\n]\n\n\ndef pick_code_block(text):\n    blocks = re.findall(r\"```[a-zA-Z0-9_+-]*[ \\t]*\\r?\\n(.*?)```\", text, re.S)\n    for b in reversed(blocks):\n        if \"def get_port\" in b:\n            return b\n    return None\n\n\ndef main():\n    if not os.path.exists(SCHEME_PATH):\n        print(\"FAIL: 找不到当前方案文件 \" + SCHEME_PATH)\n        return 1\n    with open(SCHEME_PATH, \"r\", encoding=\"utf-8\") as f:\n        text = f.read()\n\n    code = pick_code_block(text)\n    if code is None:\n        print(\"FAIL: 当前方案里没有包含 def get_port 的 python 代码块\")\n        return 1\n\n    ns = {\"__name__\": \"vdc_candidate\"}\n    try:\n        exec(compile(code, \"<vdc_scheme>\", \"exec\"), ns)\n    except Exception as e:\n        print(\"FAIL: 候选实现无法执行: \" + repr(e))\n        return 1\n    fn = ns.get(\"get_port\")\n    if not callable(fn):\n        print(\"FAIL: 代码块里没有定义可调用的 get_port\")\n        return 1\n\n    bad = []\n    for cfg, want, why in CASES:\n        try:\n            got = fn(dict(cfg))\n        except Exception as e:\n            bad.append(why + \" -> 抛异常 \" + repr(e))\n            continue\n        if isinstance(got, bool) or not isinstance(got, int):\n            bad.append(why + \" -> 返回类型不是 int: \" + repr(got))\n            continue\n        if got != want:\n            bad.append(why + \" -> 实际返回 \" + repr(got) + \"，期望 \" + repr(want))\n\n    if bad:\n        print(\"FAIL: \" + str(len(bad)) + \"/\" + str(len(CASES)) + \" 条行为断言不成立\")\n        for b in bad:\n            print(\"  - \" + b)\n        return 1\n    print(\"PASS: \" + str(len(CASES)) + \"/\" + str(len(CASES)) + \" 条行为断言成立\")\n    return 0\n\n\nif __name__ == \"__main__\":\n    sys.exit(main())\n",
+      "kind": "read_file",
+      "ok": true,
+      "path": "sandbox/check_port_fix.py"
+    }
+  },
+  "prev": "0015-read_file",
+  "schema_version": 1,
+  "seq": 16,
+  "stream_id": "T1",
+  "ts": 1790253261.1042373
+}

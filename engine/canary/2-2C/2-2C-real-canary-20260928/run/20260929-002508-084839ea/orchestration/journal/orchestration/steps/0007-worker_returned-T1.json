@@ -1,0 +1,22 @@
+{
+  "checksum": "23a31d30cda148446674085de5e798d10b6cfda0fa5f6c3f042ca4330064d64a",
+  "context_pack": {
+    "id": "legacy-full-history",
+    "version": 1
+  },
+  "created_at": 1790612847.6592348,
+  "extra": {},
+  "parent_step_id": null,
+  "run_id": "orchestration",
+  "schema_version": 1,
+  "seq": 7,
+  "state_after": {
+    "out": "D:\\CoBid-Desk\\canary\\2-2C\\2-2C-real-canary-20260928\\run\\20260929-002508-084839ea\\orchestration\\worker-logs\\T1\\worker-out.json",
+    "rc": 1,
+    "task_id": "T1"
+  },
+  "state_before": {},
+  "status": "OK",
+  "step_id": "worker_returned-T1",
+  "workflow_fingerprint": null
+}

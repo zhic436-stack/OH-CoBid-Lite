@@ -1,0 +1,63 @@
+{
+  "spec_version": "1",
+  "status": "SPEC_ONLY_NOT_EXECUTED",
+  "max_formal_runs": 1,
+  "retry_to_pass": false,
+  "preflight_allowed": [
+    "zero-side-effect dry run",
+    "fake/parser preflight"
+  ],
+  "preflight_must_not": "产生会被误认为正式 evidence 的通信结果",
+  "formal_run_result": "无论 PASS/FAIL 都保留",
+  "evidence_domain": "COMPATIBILITY_STACK（openEuler Embedded + DSoftBus + QEMU + shim）",
+  "must_not_claim": [
+    "native OpenHarmony",
+    "OpenHarmony 6.0.0.1 适配"
+  ],
+  "required_fields_universal": [
+    "run_id",
+    "task_id",
+    "message_id",
+    "source_node_id",
+    "destination_node_id",
+    "transport",
+    "payload_sha256",
+    "sender_timestamp",
+    "receiver_timestamp",
+    "source_commit_sha",
+    "executable_or_artifact_digest",
+    "environment_identity",
+    "environment_version"
+  ],
+  "sender_evidence_min": [
+    "run_id",
+    "task_id",
+    "message_id",
+    "source node",
+    "destination node",
+    "payload digest",
+    "transport",
+    "send timestamp",
+    "send result"
+  ],
+  "receiver_evidence_min": [
+    "same run_id",
+    "same task_id",
+    "same message_id",
+    "complementary node identity",
+    "same payload digest",
+    "receive timestamp",
+    "receive result"
+  ],
+  "manifest_contract": "manifest 只做 linkage：必须机械引用 sender/receiver raw log 的精确 SHA256 + run/environment metadata + source/build identity；**manifest 不得自己制造 PASS**",
+  "acceptance_contract": "raw evidence → mechanical checks → acceptance（单向派生）；禁止 acceptance PASS → 反推 evidence 存在",
+  "closure_requirement": [
+    "same message_id (两端)",
+    "same task_id (两端)",
+    "complementary node identity",
+    "payload_sha256 match",
+    "timestamp ordering 合理",
+    "manifest 引用两端 raw log 的 SHA256"
+  ],
+  "if_not_closed": "保持 CHAIN_PARTIAL；**不得**用事后 manifest 把旧 PARTIAL 升级为 CLOSED"
+}

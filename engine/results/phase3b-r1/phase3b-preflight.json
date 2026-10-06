@@ -1,0 +1,348 @@
+{
+  "stage": "PREFLIGHT",
+  "real_provider_calls": 0,
+  "started_at": "2026-09-30 01:04:28",
+  "phase3a_artifacts": {
+    "implementation-checkpoint.json": {
+      "exists": true,
+      "sha256": "3ae64f5b4f35d8d3957ffe2f3cc00c0b1c95281387cc293674e3d6cc723ab69d"
+    },
+    "permanent-invariants.json": {
+      "exists": true,
+      "sha256": "5f34b035048e83eec32fd6f026075565b1556ab6722a8163ca24342f39948789"
+    },
+    "debt-closure.json": {
+      "exists": true,
+      "sha256": "104775b836f86237273567bedc1e8214bd1d541120c4b563bc957fbfbf9099fe"
+    },
+    "e2e-happy-path.json": {
+      "exists": true,
+      "sha256": "6d81f4e55ae85795afcd29ec606d5684bfd87fcb2e58a2471b0fb8593d63d61d"
+    },
+    "e2e-blocked-path.json": {
+      "exists": true,
+      "sha256": "5e0d0b486a91d6ffbb8bef207c0740898f72b1fce0200a27136d88bfefcc57f7"
+    },
+    "final-report.md": {
+      "exists": true,
+      "sha256": "ffaaa198d604ce661451e754a59bf863e39f29999f348a01cd196b0feeab1587"
+    },
+    "phase3b-readiness.json": {
+      "exists": true,
+      "sha256": "f4e2e4dcde848210d53829fecd38ec7175592b8e17e4a39ab8afdd070f327e6b"
+    },
+    "workspace-contract.json": {
+      "exists": true,
+      "sha256": "5aad223aa337d5d495b770ec5b4998171fe238b024225028d9e99f1488e49b94"
+    },
+    "planner-raw-persistence-proof.json": {
+      "exists": true,
+      "sha256": "5b4abc628ccb284916eceec6116b7def50347c4dc08ac9c6ae00da865b40f9f6"
+    }
+  },
+  "phase3a_state": {
+    "state": "PHASE3A_CLOSED_FROZEN",
+    "debt": {
+      "D1": "CLOSED",
+      "D2": "CLOSED",
+      "D3": "CLOSED",
+      "D4": "CLOSED"
+    }
+  },
+  "invariant_count": 9,
+  "evidence_level_separation": true,
+  "fresh_regression": {
+    "rc": 0,
+    "summary": "504 passed in 60.79s (0:01:00)",
+    "matches_phase3a_504": true
+  },
+  "production_chain_symbols": {
+    "orchestrator.py": {
+      "def derive_run_status": true,
+      "def is_terminal_run_status": true,
+      "is_terminal_run_status(st[": true,
+      "pd.set_raw_sink": true,
+      "no_action_available": true
+    },
+    "workspace_materialization.py": {
+      "CONTRACT_VERSION = \"workspace-materialization@1\"": true
+    },
+    "canary_orchestration.py": {
+      "def materialize_execution_workspace": true,
+      "materialize_execution_workspace(": true
+    },
+    "planner_dispatch.py": {
+      "_RAW_SINK": true,
+      "provenance_only_not_executable": true
+    },
+    "worker_runtime.py": {
+      "board.claim": true,
+      "def main": true
+    },
+    "review_gate.py": {
+      "def main": true
+    }
+  },
+  "production_chain_ok": true,
+  "oh_repo": {
+    "head": "121f9506fb31b418028dee655e293e118d56c171",
+    "dirty_count": 196,
+    "expected_head": "121f9506fb31b418028dee655e293e118d56c171"
+  },
+  "competition_package": {
+    "manifest_sha256": "0ffe070e3917d72723ff048ee529eaa03f53a0b71eee61ef2dd70f76cb7cf304",
+    "frozen_present": true
+  },
+  "env": {
+    "exists": true,
+    "key_names": [
+      "DEEPSEEK_API_KEY",
+      "DEEPSEEK_BASE_URL",
+      "LINGYU_API_KEY",
+      "LINGYU_BASE_URL",
+      "ZHIPU_API_KEY",
+      "ZHIPU_BASE_URL"
+    ],
+    "values_printed": false
+  },
+  "roster": [
+    {
+      "model_id": "gpt-5.5",
+      "model": "gpt-5.5",
+      "provider": "lingyu",
+      "family": "openai-gpt",
+      "capabilities": [
+        "reasoning",
+        "planning",
+        "critique",
+        "verify",
+        "architecture"
+      ],
+      "availability_raw": "AVAILABLE",
+      "role_eligibility_raw": {
+        "planner": true,
+        "critic": true,
+        "verifier": true,
+        "worker": false
+      },
+      "cost_tier": 2,
+      "key_ref": "LINGYU_API_KEY",
+      "last_error": null
+    },
+    {
+      "model_id": "glm-4-flash",
+      "model": "glm-4-flash",
+      "provider": "zhipu",
+      "family": "zhipu-glm",
+      "capabilities": [
+        "critique",
+        "zh_writing",
+        "cheap"
+      ],
+      "availability_raw": "AVAILABLE",
+      "role_eligibility_raw": {
+        "planner": false,
+        "critic": "LOW_COST_ONLY",
+        "verifier": "LOW_COST_ONLY",
+        "worker": false
+      },
+      "cost_tier": 1,
+      "key_ref": "ZHIPU_API_KEY",
+      "last_error": null
+    },
+    {
+      "model_id": "deepseek-chat",
+      "model": "deepseek-chat",
+      "provider": "deepseek",
+      "family": "deepseek",
+      "capabilities": [
+        "reasoning",
+        "coding",
+        "critique",
+        "verify",
+        "logic"
+      ],
+      "availability_raw": "AVAILABLE",
+      "role_eligibility_raw": {
+        "planner": true,
+        "critic": true,
+        "verifier": true,
+        "worker": true
+      },
+      "cost_tier": 2,
+      "key_ref": "DEEPSEEK_API_KEY",
+      "last_error": null
+    },
+    {
+      "model_id": "glm-5.3",
+      "model": "glm-5.3",
+      "provider": "zhipu",
+      "family": "zhipu-glm",
+      "capabilities": [
+        "reasoning",
+        "coding",
+        "critique"
+      ],
+      "availability_raw": "UNAVAILABLE",
+      "role_eligibility_raw": {
+        "planner": true,
+        "critic": true,
+        "verifier": true,
+        "worker": false
+      },
+      "cost_tier": 1,
+      "key_ref": "ZHIPU_API_KEY",
+      "last_error": {
+        "kind": "BAD_SHAPE",
+        "message": "响应体不含 choices"
+      }
+    },
+    {
+      "model_id": "glm-4.6",
+      "model": "glm-4.6",
+      "provider": "zhipu",
+      "family": "zhipu-glm",
+      "capabilities": [
+        "reasoning",
+        "critique"
+      ],
+      "availability_raw": "UNAVAILABLE",
+      "role_eligibility_raw": {
+        "planner": true,
+        "critic": true,
+        "verifier": true,
+        "worker": false
+      },
+      "cost_tier": 1,
+      "key_ref": "ZHIPU_API_KEY",
+      "last_error": {
+        "kind": "BAD_SHAPE",
+        "message": "响应体不含 choices"
+      }
+    },
+    {
+      "model_id": "gpt-5.6",
+      "model": "gpt-5.6",
+      "provider": "lingyu",
+      "family": "openai-gpt",
+      "capabilities": [
+        "reasoning",
+        "planning"
+      ],
+      "availability_raw": "UNAVAILABLE",
+      "role_eligibility_raw": {
+        "planner": true,
+        "critic": true,
+        "verifier": true,
+        "worker": false
+      },
+      "cost_tier": 2,
+      "key_ref": "LINGYU_API_KEY",
+      "last_error": {
+        "kind": "HTTP_404_MODEL",
+        "message": "HTTP 404"
+      }
+    },
+    {
+      "model_id": "gpt-5.4",
+      "model": "gpt-5.4",
+      "provider": "lingyu",
+      "family": "openai-gpt",
+      "capabilities": [
+        "reasoning",
+        "critique"
+      ],
+      "availability_raw": "UNAVAILABLE",
+      "role_eligibility_raw": {
+        "planner": true,
+        "critic": true,
+        "verifier": true,
+        "worker": false
+      },
+      "cost_tier": 2,
+      "key_ref": "LINGYU_API_KEY",
+      "last_error": {
+        "kind": "HTTP_404_MODEL",
+        "message": "HTTP 404"
+      }
+    },
+    {
+      "model_id": "gpt-5.2",
+      "model": "gpt-5.2",
+      "provider": "lingyu",
+      "family": "openai-gpt",
+      "capabilities": [
+        "reasoning",
+        "critique"
+      ],
+      "availability_raw": "UNAVAILABLE",
+      "role_eligibility_raw": {
+        "planner": true,
+        "critic": true,
+        "verifier": true,
+        "worker": false
+      },
+      "cost_tier": 2,
+      "key_ref": "LINGYU_API_KEY",
+      "last_error": {
+        "kind": "HTTP_404_MODEL",
+        "message": "503 + model_not_found, group GPT_pro++ 无渠道"
+      }
+    }
+  ],
+  "roster_worker_eligible": [],
+  "instrumentation_feasibility": {
+    "boundary_walk_required": true,
+    "attempt_level_logging_required": true,
+    "can_be_added_before_first_call_without_changing_frozen_semantics": true,
+    "plan": "Phase 3B 专用 collector（新文件）+ 外部 observer，不改生产 authority 语义",
+    "status": "DESIGNED_NOT_YET_IMPLEMENTED"
+  },
+  "phase3b_run_id": "PHASE3B-R1-REAL-CANARY-20260930-010530",
+  "freeze_digest": "95ee9df1c6156137edbfdbbc7b0504ea70f7cd8b7dfe65eb046d6f95e1eeb946",
+  "blockers": [],
+  "preflight_pass": true,
+  "decision": "PROCEED_TO_INSTRUMENTATION_DRY_RUN",
+  "instrument_correction": {
+    "v1_error": "读取 doc['agents']，但 registry 的真实容器是 doc['models']",
+    "effect": "roster=[] ⇒ 误报 NO_WORKER_ELIGIBLE_AGENT ⇒ 误判 REAL_E2E_PREFLIGHT_ABORTED",
+    "source_class": "TEST_INSTRUMENT（非被测对象）",
+    "fixed": "改读 doc['models'] 并规范化字段"
+  },
+  "roster_summary": {
+    "total": 8,
+    "available": 3,
+    "available_ids": [
+      "gpt-5.5",
+      "glm-4-flash",
+      "deepseek-chat"
+    ],
+    "availability_values_seen": [
+      "AVAILABLE",
+      "UNAVAILABLE"
+    ],
+    "role_eligibility_shapes": [
+      "dict"
+    ],
+    "worker_by_role": [
+      "deepseek-chat"
+    ],
+    "planner_by_role": [
+      "gpt-5.5",
+      "deepseek-chat"
+    ],
+    "reviewer_by_role": [],
+    "worker_by_caps": [
+      "deepseek-chat"
+    ],
+    "planner_by_caps": [
+      "gpt-5.5"
+    ]
+  },
+  "next_required_gate": "instrumentation zero-provider dry validation（§2 要求）；未通过前不得进入唯一一次真实 canary",
+  "instrument_correction_v2": {
+    "error": "假定 doc['models'] 是 dict；实际是 list of dicts ⇒ 循环空转 ⇒ 第二次误报",
+    "source_class": "TEST_INSTRUMENT（非被测对象）",
+    "fixed": "同时支持 dict 与 list-of-dicts 两种形状"
+  }
+}

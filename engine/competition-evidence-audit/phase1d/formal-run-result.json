@@ -1,0 +1,45 @@
+{
+  "status": "FORMAL_RUN_NOT_STARTED",
+  "formal_run_count": 0,
+  "preflight_pass": false,
+  "blockers": [
+    "qemu-system-aarch64_ABSENT",
+    "qemu-system-x86_64_ABSENT",
+    "qemu-img_ABSENT",
+    "hdc_ABSENT",
+    "NO_QEMU_IMAGE_FOUND"
+  ],
+  "mechanical_failure_reason_set": [
+    "qemu-system-aarch64_ABSENT",
+    "qemu-system-x86_64_ABSENT",
+    "qemu-img_ABSENT",
+    "hdc_ABSENT",
+    "NO_QEMU_IMAGE_FOUND"
+  ],
+  "chain_closed": false,
+  "I1_I10": null,
+  "attempted_harness": null,
+  "out_of_scope_harness_not_run": [
+    "tools/l4_gateway_relay.py（host relay，domain ≠ COMPATIBILITY_STACK）"
+  ],
+  "why_not_run": "本阶段锁定的 claim 是 COMPATIBILITY_STACK（openEuler Embedded + DSoftBus + QEMU + shim）下的双端通信闭合；当前 qemu 二进制与 image 均不存在 ⇒ 环境无法实例化。按 §5，preflight 失败即 STOP，且**不得自行修完环境后继续**（需重新授权）。",
+  "next_minimal_requirement": [
+    "提供 qemu-system-aarch64/x86_64 + qemu-img",
+    "提供 openEuler Embedded image（或 aarch64 sysroot 可构建 image）",
+    "确认 DSoftBus + shim 在该 image 内可加载"
+  ],
+  "defects_registered": [
+    {
+      "layer": "environment",
+      "exact_failure": "QEMU_BINARY_ABSENT",
+      "evidence": "shutil.which → ABSENT（四个必需二进制全部缺失）",
+      "minimal_future_repair": "安装 QEMU 并准备 image；需人工授权"
+    },
+    {
+      "layer": "environment",
+      "exact_failure": "NO_QEMU_IMAGE_FOUND",
+      "evidence": "adapters/ohos 与 .codex-build 下无 .img/.qcow2",
+      "minimal_future_repair": "提供或构建 image"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "checksum": "ec4d0bebf2d6353b8397c13493496338089b459ac29e00ae4ec96015209bb5d9",
+  "event_id": "0004-observation",
+  "kind": "observation",
+  "parent": "0002-model_call",
+  "payload": {
+    "action": "list_dir",
+    "result": {
+      "items": [
+        "sandbox/"
+      ],
+      "kind": "list_dir",
+      "ok": true,
+      "path": "."
+    }
+  },
+  "prev": "0003-list_dir",
+  "schema_version": 1,
+  "seq": 4,
+  "stream_id": "T1",
+  "ts": 1790265358.6060188
+}

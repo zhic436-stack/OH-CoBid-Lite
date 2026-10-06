@@ -1,0 +1,125 @@
+{
+  "phase3b_run_id": "PHASE3B-R1-REAL-CANARY-20260930-010530",
+  "execution_freeze_digest": "5eaae4c329581b4d1ec00a94cd1d37edca0a7bd7bb2d2bedc86864e6bf792c53",
+  "r1_exact_run": "20261001-142558-adba50b3",
+  "r1_run_path": "results\\phase3b-r1\\smoke-run-root\\run\\20261001-142558-adba50b3",
+  "generated_at": "2026-10-01 14:35:47",
+  "postrun_readonly": true,
+  "boundary_walk": [
+    {
+      "boundary": "VDC",
+      "status": "REACHED",
+      "evidence": {
+        "lock_state": "LOCK_RESOLVED",
+        "execution_allowed": true,
+        "final_scheme_chars": 490,
+        "ledger_size": 0
+      }
+    },
+    {
+      "boundary": "Planner",
+      "status": "REACHED",
+      "evidence": {
+        "planner_raw_count": 1,
+        "planner_raw_files": [
+          "planner-raw-orchestration-001-79c44c6a8a87.json"
+        ]
+      }
+    },
+    {
+      "boundary": "dispatch",
+      "status": "REACHED",
+      "evidence": {
+        "status": "DISPATCH_READY",
+        "dispatch_allowed": true,
+        "reason": "全部机械校验通过",
+        "tasks": [
+          "T1",
+          "T2",
+          "T3",
+          "T4"
+        ]
+      }
+    },
+    {
+      "boundary": "Worker",
+      "status": "REACHED",
+      "evidence": {
+        "runtime_invocations": 1,
+        "per_task_events": {
+          "T1": [
+            "0001-task_started.json",
+            "0002-model_call.json",
+            "0003-list_dir.json",
+            "0004-observation.json",
+            "0005-pair_pushed.json",
+            "0006-model_call.json",
+            "0007-denied.json",
+            "0008-observation.json",
+            "0009-pair_pushed.json",
+            "0010-model_call.json",
+            "0011-denied.json",
+            "0012-observation.json",
+            "0013-pair_pushed.json",
+            "0014-model_call.json",
+            "0015-denied.json",
+            "0016-observation.json",
+            "0017-pair_pushed.json",
+            "0018-model_call.json",
+            "0019-denied.json",
+            "0020-observation.json",
+            "0021-pair_pushed.json",
+            "0022-model_call.json",
+            "0023-denied.json",
+            "0024-observation.json",
+            "0025-pair_pushed.json",
+            "0026-error.json",
+            "0027-task_finished.json"
+          ]
+        },
+        "worker_results": {
+          "T1": {
+            "status": "UNRESOLVED",
+            "ok": false,
+            "deliverables": [],
+            "changed_resources": [],
+            "calls": 6,
+            "detail": "步数用尽（6 步）仍未通过完成契约"
+          }
+        }
+      }
+    },
+    {
+      "boundary": "REVIEW/ReviewGate",
+      "status": "NOT_REACHED",
+      "evidence": {
+        "review_logs": [],
+        "review_journal_steps": []
+      }
+    },
+    {
+      "boundary": "terminal",
+      "status": "REACHED",
+      "evidence": {
+        "final_journal_step": "0009-run_terminal_committed.json",
+        "task_final_states": {
+          "T1": "BLOCKED",
+          "T2": "READY",
+          "T3": "READY",
+          "T4": "READY"
+        }
+      }
+    }
+  ],
+  "journal_steps": [
+    "0001-vdc_checked.json",
+    "0002-dispatch_intent.json",
+    "0003-dispatch_committed.json",
+    "0004-admission_intent.json",
+    "0005-admission_committed.json",
+    "0006-worker_intent-T1.json",
+    "0007-worker_returned-T1.json",
+    "0008-locks_released_after_blocked-T1.json",
+    "0009-run_terminal_committed.json"
+  ]
+}

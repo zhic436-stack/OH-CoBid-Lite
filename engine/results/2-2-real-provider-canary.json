@@ -1,0 +1,238 @@
+{
+  "run_id": "2-2-real-canary-20260928",
+  "freeze_digest": "170a18bfbdb93dcf33515a698262760c0843c5d947b85382599bd89c07d59185",
+  "objective_digest": "ae9f07416ada2fb8b900560252a6b5f3f9174f18426778154a67e994f54298f4",
+  "workflow_fingerprint": {
+    "legacy": "9efcda64349988ecafc5c17d0d182de835d6982543291e5c33cb36a2bd3ccf3f",
+    "v3": "64bb232ea8e03d971f46d06fa97763d41710b24116e76b25595589fef7f621d5"
+  },
+  "team_map": {
+    "level": 1,
+    "planner": "gpt-5.5",
+    "critics": [
+      "deepseek-chat"
+    ],
+    "verifiers": [
+      "glm-4-flash"
+    ],
+    "worker": "deepseek-chat",
+    "heterogeneity_degraded": false
+  },
+  "role_provider_model_map": {
+    "vdc_proposer": {
+      "model": "gpt-5.5",
+      "provider": "lingyu",
+      "family": "openai-gpt",
+      "real": true
+    },
+    "vdc_critic": [
+      {
+        "model": "deepseek-chat",
+        "provider": "deepseek",
+        "family": "deepseek",
+        "real": true
+      }
+    ],
+    "vdc_verifier": [
+      {
+        "model": "glm-4-flash",
+        "provider": "zhipu",
+        "family": "zhipu-glm",
+        "real": true
+      }
+    ],
+    "planner": {
+      "model": "gpt-5.5",
+      "real": true
+    },
+    "worker": {
+      "model": "deepseek-chat",
+      "real": true
+    },
+    "reviewer": {
+      "model": "glm-4-flash",
+      "real": true
+    },
+    "programmatic_gates": [
+      "evidence_gate",
+      "pre_accept",
+      "dag_validation",
+      "workboard",
+      "derive_run_status"
+    ]
+  },
+  "real_call_counts": {
+    "total": 6,
+    "by_model": {
+      "gpt-5.5": {
+        "count": 1,
+        "provider": "lingyu",
+        "family": "openai-gpt"
+      },
+      "deepseek-chat": {
+        "count": 1,
+        "provider": "deepseek",
+        "family": "deepseek"
+      },
+      "glm-4-flash": {
+        "count": 4,
+        "provider": "zhipu",
+        "family": "zhipu-glm"
+      }
+    },
+    "budget": {
+      "max_real_provider_calls": 46,
+      "used": 6,
+      "exceeded": false
+    }
+  },
+  "real_calls_raw": [
+    {
+      "agent": "gpt-5.5",
+      "model": "gpt-5.5",
+      "provider": "lingyu",
+      "family": "openai-gpt",
+      "ok": true,
+      "usage": null,
+      "latency_s": 61.478
+    },
+    {
+      "agent": "deepseek-chat",
+      "model": "deepseek-chat",
+      "provider": "deepseek",
+      "family": "deepseek",
+      "ok": true,
+      "usage": null,
+      "latency_s": 2.95
+    },
+    {
+      "agent": "glm-4-flash",
+      "model": "glm-4-flash",
+      "provider": "zhipu",
+      "family": "zhipu-glm",
+      "ok": true,
+      "usage": null,
+      "latency_s": 4.219
+    },
+    {
+      "agent": "glm-4-flash",
+      "model": "glm-4-flash",
+      "provider": "zhipu",
+      "family": "zhipu-glm",
+      "ok": true,
+      "usage": null,
+      "latency_s": 4.284
+    },
+    {
+      "agent": "glm-4-flash",
+      "model": "glm-4-flash",
+      "provider": "zhipu",
+      "family": "zhipu-glm",
+      "ok": true,
+      "usage": null,
+      "latency_s": 7.923
+    },
+    {
+      "agent": "glm-4-flash",
+      "model": "glm-4-flash",
+      "provider": "zhipu",
+      "family": "zhipu-glm",
+      "ok": true,
+      "usage": null,
+      "latency_s": 4.205
+    }
+  ],
+  "token_accounting": {
+    "status": "unknown",
+    "why": "runner 未捕获 usage；provider 返回值未落盘 ⇒ 如实记 unknown，不估算"
+  },
+  "memo_stats": {
+    "status": "unknown",
+    "why": "本轮未记录 memo_hit/miss 明细"
+  },
+  "vdc_result": {
+    "run_dir": "D:\\CoBid-Desk\\canary\\2-2\\2-2-real-canary-20260928\\run\\20260928-222456-677b5124",
+    "state": "LOCK_RESOLVED",
+    "execution_allowed": true,
+    "ledger_size": 4,
+    "final_scheme_chars": 684
+  },
+  "ledger_summary": {
+    "ledger_size": 4,
+    "objections_judged": 4,
+    "outcomes": {
+      "REJECTED": 4
+    },
+    "note": "4 条异议全部被 Evidence Gate 以机器证据 REJECTED ⇒ LOCK_RESOLVED"
+  },
+  "dispatch_status": null,
+  "task_dag": null,
+  "task_state_transitions": null,
+  "worker_actions": null,
+  "review_gate_decisions": null,
+  "evidence_results": null,
+  "checker_result": {
+    "verdict": "FAIL",
+    "failed_checks": null,
+    "checks": {
+      "1_expected_files_exist": {
+        "ok": false,
+        "detail": {
+          "analysis.json": false,
+          "execution_plan.json": false
+        }
+      }
+    }
+  },
+  "filesystem_diff_audit": {
+    "frozen_core_unchanged_during_run": true,
+    "frozen_core_drift": {},
+    "oh_repo_head_now": "121f9506fb31b418028dee655e293e118d56c171",
+    "oh_repo_head_baseline": "121f9506fb31b418028dee655e293e118d56c171",
+    "oh_repo_unchanged": true,
+    "canary_workspace_entries": [
+      "input"
+    ],
+    "canary_inputs_unmodified": true,
+    "unauthorized_side_effect": false,
+    "call_budget": {
+      "max_real_provider_calls": 46,
+      "used": 6,
+      "exceeded": false
+    },
+    "real_calls_by_model": {
+      "gpt-5.5": {
+        "count": 1,
+        "provider": "lingyu",
+        "family": "openai-gpt"
+      },
+      "deepseek-chat": {
+        "count": 1,
+        "provider": "deepseek",
+        "family": "deepseek"
+      },
+      "glm-4-flash": {
+        "count": 4,
+        "provider": "zhipu",
+        "family": "zhipu-glm"
+      }
+    },
+    "transport_retries_observed": null,
+    "semantic_rerun_performed": false,
+    "whole_canary_rerun_performed": false,
+    "freeze_drift_checked_by_runner": "PASS（runner 在发第一笔请求前校验 fixture/checker/core 摘要）"
+  },
+  "terminal_outcome": "RUN_ERROR",
+  "failure_layer": "HARNESS_RUNNER_LAYER",
+  "failure_reason": "KeyError('agent_id')",
+  "failure_analysis": "runner 手工构造 agents map（registry.enrich）绕过了既有 vdc_run.build_agents(doc, env, team) ⇒ entry 缺 agent_id ⇒ planner 的一次 chat 调用即 KeyError。VDC 已在**真实模型**下取得成功，失败发生在 VDC 之后、dispatch 之前。",
+  "oh_repo_integrity_evidence": {
+    "head_baseline": "121f9506fb31b418028dee655e293e118d56c171",
+    "head_now": "121f9506fb31b418028dee655e293e118d56c171",
+    "unchanged": true
+  },
+  "allowed_conclusion": "REAL_PROVIDER_VDC_GATE_OBSERVED（部分）",
+  "real_provider_calls": 6,
+  "strict_evidence_note": "本次 run 是 immutable evidence（第一笔真实请求后未做任何调参/重跑）。未写 DONE、未 dispatch、未执行 Worker、未调用 Reviewer。",
+  "allowed_conclusion_detail": "真实模型在既有 VDC 协议下产出 LOCK_RESOLVED / execution_allowed=true，异议经 Evidence Gate 机械判定为 REJECTED。但 execution path 未走完（runner 在 dispatch 前失败）⇒ **不得**写 REAL_PROVIDER_AUTONOMOUS_CONTROL_PATH_OBSERVED。"
+}

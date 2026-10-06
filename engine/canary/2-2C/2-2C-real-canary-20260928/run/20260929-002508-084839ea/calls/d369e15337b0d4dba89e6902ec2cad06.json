@@ -1,0 +1,24 @@
+{
+  "agent_id": "glm-4-flash",
+  "checksum": "87e7cfa3ea007c46efdf0d4aa82c9aa60cf96858ebdfbec61a68fcadb011c5c7",
+  "content": "```json\n{\n  \"verdict\": \"REJECTED\",\n  \"reason\": \"异议成立。方案未提供 analysis.json 的任何必填字段内容，无法核查 mandatory 组件是否全部选中，也无法核查组件 ID 是否来自 component_catalog.json。\"\n}\n```",
+  "context_pack": {
+    "id": "legacy-full-history",
+    "version": 1
+  },
+  "created_at": 1790612760.4271371,
+  "family": "zhipu-glm",
+  "key": "d369e15337b0d4dba89e6902ec2cad06",
+  "memo_scheme": 1,
+  "model": "glm-4-flash",
+  "renderer_id": null,
+  "request_id": "ck-d369e15337b0",
+  "run_id": "20260929-002508-084839ea",
+  "schema_version": 1,
+  "semantics_fingerprint": null,
+  "step_id": "critics_done",
+  "usage": {
+    "completion_tokens": 57,
+    "prompt_tokens": 857
+  }
+}

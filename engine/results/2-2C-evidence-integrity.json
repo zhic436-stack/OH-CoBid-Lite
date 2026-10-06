@@ -1,0 +1,14 @@
+{
+  "phase": "2-2C",
+  "immutable_artifacts": {
+    "2-2-freeze": "4c0307071797467fe2b4b6f9c0261543a0440a7f5da750f9695b876302acbf32",
+    "2-2-canary": "c8040ecc03bbfa2c3f2cf6137f42d4733b4242ddc747aed8f834d6d72bfcd581",
+    "2-2A-freeze": "182fb3a8785045c5f902b88965be5ad58a3fff33c087000da431660aa6085551",
+    "2-2A-canary": "94421288269c5ba3ac13b82a3c9bfe96f5dff8b2e3d0a0854f5652337232ad46",
+    "2-2A-evidence": "e6afcfea30c55b79c2eb5d488ab4916d529d09c5e2dc23c01cfc8bc95b8b14a7",
+    "2-2B-ruling": "8e689f2fc090ded62d5c5fdae7ee8196c1dac841e326f4f8d04486ba61dfea2f",
+    "2-2B-semantics": "e7fc2e9ac2bd2c6dd364b27189bf4b82bdcad92b8c83691571e8b4a55cfffdd9",
+    "2-2B-provenance": "659d4c5a73a58419fe609bdd70a9b8ec968070d7bab2ed4f3d902af7ead97e38"
+  },
+  "all_present": true
+}

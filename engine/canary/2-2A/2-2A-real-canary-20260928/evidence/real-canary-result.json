@@ -1,0 +1,344 @@
+{
+  "phase": "2-2A",
+  "run_id": "2-2A-real-canary-20260928",
+  "freeze_digest": "918a42534c65e74b39f423b412ae9d1fb6d77b8477c66cc20737e2e8c60d9661",
+  "parent_freeze_digest": "170a18bfbdb93dcf33515a698262760c0843c5d947b85382599bd89c07d59185",
+  "vdc": {
+    "run_dir": "D:\\CoBid-Desk\\canary\\2-2A\\2-2A-real-canary-20260928\\run\\20260928-224920-be0494cd",
+    "state": "LOCK_RESOLVED",
+    "execution_allowed": true,
+    "ledger_size": 5,
+    "final_scheme_chars": 3216,
+    "error": null
+  },
+  "canonical_binding": {
+    "builder": "vdc_run.prepare -> vdc_run.build_agents",
+    "planner": "gpt-5.5",
+    "critics": [
+      "deepseek-chat"
+    ],
+    "verifiers": [
+      "glm-4-flash"
+    ],
+    "heterogeneity_degraded": false,
+    "agents_key_count": 8,
+    "planner_has_agent_id": true
+  },
+  "orchestration": {
+    "outcome": {
+      "status": "INVALID",
+      "reason": "dispatch 不是 DISPATCH_READY：DISPATCH_INVALID",
+      "root_blockers": [],
+      "causally_blocked": [],
+      "waiting_on": []
+    },
+    "paths": {
+      "run_dir": "D:\\CoBid-Desk\\canary\\2-2A\\2-2A-real-canary-20260928\\run\\20260928-224920-be0494cd",
+      "workspace": "D:\\CoBid-Desk\\canary\\2-2A\\2-2A-real-canary-20260928\\workspace",
+      "root": "D:\\CoBid-Desk\\canary\\2-2A\\2-2A-real-canary-20260928\\run\\20260928-224920-be0494cd\\orchestration",
+      "db": "D:\\CoBid-Desk\\canary\\2-2A\\2-2A-real-canary-20260928\\run\\20260928-224920-be0494cd\\orchestration\\workboard.db",
+      "task_dir": "D:\\CoBid-Desk\\canary\\2-2A\\2-2A-real-canary-20260928\\run\\20260928-224920-be0494cd\\orchestration\\tasks",
+      "scheme_file": "D:\\CoBid-Desk\\canary\\2-2A\\2-2A-real-canary-20260928\\run\\20260928-224920-be0494cd\\orchestration\\scheme.txt",
+      "worker_log_root": "D:\\CoBid-Desk\\canary\\2-2A\\2-2A-real-canary-20260928\\run\\20260928-224920-be0494cd\\orchestration\\worker-logs",
+      "review_log_root": "D:\\CoBid-Desk\\canary\\2-2A\\2-2A-real-canary-20260928\\run\\20260928-224920-be0494cd\\orchestration\\review-logs",
+      "journal_root": "D:\\CoBid-Desk\\canary\\2-2A\\2-2A-real-canary-20260928\\run\\20260928-224920-be0494cd\\orchestration\\journal",
+      "dispatch_file": "D:\\CoBid-Desk\\canary\\2-2A\\2-2A-real-canary-20260928\\run\\20260928-224920-be0494cd\\orchestration\\dispatch.json"
+    },
+    "journal_run_dir": "D:\\CoBid-Desk\\canary\\2-2A\\2-2A-real-canary-20260928\\run\\20260928-224920-be0494cd\\orchestration\\journal\\orchestration",
+    "resource_blocked": [],
+    "lock_release_attempts": []
+  },
+  "terminal": "INVALID",
+  "real_calls_total": 13,
+  "real_calls": [
+    {
+      "logical_call_id": 1,
+      "agent_id": "gpt-5.5",
+      "provider": "lingyu",
+      "model": "gpt-5.5",
+      "family": "openai-gpt",
+      "request_digest": "6a8d926beaa323603cf2bba0deb28ed2",
+      "ok": true,
+      "usage": {
+        "input": 4829,
+        "output": 626,
+        "cached": 3840
+      },
+      "response_digest": "fb32b0ce0031316e16588384af10a0ff",
+      "source": "provider",
+      "memo_hit": "unknown",
+      "transport_retry_count": "unknown",
+      "latency_s": 50.946,
+      "timestamp": 1790607011.6784253
+    },
+    {
+      "logical_call_id": 2,
+      "agent_id": "deepseek-chat",
+      "provider": "deepseek",
+      "model": "deepseek-chat",
+      "family": "deepseek",
+      "request_digest": "d3cd28d3cabbfbe211395f4c13db4a12",
+      "ok": true,
+      "usage": {
+        "input": 799,
+        "output": 661,
+        "cached": 384
+      },
+      "response_digest": "60ac7bb88170dd634d85ddb3efdc14d2",
+      "source": "provider",
+      "memo_hit": "unknown",
+      "transport_retry_count": "unknown",
+      "latency_s": 3.291,
+      "timestamp": 1790607014.9810283
+    },
+    {
+      "logical_call_id": 3,
+      "agent_id": "glm-4-flash",
+      "provider": "zhipu",
+      "model": "glm-4-flash",
+      "family": "zhipu-glm",
+      "request_digest": "d2f02f83874e361be456c25ad7d118b6",
+      "ok": true,
+      "usage": {
+        "input": 846,
+        "output": 58,
+        "cached": null
+      },
+      "response_digest": "2237c09defb516883c4c833af9044db0",
+      "source": "provider",
+      "memo_hit": "unknown",
+      "transport_retry_count": "unknown",
+      "latency_s": 3.916,
+      "timestamp": 1790607018.9132216
+    },
+    {
+      "logical_call_id": 4,
+      "agent_id": "glm-4-flash",
+      "provider": "zhipu",
+      "model": "glm-4-flash",
+      "family": "zhipu-glm",
+      "request_digest": "e048ae34ba56ce4f91745fb628db7103",
+      "ok": true,
+      "usage": {
+        "input": 827,
+        "output": 68,
+        "cached": null
+      },
+      "response_digest": "7abf46c9b8957e3cb3538a6bb38228aa",
+      "source": "provider",
+      "memo_hit": "unknown",
+      "transport_retry_count": "unknown",
+      "latency_s": 4.597,
+      "timestamp": 1790607023.5164335
+    },
+    {
+      "logical_call_id": 5,
+      "agent_id": "glm-4-flash",
+      "provider": "zhipu",
+      "model": "glm-4-flash",
+      "family": "zhipu-glm",
+      "request_digest": "eb97e376fdf313561a045ce1a8410169",
+      "ok": true,
+      "usage": {
+        "input": 818,
+        "output": 48,
+        "cached": null
+      },
+      "response_digest": "0983e5663ebfb837e04c183f092a0d84",
+      "source": "provider",
+      "memo_hit": "unknown",
+      "transport_retry_count": "unknown",
+      "latency_s": 4.575,
+      "timestamp": 1790607028.0968995
+    },
+    {
+      "logical_call_id": 6,
+      "agent_id": "glm-4-flash",
+      "provider": "zhipu",
+      "model": "glm-4-flash",
+      "family": "zhipu-glm",
+      "request_digest": "d26eb955189a42fa5d8c8dc8f080af7a",
+      "ok": true,
+      "usage": {
+        "input": 811,
+        "output": 83,
+        "cached": null
+      },
+      "response_digest": "0ad45f379a7d50e98d1da56ec7d91a36",
+      "source": "provider",
+      "memo_hit": "unknown",
+      "transport_retry_count": "unknown",
+      "latency_s": 5.455,
+      "timestamp": 1790607033.5574222
+    },
+    {
+      "logical_call_id": 7,
+      "agent_id": "glm-4-flash",
+      "provider": "zhipu",
+      "model": "glm-4-flash",
+      "family": "zhipu-glm",
+      "request_digest": "3d003eb9cceda37d8a00ecbe587617f8",
+      "ok": true,
+      "usage": {
+        "input": 819,
+        "output": 103,
+        "cached": null
+      },
+      "response_digest": "fdd5278d7efb5b38951c4d3ff908eaae",
+      "source": "provider",
+      "memo_hit": "unknown",
+      "transport_retry_count": "unknown",
+      "latency_s": 7.216,
+      "timestamp": 1790607040.7785048
+    },
+    {
+      "logical_call_id": 8,
+      "agent_id": "gpt-5.5",
+      "provider": "lingyu",
+      "model": "gpt-5.5",
+      "family": "openai-gpt",
+      "request_digest": "cbf2c96fc64ad58c5ab93bc2b1f83a01",
+      "ok": true,
+      "usage": {
+        "input": 5204,
+        "output": 1024,
+        "cached": 3840
+      },
+      "response_digest": "5d5a34fb11494a0763f20eab9442449f",
+      "source": "provider",
+      "memo_hit": "unknown",
+      "transport_retry_count": "unknown",
+      "latency_s": 31.621,
+      "timestamp": 1790607072.4434228
+    },
+    {
+      "logical_call_id": 9,
+      "agent_id": "glm-4-flash",
+      "provider": "zhipu",
+      "model": "glm-4-flash",
+      "family": "zhipu-glm",
+      "request_digest": "dfe0353dcfb9533bd3bcdf504c227890",
+      "ok": true,
+      "usage": {
+        "input": 1468,
+        "output": 51,
+        "cached": null
+      },
+      "response_digest": "437266c03351fa5bbeea4024eed0a30c",
+      "source": "provider",
+      "memo_hit": "unknown",
+      "transport_retry_count": "unknown",
+      "latency_s": 5.378,
+      "timestamp": 1790607077.827124
+    },
+    {
+      "logical_call_id": 10,
+      "agent_id": "glm-4-flash",
+      "provider": "zhipu",
+      "model": "glm-4-flash",
+      "family": "zhipu-glm",
+      "request_digest": "2e49a4c5314a869fb59153fb2aef89b1",
+      "ok": true,
+      "usage": {
+        "input": 1476,
+        "output": 87,
+        "cached": null
+      },
+      "response_digest": "8ad8a2b289a5a9e2feac9fdf9ffe5d52",
+      "source": "provider",
+      "memo_hit": "unknown",
+      "transport_retry_count": "unknown",
+      "latency_s": 5.889,
+      "timestamp": 1790607083.7222686
+    },
+    {
+      "logical_call_id": 11,
+      "agent_id": "gpt-5.5",
+      "provider": "lingyu",
+      "model": "gpt-5.5",
+      "family": "openai-gpt",
+      "request_digest": "5b3e790b9d722fcdccdba89050436298",
+      "ok": true,
+      "usage": {
+        "input": 5848,
+        "output": 1495,
+        "cached": 3840
+      },
+      "response_digest": "aaf6264bbcbc49c09975bc28e154b178",
+      "source": "provider",
+      "memo_hit": "unknown",
+      "transport_retry_count": "unknown",
+      "latency_s": 86.233,
+      "timestamp": 1790607170.0055742
+    },
+    {
+      "logical_call_id": 12,
+      "agent_id": "glm-4-flash",
+      "provider": "zhipu",
+      "model": "glm-4-flash",
+      "family": "zhipu-glm",
+      "request_digest": "6c495b41c5ad50139b474b939caaf0c1",
+      "ok": true,
+      "usage": {
+        "input": 1932,
+        "output": 51,
+        "cached": null
+      },
+      "response_digest": "c10a1081eb613b9ec781a1e826ff11ad",
+      "source": "provider",
+      "memo_hit": "unknown",
+      "transport_retry_count": "unknown",
+      "latency_s": 4.448,
+      "timestamp": 1790607174.4593763
+    },
+    {
+      "logical_call_id": 13,
+      "agent_id": "gpt-5.5",
+      "provider": "lingyu",
+      "model": "gpt-5.5",
+      "family": "openai-gpt",
+      "request_digest": "d92d0ba39bd59ae5308b0475005db916",
+      "ok": true,
+      "usage": {
+        "input": 6337,
+        "output": 1752,
+        "cached": 3840
+      },
+      "response_digest": "9f981509b8c5cc8a2a18ac830ce808b9",
+      "source": "provider",
+      "memo_hit": "unknown",
+      "transport_retry_count": "unknown",
+      "latency_s": 211.353,
+      "timestamp": 1790607385.9155693
+    }
+  ],
+  "real_calls_by_model": {
+    "gpt-5.5": {
+      "count": 4,
+      "provider": "lingyu",
+      "family": "openai-gpt"
+    },
+    "deepseek-chat": {
+      "count": 1,
+      "provider": "deepseek",
+      "family": "deepseek"
+    },
+    "glm-4-flash": {
+      "count": 8,
+      "provider": "zhipu",
+      "family": "zhipu-glm"
+    }
+  },
+  "usage_totals": {
+    "input": 32014,
+    "output": 6107,
+    "cached": "unknown",
+    "note": "来自 provider 返回值原样记录；provider 未返回的字段记 unknown"
+  },
+  "budget": {
+    "formula": "vdc(6) + planner(1) + worker(2x6) + repair(2x2x6) + reviewer(2x2)",
+    "limit": 47,
+    "used_logical": 13,
+    "exceeded": false
+  }
+}

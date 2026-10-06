@@ -1,0 +1,777 @@
+{
+  "canonical_trajectory_digest": "2bfdf522f66a33d69ebd1878ee7c2777429e45525b1865d8fcaad6b1bb2fef43",
+  "comparison": {
+    "claim": "provider-observed whole-request input token total（Layer 1）；不得拆成 component 级 provider token。",
+    "crossover_note": "只在真实观察到的步内报告；**不外推**未来第 N 步发生 crossover。",
+    "crossover_step_observed": null,
+    "delta": 359,
+    "per_step": [
+      {
+        "delta_v3_minus_legacy": 39,
+        "legacy_prompt_tokens": 408,
+        "step": 1,
+        "v3_prompt_tokens": 447
+      },
+      {
+        "delta_v3_minus_legacy": 39,
+        "legacy_prompt_tokens": 453,
+        "step": 2,
+        "v3_prompt_tokens": 492
+      },
+      {
+        "delta_v3_minus_legacy": 39,
+        "legacy_prompt_tokens": 529,
+        "step": 3,
+        "v3_prompt_tokens": 568
+      },
+      {
+        "delta_v3_minus_legacy": 58,
+        "legacy_prompt_tokens": 638,
+        "step": 4,
+        "v3_prompt_tokens": 696
+      },
+      {
+        "delta_v3_minus_legacy": 81,
+        "legacy_prompt_tokens": 972,
+        "step": 5,
+        "v3_prompt_tokens": 1053
+      },
+      {
+        "delta_v3_minus_legacy": 102,
+        "legacy_prompt_tokens": 1145,
+        "step": 6,
+        "v3_prompt_tokens": 1247
+      },
+      {
+        "delta_v3_minus_legacy": 1,
+        "legacy_prompt_tokens": 1245,
+        "step": 7,
+        "v3_prompt_tokens": 1246
+      }
+    ],
+    "sum_legacy_prompt_tokens": 5390,
+    "sum_v3_prompt_tokens": 5749
+  },
+  "finished_at": "2026-09-28 00:56:59",
+  "fixture_roundtrip_byte_identical": true,
+  "pair_count": 6,
+  "preflight": {
+    "all_pass": true,
+    "arm_A_matches_recorded_formal_canary": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "arm_B_expectation": "step 1..6 应与 B 的记录相同；step 7 使用 canonical 的 `0.03s`，而 B 当时记录的是 `0.02s` ⇒ **预期不同**，且该差异必须能被『用 B 自己的 pairs 重建即完全一致』解释（G10）。",
+    "arm_B_matches_recorded_formal_canary": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false
+    ],
+    "arm_B_with_its_own_recorded_pairs_matches": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "frozen_prompt_set_digest": "782dcadf8101ae02b1a0ef6dcf40a4884a14d2da967fb1ffc1308323812573df",
+    "gates": {
+      "G10_step7_divergence_is_explained_by_canonical_source_only": true,
+      "G1_same_canonical_prefix": true,
+      "G2_same_canonical_raw": true,
+      "G3_v3_boundary_reconstruction_exact": true,
+      "G4_legacy_boundary_reconstruction_exact": true,
+      "G5_provenance_not_in_messages": true,
+      "G6_messages_frozen_and_reproducible": true,
+      "G7_no_other_configuration_drift": true,
+      "G8_arm_A_prompt_equals_recorded": true,
+      "G9_arm_B_equals_recorded_except_canonical_step": true
+    },
+    "task_text_sha256": "4f507d2a67ffdecb53050ae463a0895061392566ff8148ad6f7c8f2a69abfdda"
+  },
+  "probe": "fixed-traj-20260928",
+  "provider_probe": {
+    "arms": {
+      "layered-context@3": [
+        {
+          "arm": "layered-context@3",
+          "cached": 256,
+          "completion_tokens": 1,
+          "content": "ignored_for_trajectory",
+          "error": null,
+          "ok": true,
+          "prompt_tokens": 447,
+          "step": 1,
+          "usage_detail": {
+            "cached_tokens": 256,
+            "consistency": {
+              "checks": {
+                "prompt_tokens_eq_hit_plus_miss": true
+              },
+              "conflict": null,
+              "present_but_null": [],
+              "problem_kind": null,
+              "verdict": "OK"
+            },
+            "present": {
+              "prompt_cache_hit_tokens": true,
+              "prompt_cache_miss_tokens": true,
+              "prompt_tokens_details.cached_tokens": true
+            },
+            "prompt_tokens": 447,
+            "rule": "explicit 0 保持 0；缺失一律 None/unknown；冲突不静默择一。",
+            "source": "prompt_tokens_details.cached_tokens",
+            "values": {
+              "prompt_cache_hit_tokens": 256,
+              "prompt_cache_miss_tokens": 191,
+              "prompt_tokens_details.cached_tokens": 256
+            }
+          },
+          "usage_raw": {
+            "cached": 256,
+            "input": 447,
+            "output": 1
+          }
+        },
+        {
+          "arm": "layered-context@3",
+          "cached": 256,
+          "completion_tokens": 1,
+          "content": "ignored_for_trajectory",
+          "error": null,
+          "ok": true,
+          "prompt_tokens": 492,
+          "step": 2,
+          "usage_detail": {
+            "cached_tokens": 256,
+            "consistency": {
+              "checks": {
+                "prompt_tokens_eq_hit_plus_miss": true
+              },
+              "conflict": null,
+              "present_but_null": [],
+              "problem_kind": null,
+              "verdict": "OK"
+            },
+            "present": {
+              "prompt_cache_hit_tokens": true,
+              "prompt_cache_miss_tokens": true,
+              "prompt_tokens_details.cached_tokens": true
+            },
+            "prompt_tokens": 492,
+            "rule": "explicit 0 保持 0；缺失一律 None/unknown；冲突不静默择一。",
+            "source": "prompt_tokens_details.cached_tokens",
+            "values": {
+              "prompt_cache_hit_tokens": 256,
+              "prompt_cache_miss_tokens": 236,
+              "prompt_tokens_details.cached_tokens": 256
+            }
+          },
+          "usage_raw": {
+            "cached": 256,
+            "input": 492,
+            "output": 1
+          }
+        },
+        {
+          "arm": "layered-context@3",
+          "cached": 384,
+          "completion_tokens": 1,
+          "content": "ignored_for_trajectory",
+          "error": null,
+          "ok": true,
+          "prompt_tokens": 568,
+          "step": 3,
+          "usage_detail": {
+            "cached_tokens": 384,
+            "consistency": {
+              "checks": {
+                "prompt_tokens_eq_hit_plus_miss": true
+              },
+              "conflict": null,
+              "present_but_null": [],
+              "problem_kind": null,
+              "verdict": "OK"
+            },
+            "present": {
+              "prompt_cache_hit_tokens": true,
+              "prompt_cache_miss_tokens": true,
+              "prompt_tokens_details.cached_tokens": true
+            },
+            "prompt_tokens": 568,
+            "rule": "explicit 0 保持 0；缺失一律 None/unknown；冲突不静默择一。",
+            "source": "prompt_tokens_details.cached_tokens",
+            "values": {
+              "prompt_cache_hit_tokens": 384,
+              "prompt_cache_miss_tokens": 184,
+              "prompt_tokens_details.cached_tokens": 384
+            }
+          },
+          "usage_raw": {
+            "cached": 384,
+            "input": 568,
+            "output": 1
+          }
+        },
+        {
+          "arm": "layered-context@3",
+          "cached": 512,
+          "completion_tokens": 1,
+          "content": "ignored_for_trajectory",
+          "error": null,
+          "ok": true,
+          "prompt_tokens": 696,
+          "step": 4,
+          "usage_detail": {
+            "cached_tokens": 512,
+            "consistency": {
+              "checks": {
+                "prompt_tokens_eq_hit_plus_miss": true
+              },
+              "conflict": null,
+              "present_but_null": [],
+              "problem_kind": null,
+              "verdict": "OK"
+            },
+            "present": {
+              "prompt_cache_hit_tokens": true,
+              "prompt_cache_miss_tokens": true,
+              "prompt_tokens_details.cached_tokens": true
+            },
+            "prompt_tokens": 696,
+            "rule": "explicit 0 保持 0；缺失一律 None/unknown；冲突不静默择一。",
+            "source": "prompt_tokens_details.cached_tokens",
+            "values": {
+              "prompt_cache_hit_tokens": 512,
+              "prompt_cache_miss_tokens": 184,
+              "prompt_tokens_details.cached_tokens": 512
+            }
+          },
+          "usage_raw": {
+            "cached": 512,
+            "input": 696,
+            "output": 1
+          }
+        },
+        {
+          "arm": "layered-context@3",
+          "cached": 896,
+          "completion_tokens": 1,
+          "content": "ignored_for_trajectory",
+          "error": null,
+          "ok": true,
+          "prompt_tokens": 1053,
+          "step": 5,
+          "usage_detail": {
+            "cached_tokens": 896,
+            "consistency": {
+              "checks": {
+                "prompt_tokens_eq_hit_plus_miss": true
+              },
+              "conflict": null,
+              "present_but_null": [],
+              "problem_kind": null,
+              "verdict": "OK"
+            },
+            "present": {
+              "prompt_cache_hit_tokens": true,
+              "prompt_cache_miss_tokens": true,
+              "prompt_tokens_details.cached_tokens": true
+            },
+            "prompt_tokens": 1053,
+            "rule": "explicit 0 保持 0；缺失一律 None/unknown；冲突不静默择一。",
+            "source": "prompt_tokens_details.cached_tokens",
+            "values": {
+              "prompt_cache_hit_tokens": 896,
+              "prompt_cache_miss_tokens": 157,
+              "prompt_tokens_details.cached_tokens": 896
+            }
+          },
+          "usage_raw": {
+            "cached": 896,
+            "input": 1053,
+            "output": 1
+          }
+        },
+        {
+          "arm": "layered-context@3",
+          "cached": 1024,
+          "completion_tokens": 1,
+          "content": "ignored_for_trajectory",
+          "error": null,
+          "ok": true,
+          "prompt_tokens": 1247,
+          "step": 6,
+          "usage_detail": {
+            "cached_tokens": 1024,
+            "consistency": {
+              "checks": {
+                "prompt_tokens_eq_hit_plus_miss": true
+              },
+              "conflict": null,
+              "present_but_null": [],
+              "problem_kind": null,
+              "verdict": "OK"
+            },
+            "present": {
+              "prompt_cache_hit_tokens": true,
+              "prompt_cache_miss_tokens": true,
+              "prompt_tokens_details.cached_tokens": true
+            },
+            "prompt_tokens": 1247,
+            "rule": "explicit 0 保持 0；缺失一律 None/unknown；冲突不静默择一。",
+            "source": "prompt_tokens_details.cached_tokens",
+            "values": {
+              "prompt_cache_hit_tokens": 1024,
+              "prompt_cache_miss_tokens": 223,
+              "prompt_tokens_details.cached_tokens": 1024
+            }
+          },
+          "usage_raw": {
+            "cached": 1024,
+            "input": 1247,
+            "output": 1
+          }
+        },
+        {
+          "arm": "layered-context@3",
+          "cached": 1024,
+          "completion_tokens": 1,
+          "content": "ignored_for_trajectory",
+          "error": null,
+          "ok": true,
+          "prompt_tokens": 1246,
+          "step": 7,
+          "usage_detail": {
+            "cached_tokens": 1024,
+            "consistency": {
+              "checks": {
+                "prompt_tokens_eq_hit_plus_miss": true
+              },
+              "conflict": null,
+              "present_but_null": [],
+              "problem_kind": null,
+              "verdict": "OK"
+            },
+            "present": {
+              "prompt_cache_hit_tokens": true,
+              "prompt_cache_miss_tokens": true,
+              "prompt_tokens_details.cached_tokens": true
+            },
+            "prompt_tokens": 1246,
+            "rule": "explicit 0 保持 0；缺失一律 None/unknown；冲突不静默择一。",
+            "source": "prompt_tokens_details.cached_tokens",
+            "values": {
+              "prompt_cache_hit_tokens": 1024,
+              "prompt_cache_miss_tokens": 222,
+              "prompt_tokens_details.cached_tokens": 1024
+            }
+          },
+          "usage_raw": {
+            "cached": 1024,
+            "input": 1246,
+            "output": 1
+          }
+        }
+      ],
+      "legacy": [
+        {
+          "arm": "legacy",
+          "cached": 256,
+          "completion_tokens": 1,
+          "content": "ignored_for_trajectory",
+          "error": null,
+          "ok": true,
+          "prompt_tokens": 408,
+          "step": 1,
+          "usage_detail": {
+            "cached_tokens": 256,
+            "consistency": {
+              "checks": {
+                "prompt_tokens_eq_hit_plus_miss": true
+              },
+              "conflict": null,
+              "present_but_null": [],
+              "problem_kind": null,
+              "verdict": "OK"
+            },
+            "present": {
+              "prompt_cache_hit_tokens": true,
+              "prompt_cache_miss_tokens": true,
+              "prompt_tokens_details.cached_tokens": true
+            },
+            "prompt_tokens": 408,
+            "rule": "explicit 0 保持 0；缺失一律 None/unknown；冲突不静默择一。",
+            "source": "prompt_tokens_details.cached_tokens",
+            "values": {
+              "prompt_cache_hit_tokens": 256,
+              "prompt_cache_miss_tokens": 152,
+              "prompt_tokens_details.cached_tokens": 256
+            }
+          },
+          "usage_raw": {
+            "cached": 256,
+            "input": 408,
+            "output": 1
+          }
+        },
+        {
+          "arm": "legacy",
+          "cached": 256,
+          "completion_tokens": 1,
+          "content": "ignored_for_trajectory",
+          "error": null,
+          "ok": true,
+          "prompt_tokens": 453,
+          "step": 2,
+          "usage_detail": {
+            "cached_tokens": 256,
+            "consistency": {
+              "checks": {
+                "prompt_tokens_eq_hit_plus_miss": true
+              },
+              "conflict": null,
+              "present_but_null": [],
+              "problem_kind": null,
+              "verdict": "OK"
+            },
+            "present": {
+              "prompt_cache_hit_tokens": true,
+              "prompt_cache_miss_tokens": true,
+              "prompt_tokens_details.cached_tokens": true
+            },
+            "prompt_tokens": 453,
+            "rule": "explicit 0 保持 0；缺失一律 None/unknown；冲突不静默择一。",
+            "source": "prompt_tokens_details.cached_tokens",
+            "values": {
+              "prompt_cache_hit_tokens": 256,
+              "prompt_cache_miss_tokens": 197,
+              "prompt_tokens_details.cached_tokens": 256
+            }
+          },
+          "usage_raw": {
+            "cached": 256,
+            "input": 453,
+            "output": 1
+          }
+        },
+        {
+          "arm": "legacy",
+          "cached": 384,
+          "completion_tokens": 1,
+          "content": "ignored_for_trajectory",
+          "error": null,
+          "ok": true,
+          "prompt_tokens": 529,
+          "step": 3,
+          "usage_detail": {
+            "cached_tokens": 384,
+            "consistency": {
+              "checks": {
+                "prompt_tokens_eq_hit_plus_miss": true
+              },
+              "conflict": null,
+              "present_but_null": [],
+              "problem_kind": null,
+              "verdict": "OK"
+            },
+            "present": {
+              "prompt_cache_hit_tokens": true,
+              "prompt_cache_miss_tokens": true,
+              "prompt_tokens_details.cached_tokens": true
+            },
+            "prompt_tokens": 529,
+            "rule": "explicit 0 保持 0；缺失一律 None/unknown；冲突不静默择一。",
+            "source": "prompt_tokens_details.cached_tokens",
+            "values": {
+              "prompt_cache_hit_tokens": 384,
+              "prompt_cache_miss_tokens": 145,
+              "prompt_tokens_details.cached_tokens": 384
+            }
+          },
+          "usage_raw": {
+            "cached": 384,
+            "input": 529,
+            "output": 1
+          }
+        },
+        {
+          "arm": "legacy",
+          "cached": 384,
+          "completion_tokens": 1,
+          "content": "ignored_for_trajectory",
+          "error": null,
+          "ok": true,
+          "prompt_tokens": 638,
+          "step": 4,
+          "usage_detail": {
+            "cached_tokens": 384,
+            "consistency": {
+              "checks": {
+                "prompt_tokens_eq_hit_plus_miss": true
+              },
+              "conflict": null,
+              "present_but_null": [],
+              "problem_kind": null,
+              "verdict": "OK"
+            },
+            "present": {
+              "prompt_cache_hit_tokens": true,
+              "prompt_cache_miss_tokens": true,
+              "prompt_tokens_details.cached_tokens": true
+            },
+            "prompt_tokens": 638,
+            "rule": "explicit 0 保持 0；缺失一律 None/unknown；冲突不静默择一。",
+            "source": "prompt_tokens_details.cached_tokens",
+            "values": {
+              "prompt_cache_hit_tokens": 384,
+              "prompt_cache_miss_tokens": 254,
+              "prompt_tokens_details.cached_tokens": 384
+            }
+          },
+          "usage_raw": {
+            "cached": 384,
+            "input": 638,
+            "output": 1
+          }
+        },
+        {
+          "arm": "legacy",
+          "cached": 768,
+          "completion_tokens": 1,
+          "content": "ignored_for_trajectory",
+          "error": null,
+          "ok": true,
+          "prompt_tokens": 972,
+          "step": 5,
+          "usage_detail": {
+            "cached_tokens": 768,
+            "consistency": {
+              "checks": {
+                "prompt_tokens_eq_hit_plus_miss": true
+              },
+              "conflict": null,
+              "present_but_null": [],
+              "problem_kind": null,
+              "verdict": "OK"
+            },
+            "present": {
+              "prompt_cache_hit_tokens": true,
+              "prompt_cache_miss_tokens": true,
+              "prompt_tokens_details.cached_tokens": true
+            },
+            "prompt_tokens": 972,
+            "rule": "explicit 0 保持 0；缺失一律 None/unknown；冲突不静默择一。",
+            "source": "prompt_tokens_details.cached_tokens",
+            "values": {
+              "prompt_cache_hit_tokens": 768,
+              "prompt_cache_miss_tokens": 204,
+              "prompt_tokens_details.cached_tokens": 768
+            }
+          },
+          "usage_raw": {
+            "cached": 768,
+            "input": 972,
+            "output": 1
+          }
+        },
+        {
+          "arm": "legacy",
+          "cached": 896,
+          "completion_tokens": 1,
+          "content": "ignored_for_trajectory",
+          "error": null,
+          "ok": true,
+          "prompt_tokens": 1145,
+          "step": 6,
+          "usage_detail": {
+            "cached_tokens": 896,
+            "consistency": {
+              "checks": {
+                "prompt_tokens_eq_hit_plus_miss": true
+              },
+              "conflict": null,
+              "present_but_null": [],
+              "problem_kind": null,
+              "verdict": "OK"
+            },
+            "present": {
+              "prompt_cache_hit_tokens": true,
+              "prompt_cache_miss_tokens": true,
+              "prompt_tokens_details.cached_tokens": true
+            },
+            "prompt_tokens": 1145,
+            "rule": "explicit 0 保持 0；缺失一律 None/unknown；冲突不静默择一。",
+            "source": "prompt_tokens_details.cached_tokens",
+            "values": {
+              "prompt_cache_hit_tokens": 896,
+              "prompt_cache_miss_tokens": 249,
+              "prompt_tokens_details.cached_tokens": 896
+            }
+          },
+          "usage_raw": {
+            "cached": 896,
+            "input": 1145,
+            "output": 1
+          }
+        },
+        {
+          "arm": "legacy",
+          "cached": 1024,
+          "completion_tokens": 1,
+          "content": "ignored_for_trajectory",
+          "error": null,
+          "ok": true,
+          "prompt_tokens": 1245,
+          "step": 7,
+          "usage_detail": {
+            "cached_tokens": 1024,
+            "consistency": {
+              "checks": {
+                "prompt_tokens_eq_hit_plus_miss": true
+              },
+              "conflict": null,
+              "present_but_null": [],
+              "problem_kind": null,
+              "verdict": "OK"
+            },
+            "present": {
+              "prompt_cache_hit_tokens": true,
+              "prompt_cache_miss_tokens": true,
+              "prompt_tokens_details.cached_tokens": true
+            },
+            "prompt_tokens": 1245,
+            "rule": "explicit 0 保持 0；缺失一律 None/unknown；冲突不静默择一。",
+            "source": "prompt_tokens_details.cached_tokens",
+            "values": {
+              "prompt_cache_hit_tokens": 1024,
+              "prompt_cache_miss_tokens": 221,
+              "prompt_tokens_details.cached_tokens": 1024
+            }
+          },
+          "usage_raw": {
+            "cached": 1024,
+            "input": 1245,
+            "output": 1
+          }
+        }
+      ]
+    },
+    "calls": [
+      {
+        "arm": "legacy",
+        "ok": true,
+        "prompt_tokens": 408,
+        "step": 1
+      },
+      {
+        "arm": "layered-context@3",
+        "ok": true,
+        "prompt_tokens": 447,
+        "step": 1
+      },
+      {
+        "arm": "legacy",
+        "ok": true,
+        "prompt_tokens": 453,
+        "step": 2
+      },
+      {
+        "arm": "layered-context@3",
+        "ok": true,
+        "prompt_tokens": 492,
+        "step": 2
+      },
+      {
+        "arm": "legacy",
+        "ok": true,
+        "prompt_tokens": 529,
+        "step": 3
+      },
+      {
+        "arm": "layered-context@3",
+        "ok": true,
+        "prompt_tokens": 568,
+        "step": 3
+      },
+      {
+        "arm": "legacy",
+        "ok": true,
+        "prompt_tokens": 638,
+        "step": 4
+      },
+      {
+        "arm": "layered-context@3",
+        "ok": true,
+        "prompt_tokens": 696,
+        "step": 4
+      },
+      {
+        "arm": "legacy",
+        "ok": true,
+        "prompt_tokens": 972,
+        "step": 5
+      },
+      {
+        "arm": "layered-context@3",
+        "ok": true,
+        "prompt_tokens": 1053,
+        "step": 5
+      },
+      {
+        "arm": "legacy",
+        "ok": true,
+        "prompt_tokens": 1145,
+        "step": 6
+      },
+      {
+        "arm": "layered-context@3",
+        "ok": true,
+        "prompt_tokens": 1247,
+        "step": 6
+      },
+      {
+        "arm": "legacy",
+        "ok": true,
+        "prompt_tokens": 1245,
+        "step": 7
+      },
+      {
+        "arm": "layered-context@3",
+        "ok": true,
+        "prompt_tokens": 1246,
+        "step": 7
+      }
+    ],
+    "finished_at": "2026-09-28 00:56:59",
+    "frozen_prompt_set_digest": "782dcadf8101ae02b1a0ef6dcf40a4884a14d2da967fb1ffc1308323812573df",
+    "max_tokens": 1,
+    "measurement_only": true,
+    "model": "deepseek-chat",
+    "output_policy": "ignored_for_trajectory",
+    "probe": "fixed-traj-20260928",
+    "provider": "deepseek",
+    "started_at": "2026-09-28 00:56:47",
+    "temperature": 0.2
+  },
+  "source_log": "D:\\CoBid-Desk\\demo-runs\\formal-canary-20260928\\log-A",
+  "started_at": "2026-09-28 00:56:47",
+  "trajectory_rebuild_check": {
+    "chain_digest_stable": true,
+    "contains_verbatim_wallclock": true,
+    "digest_stable": true,
+    "rebuild_pair_bytes_identical": true
+  },
+  "verdict": "PROBE_COMPLETE"
+}

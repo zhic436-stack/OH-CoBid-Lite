@@ -1,0 +1,24 @@
+{
+  "agent_id": "glm-4-flash",
+  "checksum": "cf9833151fd64889b1862eee34207a276dc10057e2f25f2fa0c6b6a7cebfc32d",
+  "content": "```json\n{\"verdict\":\"REJECTED\",\"reason\":\"异议成立且可核查。程序执行证据显示未提供机器可验证证据，且未产出 analysis.json 与 execution_plan.json，违反了任务硬性约束要求两个交付文件必须真实落盘且非空。\"}\n```",
+  "context_pack": {
+    "id": "legacy-full-history",
+    "version": 1
+  },
+  "created_at": 1790605577.01158,
+  "family": "zhipu-glm",
+  "key": "2f66ec56113119d332cb2bdae4cadaf8",
+  "memo_scheme": 1,
+  "model": "glm-4-flash",
+  "renderer_id": null,
+  "request_id": "ck-2f66ec561131",
+  "run_id": "20260928-222456-677b5124",
+  "schema_version": 1,
+  "semantics_fingerprint": null,
+  "step_id": "critics_done",
+  "usage": {
+    "completion_tokens": 61,
+    "prompt_tokens": 915
+  }
+}

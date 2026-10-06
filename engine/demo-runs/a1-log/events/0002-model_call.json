@@ -1,0 +1,29 @@
+{
+  "checksum": "f45d668e46bdae3c4af641f92d2859fc1161e0e54a6c51cc33cfeb921bf08fc3",
+  "event_id": "0002-model_call",
+  "kind": "model_call",
+  "parent": null,
+  "payload": {
+    "canonical_digest": "c66b62388c83f45cc608c58dd863afbea5fef2952cf089c5b794e05fe8e2b511",
+    "chars": 32,
+    "dropped_pairs": 0,
+    "estimated_prompt_tokens": 876,
+    "immutable_prefix_hash": "c99abb7a68fcebd92dc31084169cace563d571c4d180170bddfc4864195bdeaa",
+    "kept_pairs": 0,
+    "pack": "legacy-full-history@1",
+    "prompt_prefix_hashes": [
+      "c99abb7a68fcebd92dc31084169cace563d571c4d180170bddfc4864195bdeaa",
+      "002cedb3b4f0ab02b4cdcff8f14ff2ce4f1a8fe8e2eebb53021ce8a71f418650"
+    ],
+    "step": 1,
+    "usage": {
+      "completion_tokens": 10,
+      "prompt_tokens": 792
+    }
+  },
+  "prev": "0001-task_started",
+  "schema_version": 1,
+  "seq": 2,
+  "stream_id": "T1",
+  "ts": 1790265358.5925624
+}

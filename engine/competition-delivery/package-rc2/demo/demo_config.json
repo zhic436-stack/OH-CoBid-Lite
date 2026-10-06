@@ -1,0 +1,22 @@
+{
+  "provider_calls": 0,
+  "modes": [
+    "A",
+    "B",
+    "C"
+  ],
+  "default_mode": "A",
+  "screen_labels_required": [
+    "REAL PROVIDER EVIDENCE",
+    "SIMULATION",
+    "ARCHITECTURE VISUALIZATION"
+  ],
+  "boundaries_always_shown": [
+    "面向 OpenHarmony 场景设计并完成适配层工程探索；native OpenHarmony 端到端执行尚未被证明",
+    "（历史回放）正式 L4 evidence run 未启动 —— 现已 正式 L4 G3 **已于 2026-10-06 执行并 verified**（mock 决策，`criteria_passed=true`、`problems=[]`；证据 `adapters/ohos/evidence/qemu-runs/20261006-100822-l4`）",
+    "（历史回放）仅 T1 执行；T2/T3 未执行；ReviewGate 未观察到 —— 现已 **r191 全链**：T1–T4 全 DONE → canonical PROJECT SUCCESS → 冻结闭包 R1–R11 **24/24**（ReviewGate 真实裁决 reviewer=[1,1,1,1]）",
+    "token 效率是设计目标（effective cognition per token），无可靠 A/B 数字，故不给百分比"
+  ],
+  "core_repo_readonly": "D:\\OH-CoBid-Lite",
+  "control_core_readonly": "D:\\CoBid-Desk"
+}

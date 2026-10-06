@@ -1,0 +1,27 @@
+{
+  "constraints": [],
+  "cost": {
+    "calls": 1,
+    "usage": {
+      "completion_tokens": 1,
+      "prompt_tokens": 1
+    }
+  },
+  "dispatch_allowed": false,
+  "gate": {
+    "execution_allowed": true,
+    "lock_state": "LOCK_RESOLVED"
+  },
+  "reason": "存在 1 条机械校验失败，拒绝开工",
+  "status": "DISPATCH_INVALID",
+  "tasks": [],
+  "topo_order": [],
+  "validation": {
+    "issues": [
+      {
+        "detail": "分解结果为空",
+        "kind": "EMPTY"
+      }
+    ]
+  }
+}

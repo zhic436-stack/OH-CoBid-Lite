@@ -1,0 +1,21 @@
+{
+  "checksum": "d36eeddccef2bf3efcad81ba706901705ecc6ac766ce4fe5430ad24364326860",
+  "event_id": "0032-canary_finalized",
+  "kind": "canary_finalized",
+  "parent": null,
+  "payload": {
+    "journal_finalized": false,
+    "step_count": 7,
+    "step_count_crosscheck": {
+      "action_events": 7,
+      "model_call_events": 7
+    },
+    "step_count_source": "event_log:model_call",
+    "terminal_status": "SUBMITTED"
+  },
+  "prev": "0031-policy_digest",
+  "schema_version": 2,
+  "seq": 32,
+  "stream_id": "stream",
+  "ts": 1790527230.4095244
+}

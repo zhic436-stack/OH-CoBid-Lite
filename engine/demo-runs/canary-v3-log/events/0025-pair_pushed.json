@@ -1,0 +1,30 @@
+{
+  "checksum": "123b5564adedb84512536d02f15069d072c45166ee17f0bead2cf7ef6a16d4c4",
+  "event_id": "0025-pair_pushed",
+  "kind": "pair_pushed",
+  "parent": null,
+  "payload": {
+    "assistant_raw": "{\"action\": \"run_command\", \"command\": \"python -m pytest sandbox/test_port_util.py -q\"}",
+    "command": "python -m pytest sandbox/test_port_util.py -q",
+    "content_sha256": null,
+    "exit_code": 0,
+    "index": 5,
+    "kind": "run_command",
+    "ok": true,
+    "path": null,
+    "request": {
+      "action": "run_command",
+      "command": "python -m pytest sandbox/test_port_util.py -q"
+    },
+    "request_role": "semantic_evidence_only",
+    "serialization": "serialize_assistant",
+    "serialized_matches": true,
+    "sha256": null,
+    "user_raw": "观察结果：{\"ok\": true, \"kind\": \"run_command\", \"command\": \"python -m pytest sandbox/test_port_util.py -q\", \"exit_code\": 0, \"stdout\": \".....                                                                    [100%]\\r\\n5 passed in 0.02s\\r\\n\", \"stderr\": \"\"}"
+  },
+  "prev": "0024-observation",
+  "schema_version": 2,
+  "seq": 25,
+  "stream_id": "T1",
+  "ts": 1790525765.6031466
+}

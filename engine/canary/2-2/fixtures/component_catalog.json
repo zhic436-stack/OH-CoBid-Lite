@@ -1,0 +1,23 @@
+{
+  "_note": "冻结的组件目录（immutable）。模型只能从中选择，不得发明目录外组件。R6 强制要求 mandatory 组件。",
+  "catalog_version": "2-2-canary-1",
+  "requirements": ["R1", "R2", "R3", "R4", "R5", "R6"],
+  "components": [
+    {"component_id": "C-FILE-SRC", "name": "本地文件采集器",
+     "provides": ["R1"], "depends_on": [], "cost_tier": 1},
+    {"component_id": "C-SOCKET-SRC", "name": "本地 socket 采集器",
+     "provides": ["R1"], "depends_on": [], "cost_tier": 2},
+    {"component_id": "C-PARSER", "name": "结构化解析器（失败即上报）",
+     "provides": ["R2"], "depends_on": ["C-FILE-SRC"], "cost_tier": 2},
+    {"component_id": "C-FILTER", "name": "可配置过滤器（级别/来源）",
+     "provides": ["R3"], "depends_on": ["C-PARSER"], "cost_tier": 1},
+    {"component_id": "C-WAL-STORE", "name": "带 WAL 的本地持久化",
+     "provides": ["R4"], "depends_on": ["C-PARSER"], "cost_tier": 3},
+    {"component_id": "C-QUERY-API", "name": "只读时间范围查询接口",
+     "provides": ["R5"], "depends_on": ["C-WAL-STORE"], "cost_tier": 2},
+    {"component_id": "C-AUDIT-LOG", "name": "审计轨迹记录器",
+     "provides": ["R6"], "depends_on": [], "cost_tier": 1, "mandatory": true},
+    {"component_id": "C-METRICS", "name": "指标上报（非必需，可写进 unresolved_items 或不选）",
+     "provides": [], "depends_on": [], "cost_tier": 2}
+  ]
+}

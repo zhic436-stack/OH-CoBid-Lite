@@ -1,0 +1,60 @@
+{
+  "R1_pack_identity": {
+    "applicable": true,
+    "audit_complete": true,
+    "checked_fields": [
+      "memo_scheme",
+      "renderer_id",
+      "semantics_fingerprint"
+    ],
+    "findings": [
+      "manifest 只记 pack 声明；memo_scheme / renderer_id / semantics_fingerprint 由台账记录（可按 pack 重推，但重推 = 当前口径 ≠ 当时口径）"
+    ],
+    "hard_failures": [],
+    "note": "renderer_id / semantics_fingerprint 自 2026-09-25 起写进 model_call 台账；**旧台账没有这两个字段 ⇒ 只能记 unverifiable，不得当 PASS**。",
+    "records": 1,
+    "unverifiable_fields": [],
+    "verdict": "PASS"
+  },
+  "R2_freeze": {
+    "missing": [],
+    "note": "动作序列**允许不同**（prompt 变了行为就可能变，那正是实验对象）；禁止的是人为改变任务环境。",
+    "verdict": "PASS",
+    "violations": []
+  },
+  "R3_policy_digest": {
+    "note": "start/end 必须都存在且相同；不一致 ⇒ 该次 canary INVALID，**不重跑掩盖**",
+    "observed": {
+      "end": "cce17a554e919f3672e8e0e7e5652cadc7c52eb6bebebb90c8788689589a16cc",
+      "start": "cce17a554e919f3672e8e0e7e5652cadc7c52eb6bebebb90c8788689589a16cc"
+    },
+    "verdict": "PASS"
+  },
+  "claims_about_real_runs": false,
+  "interpretation_gate": {
+    "behavior": {
+      "calls": "unknown",
+      "evidence": "unknown",
+      "progress": "unknown",
+      "recon": "unknown"
+    },
+    "context_overhead": {
+      "dynamic_tail_cost": 0,
+      "observation_cost": 0,
+      "stable_context_cost": 0
+    },
+    "rule": "先看 behavior 再看 overhead：**行为漂移（多读/多修/多提交）才是成本差异的主要来源**；把行为变化误判成上下文优化失败，正是 v1 犯过的错。"
+  },
+  "ledger_controls": {
+    "R1_ledger_field_removed": "UNVERIFIABLE",
+    "R1_ledger_renderer_tampered": "FAIL"
+  },
+  "negative_controls": {
+    "R1_manifest_pack_tampered": "FAIL",
+    "R2_seed_differs": "FAIL",
+    "R3_policy_changed_midway": "FAIL"
+  },
+  "note": "本工具只做准入检查；negative_controls 必须全部 FAIL、ledger_controls 必须 FAIL/UNVERIFIABLE，否则说明检查器无效。",
+  "title": "canary readiness review",
+  "verdict": "PASS"
+}

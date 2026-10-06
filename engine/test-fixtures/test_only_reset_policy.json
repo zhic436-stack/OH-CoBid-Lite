@@ -1,0 +1,13 @@
+{
+  "test_only": true,
+  "not_production_policy": true,
+  "_note": "1-5 Reset Reachability Repair 的 test-only fixture。唯一用途：证明 production-shaped 配置路径（policy file → load_policy → effective policy → should_reset）已经接通，并能机械触发多个 epoch。**阈值没有任何优化含义**：max_deltas=2 只是为了短、小、确定地触发 T2，使测试快且可复现。不得据此填写 production 阈值。",
+  "observation_tail": {
+    "estimated_token_budget": 600,
+    "max_items": 6
+  },
+  "state_segment": {
+    "enabled": true,
+    "max_deltas": 2
+  }
+}

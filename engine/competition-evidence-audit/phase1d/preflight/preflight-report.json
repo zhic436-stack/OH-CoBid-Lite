@@ -1,0 +1,193 @@
+{
+  "generated_at": "2026-09-29 09:47:32",
+  "stage": "PREFLIGHT",
+  "provider_calls": 0,
+  "formal_communication_performed": false,
+  "validator_contract_test": {
+    "positive_chain_closed": true,
+    "positive_checks": [
+      {
+        "check": "I1_same_run_id",
+        "result": "PASS",
+        "detail": {
+          "sender": "RUN-FIX-1",
+          "receiver": "RUN-FIX-1"
+        },
+        "gating_for_closed": true
+      },
+      {
+        "check": "I2_same_task_id",
+        "result": "PASS",
+        "detail": {
+          "sender": "TASK-FIX-1",
+          "receiver": "TASK-FIX-1"
+        },
+        "gating_for_closed": true
+      },
+      {
+        "check": "I3_same_message_id",
+        "result": "PASS",
+        "detail": {
+          "sender": "MSG-FIX-1",
+          "receiver": "MSG-FIX-1"
+        },
+        "gating_for_closed": true
+      },
+      {
+        "check": "I4_node_identity_complementary",
+        "result": "PASS",
+        "detail": {
+          "sender_src": "node-A",
+          "sender_dst": "node-B",
+          "receiver_src": "node-A",
+          "receiver_dst": "node-B"
+        },
+        "gating_for_closed": true
+      },
+      {
+        "check": "I5_same_transport",
+        "result": "PASS",
+        "detail": {
+          "sender": "dsoftbus",
+          "receiver": "dsoftbus"
+        },
+        "gating_for_closed": true
+      },
+      {
+        "check": "I6_payload_digest_match",
+        "result": "PASS",
+        "detail": {
+          "sender": "20e369b3c96ed4cba8e3ce309dbafa13a1ccb2898481fe1b3ab3329fbf0079c9",
+          "receiver": "20e369b3c96ed4cba8e3ce309dbafa13a1ccb2898481fe1b3ab3329fbf0079c9",
+          "note": "receiver 必须自行从观察到的 bytes 计算，不得抄 sender 的记录"
+        },
+        "gating_for_closed": true
+      },
+      {
+        "check": "I7_timestamp_ordering",
+        "result": "PASS",
+        "detail": {
+          "sender": 1000.0,
+          "receiver": 1000.5
+        },
+        "gating_for_closed": true
+      },
+      {
+        "check": "I8_manifest_hashes_match_actual",
+        "result": "PASS",
+        "detail": {
+          "mismatch": []
+        },
+        "gating_for_closed": true
+      },
+      {
+        "check": "I9_source_artifact_provenance_captured",
+        "result": "PASS",
+        "detail": {
+          "artifact_count": 1
+        },
+        "gating_for_closed": false
+      },
+      {
+        "check": "I10_environment_identity_no_native_oh_inference",
+        "result": "PASS",
+        "detail": {
+          "native_openharmony": "NOT_PROVEN",
+          "evidence_domain": "COMPATIBILITY_STACK"
+        },
+        "gating_for_closed": false
+      }
+    ],
+    "negatives": {
+      "NegativeA_message_id_mismatch": {
+        "chain_closed": false,
+        "failing": [
+          "I3_same_message_id"
+        ]
+      },
+      "NegativeB_payload_mismatch": {
+        "chain_closed": false,
+        "failing": [
+          "I6_payload_digest_match"
+        ]
+      },
+      "NegativeC_manifest_wrong_hash": {
+        "chain_closed": false,
+        "failing": [
+          "I8_manifest_hashes_match_actual"
+        ]
+      },
+      "NegativeD_receiver_missing": {
+        "chain_closed": false,
+        "failing": [
+          "I1_same_run_id",
+          "I2_same_task_id",
+          "I3_same_message_id",
+          "I4_node_identity_complementary",
+          "I5_same_transport",
+          "I6_payload_digest_match",
+          "I7_timestamp_ordering"
+        ]
+      }
+    },
+    "negatives_all_not_closed": true,
+    "is_tool_verification_not_experiment_result": true
+  },
+  "environment": {
+    "required_binaries": {
+      "qemu-system-aarch64": "ABSENT",
+      "qemu-system-x86_64": "ABSENT",
+      "qemu-img": "ABSENT",
+      "hdc": "ABSENT"
+    },
+    "qemu_available": false,
+    "images_found": [],
+    "native_openharmony": "NOT_PROVEN",
+    "evidence_domain_if_run": "COMPATIBILITY_STACK"
+  },
+  "harness_candidates": {
+    "adapters/ohos/run_l4_cross_device.ps1": {
+      "exists": true,
+      "sha256": "6da3fe01f41d4fcf74a8435b54b81f1f97318c7d97969cd17aeeff05d3115292"
+    },
+    "adapters/ohos/run_bridge_channel.ps1": {
+      "exists": true,
+      "sha256": "0ce66416128b7edc1caf89286fe18975589cc274433edd173fc675f6ed0e025a"
+    },
+    "adapters/ohos/run_qemu_l3.ps1": {
+      "exists": true,
+      "sha256": "ed843501b197c58df2b10475aeb7a4239db50dd7f146bc727ffaf168aac7cbbd"
+    },
+    "adapters/ohos/run_qemu_pair.ps1": {
+      "exists": true,
+      "sha256": "76406acabdd074fa3cf5d74cc881f6032d2e3c835b6932321bb26d9278371653"
+    },
+    "adapters/ohos/bridge_host.py": {
+      "exists": true,
+      "sha256": "ec772c3101b31ac25bb42fb544832f1279c9e496ef88452923a1da5561c361fe"
+    },
+    "tools/l4_gateway_relay.py": {
+      "exists": true,
+      "sha256": "185c2930cbc57bb5a4df0370b38c16e9855fbfd9b2afbb242ab34fbe446f204f"
+    }
+  },
+  "harness_out_of_scope": [
+    "tools/l4_gateway_relay.py（host relay，domain ≠ COMPATIBILITY_STACK）"
+  ],
+  "output_dirs_writable": true,
+  "oh_integrity_snapshot": {
+    "head": "121f9506fb31b418028dee655e293e118d56c171",
+    "branch": "codex/l4-submission-hardening",
+    "dirty_line_count": 196,
+    "dirty_set_digest": "d4c6af323117e97fb7261b7567f7a23f70ed3b16bc69cef566a8fff2ec22cd4e"
+  },
+  "blockers": [
+    "qemu-system-aarch64_ABSENT",
+    "qemu-system-x86_64_ABSENT",
+    "qemu-img_ABSENT",
+    "hdc_ABSENT",
+    "NO_QEMU_IMAGE_FOUND"
+  ],
+  "preflight_pass": false,
+  "why_not_pass": "环境不可用：qemu-system-aarch64_ABSENT, qemu-system-x86_64_ABSENT, qemu-img_ABSENT, hdc_ABSENT, NO_QEMU_IMAGE_FOUND ⇒ 本阶段锁定的 COMPATIBILITY_STACK（openEuler+DSoftBus+QEMU）无法实例化"
+}

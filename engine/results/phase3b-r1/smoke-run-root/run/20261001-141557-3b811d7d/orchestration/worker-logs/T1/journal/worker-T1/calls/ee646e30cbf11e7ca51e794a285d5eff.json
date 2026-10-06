@@ -1,0 +1,24 @@
+{
+  "agent_id": "deepseek-chat",
+  "checksum": "55e12927992c6d562a163152dacb8a99b870a720b7eae7c355092bb3c1d0be60",
+  "content": "{\"action\": \"run_command\", \"command\": \"python -c pass\"}",
+  "context_pack": {
+    "id": "legacy-full-history",
+    "version": 1
+  },
+  "created_at": 1790835357.5798163,
+  "family": "deepseek",
+  "key": "ee646e30cbf11e7ca51e794a285d5eff",
+  "memo_scheme": 1,
+  "model": "deepseek-chat",
+  "renderer_id": null,
+  "request_id": null,
+  "run_id": "worker-T1",
+  "schema_version": 1,
+  "semantics_fingerprint": null,
+  "step_id": "worker_s2",
+  "usage": {
+    "completion_tokens": 7,
+    "prompt_tokens": 11
+  }
+}

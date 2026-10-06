@@ -1,0 +1,31 @@
+{
+  "phase": "2-2C",
+  "vdc_logical_max": 12,
+  "vdc_source": "max(team.max_calls_estimate=5, 2-2A 实测 VDC=12)：既有 VDC 协议含bounded repair，估计值为下界且已被实测超过",
+  "planner_decomposer_max": 1,
+  "task_count_bound": 2,
+  "worker_per_task_max": 6,
+  "worker_max": 12,
+  "review_per_task_max": 2,
+  "reviewer_max": 4,
+  "repair_max_rounds": 2,
+  "bounded_repair_max": 24,
+  "logical_max": 53,
+  "theoretical_logical_max": 53,
+  "expected_happy_path_logical_calls": "unknown（worker 实际步数与 VDC 是否触发返修不可预知）；下界 = vdc(≥6) + planner(1) + reviewer(2×1) + worker(2×≥1) = 11",
+  "transport_retry_semantics": "既有 gateway.call(retries=1)：同一 logical call 至多 2 次physical request；逐 call 实际重试数不可观测",
+  "physical_request_envelope": "unknown（≤2× logical = 106）",
+  "unknown_fields": [
+    "physical_requests_per_call",
+    "transport_retry_count",
+    "cached_tokens",
+    "memo_hit"
+  ],
+  "safety_margin": 0,
+  "budget_limit": 53,
+  "budget_formula": "vdc(12) + planner(1) + worker(2x6) + repair(2x2x6) + reviewer(2x2)",
+  "historical_calls_not_counted": {
+    "2-2": 6,
+    "2-2A": 13
+  }
+}

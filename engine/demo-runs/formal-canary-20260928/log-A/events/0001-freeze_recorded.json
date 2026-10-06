@@ -1,0 +1,166 @@
+{
+  "checksum": "e2942d3ba3ac77d5acbf33ca0927f68c19f08e714f823fb1d41a1b4c12d49caa",
+  "event_id": "0001-freeze_recorded",
+  "kind": "freeze_recorded",
+  "parent": null,
+  "payload": {
+    "family": "deepseek",
+    "freeze_id": "formal-canary-20260928",
+    "generation": {
+      "backend": {
+        "base_url": "https://api.deepseek.com/v1",
+        "family": "deepseek",
+        "provider": "deepseek"
+      },
+      "declared_but_not_sent": [],
+      "note": "只报告实际进入请求体的参数；seed/top_p 等一律 not_sent，不得读成「已固定」。",
+      "params": {
+        "deterministic": {
+          "note": "gateway.call 的请求体里没有该字段",
+          "status": "not_sent",
+          "value": null
+        },
+        "frequency_penalty": {
+          "note": "gateway.call 的请求体里没有该字段",
+          "status": "not_sent",
+          "value": null
+        },
+        "logprobs": {
+          "note": "gateway.call 的请求体里没有该字段",
+          "status": "not_sent",
+          "value": null
+        },
+        "max_tokens": {
+          "status": "sent",
+          "value": 3000
+        },
+        "model": {
+          "status": "sent",
+          "value": "deepseek-chat"
+        },
+        "n": {
+          "note": "gateway.call 的请求体里没有该字段",
+          "status": "not_sent",
+          "value": null
+        },
+        "presence_penalty": {
+          "note": "gateway.call 的请求体里没有该字段",
+          "status": "not_sent",
+          "value": null
+        },
+        "reasoning_effort": {
+          "note": "gateway.call 的请求体里没有该字段",
+          "status": "not_sent",
+          "value": null
+        },
+        "response_format": {
+          "note": "gateway.call 的请求体里没有该字段",
+          "status": "not_sent",
+          "value": null
+        },
+        "seed": {
+          "note": "gateway.call 的请求体里没有该字段",
+          "status": "not_sent",
+          "value": null
+        },
+        "seed_source": {
+          "note": "gateway.call 的请求体里没有该字段",
+          "status": "not_sent",
+          "value": null
+        },
+        "stop": {
+          "note": "gateway.call 的请求体里没有该字段",
+          "status": "not_sent",
+          "value": null
+        },
+        "temperature": {
+          "status": "sent",
+          "value": 0.2
+        },
+        "top_k": {
+          "note": "gateway.call 的请求体里没有该字段",
+          "status": "not_sent",
+          "value": null
+        },
+        "top_p": {
+          "note": "gateway.call 的请求体里没有该字段",
+          "status": "not_sent",
+          "value": null
+        }
+      },
+      "sent": {
+        "max_tokens": 3000,
+        "model": "deepseek-chat",
+        "temperature": 0.2
+      },
+      "wire_keys": [
+        "model",
+        "messages",
+        "temperature",
+        "max_tokens"
+      ]
+    },
+    "model": "deepseek-chat",
+    "note": "freeze bundle 一经写入事件链即冻结；两臂只允许 pack / renderer 不同。",
+    "pack": {
+      "id": "legacy-full-history",
+      "version": 1
+    },
+    "policy_digest": "397f434dea0b3bd72c37fccb4071626aa59219c041f45ec551f4cbc07106dc45",
+    "policy_path": "context_policy.json",
+    "provider": "deepseek",
+    "renderer": null,
+    "scheme_text_len": 0,
+    "scheme_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "seed": "formal-canary-20260928",
+    "seed_meaning": "experiment seed label shared by both arms; NOT a provider sampling seed (gateway.call never sends `seed`)",
+    "steps_budget": 12,
+    "task_id": "T1",
+    "temperature": 0.2,
+    "tool_availability": {
+      "action_kinds": [
+        "list_dir",
+        "read_file",
+        "write_file",
+        "run_command",
+        "submit"
+      ],
+      "command_allow_prefixes": [
+        "python ",
+        "python3 ",
+        "pytest",
+        "echo ",
+        "dir",
+        "type ",
+        "findstr "
+      ],
+      "command_deny_substrings": [
+        "rm ",
+        "del ",
+        "rmdir",
+        "format",
+        ">",
+        ">>",
+        "|",
+        "&",
+        "curl",
+        "wget",
+        "Invoke-",
+        "Remove-",
+        "shutdown",
+        "cd ",
+        "powershell",
+        "cmd ",
+        "start "
+      ]
+    },
+    "tool_contract_digest": "3088a5a2ec78dc4e3b8afcc6143bfbf7f7b89cd2751da86bfbb7f51e9d25a843",
+    "workspace_files_hashed": 4,
+    "workspace_initial_digest": "46cb8a470871e394eae21871554828a0ad551c524e7668059c2d8b366a0443cc"
+  },
+  "prev": null,
+  "schema_version": 2,
+  "seq": 1,
+  "stream_id": "stream",
+  "ts": 1790527212.228244
+}

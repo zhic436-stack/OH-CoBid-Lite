@@ -1,0 +1,17 @@
+{
+  "checksum": "05bf735cb019ae6e34ff195a430453497ec43ba9e86b8dae57dcfaf6cb6ec090",
+  "event_id": "0019-write_file",
+  "kind": "write_file",
+  "parent": "0018-model_call",
+  "payload": {
+    "bytes": 212,
+    "created": false,
+    "path": "sandbox/port_util.py",
+    "sha256": "564efc7a8083f28f5d29b2985a81ba6e294200cfcc77abe485fe0598b5bc4b21"
+  },
+  "prev": "0018-model_call",
+  "schema_version": 2,
+  "seq": 19,
+  "stream_id": "T1",
+  "ts": 1790525763.8817542
+}

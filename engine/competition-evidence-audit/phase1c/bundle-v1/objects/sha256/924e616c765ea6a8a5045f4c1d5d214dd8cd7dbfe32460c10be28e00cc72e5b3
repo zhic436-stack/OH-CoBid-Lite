@@ -1,0 +1,5 @@
+chore: 提交被验收的桥二进制（BRIDGE_BUILD_ID=cb285c3）与 WORKLOG 会话 75-79
+
+adapters/ohos/bin/softbus_bridge 是 tag bridge-channel-v1.0-verified 实际部署并跑通六项判据的那个产物，
+内嵌 BRIDGE_BUILD_ID=cb285c3；一并提交，使仓库里的二进制与冻结版本的源码一一对应。
+WORKLOG.md 追加会话 75-79（观测层修复、解析归因、长度语义修复、验收、冻结）。

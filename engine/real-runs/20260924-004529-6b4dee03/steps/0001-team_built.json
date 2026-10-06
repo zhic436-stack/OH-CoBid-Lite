@@ -1,0 +1,61 @@
+{
+  "checksum": "dc4844872acf859f76259566308e5f38cd886cee1ee1cc236fd6158ca26453f1",
+  "created_at": 1790181929.3067698,
+  "extra": {
+    "calls": 0,
+    "replayed": 0
+  },
+  "parent_step_id": null,
+  "run_id": "20260924-004529-6b4dee03",
+  "schema_version": 1,
+  "seq": 1,
+  "state_after": {
+    "execution_allowed": null,
+    "ledger": [],
+    "lock": null,
+    "objection_states": {},
+    "objections_total": 0,
+    "phase": "bootstrap",
+    "team": {
+      "critic_families": [
+        "deepseek"
+      ],
+      "critics": [
+        "deepseek-chat"
+      ],
+      "heterogeneity_degraded": false,
+      "level": 1,
+      "planner": "gpt-5.5",
+      "verifiers": [
+        "glm-4-flash"
+      ]
+    },
+    "verification_grade": null
+  },
+  "state_before": {
+    "execution_allowed": null,
+    "ledger": [],
+    "lock": null,
+    "objection_states": {},
+    "objections_total": 0,
+    "phase": "bootstrap",
+    "team": {
+      "critic_families": [
+        "deepseek"
+      ],
+      "critics": [
+        "deepseek-chat"
+      ],
+      "heterogeneity_degraded": false,
+      "level": 1,
+      "planner": "gpt-5.5",
+      "verifiers": [
+        "glm-4-flash"
+      ]
+    },
+    "verification_grade": null
+  },
+  "status": "OK",
+  "step_id": "team_built",
+  "workflow_fingerprint": "fb086af3834380026bae77a5032bc4f0cd77569702266aaacd4729e099fdfa01"
+}

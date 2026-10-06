@@ -1,0 +1,16 @@
+{
+  "checksum": "e9322e22dab27627f6603ac19ecf4bccdbcb989642dfb5fde2a1168bce3ccbfb",
+  "event_id": "0023-submit_rejected",
+  "kind": "submit_rejected",
+  "parent": "0021-model_call",
+  "payload": {
+    "problems": [
+      "deliverables 为空"
+    ]
+  },
+  "prev": "0022-submit",
+  "schema_version": 2,
+  "seq": 23,
+  "stream_id": "T1",
+  "ts": 1790612847.6416814
+}

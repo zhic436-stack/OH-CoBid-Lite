@@ -1,0 +1,107 @@
+{
+  "generated_at": "2026-09-29 22:47:52",
+  "target_duration": "3:30–4:30",
+  "demo_main_seconds": 0.11,
+  "rehearsal_1": {
+    "rehearsal": "R1_find_problems",
+    "modes": [
+      "A"
+    ],
+    "total_seconds": 0.11,
+    "runs": [
+      {
+        "mode": "A",
+        "command": "python demo/run_demo.py --mode A",
+        "rc": 0,
+        "seconds": 0.11,
+        "connected_steps": 0,
+        "screen_labels": {
+          "== REAL PROVIDER EVIDENCE ==": 0,
+          "== SIMULATION ==": 8,
+          "== ARCHITECTURE VISUALIZATION ==": 1
+        },
+        "first_line": "========================================================================",
+        "last_line": "========================================================================",
+        "boundary_present": true,
+        "provider_calls": 0
+      }
+    ]
+  },
+  "rehearsal_2": {
+    "rehearsal": "R2_competition_mode",
+    "modes": [
+      "A",
+      "B",
+      "C"
+    ],
+    "total_seconds": 0.28,
+    "runs": [
+      {
+        "mode": "A",
+        "command": "python demo/run_demo.py --mode A",
+        "rc": 0,
+        "seconds": 0.08,
+        "connected_steps": 0,
+        "screen_labels": {
+          "== REAL PROVIDER EVIDENCE ==": 0,
+          "== SIMULATION ==": 8,
+          "== ARCHITECTURE VISUALIZATION ==": 1
+        },
+        "first_line": "========================================================================",
+        "last_line": "========================================================================",
+        "boundary_present": true,
+        "provider_calls": 0
+      },
+      {
+        "mode": "B",
+        "command": "python demo/run_demo.py --mode B",
+        "rc": 0,
+        "seconds": 0.09,
+        "connected_steps": 0,
+        "screen_labels": {
+          "== REAL PROVIDER EVIDENCE ==": 4,
+          "== SIMULATION ==": 0,
+          "== ARCHITECTURE VISUALIZATION ==": 0
+        },
+        "first_line": "========================================================================",
+        "last_line": "========================================================================",
+        "boundary_present": true,
+        "provider_calls": 0
+      },
+      {
+        "mode": "C",
+        "command": "python demo/run_demo.py --mode C",
+        "rc": 0,
+        "seconds": 0.11,
+        "connected_steps": 0,
+        "screen_labels": {
+          "== REAL PROVIDER EVIDENCE ==": 0,
+          "== SIMULATION ==": 0,
+          "== ARCHITECTURE VISUALIZATION ==": 0
+        },
+        "first_line": "========================================================================",
+        "last_line": "========================================================================",
+        "boundary_present": true,
+        "provider_calls": 0
+      }
+    ]
+  },
+  "fixes_applied_between": [
+    "重绘 4 张 PNG 为带状态色/箭头/图例的示意图（原为粗略占位框）",
+    "PPTX 嵌入 4 张视觉到第 4/5/7/8 页（原 PPT 无任何图片关系）",
+    "第 1 页改为极简（仅项目名 + 核心句 + slogan），移除组件/KPI/证据 ID",
+    "要点压缩到 ≤5 条且 >70 字符截断（PPT 讲结论，细节进 speaker notes）"
+  ],
+  "friction_found": [
+    {
+      "area": "visual-asset",
+      "asset": "execution-pipeline.svg",
+      "problem": "缺少必需标签，疑似 placeholder"
+    }
+  ],
+  "key_moment": {
+    "step": "LOCK_DISPUTED → execution_allowed = false",
+    "script_line": "模型可以建议继续，但没有解决的阻塞反驳存在时，程序不给它执行权。",
+    "why": "整个 Demo 的记忆点"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "checksum": "2fb209957d78f241fd1928e95fcf5503a32153337f3ced76cc79e0b340dd7aeb",
+  "event_id": "0014-denied",
+  "kind": "denied",
+  "parent": "0013-model_call",
+  "payload": {
+    "action": "run_command",
+    "command": "test -s input/requirements.md && test -s input/component_catalog.json",
+    "reason": "命中黑名单: &"
+  },
+  "prev": "0013-model_call",
+  "schema_version": 2,
+  "seq": 14,
+  "stream_id": "T1",
+  "ts": 1790612845.291318
+}

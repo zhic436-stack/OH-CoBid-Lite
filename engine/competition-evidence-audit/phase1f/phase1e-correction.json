@@ -1,0 +1,54 @@
+{
+  "correction_timestamp": "2026-09-29 22:07:59",
+  "original_artifacts": {
+    "runtime-gap-analysis.json": {
+      "path": "D:/CoBid-Desk/competition-evidence-audit/phase1e/runtime-gap-analysis.json",
+      "sha256": "0718a712c1d42faad08db5c7cde72f55e1eb97fcdc4434729c3e136491597d57"
+    },
+    "existing-image-sysroot-assets.json": {
+      "path": "D:/CoBid-Desk/competition-evidence-audit/phase1e/existing-image-sysroot-assets.json",
+      "sha256": "55e57252d5ebed6e04d4ceab64fb982ffbc2808d6ca835187aaf52cbc57ab05c"
+    },
+    "compatibility-artifacts.json": {
+      "path": "D:/CoBid-Desk/competition-evidence-audit/phase1e/compatibility-artifacts.json",
+      "sha256": "1a845573194efd6b856ac9024990f03425098febb76f0050efbee602c0464bc3"
+    },
+    "existing-runtime-assets.json": {
+      "path": "D:/CoBid-Desk/competition-evidence-audit/phase1e/existing-runtime-assets.json",
+      "sha256": "ae8fe0ac33336012fd7351dc0fa6c8912758b5f7be760558b6b5f1c9f5684484"
+    }
+  },
+  "original_phase1e_artifacts_modified": false,
+  "supersedes_phase1e_classification": true,
+  "incorrect_fields": [
+    {
+      "field": "runtime-gap-analysis.classification",
+      "incorrect": "D_LARGE_ENVIRONMENT_REBUILD_REQUIRED",
+      "corrected": "C_IMAGE_CREATION_REQUIRED（暂定）",
+      "reason": "扫描深度上限剪掉 .codex-build/，使 sysroot/compat 假阴性并误判 D"
+    },
+    {
+      "field": "existing-image-sysroot-assets.sysroot_found",
+      "incorrect": false,
+      "corrected": true,
+      "evidence": ".codex-build/oee-toolchain/sysroots/{aarch64-openeuler-linux,x86_64-openeulersdk-linux}（含 usr/lib/os-release）"
+    },
+    {
+      "field": "compatibility-artifacts.count",
+      "incorrect": 0,
+      "corrected": ">=6",
+      "evidence": "libsoftbus_{client,server,adapter,utils}.z.so + fixbind.so x3 + reference/softbus_client_app/required_so/libsoftbus_client.z.so"
+    },
+    {
+      "field": "existing-runtime-assets.windows.found",
+      "incorrect": "（1D: PATH 判定 ABSENT）",
+      "corrected": "C:\\Program Files\\qemu\\{qemu-system-aarch64,qemu-system-x86_64,qemu-img}.exe 均存在",
+      "reason": "Phase 1D 只做了 shutil.which（PATH），未查常见安装位置"
+    }
+  ],
+  "registered_defects": [
+    "PHASE1E_INSTRUMENT_ERROR_DEPTH_BOUND",
+    "QEMU_PRESENT_NOT_ON_PATH"
+  ],
+  "reading_rule": "任何自动汇总必须 Phase 1E original + Phase 1F correction 一起读取；禁止把 classification: D 当作 canonical current state。"
+}

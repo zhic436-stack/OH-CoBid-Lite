@@ -1,0 +1,80 @@
+{
+  "checksum": "c462754e71f05909c29a9b54d7b5b5937e5f8f8fac83ea687c1133cb5ce49f88",
+  "event_id": "0002-model_call",
+  "kind": "model_call",
+  "parent": null,
+  "payload": {
+    "canonical_digest": "90879a76e95d21b1a2045728453d86ba11dec4d077eecb40106ca72724aa0f43",
+    "chars": 105,
+    "context_boundary": {
+      "basis": "recorded_message_utf8_bytes",
+      "marker": "__context_boundary__",
+      "message_count": 2,
+      "messages": [
+        {
+          "component_kinds": [
+            "immutable_prefix"
+          ],
+          "components": [
+            {
+              "basis": "recorded_message_utf8_bytes",
+              "byte_end": 1111,
+              "byte_start": 0,
+              "digest": "c99abb7a68fcebd92dc31084169cace563d571c4d180170bddfc4864195bdeaa",
+              "kind": "immutable_prefix",
+              "role": "system"
+            }
+          ],
+          "i": 0,
+          "message_digest": "c99abb7a68fcebd92dc31084169cace563d571c4d180170bddfc4864195bdeaa",
+          "role": "system",
+          "utf8_bytes": 1111
+        },
+        {
+          "component_kinds": [
+            "task_context_pack"
+          ],
+          "components": [
+            {
+              "basis": "recorded_message_utf8_bytes",
+              "byte_end": 415,
+              "byte_start": 0,
+              "digest": "ffa4960f4b8ceb06c1c8d1e4e5140ab42534e0c9402aeb5a479575849c42902b",
+              "kind": "task_context_pack",
+              "role": "user"
+            }
+          ],
+          "i": 1,
+          "message_digest": "ffa4960f4b8ceb06c1c8d1e4e5140ab42534e0c9402aeb5a479575849c42902b",
+          "role": "user",
+          "utf8_bytes": 415
+        }
+      ],
+      "note": "装配时产生；只读元数据；只证我们对自己生成的 message 边界没有丢字节，不证 provider 的 serialization/tokenization。",
+      "schema": 1,
+      "total_utf8_bytes": 1526
+    },
+    "dropped_pairs": 0,
+    "estimated_prompt_tokens": 432,
+    "immutable_prefix_hash": "c99abb7a68fcebd92dc31084169cace563d571c4d180170bddfc4864195bdeaa",
+    "kept_pairs": 0,
+    "memo_scheme": 1,
+    "pack": "legacy-full-history@1",
+    "prompt_prefix_hashes": [
+      "c99abb7a68fcebd92dc31084169cace563d571c4d180170bddfc4864195bdeaa",
+      "ffa4960f4b8ceb06c1c8d1e4e5140ab42534e0c9402aeb5a479575849c42902b"
+    ],
+    "renderer_id": null,
+    "semantics_fingerprint": null,
+    "step": 1,
+    "usage": {
+      "completion_tokens": 7,
+      "prompt_tokens": 11
+    }
+  },
+  "prev": "0001-task_started",
+  "schema_version": 2,
+  "seq": 2,
+  "stream_id": "T1",
+  "ts": 1790834648.6426194
+}

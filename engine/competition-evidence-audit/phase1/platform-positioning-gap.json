@@ -1,0 +1,132 @@
+{
+  "generated_at": "2026-09-29 01:05:33",
+  "question_answers": {
+    "compatibility_stack": {
+      "evidence_present": true,
+      "files": [
+        "AGENTS.md",
+        "CONTRIBUTING.md",
+        "README.md",
+        ".codex-build/commit-msg-freeze.txt",
+        ".codex-build/l4-qemu-prepare-3.out.log",
+        ".codex-build/release-v0.1.0.txt",
+        ".codex-build/worklog-append-79.md",
+        ".codex-build/worklog-append-83.md",
+        ".codex-build/worklog-append-88.md",
+        ".codex-build/worklog-append-89.md",
+        ".codex-build/worklog-append-90.md",
+        ".codex-build/worklog-append-92.md",
+        "AGENTS.md",
+        "CONTRIBUTING.md",
+        "README.md",
+        "SECURITY.md",
+        ".codex-build/commit-msg-bin.txt",
+        ".codex-build/commit-msg-fix.txt",
+        ".codex-build/commit-msg-obs.txt",
+        ".codex-build/l4-mock-20260921-174256.log",
+        ".codex-build/l4-mock-20260921-201138.log",
+        ".codex-build/l4-mock-20260921-201740.log",
+        ".codex-build/l4-mock-20260921-202819.log",
+        ".codex-build/l4-mock-20260921-203627.log"
+      ],
+      "verified_version": "UNVERIFIED（需人工从 raw 日志确认具体版本）"
+    },
+    "dsoftbus": {
+      "files": [
+        "AGENTS.md",
+        "CONTRIBUTING.md",
+        "README.md",
+        "SECURITY.md",
+        ".codex-build/commit-msg-bin.txt",
+        ".codex-build/commit-msg-fix.txt",
+        ".codex-build/commit-msg-obs.txt",
+        ".codex-build/l4-mock-20260921-174256.log",
+        ".codex-build/l4-mock-20260921-201138.log",
+        ".codex-build/l4-mock-20260921-201740.log",
+        ".codex-build/l4-mock-20260921-202819.log",
+        ".codex-build/l4-mock-20260921-203627.log"
+      ],
+      "native_or_compat": "UNRESOLVED（需 raw 证据区分）"
+    },
+    "qemu": {
+      "files": [
+        "AGENTS.md",
+        "CONTRIBUTING.md",
+        "README.md",
+        ".codex-build/commit-msg-freeze.txt",
+        ".codex-build/l4-mock-2.err.log",
+        ".codex-build/l4-mock-2.out.log",
+        ".codex-build/l4-mock-20260921-174256.err.log",
+        ".codex-build/l4-mock-20260921-174256.log",
+        ".codex-build/l4-mock-20260921-201138.err.log",
+        ".codex-build/l4-mock-20260921-201138.log",
+        ".codex-build/l4-mock-20260921-201740.log",
+        ".codex-build/l4-mock-20260921-202819.err.log"
+      ],
+      "what_os_inside": "UNVERIFIED（不得因出现 QEMU 就写 OpenHarmony QEMU）"
+    },
+    "ld_preload_shim": {
+      "files": [
+        "README.md",
+        ".codex-build/l4-qemu-prepare-3.out.log",
+        ".codex-build/release-v0.1.0.txt",
+        ".codex-build/run-authfix.log",
+        ".codex-build/run-final.log",
+        ".codex-build/run-final2.log",
+        ".codex-build/worklog-97.md",
+        ".codex-build/worklog-append-teams1.md",
+        ".codex-build/worklog-append-teams5.md",
+        ".codex-build/worklog-append10.md",
+        ".codex-build/worklog-append4.md",
+        ".codex-build/worklog-append8.md"
+      ],
+      "implication": "若存在，倾向 compatibility-stack 路径"
+    },
+    "native_openharmony_6_0_0_1": {
+      "source_tree": "UNVERIFIED",
+      "version_metadata": "UNVERIFIED",
+      "successful_build": "UNVERIFIED",
+      "image": "UNVERIFIED",
+      "boot": "UNVERIFIED",
+      "runtime": "UNVERIFIED",
+      "service": "UNVERIFIED",
+      "app_execution": "UNVERIFIED",
+      "dsoftbus_comm": "UNVERIFIED",
+      "l4_validation": "UNVERIFIED",
+      "files_matching_oh_version": [
+        "CONTRIBUTING.md",
+        "README.md",
+        ".codex-build/commit-msg-bin.txt",
+        ".codex-build/l4-mock-2.err.log",
+        ".codex-build/l4-mock-20260921-174256.err.log",
+        ".codex-build/l4-mock-20260921-174256.log",
+        ".codex-build/l4-mock-20260921-201138.err.log",
+        ".codex-build/l4-mock-20260921-201138.log",
+        ".codex-build/l4-mock-20260921-201740.err.log",
+        ".codex-build/l4-mock-20260921-201740.log",
+        ".codex-build/l4-mock-20260921-202819.err.log",
+        ".codex-build/l4-mock-20260921-202819.log"
+      ]
+    },
+    "matepad_11": {
+      "files": [
+        "README.md",
+        ".codex-build/worklog-100.md",
+        ".codex-build/worklog-101.md",
+        ".codex-build/worklog-98.md",
+        ".codex-build/worklog-99.md",
+        ".codex-build/worklog-append-88.md",
+        ".codex-build/worklog-append-89.md",
+        ".codex-build/worklog-append-90.md",
+        ".codex-build/worklog-append-91.md",
+        ".codex-build/worklog-append-92.md",
+        ".codex-build/worklog-append-93.md",
+        ".codex-build/worklog-append-94.md"
+      ],
+      "role_from_raw_evidence": "UNRESOLVED（需 raw 证据；不得默认升级为 native OH node）"
+    }
+  },
+  "stop_codes_possible": [
+    "NATIVE_OH_CLAIM_UNSUPPORTED"
+  ]
+}

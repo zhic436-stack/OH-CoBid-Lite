@@ -1,0 +1,24 @@
+{
+  "agent_id": "deepseek-chat",
+  "checksum": "54703547c9c1a748cbdff226b1dc9d114ce0e101da51dd2a0196e27dbe432b75",
+  "content": "{\"action\": \"submit\", \"deliverables\": [\"sandbox/a.txt\"], \"changed\": [\"sandbox/a.txt\"], \"content\": \"DONE\"}",
+  "context_pack": {
+    "id": "legacy-full-history",
+    "version": 1
+  },
+  "created_at": 1790834648.7519991,
+  "family": "deepseek",
+  "key": "c45db9f3a6e038e26496431eba3e6f82",
+  "memo_scheme": 1,
+  "model": "deepseek-chat",
+  "renderer_id": null,
+  "request_id": null,
+  "run_id": "worker-T1",
+  "schema_version": 1,
+  "semantics_fingerprint": null,
+  "step_id": "worker_s3",
+  "usage": {
+    "completion_tokens": 7,
+    "prompt_tokens": 11
+  }
+}

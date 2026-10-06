@@ -1,0 +1,72 @@
+{
+  "schema_version": "phase3b-gateway-call-contract@1",
+  "generated_for": "PHASE3B-R1-REAL-CANARY-20260930-010530",
+  "signature": "call(entry, messages, temperature=0.3, max_tokens=1500, timeout=120, retries=1)",
+  "entry_fields_used": [
+    "base_url",
+    "api_key",
+    "provider|agent_id",
+    "model",
+    "family"
+  ],
+  "return_shape": {
+    "ok": "bool",
+    "success": {
+      "fields": [
+        "provider",
+        "model",
+        "family",
+        "content",
+        "tool_calls",
+        "usage",
+        "usage_detail",
+        "latency_ms"
+      ],
+      "usage": [
+        "input",
+        "output",
+        "cached"
+      ]
+    },
+    "failure": {
+      "fields": [
+        "ok",
+        "provider",
+        "model",
+        "family",
+        "error",
+        "latency_ms"
+      ],
+      "error": [
+        "kind",
+        "message",
+        "http_status",
+        "raw"
+      ]
+    }
+  },
+  "transport_seam": "gateway.request.urlopen(req, timeout=...)",
+  "transport_seam_type": "module_attribute",
+  "retry_behavior": {
+    "default_retries": 1,
+    "max_transport_attempts_per_default_logical_call": 2,
+    "backoff_seconds_after_first_retryable_failure": 3,
+    "one_logical_call_can_produce_multiple_transport_attempts": true
+  },
+  "collector_contract": {
+    "logical_call_authority": "gateway.call",
+    "transport_attempt_authority": "gateway.request.urlopen",
+    "real_provider_call_count_unit": "logical gateway.call in REAL mode",
+    "transport_attempt_count_unit": "urlopen invocation",
+    "call_cap_unit": "logical REAL provider call",
+    "call_cap": 30,
+    "smoke_stub_seam": "gateway.request.urlopen",
+    "smoke_must_not_stub": "gateway.call"
+  },
+  "source_evidence": [
+    "gateway.py:228-241",
+    "gateway.py:244-298"
+  ],
+  "authority": "PHASE3B_INSTRUMENTATION_CONTRACT",
+  "executable_authority": false
+}

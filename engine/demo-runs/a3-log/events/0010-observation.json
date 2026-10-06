@@ -1,0 +1,21 @@
+{
+  "checksum": "a7f386d755375d7d57a21803150d4c35b4eb22c3af73d3076371d52a2acfe445",
+  "event_id": "0010-observation",
+  "kind": "observation",
+  "parent": "0008-model_call",
+  "payload": {
+    "action": "write_file",
+    "result": {
+      "bytes": 322,
+      "kind": "write_file",
+      "ok": true,
+      "path": "sandbox/port_util.py",
+      "sha256": "30943e90add3f67797438e2231363a9dab7446b53cba6e201d72b2554e4d28bd"
+    }
+  },
+  "prev": "0009-write_file",
+  "schema_version": 1,
+  "seq": 10,
+  "stream_id": "T1",
+  "ts": 1790266084.6476595
+}

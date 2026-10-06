@@ -1,0 +1,20 @@
+{
+  "vdc_logical_max": 6,
+  "vdc_source": "max(team.max_calls_estimate=5, 2-2 实测 VDC 调用=6)：估计值已被实测超过 ⇒ 以实测为下限",
+  "planner_decomposer_max": 1,
+  "worker_max": 12,
+  "worker_formula": "2 tasks x 6 steps",
+  "bounded_repair_worker_max": 24,
+  "bounded_repair_formula": "2 tasks x max_repair_rounds(2) x 6 steps",
+  "reviewer_max": 4,
+  "reviewer_formula": "2 tasks x max_review_rounds(2)",
+  "transport_retry": "既有 gateway.call(retries=1) ⇒ 单 logical call 至多 2 physical；逐 call retry 计数 provider 未返回 ⇒ unknown",
+  "safety_margin": 0,
+  "safety_margin_note": "不加余量：各项已按协议上界取值",
+  "budget_formula": "vdc(6) + planner(1) + worker(2x6) + repair(2x2x6) + reviewer(2x2)",
+  "protocol_max_logical_calls": 47,
+  "protocol_max_physical_requests": "unknown（≤2x logical，受既有 retries=1 限制，逐 call 实际重试数不可观测）",
+  "happy_path_logical_calls_lower_bound": 13,
+  "happy_path_note": "worker 实际步数未知，故只给下界",
+  "budget_limit": 47
+}

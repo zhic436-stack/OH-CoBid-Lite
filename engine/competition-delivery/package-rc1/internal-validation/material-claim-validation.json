@@ -1,0 +1,145 @@
+{
+  "generated_at": "2026-09-29 22:21:42",
+  "source_of_truth": "phase2a/competition-claim-registry.json (rev2)",
+  "rule": "completed-state 表述必须 map 到 registry 支持的 claim 类型（架构实现类=ARCH PROVEN；真实运行类=CD/PARTIAL；未验证类必须带否定语境）",
+  "validator_revision": 2,
+  "validator_fix_note": "rev1 把架构级'已实现并测试'误判为 unsupported（ARCH-001..005 实为 PROVEN）；rev2 按 registry 支持类型判定，非按词禁",
+  "no_validation_note_shortcut": true,
+  "artifacts": [
+    {
+      "artifact": "README-COMPETITION-V1.md",
+      "high_risk_hits": 6,
+      "unsupported": 1,
+      "status": "FAIL"
+    },
+    {
+      "artifact": "PROJECT-DESCRIPTION-V1.md",
+      "high_risk_hits": 3,
+      "unsupported": 0,
+      "status": "PASS"
+    },
+    {
+      "artifact": "PPT-STORYBOARD-V1.md",
+      "high_risk_hits": 6,
+      "unsupported": 0,
+      "status": "PASS"
+    },
+    {
+      "artifact": "ARCHITECTURE-DIAGRAM-SPEC.md",
+      "high_risk_hits": 4,
+      "unsupported": 3,
+      "status": "FAIL"
+    },
+    {
+      "artifact": "DEMO-PLAN-V1.md",
+      "high_risk_hits": 1,
+      "unsupported": 0,
+      "status": "PASS"
+    },
+    {
+      "artifact": "DEFENSE-SCRIPT-V1.md",
+      "high_risk_hits": 5,
+      "unsupported": 4,
+      "status": "FAIL"
+    },
+    {
+      "artifact": "JUDGE-QA-V1.md",
+      "high_risk_hits": 4,
+      "unsupported": 0,
+      "status": "PASS"
+    },
+    {
+      "artifact": "SUBMISSION-COPY-V1.md",
+      "high_risk_hits": 4,
+      "unsupported": 2,
+      "status": "FAIL"
+    },
+    {
+      "artifact": "EVIDENCE-HIGHLIGHTS-V1.md",
+      "high_risk_hits": 5,
+      "unsupported": 1,
+      "status": "FAIL"
+    },
+    {
+      "artifact": "PROJECT-STATUS-V1.md",
+      "high_risk_hits": 2,
+      "unsupported": 1,
+      "status": "FAIL"
+    }
+  ],
+  "unsupported_public_claims": 12,
+  "unsupported_detail": [
+    {
+      "file": "README-COMPETITION-V1.md",
+      "line": 110,
+      "high_risk": "已实现",
+      "text": "**Layer 1 — Agent Coordination Core（平台无关，已实现并测试）**"
+    },
+    {
+      "file": "ARCHITECTURE-DIAGRAM-SPEC.md",
+      "line": 7,
+      "high_risk": "已实现",
+      "text": "- **蓝实线** = 已实现且被真实观察到的路径"
+    },
+    {
+      "file": "ARCHITECTURE-DIAGRAM-SPEC.md",
+      "line": 29,
+      "high_risk": "已实现",
+      "text": "subgraph CORE[\"Agent Coordination Core (平台无关, 已实现并测试)\"]"
+    },
+    {
+      "file": "ARCHITECTURE-DIAGRAM-SPEC.md",
+      "line": 126,
+      "high_risk": "已实现",
+      "text": "L1[\"Layer 1 · Agent Coordination Core（平台无关）<br/>VDC / Planner / Workboard / Worker / ReviewGate<br/><b>已实现并测试</b>\"]:::impl"
+    },
+    {
+      "file": "DEFENSE-SCRIPT-V1.md",
+      "line": 33,
+      "high_risk": "已验证",
+      "text": "**（2:05–2:35）OpenHarmony 与已验证成果**"
+    },
+    {
+      "file": "DEFENSE-SCRIPT-V1.md",
+      "line": 66,
+      "high_risk": "已验证",
+      "text": "并且我们认为**已验证的持久步骤是权威来源**，manifest 落后时以步骤为准。"
+    },
+    {
+      "file": "DEFENSE-SCRIPT-V1.md",
+      "line": 75,
+      "high_risk": "已完成",
+      "text": "- 任何\"已完成/已验证\"句子必须能对应到 registry；"
+    },
+    {
+      "file": "DEFENSE-SCRIPT-V1.md",
+      "line": 75,
+      "high_risk": "已验证",
+      "text": "- 任何\"已完成/已验证\"句子必须能对应到 registry；"
+    },
+    {
+      "file": "SUBMISSION-COPY-V1.md",
+      "line": 45,
+      "high_risk": "已完成",
+      "text": "在 OpenHarmony 方向上，项目已完成适配层的工程资产（AARCH64 的 DSoftBus 库、shim、"
+    },
+    {
+      "file": "SUBMISSION-COPY-V1.md",
+      "line": 66,
+      "high_risk": "已实现",
+      "text": "采用三层结构说明：Layer 1 协作内核（平台无关，已实现并测试）；"
+    },
+    {
+      "file": "EVIDENCE-HIGHLIGHTS-V1.md",
+      "line": 43,
+      "high_risk": "已证明",
+      "text": "静态依赖近似 ≠ 运行时加载验证；**工件存在 ≠ 运行时执行已证明**。"
+    },
+    {
+      "file": "PROJECT-STATUS-V1.md",
+      "line": 35,
+      "high_risk": "端到端执行",
+      "text": "- **native OpenHarmony 端到端执行**"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "state": "LOCK_RESOLVED",
+  "verification_grade": "REVIEWED",
+  "verification_note": "evidence.kind = none 的异议永远不能称为 VERIFIED，最高只能到 REVIEWED",
+  "execution_allowed": true,
+  "execution_note": "无 blocking 级未解决异议",
+  "final_scheme": "设球的价格为 \\(x\\) 美元。\n\n球拍比球贵 \\(1.00\\) 美元，因此球拍价格为：\n\n\\[\nx+1.00\n\\]\n\n两者总价为 \\(1.10\\) 美元：\n\n\\[\nx+(x+1.00)=1.10\n\\]\n\n整理：\n\n\\[\n2x+1.00=1.10\n\\]\n\n\\[\n2x=0.10\n\\]\n\n\\[\nx=0.05\n\\]\n\n所以：\n\n- **球：0.05 美元，即 5 美分**\n- **球拍：1.05 美元**\n\n验证：\n\n\\[\n0.05+1.05=1.10\n\\]\n\n且：\n\n\\[\n1.05-0.05=1.00\n\\]",
+  "objections_total": 0,
+  "objections_resolved": 0,
+  "objections_rejected": 0,
+  "unresolved_objections": [],
+  "ledger": [],
+  "cost": {
+    "calls": 2,
+    "tokens_in": 4777,
+    "tokens_out": 222,
+    "per_agent": {
+      "gpt-5.5": {
+        "calls": 1
+      },
+      "deepseek-chat": {
+        "calls": 1
+      }
+    }
+  },
+  "critics": [
+    {
+      "agent_id": "deepseek-chat",
+      "family": "deepseek"
+    }
+  ],
+  "team": {
+    "ok": true,
+    "intake": {
+      "task_type": "math",
+      "risk": "normal",
+      "level": 1,
+      "level_label": "Level 1（便宜）：Planner x1 + Critic x1，要求 Critic.family != Planner.family",
+      "has_machine_evidence": false,
+      "reasons": [
+        "命中 math 类型关键词 2 个",
+        "档位被显式指定"
+      ]
+    },
+    "level": 1,
+    "planner": "gpt-5.5",
+    "critics": [
+      "deepseek-chat"
+    ],
+    "critic_families": [
+      "deepseek"
+    ],
+    "verifiers": [
+      "glm-4-flash"
+    ],
+    "degraded": false,
+    "heterogeneity_degraded": false,
+    "notes": [],
+    "max_calls_estimate": 5
+  },
+  "participation": {
+    "gpt-5.5": {
+      "planner": true,
+      "critic": false,
+      "verifier": false
+    },
+    "glm-4-flash": {
+      "planner": false,
+      "critic": false,
+      "verifier": true
+    },
+    "deepseek-chat": {
+      "planner": false,
+      "critic": true,
+      "verifier": false
+    },
+    "glm-5.3": {
+      "planner": false,
+      "critic": false,
+      "verifier": false
+    },
+    "glm-4.6": {
+      "planner": false,
+      "critic": false,
+      "verifier": false
+    },
+    "gpt-5.6": {
+      "planner": false,
+      "critic": false,
+      "verifier": false
+    },
+    "gpt-5.4": {
+      "planner": false,
+      "critic": false,
+      "verifier": false
+    },
+    "gpt-5.2": {
+      "planner": false,
+      "critic": false,
+      "verifier": false
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "checksum": "f4ab8d08fe872508c4cfae00376268b8f327b3391bc918d789a1bfd8711ada54",
+  "event_id": "0011-observation",
+  "kind": "observation",
+  "parent": "0009-model_call",
+  "payload": {
+    "action": "run_command",
+    "result": {
+      "command": "ls -la",
+      "kind": "DENIED",
+      "ok": false,
+      "reason": "命令不在允许前缀内"
+    }
+  },
+  "prev": "0010-denied",
+  "schema_version": 2,
+  "seq": 11,
+  "stream_id": "T1",
+  "ts": 1790612844.3079846
+}

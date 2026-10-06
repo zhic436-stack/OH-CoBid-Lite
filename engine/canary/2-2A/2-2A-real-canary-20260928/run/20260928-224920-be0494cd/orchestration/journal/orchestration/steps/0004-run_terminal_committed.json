@@ -1,0 +1,20 @@
+{
+  "checksum": "eaccea8a38e5258c13328f8147094433c333f6cb88a8813451cefb42a840f9ac",
+  "context_pack": {
+    "id": "legacy-full-history",
+    "version": 1
+  },
+  "created_at": 1790607385.973389,
+  "extra": {},
+  "parent_step_id": null,
+  "run_id": "orchestration",
+  "schema_version": 1,
+  "seq": 4,
+  "state_after": {
+    "status": "INVALID"
+  },
+  "state_before": {},
+  "status": "OK",
+  "step_id": "run_terminal_committed",
+  "workflow_fingerprint": null
+}

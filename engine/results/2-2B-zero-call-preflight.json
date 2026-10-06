@@ -1,0 +1,19 @@
+{
+  "phase": "2-2B",
+  "real_provider_calls": 0,
+  "root_cause_classification": "RC-C",
+  "planning_semantics_classification": "PLANNING_SEMANTICS_AMBIGUOUS",
+  "no_eligible_agent_reproduced": true,
+  "zero_call_exit_gate": {
+    "requires": "RC-A 或 RC-E（或窄 RC-B selector bug）",
+    "actual": "RC-C",
+    "satisfied": false,
+    "consequence": "real_provider_calls 保持 0；不生成 freeze；不发 canary #3"
+  },
+  "stop_code": "CAPABILITY_TAXONOMY_CONTRACT_GAP",
+  "capability_hard_gate_still_hard": true,
+  "registry_mutated": false,
+  "team_builder_mutated": false,
+  "production_files_modified": [],
+  "objective_or_checker_modified_for_success": false
+}

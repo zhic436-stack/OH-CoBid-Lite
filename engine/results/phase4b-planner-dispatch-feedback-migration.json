@@ -1,0 +1,799 @@
+{
+  "artifact": "phase4b-planner-dispatch-feedback-migration",
+  "created_local": "2026-10-04T13:25:25+08:00",
+  "created_utc": "2026-10-04T05:25:25Z",
+  "authority": "provenance_only_not_executable",
+  "secrets": "NONE",
+  "trigger": {
+    "run_dir": "D:\\CoBid-ProjectRuns\\phase4b-r171\\PHASE4B-R171-REAL-PROJECT-001",
+    "vdc_run_id": "20261004-125347-7f8074c6",
+    "vdc_terminal": "LOCK_RESOLVED / execution_allowed=True（异构团队真实跑通：planner=deepseek-chat, critics=[gpt-5.5], verifiers=[glm-5.3], objections 4/4 RESOLVED）",
+    "orchestration_terminal": "INVALID",
+    "validator_issue_kinds_observed": [
+      "OUT_OF_SCOPE",
+      "EVIDENCE_OBJECTIVE_TOO_SHORT",
+      "ACCEPTANCE_RESOURCE_GAP"
+    ],
+    "replan_trace": [
+      {
+        "attempt": 0,
+        "tasks": 5,
+        "issues_after": 8
+      },
+      {
+        "attempt": 1,
+        "tasks": 8,
+        "issues_after": 3
+      },
+      {
+        "attempt": 2,
+        "tasks": 4,
+        "issues_after": 7
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "finding": "re-plan 反馈通道里给出的『合法证据范例』使用 --objective o 占位串，与 validator 的 EVIDENCE_OBJECTIVE_TOO_SHORT（_MIN_EVIDENCE_OBJECTIVE_CHARS = 12）直接冲突：反馈自己在教模型写出会被判失败的证据。",
+      "evidence": "planner_dispatch.py dispatch() 的 _legal 第 3/4 条（修改前）逐字：{\"command\": \"python -m src.cli --objective o --source-project-path . --run-root %TEMP%\\\\cobid_runs --run-id r1\"}；r171 实测 T5 产出 --objective='test' 并被 EVIDENCE_OBJECTIVE_TOO_SHORT 拒绝。",
+      "class": "producer_contract_self_contradiction"
+    },
+    {
+      "id": "F2",
+      "finding": "re-plan 只回灌 kind + 固定 detail，不回灌被点名任务的**当前取值**，模型只能盲改；实测出现回归：plan002（8 任务，plan_refs 精确命中 11/21）→ plan003（4 任务，精确命中 0/8），模型整份重写并丢掉已通过的任务。",
+      "evidence": "D:\\CoBid-ProjectRuns\\logs\\_refs_check.py 对 result.json:final_scheme（12647 字）的 exact 命中统计；planner-raw-orchestration-00{1,2,3}-*.json 三份原始输出。",
+      "class": "feedback_channel_information_loss"
+    },
+    {
+      "id": "F3",
+      "finding": "@2 的 PLAN_REFS 硬契约只声明『逐字复制』，未显式声明三件事：(a) markdown 记号（反引号）属于原文；(b) 禁止概括（把方案一整句压成自己的说法）；(c) validator 做精确子串匹配（区分反引号与空白）。实测失效形态正是这两类：反引号增删（plan001/plan003 全部 ref 失配）与概括（『手动验证：…』『新建文件 project_runner/cli.py』）。",
+      "evidence": "_refs_check.py 输出：plan002 的 T1..T6 全部 exact_ok=2..5（含反引号的引用逐字命中），plan001/plan003 全部 exact_ok=0 且去空白归一后仍为 0（差异来自反引号，不是空白）。",
+      "class": "producer_contract_underspecified"
+    },
+    {
+      "id": "F4",
+      "finding": "@2 的『objective requirement 覆盖』硬判据在 canonical lifecycle 中是**空转的**：它读 lock_result['objective']，而 canonical VDC 的 result.json 不含 objective、orchestrator 也从不接触 objective ⇒ _obj_text 恒为 ''，check_objective_coverage 恒返回 []。即『R7 四个 flag + 复用 canonical 组合必须由交付 CLI 的那个任务一并覆盖、且必须由**正向**四 flag 证据覆盖』这一层计划期保护在真实链路里从未生效。",
+      "evidence": "① 实测 r172 的 D:\\CoBid-ProjectRuns\\phase4b-r172\\PHASE4B-R172-REAL-PROJECT-001\\vdc\\run\\20261004-132552-5ee8606d\\result.json 键集 = [cost, critics, execution_allowed, execution_note, final_scheme, ledger, objections_rejected, objections_resolved, objections_total, recovery, run_id, state, unresolved_objections, verification_grade, verification_note]（无 objective）；② D:\\CoBid-Desk\\orchestrator.py:466 `res = pd.dispatch(lock_result, self.doc, self.agents, self.planner_chat_fn, self.planner_id)` 直接透传该 dict，grep orchestrator.py 对 'objective' 零命中；③ D:\\CoBid-Desk\\planner_dispatch.py:467 `_obj_text = str(lock_result.get(\"objective\") or \"\")`，:470/:557 调用的 check_objective_coverage 在 :1052-1053 对空文本直接 return []。",
+      "class": "inert_plan_time_protection",
+      "decision": "本轮**不激活**，仅留痕。理由：R7 的接受权威是证据门 + ReviewGate（r156/r157 已机械证明它们会在提交期正确判 NO_CANONICAL_EFFECT / ModuleNotFoundError-exit≠0），计划期覆盖检查只是预防层；在收口阶段激活一个休眠 validator 会引入与当前 blocker 无关的新拒绝路径。",
+      "activation_sketch": "project_pipeline._env_builder 已持有 objective，可传 build_project_orchestrator(objective=…) 并在 _dispatch 前 `lock_result = dict(lock_result); lock_result.setdefault(\"objective\", self.objective)`，随后补一条『同一任务必须同时覆盖四 flag 且带正向四 flag 证据』的回归测试。"
+    },
+    {
+      "id": "F5",
+      "finding": "@2 的 producer 提示词有两处**自相矛盾/缺失**，且从不要求 CLI 任务的证据出现 canonical 组合根符号：①【CLI 组合根接线（可照抄）】说可运行的 canonical 入口只有 project_pipeline.run_autonomous_project(...)、裸调 run_project 一定失败；② 但【canonical 复用硬契约】却写『交付的 CLI 必须调用仓库根部既有模块 project_runner 的 run_project(...)』，直接教模型写出必失败的实现；③ 证据要求只有 `python -m <cli> --objective … --source-project-path … --run-root X --run-id Y`，从不含 run_autonomous_project。后果：worker 的【验收方式】（build_brief 把 task.evidence 原文注入）里**没有任何**『必须接线到 canonical 组合根』的机械要求，只有『CLI 四个 flag 调用』⇒ 交付的 CLI 可以只做到 exit 0 而不委派 canonical 组合根（r156 的 ModuleNotFoundError-exit≠0、r157 的正向 exit 0 但外部 run_root/run-id 下无本次调用的 canonical 产物），正是产品第一性 blocker EVIDENCE_NO_CANONICAL_EFFECT。",
+      "evidence": "① r157 T1（CLI 任务）evidence 逐字三条 = python -m src.cli --help / python -m src.cli --objective ship-feature --source-project-path . --run-root %TEMP%\\cobid_cli_positive_runs --run-id run-001 / 负例 --source-project-path %TEMP%\\cobid_missing_src（expect_exit nonzero）——三条都不含 run_autonomous_project；② D:\\CoBid-Desk\\planner_dispatch.py:1090-1091 正是要求 `run_autonomous_project` 出现在**交付 CLI 的那个任务**的 evidence 文本里，而该检查在 canonical 链路里空转（F4）且提示词也从不要求 ⇒ 计划期与提示词同时缺位；③ D:\\CoBid-Desk\\worker_runtime.py:138-155 build_brief 把 task.evidence 原文注入【验收方式】，故计划里的证据文本就是 worker 可见的唯一接线要求。",
+      "class": "producer_contract_self_contradiction + missing_worker_salience_channel",
+      "decision": "本轮**修提示词**（不激活 F4、不改接受期判据、不改 worker 提示词）：① 删掉自相矛盾的 run_project 委派要求，改成唯一可运行入口 run_autonomous_project(...) 且四 flag 原样直传；② 把 CLI 任务的证据硬契约拆成 (a) 四 flag 真实调用 + 该 run_root/run_id 下 canonical 产物断言（R7 原判据不变）与 (b) 一条**接线证据**（文本必须逐字出现 run_autonomous_project），使『接线』成为计划文本 + worker 任务书里看得见的机械要求。"
+    },
+    {
+      "id": "F5b",
+      "finding": "F5 只把接线要求写进 producer 提示词，而判据 REQ_CANONICAL_CALL_PATH 仍只存在于 check_objective_coverage 内；该项目在 canonical 链路中因 objective 为空（F4）而整体空转 ⇒ 提示词要求与计划期强制力之间仍有缺口。",
+      "evidence": "① check_objective_coverage 首行 `if not objective_text: return []`（planner_dispatch.py:1052-1053）；② orchestrator.py 全文无 objective 透传（grep 零命中）⇒ _obj_text 恒空；③ 离线复检（_revalidate_plan.py，provider-free）对 r157 已落盘 dispatch.json + OBJ(296 字)：不加接线证据 = 1 issue（REQ_CANONICAL_CALL_PATH/T1），加一条 findstr 接线证据 = 0 issue，证明修法可满足且不需要动 objective 通道。",
+      "class": "inert_plan_time_protection（F4 的**可独立修复部分**）",
+      "decision": "新增独立判据 check_canonical_wiring_evidence(tasks)（纯函数、只读 tasks、不读 objective），与 check_objective_coverage 一起由 _objective_gate_issues(tasks, objective_text) 按 (kind, requirement, task_id) 去重后调用；dispatch() 与有界重规划两处入口统一改用它。",
+      "semantics": "交付 CLI（objective/deliverables 命中 _CLI_TOKEN_RE）的任务中，至少一个的 evidence 文本必须逐字出现 run_autonomous_project；无 CLI 任务 ⇒ 不适用（不产生 issue）；缺证据 ⇒ 恰好一条 OBJECTIVE_REQUIREMENT_UNCOVERED/REQ_CANONICAL_CALL_PATH，detail 内直接给出 findstr 修法，且 replan_fixable=True（可经有界重规划定点修复）。",
+      "invariants_unchanged": "R7 强判据（外部 run_root + 指定 run_id + 该路径下必须出现本次调用自己的 canonical 产物）未放宽；接受期 Evidence Gate / ReviewGate 未改；未新增任何宽免、retry 或拒绝路径之外的行为；未改模型绑定与 heterogeneous semantics。",
+      "not_done": "仍不激活 F4（objective 线程化），留在 post_phase4b_debt。"
+    },
+    {
+      "id": "F6",
+      "finding": "R7（冻结强判据）此前**没有被任何 provider-free 回归钉住可满足性**：交付 CLI 的任务要求『正向调用 exit 0 + 外部 run_root/run_id 下出现本次调用自己的 canonical 产物』，但没有任何测试证明引擎自己的产物布局确实能满足该判据；一旦产物路径被改名或 run_autonomous_project 不再在 <run_root>/<run_id> 下开工，该判据会变成不可满足 —— 而那只会在烧掉一整把真实 lifecycle 之后才暴露（r157 的失败面）。",
+      "evidence": "① review_gate.py:1036-1047 canonical_effect_ok 只认三个落点：<run_root>/<run_id>/pipeline-result.json、<run_root>/<run_id>/artifacts/project-result.json、<run_root>/<run_id>/vdc/run；② project_pipeline.py:87-90 run_autonomous_project 在 <abspath(run_root)>/<run_id> 下建 run_dir/vdc；③ project_pipeline.py:319 成功路径写 <run_dir>/pipeline-result.json；④ review_gate.py:190-236 正向证据只要同时含 --run-root/--run-id 就必须过 check_cli_help_objective_flags + canonical_effect_ok，二者任一失败即 blocking；⑤ 新回归 test_phase4b_r7_satisfiability.py 7 passed（provider-free），其中 test_engine_layout_under_external_run_root_satisfies_judge 用注入式 canonical VDC 替身真实跑 run_autonomous_project，并断言 canonical_effect_ok(rr,'run-001') 为真、同一 run_root 下 run-002 仍为假。",
+      "class": "acceptance_contract_satisfiability（判据可满足性未被钉住）",
+      "decision": "新增 provider-free 回归 test_phase4b_r7_satisfiability.py（7 例），机械钉住 R7 三条子判据与引擎真实产物布局的一致性：判据 3（canonical_effect_ok 的三种落点 + 只认本次 run + 相对 run_root 以 workspace 为基准 + 外部 run_root 下真实开工）、判据 1（四 flag CLI 的 --help 放行 / 缺 flag 判负 / CLI 不存在判负）、以及接线证据行不触发 CLI 调用类附加判据（保证 (a) 真实调用 + (b) 接线证据 两类证据可并存）。",
+      "semantics": "**不放宽、不修改任何冻结判据与验收器**。本项只新增测试：把『R7 是可满足的』这一事实前移到 provider-free 单元测试，任何后续编辑若破坏产物布局或 --help 契约，会在本地回归里立刻暴露。",
+      "invariants_unchanged": "R7 强判据冻结且未被降低；review_gate.py 未改（本项零生产代码改动）；未新增 retry、未改模型绑定与 heterogeneous semantics、未新增第二 gateway。",
+      "not_done": "仍未验证『CLI 真接线 + 真实 provider』端的完整 R7 通过 —— 该验证必须由真实 lifecycle 内的 T1 证据完成（外层通道当前 502，见 observed_outage_windows）。"
+    },
+    {
+      "id": "F7",
+      "finding": "**接受期判据在计划期被自己的校验器许成了一个不可满足的契约**：计划期把 `--run-root %TEMP%\\<name>` 当作合法的『项目外绝对路径』放行，而冻结判据 `canonical_effect_ok(run_root, run_id, ws_root)` 是按**字面字符串** `os.path.join(ws_root, run_root)` 定位本轮产物的；证据命令由 cmd.exe （`subprocess.run(..., shell=True)`）执行时**会**把 `%TEMP%` 展开成真实目录 ⇒ 产物落在展开后的路径、判据查的是字面路径，两者永不相等。结果：**即使 CLI 完全正确、产物完全真实，也必然判 EVIDENCE_NO_CANONICAL_EFFECT**。r156/r157 的产品第一性 blocker 里混着这个机制性不可满足，而不只是 worker 的实现缺陷。",
+      "evidence": "① planner_dispatch.py 原 :1191-1211（旧 check_evidence_run_root）逐字：`is_abs = bool(_re.match(r\"^[A-Za-z]:[\\\\/]|^/|^%[A-Za-z_]+%[\\\\/]\", val))` —— 显式把 `%VAR%\\…` 认可为绝对路径，detail 还写『请改用系统临时目录的绝对路径』；② review_gate.py:1036-1047 canonical_effect_ok 只按字面拼接（不展开环境变量）；③ 机械探针 D:\\CoBid-ProjectRuns\\logs\\_probe_envroot.py（日志 _probe_envroot.log）逐字结果：A `mkdir \"%TEMP%\\cobid_envroot_probe\\run-001\\vdc\\run\"`（shell=True）rc=0；B 展开后目录 C:\\Users\\21828\\AppData\\Local\\Temp\\cobid_envroot_probe\\run-001\\vdc\\run 存在=True；C 字面 <ws>\\%TEMP%\\cobid_envroot_probe\\run-001\\vdc\\run 存在=False；D canonical_effect_ok(\"%TEMP%\\\\cobid_envroot_probe\",\"run-001\",ws) = False；E canonical_effect_ok(展开后绝对路径,\"run-001\",ws) = True；F 旧 check_evidence_run_root 对该证据 = []（计划期无异议）；④ r157 T1 正向证据逐字 `--run-root %TEMP%\\cobid_cli_positive_runs --run-id run-001` （历史形状保留在 test_phase4b_planner_wiring_evidence.py 的 _POS）；⑤ `_closure_final.py:104-111` 的 R7 正向探针用的是 `tempfile.mkdtemp(prefix=\"closure_canon_*\")` **字面**路径 ⇒ closure audit 本身无此缺陷，故该缺陷只在真实 lifecycle 的计划/接受回路里发作。",
+      "class": "acceptance_contract_unsatisfiable_under_shell_expansion",
+      "decision": "只修生产侧（计划期 + 提示词）与夹具，**不动冻结判据、不降 R7**：① 新增计划期 issue kind `EVIDENCE_RUN_ROOT_NOT_LITERAL` 并加入 REPLAN_FIXABLE_KINDS（有界重规划可定点修复）；② 把绝对性正则收紧为 `^[A-Za-z]:[\\\\/]|^/`（不再接受 `%VAR%`）；③ 两条 run_root 约束（绝对/外部 + 字面）**只作用于正向证据** —— 由新增的 `_evidence_is_declared_negative(ev)`（dict 的 expect_exit/expect ∈ nonzero/non-zero/fail/failure，或文本含 _NEG_MARKERS）判定；理由是这两条的唯一存在理由（接受期按字面定位本轮产物）只在证据期望 exit 0 时才被查询，而显式负例只判退出码 ⇒ 对负例强加该约束会为一条无害的证据白烧一轮重规划；④ 提示词【证据 run_root 硬契约】写死『必须是字面（literal）绝对路径，例如 C:\\cobid-runs\\positive-1；禁止 %TEMP% / %USERPROFILE% / $env:TEMP / ~，否则必然判 EVIDENCE_NO_CANONICAL_EFFECT』，并把 R7 判据第 (1) 步与 replan 合法范例里的 %TEMP% 形状全部换掉（负例 run_root 也换成 C:\\cobid-runs\\negative-1）；⑤ 夹具同步改写字面路径（否则测试编码的就是不可满足契约）。",
+      "semantics": "本项**不改变任何验收语义**：R7 / Evidence Gate / ReviewGate 零改动，只把『计划期必然被接受期判死』的写法前移到计划期 fail-closed（且可重规划修复）。负例豁免同样不放松判据：declared-negative 证据的正确判定仍是 expect_exit=nonzero，若它错误地 exit 0，接受期照样判 EVIDENCE_FAILED。",
+      "invariants_unchanged": "R7 强判据冻结且未被降低；review_gate.py 未改（本项零验收器改动）；未新增 retry、未改模型绑定与 heterogeneous semantics、未新增第二 gateway；提示词仍要求『正向证据必须真实调用 canonical 组合根并落盘本轮产物』。",
+      "not_done": "真实 provider 端的完整 R7 通过仍未验证 —— 必须由真实 lifecycle 内 T1 的『正向调用 exit 0 + 外部字面 run_root/run_id 下出现本次调用自己的 canonical 产物』完成（外层通道当前 502，见 observed_outage_windows）。"
+    },
+    {
+      "id": "F8",
+      "finding": "**F5b 的插入把『非接口类固定要求』的覆盖循环挤出了函数体，成为不可达死代码**：`check_objective_coverage` 只剩接口类覆盖（REQ_FLAG* + REQ_REUSE_PROJECTRUNNER + 无条件的 REQ_CANONICAL_CALL_PATH），而 REQ_HELP_EXIT0 / REQ_MISSING_SOURCE_FAILCLOSED / REQ_AUTO_APPLY_FALSE / REQ_AUTOMATED_TESTS / REQ_NO_REGRESSION 的覆盖检查被留在 `_objective_gate_issues` 的 `return out` 之后 ⇒ 永不执行。今日影响为零（canonical 链路 objective 恒空 = F4，函数开头 `if not objective_text: return []`），但 **F4 一旦激活，这五类固定要求的覆盖会静默失效** —— 又是一处『门看起来在、其实不在』。",
+      "evidence": "① planner_dispatch.py 原 :1155-1182 位于 `_objective_gate_issues` 的 `:1154 return out` 之后、同缩进 ⇒ 不可达（该块引用的 _iface_ids/blob/issues 只在 `check_objective_coverage` 内定义）；② 原始实现见 D:\\CoBid-Desk\\_patch_objcov.py:56-75；③ 既有测试只覆盖接口类分支（test_phase4b_planner_wiring_evidence.py 对 check_objective_coverage 的调用、test_phase4b_replan_feedback.py:150）⇒ 无回归会发现它；④ 复检脚本 D:\\CoBid-ProjectRuns\\logs\\_revalidate_plan.py 在 r157 计划上只报出 OBJECTIVE_REQUIREMENT_UNCOVERED(REQ_CANONICAL_CALL_PATH) —— 非接口类缺失一条都报不出来。",
+      "class": "silent_gate_degradation_from_patch_insertion",
+      "decision": "把该循环移回 `check_objective_coverage` 的 `return issues` 之前（现 :1107-1133），删除不可达块，并新增回归 `test_non_interface_objective_requirements_are_covered_again` 钉住复原语义：**任何任务**覆盖即可（与接口类分支的 _best 语义一致），未覆盖必须产 issue。",
+      "semantics": "不放宽任何判据：这是把已被挤掉的门**放回原位**。注意复原后的覆盖判据是子串级（token in 全部任务 evidence/acceptance 拼接文本），因此 `pytest` 会同时满足 REQ_AUTOMATED_TESTS 与 REQ_NO_REGRESSION —— 回归夹具必须避开这些子串才能钉住缺失分支。",
+      "invariants_unchanged": "R7 冻结未动；review_gate.py 未改；未新增 retry/绑定/gateway 改动。",
+      "not_done": "F4（把 objective 线程到 orchestrator/dispatch）仍未激活 ⇒ 复原后的非接口类分支在canonical 链路里暂时仍是空转；激活 F4 属独立改动，须连同合规范例一起处理。"
+    },
+    {
+      "id": "F10",
+      "finding": "提示词与计划期门禁之间有**三处不自洽/误伤**（与 F7 同族：『提示词让写的』≠『门禁接受的』），都会在 provider 调用稀缺的窗口里白烧一轮有界重规划。(a) `check_acceptance_resources` 对 <acceptance + deliverables + 全部 evidence> 做**纯文本**词族匹配（测试/test/pytest），因此正向证据命令行里 `--objective \"<真实目标>\"` 的**引号内文本也参与判定**—— 而【正向证据 objective 硬契约】给出的范例恰是 `--objective \"为 Project Runner 实现正式 CLI 并增加自动化测试\"`（含『测试』）⇒ 一个完全遵守提示词、但 CLI 任务只声明 `src/` 的计划会被判 ACCEPTANCE_RESOURCE_GAP。(b) `check_evidence_objective`（≥12 字真实目标）**对声明负例不豁免**（与 `check_evidence_run_root` 的负例豁免相反），而提示词只把该长度要求写成『正向证据』的要求 ⇒ 负例里图省事写 `--objective cli` 会被判 EVIDENCE_OBJECTIVE_TOO_SHORT。(c) `check_objective_coverage` 的 `_is_neg` 只按命令文本里的 missing/nonexistent 等标记词识别负例，**不看 `expect_exit`** ⇒ 一条 `{command: …, expect_exit: nonzero}` 且路径不含标记词的显式负例会被当作『正向端到端调用』来覆盖 REQ_REUSE_PROJECTRUNNER（R91 漏洞的残留形态）。",
+      "evidence": "① 机械审计 D:\\CoBid-ProjectRuns\\logs\\_audit_plan_contract.py（provider-free，只调 planner_dispatch 的纯校验器）：把 r175 的真实 objective 逐字（取自 _fire_r175.py 的 OBJ）与完全遵守 SYS_DECOMPOSE_V2 的 DAG（T1 交付 CLI / T2 测试 / T3 回归）喂给 9 个计划期检查，修前 TOTAL_ISSUES=1 且**唯一 issue 就是** ACCEPTANCE_RESOURCE_GAP/T1（T1 的 evidence 里引用的真实目标含『测试』而 resources=['src/','pyproject.toml']）；给 T1 加上 `tests/`（授权上界）后 TOTAL_ISSUES=0 / VERDICT=PLAN_CONTRACT_SATISFIABLE（日志 _audit_plan_contract.log）。② 负例 objective 长度：探针逐字结果 `\"o\"`→EVIDENCE_OBJECTIVE_TOO_SHORT、`\"cli\"`→同上、`\"ship-a-feature\"`→0 issue（同一证据 run_root 检查 0 issue ⇒ 两条检查豁免语义确实不同）。③ REQ_REUSE_PROJECTRUNNER：`_NEG_NO_MARKER`（声明 expect_exit=nonzero、路径 `C:\\cobid-absent-src` 不含标记词）修前可覆盖该要求，修后必须补一条真正的正向调用（回归 test_declared_negative_cannot_cover_the_positive_reuse_requirement）。",
+      "class": "prompt_gate_self_contradiction (satisfiable_but_inconsistent)",
+      "decision": "(a)(b) 只改**提示词**（零门禁改动）：【验收-资源一致性硬契约】补写判据的触发面对 evidence 引号内文本同样生效、并给出安全写法（给交付 CLI 的任务声明 `tests/`；声明路径只是授权上界）；【正向证据 objective 硬契约】补写『负例同样受检、不豁免』。(c) 做一处**收紧**（不是放松）：`_is_neg` 改为先调 `_evidence_is_declared_negative(e)`（识别 expect_exit/expect ∈ nonzero），再回落到原有 broader 标记词集合 —— 语义上只是让『显式声明的负例』不再冒充正向覆盖，原有字符串负例的识别范围一字未动。R7 冻结判据、接受期 Evidence Gate/ReviewGate、模型绑定、retry 预算一律未动。",
+      "semantics": "(a) 门禁不变，只让提示词把『怎么才不被误伤』写清楚；这条 issue 属可重规划类别，修法是给 CLI 任务声明测试资源路径。(b) 门禁不变：负例证据的正确判定仍是 expect_exit=nonzero，只是它同样必须携带 ≥12 字真实目标。(c) 收紧后，交付 CLI 的任务若只有『接线证据 + 负例』就缺 REQ_REUSE_PROJECTRUNNER ⇒ 必须补一条真正的正向四 flag 调用（与 R7 强判据同向，不新增任何宽免）。",
+      "invariants_unchanged": "R7 强判据冻结且未降低；review_gate.py（接受期验收器）零改动；未新增 retry（禁 5→10 / 10→20）；未改模型绑定与 heterogeneous semantics；未新增第二 gateway/authority；未记录 secret。",
+      "not_done": "F4（把 objective 线程到 orchestrator/dispatch）仍未激活 ⇒ 依赖 objective 文本的那部分检查（含本项 (c) 的 REQ_REUSE_PROJECTRUNNER 覆盖）在 canonical 链路里仍处空转；真正的 R7 通过仍必须由真实 provider lifecycle 内的 T1 证据完成（外层通道当前 502）。"
+    },
+    {
+      "id": "F11",
+      "finding": "bounded_nested_delegation_under_evidence_wall_clock",
+      "class": "acceptance_budget_vs_product_delegation_cost",
+      "evidence": [
+        "review_gate.py:188-189 以 subprocess.run(ev, shell=True, cwd=ws.root, capture_output=True, timeout=300) 执行**每一条**证据命令；:273-276 except Exception -> EVIDENCE_ERROR(severity=blocking) ⇒ 超时即 T1 阻塞。",
+        "T1 的四 flag 正向证据本身就是一次嵌套的完整 canonical lifecycle（CLI -> project_pipeline.run_autonomous_project），其墙钟=nested lifecycle 的墙钟。",
+        "169 个可测量 run 的墙钟：min=0 / p10=50 / p50=172 / max=6956 秒；已观测完整 SUCCESS 的外层 run = R77 307s、R111 385s、R81 467s、R91 773s（均无嵌套争用）⇒ 已观测的完整 lifecycle 最短 307s > 300s 预算。",
+        "反向证据（产物子句不是稀缺资源）：project_pipeline.py:230-250 在后续任何阶段之前就写出 pipeline-result.json / vdc/run；:313-320 对非 SUCCESS 仍正常 return ⇒ 嵌套 run 即使后续 BLOCKED，CLI 仍可 exit 0 且产物存在。真正稀缺的是同步子进程的墙钟。",
+        "该风险仍未直接测量：F9 探针因 H2 从未启动（见 watchdog_harness_defects.H2），r175 生命周期里 T1 的这条证据将是第一次真实测量。"
+      ],
+      "decision": "只改**计划期提示词**（不改 acceptance verifier、不降 R7）：要求交付 CLI 内部委派必须保持有界，并把『判据只要求本次调用在指定外部 run_root/run_id 下落盘 canonical 产物且 exit 0』写清，避免为凑墙钟而异步/吞异常。",
+      "clause_text_in_SYS_DECOMPOSE_V2": "【证据墙钟硬契约（委派必须有界）】预验收用 `timeout=300` 执行**每一条**证据命令，超时即判该证据 blocking 失败；而上面的四 flag 正向证据会**同步**跑完一次真实的 run_autonomous_project(...)（它自己要建 VDC 队、锁定方案、再做项目编排）。因此交付 CLI 内部委派时**必须保持有界**：沿用组合根的默认配置、或更小的步数（`steps` 取小值，例如默认 12 或更小），**不得**放大 steps / repair / replan / retry 预算；**不得**为了绕过墙钟改成异步、后台、吞异常或提前返回 —— 那些都会在 ReviewGate 的异议与闭包的 R7 判据上暴露。判据只要求『**本次调用**在指定的外部 run_root/run_id 下落盘 canonical 产物（pipeline-result.json / artifacts/project-result.json / vdc/ 任一）且 exit 0』，**并不要求**嵌套运行跑完整个交付。",
+      "invariants_unchanged": [
+        "review_gate.py 的 300s 未改",
+        "_closure_final.py 的 R7 未改（closure 自己的 R7 正向探针仍用 1200s 宽限 + tempfile.mkdtemp 字面根）",
+        "未新增第二 gateway / authority",
+        "模型绑定与 heterogeneous semantics 未改",
+        "retry 预算未增加"
+      ],
+      "not_done": [
+        "nested lifecycle 墙钟的直接测量（将由 r175 的 T1 证据本身给出）",
+        "若实测 OVER：下一个杠杆只能是计划期契约（更小 steps）或向 HUMAN 报 frozen-vs-product 冲突，不得改验收器"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "file": "D:\\CoBid-Desk\\planner_dispatch.py",
+      "where": "SYS_DECOMPOSE_V2 【PLAN_REFS 硬契约】",
+      "change": "显式声明：引用来源只有「方案（已锁定）：」之后的方案正文；markdown 记号（反引号/星号/井号/列表符号/换行）属于原文必须原样保留；禁止概括（给出反例）；validator 是精确子串匹配，意思相同但写法不同一律不通过；不确定就复制更长的一段连续原文（>=16 字更安全）。",
+      "why": "F3"
+    },
+    {
+      "file": "D:\\CoBid-Desk\\planner_dispatch.py",
+      "where": "SYS_DECOMPOSE_V2 新增【正向证据 objective 硬契约】",
+      "change": "正向 CLI 证据的 --objective 必须 >= 12 字的真实目标（给出正确例句），禁止 o/test/x/xxx/1 等占位串，并说明退化的 objective 会让 canonical 引擎合法产出 0 任务、本次调用没有产物 ⇒ 证据被正确判失败（EVIDENCE_OBJECTIVE_TOO_SHORT）。",
+      "why": "F1（契约此前只存在于 validator，未出现在 producer 提示词里）"
+    },
+    {
+      "file": "D:\\CoBid-Desk\\planner_dispatch.py",
+      "where": "dispatch() re-plan 反馈：_legal 范例",
+      "change": "把两处 --objective o 占位串替换为真实目标『为ProjectRunner实现正式CLI并增加自动化测试』（>=12 字），并在范例抬头声明 --objective 不得写 o/test。",
+      "why": "F1（消除反馈通道与 validator 的自相矛盾）"
+    },
+    {
+      "file": "D:\\CoBid-Desk\\planner_dispatch.py",
+      "where": "dispatch() re-plan 反馈：_issues_txt",
+      "change": "每条 issue 除 kind/detail/task_id 外，追加该任务的**当前取值**（OUT_OF_SCOPE ⇒ 当前 plan_refs；ACCEPTANCE_RESOURCE_GAP ⇒ 当前 affected_resources/deliverables；EVIDENCE_OBJECTIVE_TOO_SHORT ⇒ 当前 evidence）与对应的合规修法。提示只描述现状与合规方向，不改动任何判定。",
+      "why": "F2"
+    },
+    {
+      "file": "D:\\CoBid-Desk\\planner_dispatch.py",
+      "where": "dispatch() re-plan 反馈：新增【定点修复要求】",
+      "change": "要求只修改被点名的任务，未被点名的任务逐字保持原样（列出 9 个字段），禁止删除/合并任务或重排依赖来规避问题；plan_refs 必须逐字复制方案正文。",
+      "why": "F2（防止 re-plan 整份重写导致已通过任务回归）"
+    },
+    {
+      "file": "D:\\CoBid-Desk\\planner_dispatch.py",
+      "where": "SYS_DECOMPOSE_V2 【canonical 复用硬契约】",
+      "change": "① 删除自相矛盾的委派要求（不再写『必须调用仓库根部既有模块 project_runner 的 run_project(...)』），改为唯一可运行入口 project_pipeline.run_autonomous_project(objective=…, source_project_path=…, run_root=…, run_id=…) 且四个 flag **原样直传**，明确不得裸调 run_project、不得自建 composition/runner 桩；② 证据硬契约拆成两类：(a) 四 flag 真实调用 + 该 run_root/run_id 下必须出现 canonical 产物（pipeline-result.json / artifacts/ / vdc/，即原 R7 判据，未放宽），(b) 一条**接线证据**，其文本必须逐字出现 canonical 组合根符号 run_autonomous_project（机制性做法：对本任务交付的 CLI 文件执行 `findstr /c:\"run_autonomous_project\" <CLI 文件>` 并期望 exit 0），只有 (a) 而没有 (b) 判 OBJECTIVE_REQUIREMENT_UNCOVERED(REQ_CANONICAL_CALL_PATH)。",
+      "why": "F5（同时消除提示词自相矛盾，并把『接线到 canonical 组合根』送入 worker 可见的【验收方式】）"
+    },
+    {
+      "file": "D:\\CoBid-Desk\\planner_dispatch.py",
+      "where": "check_objective_coverage 之后新增 check_canonical_wiring_evidence / _objective_gate_issues；dispatch() 与 replan 分支改为调用 _objective_gate_issues",
+      "change": "常开接线证据判据（见 findings.F5b）——_WIRE_REQ / _CLI_TOKEN_RE / _WIRE_FIX 为新模块级常量，check_canonical_wiring_evidence 纯函数、无 IO、不读 objective。",
+      "why": "F5b（把提示词里的接线要求变成计划期真实的 fail-closed 判据，且补上 F4 空转的那一条）"
+    },
+    {
+      "file": "D:\\CoBid-Desk\\test_phase4b_replan_feedback.py",
+      "where": "GOOD fixture 的 evidence 列表",
+      "change": "新增 WIRE_EVIDENCE = 'findstr /c:\"run_autonomous_project\" project_runner/cli.py' 并加入 GOOD；新增 test_missing_wiring_evidence_triggers_one_replan（断言缺接线证据 ⇒ 恰 1 次定点重规划、issues_before==1 / issues_after==0、反馈回灌 REQ_CANONICAL_CALL_PATH 与 findstr 修法，并显式钉住『无 objective 时 check_objective_coverage 空转而接线检查仍生效』）。BAD 未改。",
+      "why": "F5b 契约收紧导致旧 GOOD fixture 不再合规（2 failed / 647 passed）；同步 fixture 而非放宽判据"
+    },
+    {
+      "file": "D:\\CoBid-Desk\\test_phase4b_r7_satisfiability.py",
+      "where": "新增文件",
+      "change": "R7 可满足性回归（7 例，provider-free）：canonical_effect_ok 判别力与三种落点、run_autonomous_project 在外部 run_root/run_id 下真实开工即满足判据 3、相对 run_root 以 workspace 为解析基准、--help 四 flag 判据放行/判负/CLI 缺失 fail-closed、findstr 接线证据行不触发 CLI 调用类附加判据。",
+      "why": "F6（R7 的可满足性此前未被任何 provider-free 回归钉住；r157 的真实失败面正是这条判据）"
+    },
+    {
+      "file": "D:\\CoBid-Desk\\planner_dispatch.py",
+      "where": "check_evidence_run_root + _evidence_is_declared_negative + REPLAN_FIXABLE_KINDS + SYS_DECOMPOSE_V2",
+      "change": "F7 修复：新增 EVIDENCE_RUN_ROOT_NOT_LITERAL（可重规划）；绝对性正则收紧为 `^[A-Za-z]:[\\\\/]|^/`；两条 run_root 约束只作用于非 declared-negative 证据；提示词写死『字面绝对路径』硬契约并删除 %TEMP% 形态的 run_root 范例。",
+      "why": "F7：计划期许成的 `%TEMP%` run_root 与冻结判据的字面定位永不相等 ⇒ 必然判 EVIDENCE_NO_CANONICAL_EFFECT"
+    },
+    {
+      "file": "D:\\CoBid-Desk\\planner_dispatch.py",
+      "where": "check_objective_coverage（:1107-1133）+ _objective_gate_issues（:1149-1156）",
+      "change": "F8 修复：把被 F5b 挤出的『非接口类固定要求』覆盖循环移回函数体内（旧 :1155-1182 死块删除）；文件 1291 → 1289 行。",
+      "why": "F8：不可达死代码会让五类固定要求在 F4 激活后静默失效"
+    },
+    {
+      "file": "D:\\CoBid-Desk\\test_phase4b_r7_satisfiability.py",
+      "where": "新增 2 例",
+      "change": "test_env_var_run_root_can_never_satisfy_r7（机械证明：cmd.exe 展开 vs 字面判据 ⇒ `%TEMP%` 形态恒判假，换成展开后绝对路径即判真）、test_plan_time_guard_rejects_env_var_run_root（计划期新增 kind + 可重规划 + 四类写法 fail-closed）。",
+      "why": "F7"
+    },
+    {
+      "file": "D:\\CoBid-Desk\\test_phase4b_planner_wiring_evidence.py",
+      "where": "新增 3 例 + _POS_LITERAL",
+      "change": "test_env_var_run_root_is_rejected_at_plan_time、test_prompt_requires_literal_run_root_and_drops_env_var_recommendation、test_non_interface_objective_requirements_are_covered_again；_POS（历史 %TEMP% 形状）保留为反例，新增 _POS_LITERAL 作为可满足范例。",
+      "why": "F7 + F8"
+    },
+    {
+      "file": "D:\\CoBid-Desk\\test_phase4b_replan_feedback.py",
+      "where": "EVIDENCE_SHORT / EVIDENCE_OK 夹具（:31-38）",
+      "change": "run_root 由 `%TEMP%\\cobid_runs` 改为字面 `C:\\cobid-runs\\r1`（附注释说明理由）。",
+      "why": "加守卫后仍要求 GOOD 计划 0 issue（issues_before == 1）⇒ 夹具不得编码不可满足契约"
+    },
+    {
+      "file": "planner_dispatch.py",
+      "change": "【验收-资源一致性硬契约】补写 F10(a)：该判据对 evidence 文本做纯文本匹配，`--objective \"<真实目标>\"` 的引号内文本也参与判定（真实目标常含『测试』），因此交付 CLI 的任务也必须声明测试资源路径（如 `tests/`，声明只是授权上界）。"
+    },
+    {
+      "file": "planner_dispatch.py",
+      "change": "【正向证据 objective 硬契约】补写 F10(b)：≥12 字真实目标的要求由 check_evidence_objective 执行且**对声明负例不豁免**，负例同样必须写真实目标。"
+    },
+    {
+      "file": "planner_dispatch.py",
+      "change": "F10(c) 收紧：check_objective_coverage 的 _is_neg 先调 _evidence_is_declared_negative(e)（识别 expect_exit/expect ∈ nonzero/non-zero/fail/failure），再回落到原有标记词集合 ⇒ 显式负例不再能冒充『正向端到端调用』覆盖 REQ_REUSE_PROJECTRUNNER。"
+    },
+    {
+      "file": "D:\\CoBid-Desk\\planner_dispatch.py",
+      "where": "SYS_DECOMPOSE_V2 追加块（原 :860 之后，独立 `SYS_DECOMPOSE_V2 = SYS_DECOMPOSE_V2 + (...)`，纯插入）",
+      "change": "新增【证据墙钟硬契约（委派必须有界）】：CLI 内部委派必须沿用组合根默认配置或更小 steps；禁放大 steps/repair/replan/retry；禁异步/后台/吞异常/提前返回；写明判据只要求『本次调用在指定外部 run_root/run_id 下落盘 canonical 产物且 exit 0』。",
+      "why": "F11：T1 的四 flag 正向证据是一次同步嵌套 lifecycle，而接受期用 timeout=300 执行每条证据，超时即 blocking ⇒ 必须在计划期就把委派限定为有界，否则一次合规计划会因证据超时反复烧 repair 预算。"
+    }
+  ],
+  "not_changed": [
+    "validate_plan_scope()（精确子串判定未放宽；test_phase4b_plan_refs_contract.py 明确要求『validator 不放宽』）",
+    "MIN_PLAN_REF_CHARS = 12",
+    "MIN_EVIDENCE_OBJECTIVE_CHARS = 12 与全部 validator 实现",
+    "DSH_REPLAN_BUDGET 默认值 2（未增加重试预算）",
+    "gateway.py / transport / provider role binding / no_proxy 豁免",
+    "constitutional invariants（heterogeneous cognition / role eligibility / capability contract / VDC dual review / Evidence Gate / ReviewGate 唯一 DONE·BLOCKED 权威 / 单一 terminal / fail-closed / verification correctness / objective truth / C11b / strict dispute）",
+    "@1 提示词 SYS_DECOMPOSE 字节未变（test_phase4b_plan_refs_contract.py::test_v1_prompt_bytes_unchanged 仍通过）",
+    "dispatch() 的 user 消息前缀『方案（已锁定）：』+ scheme 未被改动（phase3b_r1_launcher.py:55 _SCHEME_MARKER 的解析契约不变）"
+  ],
+  "regression": {
+    "cmd": "python -m pytest -q -p no:cacheprovider",
+    "result": "672 passed / 0 failed",
+    "log": "D:\\CoBid-ProjectRuns\\logs\\_pytest_bounded_delegation_full.log",
+    "previous": "672 passed / 0 failed（F5+F5b+F6+F7+F8+F10，log=_pytest_f10_full.log）；链条 663<-658<-651<-650<-646",
+    "intermediate_failure": "F7 初版定向回归 3 failed / 22 passed（日志 _pytest_f7_targeted.log），三处失败**全部是新断言自身的缺陷**，生产代码无失败：① 断言未预期负例 dict 也含 %TEMP% run_root（⇒ 遂把两条 run_root 约束精确限定到正向证据）；② 断言把 source 路径的 `%TEMP%\\<name>` 例外也一并禁止；③ 夹具 `python -m pytest tests/ -q` 通过子串同时满足 REQ_AUTOMATED_TESTS 与 REQ_NO_REGRESSION。修正后 24 passed → 1 failed（提示词禁令措辞断言不逐字）→ 25 passed，随后全量 663 passed / 0 failed。",
+    "measured_at": "2026-10-04 15:19:34",
+    "note": "本轮改动只新增提示词文本（无门禁语义变化）：定向 34 passed，全量 672 passed；F5b 接线契约（REQ_CANONICAL_CALL_PATH）本轮**未**激活 F4、保持原样。"
+  },
+  "tests_added": {
+    "file": "D:\\CoBid-Desk\\test_phase4b_replan_feedback.py",
+    "cases": [
+      "test_bad_plan_triggers_replan_and_feedback_replays_actual_values：不合规计划恰好触发 1 次重规划；重规划 user 消息逐字回灌被判失败任务的当前 plan_refs / evidence / affected_resources；含【定点修复要求】；合法范例不含 --objective o 且含真实目标例句；重规划后合规 ⇒ DISPATCH_READY",
+      "test_replan_prompt_keeps_verbatim_markdown_contract：重规划次数受 DSH_REPLAN_BUDGET 约束（3 次调用 / 2 次重规划）；系统契约含『逐字复制 / 反引号 / 精确子串匹配』",
+      "test_compliant_plan_needs_no_replan：合规计划 1 次调用即 READY，replan 为空",
+      "test_validator_still_rejects_paraphrased_ref：反馈通道变聪明 ≠ 判据放宽（去反引号的引用仍判 OUT_OF_SCOPE）"
+    ]
+  },
+  "tests_added_f5": {
+    "file": "D:\\CoBid-Desk\\test_phase4b_planner_wiring_evidence.py",
+    "cases": [
+      "test_prompt_requires_wiring_evidence_and_drops_run_project_delegation：@2 提示词含接线证据硬契约（canonical 复用硬契约 / run_autonomous_project / 接线证据 / findstr / REQ_CANONICAL_CALL_PATH），且不再含旧的『必须**调用仓库根部既有模块 project_runner 的 run_project』自相矛盾说法；@1 冻结提示词不出现该新契约。",
+      "test_wire_check_command_is_plan_legal：worker_runtime.command_allowed 允许 `findstr /c:\"run_autonomous_project\" src\\cli.py`，且 check_evidence_commands 对含该证据的任务 0 issue（cmd.exe 方言与允许前缀白名单均满足）。",
+      "test_missing_wiring_evidence_is_rejected_at_plan_time：缺接线证据 ⇒ 恰好一条 OBJECTIVE_REQUIREMENT_UNCOVERED / requirement=REQ_CANONICAL_CALL_PATH / task_id=交付 CLI 的任务，且 replan_fixable=True（可经有界重规划定点修复）。",
+      "test_wiring_evidence_makes_the_contract_satisfiable：补一条接线证据即 check_objective_coverage 与 check_evidence_commands 全 0 ⇒ 硬契约可满足，不是不可达要求。",
+      "test_empty_objective_keeps_the_check_inert：objective 为空时该计划期保护空转（把 F4 的事实钉成断言；将来若线程化 objective，本断言与 provenance 必须同步更新）。",
+      "test_wiring_check_is_active_without_objective：无 objective 时 check_canonical_wiring_evidence 仍产出恰好一条 REQ_CANONICAL_CALL_PATH（含 findstr 修法），replan_fixable=True；补上证据即 0 issue；多个 CLI 任务中任一携带即可通过。",
+      "test_wiring_check_does_not_fire_without_a_cli_task：非 CLI 任务（含 `client` 字样）与空/None tasks 均不产生 issue（_CLI_TOKEN_RE 词边界，避免 client 误判）。",
+      "test_objective_gate_dedupes_the_shared_requirement：objective 非空时 coverage 与 wiring 会命中同一要求，_objective_gate_issues 必须去重为 1 条。",
+      "（test_phase4b_replan_feedback.py）test_missing_wiring_evidence_triggers_one_replan：canonical 链路（lock 无 objective）下缺接线证据仍恰好触发 1 次定点重规划并回灌修法。"
+    ]
+  },
+  "offline_replay_verification": {
+    "what": "把 r157 已落盘的真实计划（当时 status=DISPATCH_READY / validation.issues=[]）重新送进当前 8 类计划期校验器；再对同一计划补齐一条接线证据后复跑，机械验证新硬契约可满足",
+    "tool": "D:\\CoBid-ProjectRuns\\logs\\_revalidate_plan.py（新增 --add-wire 开关；不调 provider、不写运行目录）",
+    "input": "D:\\CoBid-ProjectRuns\\phase4b-r157\\PHASE4B-R157-REAL-PROJECT-001\\vdc\\run\\20261003-215450-c0745f0f\\orchestration\\dispatch.json",
+    "objective_source": "D:\\CoBid-Desk\\_fire_r157.py 的 OBJ（296 字；canonical 链路里 _obj_text 恒空，故此处手工注入，见 F4）",
+    "result_without_wire": "TOTAL_ISSUES=1：check_objective_coverage -> OBJECTIVE_REQUIREMENT_UNCOVERED / requirement=REQ_CANONICAL_CALL_PATH / task_id=T1；其余 7 类（evidence_commands / acceptance_resources / resource_intents / evidence_run_root / negative_evidence_declared / evidence_objective / evidence_objective_flags）全部 0 issue",
+    "result_with_wire": "TOTAL_ISSUES=0（补 `findstr /c:\"run_autonomous_project\" src\\cli.py` 一条后 8 类全 0）⇒ 新契约可满足，且只新增一条合法证据项、未放宽任何既有判据",
+    "conclusion": "EVIDENCE_NO_CANONICAL_EFFECT 的计划期前置条件现在可机械判定且可满足：交付 CLI 的那个任务的证据必须自己命名 canonical 组合根符号。该要求只作用于计划期文本与 worker 任务书，未改动接受期 R7 / Evidence Gate 判据。",
+    "secrets": "NONE"
+  },
+  "post_phase4b_debt": [
+    "F4：把 objective 线程到 orchestrator 并在 dispatch 前注入 lock_result，使 @2 的 objective-requirement 覆盖判据（REQ_FLAG* / REQ_HELP_EXIT0 / REQ_MISSING_SOURCE_FAILCLOSED / REQ_AUTO_APPLY_FALSE / REQ_AUTOMATED_TESTS / REQ_NO_REGRESSION / REQ_REUSE_PROJECTRUNNER）真正生效（含回归测试）。本轮仍不激活；F5 已使该判据可满足、F5b 已把其中的 REQ_CANONICAL_CALL_PATH 单独常开化，故激活时不会把计划推向不可达要求。",
+    "planner_dispatch.py 的 `if __name__ == \"__main__\"` 位于 sys_decompose 定义之前 ⇒ 直接 `python planner_dispatch.py --run-dir …` 会 NameError（canonical 路径全部 `import planner_dispatch as pd`，不受影响）。",
+    "phase4b 脚手架清理：_fire_*.py / _patch_*.py / _probe_*.py / _r*.log",
+    "retry 架构整理（gateway retries / vdc_lite retries / project_pipeline bounded retry 三处语义统一）",
+    "reviewer 成本与 token 审计（streaming 已改变长调用的 usage 形态）"
+  ],
+  "probe_evidence": {
+    "script": "D:\\CoBid-ProjectRuns\\logs\\_probe_replan_feedback.py",
+    "what": "用 r171 的真实 result.json（LOCK_RESOLVED, scheme 12647 字）+ registry.load/build_agents 走一遍 dispatch(re-plan)，chat_fn 为 fake 且故意返回不合规计划",
+    "observed": [
+      "re-plan 反馈不再抛异常，captured_prompts=3（首轮 + 2 次 re-plan）",
+      "第 2 次 user 消息含『当前 plan_refs=[…]』定点提示（has_fix_hint_current_refs=True）",
+      "合法范例中已无 --objective o（objective_placeholder_o_in_legal=False），且含真实目标例句（True）",
+      "【定点修复要求】已注入（True）",
+      "SYS_DECOMPOSE_V2 长度（实测，修改后）6344 字；PLAN_REFS 硬契约 / markdown 记号 / 禁止概括 / objective 硬契约均在位"
+    ]
+  },
+  "file_hashes_after": {
+    "note": "F7（字面 run_root 硬契约）+ F8（非接口类覆盖循环复原）落盘后的当前值。planner_dispatch.py 在 F5b/F6 之后首次改动，故其哈希相对 F6 记录已变化。",
+    "D:\\CoBid-Desk\\planner_dispatch.py": "be82edab5e2e598f3316ce8c87e1c2429605118c8a7fa0b34f9881137b328448",
+    "D:\\CoBid-Desk\\test_phase4b_r7_satisfiability.py": "bb4fc26cdb3934c18de4fd955682258bbee16bb3fd26af0eb686b0c4f9770a8d",
+    "D:\\CoBid-Desk\\test_phase4b_planner_wiring_evidence.py": "e8353343f61aba2058c33885bf26831c6bc38c84284e2b44f8906b24f4982692",
+    "D:\\CoBid-Desk\\test_phase4b_replan_feedback.py": "5fab989f6580eb7ea3c5a1b75fd07ecd3f58737135bc1a1697158e9d7a898781",
+    "D:\\CoBid-Desk\\test_phase4b_plan_contract_consistency.py": "5b028c989c021ec909693322b1d171c6de517586baf18c523158e5d17063ba38",
+    "D:\\CoBid-ProjectRuns\\logs\\_dryrun_decompose.py": "bbe1b66a60ce9c9649bc8e5189e37b47c899eb646f20efed57139bfa923c1b49"
+  },
+  "note_on_2_2C_freeze_pin": "results/2-2C-canary-freeze.json 记录 planner_dispatch.py sha256=31085315c5f030aea542297ff620e69c8fdfde647e61ffca2839a20eddf8156f，那是 2-2C canary（2026-09-29）的冻结包 pin；phase4b 于 2026-10-04 由 _patch_replan.py / _patch_planner_evidence.py / _patch_objcov.py / _patch_resource_contract.py / _patch_artifact_objective.py 多次就地修改该文件，该 pin 在本次修改之前即已失效；_closure_final.py 不读取该 pin（grep 无匹配）。",
+  "tests_added_r7_satisfiability": {
+    "file": "D:\\CoBid-Desk\\test_phase4b_r7_satisfiability.py",
+    "cmd": "python -m pytest -q -p no:cacheprovider test_phase4b_r7_satisfiability.py",
+    "result": "7 passed（provider-free；无网络、无 provider 调用）",
+    "cases": [
+      "test_canonical_effect_ok_discriminates_this_invocation：空 run_root 与仅有历史 run-000 时均为假；pipeline-result.json / artifacts/project-result.json / vdc/run 三个落点各自单独成立。",
+      "test_engine_layout_under_external_run_root_satisfies_judge：run_autonomous_project（注入 canonical VDC 替身 + 冻结 ProjectRunner 替身）在外部 run_root/run_id 下开工 ⇒ canonical_terminal=SUCCESS 且 canonical_effect_ok 为真，同一 run_root 的 run-002 仍为假；_cli_run_root_args 能确定性解析 %TEMP% 形态的 --run-root/--run-id。",
+      "test_relative_run_root_resolves_against_workspace：相对 run_root 以 workspace 根为解析基准。",
+      "test_help_judge_accepts_four_flag_cli：python -m src.cli 形态的四 flag CLI --help exit 0 且四 flag 齐全 ⇒ 判据 1 放行。",
+      "test_help_judge_rejects_cli_missing_flags：缺 --source-project-path 等 flag ⇒ 判负且给出缺失项。",
+      "test_help_judge_needs_runnable_cli：CLI 不存在 ⇒ --help 非零退出 ⇒ fail-closed 判负。",
+      "test_wiring_evidence_line_is_inert_for_cli_judges：findstr /c:\"run_autonomous_project\" 行不含 --run-root/--run-id ⇒ 不触发 CLI 调用类附加判据，且命令白名单放行。"
+    ]
+  },
+  "tests_added_f7_run_root_literal": {
+    "files": [
+      "D:\\CoBid-Desk\\test_phase4b_r7_satisfiability.py",
+      "D:\\CoBid-Desk\\test_phase4b_planner_wiring_evidence.py"
+    ],
+    "cmd": "python -m pytest -q -p no:cacheprovider test_phase4b_r7_satisfiability.py test_phase4b_planner_wiring_evidence.py test_phase4b_replan_feedback.py",
+    "result": "25 passed（provider-free）",
+    "cases": [
+      "test_env_var_run_root_can_never_satisfy_r7：shell=True 下 cmd.exe 展开 `%TEMP%` 落盘真实目录，而 canonical_effect_ok 按字面查询 ⇒ False；同一目录用展开后的字面绝对路径查询 ⇒ True（唯一差别是字面 vs 展开）。",
+      "test_plan_time_guard_rejects_env_var_run_root：`%TEMP%`/`$env:TEMP`/`~`/相对 `runs`/`sub/dir` 全部 fail-closed 且可重规划；字面 `C:\\cobid-runs\\positive-1` ⇒ 0 issue。",
+      "test_env_var_run_root_is_rejected_at_plan_time：真实计划形状（含负例 dict）里只有正向证据被拦下，负例豁免后断言恰为 1 条 EVIDENCE_RUN_ROOT_NOT_LITERAL。",
+      "test_prompt_requires_literal_run_root_and_drops_env_var_recommendation：提示词含字面硬契约与禁令，且任何 run_root 范例都不得是环境变量形状；旧范例 cobid_cli_/cobid_runs 形状已消失；@1 冻结回放提示词不受影响。",
+      "test_non_interface_objective_requirements_are_covered_again：F8 复原语义 —— 未覆盖 ⇒ 必产 REQ_AUTO_APPLY_FALSE/REQ_AUTOMATED_TESTS/REQ_NO_REGRESSION 的 issue；可满足夹具 ⇒ 0 issue。"
+    ]
+  },
+  "acceptance_budget_risk": {
+    "id": "F9-CANDIDATE",
+    "class": "acceptance_budget_below_measured_complete_lifecycle_floor",
+    "status": "RISK（未证明不可满足）：需要一次真实嵌套调用的墙钟测量才能定级 —— 决定性实验 = 在健康窗口直接计时 project_pipeline.run_autonomous_project（即 CLI 将要委派的同一函数），脚本 _probe_nested_cost.py",
+    "frozen_side": [
+      "review_gate.py:188-189 证据命令以 subprocess.run(..., timeout=300) 执行（逐条证据，不是整批）",
+      "review_gate.py:273-276 证据执行抛异常（含 TimeoutExpired）⇒ EVIDENCE_ERROR severity=blocking ⇒ ReviewGate 判 T1 失败 ⇒ 有界 repair/重规划 ⇒ terminal BLOCKED",
+      "review_gate.py:199-236 正向证据必须 exit 0 且在 --run-root/--run-id 下有本次调用自身的 canonical 产物",
+      "_closure_final.py:104-111 R7 正向探针同样要求 exit 0 + 本次调用产物（该探针 sh() 默认超时 1200s）"
+    ],
+    "product_side": [
+      "planner_dispatch.py SYS_DECOMPOSE_V2【R7 硬判据/证据硬契约】要求正向证据是 python -m <cli> --objective <真实> --source-project-path <真实> --run-root <字面绝对> --run-id <id>",
+      "project_pipeline.py:75 run_autonomous_project(...) 是 CLI 必须委派的组合根；它先建 <run_root>/<run_id>/vdc（:87-90），再跑**完整** VDC 阶段（:93-145）与 ProjectRunner（:253-320）⇒ 一次正向证据 = 一次嵌套的完整 autonomous lifecycle",
+      "canonical_effect_ok（review_gate.py:1036-1047）只查 pipeline-result.json / artifacts/project-result.json / vdc/run 是否存在；但 exit 0 仍要求嵌套管线不抛异常（VDC execution_allowed!=true 会 raise VDCFailClosed）"
+    ],
+    "measurements": {
+      "method": "_run_timings4.py：t0 = 最早 VDC manifest.created_at（epoch float），t1 = 该 run 自身产物（vdc/**、artifacts/**、review-journal/**、pipeline-result.json）的最新 mtime，**排除 workspace/**（materialize 复制的历史 mtime 会污染基准）",
+      "runs_measurable": 169,
+      "duration_s": {
+        "min": 0,
+        "p10": 50,
+        "p50": 172,
+        "max": 6956
+      },
+      "complete_success_lifecycles": [
+        {
+          "run": "R77",
+          "dur_s": 307
+        },
+        {
+          "run": "R111",
+          "dur_s": 385
+        },
+        {
+          "run": "R81",
+          "dur_s": 467
+        },
+        {
+          "run": "R91",
+          "dur_s": 773
+        }
+      ],
+      "note": "114/169 个 run ≤300s，但它们绝大多数是 VDC 阶段早期失败的 run；**跑到完整 terminal 的 4 个 SUCCESS run 全部 >300s**，最短 307s，且这些是**外层** run（无嵌套争用）。嵌套调用会与外层 lifecycle 同时占用同一中转。"
+    },
+    "honest_uncertainty": "嵌套 run 可能比外层 run 便宜（objective 更小、任务更少、forced_level=1）⇒ 不能仅凭此断言『物理上不可满足』。必须实测一次真实嵌套调用。",
+    "candidate_mitigations_pending_measurement": [
+      "若实测嵌套 lifecycle 稳定 <300s：无需任何改动，F9 撤销",
+      "若实测超预算：在不改验收器、不降 R7 的前提下，由**计划期契约/提示词**要求交付 CLI 在转发四个冻结 flag 的同时把嵌套运行限定为有界配置（例如 steps 取小值、forced_level=1），使同一次 canonical 调用在证据预算内完成（R7 判据本身不看 steps）"
+    ],
+    "forbidden": [
+      "改 review_gate.py 的 300s",
+      "改 _closure_final.py 的 R7 判据",
+      "让 CLI 后台异步/静默吞异常以骗过 exit 0",
+      "放宽 canonical_effect_ok"
+    ],
+    "secrets": "NONE",
+    "frozen_side_asymmetry": {
+      "note": "同一个四 flag 调用在两处被执行，预算不同；这不是可以在产品侧随意抹平的差别，而是决定 F9 是否可缓解的关键事实。",
+      "pre_acceptance_evidence": {
+        "site": "review_gate.py:188-189",
+        "command": "subprocess.run(ev, shell=True, cwd=ws.root, capture_output=True, timeout=300, env=_canonical_child_env(ws.root))",
+        "budget_s": 300,
+        "scope": "每条证据各自一次",
+        "on_timeout": "review_gate.py:273-276 except Exception -> EVIDENCE_ERROR severity=blocking"
+      },
+      "closure_R7_probe": {
+        "site": "_closure_final.py:105-106",
+        "command": "<entry> --objective \"closure probe\" --source-project-path \"<WS>\" --run-root \"<tempfile.mkdtemp(prefix=closure_canon_)>\" --run-id s1",
+        "budget_s": 1200,
+        "budget_source": "_closure_final.py:29 def sh(cmd, cwd, timeout=1200, extra_env=None)",
+        "flags_passed": [
+          "--objective",
+          "--source-project-path",
+          "--run-root",
+          "--run-id"
+        ],
+        "extra_flags": []
+      },
+      "consequence": "交付 CLI 在只给四个 flag 时的默认嵌套运行必须能在 300s 内完成，预验收证据才能过；closure 侧宽松（1200s）不能替代预验收侧的 300s。"
+    },
+    "nested_env_neutralization": {
+      "site": "review_gate.py:80-84 _RUN_ENV_KNOBS + :87-91 _canonical_child_env(ws_root)",
+      "stripped": [
+        "DSH_PLANNER_PROTOCOL",
+        "DSH_WORKER_PROTOCOL",
+        "DSH_REPAIR_BUDGET",
+        "DSH_REPLAN_BUDGET",
+        "DSH_VDC_RETRY_BUDGET",
+        "DSH_PIPELINE_REPAIR_BUDGET",
+        "DSH_PROVIDER_CALL_TIMEOUT",
+        "DSH_PROVIDER_TIMEOUT"
+      ],
+      "not_stripped": [
+        "DSH_VDC_REPLAN_BUDGET"
+      ],
+      "not_stripped_impact": "DSH_VDC_REPLAN_BUDGET 不在剔除列表里，但其代码默认值同为 2（project_pipeline.py:186），故行为不变；仅记录该不对称，不在本轮改动。",
+      "meaning": "证据子进程（交付 CLI）及其嵌套 canonical lifecycle 以 canonical 默认配置运行：REPLAN=2 / REPAIR=2 / VDC_RETRY=2 / PIPELINE_REPAIR=0。本轮看门狗导出的 5/5/2/2 只影响外层 r175 运行，不会抬高嵌套运行的代价。"
+    },
+    "probe_reports": [
+      "total_s",
+      "vdc_stage_s",
+      "orchestration_s",
+      "terminal",
+      "artifacts_run_root",
+      "artifacts_artifacts",
+      "artifacts_vdc_run"
+    ],
+    "decision_rule": [
+      "total_s < 300  -> WITHIN_BUDGET_F9_WITHDRAWN：F9 撤回，不需要任何缓解，照常开火并推进 T1。",
+      "total_s >= 300 且 vdc_stage_s < 300 -> OVER_BUDGET 但可缓解：在计划期契约/提示词要求交付 CLI 的有界委派（例如把嵌套运行限制为有界配置，steps 取小值、forced_level=1），不得改 review_gate.py 的 300s。",
+      "vdc_stage_s >= 300 -> 不可缓解：任何合规的 canonical 委派都必然超过预验收预算，属冻结侧与产品要求的直接冲突；按指令如实上报该冲突，不得改验收器、不得降低 R7。",
+      "probe 输出 HEALTH_DOWN -> 无测量：通道在嵌套运行启动前掉线，等待下一个窗口，不作任何结论。"
+    ],
+    "measured_at": null,
+    "artifact_clause_semantics": {
+      "question": "R7 的『THIS INVOCATION owns canonical artifacts』到底要求嵌套 lifecycle 走到哪一步？这决定 300s 预算是不是真的卡在『必须跑完整个嵌套 lifecycle』上。",
+      "mechanism": "预验收 `review_gate.py:1036-1047 canonical_effect_ok(run_root, run_id, ws_root)`：target=<run_root>/<run_id>，三选一 `any(os.path.exists(...))` = `pipeline-result.json` | `artifacts/project-result.json` | `vdc/run`。closure 侧 `_closure_final.py:38-47 run_own_artifacts(root, run_id)` 收集的正是**同一组**三个路径，判据是 `rc4 == 0 and bool(own)` ⇒ 两侧的产物子句**完全等价**（closure 只在 timeout 上更宽：1200s vs 300s）。",
+      "when_artifacts_appear": "`project_pipeline.py:87-90` 先建 `<abspath(run_root)>/<run_id>/vdc`，VDC 阶段一开始就产生 `vdc/run/<rid>/`（manifest/result）⇒ `vdc/run` 很快存在；`pipeline-result.json` 只在两处写：`:250`（execution_allowed != true 的 fail-closed 分支，紧随 VDC 阶段、ProjectRunner 调用数为 0）与 `:319`（正常路径，**在 ProjectRunner 返回之后**，即 lifecycle 末尾）。`artifacts/project-result.json` 由 ProjectRunner 写。",
+      "conclusion": "产物子句**不是**稀缺资源：一个嵌套 run 即使后续阶段 BLOCKED/失败，也仍会留下 `vdc/run`（或 fail-closed 的 `pipeline-result.json`），而 `run_autonomous_project` 对 terminal != SUCCESS 是**正常 return**（`project_pipeline.py:313-320`）⇒ CLI 仍 exit 0。真正稀缺的是**同步子进程的墙钟**：`review_gate.py:188-189` 的 timeout=300 包住整个嵌套 subprocess（产物的存在性检查发生在 subprocess 返回**之后**）。因此 F9 的缓解目标必须是『缩短嵌套 lifecycle 的总墙钟』（= 用 canonical 默认配置：steps=12、REPAIR/REPLAN/RETRY=2/2/2、PIPELINE_REPAIR=0），而**不是**『让产物早点出现』。",
+      "anti_gaming": "不得把 CLI 改成异步/后台启动、不得吞异常换取 exit 0、不得让 CLI 跳过 canonical 委派 —— 这些都会在 ReviewGate 的异议或 closure 的 R7 源码/调用路径判据上暴露。"
+    }
+  },
+  "updated_at": "2026-10-04 15:05:21",
+  "closure_preflight": {
+    "why": "在花掉一个健康的 provider 窗口之前，先机械确认最终 closure audit 本身（_closure_final.py）在当前源码树下仍可运行，并分清哪些判据与交付物形态绑定。",
+    "probe": {
+      "command": "python _closure_final.py D:\\CoBid-ProjectRuns\\phase4b-r111\\PHASE4B-R111-REAL-PROJECT-001",
+      "log": "D:\\CoBid-ProjectRuns\\logs\\_closure_preflight_r111.log",
+      "target": "r111 是 4 个真实跑到 canonical PROJECT SUCCESS 的历史 run 之一（r77/r81/r91/r111）",
+      "result": "FINAL CLOSURE: 20/22 PASS"
+    },
+    "passing": [
+      "canonical pytest -q（无 --ignore/skip）：663 passed in 71.76s",
+      "R7 源码引用 canonical 模块（调用路径）",
+      "R8 无第二 Orchestrator authority",
+      "R9 无第二 terminal authority",
+      "R11 交付自动化 CLI 测试",
+      "artifact project-diff.json / project-diff.patch / project-result.json",
+      "canonical PROJECT SUCCESS = SUCCESS",
+      "AUTO_APPLY_TO_SOURCE=false（记录）",
+      "isolated source：源树无 run 交付物",
+      "ALL required tasks DONE {T1..T4: DONE}",
+      "ReviewGate 真实裁决（全 DONE）",
+      "reviewer 调用有界（≤4/task）[1,1,1,1]",
+      "单一 terminal 提交（恰一次）",
+      "strict dispute-verifier audit（14 passed, 649 deselected）",
+      "repair provenance audit / VDC-re-plan provenance audit / provider provenance audit / reviewer-cost audit"
+    ],
+    "unresolved": [
+      "R1-5 CLI 可运行且 --help 含四参数（entry=None：r111 的交付 CLI 未暴露 --objective 等四个 flag，因为那不是 r111 的 objective）",
+      "R10 AUTO_APPLY_TO_SOURCE=false（代码证据）（r111 的 CLI 源码无 auto_apply 引用）"
+    ],
+    "reading": "这两项 UNRESOLVED 恰好是 r175 objective 自己要求的东西（四 flag + --help 返回 0；AUTO_APPLY_TO_SOURCE=false），不是审计机制损坏。审计机器本身可用。",
+    "budget_consistency_requirement": {
+      "site": "_closure_final.py:180-182",
+      "verbatim_defaults": {
+        "DSH_REPAIR_BUDGET": 3,
+        "DSH_REPLAN_BUDGET": 4,
+        "DSH_VDC_REPLAN_BUDGET": 2
+      },
+      "checks": [
+        "_closure_final.py:186 repair provenance：len(_rep) <= (1 + _rep_budget) * max(1, len(states))",
+        "_closure_final.py:197-200 VDC/re-plan provenance：len(dispatch.replan) <= _replan_budget"
+      ],
+      "requirement": "最终 closure audit 必须在与被审计 run 相同的预算下运行：导出 DSH_REPAIR_BUDGET=5、DSH_REPLAN_BUDGET=5、DSH_VDC_REPLAN_BUDGET=2（与看门狗一致），否则审计默认值 3/4 会把一个完全在自己声明预算内运行完的 run 判成 UNRESOLVED。预算来自 env 声明，不是审计者的自由裁量；不修改 _closure_final.py。",
+      "concrete_risk": "r157 dispatch.json 记录 5 条 replan；若 r175 同样需要 4-5 次重规划，在默认 DSH_REPLAN_BUDGET=4 下 5 > 4 会直接判 UNRESOLVED。"
+    },
+    "note_on_r111_shape": "r111 的 workspace 里存在引用 canonical 的 CLI 源码（R7 PASS），但它的 --help 不含四个 flag，所以入口探测 entry=None 且 R1-5 无法执行 R6/R7 正向探针；r175 的交付物形态不同，不应照搬。"
+  },
+  "plan_contract_consistency": {
+    "id": "PLAN_CONTRACT_SATISFIABILITY_AUDIT",
+    "purpose": "机械证明『按当前 SYS_DECOMPOSE_V2 写出来的计划』能被全部计划期门禁接受（0 issue），从而把 F7/F10 这类『提示词范例被自己门禁拒绝』的自相矛盾挡在 provider 调用之前；审计只调 planner_dispatch 的纯校验器，不调 provider、不写生命周期文件。",
+    "audit_script": "D:\\CoBid-ProjectRuns\\logs\\_audit_plan_contract.py",
+    "audit_log": "D:\\CoBid-ProjectRuns\\logs\\_audit_plan_contract.log",
+    "audit_output_json": "D:\\CoBid-ProjectRuns\\logs\\_audit_plan_contract.json",
+    "objective": "r175 的真实 objective 逐字（取自 D:\\CoBid-Desk\\_fire_r175.py 的 OBJ）",
+    "objective_chars": 296,
+    "fixture": "T1 交付 CLI（evidence = 正向四 flag 调用 `--run-root C:\\cobid-runs\\positive-1` + 接线证据 findstr /c:\"run_autonomous_project\" src\\cli.py + 显式负例 expect_exit=nonzero）/ T2 自动化测试（tests/）/ T3 回归（python -m pytest -q -p no:cacheprovider）",
+    "unfixed_total_issues": 1,
+    "unfixed_issue": "ACCEPTANCE_RESOURCE_GAP/T1（F10(a)：真实目标引号内含『测试』而 CLI 任务未声明测试资源）",
+    "fixed_total_issues": 0,
+    "fixed_verdict": "PLAN_CONTRACT_SATISFIABLE",
+    "checks": {
+      "check_resource_intents": 0,
+      "check_evidence_commands": 0,
+      "check_acceptance_resources": 0,
+      "check_evidence_run_root": 0,
+      "check_negative_evidence_declared": 0,
+      "check_evidence_objective": 0,
+      "check_evidence_objective_flags": 0,
+      "check_canonical_wiring_evidence": 0,
+      "_objective_gate_issues(OBJ)": 0,
+      "_objective_gate_issues(empty=canonical 实况 F4)": 0
+    },
+    "note": "objective 为空（canonical 链路实况 = F4）与 objective 非空（F4 激活后）都必须 0 issue —— 审计对两种输入都跑了一遍；空 objective 只关掉『由 objective 推导』的部分，常开的 check_canonical_wiring_evidence（F5b）独立生效。",
+    "measured_at": "2026-10-04 15:00:38",
+    "secrets": "none (未读取 .env、未写入任何凭据)"
+  },
+  "tests_added_f10_plan_contract_consistency": {
+    "file": "D:\\CoBid-Desk\\test_phase4b_plan_contract_consistency.py",
+    "count": 9,
+    "passes": "9 passed（provider-free）",
+    "cases": [
+      "test_prompt_compliant_plan_passes_every_plan_time_check",
+      "test_satisfiability_holds_with_and_without_objective",
+      "test_quoted_objective_text_triggers_the_resource_consistency_gate",
+      "test_prompt_documents_the_trigger_and_the_safe_writing",
+      "test_wiring_evidence_satisfies_both_paths",
+      "test_run_root_literal_shape_is_the_one_the_prompt_recommends",
+      "test_negative_evidence_objective_is_also_length_checked",
+      "test_prompt_documents_the_negative_objective_requirement",
+      "test_declared_negative_cannot_cover_the_positive_reuse_requirement"
+    ],
+    "targeted_regression": "python -m pytest -q -p no:cacheprovider test_phase4b_plan_contract_consistency.py test_phase4b_planner_wiring_evidence.py test_phase4b_r7_satisfiability.py test_phase4b_replan_feedback.py => 34 passed"
+  },
+  "plan_time_gate_retro_validation": {
+    "id": "RETRO_GATE_VALIDATION_R157",
+    "question": "把**当前**的计划期门禁套到 r157 那份『当年被接受』的真实计划上，会发生什么？",
+    "input": "D:\\CoBid-ProjectRuns\\phase4b-r157\\PHASE4B-R157-REAL-PROJECT-001\\vdc\\run\\20261003-215450-c0745f0f\\orchestration\\dispatch.json",
+    "recorded_back_then": "status=DISPATCH_READY / issues=0（当年无门禁命中，代价是之后在验收期炸掉）",
+    "now_total_issues": 2,
+    "now_issues": [
+      {
+        "kind": "EVIDENCE_RUN_ROOT_NOT_LITERAL",
+        "task_id": "T1",
+        "detail": "F7：证据 `--run-root %TEMP%\\cobid_cli_positive_runs` 含需展开的环境变量；cmd.exe 会展开、接受期判据按字面字符串定位 ⇒ 该证据**永远无法通过**。这正是 r157 后来实际收到的 EVIDENCE_NO_CANONICAL_EFFECT。"
+      },
+      {
+        "kind": "OBJECTIVE_REQUIREMENT_UNCOVERED",
+        "requirement": "REQ_CANONICAL_CALL_PATH",
+        "task_id": "T1",
+        "detail": "F5b：交付 CLI 的任务没有任何文本逐字含 canonical 组合根符号 run_autonomous_project。"
+      }
+    ],
+    "empty_objective_control": {
+      "probe": "D:\\CoBid-ProjectRuns\\logs\\_probe_f5b_empty_obj.py",
+      "log": "D:\\CoBid-ProjectRuns\\logs\\_probe_f5b_empty_obj.log",
+      "check_objective_coverage(tasks, '')": 0,
+      "check_canonical_wiring_evidence(tasks)": 1,
+      "_objective_gate_issues(tasks, '')": 1,
+      "meaning": "canonical 链路的 result.json 不含 objective（F4）⇒ 覆盖类检查整体静默；但**不读 objective** 的接线门禁独立命中，仍把 r157 式的 T1 挡在计划期。这与 F5b 的设计意图逐字一致（planner_dispatch.py:1173-1196）。",
+      "prompt_compliant_shape_issues": 0
+    },
+    "significance": "两个门禁(F7/F5b)在被接受的**真实历史计划**上都机械命中，且命中的正是随后导致EVIDENCE_NO_CANONICAL_EFFECT 的两处形状 ⇒ 门禁不是空转、且不会误伤提示词教出来的合规形状（同一探测中合规形状 0 issue）。",
+    "measured_at": "2026-10-04 15:04:28",
+    "secrets": "none"
+  },
+  "prefire_self_check": {
+    "id": "PREFIRE_ARMED_CONSISTENCY",
+    "purpose": "开火前用一条命令证明『窗口是被一致武装的』：fire 脚本常量/预算/单一开火点/closure 运行器预算/计划期契约/r157 控制组/_empty_debug 债务，全部机械核对，避免把一次稀缺窗口浪费在一个配置不一致上。只读、provider-free。",
+    "script": "D:\\CoBid-ProjectRuns\\logs\\_prefire_check.py",
+    "log": "D:\\CoBid-ProjectRuns\\logs\\_prefire_check.log",
+    "verdict": "ARMED-AND-CONSISTENT",
+    "checks_passed": 26,
+    "checks_failed": 0,
+    "highlights": {
+      "fire_script": "_fire_r175.py：ROOT=D:\\CoBid-ProjectRuns\\phase4b-r175、RID=PHASE4B-R175-REAL-PROJECT-001、objective 296 字、调用 canonical run_autonomous_project、不改 request_dialect/retries、不覆盖任何预算变量；run root 当前不存在（未开火）。",
+      "watchdog": "_chain175g.ps1：导出 REPLAN=5 / REPAIR=5；**单一** `_fire_r175.py` 调用点；`$ROOT175` 出现 5 次（开火前拒绝双开火 + 开火后判断是否产出 run root）；含 `ABORT: run root appeared meanwhile` 与 `FIRE produced no run root` 两条保护；无 --ignore。",
+      "closure_runner": "_closure_r175.ps1：导出与被审计 run 相同的 REPAIR/REPLAN=5/5；默认目标为 r175 run dir；调用未修改的 `_closure_final.py`。",
+      "plan_contract": "canonical 3 任务夹具（test_phase4b_plan_contract_consistency._ideal_plan）在**非空 objective（296 字）与空 objective（canonical 实况）两种输入下都是 0 issue**。",
+      "r157_control": "把当前门禁套回 r157 的真实计划仍有 2 条命中（F7 EVIDENCE_RUN_ROOT_NOT_LITERAL + F5b REQ_CANONICAL_CALL_PATH）⇒ 门禁既不空转也不误伤合规形状。",
+      "closure_debt": "全仓 *.py 中 `_empty_debug` 仅出现在 `_probe_glm_critic.py`（探测脚本 docstring），不存在把 `_empty_debug.jsonl` 写入生产路径的逻辑；该文件在 canonical 源码树上不存在（Test-Path False）⇒ 不参与 authority / acceptance / evidence。"
+    },
+    "measured_at": "2026-10-04 15:05:21",
+    "secrets": "none"
+  },
+  "watchdog_harness_defects": {
+    "H1": {
+      "id": "H1",
+      "where": "D:\\CoBid-ProjectRuns\\logs\\_dryrun_decompose.py",
+      "defect": "dry-run 的 chat_fn 返回 `return txt`，而 planner_dispatch._call:86 要求 `txt, usage = chat_fn(...)`",
+      "effect": "干跑永远到不了 `STATUS:`（ValueError: too many values to unpack (expected 2)）；看门狗把它归类为 provider/transport 失败并 arm 下一轮 ⇒ **当 provider 已经恢复时仍然无法开火**，窗口被白烧一轮。",
+      "evidence": [
+        "_dryrun_r175g.log 15:11:32 逐字 traceback：`File \"D:\\CoBid-ProjectRuns\\logs\\_dryrun_decompose.py\", line 68, in main` -> `planner_dispatch.py\", line 437, in dispatch txt, usage = _call(...)` -> `planner_dispatch.py\", line 86, in _call txt, usage = chat_fn(agent, messages, temperature=temperature)` -> `ValueError: too many values to unpack (expected 2)`",
+        "同一条日志的另一半是**反证**：`[call ok] deepseek-chat secs=22.9 prompt=23135 content=2355` ⇒ 那次 canonical 长请求其实是**成功**的，失败只在 harness。"
+      ],
+      "fix": "第 58 行 `return txt` -> `return txt, usage`（已落盘）",
+      "verification": "修复后 15:15 复跑（日志 _dryrun_r175_manual.log）：`[call ok] deepseek-chat secs=11.7 prompt=23135 content=3652` / `分解出 5 个任务` / `STATUS: DISPATCH_READY` / `REASON: 全部机械校验通过` / `REPLAN: []`",
+      "historical_check": {
+        "_dryrun_decompose_r172.log": "13:40:10  call_ok=0  NO_STATUS  无 H1 traceback ⇒ 那次是**真实 provider 失败**（与 13:35-13:58 的 outage window 一致）",
+        "_dryrun_r175g.log": "15:11:32  H1_TRACEBACK  call_ok=1 ⇒ 长调用（prompt=23135）其实**成功**，失败只在 harness",
+        "_dryrun_r175_manual.log": "15:15:19  call_ok=1  STATUS=DISPATCH_READY ⇒ 修复后同一条请求 11.7s 通过",
+        "conclusion": "H1 的实际影响是『provider 恢复后仍无法开火』；**不能**说它堵住了全部历史窗口 —— 13:40 那次是真实 provider 失败。"
+      }
+    },
+    "H2": {
+      "id": "H2",
+      "where": "D:\\CoBid-ProjectRuns\\logs\\_chain175g.ps1 line 71",
+      "defect": "Windows PowerShell 5.1 的 Start-Process 在进程环境同时含大小写变体 NO_PROXY/no_proxy（本机还有 HTTP_PROXY/http_proxy）时抛 ArgumentException，进程根本不会启动",
+      "effect": "F9 探针从未运行（_probe_nested_cost_out.log / _probe_nested_cost_err.log 皆 0 字节）；$p 为 $null ⇒ `Wait-Process -Id $p.Id` 抛参数校验错 ⇒ 被 `catch { $fin=$false }` 吞掉 ⇒ 误判 `EXCEEDED 25m cap -> treated as OVER_BUDGET`",
+      "evidence": [
+        "复现逐字（本会话 15:09 实测）：`Start-Process : 已添加项。字典中的关键字:\"NO_PROXY\"所添加的关键字:\"no_proxy\"` + `FullyQualifiedErrorId : System.ArgumentException`",
+        "`PSVersion: 5.1.26100.9444`；`NO_PROXY=True no_proxy=True HTTP_PROXY=True http_proxy=True`",
+        "误判的后果链（_chain175g.log 逐字）：`15:06:00 F9 nested-cost probe` -> `15:06:01 F9 probe: EXCEEDED 25m cap -> killed -> treated as OVER_BUDGET` -> `15:06:01 HOLD one poll ...`"
+      ],
+      "impact_scope": "全脚本只在第 71 行用 Start-Process；干跑（:109）与开火（:137 `python _fire_r175.py 2>&1 | Tee-Object`）都是管道调用 ⇒ **开火路径不受 H2 影响**（15:11:09 的 planner 形态探针与 15:11:09 的干跑都真实执行过）。",
+      "fix_pending": "把 F9 步骤改为管道调用（`python -u <probe> 2>&1 | Tee-Object`）并把超时判定改为：真超时才 OVER；进程已退出则读输出判 verdict；无 verdict 记 unmeasured（不静默给结论）。"
+    },
+    "H1_verified_at": "2026-10-04 15:19",
+    "H3": {
+      "id": "H3",
+      "where": "D:\\CoBid-ProjectRuns\\logs\\_chain175i.ps1",
+      "change": "watchdog v5 取代 v4（_chain175g.ps1）",
+      "deltas": [
+        "节奏 300s -> 150s：实测 upstream 为分钟级 flapping（15:06/15:11/15:15 长调用通过；15:18 的 13 字符探针与 15:24 的 7800 字符探针失败）⇒ 半周期提高命中好时刻的频率；每次尝试仍然先过廉价小探针，只有 STATUS: DISPATCH_READY 才开火。",
+        "**删除 F9 探针步骤**（H2 使其从未运行；且 r175 的 T1 四 flag 正向证据本身就是嵌套 lifecycle，由接受期 timeout=300 直接测量 —— 那才是 F9 的真实测量）。",
+        "新增单实例锁 $LOG\\_chain175.lock（写入 pid；启动时若锁内 pid 存活则 exit 3，否则接管并记录 stale lock）⇒ 防止两个 watchdog 并行导致的 double-fire 竞态。",
+        "最大轮数 24 -> 40（150s × 40 = 100 分钟窗口）。"
+      ],
+      "invariants_unchanged": [
+        "预算仍是 REPLAN=5 / REPAIR=5 / VDC_RETRY=2 / VDC_REPLAN=2（复现上一观测窗口，不是新增 retry）",
+        "开火路径仍是管道调用 `python _fire_r175.py 2>&1 | Tee-Object _r175.log`（不用 Start-Process）",
+        "开火前后都有 $ROOT175 存在性守卫；run root 出现即停",
+        "不改验收器 / 不改 _closure_final.py / 不改模型绑定"
+      ],
+      "live_state": "chain175i pid 32260（job pwsh-337），锁文件内容 32260；v4 日志 _chain175g.log 冻结在 15:24:26。"
+    }
+  },
+  "provider_availability_observations": {
+    "window": "2026-10-04 15:05:47 - 15:18:03（chain175g，R175 窗口）",
+    "observations": [
+      "15:05:47 poll 3/24 health UP；15:06:00 planner 形态（7800 字符 / mt1500 / stream）OK secs=13.1 content_len=98（deepseek-v4-pro）。",
+      "15:11:03 poll 4/24 health UP；15:11:09 planner 形态 OK（6 秒）。",
+      "15:11:09->15:11:32 canonical decomposer 长请求**成功**：prompt=23135 content=2355 secs=22.9（被 H1 误报为 transport 失败）。",
+      "15:15 复跑同一条 decomposer 请求：prompt=23135 content=3652 secs=11.7 usage={prompt_tokens:8487, completion_tokens:1266}，结果 STATUS: DISPATCH_READY。",
+      "15:18:03 poll 5/24 health DOWN（同一窗口内，13 字符小请求失败）。"
+    ],
+    "conclusion": "通道呈分钟级 flapping：长请求（23135 字符）与 13 字符探针可以在 3 分钟尺度上给出相反结论 ⇒ 任何单一探针都不能作为『不可用』判据；F1/F2/F3 这一族的真实判据只能是完整 lifecycle 的实际结果。"
+  },
+  "plan_time_gates_f12_f16": {
+    "EVIDENCE_SOURCE_NOT_READABLE": "F12：正向证据的 --source-project-path 必须**此刻就存在**（r175：正向/负例只差 missing 标记 ⇒ 互相矛盾，任何实现都无法同时满足）",
+    "EVIDENCE_OBJECTIVE_NOT_WALLCLOCK_BOUNDED": "F13：四 flag 证据的 --objective 必须是『小而真实的 delegation probe』，不得复用外层交付目标（r175 实测 +215s 仍在嵌套 VDC evidence 步；快窗口同一路径 128.7s ⇒ 体量是主因）",
+    "CLI_ENTRY_PATH_INCONSISTENT": "F14/F14b：CLI 入口必须落在冻结闭包探测得见的 7 个路径内（首选 src/cli.py），且四 flag 证据入口必须与之匹配；test 路径不得被当成入口（r176：project_runner/cli.py + `-m src.cli` ⇒ ModuleNotFoundError ⇒ T1 BLOCKED；r178 干跑：tests/test_cli.py 假阳性）",
+    "EVIDENCE_NEGATIVE_NOT_STRUCTURAL": "F16：四 flag 负例必须结构性可失败，唯一合法形状 = --source-project-path 指向不存在的目录（r178：用已存在的 `.` 却 expect_exit=nonzero ⇒ TimeoutExpired(300)，一轮白烧 600s）"
+  },
+  "diagnostic_output_guard": {
+    "change": "planner_dispatch.py 导入期对 sys.stdout/sys.stderr 执行 reconfigure(errors=\"replace\")",
+    "reason": "r177：dispatch 打印一条含 U+21D2 的计划期 issue detail 时 GBK stdout 抛 UnicodeEncodeError，整轮 lifecycle 被打死（pipeline-finalization.json = EXCEPTION_PATH）",
+    "semantics": "只替换不可编码字符；不改编码、不改任何判据"
+  },
+  "acceptance_evidence_shaping": {
+    "axis": "R7 要证明的是 canonical delegation，不是让 evidence 递归再完成一次完整外层交付目标",
+    "no_steps_hardcode": "F13b 反向删除了 WIRING_TASK_STEPS_NOT_BOUNDED 门禁与提示词条款：不得为让证据过而给正式 CLI 硬编码 steps=1",
+    "measured": {
+      "fast_window_s": 128.7,
+      "vdc_stage_s": 50,
+      "slow_window_s": ">700（同一命令、同一 objective）",
+      "cause": "provider 延迟 + 嵌套 VDC 自身异议/修复轮；与 objective 体量同为决定因素"
+    },
+    "unchanged": [
+      "R7",
+      "review_gate.py 300s 墙钟",
+      "canonical_effect_ok",
+      "全部既有计划期门禁"
+    ]
+  },
+  "lifecycle_run_chain_20261005": {
+    "r175": "aborted measurement；机械证明 F12/F13",
+    "r176": "VDC LOCK_RESOLVED(6 异议全 resolved)→ 计划 6 任务/0 重规划 → T1 BLOCKED（ModuleNotFoundError: No module named 'src'）= F14 发现",
+    "r177": "EXCEPTION_PATH @ dispatch（诊断编码崩溃）= UnicodeEncodeError 修复发现",
+    "r178": "VDC LOCK_RESOLVED(6/6)→ 计划 7 任务/0 重规划、T1.deliverables=['src/cli.py'] → T1 预验收: findstr ✓ / --help 四参数 ✓ / 缺 source exit 3 ✓ / 四 flag 正向 TimeoutExpired(300) / 结构性不可满足负例 TimeoutExpired(300) = F16 发现",
+    "r179": "VDCFailClosed(607s)：provider 通道事件",
+    "r180": "未开火：有界等待窗口 40/40 全 DOWN"
+  },
+  "provider_observations_phase4b": {
+    "outage_start_local": "2026-10-05 02:29",
+    "error": "HTTP_404_MODEL / HTTP 503 {\"error\":{\"code\":\"model_not_found\",\"message\":\"No available channel for model deepseek-v4-pro under group deepseek (distributor)\"}}",
+    "scope": "deepseek-chat 的物理绑定 deepseek-v4-pro（冻结 roster 绑定，禁止改动）；每一次调用均在 0.6-0.8s 内被服务端确定性拒绝",
+    "bounded_mechanisms_consumed": {
+      "vdc_internal_retries_and_stage_budget": "DSH_VDC_RETRY_BUDGET=2 于 02:29 耗尽 ⇒ VDCFailClosed（正确 fail-closed）",
+      "watchdog_bounded_wait": "40 polls × 150s = 98 分钟（02:42:14→04:20:14）全部 DOWN，fires=0；窗口结束后的新探针仍同一错误"
+    },
+    "conclusion": "外部 provider/resource 事件持续 >113 分钟；既有 bounded retry/wait 已用尽且无法继续 ⇒ 符合 TRUE RESOURCE BLOCKED 的机械判据（不涉及任何产品判据的放松）",
+    "recovery_action": "通道恢复后：python _fire_run.py 180（或下一个 N），终态后 pwsh -File D:\\CoBid-ProjectRuns\\logs\\_closure_run.ps1 -N 180"
+  },
+  "declared_budgets": {
+    "DSH_REPLAN_BUDGET": 5,
+    "DSH_REPAIR_BUDGET": 5,
+    "DSH_VDC_RETRY_BUDGET": 2,
+    "DSH_VDC_REPLAN_BUDGET": 2,
+    "note": "closure 必须导出同一组值（在声明预算下审计）"
+  },
+  "regression_last": {
+    "cmd": "python -m pytest -q -p no:cacheprovider (D:\\CoBid-Desk)",
+    "result": "695 passed, 0 failed",
+    "log": "D:\\CoBid-ProjectRuns\\logs\\_f16_pytest.log"
+  },
+  "file_hashes_after_phase4b_20261005": {
+    "planner_dispatch.py": "e45facfe4a2efc59687b26709531d789deb35371d2a2107be824072eb3f0df10",
+    "test_phase4b_plan_contract_consistency.py": "25aa4e22b8abbe11f33776d9ea32d1cd9ad7aa8140bd2991fcbc641d4f81cf2a",
+    "test_phase4b_replan_feedback.py": "d20e7e57a3d29e85ce2b6e497fa4d24eabfddb869413fc08160608f8d091e604",
+    "review_gate.py": "5f9b4840769e85eefdf55c1fe9d526e8053c7bf8e09aa7151435af8a51b7f14c",
+    "_fire_run.py": "47b1d3de935db923bcbe62a2cfbbc5ffe4e03f2168449fc455e98c9802c4873e",
+    "models.json": "19e76fadb2949ddfbbd74e9fcbbe3628c3acaed506c8f0fefedab1197a761d99",
+    "vdc_config.json": "52c66b44417aa10d99b71af8c6859133dbbe139d0ba6e5d8c3906374ace12426",
+    "_closure_final.py": "2652a4e6606568470ef313d2df42a1332a53d5563272cba469850a1fb51f4345"
+  },
+  "PHASE4B_CLOSURE": {
+    "date_local": "2026-10-06 04:53",
+    "verdict": "PHASE4B = CLOSED / REAL_PROVIDER_MULTI_TASK_PROJECT_DELIVERY_OBSERVED",
+    "final_run": "D:\\CoBid-ProjectRuns\\phase4b-r191\\PHASE4B-R191-REAL-PROJECT-001",
+    "chain": "ONE HUMAN OBJECTIVE -> ONE FRESH AUTONOMOUS LIFECYCLE (r191) -> ALL REQUIRED TASKS DONE {T1,T2,T3,T4} -> canonical PROJECT SUCCESS -> closure audit R1-R11 全部 PASS（24/24）",
+    "closure": {
+      "script": "D:\\CoBid-Desk\\_closure_final.py（只读，未改）",
+      "result": "FINAL CLOSURE: 24/24 PASS",
+      "log": "D:\\CoBid-ProjectRuns\\logs\\_closure_PHASE4B-R191-REAL-PROJECT-001.log",
+      "budget_window_used": {
+        "DSH_REPAIR_BUDGET": 3,
+        "DSH_REPLAN_BUDGET": 4,
+        "DSH_VDC_RETRY_BUDGET": 2,
+        "DSH_VDC_REPLAN_BUDGET": 2
+      },
+      "note": "r191 用 REPAIR=3/REPLAN=4 开火（与 _closure_final.py 缺省窗口一致、且满足冻结的 reviewer<=4/task），故审计按同一窗口跑，未额外放宽"
+    },
+    "key_R7_evidence": {
+      "cmd": "python -m src.cli --objective <小探针> --source-project-path . --run-root <外部字面路径> --run-id <指定 id>",
+      "exit": 0,
+      "artifacts": [
+        "pipeline-result.json",
+        "artifacts/project-result.json",
+        "vdc/run/"
+      ]
+    },
+    "regression": "709 passed / 0 failed（python -m pytest -q -p no:cacheprovider，无 --ignore/skip）"
+  },
+  "producer_contract_findings_phase4b": {
+    "F12": "正向证据的 source 必须此刻存在（EVIDENCE_SOURCE_NOT_READABLE）— r175",
+    "F13": "四 flag 证据的 objective 必须是小而真实的 delegation probe（EVIDENCE_OBJECTIVE_NOT_WALLCLOCK_BOUNDED）— r175",
+    "F14": "CLI 入口必须落在冻结闭包探测得见的路径且证据入口一致（CLI_ENTRY_PATH_INCONSISTENT）— r176 / F14b 修 tests 假阳性",
+    "F16": "四 flag 负例必须结构性可失败（EVIDENCE_NEGATIVE_NOT_STRUCTURAL）— r178",
+    "F17": "剔除/禁止类证据极性必须为声明式负例（EVIDENCE_POLARITY_UNSATISFIABLE）— r180 T3",
+    "F18": "四 flag 调用不得进计划证据（EVIDENCE_NESTED_LIFECYCLE_FORBIDDEN；端到端由闭包 1200s 探测承担）— r178/r181；并含 REQ_REUSE_PROJECTRUNNER 委派与 R91 保留",
+    "F19": "断言某文件属性的任务必须有权改该文件（提示词口径）— r182 T3",
+    "F20": "交付文件的内容必须能被评审看见（证据要有读取/打印该文件的命令）— r182 T3 / r184 T1",
+    "F21": "委派路径必须在验收内用替身 pytest 真跑 + import 目标须在 deliverables 内 — r185 闭包 R7 FAIL",
+    "F22": "CLI 入口只能一种形态（模块 XOR 包；包须带 __main__.py）— r187 T1",
+    "F23": "分解结果必须带顶层 coverage 字段指派每条 RESOLVED 异议（CONSTRAINT_LOST）— r183 干跑 / r188",
+    "F24": "canonical 根必须静态 import + 直接调用（禁动态搜索）；自动化 CLI 测试放 tests/ 顶层以 test_ 开头— r190 闭包 R6/R7/R11 FAIL",
+    "note": "以上全部由真实生命周期机械暴露；review_gate.py / 预验收 300s / 闭包 R7 1200s / R7 判据本身从未改动"
+  },
+  "binding_rebind_20261005_note": "deepseek-chat 的物理绑定由上游退役的 deepseek-v4-pro 改为 deepseek-v4.1-flash（HUMAN 授权），r191 生命周期即运行在该绑定上"
+}

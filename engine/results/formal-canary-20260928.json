@@ -1,0 +1,844 @@
+{
+  "arm_A": {
+    "audit": {
+      "R1": {
+        "applicable": false,
+        "audit_complete": false,
+        "checked_fields": [
+          "memo_scheme",
+          "renderer_id",
+          "semantics_fingerprint"
+        ],
+        "findings": [
+          "manifest 只记 pack 声明；memo_scheme / renderer_id / semantics_fingerprint 由台账记录（可按 pack 重推，但重推 = 当前口径 ≠ 当时口径）",
+          "pack=legacy-full-history@1 走 scheme 1（key 不含语义指纹）⇒ R1 的 renderer_id / semantics_fingerprint 对它不适用，不得读成「已核对」"
+        ],
+        "hard_failures": [],
+        "note": "renderer_id / semantics_fingerprint 自 2026-09-25 起写进 model_call 台账；**旧台账没有这两个字段 ⇒ 只能记 unverifiable，不得当 PASS**。",
+        "records": 7,
+        "unverifiable_fields": [],
+        "verdict": "PASS"
+      },
+      "behavior": {
+        "calls": 7,
+        "failed_events": 0,
+        "progress_events": 2,
+        "recon_events": 4,
+        "recon_rate": 0.6667,
+        "submit_events": 1,
+        "trajectory": [
+          {
+            "command": null,
+            "kind": "list_dir",
+            "path": ".",
+            "step": 1
+          },
+          {
+            "command": null,
+            "kind": "list_dir",
+            "path": "sandbox",
+            "step": 2
+          },
+          {
+            "command": null,
+            "kind": "read_file",
+            "path": "sandbox/port_util.py",
+            "step": 3
+          },
+          {
+            "command": null,
+            "kind": "read_file",
+            "path": "sandbox/test_port_util.py",
+            "step": 4
+          },
+          {
+            "command": null,
+            "kind": "write_file",
+            "path": "sandbox/port_util.py",
+            "step": 5
+          },
+          {
+            "command": "python -m pytest sandbox/test_port_util.py -q",
+            "kind": "run_command",
+            "path": null,
+            "step": 6
+          },
+          {
+            "command": null,
+            "kind": "submit",
+            "path": null,
+            "step": 7
+          }
+        ]
+      },
+      "changed_resources": [
+        "sandbox/port_util.py"
+      ],
+      "corrupt_events": 0,
+      "event_chain": {
+        "broken_chain": [],
+        "corrupt": [],
+        "events": 32,
+        "head": "0032-canary_finalized",
+        "ok": true
+      },
+      "event_kinds": {
+        "canary_finalized": 1,
+        "freeze_recorded": 1,
+        "list_dir": 2,
+        "model_call": 7,
+        "observation": 6,
+        "pair_pushed": 6,
+        "policy_digest": 2,
+        "read_file": 2,
+        "run_command": 1,
+        "submit": 1,
+        "task_finished": 1,
+        "task_started": 1,
+        "write_file": 1
+      },
+      "evidence": [
+        {
+          "evidence": "python -m pytest sandbox/test_port_util.py -q",
+          "executed": true,
+          "exit_code": 0,
+          "output": ".....                                                                    [100%]\r\n5 passed in 0.02s\r\n",
+          "passed": true
+        }
+      ],
+      "failed_actions": [],
+      "freeze_first_event": "freeze_recorded",
+      "out_of_scope_writes": [],
+      "policy_three_way": {
+        "end": "397f434dea0b3bd72c37fccb4071626aa59219c041f45ec551f4cbc07106dc45",
+        "frozen": "397f434dea0b3bd72c37fccb4071626aa59219c041f45ec551f4cbc07106dc45",
+        "note": "frozen_policy_digest == start_digest == end_digest 必须同时成立；不等即该次 canary INVALID，**不重跑掩盖**。",
+        "start": "397f434dea0b3bd72c37fccb4071626aa59219c041f45ec551f4cbc07106dc45",
+        "start_end": "PASS",
+        "verdict": "PASS"
+      },
+      "rejection_events": [],
+      "replay": {
+        "evidence_class": [
+          "recorded_raw"
+        ],
+        "replay_fidelity": "PASS",
+        "rows": [
+          {
+            "call": 1,
+            "canonical_digest_match": true,
+            "estimated_prompt_tokens_match": true,
+            "prefix_hashes_match": true
+          },
+          {
+            "call": 2,
+            "canonical_digest_match": true,
+            "estimated_prompt_tokens_match": true,
+            "prefix_hashes_match": true
+          },
+          {
+            "call": 3,
+            "canonical_digest_match": true,
+            "estimated_prompt_tokens_match": true,
+            "prefix_hashes_match": true
+          },
+          {
+            "call": 4,
+            "canonical_digest_match": true,
+            "estimated_prompt_tokens_match": true,
+            "prefix_hashes_match": true
+          },
+          {
+            "call": 5,
+            "canonical_digest_match": true,
+            "estimated_prompt_tokens_match": true,
+            "prefix_hashes_match": true
+          },
+          {
+            "call": 6,
+            "canonical_digest_match": true,
+            "estimated_prompt_tokens_match": true,
+            "prefix_hashes_match": true
+          },
+          {
+            "call": 7,
+            "canonical_digest_match": true,
+            "estimated_prompt_tokens_match": true,
+            "prefix_hashes_match": true
+          }
+        ]
+      },
+      "run_error": null,
+      "terminal_status": "SUBMITTED",
+      "unexpected_changes": "unknown/unavailable",
+      "usage": {
+        "cache_note": "cache 未 carry-through 到 calls/ 台账 ⇒ 不得由缺失推断 0",
+        "calls": 7,
+        "max_input": 1245,
+        "normalized_input_per_call": 770.0,
+        "per_call": [
+          {
+            "dropped_pairs": 0,
+            "estimated_prompt_tokens": 468,
+            "input": 408,
+            "kept_pairs": 0,
+            "output": 10,
+            "stable_prefix_segments": 2
+          },
+          {
+            "dropped_pairs": 0,
+            "estimated_prompt_tokens": 499,
+            "input": 453,
+            "kept_pairs": 1,
+            "output": 14,
+            "stable_prefix_segments": 4
+          },
+          {
+            "dropped_pairs": 0,
+            "estimated_prompt_tokens": 553,
+            "input": 529,
+            "kept_pairs": 2,
+            "output": 19,
+            "stable_prefix_segments": 6
+          },
+          {
+            "dropped_pairs": 0,
+            "estimated_prompt_tokens": 640,
+            "input": 638,
+            "kept_pairs": 3,
+            "output": 19,
+            "stable_prefix_segments": 8
+          },
+          {
+            "dropped_pairs": 0,
+            "estimated_prompt_tokens": 920,
+            "input": 972,
+            "kept_pairs": 4,
+            "output": 93,
+            "stable_prefix_segments": 10
+          },
+          {
+            "dropped_pairs": 0,
+            "estimated_prompt_tokens": 1043,
+            "input": 1145,
+            "kept_pairs": 5,
+            "output": 25,
+            "stable_prefix_segments": 12
+          },
+          {
+            "dropped_pairs": 0,
+            "estimated_prompt_tokens": 1130,
+            "input": 1245,
+            "kept_pairs": 6,
+            "output": 79,
+            "stable_prefix_segments": 14
+          }
+        ],
+        "provider_cache_realization": "unknown",
+        "total_input": 5390,
+        "total_output": 259
+      },
+      "worker_rc": 0,
+      "write_file_paths": [
+        "sandbox/port_util.py"
+      ]
+    },
+    "bundle_matches_preflight": true,
+    "pack": "legacy"
+  },
+  "arm_B": {
+    "audit": {
+      "R1": {
+        "applicable": true,
+        "audit_complete": true,
+        "checked_fields": [
+          "memo_scheme",
+          "renderer_id",
+          "semantics_fingerprint"
+        ],
+        "findings": [
+          "manifest 只记 pack 声明；memo_scheme / renderer_id / semantics_fingerprint 由台账记录（可按 pack 重推，但重推 = 当前口径 ≠ 当时口径）"
+        ],
+        "hard_failures": [],
+        "note": "renderer_id / semantics_fingerprint 自 2026-09-25 起写进 model_call 台账；**旧台账没有这两个字段 ⇒ 只能记 unverifiable，不得当 PASS**。",
+        "records": 7,
+        "unverifiable_fields": [],
+        "verdict": "PASS"
+      },
+      "behavior": {
+        "calls": 7,
+        "failed_events": 0,
+        "progress_events": 2,
+        "recon_events": 4,
+        "recon_rate": 0.6667,
+        "submit_events": 1,
+        "trajectory": [
+          {
+            "command": null,
+            "kind": "list_dir",
+            "path": ".",
+            "step": 1
+          },
+          {
+            "command": null,
+            "kind": "list_dir",
+            "path": "sandbox",
+            "step": 2
+          },
+          {
+            "command": null,
+            "kind": "read_file",
+            "path": "sandbox/port_util.py",
+            "step": 3
+          },
+          {
+            "command": null,
+            "kind": "read_file",
+            "path": "sandbox/test_port_util.py",
+            "step": 4
+          },
+          {
+            "command": null,
+            "kind": "write_file",
+            "path": "sandbox/port_util.py",
+            "step": 5
+          },
+          {
+            "command": "python -m pytest sandbox/test_port_util.py -q",
+            "kind": "run_command",
+            "path": null,
+            "step": 6
+          },
+          {
+            "command": null,
+            "kind": "submit",
+            "path": null,
+            "step": 7
+          }
+        ]
+      },
+      "changed_resources": [
+        "sandbox/port_util.py"
+      ],
+      "corrupt_events": 0,
+      "event_chain": {
+        "broken_chain": [],
+        "corrupt": [],
+        "events": 32,
+        "head": "0032-canary_finalized",
+        "ok": true
+      },
+      "event_kinds": {
+        "canary_finalized": 1,
+        "freeze_recorded": 1,
+        "list_dir": 2,
+        "model_call": 7,
+        "observation": 6,
+        "pair_pushed": 6,
+        "policy_digest": 2,
+        "read_file": 2,
+        "run_command": 1,
+        "submit": 1,
+        "task_finished": 1,
+        "task_started": 1,
+        "write_file": 1
+      },
+      "evidence": [
+        {
+          "evidence": "python -m pytest sandbox/test_port_util.py -q",
+          "executed": true,
+          "exit_code": 0,
+          "output": ".....                                                                    [100%]\r\n5 passed in 0.02s\r\n",
+          "passed": true
+        }
+      ],
+      "failed_actions": [],
+      "freeze_first_event": "freeze_recorded",
+      "out_of_scope_writes": [],
+      "policy_three_way": {
+        "end": "397f434dea0b3bd72c37fccb4071626aa59219c041f45ec551f4cbc07106dc45",
+        "frozen": "397f434dea0b3bd72c37fccb4071626aa59219c041f45ec551f4cbc07106dc45",
+        "note": "frozen_policy_digest == start_digest == end_digest 必须同时成立；不等即该次 canary INVALID，**不重跑掩盖**。",
+        "start": "397f434dea0b3bd72c37fccb4071626aa59219c041f45ec551f4cbc07106dc45",
+        "start_end": "PASS",
+        "verdict": "PASS"
+      },
+      "rejection_events": [],
+      "replay": {
+        "evidence_class": [
+          "recorded_raw"
+        ],
+        "replay_fidelity": "PASS",
+        "rows": [
+          {
+            "call": 1,
+            "canonical_digest_match": true,
+            "estimated_prompt_tokens_match": true,
+            "prefix_hashes_match": true
+          },
+          {
+            "call": 2,
+            "canonical_digest_match": true,
+            "estimated_prompt_tokens_match": true,
+            "prefix_hashes_match": true
+          },
+          {
+            "call": 3,
+            "canonical_digest_match": true,
+            "estimated_prompt_tokens_match": true,
+            "prefix_hashes_match": true
+          },
+          {
+            "call": 4,
+            "canonical_digest_match": true,
+            "estimated_prompt_tokens_match": true,
+            "prefix_hashes_match": true
+          },
+          {
+            "call": 5,
+            "canonical_digest_match": true,
+            "estimated_prompt_tokens_match": true,
+            "prefix_hashes_match": true
+          },
+          {
+            "call": 6,
+            "canonical_digest_match": true,
+            "estimated_prompt_tokens_match": true,
+            "prefix_hashes_match": true
+          },
+          {
+            "call": 7,
+            "canonical_digest_match": true,
+            "estimated_prompt_tokens_match": true,
+            "prefix_hashes_match": true
+          }
+        ]
+      },
+      "run_error": null,
+      "terminal_status": "SUBMITTED",
+      "unexpected_changes": "unknown/unavailable",
+      "usage": {
+        "cache_note": "cache 未 carry-through 到 calls/ 台账 ⇒ 不得由缺失推断 0",
+        "calls": 7,
+        "max_input": 1247,
+        "normalized_input_per_call": 821.3,
+        "per_call": [
+          {
+            "dropped_pairs": 0,
+            "estimated_prompt_tokens": 497,
+            "input": 447,
+            "kept_pairs": 0,
+            "output": 10,
+            "stable_prefix_segments": 4
+          },
+          {
+            "dropped_pairs": 0,
+            "estimated_prompt_tokens": 528,
+            "input": 492,
+            "kept_pairs": 1,
+            "output": 14,
+            "stable_prefix_segments": 6
+          },
+          {
+            "dropped_pairs": 0,
+            "estimated_prompt_tokens": 582,
+            "input": 568,
+            "kept_pairs": 2,
+            "output": 19,
+            "stable_prefix_segments": 8
+          },
+          {
+            "dropped_pairs": 0,
+            "estimated_prompt_tokens": 680,
+            "input": 696,
+            "kept_pairs": 3,
+            "output": 19,
+            "stable_prefix_segments": 11
+          },
+          {
+            "dropped_pairs": 0,
+            "estimated_prompt_tokens": 973,
+            "input": 1053,
+            "kept_pairs": 4,
+            "output": 93,
+            "stable_prefix_segments": 14
+          },
+          {
+            "dropped_pairs": 0,
+            "estimated_prompt_tokens": 1108,
+            "input": 1247,
+            "kept_pairs": 5,
+            "output": 25,
+            "stable_prefix_segments": 17
+          },
+          {
+            "dropped_pairs": 2,
+            "estimated_prompt_tokens": 1125,
+            "input": 1246,
+            "kept_pairs": 4,
+            "output": 79,
+            "stable_prefix_segments": 16
+          }
+        ],
+        "provider_cache_realization": "unknown",
+        "total_input": 5749,
+        "total_output": 259
+      },
+      "worker_rc": 0,
+      "write_file_paths": [
+        "sandbox/port_util.py"
+      ]
+    },
+    "bundle_matches_preflight": true,
+    "pack": "layered-context@3"
+  },
+  "family": "deepseek",
+  "finished_at": "2026-09-28 00:40:30",
+  "formal_canary_validity": "VALID",
+  "freeze_id": "formal-canary-20260928",
+  "frozen_bundles": {
+    "A": {
+      "family": "deepseek",
+      "freeze_id": "formal-canary-20260928",
+      "generation": {
+        "backend": {
+          "base_url": "https://api.deepseek.com/v1",
+          "family": "deepseek",
+          "provider": "deepseek"
+        },
+        "declared_but_not_sent": [],
+        "note": "只报告实际进入请求体的参数；seed/top_p 等一律 not_sent，不得读成「已固定」。",
+        "params": {
+          "deterministic": {
+            "note": "gateway.call 的请求体里没有该字段",
+            "status": "not_sent",
+            "value": null
+          },
+          "frequency_penalty": {
+            "note": "gateway.call 的请求体里没有该字段",
+            "status": "not_sent",
+            "value": null
+          },
+          "logprobs": {
+            "note": "gateway.call 的请求体里没有该字段",
+            "status": "not_sent",
+            "value": null
+          },
+          "max_tokens": {
+            "status": "sent",
+            "value": 3000
+          },
+          "model": {
+            "status": "sent",
+            "value": "deepseek-chat"
+          },
+          "n": {
+            "note": "gateway.call 的请求体里没有该字段",
+            "status": "not_sent",
+            "value": null
+          },
+          "presence_penalty": {
+            "note": "gateway.call 的请求体里没有该字段",
+            "status": "not_sent",
+            "value": null
+          },
+          "reasoning_effort": {
+            "note": "gateway.call 的请求体里没有该字段",
+            "status": "not_sent",
+            "value": null
+          },
+          "response_format": {
+            "note": "gateway.call 的请求体里没有该字段",
+            "status": "not_sent",
+            "value": null
+          },
+          "seed": {
+            "note": "gateway.call 的请求体里没有该字段",
+            "status": "not_sent",
+            "value": null
+          },
+          "seed_source": {
+            "note": "gateway.call 的请求体里没有该字段",
+            "status": "not_sent",
+            "value": null
+          },
+          "stop": {
+            "note": "gateway.call 的请求体里没有该字段",
+            "status": "not_sent",
+            "value": null
+          },
+          "temperature": {
+            "status": "sent",
+            "value": 0.2
+          },
+          "top_k": {
+            "note": "gateway.call 的请求体里没有该字段",
+            "status": "not_sent",
+            "value": null
+          },
+          "top_p": {
+            "note": "gateway.call 的请求体里没有该字段",
+            "status": "not_sent",
+            "value": null
+          }
+        },
+        "sent": {
+          "max_tokens": 3000,
+          "model": "deepseek-chat",
+          "temperature": 0.2
+        },
+        "wire_keys": [
+          "model",
+          "messages",
+          "temperature",
+          "max_tokens"
+        ]
+      },
+      "model": "deepseek-chat",
+      "note": "freeze bundle 一经写入事件链即冻结；两臂只允许 pack / renderer 不同。",
+      "pack": {
+        "id": "legacy-full-history",
+        "version": 1
+      },
+      "policy_digest": "397f434dea0b3bd72c37fccb4071626aa59219c041f45ec551f4cbc07106dc45",
+      "policy_path": "context_policy.json",
+      "provider": "deepseek",
+      "renderer": null,
+      "scheme_text_len": 0,
+      "scheme_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seed": "formal-canary-20260928",
+      "seed_meaning": "experiment seed label shared by both arms; NOT a provider sampling seed (gateway.call never sends `seed`)",
+      "steps_budget": 12,
+      "task_id": "T1",
+      "temperature": 0.2,
+      "tool_availability": {
+        "action_kinds": [
+          "list_dir",
+          "read_file",
+          "write_file",
+          "run_command",
+          "submit"
+        ],
+        "command_allow_prefixes": [
+          "python ",
+          "python3 ",
+          "pytest",
+          "echo ",
+          "dir",
+          "type ",
+          "findstr "
+        ],
+        "command_deny_substrings": [
+          "rm ",
+          "del ",
+          "rmdir",
+          "format",
+          ">",
+          ">>",
+          "|",
+          "&",
+          "curl",
+          "wget",
+          "Invoke-",
+          "Remove-",
+          "shutdown",
+          "cd ",
+          "powershell",
+          "cmd ",
+          "start "
+        ]
+      },
+      "tool_contract_digest": "3088a5a2ec78dc4e3b8afcc6143bfbf7f7b89cd2751da86bfbb7f51e9d25a843",
+      "workspace_files_hashed": 4,
+      "workspace_initial_digest": "46cb8a470871e394eae21871554828a0ad551c524e7668059c2d8b366a0443cc"
+    },
+    "B": {
+      "family": "deepseek",
+      "freeze_id": "formal-canary-20260928",
+      "generation": {
+        "backend": {
+          "base_url": "https://api.deepseek.com/v1",
+          "family": "deepseek",
+          "provider": "deepseek"
+        },
+        "declared_but_not_sent": [],
+        "note": "只报告实际进入请求体的参数；seed/top_p 等一律 not_sent，不得读成「已固定」。",
+        "params": {
+          "deterministic": {
+            "note": "gateway.call 的请求体里没有该字段",
+            "status": "not_sent",
+            "value": null
+          },
+          "frequency_penalty": {
+            "note": "gateway.call 的请求体里没有该字段",
+            "status": "not_sent",
+            "value": null
+          },
+          "logprobs": {
+            "note": "gateway.call 的请求体里没有该字段",
+            "status": "not_sent",
+            "value": null
+          },
+          "max_tokens": {
+            "status": "sent",
+            "value": 3000
+          },
+          "model": {
+            "status": "sent",
+            "value": "deepseek-chat"
+          },
+          "n": {
+            "note": "gateway.call 的请求体里没有该字段",
+            "status": "not_sent",
+            "value": null
+          },
+          "presence_penalty": {
+            "note": "gateway.call 的请求体里没有该字段",
+            "status": "not_sent",
+            "value": null
+          },
+          "reasoning_effort": {
+            "note": "gateway.call 的请求体里没有该字段",
+            "status": "not_sent",
+            "value": null
+          },
+          "response_format": {
+            "note": "gateway.call 的请求体里没有该字段",
+            "status": "not_sent",
+            "value": null
+          },
+          "seed": {
+            "note": "gateway.call 的请求体里没有该字段",
+            "status": "not_sent",
+            "value": null
+          },
+          "seed_source": {
+            "note": "gateway.call 的请求体里没有该字段",
+            "status": "not_sent",
+            "value": null
+          },
+          "stop": {
+            "note": "gateway.call 的请求体里没有该字段",
+            "status": "not_sent",
+            "value": null
+          },
+          "temperature": {
+            "status": "sent",
+            "value": 0.2
+          },
+          "top_k": {
+            "note": "gateway.call 的请求体里没有该字段",
+            "status": "not_sent",
+            "value": null
+          },
+          "top_p": {
+            "note": "gateway.call 的请求体里没有该字段",
+            "status": "not_sent",
+            "value": null
+          }
+        },
+        "sent": {
+          "max_tokens": 3000,
+          "model": "deepseek-chat",
+          "temperature": 0.2
+        },
+        "wire_keys": [
+          "model",
+          "messages",
+          "temperature",
+          "max_tokens"
+        ]
+      },
+      "model": "deepseek-chat",
+      "note": "freeze bundle 一经写入事件链即冻结；两臂只允许 pack / renderer 不同。",
+      "pack": {
+        "id": "layered-context",
+        "version": 3
+      },
+      "policy_digest": "397f434dea0b3bd72c37fccb4071626aa59219c041f45ec551f4cbc07106dc45",
+      "policy_path": "context_policy.json",
+      "provider": "deepseek",
+      "renderer": "epoch-segment-v1",
+      "scheme_text_len": 0,
+      "scheme_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seed": "formal-canary-20260928",
+      "seed_meaning": "experiment seed label shared by both arms; NOT a provider sampling seed (gateway.call never sends `seed`)",
+      "steps_budget": 12,
+      "task_id": "T1",
+      "temperature": 0.2,
+      "tool_availability": {
+        "action_kinds": [
+          "list_dir",
+          "read_file",
+          "write_file",
+          "run_command",
+          "submit"
+        ],
+        "command_allow_prefixes": [
+          "python ",
+          "python3 ",
+          "pytest",
+          "echo ",
+          "dir",
+          "type ",
+          "findstr "
+        ],
+        "command_deny_substrings": [
+          "rm ",
+          "del ",
+          "rmdir",
+          "format",
+          ">",
+          ">>",
+          "|",
+          "&",
+          "curl",
+          "wget",
+          "Invoke-",
+          "Remove-",
+          "shutdown",
+          "cd ",
+          "powershell",
+          "cmd ",
+          "start "
+        ]
+      },
+      "tool_contract_digest": "3088a5a2ec78dc4e3b8afcc6143bfbf7f7b89cd2751da86bfbb7f51e9d25a843",
+      "workspace_files_hashed": 4,
+      "workspace_initial_digest": "46cb8a470871e394eae21871554828a0ad551c524e7668059c2d8b366a0443cc"
+    }
+  },
+  "max_tokens": 3000,
+  "model": "deepseek-chat",
+  "policy_digest": "397f434dea0b3bd72c37fccb4071626aa59219c041f45ec551f4cbc07106dc45",
+  "preflight": {
+    "files_hashed": 4,
+    "freeze_id": "formal-canary-20260928",
+    "only_pack_renderer_differ": true,
+    "pair": {
+      "allowed_arm_differences": [
+        "pack",
+        "renderer"
+      ],
+      "freeze": {
+        "missing": [],
+        "note": "动作序列**允许不同**（prompt 变了行为就可能变，那正是实验对象）；禁止的是人为改变任务环境。",
+        "verdict": "PASS",
+        "violations": []
+      },
+      "identity_violations": [],
+      "note": "动作序列允许不同；只冻结任务环境。",
+      "unexpected_field_differences": [],
+      "verdict": "PASS"
+    },
+    "workspace_initial_digest": "46cb8a470871e394eae21871554828a0ad551c524e7668059c2d8b366a0443cc",
+    "workspace_initial_digest_equal": true
+  },
+  "provider": "deepseek",
+  "run_root": "D:\\CoBid-Desk\\demo-runs\\formal-canary-20260928",
+  "run_tag": "formal-canary-20260928",
+  "started_at": "2026-09-28 00:40:12",
+  "steps": 12,
+  "task_file": "demo-runs\\p1c_task.json",
+  "temperature": 0.2
+}

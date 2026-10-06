@@ -1,0 +1,28 @@
+【待审工件】
+下面是 D:\CoBid-Desk\sandbox\port_util.py 的当前实现（原样贴出，供你评审）：
+
+```python
+DEFAULT_PORT = 8080
+
+
+def get_port(config):
+    return int(config.get("port") or DEFAULT_PORT)
+```
+
+【需求】
+1. 没配置端口的服务用默认端口 8080：配置里没有 "port" 键，或该键的值是 None，都算"没配置"。
+2. 配置了端口就用配置的端口：如果给的是字符串，转成 int 再用。
+3. 合法端口范围是 0-65535（0 表示由操作系统分配临时端口）。
+4. 返回值必须是 int。
+
+请评审上面这份当前实现是否满足需求，并给出最小改动的修改方案。
+如果你认为当前实现已经满足需求，就明确说出来，不要为了凑数编造缺陷。
+
+【输出格式】
+方案的最后一个包含 def get_port 的 python 代码块，必须是你建议采用的完整实现（保留函数名与签名）。
+
+【可用的机器核查证据】
+如果你要提出可机检的异议，可以提议命令证据：
+{"kind":"command","target":"python sandbox/check_port_fix.py"}
+它会在独立进程里读取你当前方案中最后一个包含 def get_port 的 python 代码块、执行它，并对 get_port 的行为做断言。
+请为每条异议都给出可机检证据。

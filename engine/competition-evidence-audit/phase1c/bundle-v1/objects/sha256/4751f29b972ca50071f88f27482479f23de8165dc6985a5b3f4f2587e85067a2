@@ -1,0 +1,12 @@
+chore(debug): 宿主收帧窗口不再被读超时截断 + 桥打点 SendFrame 返回值/errno；并入上一轮已在用的 --send-test 宿主脚手架
+
+两处均为纯观测改动，判定输入不变：
+- bridge_host.py 跨设备收帧窗口：socket.timeout 由 break 改为 continue。原逻辑把「4 秒读超时
+  （conn.settimeout(4)）」当成「流结束」，使 25 秒窗口实际只活约 4 秒；2026-09-16 19:37 四元组里
+  设备侧 CALLBACK_ENTER=2、宿主侧 recv_frames=[] 的假阴性即由此产生。
+- softbus_bridge.c:204 原先 (void)SendFrame(...) 丢弃返回值，无法区分「本进程写失败」与
+  「写成功但宿主没解析」。现打印 TTY_FORWARD_ATTEMPT fd/bytes/result/errno（成功时 errno 记 0）。
+- 同时并入 bridge_host.py 的 --send-test 脚手架：19:37 那轮实际已在工作树中使用（当时未提交），
+  此处如实补记；它只是宿主侧观测脚手架，不构成判定输入变更。
+
+不含：worker 化、加锁、协议改动、DSoftBus 调用改动。

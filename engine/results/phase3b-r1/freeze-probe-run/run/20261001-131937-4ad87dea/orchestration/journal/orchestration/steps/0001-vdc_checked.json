@@ -1,0 +1,21 @@
+{
+  "checksum": "dbd13732e6e7c78396ff767e7622cacd4b333e44d8cb7fe9f8217e98c4075ec7",
+  "context_pack": {
+    "id": "legacy-full-history",
+    "version": 1
+  },
+  "created_at": 1790831977.1991165,
+  "extra": {},
+  "parent_step_id": null,
+  "run_id": "orchestration",
+  "schema_version": 1,
+  "seq": 1,
+  "state_after": {
+    "execution_allowed": true,
+    "state": "LOCK_RESOLVED"
+  },
+  "state_before": {},
+  "status": "OK",
+  "step_id": "vdc_checked",
+  "workflow_fingerprint": null
+}

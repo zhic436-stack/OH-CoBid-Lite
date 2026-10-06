@@ -1,0 +1,8 @@
+L4 evidence verification failed; inspect D:\OH-CoBid-Lite\adapters\ohos\evidence\qemu-runs\20260921-222734-l4
+ËùÔÚÎ»ÖÃ D:\OH-CoBid-Lite\adapters\ohos\run_l4_cross_device.ps1:176 ×Ö·û: 28
++ ... DE -ne 0) { throw "L4 evidence verification failed; inspect $runDir"  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (L4 evidence ver...60921-222734-l4:String) [], RuntimeException
+    + FullyQualifiedErrorId : L4 evidence verification failed; inspect D:\OH-CoBid-Lite\adapters\ohos\evidence\qemu-ru 
+   ns\20260921-222734-l4
+ 

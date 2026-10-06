@@ -1,0 +1,17 @@
+{
+  "generated_at": "2026-09-29 01:05:33",
+  "acceptance_json_count": 0,
+  "manifest_count": 42,
+  "log_count": 3400,
+  "candidate_chains": 0,
+  "fully_closed": 0,
+  "partially_closed": 0,
+  "broken": 0,
+  "method": "mechanical pattern extraction; NOT human-verified linkage",
+  "chains": [],
+  "stop_codes_possible": [
+    "MANIFEST_REFERENCES_MISSING_RAW_EVIDENCE",
+    "L4_CHAIN_CONTRADICTION",
+    "EVIDENCE_HASH_MISMATCH"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "generated_at": "2026-09-29 02:08:45",
+  "executed": false,
+  "forbidden_this_phase": [
+    "git add",
+    "commit",
+    "tag"
+  ],
+  "context": {
+    "canonical_evidence_file_count": 41,
+    "untracked": 36,
+    "tracked_exact": 3
+  },
+  "options": [
+    {
+      "id": "A",
+      "desc": "canonical raw evidence 纳入 repo",
+      "repo_bloat": "高（取决于体积）",
+      "reproducibility": "高",
+      "auditability": "高",
+      "portability": "高",
+      "risk": "低-中（改写历史不必要，仅新增 commit）",
+      "required_writes": [
+        "git add/commit（需人工授权）"
+      ]
+    },
+    {
+      "id": "B",
+      "desc": "raw 保持 out-of-tree + immutable manifest + SHA256 + provenance",
+      "repo_bloat": "极低",
+      "reproducibility": "中（依赖外部存储可用）",
+      "auditability": "中-高",
+      "portability": "中",
+      "risk": "低",
+      "required_writes": [
+        "新增一个 manifest/索引文件（需授权）"
+      ]
+    },
+    {
+      "id": "C",
+      "desc": "只纳入最小 competition evidence bundle",
+      "repo_bloat": "低",
+      "reproducibility": "中-高",
+      "auditability": "中-高",
+      "portability": "高",
+      "risk": "低",
+      "required_writes": [
+        "git add/commit（需授权）"
+      ]
+    }
+  ],
+  "recommendation_for_human": "优先 B 或 C；A 仅在需要完整可复现时选。**本阶段不执行。**"
+}

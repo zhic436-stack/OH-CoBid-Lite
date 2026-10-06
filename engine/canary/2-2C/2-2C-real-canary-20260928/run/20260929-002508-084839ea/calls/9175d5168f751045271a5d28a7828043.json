@@ -1,0 +1,24 @@
+{
+  "agent_id": "glm-4-flash",
+  "checksum": "a3ef510c9eab0bf486d66e1b48139b4f0b1e8e9e0161cb97564163c1dc3ddffb",
+  "content": "```json\n{\n  \"verdict\": \"REJECTED\",\n  \"reason\": \"异议中提到的追踪关系完整性和依赖无环的保证无法通过提供的程序执行证据进行验证，因为程序执行证据显示未提供机器可验证的证据。\"\n}\n```",
+  "context_pack": {
+    "id": "legacy-full-history",
+    "version": 1
+  },
+  "created_at": 1790612773.1872354,
+  "family": "zhipu-glm",
+  "key": "9175d5168f751045271a5d28a7828043",
+  "memo_scheme": 1,
+  "model": "glm-4-flash",
+  "renderer_id": null,
+  "request_id": "ck-9175d5168f75",
+  "run_id": "20260929-002508-084839ea",
+  "schema_version": 1,
+  "semantics_fingerprint": null,
+  "step_id": "critics_done",
+  "usage": {
+    "completion_tokens": 56,
+    "prompt_tokens": 841
+  }
+}

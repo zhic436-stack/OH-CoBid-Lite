@@ -1,0 +1,17 @@
+Starting QEMU node 1 (socket listen :12345, serial :12346)
+Starting QEMU node 2 (socket connect 127.0.0.1:12345, serial :12347)
+
+Both QEMU nodes are running. Session: D:\OH-CoBid-Lite\adapters\ohos\evidence\qemu-runs\session.json
+
+Node 1 serial: 127.0.0.1:12346
+Node 2 serial: 127.0.0.1:12347
+
+Configure each node with:
+  node 1: ip addr add 192.168.10.2/24 dev eth0; ip link set eth0 up; echo 2 > /etc/SN
+  node 2: ip addr add 192.168.10.3/24 dev eth0; ip link set eth0 up; echo 3 > /etc/SN
+
+Then start the matching DSoftBus service in both consoles:
+  DSoftBus 3.2: /system/bin/start_services.sh softbus
+  DSoftBus 3.1: softbus_server_main > log.file &
+Expected: each node prints the peer networkId / deviceName / deviceTypeId.
+Use -Stop to terminate only the two PIDs recorded in session.json.

@@ -1,0 +1,42 @@
+{
+  "phase3b_run_id": "PHASE3B-R1-REAL-CANARY-20260930-010530",
+  "parent_preflight_freeze_digest": "95ee9df1c6156137edbfdbbc7b0504ea70f7cd8b7dfe65eb046d6f95e1eeb946",
+  "created_at": "2026-10-01 14:25:57",
+  "canonical_runner_path": "run_real_provider_canary_2_2A.py",
+  "canonical_runner_digest": "5811d080474e2023880003fb03c5b03969711fbcf0d7aa5a53beaaf566f1ac00",
+  "runner_binding_freeze_path": "results/phase3b-r1/phase3b-runner-binding-freeze.json",
+  "runner_binding_freeze_digest": "29aecfbc98c7e9197bea9ef22fe9566115526f322d5ab7b8515d058a55a55dbb",
+  "launcher_digest": "1f6947ddfa65257b70b26e86fd76c39a43b7dae2f26abd2d6444326c368fec11",
+  "collector_digest": "6c2b86490a30d57a180a2658d73bdd1d1decb64389ef726d843c5b88a90c8403",
+  "gateway_call_contract_digest": "328a333dd1a1cc1c62a44c71e2a46f29a7c3b7182e4df1d4e54c201bcc009c83",
+  "final_successful_smoke_digest": "25769ad056fd5bb68079063b624a33d225304731895bf8ab0f1433faa45aa04b",
+  "production_core_digests": {
+    "orchestrator.py": "2049c322711965a993f5101b1eae3aa7d117223fb5daf5dfffb06c0111ad410a",
+    "planner_dispatch.py": "4926c290d0b932a94c1bc2134cba6f68a8069269ed3f980e6ed03c8a4ddb4740",
+    "worker_runtime.py": "8594ed7f8f2f6a06ca6ca789837f329c3bf9ec2e21c768e7c975523da4961589",
+    "review_gate.py": "a76a98da87edb6eee28785ac7a2d45376e351b747418fd1f9cbaba855221737c",
+    "workspace_materialization.py": "7919c9dc493c86458a8ffc5542b055cffc5b3de76187071eaaef1fdfa04030b9",
+    "gateway.py": "07c9065faa039122dd3a7a6fcf374c2b990a05fe3bf2e06421802957c62c105e",
+    "registry.py": "0b1aeaee97a9e7462131b2a305a8cf80be91403b840bd28c176efb624fffd9ab",
+    "vdc_run.py": "1b4bfcee94f43bed5fe67f77bb8d937ff9322c9da4582e5f98f2c439935470ae",
+    "run_real_provider_canary_2_2A.py": "5811d080474e2023880003fb03c5b03969711fbcf0d7aa5a53beaaf566f1ac00"
+  },
+  "objective": "真实异构模型完成一次 VDC→Planner→dispatch→Worker→REVIEW→ReviewGate→terminal 闭环",
+  "acceptance_criteria": "production terminal 由 derive_run_status 得出；证据完整可归因",
+  "real_provider_call_cap": 30,
+  "workspace_isolation_rule": "每次 invocation 前 rmtree(<run_root>/workspace) 并断言其不存在",
+  "stub_transport_identity": "phase3b deterministic stub (urlopen 替换)",
+  "planned_transition": "STUB -> REAL（唯一变量：provider transport）",
+  "canonical_runner_real_calls_semantics": "LOGICAL_CALL_LABEL_ONLY",
+  "pre_r1_instrumentation_corrections": [
+    "PATCH_FORWARD_CANONICAL_FREEZE_ARGUMENT",
+    "BIND_CURRENT_SCHEME_FROM_PLANNER_REQUEST",
+    "WORKER_SUBMIT changed->changed_resources + run_command inserted",
+    "WORKSPACE_ISOLATION_RESET_BEFORE_RUN"
+  ],
+  "limitations": [
+    "OPAQUE_PROVIDER_RETRY",
+    "provider usage 仅取实际报告值"
+  ],
+  "execution_freeze_digest": "5eaae4c329581b4d1ec00a94cd1d37edca0a7bd7bb2d2bedc86864e6bf792c53"
+}

@@ -1,0 +1,160 @@
+{
+  "checksum": "09783cb9259200096b06aebadb9903b85e0f14067c715f71e0cad0d435ebf74e",
+  "event_id": "0009-model_call",
+  "kind": "model_call",
+  "parent": null,
+  "payload": {
+    "canonical_digest": "9a79fc936d8d30fde288295897f35aca38b578a50b3ce3b0205ede714a27826b",
+    "chars": 46,
+    "context_boundary": {
+      "basis": "recorded_message_utf8_bytes",
+      "marker": "__context_boundary__",
+      "message_count": 6,
+      "messages": [
+        {
+          "component_kinds": [
+            "immutable_prefix"
+          ],
+          "components": [
+            {
+              "basis": "recorded_message_utf8_bytes",
+              "byte_end": 1111,
+              "byte_start": 0,
+              "digest": "c99abb7a68fcebd92dc31084169cace563d571c4d180170bddfc4864195bdeaa",
+              "kind": "immutable_prefix",
+              "role": "system"
+            }
+          ],
+          "i": 0,
+          "message_digest": "c99abb7a68fcebd92dc31084169cace563d571c4d180170bddfc4864195bdeaa",
+          "role": "system",
+          "utf8_bytes": 1111
+        },
+        {
+          "component_kinds": [
+            "task_context_pack"
+          ],
+          "components": [
+            {
+              "basis": "recorded_message_utf8_bytes",
+              "byte_end": 1944,
+              "byte_start": 0,
+              "digest": "a4537720013a59ec95189323fef0638939eb4ae0d4d3671351a0179e0baa758e",
+              "kind": "task_context_pack",
+              "role": "user"
+            }
+          ],
+          "i": 1,
+          "message_digest": "a4537720013a59ec95189323fef0638939eb4ae0d4d3671351a0179e0baa758e",
+          "role": "user",
+          "utf8_bytes": 1944
+        },
+        {
+          "component_kinds": [
+            "observation_tail"
+          ],
+          "components": [
+            {
+              "basis": "recorded_message_utf8_bytes",
+              "byte_end": 35,
+              "byte_start": 0,
+              "digest": "18a706a49343692f3f532187d493d34cdddee2f6173e6e06037f85554e6b63d7",
+              "kind": "observation_tail",
+              "role": "assistant"
+            }
+          ],
+          "i": 2,
+          "message_digest": "18a706a49343692f3f532187d493d34cdddee2f6173e6e06037f85554e6b63d7",
+          "role": "assistant",
+          "utf8_bytes": 35
+        },
+        {
+          "component_kinds": [
+            "observation_tail"
+          ],
+          "components": [
+            {
+              "basis": "recorded_message_utf8_bytes",
+              "byte_end": 73,
+              "byte_start": 0,
+              "digest": "97a01d9cc8d4e93a338ca82ed59c9d615d0f65b9b9c16fbc39da1e2b909aa9ae",
+              "kind": "observation_tail",
+              "role": "user"
+            }
+          ],
+          "i": 3,
+          "message_digest": "97a01d9cc8d4e93a338ca82ed59c9d615d0f65b9b9c16fbc39da1e2b909aa9ae",
+          "role": "user",
+          "utf8_bytes": 73
+        },
+        {
+          "component_kinds": [
+            "observation_tail"
+          ],
+          "components": [
+            {
+              "basis": "recorded_message_utf8_bytes",
+              "byte_end": 39,
+              "byte_start": 0,
+              "digest": "14675660885fadb3589318ef61d8b278fa663e3d74163b4bf2d4565c0b8373d4",
+              "kind": "observation_tail",
+              "role": "assistant"
+            }
+          ],
+          "i": 4,
+          "message_digest": "14675660885fadb3589318ef61d8b278fa663e3d74163b4bf2d4565c0b8373d4",
+          "role": "assistant",
+          "utf8_bytes": 39
+        },
+        {
+          "component_kinds": [
+            "observation_tail"
+          ],
+          "components": [
+            {
+              "basis": "recorded_message_utf8_bytes",
+              "byte_end": 68,
+              "byte_start": 0,
+              "digest": "6eb821fc701996abe4d3387395f6fc2f312e19728f47246a44dc1d62b3c762cb",
+              "kind": "observation_tail",
+              "role": "user"
+            }
+          ],
+          "i": 5,
+          "message_digest": "6eb821fc701996abe4d3387395f6fc2f312e19728f47246a44dc1d62b3c762cb",
+          "role": "user",
+          "utf8_bytes": 68
+        }
+      ],
+      "note": "装配时产生；只读元数据；只证我们对自己生成的 message 边界没有丢字节，不证 provider 的 serialization/tokenization。",
+      "schema": 1,
+      "total_utf8_bytes": 3270
+    },
+    "dropped_pairs": 0,
+    "estimated_prompt_tokens": 943,
+    "immutable_prefix_hash": "c99abb7a68fcebd92dc31084169cace563d571c4d180170bddfc4864195bdeaa",
+    "kept_pairs": 2,
+    "memo_scheme": 1,
+    "pack": "legacy-full-history@1",
+    "prompt_prefix_hashes": [
+      "c99abb7a68fcebd92dc31084169cace563d571c4d180170bddfc4864195bdeaa",
+      "a4537720013a59ec95189323fef0638939eb4ae0d4d3671351a0179e0baa758e",
+      "18a706a49343692f3f532187d493d34cdddee2f6173e6e06037f85554e6b63d7",
+      "97a01d9cc8d4e93a338ca82ed59c9d615d0f65b9b9c16fbc39da1e2b909aa9ae",
+      "14675660885fadb3589318ef61d8b278fa663e3d74163b4bf2d4565c0b8373d4",
+      "6eb821fc701996abe4d3387395f6fc2f312e19728f47246a44dc1d62b3c762cb"
+    ],
+    "renderer_id": null,
+    "semantics_fingerprint": null,
+    "step": 3,
+    "usage": {
+      "completion_tokens": 15,
+      "prompt_tokens": 789
+    }
+  },
+  "prev": "0008-pair_pushed",
+  "schema_version": 2,
+  "seq": 9,
+  "stream_id": "T1",
+  "ts": 1790612844.281592
+}

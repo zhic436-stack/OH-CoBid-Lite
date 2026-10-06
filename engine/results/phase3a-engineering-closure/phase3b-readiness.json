@@ -1,0 +1,33 @@
+{
+  "phase3a": "CLOSED",
+  "success_label": "REAL_E2E_PREREQUISITES_CLOSED",
+  "REAL_E2E_CANARY_READY": true,
+  "regression": "504 passed / 0 failed / 0 skipped",
+  "real_provider_calls": 0,
+  "happy": {
+    "states": "T-A/T-B/T-C = DONE",
+    "review_evidence": "Gate 调用时三者均 REVIEW",
+    "reviewer_path_invocations": 3,
+    "provider_transport": "deterministic_fake",
+    "canonical_run_status": "SUCCESS"
+  },
+  "blocked": {
+    "T-A": "READY->CLAIMED->RUNNING->REVIEW->BLOCKED",
+    "T-B": "claim 0 / worker 0 / gate 0",
+    "T-C": "claim 0 / worker 0 / gate 0",
+    "canonical_run_status": "BLOCKED",
+    "scheduler_bug": "NOT_FOUND (CASE_A)"
+  },
+  "empty_output": {
+    "gate_invocations": 0
+  },
+  "d4": {
+    "real_dispatch_persistence": "PASS",
+    "raw_sink_isolation": "PASS"
+  },
+  "wording_lock": {
+    "reviewer_path_invocations": "≠ real provider calls",
+    "control_path_fact": "CHECKER_FAIL 时 gate invocation > 0 且 Reviewer 模型调用 = 0 （程序预验收足以裁决时不花模型调用）",
+    "must_not_claim": "系统整体 token 下降已被测量证明；真实 Reviewer provider call 已发生"
+  }
+}

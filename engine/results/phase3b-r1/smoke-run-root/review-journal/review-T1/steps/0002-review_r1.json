@@ -1,0 +1,20 @@
+{
+  "checksum": "e6a6c4cc50e94b41a1042cecb2a82d99ec61544c634c524aee91985ac655c001",
+  "context_pack": {
+    "id": "legacy-full-history",
+    "version": 1
+  },
+  "created_at": 1790835957.8796504,
+  "extra": {},
+  "parent_step_id": null,
+  "run_id": "review-T1",
+  "schema_version": 1,
+  "seq": 2,
+  "state_after": {
+    "objections": []
+  },
+  "state_before": {},
+  "status": "OK",
+  "step_id": "review_r1",
+  "workflow_fingerprint": null
+}

@@ -1,0 +1,223 @@
+{
+  "generated_at": "2026-09-29 02:08:45",
+  "methodology_fix": "废止 1A 的 'inventory 前 400 抽样'；本阶段对象 = 24 canonical claims 实际引用的 evidence set（去重）",
+  "caveat": "1A 记录每条 claim 最多 10 条证据路径 ⇒ 该 set 是**已引用**子集，可能小于全部支持证据",
+  "canonical_evidence_file_count": 41,
+  "binding_counts": {
+    "UNTRACKED": 36,
+    "TRACKED_IN_HISTORY": 1,
+    "TRACKED_AT_HEAD_EXACT": 3,
+    "OUTSIDE_REPO_OR_MISSING": 1
+  },
+  "ARTIFACT_BYTE_BOUND": 3,
+  "EXECUTION_PROVENANCE_BOUND": 0,
+  "EXECUTION_PROVENANCE_UNBOUND": 41,
+  "two_layer_note": "允许 ARTIFACT_BYTE_BOUND=true 而 EXECUTION_PROVENANCE_BOUND=false",
+  "rows": [
+    {
+      "path": ".codex-build/audit6.tmp.md",
+      "binding": "UNTRACKED",
+      "on_disk": true
+    },
+    {
+      "path": ".codex-build/audit7.tmp.md",
+      "binding": "UNTRACKED",
+      "on_disk": true
+    },
+    {
+      "path": ".codex-build/commit-l4.txt",
+      "binding": "UNTRACKED",
+      "on_disk": true
+    },
+    {
+      "path": ".codex-build/commit-msg-bin.txt",
+      "binding": "UNTRACKED",
+      "on_disk": true
+    },
+    {
+      "path": ".codex-build/commit-msg-fix.txt",
+      "binding": "UNTRACKED",
+      "on_disk": true
+    },
+    {
+      "path": ".codex-build/commit-msg-freeze.txt",
+      "binding": "UNTRACKED",
+      "on_disk": true
+    },
+    {
+      "path": ".codex-build/commit-msg-obs.txt",
+      "binding": "UNTRACKED",
+      "on_disk": true
+    },
+    {
+      "path": ".codex-build/commit-msg-obs2.txt",
+      "binding": "UNTRACKED",
+      "on_disk": true
+    },
+    {
+      "path": ".codex-build/commit-msg.txt",
+      "binding": "UNTRACKED",
+      "on_disk": true
+    },
+    {
+      "path": ".codex-build/l4-mock-2.err.log",
+      "binding": "UNTRACKED",
+      "on_disk": true
+    },
+    {
+      "path": ".codex-build/l4-mock-2.out.log",
+      "binding": "UNTRACKED",
+      "on_disk": true
+    },
+    {
+      "path": ".codex-build/l4-mock-20260921-174256.err.log",
+      "binding": "UNTRACKED",
+      "on_disk": true
+    },
+    {
+      "path": ".codex-build/l4-mock-20260921-174256.log",
+      "binding": "UNTRACKED",
+      "on_disk": true
+    },
+    {
+      "path": ".codex-build/l4-mock-20260921-201138.err.log",
+      "binding": "UNTRACKED",
+      "on_disk": true
+    },
+    {
+      "path": ".codex-build/l4-mock-20260921-201138.log",
+      "binding": "UNTRACKED",
+      "on_disk": true
+    },
+    {
+      "path": ".codex-build/l4-mock-20260921-201740.err.log",
+      "binding": "UNTRACKED",
+      "on_disk": true
+    },
+    {
+      "path": ".codex-build/l4-mock-20260921-202819.err.log",
+      "binding": "UNTRACKED",
+      "on_disk": true
+    },
+    {
+      "path": ".codex-build/l4-mock-20260921-203627.err.log",
+      "binding": "UNTRACKED",
+      "on_disk": true
+    },
+    {
+      "path": ".codex-build/l4-mock-20260921-203627.log",
+      "binding": "UNTRACKED",
+      "on_disk": true
+    },
+    {
+      "path": ".codex-build/l4-mock-20260921-222734.err.log",
+      "binding": "UNTRACKED",
+      "on_disk": true
+    },
+    {
+      "path": ".codex-build/l4-qemu-prepare-3.out.log",
+      "binding": "UNTRACKED",
+      "on_disk": true
+    },
+    {
+      "path": ".codex-build/release-v0.1.0.txt",
+      "binding": "UNTRACKED",
+      "on_disk": true
+    },
+    {
+      "path": ".codex-build/run-authfix.log",
+      "binding": "UNTRACKED",
+      "on_disk": true
+    },
+    {
+      "path": ".codex-build/run-final.log",
+      "binding": "UNTRACKED",
+      "on_disk": true
+    },
+    {
+      "path": ".codex-build/run-final2.log",
+      "binding": "UNTRACKED",
+      "on_disk": true
+    },
+    {
+      "path": ".codex-build/worklog-100.md",
+      "binding": "UNTRACKED",
+      "on_disk": true
+    },
+    {
+      "path": ".codex-build/worklog-101.md",
+      "binding": "UNTRACKED",
+      "on_disk": true
+    },
+    {
+      "path": ".codex-build/worklog-97.md",
+      "binding": "UNTRACKED",
+      "on_disk": true
+    },
+    {
+      "path": ".codex-build/worklog-98.md",
+      "binding": "UNTRACKED",
+      "on_disk": true
+    },
+    {
+      "path": ".codex-build/worklog-99.md",
+      "binding": "UNTRACKED",
+      "on_disk": true
+    },
+    {
+      "path": ".codex-build/worklog-append-79.md",
+      "binding": "UNTRACKED",
+      "on_disk": true
+    },
+    {
+      "path": ".codex-build/worklog-append-83.md",
+      "binding": "UNTRACKED",
+      "on_disk": true
+    },
+    {
+      "path": ".codex-build/worklog-append-88.md",
+      "binding": "UNTRACKED",
+      "on_disk": true
+    },
+    {
+      "path": ".codex-build/worklog-append-89.md",
+      "binding": "UNTRACKED",
+      "on_disk": true
+    },
+    {
+      "path": ".codex-build/worklog-append-90.md",
+      "binding": "UNTRACKED",
+      "on_disk": true
+    },
+    {
+      "path": ".codex-build/worklog-append-teams1.md",
+      "binding": "UNTRACKED",
+      "on_disk": true
+    },
+    {
+      "path": "AGENTS.md",
+      "binding": "TRACKED_IN_HISTORY",
+      "on_disk": true
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "binding": "TRACKED_AT_HEAD_EXACT",
+      "on_disk": true
+    },
+    {
+      "path": "CoBid-Desk results/2-2C-final-review-handoff.json（已冻结的机械终审）",
+      "binding": "OUTSIDE_REPO_OR_MISSING",
+      "on_disk": false
+    },
+    {
+      "path": "README.md",
+      "binding": "TRACKED_AT_HEAD_EXACT",
+      "on_disk": true
+    },
+    {
+      "path": "SECURITY.md",
+      "binding": "TRACKED_AT_HEAD_EXACT",
+      "on_disk": true
+    }
+  ]
+}

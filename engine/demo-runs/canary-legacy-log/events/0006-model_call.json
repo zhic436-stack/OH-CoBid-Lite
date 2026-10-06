@@ -1,0 +1,34 @@
+{
+  "checksum": "1befebaba8dec7ecdab0c991aef1e5290c180da36b6e219734f30647e3ad593b",
+  "event_id": "0006-model_call",
+  "kind": "model_call",
+  "parent": null,
+  "payload": {
+    "canonical_digest": "3040e1c3d46fbc5b0f2fd8d7269bf7b568d46b5f1ae445acc4a36109e76a6738",
+    "chars": 41,
+    "dropped_pairs": 0,
+    "estimated_prompt_tokens": 499,
+    "immutable_prefix_hash": "c99abb7a68fcebd92dc31084169cace563d571c4d180170bddfc4864195bdeaa",
+    "kept_pairs": 1,
+    "memo_scheme": 1,
+    "pack": "legacy-full-history@1",
+    "prompt_prefix_hashes": [
+      "c99abb7a68fcebd92dc31084169cace563d571c4d180170bddfc4864195bdeaa",
+      "4f507d2a67ffdecb53050ae463a0895061392566ff8148ad6f7c8f2a69abfdda",
+      "18a706a49343692f3f532187d493d34cdddee2f6173e6e06037f85554e6b63d7",
+      "5d1c4966b308823e1d4cb3cef1f13b01b65c9c8ed8280176ebd618efffffe676"
+    ],
+    "renderer_id": null,
+    "semantics_fingerprint": null,
+    "step": 2,
+    "usage": {
+      "completion_tokens": 14,
+      "prompt_tokens": 453
+    }
+  },
+  "prev": "0005-pair_pushed",
+  "schema_version": 2,
+  "seq": 6,
+  "stream_id": "T1",
+  "ts": 1790525747.5537374
+}

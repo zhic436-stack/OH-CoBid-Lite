@@ -1,0 +1,32 @@
+{
+  "phase": "2-2B",
+  "real_provider_calls": 0,
+  "classification": "RC-C",
+  "classification_name": "CAPABILITY_TAXONOMY_CONTRACT_GAP",
+  "statement": "capability 的**生产者规则**（Decomposer 词表 = 全体模型能力并集，role-blind）与**消费者规则**（dispatch 谓词 = AVAILABLE + worker role + 能力全满足，role-scoped）互相矛盾：词表把 planning 当作合法 required_capability 提供，而没有任何 registry 条目能在 worker role 下满足它。因此 planner 并未违反明文规则，team 也并非\"本应有 planning worker\"——是 contract 自身对 planning 的 role scope 未闭合。",
+  "not_selected": {
+    "RC-A": "现有 contract **并未**清楚表明 T3 不应要求 planning —— 词表恰恰把 planning 明确提供给了 Decomposer，故不成立",
+    "RC-B": "registry 中**从来没有**任何 worker-eligible 且含 planning 的条目 ⇒ 不存在\"本应被选中却被漏掉\"的合法候选 ⇒ 不是编队选择 bug",
+    "RC-D": "controlled objective 与冻结 team 的冲突，根源正是 RC-C 的词表/谓词矛盾；objective 本身没有要求越界能力（它没提 capability）",
+    "RC-E": "validator 的匹配/归一化本身无机械错误：谓词正确实现了 role-scoped 语义"
+  },
+  "evidence_refs": [
+    "results/2-2B-T3-capability-provenance.json",
+    "results/2-2B-planning-semantics.json",
+    "results/2-2B-capability-contract-map.json",
+    "canary/2-2A/2-2A-real-canary-20260928/evidence/real-canary-result.json"
+  ],
+  "counterevidence": [
+    "T3 的 objective 确实是\"制定计划\"，若设计师真要允许 planning worker，则应存在合法 planning worker —— 但历史上从未存在（反向支持 RC-C 而非 RC-B）",
+    "若设计师认为 planning 是 planner-only，则词表本应 role-aware —— 但它不是"
+  ],
+  "confidence": "high",
+  "unresolved_ambiguity": [
+    "作者本意：planning 是 planner-only 的**分解能力**，还是 worker 可拥有的**任务技能**？（无文档可判）",
+    "若后者，需要有人工裁定的编制变更（新增/授权 planning worker）—— 本阶段禁止自行决定"
+  ],
+  "pre_registered_production_files_to_modify": [],
+  "phase_b_allowed": false,
+  "stop_code": "CAPABILITY_TAXONOMY_CONTRACT_GAP",
+  "why_no_real_canary": "§9 RC-C：只做 contract closure，不发真实 canary；§14 ZERO-CALL exit gate 要求 RC-A/RC-E（或窄 RC-B selector bug），RC-C 不满足 ⇒ 真实调用保持 0"
+}

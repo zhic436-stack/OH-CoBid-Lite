@@ -1,0 +1,18 @@
+{
+  "method": "DT_NEEDED 字符串级近似提取（无 readelf / 未执行二进制）⇒ 标注为近似",
+  "rows": [
+    {
+      "path": "D:/OH-CoBid-Lite/adapters/ohos/bin/fixbind.so",
+      "needed_approx": [
+        "libc.so.6"
+      ],
+      "satisfied_in_sysroot": [
+        "libc.so.6"
+      ],
+      "missing": []
+    }
+  ],
+  "missing_sonames": [],
+  "result": "DEPENDENCIES_SATISFIED",
+  "not_installed_anything": true
+}

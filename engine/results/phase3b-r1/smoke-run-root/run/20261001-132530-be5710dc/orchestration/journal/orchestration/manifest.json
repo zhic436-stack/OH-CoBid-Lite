@@ -1,0 +1,33 @@
+{
+  "checksum": "f530c6850982d6cb39ad593b25a5a47e48d6119aa0fb3631f97b1f96194537fe",
+  "context_pack": {
+    "id": "legacy-full-history",
+    "version": 1
+  },
+  "created_at": 1790832330.2017329,
+  "finish_extra": {
+    "exactly_once_claim": false,
+    "outcome": {
+      "causally_blocked": [],
+      "reason": "dispatch 不是 DISPATCH_READY：DISPATCH_INVALID",
+      "root_blockers": [],
+      "status": "INVALID",
+      "waiting_on": []
+    },
+    "owner": "orchestrator",
+    "recovery_principle": "safe_boundary_resume + ambiguous_side_effect_fail_closed"
+  },
+  "finished_at": 1790832330.232378,
+  "latest_seq": 4,
+  "latest_step_id": "run_terminal_committed",
+  "meta": {
+    "kind": "2-1 orchestrator",
+    "owner": "orchestrator"
+  },
+  "run_id": "orchestration",
+  "schema_version": 1,
+  "status": "INVALID",
+  "step_count": 4,
+  "updated_at": 1790832330.2356672,
+  "workflow_fingerprint": null
+}

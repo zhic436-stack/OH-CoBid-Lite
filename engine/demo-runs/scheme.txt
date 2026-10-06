@@ -1,0 +1,55 @@
+当前实现**不满足需求**，存在三处实际缺陷。
+
+1. **端口 `0` 会被错误替换为 `8080`**
+
+当前代码使用：
+
+```python
+config.get("port") or DEFAULT_PORT
+```
+
+整数 `0` 是假值，因此配置 `{"port": 0}` 时返回 `8080`，违反“0 表示由操作系统分配临时端口”。
+
+机检证据：
+
+```json
+{"kind":"command","target":"python sandbox/check_port_fix.py"}
+```
+
+2. **没有校验合法端口范围**
+
+当前实现会接受 `-1`、`65536` 等超出 `0-65535` 范围的值，违反端口范围要求。
+
+机检证据：
+
+```json
+{"kind":"command","target":"python sandbox/check_port_fix.py"}
+```
+
+3. **空字符串会被当成未配置，而不是按已配置值处理**
+
+配置 `{"port": ""}` 时，当前代码返回 `8080`。但该键已经配置，不能因为值是假值就回退默认端口。按需求应尝试转换为整数；空字符串转换失败，应抛出 `ValueError`。
+
+机检证据：
+
+```json
+{"kind":"command","target":"python sandbox/check_port_fix.py"}
+```
+
+缺少 `"port"` 键或值为 `None` 的情况，当前实现是正确的；数字字符串也能正常转换。最小修改是显式判断 `None`，再转换并校验范围。
+
+```python
+DEFAULT_PORT = 8080
+
+
+def get_port(config):
+    port = config.get("port")
+    if port is None:
+        return DEFAULT_PORT
+
+    port = int(port)
+    if not 0 <= port <= 65535:
+        raise ValueError("port must be between 0 and 65535")
+
+    return port
+```

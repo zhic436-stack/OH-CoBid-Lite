@@ -1,0 +1,34 @@
+{
+  "phase": "2-2C",
+  "reused_existing_outcome": "DISPATCH_INVALID（既有终态语义，未发明新终态）",
+  "structured_issue_kind": "PLANNER_CAPABILITY_INFEASIBLE",
+  "planner_output_shape": {
+    "capability_infeasible": {
+      "task_intent": "…",
+      "assignee_role": "worker",
+      "required_capability_concept": "…",
+      "reason": "…"
+    }
+  },
+  "required_fields": [
+    "task_intent",
+    "assignee_role",
+    "required_capability_concept",
+    "reason"
+  ],
+  "properties": {
+    "creates_fake_tasks": false,
+    "enters_workboard": false,
+    "calls_worker": false,
+    "calls_reviewer": false,
+    "auto_switches_model": false,
+    "auto_changes_team": false,
+    "auto_lowers_capability_requirement": false,
+    "deterministic_parser_verifiable": true,
+    "terminal_reason_explicit": true
+  },
+  "two_infeasibilities_distinguishable": {
+    "semantic_contract_infeasible": "ROLE_DOMAIN_CAPABILITY / PLANNER_CAPABILITY_INFEASIBLE",
+    "runtime_roster_infeasible": "NO_ELIGIBLE_AGENT（capability 属 domain 但当前无 AVAILABLE 候选）"
+  }
+}

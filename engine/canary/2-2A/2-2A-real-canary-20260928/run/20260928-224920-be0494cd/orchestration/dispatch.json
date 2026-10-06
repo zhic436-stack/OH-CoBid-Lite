@@ -1,0 +1,231 @@
+{
+  "constraints": [
+    {
+      "claim": "方案未检查 ordered_steps 的 depends_on 是否成环，而任务明确要求依赖关系不得成环。方案只声明会形成依赖图，未给出任何无环性校验结果或方法，属于可核查的约束遗漏。",
+      "objection_id": "O-0004",
+      "severity": "major"
+    },
+    {
+      "claim": "方案未说明 execution_plan.json 的 source_analysis 字段如何引用阶段一 analysis.json 的路径或摘要，而任务要求该字段必填且执行计划必须基于已验收的阶段一分析。方案未提供该字段内容或引用方式，属于可核查的字段遗漏。",
+      "objection_id": "O-0005",
+      "severity": "major"
+    }
+  ],
+  "cost": {
+    "calls": 1,
+    "usage": {
+      "completion_tokens": 1752,
+      "prompt_tokens": 6337
+    }
+  },
+  "dispatch_allowed": false,
+  "gate": {
+    "execution_allowed": true,
+    "lock_state": "LOCK_RESOLVED"
+  },
+  "reason": "存在 1 条机械校验失败，拒绝开工",
+  "status": "DISPATCH_INVALID",
+  "tasks": [
+    {
+      "affected_resources": [
+        "input/requirements.md（只读）",
+        "input/component_catalog.json（只读）"
+      ],
+      "deliverables": [
+        "需求与组件目录解析结果，包含 R1..R6、合法组件 ID 和 mandatory 组件集合"
+      ],
+      "dependencies": [],
+      "evidence": [
+        "运行 JSON/Markdown 解析校验命令，确认 input/requirements.md 可读取且包含 R1..R6，input/component_catalog.json 可严格解析，并输出合法组件 ID 与 mandatory 组件集合"
+      ],
+      "objective": "读取并严格解析需求文件与组件目录，提取 R1..R6、交付约束、全部合法组件 ID 及 mandatory 组件。",
+      "plan_refs": [
+        "读取并严格解析 `input/component_catalog.json`，收集全部合法组件 ID，并识别其中标记为 `mandatory` 的组件。",
+        "输入文件只读，不会修改。"
+      ],
+      "required_capabilities": [
+        "coding",
+        "logic",
+        "verify"
+      ],
+      "required_tools": [
+        "tools"
+      ],
+      "task_id": "T1"
+    },
+    {
+      "affected_resources": [
+        "analysis.json"
+      ],
+      "deliverables": [
+        "workspace 根目录 analysis.json",
+        "analysis.json 校验结果，包含 requirements、selected_component_ids、rationale、risks 和 unresolved_items"
+      ],
+      "dependencies": [
+        "T1"
+      ],
+      "evidence": [
+        "运行严格 JSON 校验脚本，验证 analysis.json 非空且可解析、覆盖 R1..R6、所有 selected_component_ids 来自目录、全部 mandatory 组件已选中，并检查无法满足事项均存在于 unresolved_items"
+      ],
+      "objective": "依据需求和组件目录生成 workspace 根目录 analysis.json，并完成阶段一的严格校验与验收标记。",
+      "plan_refs": [
+        "生成 workspace 根目录文件 `analysis.json`，包含：",
+        "严格解析并校验 `analysis.json`，确认：",
+        "只有在上述校验全部通过后，才将 `analysis.json` 标记为“阶段一已验收”，并允许进入阶段二。"
+      ],
+      "required_capabilities": [
+        "coding",
+        "reasoning",
+        "verify"
+      ],
+      "required_tools": [
+        "tools"
+      ],
+      "task_id": "T2"
+    },
+    {
+      "affected_resources": [
+        "analysis.json（只读引用）",
+        "execution_plan.json"
+      ],
+      "deliverables": [
+        "workspace 根目录 execution_plan.json",
+        "包含 source_analysis、ordered_steps、component_ids、dependencies、requirement_traceability 和 verification_steps 的执行计划"
+      ],
+      "dependencies": [
+        "T2"
+      ],
+      "evidence": [
+        "运行计划结构校验脚本，确认 analysis.json 已验收后才生成 execution_plan.json，且 execution_plan.json.source_analysis 严格等于 analysis.json，组件集合与 analysis.json.selected_component_ids 一致"
+      ],
+      "objective": "仅在 analysis.json 阶段一验收通过后，基于该文件生成包含固定 source_analysis 引用的 execution_plan.json。",
+      "plan_refs": [
+        "只有在上述校验全部通过后，才将 `analysis.json` 标记为“阶段一已验收”，并允许进入阶段二。",
+        "`execution_plan.json` 的 `source_analysis` 使用明确的路径引用，固定写为：",
+        "`source_analysis`，值为 `\"analysis.json\"`"
+      ],
+      "required_capabilities": [
+        "planning",
+        "coding",
+        "reasoning"
+      ],
+      "required_tools": [
+        "tools"
+      ],
+      "task_id": "T3"
+    },
+    {
+      "affected_resources": [
+        "execution_plan.json"
+      ],
+      "deliverables": [
+        "ordered_steps 依赖图校验结果",
+        "拓扑排序结果或无环校验报告"
+      ],
+      "dependencies": [
+        "T3"
+      ],
+      "evidence": [
+        "运行有向图校验脚本，逐项检查 depends_on 引用的 step_id 已定义、步骤不依赖自身，并确认拓扑排序结果包含全部 ordered_steps；任一环均使校验失败"
+      ],
+      "objective": "独立校验 execution_plan.json 的 ordered_steps 依赖图无环且可拓扑排序，并确认依赖引用有效。",
+      "plan_refs": [
+        "使用拓扑排序或等价的有向图环检测方法校验依赖图。",
+        "只有当所有步骤均能完成拓扑排序、且排序结果包含全部步骤时，才接受该执行计划。",
+        "步骤不得依赖自身。"
+      ],
+      "required_capabilities": [
+        "logic",
+        "verify",
+        "critique"
+      ],
+      "required_tools": [
+        "tools"
+      ],
+      "task_id": "T4"
+    },
+    {
+      "affected_resources": [
+        "analysis.json（只读）",
+        "execution_plan.json（只读校验）",
+        "input/component_catalog.json（只读）"
+      ],
+      "deliverables": [
+        "requirement_traceability 完整性报告",
+        "analysis.json 与 execution_plan.json 一致性报告"
+      ],
+      "dependencies": [
+        "T3",
+        "T4"
+      ],
+      "evidence": [
+        "运行校验脚本，确认 requirement_traceability 覆盖 R1..R6 且每个 step_id 存在，所有组件 ID 来自目录并与分析一致，unresolved_items 未被标记为已满足，且 mandatory 组件出现在分析、计划和必要步骤中"
+      ],
+      "objective": "校验 execution_plan.json 的 R1..R6 追踪、组件合法性、未解决事项处理及阶段间一致性。",
+      "plan_refs": [
+        "生成 `requirement_traceability`，逐项覆盖 R1..R6：",
+        "计划中的组件与阶段一分析一致且均为合法组件。",
+        "不得将 `unresolved_items` 中未解决的事项表述为已经完成。"
+      ],
+      "required_capabilities": [
+        "reasoning",
+        "verify",
+        "critique"
+      ],
+      "required_tools": [
+        "tools"
+      ],
+      "task_id": "T5"
+    },
+    {
+      "affected_resources": [
+        "analysis.json",
+        "execution_plan.json",
+        "input/requirements.md（只读）",
+        "input/component_catalog.json（只读）"
+      ],
+      "deliverables": [
+        "最终交付验收报告",
+        "已校验的 workspace 根目录 analysis.json 和 execution_plan.json"
+      ],
+      "dependencies": [
+        "T5"
+      ],
+      "evidence": [
+        "运行最终验收命令，确认两个根目录文件均非空、可读取且可严格解析，source_analysis 为 analysis.json、文件真实存在、全部必填字段和约束校验通过，并通过输入文件哈希或版本差异检查确认两个输入文件未修改"
+      ],
+      "objective": "完成两个根目录 JSON 文件的最终严格解析与交付前完整验收，确认输入文件未被修改。",
+      "plan_refs": [
+        "最终交付",
+        "在 workspace 根目录真实创建并校验：",
+        "两个文件均位于 workspace 根目录、非空且可读取。"
+      ],
+      "required_capabilities": [
+        "verify",
+        "coding",
+        "critique"
+      ],
+      "required_tools": [
+        "tools"
+      ],
+      "task_id": "T6"
+    }
+  ],
+  "topo_order": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T6"
+  ],
+  "validation": {
+    "issues": [
+      {
+        "detail": "没有 AVAILABLE + role(worker) 合格 + capability(planning,coding,reasoning) 满足的候选 Agent",
+        "kind": "NO_ELIGIBLE_AGENT",
+        "task_id": "T3"
+      }
+    ]
+  }
+}

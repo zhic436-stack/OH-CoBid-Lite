@@ -1,0 +1,33 @@
+{
+  "decision": {
+    "board_transition": {
+      "from": "REVIEW",
+      "ok": true,
+      "task_id": "T1",
+      "to": "DONE"
+    },
+    "carried_notes": [],
+    "evidence_results": [
+      {
+        "evidence": "python -c pass",
+        "executed": true,
+        "exit_code": 0,
+        "output": "",
+        "passed": true
+      }
+    ],
+    "objections_total": 0,
+    "ok": true,
+    "pre_accept_ok": true,
+    "rejected": [],
+    "repairs_done": 0,
+    "resolved": [],
+    "reviewer_calls_replayed": 0,
+    "reviewer_calls_this_process": 1,
+    "status": "DONE",
+    "unresolved_blocking": [],
+    "unresolved_nonblocking": []
+  },
+  "ledger": [],
+  "repair_tickets": []
+}

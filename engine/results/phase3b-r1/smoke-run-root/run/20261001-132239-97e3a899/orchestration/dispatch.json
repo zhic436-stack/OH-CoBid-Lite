@@ -1,0 +1,91 @@
+{
+  "constraints": [],
+  "cost": {
+    "calls": 1,
+    "usage": {
+      "completion_tokens": 7,
+      "prompt_tokens": 11
+    }
+  },
+  "dispatch_allowed": false,
+  "gate": {
+    "execution_allowed": true,
+    "lock_state": "LOCK_RESOLVED"
+  },
+  "reason": "存在 12 条机械校验失败，拒绝开工",
+  "status": "DISPATCH_INVALID",
+  "tasks": [
+    {
+      "acceptance": "artifact exists and is non-empty",
+      "assignee_role": "worker",
+      "intent": "produce a minimal artifact",
+      "required_capability_concept": "coding",
+      "task_id": "T-A"
+    }
+  ],
+  "topo_order": [
+    "T-A"
+  ],
+  "validation": {
+    "issues": [
+      {
+        "detail": "objective",
+        "kind": "MISSING_FIELD",
+        "task_id": "T-A"
+      },
+      {
+        "detail": "deliverables",
+        "kind": "MISSING_FIELD",
+        "task_id": "T-A"
+      },
+      {
+        "detail": "dependencies",
+        "kind": "MISSING_FIELD",
+        "task_id": "T-A"
+      },
+      {
+        "detail": "required_capabilities",
+        "kind": "MISSING_FIELD",
+        "task_id": "T-A"
+      },
+      {
+        "detail": "required_tools",
+        "kind": "MISSING_FIELD",
+        "task_id": "T-A"
+      },
+      {
+        "detail": "evidence",
+        "kind": "MISSING_FIELD",
+        "task_id": "T-A"
+      },
+      {
+        "detail": "affected_resources",
+        "kind": "MISSING_FIELD",
+        "task_id": "T-A"
+      },
+      {
+        "detail": "plan_refs",
+        "kind": "MISSING_FIELD",
+        "task_id": "T-A"
+      },
+      {
+        "kind": "EMPTY_OBJECTIVE",
+        "task_id": "T-A"
+      },
+      {
+        "kind": "NO_DELIVERABLE",
+        "task_id": "T-A"
+      },
+      {
+        "detail": "任务必须自带可机检的验收方式",
+        "kind": "NO_EVIDENCE",
+        "task_id": "T-A"
+      },
+      {
+        "detail": "plan_refs 里没有一段是方案原文（>= 12 字）",
+        "kind": "OUT_OF_SCOPE",
+        "task_id": "T-A"
+      }
+    ]
+  }
+}

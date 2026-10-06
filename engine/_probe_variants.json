@@ -1,0 +1,5 @@
+[
+  ["E_stream_mt16000", {"stream": true}, 16000],
+  ["F_stream_mt32000", {"stream": true}, 32000],
+  ["G_stream_mt16000_incl_usage", {"stream": true, "stream_options": {"include_usage": true}}, 16000]
+]

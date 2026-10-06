@@ -1,0 +1,30 @@
+{
+  "status": "DISPATCH_INVALID",
+  "dispatch_allowed": false,
+  "reason": "存在 1 条机械校验失败，拒绝开工",
+  "gate": {
+    "lock_state": "LOCK_RESOLVED",
+    "execution_allowed": true
+  },
+  "tasks": [],
+  "topo_order": [],
+  "candidates": {},
+  "constraints": [],
+  "validation": {
+    "issues": [
+      {
+        "kind": "EMPTY",
+        "detail": "分解结果为空"
+      }
+    ]
+  },
+  "cost": {
+    "calls": 1,
+    "usage": {
+      "prompt_tokens": 5274,
+      "completion_tokens": 682
+    }
+  },
+  "run_dir": "D:\\CoBid-Desk\\real-runs/20260924-004529-6b4dee03",
+  "planner": "gpt-5.5"
+}

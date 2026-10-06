@@ -1,0 +1,98 @@
+{
+  "checksum": "f80f99033ee3c7d73c223e122aa4c5d73a88d5ff9a5e98a0f6c9fbf0a1b07df9",
+  "created_at": 1790181651.9407694,
+  "extra": {
+    "calls": 3,
+    "replayed": 2
+  },
+  "parent_step_id": null,
+  "run_id": "20260924-004050-81c6b5ec",
+  "schema_version": 1,
+  "seq": 5,
+  "state_after": {
+    "execution_allowed": null,
+    "ledger": [
+      {
+        "claim": "port=0 会被 or 当成未设置，违反需求（0 是合法端口）",
+        "evidence_executed": true,
+        "evidence_kind": "rule",
+        "evidence_output": "未发现占位符",
+        "evidence_passed": true,
+        "objection_id": "O-0001",
+        "raised_by": "deepseek-chat",
+        "raised_family": "deepseek",
+        "repair_round": 1,
+        "severity": "major",
+        "status": "RESOLVED"
+      }
+    ],
+    "lock": null,
+    "objection_states": {
+      "RESOLVED": 1
+    },
+    "objections_total": 1,
+    "phase": "bootstrap",
+    "plan_sha256": "59ac49ffac9a1777844178b219551770a423caab25633807e73c4fec720cfdf5",
+    "repair_round": 1,
+    "scheme_chars": 45,
+    "team": {
+      "critic_families": [
+        "deepseek"
+      ],
+      "critics": [
+        "deepseek-chat"
+      ],
+      "heterogeneity_degraded": false,
+      "level": 1,
+      "planner": "gpt-5.5",
+      "verifiers": [
+        "glm-4-flash"
+      ]
+    },
+    "verification_grade": null
+  },
+  "state_before": {
+    "execution_allowed": null,
+    "ledger": [
+      {
+        "claim": "port=0 会被 or 当成未设置，违反需求（0 是合法端口）",
+        "evidence_executed": true,
+        "evidence_kind": "rule",
+        "evidence_output": "未发现占位符",
+        "evidence_passed": true,
+        "objection_id": "O-0001",
+        "raised_by": "deepseek-chat",
+        "raised_family": "deepseek",
+        "repair_round": 0,
+        "severity": "major",
+        "status": "VALIDATED"
+      }
+    ],
+    "lock": null,
+    "objection_states": {
+      "VALIDATED": 1
+    },
+    "objections_total": 1,
+    "phase": "bootstrap",
+    "plan_sha256": "59ac49ffac9a1777844178b219551770a423caab25633807e73c4fec720cfdf5",
+    "scheme_chars": 45,
+    "team": {
+      "critic_families": [
+        "deepseek"
+      ],
+      "critics": [
+        "deepseek-chat"
+      ],
+      "heterogeneity_degraded": false,
+      "level": 1,
+      "planner": "gpt-5.5",
+      "verifiers": [
+        "glm-4-flash"
+      ]
+    },
+    "verification_grade": null
+  },
+  "status": "OK",
+  "step_id": "repair_done",
+  "workflow_fingerprint": "e77ede79995d0815b763fced25cb884c6077593b4937cedd305cf434b78df9ee"
+}

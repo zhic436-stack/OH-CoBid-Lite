@@ -1,0 +1,49 @@
+
+---
+
+## 会话 100（2026-09-16）｜唯一 PENDING 关闭：3 分钟演示视频已产出
+
+### 一、A 收尾：平板第二次刷新（可重复性成立）
+
+8 条平板记录 = **两次独立页面加载**，每次 `/` → `/api/tasks` → `/api/whoami` → `/api/replay`，
+判定 **8/8 全部为 HarmonyOS 终端**。第二次取证落盘 `docs/evidence/harmonyos-access-log-20260916-refresh2.json`
+（第一次的快照保留不改，两者并存以便对照取证时刻）。**平板取证到此结束，不再等刷新。**
+
+### 二、B 完成：视频做出来了，`check_submission.py` 首次全绿
+
+产物：`deliverables/OH-CoBid-Lite-演示视频.mp4`
+**3.70 MB / 189.4 s（3:09）/ 1280×720 / h264 + aac**，9 页讲稿、TTS 旁白。
+
+**制作链（可复现）**：
+1. `.codex-build/video/slides.html`：9 页 1280×720 讲稿（标题 / 演示×2 / 平板 / 四张图 / 总结），
+   图与平板截图以相对路径引用（`assets/`），由本地 `python -m http.server 8010` 提供。
+2. 用 **chrome-devtools MCP 整页截图**（页高 9×720）→ 拿到 base64 → 落盘 → `certutil -decode` → `deck.png`（1600×8100）。
+3. `ffmpeg -vf "crop=1600:900:0:Y*900,scale=1280:720"` 裁成 9 张 1280×720。
+4. 旁白：Windows SAPI（`Microsoft Huihui Desktop`，zh-CN），rate=3 → 总 168.5 s；文本逐段写在
+   `.codex-build/video/nar/*.txt`（UTF-8 无 BOM），由 PowerShell 读文件合成（不把中文塞进命令行）。
+5. 每页一节：`ffmpeg -loop 1 -i slide.png -i seg.wav -af apad=pad_dur=0.4 …` → `concat` 拼成整片。
+
+**必须写明的性质（不让它读成"现场录屏"）**：这是**讲稿式 TTS 视频**。
+画面里的协商输出是 `tools/demo_g3.py` 的**真实输出文本**，平板画面是**真实截图 + 服务端取证数据**，
+但**它不是在屏幕上现跑现录的**。第 4 页那三句边界（平板是交互入口 / 核心实验在 OpenHarmony 兼容环境 /
+不主张鸿蒙设备参与计算）与第 8 页"没有赢的那一项"都保留在画面与旁白里。
+
+**`python tools\check_submission.py` → 17 OK / 0 PENDING，`submission_ready=True`**（本项目第一次全绿）。
+
+### 三、环境踩坑（留给下次，省时间）
+
+1. `browser_open` **拒绝 `file://`**（usage policy 要求 URL hostname）→ 改用本地 http 静态服务。
+2. **不要把 `chrome` 进程全杀**——dsh-browser 的 Playwright 用的也是 chromium，
+   杀完后 `browser_open` 会一直报 `Target page, context or browser has been closed`。
+3. chrome-devtools MCP 的 `pageId` **必须是数字**（传字符串报 "Expected number"）。
+4. Chromium CLI 是 GUI 子系统，PowerShell `&` 调用**不等它结束**（`$LASTEXITCODE` 为空、截图时有时无）；
+   本机 headless 截图反复不稳定 → 最终走 chrome-devtools 整页截图这条路。
+5. `certutil -decode` 可把落盘的 base64 还原成 PNG（比手写解码省事）。
+
+### 四、提交
+
+- `46228a0`：第二次刷新取证入库（8/8 + 两次独立页面加载）。
+- `884bc76`：演示视频入库，关闭唯一 PENDING。
+
+**留给用户的一个决定**：接受这版 TTS 视频，还是按 `deliverables/视频脚本.md` 用自己的声音重录演示段
+（9 页讲稿已可导出 PNG，录制时叠放即可；重录只需替换 mp4，校验与入库我来做）。

@@ -1,0 +1,25 @@
+{
+  "affected_resources": [
+    "input/requirements.md",
+    "input/component_catalog.json",
+    "workspace 根目录结构"
+  ],
+  "deliverables": [
+    "需求约束清单",
+    "组件目录约束清单",
+    "workspace 根目录状态记录"
+  ],
+  "dependencies": [],
+  "evidence": [
+    "执行 `test -f input/requirements.md && test -f input/component_catalog.json && find . -maxdepth 1 -type f -printf '%f\\n' | sort`，并输出解析得到的 R1..R6、mandatory 标记和组件 ID 清单。"
+  ],
+  "objective": "读取需求文件、组件目录和 workspace 结构，提取 R1..R6、mandatory 标记及允许的组件 ID，并确认 input 文件只读范围。",
+  "plan_refs": [
+    "先读取需求与组件目录，核对 R1..R6、强制组件及目录允许的组件 ID"
+  ],
+  "required_capabilities": [],
+  "required_tools": [
+    "tools"
+  ],
+  "task_id": "T1"
+}

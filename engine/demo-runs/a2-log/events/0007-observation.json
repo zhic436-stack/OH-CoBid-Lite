@@ -1,0 +1,20 @@
+{
+  "checksum": "7cb3cc176a04de2f2d087341a691da60f6707592c10d419f502581e553af2a28",
+  "event_id": "0007-observation",
+  "kind": "observation",
+  "parent": "0005-model_call",
+  "payload": {
+    "action": "read_file",
+    "result": {
+      "content": "\"\"\"sandbox/test_port_util.py —— Worker 任务的验收测试（证据命令）。\n\n被测对象：sandbox/port_util.py 的 get_port(config)。\n需求：没有 port 键、或值为 None，用默认 8080；否则返回该端口值（字符串转 int）；\n      0 是合法端口（表示由操作系统分配临时端口），必须原样返回。\n\"\"\"\n\nimport os\nimport sys\n\nsys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))\n\nfrom port_util import get_port          # noqa: E402\n\n\ndef test_missing_key_uses_default():\n    assert get_port({}) == 8080\n\n\ndef test_none_uses_default():\n    assert get_port({\"port\": None}) == 8080\n\n\ndef test_zero_is_a_legal_port():\n    assert get_port({\"port\": 0}) == 0\n\n\ndef test_string_is_converted():\n    assert get_port({\"port\": \"3000\"}) == 3000\n\n\ndef test_normal_value_passes_through():\n    assert get_port({\"port\": 3000}) == 3000\n",
+      "kind": "read_file",
+      "ok": true,
+      "path": "sandbox/test_port_util.py"
+    }
+  },
+  "prev": "0006-read_file",
+  "schema_version": 1,
+  "seq": 7,
+  "stream_id": "T1",
+  "ts": 1790266062.8583198
+}

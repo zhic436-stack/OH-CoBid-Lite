@@ -1,0 +1,177 @@
+{
+  "probe": "2-1-autonomous-execution-orchestrator",
+  "real_provider_calls": 0,
+  "exactly_once_claim": false,
+  "recovery_principle": "safe_boundary_resume + ambiguous_side_effect_fail_closed",
+  "one_command": {
+    "cmd": "python run_orchestration_fake.py",
+    "rc": 0,
+    "result": {
+      "artifacts": {
+        "sandbox/a.txt": "A-CONTENT\n",
+        "sandbox/b.txt": "B-CONTENT\n",
+        "sandbox/verify.log": "C-VERIFY-LOG\n"
+      },
+      "board_states": {
+        "T-A": "DONE",
+        "T-B": "DONE",
+        "T-C": "DONE"
+      },
+      "exactly_once_claim": false,
+      "journal_final_status": "SUCCESS",
+      "journal_steps": [
+        "vdc_checked",
+        "dispatch_intent",
+        "dispatch_committed",
+        "admission_intent",
+        "admission_committed",
+        "worker_intent-T-A",
+        "worker_returned-T-A",
+        "review_intent-T-A",
+        "review_returned-T-A",
+        "worker_intent-T-B",
+        "worker_returned-T-B",
+        "review_intent-T-B",
+        "review_returned-T-B",
+        "worker_intent-T-C",
+        "worker_returned-T-C",
+        "review_intent-T-C",
+        "review_returned-T-C",
+        "run_terminal_committed"
+      ],
+      "max_active_workers": 1,
+      "outcome": "SUCCESS",
+      "outcome_detail": {
+        "causally_blocked": [],
+        "reason": "所有 task DONE",
+        "root_blockers": [],
+        "status": "SUCCESS",
+        "waiting_on": []
+      },
+      "provider_calls": {
+        "reviewer": 3,
+        "worker": 10
+      },
+      "real_provider_calls": 0,
+      "recovery_principle": "safe_boundary_resume + ambiguous_side_effect_fail_closed",
+      "run_dir": "C:\\Users\\21828\\AppData\\Local\\Temp\\orch-fake-pjx5lzed\\run",
+      "task_transition_sequence": {
+        "T-A": [
+          [
+            "CLAIM",
+            "READY"
+          ],
+          [
+            "TRANSITION",
+            "RUNNING"
+          ],
+          [
+            "TRANSITION",
+            "REVIEW"
+          ],
+          [
+            "TRANSITION",
+            "DONE"
+          ]
+        ],
+        "T-B": [
+          [
+            "CLAIM",
+            "READY"
+          ],
+          [
+            "TRANSITION",
+            "RUNNING"
+          ],
+          [
+            "TRANSITION",
+            "REVIEW"
+          ],
+          [
+            "TRANSITION",
+            "DONE"
+          ]
+        ],
+        "T-C": [
+          [
+            "CLAIM",
+            "READY"
+          ],
+          [
+            "TRANSITION",
+            "RUNNING"
+          ],
+          [
+            "TRANSITION",
+            "REVIEW"
+          ],
+          [
+            "TRANSITION",
+            "DONE"
+          ]
+        ]
+      }
+    },
+    "ok": true
+  },
+  "targeted": {
+    "rc": 0,
+    "summary": "17 passed in 9.73s"
+  },
+  "full_regression": {
+    "rc": 0,
+    "summary": "385 passed in 60.10s (0:01:00)"
+  },
+  "frozen_core_unchanged": {
+    "wf_legacy_at_1_5": "e26934b8e2cfc0b90e9facdf01c90c49dd508202436c5d3ef2752c590436bfe4",
+    "wf_legacy_now": "e26934b8e2cfc0b90e9facdf01c90c49dd508202436c5d3ef2752c590436bfe4",
+    "wf_v3_at_1_5": "8a12691721f309c859ea0a49df55c2e07c4ac23227dd6874b87b8f66c3a6a591",
+    "wf_v3_now": "8a12691721f309c859ea0a49df55c2e07c4ac23227dd6874b87b8f66c3a6a591",
+    "verdict": "PASS"
+  },
+  "new_files_only": [
+    "orchestrator.py",
+    "run_orchestration_fake.py",
+    "test_orchestration.py",
+    "verify_orchestration.py",
+    "2-1-orchestration-contract.md",
+    "2-1-orchestration-gap-map.md"
+  ],
+  "modified_existing_files": [],
+  "registered_observations": {
+    "NO_KEYS_zero_resource_task_cannot_run_under_db_worker_path": {
+      "detail": "worker_runtime --db 路径下 locks.acquire(model, []) 返回 NO_KEYS，被当作'资源拿不到'⇒ release + rc=4。⇒ **零声明资源的任务无法通过 --db worker 路径执行**。",
+      "fixed_this_round": false,
+      "why": "属 worker_runtime/resource_locks 既有语义，不在 2-1 加法范围内。"
+    },
+    "RUNSTORE_OPEN_DOES_NOT_RESTORE_SEQ": {
+      "detail": "RunStore.open() 不恢复 _seq（manifest latest_seq=2，open 后 _seq=0）。后果一：step_id 不同 ⇒ seq 重复 + manifest step_count/latest_seq 回退；后果二：step_id 相同 ⇒ 文件名撞 ⇒ 真覆盖，审计轨迹丢失。",
+      "fixed_this_round": false,
+      "workaround": "orchestrator._aligned()（只在本模块内对齐 seq，未改 RunStore）",
+      "existing_evidence_impact": "扫描 demo-runs 下 6 个 run：0 个受影响，已验收证据未被污染"
+    },
+    "G4_worker_failure_lease": {
+      "detail": "Worker 契约失败 ⇒ board 走 BLOCKED，**task claim lease 仍留在 owner 上**（未显式释放，靠租约过期接管）。分类：task-lease 侧属 LEASE_LIVENESS_DEBT；资源锁侧由编排器用**既有 release API** 做最小清理。",
+      "classification": "LEASE_LIVENESS_DEBT（task lease）",
+      "fixed_this_round": "只做最小 additive cleanup（不改 ResourceLocks/Workboard 协议）"
+    }
+  },
+  "answers": {
+    "1_unique_entry": "orchestrator.Orchestrator.run()（CLI: python orchestrator.py run --run-dir … --workspace …；one-command demo: python run_orchestration_fake.py）",
+    "2_one_command_to_success": "yes（rc=0，outcome=SUCCESS，全程无人工逐阶段调用）",
+    "3_abc_transition_sequence": "见 one_command.result.task_transition_sequence",
+    "4_DEPS_NOT_DONE_is_skip": "yes（probe 与 claim 同谓词；等价性有测试；非 error/非 BLOCKED）",
+    "5_single_DONE_authority": "ReviewGate（worker_runtime 只到 REVIEW；orchestrator 从不写 DONE）",
+    "6_single_lock_authority": "yes（WorkerRuntime 在 claim 成功后 acquire；编排器不提前取锁，返修 reacquire 仍归 ReviewGate）",
+    "7_payload_to_task_no_drift": "board payload → 单一 serializer → 原子写(fsync+replace) → SHA-256 对实际字节；不一致即 TASK_MATERIALIZATION_DRIFT fail closed",
+    "8_crash_after_A_done": "A 不重复执行（CTRL-7：A 的 worker 调用数恒为 1）",
+    "9_orphan_RUNNING": "不自动 replay ⇒ RECOVERY_REQUIRED（CTRL-9）",
+    "10_recovery_semantics": "safe-boundary resume + ambiguous side-effect fail closed（**不是** exactly-once，**不是** at-least-once 的承诺）",
+    "11_G4_classification": "task-lease 侧 LEASE_LIVENESS_DEBT；资源锁侧用既有 release API 最小清理",
+    "12_terminal_derivation": "derive_run_status() 纯函数：DISPUTED/INVALID/RECOVERY_REQUIRED/SUCCESS/RUNNING/WAITING/BLOCKED（root blocker + causally blocked）",
+    "13_frozen_core_modified": "no（wf 指纹与 1-5 完全一致，见 frozen_core_unchanged）",
+    "14_tests": "见 targeted / full_regression",
+    "15_real_provider_calls": 0,
+    "16_OH_CoBid_Lite_readonly": "yes（全程未写入）"
+  }
+}

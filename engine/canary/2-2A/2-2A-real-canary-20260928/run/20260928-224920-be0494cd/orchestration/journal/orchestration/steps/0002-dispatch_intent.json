@@ -1,0 +1,20 @@
+{
+  "checksum": "8d87c2dfc1d1ace59a62057984ca615cba40b0be14a6a566de44b988d9a654c8",
+  "context_pack": {
+    "id": "legacy-full-history",
+    "version": 1
+  },
+  "created_at": 1790607174.558817,
+  "extra": {},
+  "parent_step_id": null,
+  "run_id": "orchestration",
+  "schema_version": 1,
+  "seq": 2,
+  "state_after": {
+    "planner_id": "gpt-5.5"
+  },
+  "state_before": {},
+  "status": "OK",
+  "step_id": "dispatch_intent",
+  "workflow_fingerprint": null
+}

@@ -1,0 +1,34 @@
+{
+  "generated_at": "2026-09-29 21:54:55",
+  "read_only": true,
+  "windows": {
+    "path_lookup": {
+      "qemu-system-aarch64": "ABSENT",
+      "qemu-system-x86_64": "ABSENT",
+      "qemu-img": "ABSENT"
+    },
+    "scanned_locations": {
+      "C:\\Program Files\\qemu": [
+        "C:\\Program Files\\qemu\\qemu-img.exe",
+        "C:\\Program Files\\qemu\\qemu-system-aarch64.exe",
+        "C:\\Program Files\\qemu\\qemu-system-x86_64.exe"
+      ],
+      "C:\\Program Files (x86)\\qemu": "NOT_FOUND",
+      "C:\\Users\\21828\\scoop\\apps": "NOT_FOUND",
+      "C:\\ProgramData\\chocolatey\\bin": "NOT_FOUND",
+      "C:\\Users\\21828\\AppData\\Local\\Microsoft\\WinGet\\Packages": "NOT_FOUND",
+      "D:\\qemu": "NOT_FOUND",
+      "E:\\qemu": "NOT_FOUND",
+      "D:\\tools": "NOT_FOUND",
+      "E:\\tools": "NOT_FOUND"
+    },
+    "found": [
+      "C:\\Program Files\\qemu\\qemu-img.exe",
+      "C:\\Program Files\\qemu\\qemu-system-aarch64.exe",
+      "C:\\Program Files\\qemu\\qemu-system-x86_64.exe"
+    ]
+  },
+  "wsl": null,
+  "docker": null,
+  "verdict": null
+}

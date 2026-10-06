@@ -1,0 +1,13 @@
+{
+  "offline": {
+    "rc": 0,
+    "boundary_present": true,
+    "provider_calls": 0,
+    "env": "no proxy, no API keys, NO_NETWORK=1",
+    "result": "PASS"
+  },
+  "clean_start_cwd": "D:\\CoBid-Desk\\competition-delivery\\package-rc1",
+  "external_paths_declared_optional": [],
+  "self_contained_for_modes_ABC": true,
+  "note": "run_demo.py 仅把 D:\\CoBid-Desk 作为**可选** sys.path 探测（用于 try_real_core）；Mode A/B/C 均不依赖它。"
+}

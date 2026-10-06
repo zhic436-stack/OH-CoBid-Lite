@@ -1,0 +1,18 @@
+{
+  "phase3b_run_id": "PHASE3B-R1-REAL-CANARY-20260930-010530",
+  "execution_freeze_digest": "5eaae4c329581b4d1ec00a94cd1d37edca0a7bd7bb2d2bedc86864e6bf792c53",
+  "r1_exact_run": "20261001-142558-adba50b3",
+  "r1_run_path": "results\\phase3b-r1\\smoke-run-root\\run\\20261001-142558-adba50b3",
+  "generated_at": "2026-10-01 14:35:47",
+  "postrun_readonly": true,
+  "objective_coverage_audit": "PENDING",
+  "basis": {
+    "task_final_states": {
+      "T1": "BLOCKED",
+      "T2": "READY",
+      "T3": "READY",
+      "T4": "READY"
+    },
+    "terminal_step": "0009-run_terminal_committed.json"
+  }
+}

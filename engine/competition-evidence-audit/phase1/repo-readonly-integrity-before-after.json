@@ -1,0 +1,178 @@
+{
+  "before": {
+    "tag": "before",
+    "repo": "D:\\OH-CoBid-Lite",
+    "head": "121f9506fb31b418028dee655e293e118d56c171",
+    "branch": "codex/l4-submission-hardening",
+    "detached_head": false,
+    "status_porcelain_lines": [
+      "M adapters/ohos/evidence/qemu-runs/session.json",
+      "?? adapters/ohos/evidence/qemu-runs/20260921-120258-bridge/",
+      "?? adapters/ohos/evidence/qemu-runs/20260921-120700-bridge/",
+      "?? adapters/ohos/evidence/qemu-runs/20260921-121032-bridge/",
+      "?? adapters/ohos/evidence/qemu-runs/20260921-121036/",
+      "?? adapters/ohos/evidence/qemu-runs/20260921-173154-l4/",
+      "?? adapters/ohos/evidence/qemu-runs/20260921-174257-l4/",
+      "?? adapters/ohos/evidence/qemu-runs/20260921-174257/",
+      "?? adapters/ohos/evidence/qemu-runs/20260921-201139-l4/",
+      "?? adapters/ohos/evidence/qemu-runs/20260921-201140/",
+      "?? adapters/ohos/evidence/qemu-runs/20260921-201740-l4/",
+      "?? adapters/ohos/evidence/qemu-runs/20260921-201741/",
+      "?? adapters/ohos/evidence/qemu-runs/20260921-202819-l4/",
+      "?? adapters/ohos/evidence/qemu-runs/20260921-202820/",
+      "?? adapters/ohos/evidence/qemu-runs/20260921-203342-l4/",
+      "?? adapters/ohos/evidence/qemu-runs/20260921-203628-l4/",
+      "?? adapters/ohos/evidence/qemu-runs/20260921-203628/",
+      "?? adapters/ohos/evidence/qemu-runs/20260921-222734-l4/",
+      "?? adapters/ohos/evidence/qemu-runs/20260921-222735/",
+      "?? adapters/ohos/evidence/qemu-runs/20260921-223750/",
+      "?? results/l4-dsoftbus-mock-20260921-203627.json",
+      "?? results/l4-dsoftbus-mock-20260921-203627_tasks/",
+      "?? results/l4-dsoftbus-mock-20260921-222734.json",
+      "?? results/l4-dsoftbus-mock-20260921-222734_tasks/"
+    ],
+    "dirty_count": 24,
+    "staged_files": [],
+    "tags": [
+      "bridge-channel-v1.0-verified",
+      "v0.1.0"
+    ],
+    "head_pointing_tags": [],
+    "remotes": [
+      "origin\thttps://gitcode.com/zhichen1024/OH-CoBid-Lite.git (fetch)",
+      "origin\thttps://gitcode.com/zhichen1024/OH-CoBid-Lite.git (push)"
+    ],
+    "recent_commits": [
+      {
+        "sha": "121f9506fb31b418028dee655e293e118d56c171",
+        "ct": "1790138637",
+        "subject": "docs: rewrite repository homepage introduction"
+      },
+      {
+        "sha": "930b9c413b4184cb2a267d902e32f7f40ba39c55",
+        "ct": "1790138469",
+        "subject": "docs: refine competition project introduction"
+      },
+      {
+        "sha": "4d6d5305279bf8ee57f2eea2f52e611a7755dd7f",
+        "ct": "1790089132",
+        "subject": "feat: verify L4 QEMU DSoftBus negotiation path"
+      },
+      {
+        "sha": "c7ee091cd0d1aa5e408c0590cfe702632a8e2f0e",
+        "ct": "1789630541",
+        "subject": "docs(submission): 提交面收尾——项目名统一 + 开发设计文档 + 提交材料检查报告"
+      },
+      {
+        "sha": "465adf542f88ad6e930913cfdb24a1c4132e469a",
+        "ct": "1789629821",
+        "subject": "docs: README 补「与经典协商机制的关系」，追问库补 Q26/Q27（降低误解成本）"
+      },
+      {
+        "sha": "ab031163975653481d430c8c996381782269c02c",
+        "ct": "1789628921",
+        "subject": "docs: add SECURITY.md（研究原型的安全边界与报告方式）"
+      },
+      {
+        "sha": "d0ab837c06f78b4a53f543429910d3e0103d31dc",
+        "ct": "1789625730",
+        "subject": "docs(audit): P0 修复与复测结论（本机 351 / 干净 clone 351 均通过）"
+      },
+      {
+        "sha": "b4c74dbf902308e8623b3777267e254dab86d15b",
+        "ct": "1789625567",
+        "subject": "fix(experiment): make frozen dataset fingerprint newline-normalized"
+      }
+    ],
+    "at": "2026-09-29 00:59:26"
+  },
+  "after": {
+    "tag": "after",
+    "repo": "D:\\OH-CoBid-Lite",
+    "head": "121f9506fb31b418028dee655e293e118d56c171",
+    "branch": "codex/l4-submission-hardening",
+    "detached_head": false,
+    "status_porcelain_lines": [
+      "M adapters/ohos/evidence/qemu-runs/session.json",
+      "?? adapters/ohos/evidence/qemu-runs/20260921-120258-bridge/",
+      "?? adapters/ohos/evidence/qemu-runs/20260921-120700-bridge/",
+      "?? adapters/ohos/evidence/qemu-runs/20260921-121032-bridge/",
+      "?? adapters/ohos/evidence/qemu-runs/20260921-121036/",
+      "?? adapters/ohos/evidence/qemu-runs/20260921-173154-l4/",
+      "?? adapters/ohos/evidence/qemu-runs/20260921-174257-l4/",
+      "?? adapters/ohos/evidence/qemu-runs/20260921-174257/",
+      "?? adapters/ohos/evidence/qemu-runs/20260921-201139-l4/",
+      "?? adapters/ohos/evidence/qemu-runs/20260921-201140/",
+      "?? adapters/ohos/evidence/qemu-runs/20260921-201740-l4/",
+      "?? adapters/ohos/evidence/qemu-runs/20260921-201741/",
+      "?? adapters/ohos/evidence/qemu-runs/20260921-202819-l4/",
+      "?? adapters/ohos/evidence/qemu-runs/20260921-202820/",
+      "?? adapters/ohos/evidence/qemu-runs/20260921-203342-l4/",
+      "?? adapters/ohos/evidence/qemu-runs/20260921-203628-l4/",
+      "?? adapters/ohos/evidence/qemu-runs/20260921-203628/",
+      "?? adapters/ohos/evidence/qemu-runs/20260921-222734-l4/",
+      "?? adapters/ohos/evidence/qemu-runs/20260921-222735/",
+      "?? adapters/ohos/evidence/qemu-runs/20260921-223750/",
+      "?? results/l4-dsoftbus-mock-20260921-203627.json",
+      "?? results/l4-dsoftbus-mock-20260921-203627_tasks/",
+      "?? results/l4-dsoftbus-mock-20260921-222734.json",
+      "?? results/l4-dsoftbus-mock-20260921-222734_tasks/"
+    ],
+    "dirty_count": 24,
+    "staged_files": [],
+    "tags": [
+      "bridge-channel-v1.0-verified",
+      "v0.1.0"
+    ],
+    "head_pointing_tags": [],
+    "remotes": [
+      "origin\thttps://gitcode.com/zhichen1024/OH-CoBid-Lite.git (fetch)",
+      "origin\thttps://gitcode.com/zhichen1024/OH-CoBid-Lite.git (push)"
+    ],
+    "recent_commits": [
+      {
+        "sha": "121f9506fb31b418028dee655e293e118d56c171",
+        "ct": "1790138637",
+        "subject": "docs: rewrite repository homepage introduction"
+      },
+      {
+        "sha": "930b9c413b4184cb2a267d902e32f7f40ba39c55",
+        "ct": "1790138469",
+        "subject": "docs: refine competition project introduction"
+      },
+      {
+        "sha": "4d6d5305279bf8ee57f2eea2f52e611a7755dd7f",
+        "ct": "1790089132",
+        "subject": "feat: verify L4 QEMU DSoftBus negotiation path"
+      },
+      {
+        "sha": "c7ee091cd0d1aa5e408c0590cfe702632a8e2f0e",
+        "ct": "1789630541",
+        "subject": "docs(submission): 提交面收尾——项目名统一 + 开发设计文档 + 提交材料检查报告"
+      },
+      {
+        "sha": "465adf542f88ad6e930913cfdb24a1c4132e469a",
+        "ct": "1789629821",
+        "subject": "docs: README 补「与经典协商机制的关系」，追问库补 Q26/Q27（降低误解成本）"
+      },
+      {
+        "sha": "ab031163975653481d430c8c996381782269c02c",
+        "ct": "1789628921",
+        "subject": "docs: add SECURITY.md（研究原型的安全边界与报告方式）"
+      },
+      {
+        "sha": "d0ab837c06f78b4a53f543429910d3e0103d31dc",
+        "ct": "1789625730",
+        "subject": "docs(audit): P0 修复与复测结论（本机 351 / 干净 clone 351 均通过）"
+      },
+      {
+        "sha": "b4c74dbf902308e8623b3777267e254dab86d15b",
+        "ct": "1789625567",
+        "subject": "fix(experiment): make frozen dataset fingerprint newline-normalized"
+      }
+    ],
+    "at": "2026-09-29 01:05:33"
+  },
+  "OH_REPO_MUTATED_BY_PHASE1": false,
+  "diff": {}
+}

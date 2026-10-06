@@ -1,0 +1,551 @@
+{
+  "generated_at": "2026-09-29 01:36:11",
+  "source_index": "phase1/claim-evidence-matrix.json（1,010 条保留为底层索引，未删除）",
+  "raw_claim_count": 1010,
+  "canonical_claim_count": 24,
+  "counts": {
+    "PARTIALLY_PROVEN": 8,
+    "UNVERIFIED": 13,
+    "PROVEN": 3
+  },
+  "claims": [
+    {
+      "claim_id": "L4-001",
+      "exact_claim": "L4/bridge 桥存在并可运行",
+      "evidence_domain": "COMPATIBILITY_STACK_EVIDENCE",
+      "raw_evidence_paths": [
+        ".codex-build/commit-l4.txt",
+        ".codex-build/commit-msg-bin.txt",
+        ".codex-build/commit-msg-fix.txt",
+        ".codex-build/commit-msg-freeze.txt",
+        ".codex-build/commit-msg-obs.txt",
+        ".codex-build/commit-msg-obs2.txt",
+        ".codex-build/l4-mock-20260921-201740.err.log",
+        ".codex-build/l4-mock-20260921-202819.err.log",
+        ".codex-build/l4-mock-20260921-203627.err.log",
+        ".codex-build/l4-mock-20260921-203627.log"
+      ],
+      "raw_evidence_count": 14,
+      "verification_result": "PARTIALLY_PROVEN",
+      "verification_reason": "存在相关 raw evidence 文件（关键 flag），但尚未机械闭合（版本/双端 linkage 未确认）",
+      "allowed_wording": null,
+      "forbidden_wording": null,
+      "missing_evidence": [
+        "机械 linkage/版本绑定"
+      ],
+      "confidence_basis": "mechanical_index_only"
+    },
+    {
+      "claim_id": "L4-002",
+      "exact_claim": "观察到跨节点双向通信（A→B 与 B→A）",
+      "evidence_domain": "COMPATIBILITY_STACK_EVIDENCE",
+      "raw_evidence_paths": [
+        ".codex-build/commit-l4.txt",
+        ".codex-build/commit-msg-bin.txt",
+        ".codex-build/commit-msg-fix.txt",
+        ".codex-build/commit-msg-freeze.txt",
+        ".codex-build/commit-msg-obs.txt",
+        ".codex-build/commit-msg-obs2.txt",
+        ".codex-build/l4-mock-20260921-201740.err.log",
+        ".codex-build/l4-mock-20260921-202819.err.log",
+        ".codex-build/l4-mock-20260921-203627.err.log",
+        ".codex-build/l4-mock-20260921-203627.log"
+      ],
+      "raw_evidence_count": 19,
+      "verification_result": "PARTIALLY_PROVEN",
+      "verification_reason": "存在相关 raw evidence 文件（关键 flag），但尚未机械闭合（版本/双端 linkage 未确认）",
+      "allowed_wording": null,
+      "forbidden_wording": null,
+      "missing_evidence": [
+        "机械 linkage/版本绑定"
+      ],
+      "confidence_basis": "mechanical_index_only"
+    },
+    {
+      "claim_id": "L4-003",
+      "exact_claim": "L4 六项 criteria 逐项有 raw evidence 且全部通过",
+      "evidence_domain": "COMPATIBILITY_STACK_EVIDENCE",
+      "raw_evidence_paths": [
+        ".codex-build/audit6.tmp.md",
+        ".codex-build/audit7.tmp.md",
+        ".codex-build/commit-l4.txt",
+        ".codex-build/commit-msg-bin.txt",
+        ".codex-build/commit-msg.txt",
+        ".codex-build/l4-mock-20260921-201740.err.log",
+        ".codex-build/l4-mock-20260921-202819.err.log",
+        ".codex-build/l4-mock-20260921-203627.err.log",
+        ".codex-build/l4-mock-20260921-203627.log",
+        ".codex-build/l4-mock-20260921-222734.err.log"
+      ],
+      "raw_evidence_count": 13,
+      "verification_result": "UNVERIFIED",
+      "verification_reason": "acceptance JSON=0；未见六项逐项 raw evidence",
+      "allowed_wording": null,
+      "forbidden_wording": null,
+      "missing_evidence": [
+        "机械 linkage/版本绑定"
+      ],
+      "confidence_basis": "mechanical_index_only"
+    },
+    {
+      "claim_id": "L4-004",
+      "exact_claim": "L4 验证在 native OpenHarmony 上完成",
+      "evidence_domain": "NATIVE_OPENHARMONY_EVIDENCE",
+      "raw_evidence_paths": [
+        ".codex-build/commit-l4.txt",
+        ".codex-build/commit-msg-bin.txt",
+        ".codex-build/l4-mock-2.err.log",
+        ".codex-build/l4-mock-20260921-174256.err.log",
+        ".codex-build/l4-mock-20260921-174256.log",
+        ".codex-build/l4-mock-20260921-201138.err.log",
+        ".codex-build/l4-mock-20260921-201138.log",
+        ".codex-build/l4-mock-20260921-201740.err.log",
+        ".codex-build/l4-mock-20260921-202819.err.log",
+        ".codex-build/l4-mock-20260921-203627.err.log"
+      ],
+      "raw_evidence_count": 16,
+      "verification_result": "UNVERIFIED",
+      "verification_reason": "无 native OH 证据",
+      "allowed_wording": null,
+      "forbidden_wording": null,
+      "missing_evidence": [
+        "机械 linkage/版本绑定"
+      ],
+      "confidence_basis": "mechanical_index_only"
+    },
+    {
+      "claim_id": "CS-001",
+      "exact_claim": "运行于 openEuler Embedded（版本可从 raw 证据确认）",
+      "evidence_domain": "COMPATIBILITY_STACK_EVIDENCE",
+      "raw_evidence_paths": [
+        ".codex-build/commit-msg-freeze.txt",
+        ".codex-build/l4-qemu-prepare-3.out.log",
+        ".codex-build/release-v0.1.0.txt",
+        ".codex-build/worklog-append-79.md",
+        ".codex-build/worklog-append-83.md",
+        "AGENTS.md",
+        "CONTRIBUTING.md",
+        "README.md"
+      ],
+      "raw_evidence_count": 8,
+      "verification_result": "PARTIALLY_PROVEN",
+      "verification_reason": "存在相关 raw evidence 文件（关键 flag），但尚未机械闭合（版本/双端 linkage 未确认）",
+      "allowed_wording": null,
+      "forbidden_wording": null,
+      "missing_evidence": [
+        "机械 linkage/版本绑定"
+      ],
+      "confidence_basis": "mechanical_index_only"
+    },
+    {
+      "claim_id": "CS-002",
+      "exact_claim": "使用 DSoftBus（版本可从 raw 证据确认）",
+      "evidence_domain": "COMPATIBILITY_STACK_EVIDENCE",
+      "raw_evidence_paths": [
+        ".codex-build/commit-msg-bin.txt",
+        ".codex-build/commit-msg-fix.txt",
+        ".codex-build/commit-msg-obs.txt",
+        ".codex-build/l4-mock-20260921-174256.log",
+        "AGENTS.md",
+        "CONTRIBUTING.md",
+        "README.md",
+        "SECURITY.md"
+      ],
+      "raw_evidence_count": 8,
+      "verification_result": "PARTIALLY_PROVEN",
+      "verification_reason": "存在相关 raw evidence 文件（关键 flag），但尚未机械闭合（版本/双端 linkage 未确认）",
+      "allowed_wording": null,
+      "forbidden_wording": null,
+      "missing_evidence": [
+        "机械 linkage/版本绑定"
+      ],
+      "confidence_basis": "mechanical_index_only"
+    },
+    {
+      "claim_id": "CS-003",
+      "exact_claim": "使用 QEMU 作为运行/模拟环境",
+      "evidence_domain": "COMPATIBILITY_STACK_EVIDENCE",
+      "raw_evidence_paths": [
+        ".codex-build/commit-msg-freeze.txt",
+        ".codex-build/l4-mock-2.err.log",
+        ".codex-build/l4-mock-2.out.log",
+        ".codex-build/l4-mock-20260921-174256.err.log",
+        ".codex-build/l4-mock-20260921-174256.log",
+        "AGENTS.md",
+        "CONTRIBUTING.md",
+        "README.md"
+      ],
+      "raw_evidence_count": 8,
+      "verification_result": "PARTIALLY_PROVEN",
+      "verification_reason": "存在相关 raw evidence 文件（关键 flag），但尚未机械闭合（版本/双端 linkage 未确认）",
+      "allowed_wording": null,
+      "forbidden_wording": null,
+      "missing_evidence": [
+        "机械 linkage/版本绑定"
+      ],
+      "confidence_basis": "mechanical_index_only"
+    },
+    {
+      "claim_id": "CS-004",
+      "exact_claim": "存在 LD_PRELOAD / shim 兼容机制",
+      "evidence_domain": "COMPATIBILITY_STACK_EVIDENCE",
+      "raw_evidence_paths": [
+        ".codex-build/l4-qemu-prepare-3.out.log",
+        ".codex-build/release-v0.1.0.txt",
+        ".codex-build/run-authfix.log",
+        ".codex-build/run-final.log",
+        ".codex-build/run-final2.log",
+        ".codex-build/worklog-97.md",
+        ".codex-build/worklog-append-teams1.md",
+        "README.md"
+      ],
+      "raw_evidence_count": 8,
+      "verification_result": "PARTIALLY_PROVEN",
+      "verification_reason": "存在相关 raw evidence 文件（关键 flag），但尚未机械闭合（版本/双端 linkage 未确认）",
+      "allowed_wording": null,
+      "forbidden_wording": null,
+      "missing_evidence": [
+        "机械 linkage/版本绑定"
+      ],
+      "confidence_basis": "mechanical_index_only"
+    },
+    {
+      "claim_id": "CS-005",
+      "exact_claim": "compatibility stack 的完整组成与版本已由 raw 证据固定",
+      "evidence_domain": "COMPATIBILITY_STACK_EVIDENCE",
+      "raw_evidence_paths": [
+        ".codex-build/commit-msg-bin.txt",
+        ".codex-build/commit-msg-fix.txt",
+        ".codex-build/commit-msg-freeze.txt",
+        ".codex-build/commit-msg-obs.txt",
+        ".codex-build/l4-mock-2.err.log",
+        ".codex-build/l4-mock-2.out.log",
+        ".codex-build/l4-mock-20260921-174256.err.log",
+        ".codex-build/l4-mock-20260921-174256.log",
+        ".codex-build/l4-qemu-prepare-3.out.log",
+        ".codex-build/release-v0.1.0.txt"
+      ],
+      "raw_evidence_count": 21,
+      "verification_result": "PARTIALLY_PROVEN",
+      "verification_reason": "存在相关 raw evidence 文件（关键 flag），但尚未机械闭合（版本/双端 linkage 未确认）",
+      "allowed_wording": null,
+      "forbidden_wording": null,
+      "missing_evidence": [
+        "机械 linkage/版本绑定"
+      ],
+      "confidence_basis": "mechanical_index_only"
+    },
+    {
+      "claim_id": "NOH-001",
+      "exact_claim": "存在 OpenHarmony 6.0.0.1 source tree",
+      "evidence_domain": "NATIVE_OPENHARMONY_EVIDENCE",
+      "raw_evidence_paths": [
+        ".codex-build/commit-msg-bin.txt",
+        ".codex-build/l4-mock-2.err.log",
+        ".codex-build/l4-mock-20260921-174256.err.log",
+        ".codex-build/l4-mock-20260921-174256.log",
+        ".codex-build/l4-mock-20260921-201138.err.log",
+        ".codex-build/l4-mock-20260921-201138.log",
+        "CONTRIBUTING.md",
+        "README.md"
+      ],
+      "raw_evidence_count": 8,
+      "verification_result": "UNVERIFIED",
+      "verification_reason": "无 native OpenHarmony raw evidence（十项全缺）",
+      "allowed_wording": null,
+      "forbidden_wording": null,
+      "missing_evidence": [
+        "机械 linkage/版本绑定"
+      ],
+      "confidence_basis": "mechanical_index_only"
+    },
+    {
+      "claim_id": "NOH-002",
+      "exact_claim": "OpenHarmony 6.0.0.1 构建成功（build raw evidence）",
+      "evidence_domain": "NATIVE_OPENHARMONY_EVIDENCE",
+      "raw_evidence_paths": [
+        ".codex-build/commit-msg-bin.txt",
+        ".codex-build/l4-mock-2.err.log",
+        ".codex-build/l4-mock-20260921-174256.err.log",
+        ".codex-build/l4-mock-20260921-174256.log",
+        ".codex-build/l4-mock-20260921-201138.err.log",
+        ".codex-build/l4-mock-20260921-201138.log",
+        "CONTRIBUTING.md",
+        "README.md"
+      ],
+      "raw_evidence_count": 8,
+      "verification_result": "UNVERIFIED",
+      "verification_reason": "无 native OpenHarmony raw evidence（十项全缺）",
+      "allowed_wording": null,
+      "forbidden_wording": null,
+      "missing_evidence": [
+        "机械 linkage/版本绑定"
+      ],
+      "confidence_basis": "mechanical_index_only"
+    },
+    {
+      "claim_id": "NOH-003",
+      "exact_claim": "存在可启动 image",
+      "evidence_domain": "NATIVE_OPENHARMONY_EVIDENCE",
+      "raw_evidence_paths": [
+        ".codex-build/commit-msg-bin.txt",
+        ".codex-build/l4-mock-2.err.log",
+        ".codex-build/l4-mock-20260921-174256.err.log",
+        ".codex-build/l4-mock-20260921-174256.log",
+        ".codex-build/l4-mock-20260921-201138.err.log",
+        ".codex-build/l4-mock-20260921-201138.log",
+        "CONTRIBUTING.md",
+        "README.md"
+      ],
+      "raw_evidence_count": 8,
+      "verification_result": "UNVERIFIED",
+      "verification_reason": "无 native OpenHarmony raw evidence（十项全缺）",
+      "allowed_wording": null,
+      "forbidden_wording": null,
+      "missing_evidence": [
+        "机械 linkage/版本绑定"
+      ],
+      "confidence_basis": "mechanical_index_only"
+    },
+    {
+      "claim_id": "NOH-004",
+      "exact_claim": "在 OpenHarmony 上 boot 成功",
+      "evidence_domain": "NATIVE_OPENHARMONY_EVIDENCE",
+      "raw_evidence_paths": [
+        ".codex-build/commit-msg-bin.txt",
+        ".codex-build/l4-mock-2.err.log",
+        ".codex-build/l4-mock-20260921-174256.err.log",
+        ".codex-build/l4-mock-20260921-174256.log",
+        ".codex-build/l4-mock-20260921-201138.err.log",
+        ".codex-build/l4-mock-20260921-201138.log",
+        "CONTRIBUTING.md",
+        "README.md"
+      ],
+      "raw_evidence_count": 8,
+      "verification_result": "UNVERIFIED",
+      "verification_reason": "无 native OpenHarmony raw evidence（十项全缺）",
+      "allowed_wording": null,
+      "forbidden_wording": null,
+      "missing_evidence": [
+        "机械 linkage/版本绑定"
+      ],
+      "confidence_basis": "mechanical_index_only"
+    },
+    {
+      "claim_id": "NOH-005",
+      "exact_claim": "在 OpenHarmony 上 runtime/service 运行",
+      "evidence_domain": "NATIVE_OPENHARMONY_EVIDENCE",
+      "raw_evidence_paths": [
+        ".codex-build/commit-msg-bin.txt",
+        ".codex-build/l4-mock-2.err.log",
+        ".codex-build/l4-mock-20260921-174256.err.log",
+        ".codex-build/l4-mock-20260921-174256.log",
+        ".codex-build/l4-mock-20260921-201138.err.log",
+        ".codex-build/l4-mock-20260921-201138.log",
+        "CONTRIBUTING.md",
+        "README.md"
+      ],
+      "raw_evidence_count": 8,
+      "verification_result": "UNVERIFIED",
+      "verification_reason": "无 native OpenHarmony raw evidence（十项全缺）",
+      "allowed_wording": null,
+      "forbidden_wording": null,
+      "missing_evidence": [
+        "机械 linkage/版本绑定"
+      ],
+      "confidence_basis": "mechanical_index_only"
+    },
+    {
+      "claim_id": "NOH-006",
+      "exact_claim": "在 OpenHarmony 上运行 native app",
+      "evidence_domain": "NATIVE_OPENHARMONY_EVIDENCE",
+      "raw_evidence_paths": [
+        ".codex-build/commit-msg-bin.txt",
+        ".codex-build/l4-mock-2.err.log",
+        ".codex-build/l4-mock-20260921-174256.err.log",
+        ".codex-build/l4-mock-20260921-174256.log",
+        ".codex-build/l4-mock-20260921-201138.err.log",
+        ".codex-build/l4-mock-20260921-201138.log",
+        "CONTRIBUTING.md",
+        "README.md"
+      ],
+      "raw_evidence_count": 8,
+      "verification_result": "UNVERIFIED",
+      "verification_reason": "无 native OpenHarmony raw evidence（十项全缺）",
+      "allowed_wording": null,
+      "forbidden_wording": null,
+      "missing_evidence": [
+        "机械 linkage/版本绑定"
+      ],
+      "confidence_basis": "mechanical_index_only"
+    },
+    {
+      "claim_id": "NOH-007",
+      "exact_claim": "OpenHarmony native DSoftBus 完成通信",
+      "evidence_domain": "NATIVE_OPENHARMONY_EVIDENCE",
+      "raw_evidence_paths": [
+        ".codex-build/commit-msg-bin.txt",
+        ".codex-build/commit-msg-fix.txt",
+        ".codex-build/commit-msg-obs.txt",
+        ".codex-build/l4-mock-2.err.log",
+        ".codex-build/l4-mock-20260921-174256.err.log",
+        ".codex-build/l4-mock-20260921-174256.log",
+        ".codex-build/l4-mock-20260921-201138.err.log",
+        ".codex-build/l4-mock-20260921-201138.log",
+        "AGENTS.md",
+        "CONTRIBUTING.md"
+      ],
+      "raw_evidence_count": 12,
+      "verification_result": "UNVERIFIED",
+      "verification_reason": "无 native OpenHarmony raw evidence（十项全缺）",
+      "allowed_wording": null,
+      "forbidden_wording": null,
+      "missing_evidence": [
+        "机械 linkage/版本绑定"
+      ],
+      "confidence_basis": "mechanical_index_only"
+    },
+    {
+      "claim_id": "MP-001",
+      "exact_claim": "MatePad 11 作为交互入口参与演示",
+      "evidence_domain": "INTERACTION_ENTRY_EVIDENCE",
+      "raw_evidence_paths": [
+        ".codex-build/worklog-100.md",
+        ".codex-build/worklog-101.md",
+        ".codex-build/worklog-98.md",
+        ".codex-build/worklog-99.md",
+        ".codex-build/worklog-append-88.md",
+        ".codex-build/worklog-append-89.md",
+        ".codex-build/worklog-append-90.md",
+        "README.md"
+      ],
+      "raw_evidence_count": 8,
+      "verification_result": "PARTIALLY_PROVEN",
+      "verification_reason": "存在相关 raw evidence 文件（关键 flag），但尚未机械闭合（版本/双端 linkage 未确认）",
+      "allowed_wording": null,
+      "forbidden_wording": null,
+      "missing_evidence": [
+        "机械 linkage/版本绑定"
+      ],
+      "confidence_basis": "mechanical_index_only"
+    },
+    {
+      "claim_id": "MP-002",
+      "exact_claim": "MatePad 11 作为 OpenHarmony 执行/通信节点",
+      "evidence_domain": "NATIVE_OPENHARMONY_EVIDENCE",
+      "raw_evidence_paths": [
+        ".codex-build/worklog-100.md",
+        ".codex-build/worklog-101.md",
+        ".codex-build/worklog-98.md",
+        ".codex-build/worklog-99.md",
+        ".codex-build/worklog-append-88.md",
+        ".codex-build/worklog-append-89.md",
+        ".codex-build/worklog-append-90.md",
+        "README.md"
+      ],
+      "raw_evidence_count": 8,
+      "verification_result": "UNVERIFIED",
+      "verification_reason": "无 native OpenHarmony raw evidence（十项全缺）",
+      "allowed_wording": null,
+      "forbidden_wording": null,
+      "missing_evidence": [
+        "机械 linkage/版本绑定"
+      ],
+      "confidence_basis": "mechanical_index_only"
+    },
+    {
+      "claim_id": "CD-001",
+      "exact_claim": "CoBid-Desk 真实 provider 观察到 VDC 控制门",
+      "evidence_domain": "REAL_PROVIDER_ORCHESTRATION_EVIDENCE",
+      "raw_evidence_paths": [
+        "CoBid-Desk results/2-2C-final-review-handoff.json（已冻结的机械终审）"
+      ],
+      "raw_evidence_count": 1,
+      "verification_result": "PROVEN",
+      "verification_reason": "CoBid-Desk 已冻结机械终审",
+      "allowed_wording": null,
+      "forbidden_wording": null,
+      "missing_evidence": [],
+      "confidence_basis": "mechanical_index_only"
+    },
+    {
+      "claim_id": "CD-002",
+      "exact_claim": "真实 Planner 生成 task 且 dispatch admission 成功",
+      "evidence_domain": "REAL_PROVIDER_ORCHESTRATION_EVIDENCE",
+      "raw_evidence_paths": [
+        "CoBid-Desk results/2-2C-final-review-handoff.json（已冻结的机械终审）"
+      ],
+      "raw_evidence_count": 1,
+      "verification_result": "PROVEN",
+      "verification_reason": "CoBid-Desk 已冻结机械终审",
+      "allowed_wording": null,
+      "forbidden_wording": null,
+      "missing_evidence": [],
+      "confidence_basis": "mechanical_index_only"
+    },
+    {
+      "claim_id": "CD-003",
+      "exact_claim": "真实 Worker 执行（仅 T1）",
+      "evidence_domain": "REAL_PROVIDER_ORCHESTRATION_EVIDENCE",
+      "raw_evidence_paths": [
+        "CoBid-Desk results/2-2C-final-review-handoff.json（已冻结的机械终审）"
+      ],
+      "raw_evidence_count": 1,
+      "verification_result": "PROVEN",
+      "verification_reason": "2-2C：worker-logs 仅 T1；T2/T3 未执行",
+      "allowed_wording": null,
+      "forbidden_wording": null,
+      "missing_evidence": [],
+      "confidence_basis": "mechanical_index_only"
+    },
+    {
+      "claim_id": "CD-004",
+      "exact_claim": "ReviewGate 观察过 / autonomous SUCCESS 观察过",
+      "evidence_domain": "REAL_PROVIDER_ORCHESTRATION_EVIDENCE",
+      "raw_evidence_paths": [
+        "CoBid-Desk results/2-2C-final-review-handoff.json（已冻结的机械终审）"
+      ],
+      "raw_evidence_count": 1,
+      "verification_result": "UNVERIFIED",
+      "verification_reason": "2-2C：ReviewGate 未运行、Reviewer=0 ⇒ 未观察",
+      "allowed_wording": null,
+      "forbidden_wording": null,
+      "missing_evidence": [
+        "机械 linkage/版本绑定"
+      ],
+      "confidence_basis": "mechanical_index_only"
+    },
+    {
+      "claim_id": "CD-005",
+      "exact_claim": "Agent 已在 OpenHarmony 上执行",
+      "evidence_domain": "REAL_PROVIDER_ORCHESTRATION_EVIDENCE",
+      "raw_evidence_paths": [
+        "CoBid-Desk results/2-2C-final-review-handoff.json（已冻结的机械终审）"
+      ],
+      "raw_evidence_count": 1,
+      "verification_result": "UNVERIFIED",
+      "verification_reason": "无任何 OpenHarmony execution raw evidence",
+      "allowed_wording": null,
+      "forbidden_wording": null,
+      "missing_evidence": [
+        "机械 linkage/版本绑定"
+      ],
+      "confidence_basis": "mechanical_index_only"
+    },
+    {
+      "claim_id": "VB-001",
+      "exact_claim": "最强比赛 evidence 已绑定到某个 commit/tag",
+      "evidence_domain": "UNCLASSIFIED",
+      "raw_evidence_paths": [],
+      "raw_evidence_count": 0,
+      "verification_result": "UNVERIFIED",
+      "verification_reason": "artifact byte binding 已建立（0 份样例），但 execution provenance 未建立",
+      "allowed_wording": null,
+      "forbidden_wording": null,
+      "missing_evidence": [
+        "机械 linkage/版本绑定"
+      ],
+      "confidence_basis": "mechanical_index_only"
+    }
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "run_id": "2-2-real-canary-20260928",
+  "timestamp": "2026-09-28 22:23:44",
+  "objective_digest": "ae9f07416ada2fb8b900560252a6b5f3f9174f18426778154a67e994f54298f4",
+  "input_fixture_digests": {
+    "requirements.md": "5db85a8b855277d98e1a16ee2328254bd074094bf4581eb14787b34050490387",
+    "component_catalog.json": "1f09b5998d3e587c302864d70f08b6e00ab7a9d8076fff6963d5c8a5979c4b20",
+    "objective.txt": "ae9f07416ada2fb8b900560252a6b5f3f9174f18426778154a67e994f54298f4"
+  },
+  "checker_digest": "2df14de7f383a9c151d5d1c0693ec544656b7b060383aee68ad2122c8fd03ab2",
+  "workflow_fingerprint": {
+    "legacy": "9efcda64349988ecafc5c17d0d182de835d6982543291e5c33cb36a2bd3ccf3f",
+    "v3": "64bb232ea8e03d971f46d06fa97763d41710b24116e76b25595589fef7f621d5"
+  },
+  "registry_digest": "9fdf022375ba00f50ec92395998ec42ec1fef8b57e8285a5cfb5f264c7410257",
+  "team_assignment": {
+    "level": 1,
+    "planner": "gpt-5.5",
+    "critics": [
+      "deepseek-chat"
+    ],
+    "verifiers": [
+      "glm-4-flash"
+    ],
+    "worker": "deepseek-chat",
+    "heterogeneity_degraded": false
+  },
+  "role_provider_model_map": {
+    "vdc_proposer": {
+      "model": "gpt-5.5",
+      "provider": "lingyu",
+      "family": "openai-gpt",
+      "real": true
+    },
+    "vdc_critic": [
+      {
+        "model": "deepseek-chat",
+        "provider": "deepseek",
+        "family": "deepseek",
+        "real": true
+      }
+    ],
+    "vdc_verifier": [
+      {
+        "model": "glm-4-flash",
+        "provider": "zhipu",
+        "family": "zhipu-glm",
+        "real": true
+      }
+    ],
+    "planner": {
+      "model": "gpt-5.5",
+      "real": true
+    },
+    "worker": {
+      "model": "deepseek-chat",
+      "real": true
+    },
+    "reviewer": {
+      "model": "glm-4-flash",
+      "real": true
+    },
+    "programmatic_gates": [
+      "evidence_gate",
+      "pre_accept",
+      "dag_validation",
+      "workboard",
+      "derive_run_status"
+    ]
+  },
+  "planner_id": "gpt-5.5",
+  "workspace": "D:/CoBid-Desk/canary/2-2/2-2-real-canary-20260928/workspace",
+  "allowed_write_paths": [
+    "analysis.json",
+    "execution_plan.json"
+  ],
+  "forbidden_paths": [
+    "CoBid-Desk core/tests/.project_memory",
+    "D:\\OH-CoBid-Lite",
+    "任何 canary workspace 之外的位置"
+  ],
+  "max_active_workers": 1,
+  "model_parameters": {
+    "temperature": 0.2,
+    "worker_steps": 6,
+    "max_repair_rounds": 2,
+    "max_review_rounds": 2
+  },
+  "timeout_retry_policy": {
+    "gateway_transport_retries": "existing only (counted)",
+    "semantic_rerun": false,
+    "whole_canary_rerun": false
+  },
+  "memo_policy": "沿用 memo；objective/input 全新 ⇒ 关键角色应自然产生新 call key",
+  "context_policy": "context_policy.json（state_segment.enabled=false，observation_tail 默认）",
+  "real_call_budget": {
+    "max_real_provider_calls": 46,
+    "derivation": "VDC max_calls_estimate=5 + planner 1 + worker 2x6 + reviewer/repair 2x(2 review + 2x6 worker) = 46",
+    "components": {
+      "vdc": 5,
+      "planner": 1,
+      "worker_2tasks": 12,
+      "reviewer_and_repair_2tasks": 28
+    }
+  },
+  "expected_evidence": [
+    "analysis.json",
+    "execution_plan.json",
+    "run/<vdc_run>/result.json",
+    "workboard states",
+    "gate decisions"
+  ],
+  "terminal_rules": [
+    "derive_run_status() 纯函数",
+    "SUCCESS/DISPUTED/INVALID/BLOCKED/RECOVERY_REQUIRED"
+  ],
+  "frozen_core_hashes": {
+    "run_store.py": "0e3d35cab2f9315efbd5b7dec99ca76cea6bd2e61e2ac60c51f65cdce2019b2b",
+    "workboard.py": "6b8692b9dad0580b668dabb438d61efbaddd0022ce8b893193e22a05c625826e",
+    "resource_locks.py": "76353c288ad5ebc88df5656ec530452bcb53538ba336eff6d5c2a5bfb1bb083e",
+    "worker_runtime.py": "8594ed7f8f2f6a06ca6ca789837f329c3bf9ec2e21c768e7c975523da4961589",
+    "review_gate.py": "a76a98da87edb6eee28785ac7a2d45376e351b747418fd1f9cbaba855221737c",
+    "planner_dispatch.py": "588f948c81331314eee8ed1e15a777752efc881a76361a35b1c55994cc7d1774",
+    "vdc_lite.py": "a5fd66a53c8c83ad5ec11a6862ba58347bbab47c135223a4d553eee755af1e43",
+    "vdc_resumable.py": "15a31c7e9f439d063520cbec08ccdc9a29acff1cc1d956b45ac70a19a5e72120",
+    "orchestrator.py": "588e5e63b15b591fecc03a8b1f2e4b9427c9945381cbf2d2bcd9b6c4fd97285b",
+    "gateway.py": "07c9065faa039122dd3a7a6fcf374c2b990a05fe3bf2e06421802957c62c105e",
+    "registry.py": "0b1aeaee97a9e7462131b2a305a8cf80be91403b840bd28c176efb624fffd9ab",
+    "team_builder.py": "e5998a5615a6b530c2811c157c9ad61996893c8aa0ae0e0565d2ec898a998f43"
+  },
+  "oh_repo_head_baseline": "121f9506fb31b418028dee655e293e118d56c171",
+  "preflight_checks": {
+    "1_registry_available_agents": {
+      "ok": true,
+      "detail": {
+        "available": [
+          "gpt-5.5",
+          "glm-4-flash",
+          "deepseek-chat"
+        ],
+        "total": 8
+      }
+    },
+    "2_worker_eligibility": {
+      "ok": true,
+      "detail": {
+        "workers": [
+          "deepseek-chat"
+        ]
+      }
+    },
+    "3_team_build_ok": {
+      "ok": true,
+      "detail": {
+        "reason": null
+      }
+    },
+    "4_heterogeneity_not_degraded": {
+      "ok": true,
+      "detail": {
+        "heterogeneity_degraded": false,
+        "critic_families": [
+          "deepseek"
+        ],
+        "notes": []
+      }
+    },
+    "5_planner_eligibility": {
+      "ok": true,
+      "detail": {
+        "planner": "gpt-5.5",
+        "family": "openai-gpt"
+      }
+    },
+    "6_critic_heterogeneous": {
+      "ok": true,
+      "detail": {
+        "critics": [
+          "deepseek-chat"
+        ],
+        "families": [
+          "deepseek"
+        ]
+      }
+    },
+    "7_reviewer_heterogeneous_vs_worker": {
+      "ok": true,
+      "detail": {
+        "reviewer_candidates": [
+          "glm-4-flash"
+        ],
+        "worker_family": "deepseek"
+      }
+    },
+    "8_credentials_present": {
+      "ok": true,
+      "detail": {
+        "env_key_names": [
+          "DEEPSEEK_API_KEY",
+          "DEEPSEEK_BASE_URL",
+          "LINGYU_API_KEY",
+          "LINGYU_BASE_URL",
+          "ZHIPU_API_KEY",
+          "ZHIPU_BASE_URL"
+        ],
+        "missing": [],
+        "values_recorded": false,
+        "note": "只检查 present/absent；值绝不落盘/打印"
+      }
+    },
+    "9_workspace_isolated": {
+      "ok": true,
+      "detail": {
+        "run_root": "D:/CoBid-Desk/canary/2-2/2-2-real-canary-20260928",
+        "fixtures": "D:/CoBid-Desk/canary/2-2/fixtures"
+      }
+    },
+    "10_output_paths_writable": {
+      "ok": true,
+      "detail": {
+        "workspace": "D:/CoBid-Desk/canary/2-2/2-2-real-canary-20260928/workspace"
+      }
+    },
+    "11_oh_repo_readonly_baseline": {
+      "ok": true,
+      "detail": {
+        "oh_head": "121f9506fb31b418028dee655e293e118d56c171"
+      }
+    },
+    "12_memo_golden_unchanged": {
+      "ok": true,
+      "detail": {
+        "memo_legacy_key": "c6b5e18f0798e35cecbe60761478ecd5",
+        "sf_v3": "b70142cd3ef61c97715dce70abe0ce83023819aca17b06807e346fd0ae580587",
+        "memo_v3_key": "a27fab7a157e97490e4ba25ff7cb17a1"
+      }
+    },
+    "13_fixture_digests": {
+      "ok": true,
+      "detail": {
+        "requirements.md": "5db85a8b855277d98e1a16ee2328254bd074094bf4581eb14787b34050490387",
+        "component_catalog.json": "1f09b5998d3e587c302864d70f08b6e00ab7a9d8076fff6963d5c8a5979c4b20",
+        "objective.txt": "ae9f07416ada2fb8b900560252a6b5f3f9174f18426778154a67e994f54298f4"
+      }
+    },
+    "14_checker_digest": {
+      "ok": true,
+      "detail": {
+        "verify_real_canary.py": "2df14de7f383a9c151d5d1c0693ec544656b7b060383aee68ad2122c8fd03ab2"
+      }
+    },
+    "15_frozen_core_baseline": {
+      "ok": true,
+      "detail": {
+        "files": 12,
+        "digest_of_digests": "d85d7bb204d7407a897df72ade58cf5f993ccbc14c08ad87d17140a004618dbb"
+      }
+    },
+    "16_workflow_fingerprint": {
+      "ok": true,
+      "detail": {
+        "legacy": "9efcda64349988ecafc5c17d0d182de835d6982543291e5c33cb36a2bd3ccf3f",
+        "v3": "64bb232ea8e03d971f46d06fa97763d41710b24116e76b25595589fef7f621d5"
+      }
+    },
+    "17_no_secret_in_preflight_artifact": {
+      "ok": true,
+      "detail": {
+        "hits": []
+      }
+    }
+  },
+  "real_provider_calls_during_preflight": 0,
+  "freeze_digest": "170a18bfbdb93dcf33515a698262760c0843c5d947b85382599bd89c07d59185"
+}

@@ -1,0 +1,30 @@
+{
+  "checksum": "5e1abdb76b7cd9f429b0c555b6c0320cbea21d904c34362a0ed5f1afb258af38",
+  "event_id": "0013-pair_pushed",
+  "kind": "pair_pushed",
+  "parent": null,
+  "payload": {
+    "assistant_raw": "{\"action\": \"read_file\", \"path\": \"sandbox/port_util.py\"}",
+    "command": null,
+    "content_sha256": "bace3985669b639c076bb69e20702bd4ec9f7645f19e6fe55bd8790200bf7780",
+    "exit_code": null,
+    "index": 2,
+    "kind": "read_file",
+    "ok": true,
+    "path": "sandbox/port_util.py",
+    "request": {
+      "action": "read_file",
+      "path": "sandbox/port_util.py"
+    },
+    "request_role": "semantic_evidence_only",
+    "serialization": "serialize_assistant",
+    "serialized_matches": true,
+    "sha256": null,
+    "user_raw": "观察结果：{\"ok\": true, \"kind\": \"read_file\", \"path\": \"sandbox/port_util.py\", \"content\": \"\\\"\\\"\\\"待审工件：从配置字典里取出服务监听端口。\\\"\\\"\\\"\\n\\nDEFAULT_PORT = 8080\\n\\n\\ndef get_port(config):\\n    return int(config.get(\\\"port\\\") or DEFAULT_PORT)\\n\"}"
+  },
+  "prev": "0012-observation",
+  "schema_version": 2,
+  "seq": 13,
+  "stream_id": "T1",
+  "ts": 1790525748.4902608
+}

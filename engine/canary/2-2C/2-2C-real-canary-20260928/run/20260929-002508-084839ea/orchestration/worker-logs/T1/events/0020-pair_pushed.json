@@ -1,0 +1,30 @@
+{
+  "checksum": "17563e846bcc90589e9a46c411f283eafc695568f2ce1d843d0f8816e92c7e58",
+  "event_id": "0020-pair_pushed",
+  "kind": "pair_pushed",
+  "parent": null,
+  "payload": {
+    "assistant_raw": "{\"action\": \"run_command\", \"command\": \"test -s input/requirements.md\"}",
+    "command": "test -s input/requirements.md",
+    "content_sha256": null,
+    "exit_code": null,
+    "index": 4,
+    "kind": "run_command",
+    "ok": false,
+    "path": null,
+    "request": {
+      "action": "run_command",
+      "command": "test -s input/requirements.md"
+    },
+    "request_role": "semantic_evidence_only",
+    "serialization": "serialize_assistant",
+    "serialized_matches": true,
+    "sha256": null,
+    "user_raw": "观察结果：{\"ok\": false, \"kind\": \"DENIED\", \"command\": \"test -s input/requirements.md\", \"reason\": \"命令不在允许前缀内\"}"
+  },
+  "prev": "0019-observation",
+  "schema_version": 2,
+  "seq": 20,
+  "stream_id": "T1",
+  "ts": 1790612846.0473843
+}

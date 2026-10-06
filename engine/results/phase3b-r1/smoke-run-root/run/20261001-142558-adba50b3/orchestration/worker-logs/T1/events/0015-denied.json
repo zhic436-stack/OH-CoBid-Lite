@@ -1,0 +1,16 @@
+{
+  "checksum": "c4315939217b719da90d8e8bbe20332388722417ef3769e2fc9f1d5e9b35c4aa",
+  "event_id": "0015-denied",
+  "kind": "denied",
+  "parent": "0014-model_call",
+  "payload": {
+    "action": "run_command",
+    "command": "find . -maxdepth 1 -type f -printf '%f\\n'",
+    "reason": "命令不在允许前缀内"
+  },
+  "prev": "0014-model_call",
+  "schema_version": 2,
+  "seq": 15,
+  "stream_id": "T1",
+  "ts": 1790836099.4324076
+}

@@ -1,0 +1,15 @@
+
+---
+
+## 会话 62（2026-09-16）· AgentTeams 编队 + 计划变更「先不保留 P0」
+
+- 建队 `ohcobid-plan-exec`（Web 审批通过，4 员 / 5 任务）。共同约束已注入每个成员：口径 = openEuler Embedded 22.03-LTS-SP4 + DSoftBus 兼容栈 + QEMU + LD_PRELOAD shim（**非 OH 真机**）；判据跑前预登记、跑完不改；同一问题 2 次不成立即停；禁止启动任何可能吃掉几十 GB 磁盘的动作；过程记录追加本文件，**禁写 D:/A第二大脑**。
+- 用户决定**暂不保留 P0**（跨设备接收闭环诊断不再推进）。据此调整任务图：
+  - t1（P0 跨设备接收诊断）作废；
+  - t5（原「验证 P0 的 H1/H2 裁决」）作废；
+  - t4 依赖改为只依赖 t2，并改写为**预案分支**：mock 通道跑 3 任务 × 1 seed + 复用本文件会话 61 的既有证据（两侧 JoinLNN/OpenSession/SendBytes 均 result=0、宿主 send_acked=2、对端 recv_seen=0）+ 写 `docs/跨设备口径说明.md`；**禁止新起 QEMU、禁止占用 12346/12347**；
+  - 新建 t6（verifier，kind=verification，依赖 t4）独立核查交付口径是否如实、可核查。
+- **P0 的代码与证据全部保留在仓库中**（`adapters/ohos/softbus_bridge.c` 的发送路径与 auth 端口修复、`adapters/ohos/evidence/` 下的日志），日后可恢复推进；恢复入口见 `docs/execution_status.md` 与本文会话 60/61 记录。
+- 运行期实测约束（供后续接手者参考）：AgentTeams 处于 running 状态时，`edit_plan` **只接受 update_task**（且仅限 pending、未开始的任务）；`remove_task` / `remove_member` 会被拒绝，报 “roster and removal edits require a staged plan”。另外**被 cancelled 的任务仍会阻塞其下游**，必须先 `edit_plan` 清空下游的 dependencies，才能对下游做 reassign/撤销。
+- link-engineer 因 running 状态下无法移除而保持 idle（不消耗资源、不派发任务）；若要清退该角色，需把该队回到 staged 计划或归档后重建。
+- 当前可执行任务图：t2（P1 前置 runner + 离线测试）/ t3（P2 合规 LICENSE + 清单）可即刻并行 → t4（P1 实跑·预案分支）→ t6（交付口径独立验证）。

@@ -1,0 +1,24 @@
+{
+  "agent_id": "gpt-5.5",
+  "checksum": "c3f94cad0c5f256c5a023f1ed6f61988c2c0b1938497c6e0a11d4f5d76b66f96",
+  "content": "{\"ok\":true}",
+  "context_pack": {
+    "id": "legacy-full-history",
+    "version": 1
+  },
+  "created_at": 1790831977.1650143,
+  "family": "openai-gpt",
+  "key": "87339c8f71d3553c9a054ed0153e5620",
+  "memo_scheme": 1,
+  "model": "gpt-5.5",
+  "renderer_id": null,
+  "request_id": "ck-87339c8f71d3",
+  "run_id": "20261001-131937-4ad87dea",
+  "schema_version": 1,
+  "semantics_fingerprint": null,
+  "step_id": "bootstrap",
+  "usage": {
+    "completion_tokens": 1,
+    "prompt_tokens": 1
+  }
+}

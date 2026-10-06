@@ -1,0 +1,173 @@
+﻿Evidence directory: D:\OH-CoBid-Lite\adapters\ohos\evidence\qemu-runs\20260916-160711-bridge
+[1/7] stopping any previous QEMU pair
+Stopped QEMU pid 40012
+Stopped QEMU pid 20496
+  killing leftover qemu pid 20496
+[2/7] waiting for free bridge ports
+  port 19627 free
+  port 19628 free
+[3/7] starting host-side listener
+  HOST_LISTEN port=19627 HOST_LISTEN port=19628
+[4/7] starting QEMU pair (chardev in client mode)
+Starting QEMU node 1 (socket listen :12345, serial :12346)
+Starting QEMU node 2 (socket connect 127.0.0.1:12345, serial :12347)
+
+Both QEMU nodes are running. Session: D:\OH-CoBid-Lite\adapters\ohos\evidence\qemu-runs\session.json
+
+Node 1 serial: 127.0.0.1:12346
+Node 2 serial: 127.0.0.1:12347
+
+Configure each node with:
+  node 1: ip addr add 192.168.10.2/24 dev eth0; ip link set eth0 up; echo 2 > /etc/SN
+  node 2: ip addr add 192.168.10.3/24 dev eth0; ip link set eth0 up; echo 3 > /etc/SN
+
+Then start the matching DSoftBus service in both consoles:
+  DSoftBus 3.2: /system/bin/start_services.sh softbus
+  DSoftBus 3.1: softbus_server_main > log.file &
+Expected: each node prints the peer networkId / deviceName / deviceTypeId.
+Use -Stop to terminate only the two PIDs recorded in session.json.
+[5/7] provisioning nodes
+LOGIN_OK=True
+ROOT_OK=True
+IP_OK=True
+SN_OK=True
+SOFTBUS_STARTED=True
+LOGIN_OK=True
+ROOT_OK=True
+IP_OK=True
+SN_OK=True
+SOFTBUS_STARTED=True
+  deploying softbus_bridge
+Microsoft.PowerShell.Commands.Internal.Format.FormatStartData
+Microsoft.PowerShell.Commands.Internal.Format.GroupStartData
+Microsoft.PowerShell.Commands.Internal.Format.FormatEntryData
+Microsoft.PowerShell.Commands.Internal.Format.GroupEndData
+Microsoft.PowerShell.Commands.Internal.Format.FormatEndData
+Microsoft.PowerShell.Commands.Internal.Format.FormatStartData
+Microsoft.PowerShell.Commands.Internal.Format.GroupStartData
+Microsoft.PowerShell.Commands.Internal.Format.FormatEntryData
+Microsoft.PowerShell.Commands.Internal.Format.GroupEndData
+Microsoft.PowerShell.Commands.Internal.Format.FormatEndData
+  deploying hichain_pair
+Microsoft.PowerShell.Commands.Internal.Format.FormatStartData
+Microsoft.PowerShell.Commands.Internal.Format.GroupStartData
+Microsoft.PowerShell.Commands.Internal.Format.FormatEntryData
+Microsoft.PowerShell.Commands.Internal.Format.GroupEndData
+Microsoft.PowerShell.Commands.Internal.Format.FormatEndData
+Microsoft.PowerShell.Commands.Internal.Format.FormatStartData
+Microsoft.PowerShell.Commands.Internal.Format.GroupStartData
+Microsoft.PowerShell.Commands.Internal.Format.FormatEntryData
+Microsoft.PowerShell.Commands.Internal.Format.GroupEndData
+Microsoft.PowerShell.Commands.Internal.Format.FormatEndData
+  deploying fixbind.so
+Microsoft.PowerShell.Commands.Internal.Format.FormatStartData
+Microsoft.PowerShell.Commands.Internal.Format.GroupStartData
+Microsoft.PowerShell.Commands.Internal.Format.FormatEntryData
+Microsoft.PowerShell.Commands.Internal.Format.GroupEndData
+Microsoft.PowerShell.Commands.Internal.Format.FormatEndData
+Microsoft.PowerShell.Commands.Internal.Format.FormatStartData
+Microsoft.PowerShell.Commands.Internal.Format.GroupStartData
+Microsoft.PowerShell.Commands.Internal.Format.FormatEntryData
+Microsoft.PowerShell.Commands.Internal.Format.GroupEndData
+Microsoft.PowerShell.Commands.Internal.Format.FormatEndData
+  restarting DSoftBus under the fixbind shim
+  establishing device trust (hichain P2P group)
+  node1 auth session port: 33531
+  node2 auth session port: 36287
+  groupId: CE12E0CBD05A5DB37EEB3BD126888D6FF95829AF745C7A640779F8B2AD4DD70F
+  device trust verified (PAIR_JOIN_RESULT result=0)
+[6/7] starting bridge on the guest 16550
+  [node 12347] peer=192.168.10.2 authPort=33531
+  [node 12347] SESSION_SERVER result=0
+  [node 12347] [COMM]SoftBusClientStub::OnReceived, code = 265
+  [node 12347] [COMM]SoftBusClientStub::OnReceived, code = 262
+  [node 12347] BRIDGE_RAW_MODE path=/dev/ttyS0 tcsetattr=0 errno=2
+  [node 12347] BRIDGE_TERMIOS icanon=0 echo=0 isig=0 vmin=1 vtime=0
+  [node 12347] BRIDGE_CHANNEL path=/dev/ttyS0 seconds=240
+  letting the peer bus settle before the active side joins
+  [node 12346] peer=192.168.10.3 authPort=36287
+  [node 12346] SESSION_SERVER result=0
+  [node 12346] [COMM]SoftBusClientStub::OnReceived, code = 265
+  [node 12346] [COMM]SoftBusClientStub::OnReceived, code = 262
+  [node 12346] BRIDGE_RAW_MODE path=/dev/ttyS0 tcsetattr=0 errno=2
+  [node 12346] BRIDGE_TERMIOS icanon=0 echo=0 isig=0 vmin=1 vtime=0
+  [node 12346] BRIDGE_CHANNEL path=/dev/ttyS0 seconds=240
+  [node 12346] [COMM]SoftBusClientStub::OnReceived, code = 264
+  channel open on at least one node - host frames released
+[7/7] waiting for the host side
+
+[
+    {
+        "port":  19627,
+        "accepted":  true,
+        "go":  true,
+        "attempts":  0,
+        "hello_reply":  null,
+        "discover_reply":  null,
+        "first_reply_kind":  null,
+        "send_message_id":  "cross-19627-1789546151",
+        "send_ack_ok":  true,
+        "recv_frames":  [
+
+                        ],
+        "raw_tx_len":  0,
+        "raw_variant_lens":  [
+
+                             ],
+        "raw_rx_len":  null,
+        "raw_rx_hex":  "",
+        "raw_rx_ascii":  "",
+        "error":  null,
+        "frames_seen":  [
+                            "__unparsable__",
+                            "send_ok"
+                        ]
+    },
+    {
+        "port":  19628,
+        "accepted":  true,
+        "go":  true,
+        "attempts":  0,
+        "hello_reply":  null,
+        "discover_reply":  null,
+        "first_reply_kind":  null,
+        "send_message_id":  "cross-19628-1789546151",
+        "send_ack_ok":  true,
+        "recv_frames":  [
+
+                        ],
+        "raw_tx_len":  0,
+        "raw_variant_lens":  [
+
+                             ],
+        "raw_rx_len":  null,
+        "raw_rx_hex":  "",
+        "raw_rx_ascii":  "",
+        "error":  null,
+        "frames_seen":  [
+                            "send_ok"
+                        ]
+    }
+]
+cross-device counters: send_acked=2 recv_seen=0
+--- guest bridge logs ---
+  [node 12346] SESSION_SERVER result=0
+  [node 12346] BRIDGE_RAW_MODE path=/dev/ttyS0 tcsetattr=0 errno=2
+  [node 12346] BRIDGE_TERMIOS icanon=0 echo=0 isig=0 vmin=1 vtime=0
+  [node 12346] BRIDGE_CHANNEL path=/dev/ttyS0 seconds=240
+  [node 12346] BRIDGE_JOIN_REQUEST ip=192.168.10.3 result=0
+  [node 12346] BRIDGE_OPEN_SESSION id=1 peer=4876aaa550fb7be51e1957071217d5f61c238e2b82a1e916e555de69634f5c7d
+  [node 12346] SESSION_OPENED id=1 result=0 outbound=1
+  [node 12346] SESSION_OPENED id=2 result=0 outbound=1
+  [node 12346] BRIDGE_SESSION_NOT_CONFIRMED outbound=1 last=2
+  [node 12346] BRIDGE_SEND message_id=cross-19627-1789546151 bytes=113 result=0 session=1
+  [node 12347] SESSION_SERVER result=0
+  [node 12347] BRIDGE_RAW_MODE path=/dev/ttyS0 tcsetattr=0 errno=2
+  [node 12347] BRIDGE_TERMIOS icanon=0 echo=0 isig=0 vmin=1 vtime=0
+  [node 12347] BRIDGE_CHANNEL path=/dev/ttyS0 seconds=240
+  [node 12347] BRIDGE_JOIN_REQUEST ip=192.168.10.2 result=0
+  [node 12347] SESSION_OPENED id=1 result=0 outbound=-1
+  [node 12347] BRIDGE_OPEN_SESSION id=2 peer=1b5644a3341a1655f2f30129d18f872266e8ad06dc4e4e85d47445ea5c7094de
+  [node 12347] SESSION_OPENED id=2 result=0 outbound=2
+  [node 12347] BRIDGE_SEND message_id=cross-19628-1789546151 bytes=113 result=0 session=2
+VERDICT=BRIDGE_CHANNEL_FAILED

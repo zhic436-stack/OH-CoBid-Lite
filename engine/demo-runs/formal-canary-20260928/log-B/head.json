@@ -1,0 +1,8 @@
+{
+  "checksum": "40510c58aae9fa961308afd5c7aa47e52bfdc11e6efb6c86f57cfa9a13ea6be6",
+  "event_id": "0032-canary_finalized",
+  "schema_version": 2,
+  "seq": 32,
+  "stream_id": "stream",
+  "updated_at": 1790527230.413165
+}

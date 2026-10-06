@@ -1,0 +1,39 @@
+{
+  "checksum": "40835a31be8c705a6203b607042b9c91c424ebb4d2a9a2a52bec49c2ab0e8b47",
+  "context_pack": {
+    "id": "legacy-full-history",
+    "version": 1
+  },
+  "created_at": 1790833100.6897988,
+  "finish_extra": {
+    "state": "LOCK_RESOLVED",
+    "verification_grade": "REVIEWED"
+  },
+  "finished_at": 1790833100.711722,
+  "latest_seq": 5,
+  "latest_step_id": "lock",
+  "meta": {
+    "level": 1,
+    "task_sha256": "ae9f07416ada2fb8b900560252a6b5f3f9174f18426778154a67e994f54298f4",
+    "team": {
+      "critic_families": [
+        "deepseek"
+      ],
+      "critics": [
+        "deepseek-chat"
+      ],
+      "heterogeneity_degraded": false,
+      "level": 1,
+      "planner": "gpt-5.5",
+      "verifiers": [
+        "glm-4-flash"
+      ]
+    }
+  },
+  "run_id": "20261001-133820-792d3c87",
+  "schema_version": 1,
+  "status": "DONE",
+  "step_count": 5,
+  "updated_at": 1790833100.7117217,
+  "workflow_fingerprint": "9efcda64349988ecafc5c17d0d182de835d6982543291e5c33cb36a2bd3ccf3f"
+}

@@ -1,0 +1,20 @@
+{
+  "checksum": "b4d7d7060e523566fee54316a62cb3b033990d56c5b2b1bdc14b9e64fde5373d",
+  "context_pack": {
+    "id": "legacy-full-history",
+    "version": 1
+  },
+  "created_at": 1790835957.8232698,
+  "latest_seq": 3,
+  "latest_step_id": "decision",
+  "meta": {
+    "kind": "P1-D review",
+    "task_id": "T1"
+  },
+  "run_id": "review-T1",
+  "schema_version": 1,
+  "status": "RUNNING",
+  "step_count": 3,
+  "updated_at": 1790835957.885024,
+  "workflow_fingerprint": null
+}

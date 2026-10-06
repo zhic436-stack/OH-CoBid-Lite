@@ -1,0 +1,26 @@
+{
+  "checksum": "f3f4fc2d55763dc372969c8267c36ca84fb82a65bbfc3bfbf77fd9a99c01e4c6",
+  "event_id": "0010-observation",
+  "kind": "observation",
+  "parent": "0008-model_call",
+  "payload": {
+    "action": "list_dir",
+    "result": {
+      "items": [
+        "__pycache__/",
+        "check_port_fix.py",
+        "check_range.py",
+        "port_util.py",
+        "test_port_util.py"
+      ],
+      "kind": "list_dir",
+      "ok": true,
+      "path": "sandbox"
+    }
+  },
+  "prev": "0009-list_dir",
+  "schema_version": 2,
+  "seq": 10,
+  "stream_id": "T1",
+  "ts": 1790527214.1660388
+}

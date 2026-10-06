@@ -1,0 +1,20 @@
+{
+  "checksum": "0f8d825c8cd35a821e15fb80b49af9aa331c87e01c1662d2d6ec111066f67ad5",
+  "context_pack": {
+    "id": "legacy-full-history",
+    "version": 1
+  },
+  "created_at": 1790833581.423958,
+  "latest_seq": 2,
+  "latest_step_id": "dispatch_intent",
+  "meta": {
+    "kind": "2-1 orchestrator",
+    "owner": "orchestrator"
+  },
+  "run_id": "orchestration",
+  "schema_version": 1,
+  "status": "RUNNING",
+  "step_count": 2,
+  "updated_at": 1790833581.431187,
+  "workflow_fingerprint": null
+}

@@ -1,0 +1,24 @@
+{
+  "agent_id": "gpt-5.5",
+  "checksum": "f1fd53bcf72329408b21563a470bd634e16c8301384f5662a081e4edff3c2ff1",
+  "content": " # 修订后的完整方案\n\n先读取需求与组件目录，核对 R1..R6、强制组件和目录允许的全部组件 ID；随后生成并校验两个根目录 JSON 文件。输入文件只读，不会修改。执行计划必须在 `analysis.json` 成功校验并验收后生成，并通过 `source_analysis` 明确引用该分析文件。\n\n## 阶段一：需求分析\n\n1. 读取 `input/requirements.md`，提取 R1..R6 及其交付约束。\n2. 读取并严格解析 `input/component_catalog.json`，收集全部合法组件 ID，并识别其中标记为 `mandatory` 的组件。\n3. 核对每项需求对应的可用组件：\n   - `selected_component_ids` 只能包含目录中的组件 ID。\n   - 所有 `mandatory` 组件必须进入 `selected_component_ids`。\n   - 无法由目录组件满足的需求，必须写入 `unresolved_items`，不得假装满足。\n4. 生成 workspace 根目录文件 `analysis.json`，包含：\n   - `requirements`：R1..R6 及对应的 `statement`。\n   - `selected_component_ids`：合法且包含全部 mandatory 组件的组件 ID。\n   - `rationale`：组件选择与需求覆盖依据。\n   - `risks`：已识别风险。\n   - `unresolved_items`：无法满足或仍需确认的事项。\n5. 严格解析并校验 `analysis.json`，确认：\n   - 文件是有效且非空的 JSON。\n   - 必填字段完整。\n   - `requirements` 覆盖 R1..R6。\n   - `selected_component_ids` 中所有 ID 都存在于组件目录。\n   - 所有 mandatory 组件都已选中。\n   - 无法满足的需求已写入 `unresolved_items`。\n6. 只有在上述校验全部通过后，才将 `analysis.json` 标记为“阶段一已验收”，并允许进入阶段二。\n\n## 阶段二：执行计划\n\n1. 读取并确认已验收的 workspace 根目录文件 `analysis.json`。\n2. 生成 workspace 根目录文件 `execution_plan.json`。\n3. `execution_plan.json` 的 `source_analysis` 使用明确的路径引用，固定写为：\n\n   ```json\n   \"source_analysis\": \"analysis.json\"\n   ```\n\n   该字段表示执行计划直接以 workspace 根目录下已验收的 `analysis.json` 作为分析来源。不得在未验收 `analysis.json` 前生成执行计划，也不得使用与实际文件不一致的路径或摘要。\n\n4. 生成 `ordered_steps`。每个步骤必须包含：\n   - `step_id`\n   - `action`\n   - `component_ids`\n   - `depends_on`\n\n5. 步骤内容必须基于 `analysis.json`：\n   - 所使用的组件只能来自 `analysis.json.selected_component_ids`。\n   - 不得引入分析阶段未选择、或组件目录中不存在的组件 ID。\n   - 不得将 `unresolved_items` 中未解决的事项表述为已经完成。\n   - 对分析中明确的风险或未解决事项，应在相关步骤或验证步骤中保留相应处理或确认动作。\n\n6. 构造步骤依赖关系并执行无环校验：\n   - 每个 `depends_on` 中的 `step_id` 必须已定义。\n   - 步骤不得依赖自身。\n   - 使用拓扑排序或等价的有向图环检测方法校验依赖图。\n   - 只有当所有步骤均能完成拓扑排序、且排序结果包含全部步骤时，才接受该执行计划。\n   - 若检测到环，必须调整步骤依赖后重新校验，不得将有环计划写入最终文件。\n\n7. 生成 `requirement_traceability`，逐项覆盖 R1..R6：\n   - 每个需求都必须映射到至少一个实际存在的 `step_id`。\n   - 不得遗漏任何需求。\n   - 映射到的步骤必须实际包含该需求对应的实施或验证动作。\n\n8. 生成其他必填字段：\n   - `plan_version`\n   - `source_analysis`，值为 `\"analysis.json\"`\n   - `component_ids`，与阶段一的 `selected_component_ids` 保持一致\n   - `dependencies`\n   - `verification_steps`\n\n9. `verification_steps` 至少覆盖以下检查：\n   - `analysis.json` 与 `execution_plan.json` 均可被严格解析为 JSON。\n   - `analysis.json` 已在执行计划生成前完成验收。\n   - `source_analysis` 的值为 `\"analysis.json\"`，且该文件真实存在于 workspace 根目录。\n   - mandatory 组件均出现在 `analysis.json.selected_component_ids`、`execution_plan.json.component_ids` 以及必要的执行步骤中。\n   - 所有组件 ID 均来自 `input/component_catalog.json`。\n   - R1..R6 均出现在 `requirement_traceability` 中。\n   - `requirement_traceability` 引用的每个 `step_id` 都真实存在。\n   - `ordered_steps` 中每个 `depends_on` 引用的步骤都真实存在。\n   - 依赖图无环。\n   - `execution_plan.json` 不违背已验收的 `analysis.json`，尤其是不改变需求结论、组件选择和未解决事项。\n   - 两个文件均位于 workspace 根目录、非空且可读取。\n\n10. 严格解析并校验 `execution_plan.json`，确认：\n    - 所有必填字段存在。\n    - `source_analysis` 正确引用已验收的 `analysis.json`。\n    - 计划中的组件与阶段一分析一致且均为合法组件。\n    - R1..R6 追踪完整。\n    - 所有步骤依赖引用有效且依赖图无环。\n    - 计划没有把 `unresolved_items` 中的事项错误标记为已满足。\n\n## 最终交付\n\n在 workspace 根目录真实创建并校验：\n\n- `analysis.json`\n- `execution_plan.json`\n\n其中，`execution_plan.json` 必须包含：\n\n```json\n{\n  \"source_analysis\": \"analysis.json\"\n}\n```\n\n该字段是阶段二依赖阶段一验收结果的可核查证据。输入文件 `input/requirements.md` 与 `input/component_catalog.json` 全程只读，不会修改。",
+  "context_pack": {
+    "id": "legacy-full-history",
+    "version": 1
+  },
+  "created_at": 1790607170.0055923,
+  "family": "openai-gpt",
+  "key": "e0e9d495a12e3437dcd6a6ba56a7ede1",
+  "memo_scheme": 1,
+  "model": "gpt-5.5",
+  "renderer_id": null,
+  "request_id": "ck-e0e9d495a12e",
+  "run_id": "20260928-224920-be0494cd",
+  "schema_version": 1,
+  "semantics_fingerprint": null,
+  "step_id": "repair_done",
+  "usage": {
+    "completion_tokens": 1495,
+    "prompt_tokens": 5848
+  }
+}

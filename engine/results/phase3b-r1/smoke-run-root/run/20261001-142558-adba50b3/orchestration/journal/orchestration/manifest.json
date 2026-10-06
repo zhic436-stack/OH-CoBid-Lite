@@ -1,0 +1,39 @@
+{
+  "checksum": "e4c4612cab3c16a88d081ef862ff1fac06cce7410982b0be949b97cf70581d47",
+  "context_pack": {
+    "id": "legacy-full-history",
+    "version": 1
+  },
+  "created_at": 1790836013.09953,
+  "finish_extra": {
+    "exactly_once_claim": false,
+    "outcome": {
+      "causally_blocked": [
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "reason": "存在 root blocker，且没有合法前进路径（传递闭包）",
+      "root_blockers": [
+        "T1"
+      ],
+      "status": "BLOCKED",
+      "waiting_on": []
+    },
+    "owner": "orchestrator",
+    "recovery_principle": "safe_boundary_resume + ambiguous_side_effect_fail_closed"
+  },
+  "finished_at": 1790836101.66682,
+  "latest_seq": 9,
+  "latest_step_id": "run_terminal_committed",
+  "meta": {
+    "kind": "2-1 orchestrator",
+    "owner": "orchestrator"
+  },
+  "run_id": "orchestration",
+  "schema_version": 1,
+  "status": "BLOCKED",
+  "step_count": 9,
+  "updated_at": 1790836101.670103,
+  "workflow_fingerprint": null
+}

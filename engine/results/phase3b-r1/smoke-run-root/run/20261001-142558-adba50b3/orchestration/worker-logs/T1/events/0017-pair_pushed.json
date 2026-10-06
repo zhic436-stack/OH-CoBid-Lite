@@ -1,0 +1,30 @@
+{
+  "checksum": "4da2acdabd6412d799477a2b23784f7521ef896c93282331bf093528c7ab3339",
+  "event_id": "0017-pair_pushed",
+  "kind": "pair_pushed",
+  "parent": null,
+  "payload": {
+    "assistant_raw": "{\"action\": \"run_command\", \"command\": \"find . -maxdepth 1 -type f -printf '%f\\\\n'\"}",
+    "command": "find . -maxdepth 1 -type f -printf '%f\\n'",
+    "content_sha256": null,
+    "exit_code": null,
+    "index": 3,
+    "kind": "run_command",
+    "ok": false,
+    "path": null,
+    "request": {
+      "action": "run_command",
+      "command": "find . -maxdepth 1 -type f -printf '%f\\n'"
+    },
+    "request_role": "semantic_evidence_only",
+    "serialization": "serialize_assistant",
+    "serialized_matches": true,
+    "sha256": null,
+    "user_raw": "观察结果：{\"ok\": false, \"kind\": \"DENIED\", \"command\": \"find . -maxdepth 1 -type f -printf '%f\\\\n'\", \"reason\": \"命令不在允许前缀内\"}"
+  },
+  "prev": "0016-observation",
+  "schema_version": 2,
+  "seq": 17,
+  "stream_id": "T1",
+  "ts": 1790836099.440345
+}

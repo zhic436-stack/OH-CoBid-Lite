@@ -1,0 +1,1376 @@
+{
+  "generated_at": "2026-09-29 22:16:53",
+  "phase": "2A-R",
+  "revision": 2,
+  "supersedes": {
+    "invalid_revision_1_sha256": "2260e9977717ff26aaf3fad2baee567b2f503f9dc46a992b8454637a0f9fd40c",
+    "reason": "PHASE2A_CLAIM_INHERITANCE_FAILURE_SILENT（silent read → 24 条丢失）"
+  },
+  "canonical_claim_source": "PHASE1C_BUNDLE_V1_CLAIM_MAP",
+  "phase1b_crosscheck": "PASS",
+  "project_name": "面向OpenHarmony的多Agent自主协商系统",
+  "english_working_name": "CoBid",
+  "core_positioning": "一个面向 OpenHarmony 场景的异构多 Agent 自主协商与任务执行系统，重点研究如何以较低 token/协调成本组织认知能力不同的 AI Agent，通过结构化异议、证据门控、能力约束、任务编排、执行与审查机制完成复杂任务。",
+  "slogan": "共享事实，不共享脑子",
+  "inherited_claim_count": 24,
+  "inherited_status_counts": {
+    "PARTIAL": 8,
+    "UNVERIFIED": 13,
+    "PROVEN": 3
+  },
+  "new_claim_count": 16,
+  "total_claims": 40,
+  "status_distribution": {
+    "PARTIAL": 9,
+    "UNVERIFIED": 13,
+    "PROVEN": 16,
+    "NOT_APPLICABLE": 2
+  },
+  "layers": {
+    "A_agent_coordination_core": "强",
+    "B_platform_adaptation": "中（资产在、链未闭合）",
+    "C_target_openharmony_native_execution": "未验证"
+  },
+  "claims": [
+    {
+      "claim_id": "L4-001",
+      "canonical_claim": "L4/bridge 桥存在并可运行",
+      "claim_type": "COMPATIBILITY",
+      "domain": "COMPATIBILITY_STACK_EVIDENCE",
+      "status": "PARTIAL",
+      "confidence_basis": "Phase 1C canonical bundle（primary source）",
+      "evidence_refs": [
+        "phase1c/bundle-v1/objects/sha256/7159a8f7c53c8b8bc5ab0ec87484af94471d74dd7cf0db9bfcb36933e15bacc2",
+        "phase1c/bundle-v1/objects/sha256/924e616c765ea6a8a5045f4c1d5d214dd8cd7dbfe32460c10be28e00cc72e5b3",
+        "phase1c/bundle-v1/objects/sha256/919c47ffaffd6d5cb7bbb83481a7418ad968d0d6ea84f5d4bac14d6b91bcbf7a",
+        "phase1c/bundle-v1/objects/sha256/1053b99caa96eff4772e64c1f4503272b3ff4fd73d8bcb35b49c9cb99e5a112e",
+        "phase1c/bundle-v1/objects/sha256/4751f29b972ca50071f88f27482479f23de8165dc6985a5b3f4f2587e85067a2",
+        "phase1c/bundle-v1/objects/sha256/dcbc2ba336d958fbb5eb5d2cdb04689a0a8f54e7ee8dbe45a391660ae5305a11",
+        "phase1c/bundle-v1/objects/sha256/6949607b4551bf12ce571d638332934f9c45f2941464bf28dcff9dbc852d85c9",
+        "phase1c/bundle-v1/objects/sha256/7b4dc1ba9142932e3f195609973158488e29c25783aaea804d6e413d47198d3c",
+        "phase1c/bundle-v1/objects/sha256/f733f5d9ca0d484a7a53b927fd286aab437c2fd9f33817b9e4a9cc0f79c8fcca",
+        "phase1c/bundle-v1/objects/sha256/19fff422c8e503888044e9b6aff9a4bd7c28cbf9ea70b1f856ba0734d28534c6"
+      ],
+      "evidence_bundle_object_hashes": [
+        "7159a8f7c53c8b8bc5ab0ec87484af94471d74dd7cf0db9bfcb36933e15bacc2",
+        "924e616c765ea6a8a5045f4c1d5d214dd8cd7dbfe32460c10be28e00cc72e5b3",
+        "919c47ffaffd6d5cb7bbb83481a7418ad968d0d6ea84f5d4bac14d6b91bcbf7a",
+        "1053b99caa96eff4772e64c1f4503272b3ff4fd73d8bcb35b49c9cb99e5a112e",
+        "4751f29b972ca50071f88f27482479f23de8165dc6985a5b3f4f2587e85067a2",
+        "dcbc2ba336d958fbb5eb5d2cdb04689a0a8f54e7ee8dbe45a391660ae5305a11",
+        "6949607b4551bf12ce571d638332934f9c45f2941464bf28dcff9dbc852d85c9",
+        "7b4dc1ba9142932e3f195609973158488e29c25783aaea804d6e413d47198d3c",
+        "f733f5d9ca0d484a7a53b927fd286aab437c2fd9f33817b9e4a9cc0f79c8fcca",
+        "19fff422c8e503888044e9b6aff9a4bd7c28cbf9ea70b1f856ba0734d28534c6"
+      ],
+      "allowed_wording": "允许：说明存在相关 evidence，并注明尚未闭合",
+      "forbidden_wording": "禁止：表述为已证明/已验证通过",
+      "caveats": [
+        "存在相关 raw evidence 文件（关键 flag），但尚未机械闭合（版本/双端 linkage 未确认）"
+      ],
+      "public_facing": true,
+      "suitable_for_readme": false,
+      "suitable_for_ppt": true,
+      "suitable_for_demo": false,
+      "suitable_for_defense": true,
+      "historical_source_phase": "1C"
+    },
+    {
+      "claim_id": "L4-002",
+      "canonical_claim": "观察到跨节点双向通信（A→B 与 B→A）",
+      "claim_type": "COMPATIBILITY",
+      "domain": "COMPATIBILITY_STACK_EVIDENCE",
+      "status": "PARTIAL",
+      "confidence_basis": "Phase 1C canonical bundle（primary source）",
+      "evidence_refs": [
+        "phase1c/bundle-v1/objects/sha256/7159a8f7c53c8b8bc5ab0ec87484af94471d74dd7cf0db9bfcb36933e15bacc2",
+        "phase1c/bundle-v1/objects/sha256/924e616c765ea6a8a5045f4c1d5d214dd8cd7dbfe32460c10be28e00cc72e5b3",
+        "phase1c/bundle-v1/objects/sha256/919c47ffaffd6d5cb7bbb83481a7418ad968d0d6ea84f5d4bac14d6b91bcbf7a",
+        "phase1c/bundle-v1/objects/sha256/1053b99caa96eff4772e64c1f4503272b3ff4fd73d8bcb35b49c9cb99e5a112e",
+        "phase1c/bundle-v1/objects/sha256/4751f29b972ca50071f88f27482479f23de8165dc6985a5b3f4f2587e85067a2",
+        "phase1c/bundle-v1/objects/sha256/dcbc2ba336d958fbb5eb5d2cdb04689a0a8f54e7ee8dbe45a391660ae5305a11",
+        "phase1c/bundle-v1/objects/sha256/6949607b4551bf12ce571d638332934f9c45f2941464bf28dcff9dbc852d85c9",
+        "phase1c/bundle-v1/objects/sha256/7b4dc1ba9142932e3f195609973158488e29c25783aaea804d6e413d47198d3c",
+        "phase1c/bundle-v1/objects/sha256/f733f5d9ca0d484a7a53b927fd286aab437c2fd9f33817b9e4a9cc0f79c8fcca",
+        "phase1c/bundle-v1/objects/sha256/19fff422c8e503888044e9b6aff9a4bd7c28cbf9ea70b1f856ba0734d28534c6"
+      ],
+      "evidence_bundle_object_hashes": [
+        "7159a8f7c53c8b8bc5ab0ec87484af94471d74dd7cf0db9bfcb36933e15bacc2",
+        "924e616c765ea6a8a5045f4c1d5d214dd8cd7dbfe32460c10be28e00cc72e5b3",
+        "919c47ffaffd6d5cb7bbb83481a7418ad968d0d6ea84f5d4bac14d6b91bcbf7a",
+        "1053b99caa96eff4772e64c1f4503272b3ff4fd73d8bcb35b49c9cb99e5a112e",
+        "4751f29b972ca50071f88f27482479f23de8165dc6985a5b3f4f2587e85067a2",
+        "dcbc2ba336d958fbb5eb5d2cdb04689a0a8f54e7ee8dbe45a391660ae5305a11",
+        "6949607b4551bf12ce571d638332934f9c45f2941464bf28dcff9dbc852d85c9",
+        "7b4dc1ba9142932e3f195609973158488e29c25783aaea804d6e413d47198d3c",
+        "f733f5d9ca0d484a7a53b927fd286aab437c2fd9f33817b9e4a9cc0f79c8fcca",
+        "19fff422c8e503888044e9b6aff9a4bd7c28cbf9ea70b1f856ba0734d28534c6"
+      ],
+      "allowed_wording": "允许：说明存在相关 evidence，并注明尚未闭合",
+      "forbidden_wording": "禁止：表述为已证明/已验证通过",
+      "caveats": [
+        "存在相关 raw evidence 文件（关键 flag），但尚未机械闭合（版本/双端 linkage 未确认）"
+      ],
+      "public_facing": true,
+      "suitable_for_readme": false,
+      "suitable_for_ppt": true,
+      "suitable_for_demo": false,
+      "suitable_for_defense": true,
+      "historical_source_phase": "1C"
+    },
+    {
+      "claim_id": "L4-003",
+      "canonical_claim": "L4 六项 criteria 逐项有 raw evidence 且全部通过",
+      "claim_type": "COMPATIBILITY",
+      "domain": "COMPATIBILITY_STACK_EVIDENCE",
+      "status": "UNVERIFIED",
+      "confidence_basis": "Phase 1C canonical bundle（primary source）",
+      "evidence_refs": [
+        "phase1c/bundle-v1/objects/sha256/262897215feed8d4d947c2f031e1b74a69b87b4c283e9ffd2f429d7e0d954912",
+        "phase1c/bundle-v1/objects/sha256/742d78b6562a62de2ee04d4cc38ddfc17f8246ad619df6d7f5d01dc787886c70",
+        "phase1c/bundle-v1/objects/sha256/7159a8f7c53c8b8bc5ab0ec87484af94471d74dd7cf0db9bfcb36933e15bacc2",
+        "phase1c/bundle-v1/objects/sha256/924e616c765ea6a8a5045f4c1d5d214dd8cd7dbfe32460c10be28e00cc72e5b3",
+        "phase1c/bundle-v1/objects/sha256/53813edc0b50b04be3ed3c4681efd7099740ab5cafcfd8ec38ed6ced52763394",
+        "phase1c/bundle-v1/objects/sha256/6949607b4551bf12ce571d638332934f9c45f2941464bf28dcff9dbc852d85c9",
+        "phase1c/bundle-v1/objects/sha256/7b4dc1ba9142932e3f195609973158488e29c25783aaea804d6e413d47198d3c",
+        "phase1c/bundle-v1/objects/sha256/f733f5d9ca0d484a7a53b927fd286aab437c2fd9f33817b9e4a9cc0f79c8fcca",
+        "phase1c/bundle-v1/objects/sha256/19fff422c8e503888044e9b6aff9a4bd7c28cbf9ea70b1f856ba0734d28534c6",
+        "phase1c/bundle-v1/objects/sha256/6c0614e5a3cd635151eb8a4cca567746784690f073545415098d1d504b28b3b7"
+      ],
+      "evidence_bundle_object_hashes": [
+        "262897215feed8d4d947c2f031e1b74a69b87b4c283e9ffd2f429d7e0d954912",
+        "742d78b6562a62de2ee04d4cc38ddfc17f8246ad619df6d7f5d01dc787886c70",
+        "7159a8f7c53c8b8bc5ab0ec87484af94471d74dd7cf0db9bfcb36933e15bacc2",
+        "924e616c765ea6a8a5045f4c1d5d214dd8cd7dbfe32460c10be28e00cc72e5b3",
+        "53813edc0b50b04be3ed3c4681efd7099740ab5cafcfd8ec38ed6ced52763394",
+        "6949607b4551bf12ce571d638332934f9c45f2941464bf28dcff9dbc852d85c9",
+        "7b4dc1ba9142932e3f195609973158488e29c25783aaea804d6e413d47198d3c",
+        "f733f5d9ca0d484a7a53b927fd286aab437c2fd9f33817b9e4a9cc0f79c8fcca",
+        "19fff422c8e503888044e9b6aff9a4bd7c28cbf9ea70b1f856ba0734d28534c6",
+        "6c0614e5a3cd635151eb8a4cca567746784690f073545415098d1d504b28b3b7"
+      ],
+      "allowed_wording": "允许：列为待验证项",
+      "forbidden_wording": "禁止：作为已成立事实对外陈述",
+      "caveats": [
+        "acceptance JSON=0；未见六项逐项 raw evidence"
+      ],
+      "public_facing": true,
+      "suitable_for_readme": false,
+      "suitable_for_ppt": false,
+      "suitable_for_demo": false,
+      "suitable_for_defense": true,
+      "historical_source_phase": "1C"
+    },
+    {
+      "claim_id": "L4-004",
+      "canonical_claim": "L4 验证在 native OpenHarmony 上完成",
+      "claim_type": "COMPATIBILITY",
+      "domain": "NATIVE_OPENHARMONY_EVIDENCE",
+      "status": "UNVERIFIED",
+      "confidence_basis": "Phase 1C canonical bundle（primary source）",
+      "evidence_refs": [
+        "phase1c/bundle-v1/objects/sha256/7159a8f7c53c8b8bc5ab0ec87484af94471d74dd7cf0db9bfcb36933e15bacc2",
+        "phase1c/bundle-v1/objects/sha256/924e616c765ea6a8a5045f4c1d5d214dd8cd7dbfe32460c10be28e00cc72e5b3",
+        "phase1c/bundle-v1/objects/sha256/abfa65a079520d2fce297f2c9906cb05933406fc09a921e2aaf087785f92bbaa",
+        "phase1c/bundle-v1/objects/sha256/6ef8cc93f6ecd487efb3e742323c9c454d94bf03da54746d62ba35eaf30b409b",
+        "phase1c/bundle-v1/objects/sha256/b71e3e25dac711ff5789c73575f72cebd71b8063bd5455a2293564d57b09af46",
+        "phase1c/bundle-v1/objects/sha256/3bfa85da7455bf77ab194f46a8df78837a48794e0d8cb260d617902ee19d51dd",
+        "phase1c/bundle-v1/objects/sha256/fbb865e61150f184e39cdf85cf9728ca06007621674d9376df8a9665df26c81b",
+        "phase1c/bundle-v1/objects/sha256/6949607b4551bf12ce571d638332934f9c45f2941464bf28dcff9dbc852d85c9",
+        "phase1c/bundle-v1/objects/sha256/7b4dc1ba9142932e3f195609973158488e29c25783aaea804d6e413d47198d3c",
+        "phase1c/bundle-v1/objects/sha256/f733f5d9ca0d484a7a53b927fd286aab437c2fd9f33817b9e4a9cc0f79c8fcca"
+      ],
+      "evidence_bundle_object_hashes": [
+        "7159a8f7c53c8b8bc5ab0ec87484af94471d74dd7cf0db9bfcb36933e15bacc2",
+        "924e616c765ea6a8a5045f4c1d5d214dd8cd7dbfe32460c10be28e00cc72e5b3",
+        "abfa65a079520d2fce297f2c9906cb05933406fc09a921e2aaf087785f92bbaa",
+        "6ef8cc93f6ecd487efb3e742323c9c454d94bf03da54746d62ba35eaf30b409b",
+        "b71e3e25dac711ff5789c73575f72cebd71b8063bd5455a2293564d57b09af46",
+        "3bfa85da7455bf77ab194f46a8df78837a48794e0d8cb260d617902ee19d51dd",
+        "fbb865e61150f184e39cdf85cf9728ca06007621674d9376df8a9665df26c81b",
+        "6949607b4551bf12ce571d638332934f9c45f2941464bf28dcff9dbc852d85c9",
+        "7b4dc1ba9142932e3f195609973158488e29c25783aaea804d6e413d47198d3c",
+        "f733f5d9ca0d484a7a53b927fd286aab437c2fd9f33817b9e4a9cc0f79c8fcca"
+      ],
+      "allowed_wording": "允许：列为待验证项",
+      "forbidden_wording": "禁止：作为已成立事实对外陈述",
+      "caveats": [
+        "无 native OH 证据"
+      ],
+      "public_facing": true,
+      "suitable_for_readme": false,
+      "suitable_for_ppt": false,
+      "suitable_for_demo": false,
+      "suitable_for_defense": true,
+      "historical_source_phase": "1C"
+    },
+    {
+      "claim_id": "CS-001",
+      "canonical_claim": "运行于 openEuler Embedded（版本可从 raw 证据确认）",
+      "claim_type": "COMPATIBILITY",
+      "domain": "COMPATIBILITY_STACK_EVIDENCE",
+      "status": "PARTIAL",
+      "confidence_basis": "Phase 1C canonical bundle（primary source）",
+      "evidence_refs": [
+        "phase1c/bundle-v1/objects/sha256/1053b99caa96eff4772e64c1f4503272b3ff4fd73d8bcb35b49c9cb99e5a112e",
+        "phase1c/bundle-v1/objects/sha256/5e5c15b31bc7cd378ab4b2f525ddb237a92a9b2b63632218d42fa4aeb8282a21",
+        "phase1c/bundle-v1/objects/sha256/a063b49457c33fac03cfa1c40334b4f59372eedf4eff63e8b3f412ab88f7751a",
+        "phase1c/bundle-v1/objects/sha256/05ce26910fc0aa02235658959441fdf42f758c6afa88872f7f828899fe736632",
+        "phase1c/bundle-v1/objects/sha256/6852c2fa2f6569f14089b3cdd40e8803ebd7b7432f3c70f78d61c432727bffa2",
+        "phase1c/bundle-v1/objects/sha256/a583945ccc123aefd6d1a980deaa4bcbf75703c3b0020528c28bd5a153c1c3f3",
+        "phase1c/bundle-v1/objects/sha256/ecac4238ec0b887f92953e3d9a99ae85d4649e4495cfe5a00dca00ae7565e326",
+        "phase1c/bundle-v1/objects/sha256/87a54cec52b8a6f04b17af3c9625e3aaaf6c0a3d6067bf196be2a0fe44e78329"
+      ],
+      "evidence_bundle_object_hashes": [
+        "1053b99caa96eff4772e64c1f4503272b3ff4fd73d8bcb35b49c9cb99e5a112e",
+        "5e5c15b31bc7cd378ab4b2f525ddb237a92a9b2b63632218d42fa4aeb8282a21",
+        "a063b49457c33fac03cfa1c40334b4f59372eedf4eff63e8b3f412ab88f7751a",
+        "05ce26910fc0aa02235658959441fdf42f758c6afa88872f7f828899fe736632",
+        "6852c2fa2f6569f14089b3cdd40e8803ebd7b7432f3c70f78d61c432727bffa2",
+        "a583945ccc123aefd6d1a980deaa4bcbf75703c3b0020528c28bd5a153c1c3f3",
+        "ecac4238ec0b887f92953e3d9a99ae85d4649e4495cfe5a00dca00ae7565e326",
+        "87a54cec52b8a6f04b17af3c9625e3aaaf6c0a3d6067bf196be2a0fe44e78329"
+      ],
+      "allowed_wording": "允许：说明存在相关 evidence，并注明尚未闭合",
+      "forbidden_wording": "禁止：表述为已证明/已验证通过",
+      "caveats": [
+        "存在相关 raw evidence 文件（关键 flag），但尚未机械闭合（版本/双端 linkage 未确认）"
+      ],
+      "public_facing": true,
+      "suitable_for_readme": false,
+      "suitable_for_ppt": true,
+      "suitable_for_demo": false,
+      "suitable_for_defense": true,
+      "historical_source_phase": "1C"
+    },
+    {
+      "claim_id": "CS-002",
+      "canonical_claim": "使用 DSoftBus（版本可从 raw 证据确认）",
+      "claim_type": "COMPATIBILITY",
+      "domain": "COMPATIBILITY_STACK_EVIDENCE",
+      "status": "PARTIAL",
+      "confidence_basis": "Phase 1C canonical bundle（primary source）",
+      "evidence_refs": [
+        "phase1c/bundle-v1/objects/sha256/924e616c765ea6a8a5045f4c1d5d214dd8cd7dbfe32460c10be28e00cc72e5b3",
+        "phase1c/bundle-v1/objects/sha256/919c47ffaffd6d5cb7bbb83481a7418ad968d0d6ea84f5d4bac14d6b91bcbf7a",
+        "phase1c/bundle-v1/objects/sha256/4751f29b972ca50071f88f27482479f23de8165dc6985a5b3f4f2587e85067a2",
+        "phase1c/bundle-v1/objects/sha256/b71e3e25dac711ff5789c73575f72cebd71b8063bd5455a2293564d57b09af46",
+        "phase1c/bundle-v1/objects/sha256/a583945ccc123aefd6d1a980deaa4bcbf75703c3b0020528c28bd5a153c1c3f3",
+        "phase1c/bundle-v1/objects/sha256/ecac4238ec0b887f92953e3d9a99ae85d4649e4495cfe5a00dca00ae7565e326",
+        "phase1c/bundle-v1/objects/sha256/87a54cec52b8a6f04b17af3c9625e3aaaf6c0a3d6067bf196be2a0fe44e78329",
+        "phase1c/bundle-v1/objects/sha256/f8bfaf74a0024049c1eb32f8c4c3214a231c87e21a3f950e1be838bd6283a35e"
+      ],
+      "evidence_bundle_object_hashes": [
+        "924e616c765ea6a8a5045f4c1d5d214dd8cd7dbfe32460c10be28e00cc72e5b3",
+        "919c47ffaffd6d5cb7bbb83481a7418ad968d0d6ea84f5d4bac14d6b91bcbf7a",
+        "4751f29b972ca50071f88f27482479f23de8165dc6985a5b3f4f2587e85067a2",
+        "b71e3e25dac711ff5789c73575f72cebd71b8063bd5455a2293564d57b09af46",
+        "a583945ccc123aefd6d1a980deaa4bcbf75703c3b0020528c28bd5a153c1c3f3",
+        "ecac4238ec0b887f92953e3d9a99ae85d4649e4495cfe5a00dca00ae7565e326",
+        "87a54cec52b8a6f04b17af3c9625e3aaaf6c0a3d6067bf196be2a0fe44e78329",
+        "f8bfaf74a0024049c1eb32f8c4c3214a231c87e21a3f950e1be838bd6283a35e"
+      ],
+      "allowed_wording": "允许：说明存在相关 evidence，并注明尚未闭合",
+      "forbidden_wording": "禁止：表述为已证明/已验证通过",
+      "caveats": [
+        "存在相关 raw evidence 文件（关键 flag），但尚未机械闭合（版本/双端 linkage 未确认）"
+      ],
+      "public_facing": true,
+      "suitable_for_readme": false,
+      "suitable_for_ppt": true,
+      "suitable_for_demo": false,
+      "suitable_for_defense": true,
+      "historical_source_phase": "1C"
+    },
+    {
+      "claim_id": "CS-003",
+      "canonical_claim": "使用 QEMU 作为运行/模拟环境",
+      "claim_type": "COMPATIBILITY",
+      "domain": "COMPATIBILITY_STACK_EVIDENCE",
+      "status": "PARTIAL",
+      "confidence_basis": "Phase 1C canonical bundle（primary source）",
+      "evidence_refs": [
+        "phase1c/bundle-v1/objects/sha256/1053b99caa96eff4772e64c1f4503272b3ff4fd73d8bcb35b49c9cb99e5a112e",
+        "phase1c/bundle-v1/objects/sha256/abfa65a079520d2fce297f2c9906cb05933406fc09a921e2aaf087785f92bbaa",
+        "phase1c/bundle-v1/objects/sha256/6b433028d23011348ee89442ddadf05317cb59f4b83d5709bea75e812235531c",
+        "phase1c/bundle-v1/objects/sha256/6ef8cc93f6ecd487efb3e742323c9c454d94bf03da54746d62ba35eaf30b409b",
+        "phase1c/bundle-v1/objects/sha256/b71e3e25dac711ff5789c73575f72cebd71b8063bd5455a2293564d57b09af46",
+        "phase1c/bundle-v1/objects/sha256/a583945ccc123aefd6d1a980deaa4bcbf75703c3b0020528c28bd5a153c1c3f3",
+        "phase1c/bundle-v1/objects/sha256/ecac4238ec0b887f92953e3d9a99ae85d4649e4495cfe5a00dca00ae7565e326",
+        "phase1c/bundle-v1/objects/sha256/87a54cec52b8a6f04b17af3c9625e3aaaf6c0a3d6067bf196be2a0fe44e78329"
+      ],
+      "evidence_bundle_object_hashes": [
+        "1053b99caa96eff4772e64c1f4503272b3ff4fd73d8bcb35b49c9cb99e5a112e",
+        "abfa65a079520d2fce297f2c9906cb05933406fc09a921e2aaf087785f92bbaa",
+        "6b433028d23011348ee89442ddadf05317cb59f4b83d5709bea75e812235531c",
+        "6ef8cc93f6ecd487efb3e742323c9c454d94bf03da54746d62ba35eaf30b409b",
+        "b71e3e25dac711ff5789c73575f72cebd71b8063bd5455a2293564d57b09af46",
+        "a583945ccc123aefd6d1a980deaa4bcbf75703c3b0020528c28bd5a153c1c3f3",
+        "ecac4238ec0b887f92953e3d9a99ae85d4649e4495cfe5a00dca00ae7565e326",
+        "87a54cec52b8a6f04b17af3c9625e3aaaf6c0a3d6067bf196be2a0fe44e78329"
+      ],
+      "allowed_wording": "允许：说明存在相关 evidence，并注明尚未闭合",
+      "forbidden_wording": "禁止：表述为已证明/已验证通过",
+      "caveats": [
+        "存在相关 raw evidence 文件（关键 flag），但尚未机械闭合（版本/双端 linkage 未确认）"
+      ],
+      "public_facing": true,
+      "suitable_for_readme": false,
+      "suitable_for_ppt": true,
+      "suitable_for_demo": false,
+      "suitable_for_defense": true,
+      "historical_source_phase": "1C"
+    },
+    {
+      "claim_id": "CS-004",
+      "canonical_claim": "存在 LD_PRELOAD / shim 兼容机制",
+      "claim_type": "COMPATIBILITY",
+      "domain": "COMPATIBILITY_STACK_EVIDENCE",
+      "status": "PARTIAL",
+      "confidence_basis": "Phase 1C canonical bundle（primary source）",
+      "evidence_refs": [
+        "phase1c/bundle-v1/objects/sha256/5e5c15b31bc7cd378ab4b2f525ddb237a92a9b2b63632218d42fa4aeb8282a21",
+        "phase1c/bundle-v1/objects/sha256/a063b49457c33fac03cfa1c40334b4f59372eedf4eff63e8b3f412ab88f7751a",
+        "phase1c/bundle-v1/objects/sha256/3d514fad35131844afccb202aec9146b8b127ece55952788583085c6075450c0",
+        "phase1c/bundle-v1/objects/sha256/db9fa9b6702e94f8a34d1f15f3a30a0b23ce14e8df8aeaeb3be2dc25455d1217",
+        "phase1c/bundle-v1/objects/sha256/db4bcc0afe92a8fe6527c45d9a5c5fa93fd61e186771b676f5a378d46686cd04",
+        "phase1c/bundle-v1/objects/sha256/494cfd5446d83d4372e6632c4d724ecb824e5aa5a7374fcac3afa285d7009923",
+        "phase1c/bundle-v1/objects/sha256/a7fe6098a489eab0d1efd8e618a45ce7abde7a630aa5fb0a119adcbe34ca382a",
+        "phase1c/bundle-v1/objects/sha256/87a54cec52b8a6f04b17af3c9625e3aaaf6c0a3d6067bf196be2a0fe44e78329"
+      ],
+      "evidence_bundle_object_hashes": [
+        "5e5c15b31bc7cd378ab4b2f525ddb237a92a9b2b63632218d42fa4aeb8282a21",
+        "a063b49457c33fac03cfa1c40334b4f59372eedf4eff63e8b3f412ab88f7751a",
+        "3d514fad35131844afccb202aec9146b8b127ece55952788583085c6075450c0",
+        "db9fa9b6702e94f8a34d1f15f3a30a0b23ce14e8df8aeaeb3be2dc25455d1217",
+        "db4bcc0afe92a8fe6527c45d9a5c5fa93fd61e186771b676f5a378d46686cd04",
+        "494cfd5446d83d4372e6632c4d724ecb824e5aa5a7374fcac3afa285d7009923",
+        "a7fe6098a489eab0d1efd8e618a45ce7abde7a630aa5fb0a119adcbe34ca382a",
+        "87a54cec52b8a6f04b17af3c9625e3aaaf6c0a3d6067bf196be2a0fe44e78329"
+      ],
+      "allowed_wording": "允许：说明存在相关 evidence，并注明尚未闭合",
+      "forbidden_wording": "禁止：表述为已证明/已验证通过",
+      "caveats": [
+        "存在相关 raw evidence 文件（关键 flag），但尚未机械闭合（版本/双端 linkage 未确认）"
+      ],
+      "public_facing": true,
+      "suitable_for_readme": false,
+      "suitable_for_ppt": true,
+      "suitable_for_demo": false,
+      "suitable_for_defense": true,
+      "historical_source_phase": "1C"
+    },
+    {
+      "claim_id": "CS-005",
+      "canonical_claim": "compatibility stack 的完整组成与版本已由 raw 证据固定",
+      "claim_type": "COMPATIBILITY",
+      "domain": "COMPATIBILITY_STACK_EVIDENCE",
+      "status": "PARTIAL",
+      "confidence_basis": "Phase 1C canonical bundle（primary source）",
+      "evidence_refs": [
+        "phase1c/bundle-v1/objects/sha256/924e616c765ea6a8a5045f4c1d5d214dd8cd7dbfe32460c10be28e00cc72e5b3",
+        "phase1c/bundle-v1/objects/sha256/919c47ffaffd6d5cb7bbb83481a7418ad968d0d6ea84f5d4bac14d6b91bcbf7a",
+        "phase1c/bundle-v1/objects/sha256/1053b99caa96eff4772e64c1f4503272b3ff4fd73d8bcb35b49c9cb99e5a112e",
+        "phase1c/bundle-v1/objects/sha256/4751f29b972ca50071f88f27482479f23de8165dc6985a5b3f4f2587e85067a2",
+        "phase1c/bundle-v1/objects/sha256/abfa65a079520d2fce297f2c9906cb05933406fc09a921e2aaf087785f92bbaa",
+        "phase1c/bundle-v1/objects/sha256/6b433028d23011348ee89442ddadf05317cb59f4b83d5709bea75e812235531c",
+        "phase1c/bundle-v1/objects/sha256/6ef8cc93f6ecd487efb3e742323c9c454d94bf03da54746d62ba35eaf30b409b",
+        "phase1c/bundle-v1/objects/sha256/b71e3e25dac711ff5789c73575f72cebd71b8063bd5455a2293564d57b09af46",
+        "phase1c/bundle-v1/objects/sha256/5e5c15b31bc7cd378ab4b2f525ddb237a92a9b2b63632218d42fa4aeb8282a21",
+        "phase1c/bundle-v1/objects/sha256/a063b49457c33fac03cfa1c40334b4f59372eedf4eff63e8b3f412ab88f7751a"
+      ],
+      "evidence_bundle_object_hashes": [
+        "924e616c765ea6a8a5045f4c1d5d214dd8cd7dbfe32460c10be28e00cc72e5b3",
+        "919c47ffaffd6d5cb7bbb83481a7418ad968d0d6ea84f5d4bac14d6b91bcbf7a",
+        "1053b99caa96eff4772e64c1f4503272b3ff4fd73d8bcb35b49c9cb99e5a112e",
+        "4751f29b972ca50071f88f27482479f23de8165dc6985a5b3f4f2587e85067a2",
+        "abfa65a079520d2fce297f2c9906cb05933406fc09a921e2aaf087785f92bbaa",
+        "6b433028d23011348ee89442ddadf05317cb59f4b83d5709bea75e812235531c",
+        "6ef8cc93f6ecd487efb3e742323c9c454d94bf03da54746d62ba35eaf30b409b",
+        "b71e3e25dac711ff5789c73575f72cebd71b8063bd5455a2293564d57b09af46",
+        "5e5c15b31bc7cd378ab4b2f525ddb237a92a9b2b63632218d42fa4aeb8282a21",
+        "a063b49457c33fac03cfa1c40334b4f59372eedf4eff63e8b3f412ab88f7751a"
+      ],
+      "allowed_wording": "允许：说明存在相关 evidence，并注明尚未闭合",
+      "forbidden_wording": "禁止：表述为已证明/已验证通过",
+      "caveats": [
+        "存在相关 raw evidence 文件（关键 flag），但尚未机械闭合（版本/双端 linkage 未确认）"
+      ],
+      "public_facing": true,
+      "suitable_for_readme": false,
+      "suitable_for_ppt": true,
+      "suitable_for_demo": false,
+      "suitable_for_defense": true,
+      "historical_source_phase": "1C"
+    },
+    {
+      "claim_id": "NOH-001",
+      "canonical_claim": "存在 OpenHarmony 6.0.0.1 source tree",
+      "claim_type": "COMPATIBILITY",
+      "domain": "NATIVE_OPENHARMONY_EVIDENCE",
+      "status": "UNVERIFIED",
+      "confidence_basis": "Phase 1C canonical bundle（primary source）",
+      "evidence_refs": [
+        "phase1c/bundle-v1/objects/sha256/924e616c765ea6a8a5045f4c1d5d214dd8cd7dbfe32460c10be28e00cc72e5b3",
+        "phase1c/bundle-v1/objects/sha256/abfa65a079520d2fce297f2c9906cb05933406fc09a921e2aaf087785f92bbaa",
+        "phase1c/bundle-v1/objects/sha256/6ef8cc93f6ecd487efb3e742323c9c454d94bf03da54746d62ba35eaf30b409b",
+        "phase1c/bundle-v1/objects/sha256/b71e3e25dac711ff5789c73575f72cebd71b8063bd5455a2293564d57b09af46",
+        "phase1c/bundle-v1/objects/sha256/3bfa85da7455bf77ab194f46a8df78837a48794e0d8cb260d617902ee19d51dd",
+        "phase1c/bundle-v1/objects/sha256/fbb865e61150f184e39cdf85cf9728ca06007621674d9376df8a9665df26c81b",
+        "phase1c/bundle-v1/objects/sha256/ecac4238ec0b887f92953e3d9a99ae85d4649e4495cfe5a00dca00ae7565e326",
+        "phase1c/bundle-v1/objects/sha256/87a54cec52b8a6f04b17af3c9625e3aaaf6c0a3d6067bf196be2a0fe44e78329"
+      ],
+      "evidence_bundle_object_hashes": [
+        "924e616c765ea6a8a5045f4c1d5d214dd8cd7dbfe32460c10be28e00cc72e5b3",
+        "abfa65a079520d2fce297f2c9906cb05933406fc09a921e2aaf087785f92bbaa",
+        "6ef8cc93f6ecd487efb3e742323c9c454d94bf03da54746d62ba35eaf30b409b",
+        "b71e3e25dac711ff5789c73575f72cebd71b8063bd5455a2293564d57b09af46",
+        "3bfa85da7455bf77ab194f46a8df78837a48794e0d8cb260d617902ee19d51dd",
+        "fbb865e61150f184e39cdf85cf9728ca06007621674d9376df8a9665df26c81b",
+        "ecac4238ec0b887f92953e3d9a99ae85d4649e4495cfe5a00dca00ae7565e326",
+        "87a54cec52b8a6f04b17af3c9625e3aaaf6c0a3d6067bf196be2a0fe44e78329"
+      ],
+      "allowed_wording": "允许：列为待验证项",
+      "forbidden_wording": "禁止：作为已成立事实对外陈述",
+      "caveats": [
+        "无 native OpenHarmony raw evidence（十项全缺）"
+      ],
+      "public_facing": true,
+      "suitable_for_readme": false,
+      "suitable_for_ppt": false,
+      "suitable_for_demo": false,
+      "suitable_for_defense": true,
+      "historical_source_phase": "1C"
+    },
+    {
+      "claim_id": "NOH-002",
+      "canonical_claim": "OpenHarmony 6.0.0.1 构建成功（build raw evidence）",
+      "claim_type": "COMPATIBILITY",
+      "domain": "NATIVE_OPENHARMONY_EVIDENCE",
+      "status": "UNVERIFIED",
+      "confidence_basis": "Phase 1C canonical bundle（primary source）",
+      "evidence_refs": [
+        "phase1c/bundle-v1/objects/sha256/924e616c765ea6a8a5045f4c1d5d214dd8cd7dbfe32460c10be28e00cc72e5b3",
+        "phase1c/bundle-v1/objects/sha256/abfa65a079520d2fce297f2c9906cb05933406fc09a921e2aaf087785f92bbaa",
+        "phase1c/bundle-v1/objects/sha256/6ef8cc93f6ecd487efb3e742323c9c454d94bf03da54746d62ba35eaf30b409b",
+        "phase1c/bundle-v1/objects/sha256/b71e3e25dac711ff5789c73575f72cebd71b8063bd5455a2293564d57b09af46",
+        "phase1c/bundle-v1/objects/sha256/3bfa85da7455bf77ab194f46a8df78837a48794e0d8cb260d617902ee19d51dd",
+        "phase1c/bundle-v1/objects/sha256/fbb865e61150f184e39cdf85cf9728ca06007621674d9376df8a9665df26c81b",
+        "phase1c/bundle-v1/objects/sha256/ecac4238ec0b887f92953e3d9a99ae85d4649e4495cfe5a00dca00ae7565e326",
+        "phase1c/bundle-v1/objects/sha256/87a54cec52b8a6f04b17af3c9625e3aaaf6c0a3d6067bf196be2a0fe44e78329"
+      ],
+      "evidence_bundle_object_hashes": [
+        "924e616c765ea6a8a5045f4c1d5d214dd8cd7dbfe32460c10be28e00cc72e5b3",
+        "abfa65a079520d2fce297f2c9906cb05933406fc09a921e2aaf087785f92bbaa",
+        "6ef8cc93f6ecd487efb3e742323c9c454d94bf03da54746d62ba35eaf30b409b",
+        "b71e3e25dac711ff5789c73575f72cebd71b8063bd5455a2293564d57b09af46",
+        "3bfa85da7455bf77ab194f46a8df78837a48794e0d8cb260d617902ee19d51dd",
+        "fbb865e61150f184e39cdf85cf9728ca06007621674d9376df8a9665df26c81b",
+        "ecac4238ec0b887f92953e3d9a99ae85d4649e4495cfe5a00dca00ae7565e326",
+        "87a54cec52b8a6f04b17af3c9625e3aaaf6c0a3d6067bf196be2a0fe44e78329"
+      ],
+      "allowed_wording": "允许：列为待验证项",
+      "forbidden_wording": "禁止：作为已成立事实对外陈述",
+      "caveats": [
+        "无 native OpenHarmony raw evidence（十项全缺）"
+      ],
+      "public_facing": true,
+      "suitable_for_readme": false,
+      "suitable_for_ppt": false,
+      "suitable_for_demo": false,
+      "suitable_for_defense": true,
+      "historical_source_phase": "1C"
+    },
+    {
+      "claim_id": "NOH-003",
+      "canonical_claim": "存在可启动 image",
+      "claim_type": "COMPATIBILITY",
+      "domain": "NATIVE_OPENHARMONY_EVIDENCE",
+      "status": "UNVERIFIED",
+      "confidence_basis": "Phase 1C canonical bundle（primary source）",
+      "evidence_refs": [
+        "phase1c/bundle-v1/objects/sha256/924e616c765ea6a8a5045f4c1d5d214dd8cd7dbfe32460c10be28e00cc72e5b3",
+        "phase1c/bundle-v1/objects/sha256/abfa65a079520d2fce297f2c9906cb05933406fc09a921e2aaf087785f92bbaa",
+        "phase1c/bundle-v1/objects/sha256/6ef8cc93f6ecd487efb3e742323c9c454d94bf03da54746d62ba35eaf30b409b",
+        "phase1c/bundle-v1/objects/sha256/b71e3e25dac711ff5789c73575f72cebd71b8063bd5455a2293564d57b09af46",
+        "phase1c/bundle-v1/objects/sha256/3bfa85da7455bf77ab194f46a8df78837a48794e0d8cb260d617902ee19d51dd",
+        "phase1c/bundle-v1/objects/sha256/fbb865e61150f184e39cdf85cf9728ca06007621674d9376df8a9665df26c81b",
+        "phase1c/bundle-v1/objects/sha256/ecac4238ec0b887f92953e3d9a99ae85d4649e4495cfe5a00dca00ae7565e326",
+        "phase1c/bundle-v1/objects/sha256/87a54cec52b8a6f04b17af3c9625e3aaaf6c0a3d6067bf196be2a0fe44e78329"
+      ],
+      "evidence_bundle_object_hashes": [
+        "924e616c765ea6a8a5045f4c1d5d214dd8cd7dbfe32460c10be28e00cc72e5b3",
+        "abfa65a079520d2fce297f2c9906cb05933406fc09a921e2aaf087785f92bbaa",
+        "6ef8cc93f6ecd487efb3e742323c9c454d94bf03da54746d62ba35eaf30b409b",
+        "b71e3e25dac711ff5789c73575f72cebd71b8063bd5455a2293564d57b09af46",
+        "3bfa85da7455bf77ab194f46a8df78837a48794e0d8cb260d617902ee19d51dd",
+        "fbb865e61150f184e39cdf85cf9728ca06007621674d9376df8a9665df26c81b",
+        "ecac4238ec0b887f92953e3d9a99ae85d4649e4495cfe5a00dca00ae7565e326",
+        "87a54cec52b8a6f04b17af3c9625e3aaaf6c0a3d6067bf196be2a0fe44e78329"
+      ],
+      "allowed_wording": "允许：列为待验证项",
+      "forbidden_wording": "禁止：作为已成立事实对外陈述",
+      "caveats": [
+        "无 native OpenHarmony raw evidence（十项全缺）"
+      ],
+      "public_facing": true,
+      "suitable_for_readme": false,
+      "suitable_for_ppt": false,
+      "suitable_for_demo": false,
+      "suitable_for_defense": true,
+      "historical_source_phase": "1C"
+    },
+    {
+      "claim_id": "NOH-004",
+      "canonical_claim": "在 OpenHarmony 上 boot 成功",
+      "claim_type": "COMPATIBILITY",
+      "domain": "NATIVE_OPENHARMONY_EVIDENCE",
+      "status": "UNVERIFIED",
+      "confidence_basis": "Phase 1C canonical bundle（primary source）",
+      "evidence_refs": [
+        "phase1c/bundle-v1/objects/sha256/924e616c765ea6a8a5045f4c1d5d214dd8cd7dbfe32460c10be28e00cc72e5b3",
+        "phase1c/bundle-v1/objects/sha256/abfa65a079520d2fce297f2c9906cb05933406fc09a921e2aaf087785f92bbaa",
+        "phase1c/bundle-v1/objects/sha256/6ef8cc93f6ecd487efb3e742323c9c454d94bf03da54746d62ba35eaf30b409b",
+        "phase1c/bundle-v1/objects/sha256/b71e3e25dac711ff5789c73575f72cebd71b8063bd5455a2293564d57b09af46",
+        "phase1c/bundle-v1/objects/sha256/3bfa85da7455bf77ab194f46a8df78837a48794e0d8cb260d617902ee19d51dd",
+        "phase1c/bundle-v1/objects/sha256/fbb865e61150f184e39cdf85cf9728ca06007621674d9376df8a9665df26c81b",
+        "phase1c/bundle-v1/objects/sha256/ecac4238ec0b887f92953e3d9a99ae85d4649e4495cfe5a00dca00ae7565e326",
+        "phase1c/bundle-v1/objects/sha256/87a54cec52b8a6f04b17af3c9625e3aaaf6c0a3d6067bf196be2a0fe44e78329"
+      ],
+      "evidence_bundle_object_hashes": [
+        "924e616c765ea6a8a5045f4c1d5d214dd8cd7dbfe32460c10be28e00cc72e5b3",
+        "abfa65a079520d2fce297f2c9906cb05933406fc09a921e2aaf087785f92bbaa",
+        "6ef8cc93f6ecd487efb3e742323c9c454d94bf03da54746d62ba35eaf30b409b",
+        "b71e3e25dac711ff5789c73575f72cebd71b8063bd5455a2293564d57b09af46",
+        "3bfa85da7455bf77ab194f46a8df78837a48794e0d8cb260d617902ee19d51dd",
+        "fbb865e61150f184e39cdf85cf9728ca06007621674d9376df8a9665df26c81b",
+        "ecac4238ec0b887f92953e3d9a99ae85d4649e4495cfe5a00dca00ae7565e326",
+        "87a54cec52b8a6f04b17af3c9625e3aaaf6c0a3d6067bf196be2a0fe44e78329"
+      ],
+      "allowed_wording": "允许：列为待验证项",
+      "forbidden_wording": "禁止：作为已成立事实对外陈述",
+      "caveats": [
+        "无 native OpenHarmony raw evidence（十项全缺）"
+      ],
+      "public_facing": true,
+      "suitable_for_readme": false,
+      "suitable_for_ppt": false,
+      "suitable_for_demo": false,
+      "suitable_for_defense": true,
+      "historical_source_phase": "1C"
+    },
+    {
+      "claim_id": "NOH-005",
+      "canonical_claim": "在 OpenHarmony 上 runtime/service 运行",
+      "claim_type": "COMPATIBILITY",
+      "domain": "NATIVE_OPENHARMONY_EVIDENCE",
+      "status": "UNVERIFIED",
+      "confidence_basis": "Phase 1C canonical bundle（primary source）",
+      "evidence_refs": [
+        "phase1c/bundle-v1/objects/sha256/924e616c765ea6a8a5045f4c1d5d214dd8cd7dbfe32460c10be28e00cc72e5b3",
+        "phase1c/bundle-v1/objects/sha256/abfa65a079520d2fce297f2c9906cb05933406fc09a921e2aaf087785f92bbaa",
+        "phase1c/bundle-v1/objects/sha256/6ef8cc93f6ecd487efb3e742323c9c454d94bf03da54746d62ba35eaf30b409b",
+        "phase1c/bundle-v1/objects/sha256/b71e3e25dac711ff5789c73575f72cebd71b8063bd5455a2293564d57b09af46",
+        "phase1c/bundle-v1/objects/sha256/3bfa85da7455bf77ab194f46a8df78837a48794e0d8cb260d617902ee19d51dd",
+        "phase1c/bundle-v1/objects/sha256/fbb865e61150f184e39cdf85cf9728ca06007621674d9376df8a9665df26c81b",
+        "phase1c/bundle-v1/objects/sha256/ecac4238ec0b887f92953e3d9a99ae85d4649e4495cfe5a00dca00ae7565e326",
+        "phase1c/bundle-v1/objects/sha256/87a54cec52b8a6f04b17af3c9625e3aaaf6c0a3d6067bf196be2a0fe44e78329"
+      ],
+      "evidence_bundle_object_hashes": [
+        "924e616c765ea6a8a5045f4c1d5d214dd8cd7dbfe32460c10be28e00cc72e5b3",
+        "abfa65a079520d2fce297f2c9906cb05933406fc09a921e2aaf087785f92bbaa",
+        "6ef8cc93f6ecd487efb3e742323c9c454d94bf03da54746d62ba35eaf30b409b",
+        "b71e3e25dac711ff5789c73575f72cebd71b8063bd5455a2293564d57b09af46",
+        "3bfa85da7455bf77ab194f46a8df78837a48794e0d8cb260d617902ee19d51dd",
+        "fbb865e61150f184e39cdf85cf9728ca06007621674d9376df8a9665df26c81b",
+        "ecac4238ec0b887f92953e3d9a99ae85d4649e4495cfe5a00dca00ae7565e326",
+        "87a54cec52b8a6f04b17af3c9625e3aaaf6c0a3d6067bf196be2a0fe44e78329"
+      ],
+      "allowed_wording": "允许：列为待验证项",
+      "forbidden_wording": "禁止：作为已成立事实对外陈述",
+      "caveats": [
+        "无 native OpenHarmony raw evidence（十项全缺）"
+      ],
+      "public_facing": true,
+      "suitable_for_readme": false,
+      "suitable_for_ppt": false,
+      "suitable_for_demo": false,
+      "suitable_for_defense": true,
+      "historical_source_phase": "1C"
+    },
+    {
+      "claim_id": "NOH-006",
+      "canonical_claim": "在 OpenHarmony 上运行 native app",
+      "claim_type": "COMPATIBILITY",
+      "domain": "NATIVE_OPENHARMONY_EVIDENCE",
+      "status": "UNVERIFIED",
+      "confidence_basis": "Phase 1C canonical bundle（primary source）",
+      "evidence_refs": [
+        "phase1c/bundle-v1/objects/sha256/924e616c765ea6a8a5045f4c1d5d214dd8cd7dbfe32460c10be28e00cc72e5b3",
+        "phase1c/bundle-v1/objects/sha256/abfa65a079520d2fce297f2c9906cb05933406fc09a921e2aaf087785f92bbaa",
+        "phase1c/bundle-v1/objects/sha256/6ef8cc93f6ecd487efb3e742323c9c454d94bf03da54746d62ba35eaf30b409b",
+        "phase1c/bundle-v1/objects/sha256/b71e3e25dac711ff5789c73575f72cebd71b8063bd5455a2293564d57b09af46",
+        "phase1c/bundle-v1/objects/sha256/3bfa85da7455bf77ab194f46a8df78837a48794e0d8cb260d617902ee19d51dd",
+        "phase1c/bundle-v1/objects/sha256/fbb865e61150f184e39cdf85cf9728ca06007621674d9376df8a9665df26c81b",
+        "phase1c/bundle-v1/objects/sha256/ecac4238ec0b887f92953e3d9a99ae85d4649e4495cfe5a00dca00ae7565e326",
+        "phase1c/bundle-v1/objects/sha256/87a54cec52b8a6f04b17af3c9625e3aaaf6c0a3d6067bf196be2a0fe44e78329"
+      ],
+      "evidence_bundle_object_hashes": [
+        "924e616c765ea6a8a5045f4c1d5d214dd8cd7dbfe32460c10be28e00cc72e5b3",
+        "abfa65a079520d2fce297f2c9906cb05933406fc09a921e2aaf087785f92bbaa",
+        "6ef8cc93f6ecd487efb3e742323c9c454d94bf03da54746d62ba35eaf30b409b",
+        "b71e3e25dac711ff5789c73575f72cebd71b8063bd5455a2293564d57b09af46",
+        "3bfa85da7455bf77ab194f46a8df78837a48794e0d8cb260d617902ee19d51dd",
+        "fbb865e61150f184e39cdf85cf9728ca06007621674d9376df8a9665df26c81b",
+        "ecac4238ec0b887f92953e3d9a99ae85d4649e4495cfe5a00dca00ae7565e326",
+        "87a54cec52b8a6f04b17af3c9625e3aaaf6c0a3d6067bf196be2a0fe44e78329"
+      ],
+      "allowed_wording": "允许：列为待验证项",
+      "forbidden_wording": "禁止：作为已成立事实对外陈述",
+      "caveats": [
+        "无 native OpenHarmony raw evidence（十项全缺）"
+      ],
+      "public_facing": true,
+      "suitable_for_readme": false,
+      "suitable_for_ppt": false,
+      "suitable_for_demo": false,
+      "suitable_for_defense": true,
+      "historical_source_phase": "1C"
+    },
+    {
+      "claim_id": "NOH-007",
+      "canonical_claim": "OpenHarmony native DSoftBus 完成通信",
+      "claim_type": "COMPATIBILITY",
+      "domain": "NATIVE_OPENHARMONY_EVIDENCE",
+      "status": "UNVERIFIED",
+      "confidence_basis": "Phase 1C canonical bundle（primary source）",
+      "evidence_refs": [
+        "phase1c/bundle-v1/objects/sha256/924e616c765ea6a8a5045f4c1d5d214dd8cd7dbfe32460c10be28e00cc72e5b3",
+        "phase1c/bundle-v1/objects/sha256/919c47ffaffd6d5cb7bbb83481a7418ad968d0d6ea84f5d4bac14d6b91bcbf7a",
+        "phase1c/bundle-v1/objects/sha256/4751f29b972ca50071f88f27482479f23de8165dc6985a5b3f4f2587e85067a2",
+        "phase1c/bundle-v1/objects/sha256/abfa65a079520d2fce297f2c9906cb05933406fc09a921e2aaf087785f92bbaa",
+        "phase1c/bundle-v1/objects/sha256/6ef8cc93f6ecd487efb3e742323c9c454d94bf03da54746d62ba35eaf30b409b",
+        "phase1c/bundle-v1/objects/sha256/b71e3e25dac711ff5789c73575f72cebd71b8063bd5455a2293564d57b09af46",
+        "phase1c/bundle-v1/objects/sha256/3bfa85da7455bf77ab194f46a8df78837a48794e0d8cb260d617902ee19d51dd",
+        "phase1c/bundle-v1/objects/sha256/fbb865e61150f184e39cdf85cf9728ca06007621674d9376df8a9665df26c81b",
+        "phase1c/bundle-v1/objects/sha256/a583945ccc123aefd6d1a980deaa4bcbf75703c3b0020528c28bd5a153c1c3f3",
+        "phase1c/bundle-v1/objects/sha256/ecac4238ec0b887f92953e3d9a99ae85d4649e4495cfe5a00dca00ae7565e326"
+      ],
+      "evidence_bundle_object_hashes": [
+        "924e616c765ea6a8a5045f4c1d5d214dd8cd7dbfe32460c10be28e00cc72e5b3",
+        "919c47ffaffd6d5cb7bbb83481a7418ad968d0d6ea84f5d4bac14d6b91bcbf7a",
+        "4751f29b972ca50071f88f27482479f23de8165dc6985a5b3f4f2587e85067a2",
+        "abfa65a079520d2fce297f2c9906cb05933406fc09a921e2aaf087785f92bbaa",
+        "6ef8cc93f6ecd487efb3e742323c9c454d94bf03da54746d62ba35eaf30b409b",
+        "b71e3e25dac711ff5789c73575f72cebd71b8063bd5455a2293564d57b09af46",
+        "3bfa85da7455bf77ab194f46a8df78837a48794e0d8cb260d617902ee19d51dd",
+        "fbb865e61150f184e39cdf85cf9728ca06007621674d9376df8a9665df26c81b",
+        "a583945ccc123aefd6d1a980deaa4bcbf75703c3b0020528c28bd5a153c1c3f3",
+        "ecac4238ec0b887f92953e3d9a99ae85d4649e4495cfe5a00dca00ae7565e326"
+      ],
+      "allowed_wording": "允许：列为待验证项",
+      "forbidden_wording": "禁止：作为已成立事实对外陈述",
+      "caveats": [
+        "无 native OpenHarmony raw evidence（十项全缺）"
+      ],
+      "public_facing": true,
+      "suitable_for_readme": false,
+      "suitable_for_ppt": false,
+      "suitable_for_demo": false,
+      "suitable_for_defense": true,
+      "historical_source_phase": "1C"
+    },
+    {
+      "claim_id": "MP-001",
+      "canonical_claim": "MatePad 11 作为交互入口参与演示",
+      "claim_type": "COMPATIBILITY",
+      "domain": "INTERACTION_ENTRY_EVIDENCE",
+      "status": "PARTIAL",
+      "confidence_basis": "Phase 1C canonical bundle（primary source）",
+      "evidence_refs": [
+        "phase1c/bundle-v1/objects/sha256/83455b990874125546feb3120d92003c6c1e294d181468bc357c43985cf070ec",
+        "phase1c/bundle-v1/objects/sha256/ab1f34856f853c4f0b118be2d415ad5ccd811b57580fcf9605a5d2b6da1fed86",
+        "phase1c/bundle-v1/objects/sha256/c341d46d4491c383f7450ef74159aec2e5aa083782dcdfa5e68310ec32c40092",
+        "phase1c/bundle-v1/objects/sha256/85687205ccabfd0bd38a36a536a7c09a3339b9731857b89259d6e8c4779b5b3c",
+        "phase1c/bundle-v1/objects/sha256/88efc4aa93ec8ec73a0f9ba15cf524d71ce8ae052657aa75a056fc1f4b91d29b",
+        "phase1c/bundle-v1/objects/sha256/9838cee859aa5221602c3aac18d46ff6cfabb6210c3fc63c3c75b18166667fe9",
+        "phase1c/bundle-v1/objects/sha256/cbe142e0250d22ad6522a83ba529570c2b51755dac45999d4b1a0f397014448c",
+        "phase1c/bundle-v1/objects/sha256/87a54cec52b8a6f04b17af3c9625e3aaaf6c0a3d6067bf196be2a0fe44e78329"
+      ],
+      "evidence_bundle_object_hashes": [
+        "83455b990874125546feb3120d92003c6c1e294d181468bc357c43985cf070ec",
+        "ab1f34856f853c4f0b118be2d415ad5ccd811b57580fcf9605a5d2b6da1fed86",
+        "c341d46d4491c383f7450ef74159aec2e5aa083782dcdfa5e68310ec32c40092",
+        "85687205ccabfd0bd38a36a536a7c09a3339b9731857b89259d6e8c4779b5b3c",
+        "88efc4aa93ec8ec73a0f9ba15cf524d71ce8ae052657aa75a056fc1f4b91d29b",
+        "9838cee859aa5221602c3aac18d46ff6cfabb6210c3fc63c3c75b18166667fe9",
+        "cbe142e0250d22ad6522a83ba529570c2b51755dac45999d4b1a0f397014448c",
+        "87a54cec52b8a6f04b17af3c9625e3aaaf6c0a3d6067bf196be2a0fe44e78329"
+      ],
+      "allowed_wording": "允许：说明存在相关 evidence，并注明尚未闭合",
+      "forbidden_wording": "禁止：表述为已证明/已验证通过",
+      "caveats": [
+        "存在相关 raw evidence 文件（关键 flag），但尚未机械闭合（版本/双端 linkage 未确认）"
+      ],
+      "public_facing": true,
+      "suitable_for_readme": false,
+      "suitable_for_ppt": true,
+      "suitable_for_demo": false,
+      "suitable_for_defense": true,
+      "historical_source_phase": "1C"
+    },
+    {
+      "claim_id": "MP-002",
+      "canonical_claim": "MatePad 11 作为 OpenHarmony 执行/通信节点",
+      "claim_type": "COMPATIBILITY",
+      "domain": "NATIVE_OPENHARMONY_EVIDENCE",
+      "status": "UNVERIFIED",
+      "confidence_basis": "Phase 1C canonical bundle（primary source）",
+      "evidence_refs": [
+        "phase1c/bundle-v1/objects/sha256/83455b990874125546feb3120d92003c6c1e294d181468bc357c43985cf070ec",
+        "phase1c/bundle-v1/objects/sha256/ab1f34856f853c4f0b118be2d415ad5ccd811b57580fcf9605a5d2b6da1fed86",
+        "phase1c/bundle-v1/objects/sha256/c341d46d4491c383f7450ef74159aec2e5aa083782dcdfa5e68310ec32c40092",
+        "phase1c/bundle-v1/objects/sha256/85687205ccabfd0bd38a36a536a7c09a3339b9731857b89259d6e8c4779b5b3c",
+        "phase1c/bundle-v1/objects/sha256/88efc4aa93ec8ec73a0f9ba15cf524d71ce8ae052657aa75a056fc1f4b91d29b",
+        "phase1c/bundle-v1/objects/sha256/9838cee859aa5221602c3aac18d46ff6cfabb6210c3fc63c3c75b18166667fe9",
+        "phase1c/bundle-v1/objects/sha256/cbe142e0250d22ad6522a83ba529570c2b51755dac45999d4b1a0f397014448c",
+        "phase1c/bundle-v1/objects/sha256/87a54cec52b8a6f04b17af3c9625e3aaaf6c0a3d6067bf196be2a0fe44e78329"
+      ],
+      "evidence_bundle_object_hashes": [
+        "83455b990874125546feb3120d92003c6c1e294d181468bc357c43985cf070ec",
+        "ab1f34856f853c4f0b118be2d415ad5ccd811b57580fcf9605a5d2b6da1fed86",
+        "c341d46d4491c383f7450ef74159aec2e5aa083782dcdfa5e68310ec32c40092",
+        "85687205ccabfd0bd38a36a536a7c09a3339b9731857b89259d6e8c4779b5b3c",
+        "88efc4aa93ec8ec73a0f9ba15cf524d71ce8ae052657aa75a056fc1f4b91d29b",
+        "9838cee859aa5221602c3aac18d46ff6cfabb6210c3fc63c3c75b18166667fe9",
+        "cbe142e0250d22ad6522a83ba529570c2b51755dac45999d4b1a0f397014448c",
+        "87a54cec52b8a6f04b17af3c9625e3aaaf6c0a3d6067bf196be2a0fe44e78329"
+      ],
+      "allowed_wording": "允许：列为待验证项",
+      "forbidden_wording": "禁止：作为已成立事实对外陈述",
+      "caveats": [
+        "无 native OpenHarmony raw evidence（十项全缺）"
+      ],
+      "public_facing": true,
+      "suitable_for_readme": false,
+      "suitable_for_ppt": false,
+      "suitable_for_demo": false,
+      "suitable_for_defense": true,
+      "historical_source_phase": "1C"
+    },
+    {
+      "claim_id": "CD-001",
+      "canonical_claim": "CoBid-Desk 真实 provider 观察到 VDC 控制门",
+      "claim_type": "OBSERVED",
+      "domain": "REAL_PROVIDER_ORCHESTRATION_EVIDENCE",
+      "status": "PROVEN",
+      "confidence_basis": "Phase 1C canonical bundle（primary source）",
+      "evidence_refs": [],
+      "evidence_bundle_object_hashes": [],
+      "allowed_wording": "允许：已观察到真实 provider 参与的 CoBid-Desk 编排链（域：COBID_DESK_ORCHESTRATION，非 OpenHarmony execution）",
+      "forbidden_wording": "禁止：把它表述为 OpenHarmony execution 或 autonomous SUCCESS",
+      "caveats": [
+        "CoBid-Desk 已冻结机械终审"
+      ],
+      "public_facing": false,
+      "suitable_for_readme": true,
+      "suitable_for_ppt": true,
+      "suitable_for_demo": true,
+      "suitable_for_defense": true,
+      "historical_source_phase": "1C"
+    },
+    {
+      "claim_id": "CD-002",
+      "canonical_claim": "真实 Planner 生成 task 且 dispatch admission 成功",
+      "claim_type": "OBSERVED",
+      "domain": "REAL_PROVIDER_ORCHESTRATION_EVIDENCE",
+      "status": "PROVEN",
+      "confidence_basis": "Phase 1C canonical bundle（primary source）",
+      "evidence_refs": [],
+      "evidence_bundle_object_hashes": [],
+      "allowed_wording": "允许：已观察到真实 provider 参与的 CoBid-Desk 编排链（域：COBID_DESK_ORCHESTRATION，非 OpenHarmony execution）",
+      "forbidden_wording": "禁止：把它表述为 OpenHarmony execution 或 autonomous SUCCESS",
+      "caveats": [
+        "CoBid-Desk 已冻结机械终审"
+      ],
+      "public_facing": false,
+      "suitable_for_readme": true,
+      "suitable_for_ppt": true,
+      "suitable_for_demo": true,
+      "suitable_for_defense": true,
+      "historical_source_phase": "1C"
+    },
+    {
+      "claim_id": "CD-003",
+      "canonical_claim": "真实 Worker 执行（仅 T1）",
+      "claim_type": "OBSERVED",
+      "domain": "REAL_PROVIDER_ORCHESTRATION_EVIDENCE",
+      "status": "PROVEN",
+      "confidence_basis": "Phase 1C canonical bundle（primary source）",
+      "evidence_refs": [],
+      "evidence_bundle_object_hashes": [],
+      "allowed_wording": "允许：已观察到真实 provider 参与的 CoBid-Desk 编排链（域：COBID_DESK_ORCHESTRATION，非 OpenHarmony execution）",
+      "forbidden_wording": "禁止：把它表述为 OpenHarmony execution 或 autonomous SUCCESS",
+      "caveats": [
+        "2-2C：worker-logs 仅 T1；T2/T3 未执行",
+        "ONLY_T1_EXECUTED",
+        "T2_T3_NOT_EXECUTED",
+        "REVIEW_GATE_NOT_OBSERVED"
+      ],
+      "public_facing": false,
+      "suitable_for_readme": true,
+      "suitable_for_ppt": true,
+      "suitable_for_demo": true,
+      "suitable_for_defense": true,
+      "historical_source_phase": "1C"
+    },
+    {
+      "claim_id": "CD-004",
+      "canonical_claim": "ReviewGate 观察过 / autonomous SUCCESS 观察过",
+      "claim_type": "OBSERVED",
+      "domain": "REAL_PROVIDER_ORCHESTRATION_EVIDENCE",
+      "status": "UNVERIFIED",
+      "confidence_basis": "Phase 1C canonical bundle（primary source）",
+      "evidence_refs": [],
+      "evidence_bundle_object_hashes": [],
+      "allowed_wording": "允许：列为待验证项",
+      "forbidden_wording": "禁止：作为已成立事实对外陈述",
+      "caveats": [
+        "2-2C：ReviewGate 未运行、Reviewer=0 ⇒ 未观察"
+      ],
+      "public_facing": false,
+      "suitable_for_readme": false,
+      "suitable_for_ppt": false,
+      "suitable_for_demo": true,
+      "suitable_for_defense": true,
+      "historical_source_phase": "1C"
+    },
+    {
+      "claim_id": "CD-005",
+      "canonical_claim": "Agent 已在 OpenHarmony 上执行",
+      "claim_type": "OBSERVED",
+      "domain": "REAL_PROVIDER_ORCHESTRATION_EVIDENCE",
+      "status": "UNVERIFIED",
+      "confidence_basis": "Phase 1C canonical bundle（primary source）",
+      "evidence_refs": [],
+      "evidence_bundle_object_hashes": [],
+      "allowed_wording": "允许：列为待验证项",
+      "forbidden_wording": "禁止：作为已成立事实对外陈述",
+      "caveats": [
+        "无任何 OpenHarmony execution raw evidence"
+      ],
+      "public_facing": false,
+      "suitable_for_readme": false,
+      "suitable_for_ppt": false,
+      "suitable_for_demo": true,
+      "suitable_for_defense": true,
+      "historical_source_phase": "1C"
+    },
+    {
+      "claim_id": "VB-001",
+      "canonical_claim": "最强比赛 evidence 已绑定到某个 commit/tag",
+      "claim_type": "COMPATIBILITY",
+      "domain": "UNCLASSIFIED",
+      "status": "UNVERIFIED",
+      "confidence_basis": "Phase 1C canonical bundle（primary source）",
+      "evidence_refs": [],
+      "evidence_bundle_object_hashes": [],
+      "allowed_wording": "允许：列为待验证项",
+      "forbidden_wording": "禁止：作为已成立事实对外陈述",
+      "caveats": [
+        "artifact byte binding 已建立（0 份样例），但 execution provenance 未建立"
+      ],
+      "public_facing": true,
+      "suitable_for_readme": false,
+      "suitable_for_ppt": false,
+      "suitable_for_demo": false,
+      "suitable_for_defense": true,
+      "historical_source_phase": "1C"
+    },
+    {
+      "claim_id": "ENV-001",
+      "canonical_claim": "Windows 宿主在指定绝对路径存在 QEMU 可执行文件（qemu-system-aarch64.exe / qemu-system-x86_64.exe / qemu-img.exe）。",
+      "claim_type": "OBSERVED",
+      "domain": "LOCAL_ENVIRONMENT",
+      "status": "PROVEN",
+      "confidence_basis": "individually evidence-validated（Phase 2A-R）",
+      "proves_exactly": "这些 host binaries 存在于该路径。",
+      "evidence_refs": [
+        "phase1e/existing-runtime-assets.json",
+        "phase1f/qemu-boot-contract.json"
+      ],
+      "evidence_bundle_object_hashes": [],
+      "caveats": [
+        "仅证明 host binaries 存在于该路径；不在 PATH 上；**未**证明可用其 boot guest"
+      ],
+      "evidence_validation": {
+        "refs": [
+          "phase1e/existing-runtime-assets.json",
+          "phase1f/qemu-boot-contract.json"
+        ],
+        "domain_ok": true,
+        "has_evidence": true,
+        "claim": "Windows 宿主在指定绝对路径存在 QEMU 可执行文件（qemu-system-aarch64.exe / qemu-system-x86_64.exe / qemu-img.exe）。"
+      },
+      "public_facing": true,
+      "suitable_for_readme": true,
+      "suitable_for_ppt": true,
+      "suitable_for_demo": true,
+      "suitable_for_defense": true,
+      "historical_source_phase": "1D-1F"
+    },
+    {
+      "claim_id": "ENV-002",
+      "canonical_claim": "存在 AARCH64 openEuler **SDK sysroot**。",
+      "claim_type": "OBSERVED",
+      "domain": "LOCAL_ENVIRONMENT",
+      "status": "PROVEN",
+      "confidence_basis": "individually evidence-validated（Phase 2A-R）",
+      "proves_exactly": "SDK sysroot 存在。",
+      "evidence_refs": [
+        "phase1f/sysroot-rootfs-assessment.json",
+        "phase1e/existing-image-sysroot-assets.json"
+      ],
+      "evidence_bundle_object_hashes": [],
+      "caveats": [
+        "SDK_SYSROOT_EXISTS ≠ BOOTABLE_ROOTFS_EXISTS"
+      ],
+      "evidence_validation": {
+        "refs": [
+          "phase1f/sysroot-rootfs-assessment.json",
+          "phase1e/existing-image-sysroot-assets.json"
+        ],
+        "domain_ok": true,
+        "has_evidence": true,
+        "claim": "存在 AARCH64 openEuler **SDK sysroot**。"
+      },
+      "public_facing": true,
+      "suitable_for_readme": true,
+      "suitable_for_ppt": true,
+      "suitable_for_demo": true,
+      "suitable_for_defense": true,
+      "historical_source_phase": "1D-1F"
+    },
+    {
+      "claim_id": "ENV-003",
+      "canonical_claim": "存在 AARCH64 DSoftBus 库与 shim 工件（libsoftbus_*.z.so, fixbind.so）。",
+      "claim_type": "OBSERVED",
+      "domain": "LOCAL_ENVIRONMENT",
+      "status": "PROVEN",
+      "confidence_basis": "individually evidence-validated（Phase 2A-R）",
+      "proves_exactly": "工件存在且架构为 AARCH64。",
+      "evidence_refs": [
+        "phase1f/architecture-compatibility.json",
+        "phase1f/dynamic-dependency-assessment.json"
+      ],
+      "evidence_bundle_object_hashes": [],
+      "caveats": [
+        "artifact exists / architecture observed ≠ runtime execution proven",
+        "依赖满足度为 static DT_NEEDED 字符串级近似"
+      ],
+      "evidence_validation": {
+        "refs": [
+          "phase1f/architecture-compatibility.json",
+          "phase1f/dynamic-dependency-assessment.json"
+        ],
+        "domain_ok": true,
+        "has_evidence": true,
+        "claim": "存在 AARCH64 DSoftBus 库与 shim 工件（libsoftbus_*.z.so, fixbind.so）。"
+      },
+      "public_facing": true,
+      "suitable_for_readme": true,
+      "suitable_for_ppt": true,
+      "suitable_for_demo": true,
+      "suitable_for_defense": true,
+      "historical_source_phase": "1D-1F"
+    },
+    {
+      "claim_id": "ENV-004",
+      "canonical_claim": "在**已检查的项目资产范围内**未发现兼容可启动 kernel。",
+      "claim_type": "OBSERVED",
+      "domain": "LOCAL_ENVIRONMENT",
+      "status": "PROVEN",
+      "confidence_basis": "individually evidence-validated（Phase 2A-R）",
+      "proves_exactly": "已检查范围内 kernel 候选数 = 0。",
+      "evidence_refs": [
+        "phase1f/boot-assets.json",
+        "phase1f/boot-feasibility.json"
+      ],
+      "evidence_bundle_object_hashes": [],
+      "caveats": [
+        "**禁止**表述为“本机不存在 kernel”"
+      ],
+      "evidence_validation": {
+        "refs": [
+          "phase1f/boot-assets.json",
+          "phase1f/boot-feasibility.json"
+        ],
+        "domain_ok": true,
+        "has_evidence": true,
+        "claim": "在**已检查的项目资产范围内**未发现兼容可启动 kernel。"
+      },
+      "public_facing": true,
+      "suitable_for_readme": true,
+      "suitable_for_ppt": true,
+      "suitable_for_demo": true,
+      "suitable_for_defense": true,
+      "historical_source_phase": "1D-1F"
+    },
+    {
+      "claim_id": "ENV-005",
+      "canonical_claim": "现有 sysroot 为 SDK-only，缺可启动 rootfs/init。",
+      "claim_type": "OBSERVED",
+      "domain": "LOCAL_ENVIRONMENT",
+      "status": "PROVEN",
+      "confidence_basis": "individually evidence-validated（Phase 2A-R）",
+      "proves_exactly": "SDK-only；非 bootable rootfs。",
+      "evidence_refs": [
+        "phase1f/sysroot-rootfs-assessment.json"
+      ],
+      "evidence_bundle_object_hashes": [],
+      "caveats": [
+        "无 /bin、无 shell、无 init"
+      ],
+      "evidence_validation": {
+        "refs": [
+          "phase1f/sysroot-rootfs-assessment.json"
+        ],
+        "domain_ok": true,
+        "has_evidence": true,
+        "claim": "现有 sysroot 为 SDK-only，缺可启动 rootfs/init。"
+      },
+      "public_facing": true,
+      "suitable_for_readme": true,
+      "suitable_for_ppt": true,
+      "suitable_for_demo": true,
+      "suitable_for_defense": true,
+      "historical_source_phase": "1D-1F"
+    },
+    {
+      "claim_id": "ENV-006",
+      "canonical_claim": "正式 L4 run **未启动**（formal_run_count = 0）。",
+      "claim_type": "OBSERVED",
+      "domain": "LOCAL_ENVIRONMENT",
+      "status": "PROVEN",
+      "confidence_basis": "individually evidence-validated（Phase 2A-R）",
+      "proves_exactly": "FORMAL_RUN_NOT_STARTED。",
+      "evidence_refs": [
+        "phase1d/formal-run-result.json"
+      ],
+      "evidence_bundle_object_hashes": [],
+      "caveats": [
+        "formal quota 仍为 0/1 未消耗；**不得**表述为 L4 失败"
+      ],
+      "evidence_validation": {
+        "refs": [
+          "phase1d/formal-run-result.json"
+        ],
+        "domain_ok": true,
+        "has_evidence": true,
+        "claim": "正式 L4 run **未启动**（formal_run_count = 0）。"
+      },
+      "public_facing": true,
+      "suitable_for_readme": true,
+      "suitable_for_ppt": true,
+      "suitable_for_demo": true,
+      "suitable_for_defense": true,
+      "historical_source_phase": "1D-1F"
+    },
+    {
+      "claim_id": "ENV-007",
+      "canonical_claim": "当前证据中**不存在**已闭合的正式 L4 raw chain。",
+      "claim_type": "OBSERVED",
+      "domain": "LOCAL_ENVIRONMENT",
+      "status": "PROVEN",
+      "confidence_basis": "individually evidence-validated（Phase 2A-R）",
+      "proves_exactly": "无闭合链。",
+      "evidence_refs": [
+        "phase1d/formal-run-result.json",
+        "phase1b/l4-chain-verification-v2.json"
+      ],
+      "evidence_bundle_object_hashes": [],
+      "caveats": [
+        "historical CHAIN_CLOSED = 0"
+      ],
+      "evidence_validation": {
+        "refs": [
+          "phase1d/formal-run-result.json",
+          "phase1b/l4-chain-verification-v2.json"
+        ],
+        "domain_ok": true,
+        "has_evidence": true,
+        "claim": "当前证据中**不存在**已闭合的正式 L4 raw chain。"
+      },
+      "public_facing": true,
+      "suitable_for_readme": true,
+      "suitable_for_ppt": true,
+      "suitable_for_demo": true,
+      "suitable_for_defense": true,
+      "historical_source_phase": "1D-1F"
+    },
+    {
+      "claim_id": "ENV-008",
+      "canonical_claim": "native OpenHarmony 执行**仍未被验证**。",
+      "claim_type": "OBSERVED",
+      "domain": "LOCAL_ENVIRONMENT",
+      "status": "PROVEN",
+      "confidence_basis": "individually evidence-validated（Phase 2A-R）",
+      "proves_exactly": "NOH 系列全 UNVERIFIED。",
+      "evidence_refs": [
+        "phase1b/canonical-claims-final.json (NOH-001..007 UNVERIFIED)"
+      ],
+      "evidence_bundle_object_hashes": [],
+      "caveats": [
+        "仅“未验证”，不得推断为“不支持”"
+      ],
+      "evidence_validation": {
+        "refs": [
+          "phase1b/canonical-claims-final.json (NOH-001..007 UNVERIFIED)"
+        ],
+        "domain_ok": true,
+        "has_evidence": true,
+        "claim": "native OpenHarmony 执行**仍未被验证**。"
+      },
+      "public_facing": true,
+      "suitable_for_readme": true,
+      "suitable_for_ppt": true,
+      "suitable_for_demo": true,
+      "suitable_for_defense": true,
+      "historical_source_phase": "1D-1F"
+    },
+    {
+      "claim_id": "ARCH-001",
+      "canonical_claim": "VDC：结构化异议 + 证据门控 + 确定性 lock 状态。",
+      "claim_type": "ARCHITECTURE",
+      "domain": "DESIGN_ARCHITECTURE",
+      "status": "PROVEN",
+      "confidence_basis": "individually evidence-validated（Phase 2A-R）",
+      "proves_exactly": "机制已实现并有测试。",
+      "evidence_refs": [
+        "D:/CoBid-Desk vdc_lite.py / vdc_resumable.py + tests"
+      ],
+      "evidence_bundle_object_hashes": [],
+      "caveats": [
+        "架构存在性证据；非真实环境运行证据"
+      ],
+      "evidence_validation": {
+        "refs": [
+          "D:/CoBid-Desk vdc_lite.py / vdc_resumable.py + tests"
+        ],
+        "domain_ok": true,
+        "has_evidence": true,
+        "claim": "VDC：结构化异议 + 证据门控 + 确定性 lock 状态。"
+      },
+      "public_facing": true,
+      "suitable_for_readme": true,
+      "suitable_for_ppt": true,
+      "suitable_for_demo": true,
+      "suitable_for_defense": true,
+      "historical_source_phase": "1D-1F"
+    },
+    {
+      "claim_id": "ARCH-002",
+      "canonical_claim": "异构认知：critics 同轮互不可见 + family 异构硬门。",
+      "claim_type": "ARCHITECTURE",
+      "domain": "DESIGN_ARCHITECTURE",
+      "status": "PROVEN",
+      "confidence_basis": "individually evidence-validated（Phase 2A-R）",
+      "proves_exactly": "机制已实现并有测试。",
+      "evidence_refs": [
+        "D:/CoBid-Desk team_builder.py / vdc_lite.py + tests"
+      ],
+      "evidence_bundle_object_hashes": [],
+      "caveats": [
+        "共享事实不共享推理"
+      ],
+      "evidence_validation": {
+        "refs": [
+          "D:/CoBid-Desk team_builder.py / vdc_lite.py + tests"
+        ],
+        "domain_ok": true,
+        "has_evidence": true,
+        "claim": "异构认知：critics 同轮互不可见 + family 异构硬门。"
+      },
+      "public_facing": true,
+      "suitable_for_readme": true,
+      "suitable_for_ppt": true,
+      "suitable_for_demo": true,
+      "suitable_for_defense": true,
+      "historical_source_phase": "1D-1F"
+    },
+    {
+      "claim_id": "ARCH-003",
+      "canonical_claim": "能力感知编排：Plan Lock→DAG→Workboard→Resource Lock→Worker→ReviewGate，权限边界由程序持有。",
+      "claim_type": "ARCHITECTURE",
+      "domain": "DESIGN_ARCHITECTURE",
+      "status": "PROVEN",
+      "confidence_basis": "individually evidence-validated（Phase 2A-R）",
+      "proves_exactly": "控制链已实现并有测试。",
+      "evidence_refs": [
+        "D:/CoBid-Desk planner_dispatch.py / workboard.py / orchestrator.py + tests"
+      ],
+      "evidence_bundle_object_hashes": [],
+      "caveats": [
+        "role-scoped capability contract @1；结构化 infeasibility"
+      ],
+      "evidence_validation": {
+        "refs": [
+          "D:/CoBid-Desk planner_dispatch.py / workboard.py / orchestrator.py + tests"
+        ],
+        "domain_ok": true,
+        "has_evidence": true,
+        "claim": "能力感知编排：Plan Lock→DAG→Workboard→Resource Lock→Worker→ReviewGate，权限边界由程序持有。"
+      },
+      "public_facing": true,
+      "suitable_for_readme": true,
+      "suitable_for_ppt": true,
+      "suitable_for_demo": true,
+      "suitable_for_defense": true,
+      "historical_source_phase": "1D-1F"
+    },
+    {
+      "claim_id": "ARCH-004",
+      "canonical_claim": "确定性控制平面：状态机/租约/依赖/终态推导均为纯程序。",
+      "claim_type": "ARCHITECTURE",
+      "domain": "DESIGN_ARCHITECTURE",
+      "status": "PROVEN",
+      "confidence_basis": "individually evidence-validated（Phase 2A-R）",
+      "proves_exactly": "程序裁决状态与权限。",
+      "evidence_refs": [
+        "D:/CoBid-Desk workboard.py / orchestrator.py + tests"
+      ],
+      "evidence_bundle_object_hashes": [],
+      "caveats": [
+        "已知登记缺陷：DERIVE_RUN_STATUS_BLOCKAGE_NOT_TRANSITIVE（未修）"
+      ],
+      "evidence_validation": {
+        "refs": [
+          "D:/CoBid-Desk workboard.py / orchestrator.py + tests"
+        ],
+        "domain_ok": true,
+        "has_evidence": true,
+        "claim": "确定性控制平面：状态机/租约/依赖/终态推导均为纯程序。"
+      },
+      "public_facing": true,
+      "suitable_for_readme": true,
+      "suitable_for_ppt": true,
+      "suitable_for_demo": true,
+      "suitable_for_defense": true,
+      "historical_source_phase": "1D-1F"
+    },
+    {
+      "claim_id": "ARCH-005",
+      "canonical_claim": "证据纪律：evidence.kind=none 永不 VERIFIED；fail-closed；不可变 checkpoint。",
+      "claim_type": "ARCHITECTURE",
+      "domain": "DESIGN_ARCHITECTURE",
+      "status": "PROVEN",
+      "confidence_basis": "individually evidence-validated（Phase 2A-R）",
+      "proves_exactly": "纪律已实现并有测试。",
+      "evidence_refs": [
+        "D:/CoBid-Desk review_gate.py / run_store.py + tests"
+      ],
+      "evidence_bundle_object_hashes": [],
+      "caveats": [
+        "run_store 的 seq 恢复缺陷已在 2-1A 修复"
+      ],
+      "evidence_validation": {
+        "refs": [
+          "D:/CoBid-Desk review_gate.py / run_store.py + tests"
+        ],
+        "domain_ok": true,
+        "has_evidence": true,
+        "claim": "证据纪律：evidence.kind=none 永不 VERIFIED；fail-closed；不可变 checkpoint。"
+      },
+      "public_facing": true,
+      "suitable_for_readme": true,
+      "suitable_for_ppt": true,
+      "suitable_for_demo": true,
+      "suitable_for_defense": true,
+      "historical_source_phase": "1D-1F"
+    },
+    {
+      "claim_id": "ARCH-006",
+      "canonical_claim": "token 效率设计**目标**：effective cognition per token（稳定事实复用、异构认知、确定性控制平面、最小必要上下文、证据驱动升级）。",
+      "claim_type": "ARCHITECTURE",
+      "domain": "DESIGN_ARCHITECTURE",
+      "status": "PARTIAL",
+      "confidence_basis": "individually evidence-validated（Phase 2A-R）",
+      "proves_exactly": "作为设计目标陈述，不给数字。",
+      "evidence_refs": [
+        "D:/CoBid-Desk 设计文档（无可靠 A/B 实测）"
+      ],
+      "evidence_bundle_object_hashes": [],
+      "caveats": [
+        "**设计目标/架构原则**，不是已证明的 performance result",
+        "**禁止**写“已证明显著降低 token”",
+        "Context Manager 优化路线已冻结"
+      ],
+      "evidence_validation": {
+        "refs": [
+          "D:/CoBid-Desk 设计文档（无可靠 A/B 实测）"
+        ],
+        "domain_ok": true,
+        "has_evidence": true,
+        "claim": "token 效率设计**目标**：effective cognition per token（稳定事实复用、异构认知、确定性控制平面、最小必要上下文、证据驱动升级）。"
+      },
+      "public_facing": true,
+      "suitable_for_readme": false,
+      "suitable_for_ppt": true,
+      "suitable_for_demo": true,
+      "suitable_for_defense": true,
+      "historical_source_phase": "1D-1F"
+    },
+    {
+      "claim_id": "ASP-001",
+      "canonical_claim": "面向 OpenHarmony 设备协作/分布式场景推进真实执行（未来）。",
+      "claim_type": "ASPIRATIONAL",
+      "domain": "DESIGN_ARCHITECTURE",
+      "status": "NOT_APPLICABLE",
+      "confidence_basis": "individually evidence-validated（Phase 2A-R）",
+      "proves_exactly": "future work",
+      "evidence_refs": [],
+      "evidence_bundle_object_hashes": [],
+      "caveats": [
+        "不得作为当前完成事实"
+      ],
+      "evidence_validation": {
+        "refs": [],
+        "domain_ok": true,
+        "has_evidence": false,
+        "claim": "面向 OpenHarmony 设备协作/分布式场景推进真实执行（未来）。"
+      },
+      "public_facing": true,
+      "suitable_for_readme": false,
+      "suitable_for_ppt": false,
+      "suitable_for_demo": false,
+      "suitable_for_defense": true,
+      "historical_source_phase": "1D-1F"
+    },
+    {
+      "claim_id": "ASP-002",
+      "canonical_claim": "环境就绪后执行保留的唯一一次正式 L4 evidence run（未来）。",
+      "claim_type": "ASPIRATIONAL",
+      "domain": "DESIGN_ARCHITECTURE",
+      "status": "NOT_APPLICABLE",
+      "confidence_basis": "individually evidence-validated（Phase 2A-R）",
+      "proves_exactly": "future work",
+      "evidence_refs": [],
+      "evidence_bundle_object_hashes": [],
+      "caveats": [
+        "quota 0/1 未消耗"
+      ],
+      "evidence_validation": {
+        "refs": [],
+        "domain_ok": true,
+        "has_evidence": false,
+        "claim": "环境就绪后执行保留的唯一一次正式 L4 evidence run（未来）。"
+      },
+      "public_facing": true,
+      "suitable_for_readme": false,
+      "suitable_for_ppt": false,
+      "suitable_for_demo": false,
+      "suitable_for_defense": true,
+      "historical_source_phase": "1D-1F"
+    }
+  ]
+}

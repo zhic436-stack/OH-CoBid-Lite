@@ -1,0 +1,84 @@
+{
+  "launcher_sha256_before": "bd5f98217448ed5577d2a217b69ad8c2c4e449228f18bf15f54af489cdfafeb8",
+  "launcher_sha256_after": "bd5f98217448ed5577d2a217b69ad8c2c4e449228f18bf15f54af489cdfafeb8",
+  "modified_this_task": false,
+  "gate_predicates_abolished": [
+    "'_current_scheme' not in whole_file",
+    "'result.json' not in whole_file",
+    "'acceptance' not in whole_file"
+  ],
+  "current_scheme_occurrences": [
+    {
+      "line": 92,
+      "scope": "def _planner_task",
+      "classification": "EVIDENCE_FIELD",
+      "executable_dependency": false,
+      "text": "\"plan_ref_in_current_scheme\": True,"
+    }
+  ],
+  "result_json_occurrences": [
+    {
+      "line": 206,
+      "scope": "smoke (post-run observation)",
+      "classification": "POSTRUN_EVIDENCE_OBSERVATION",
+      "text": "rj = os.path.join(runs_root, rid, \"result.json\")"
+    },
+    {
+      "line": 214,
+      "scope": "smoke (post-run observation)",
+      "classification": "POSTRUN_EVIDENCE_OBSERVATION",
+      "text": "for cand in (\"canary-result.json\", \"result.json\", \"summary.json\"):"
+    }
+  ],
+  "planner_binding_scope": "def _planner_task(body) + _scripted_content",
+  "method": "AST-based executable-dependency analysis（非子串）",
+  "false_positive_history": [
+    "GATE v1: 'acceptance' 字面量命中 assert 语句",
+    "GATE v2: 'result.json' 全文件禁止，误伤 post-run 只读观测",
+    "GATE v3: '_current_scheme' 命中证据字段名 plan_ref_in_current_scheme"
+  ],
+  "semantic": {
+    "planner_request_binding_present": true,
+    "planner_filesystem_scheme_dependency": "PRESENT",
+    "current_scheme_executable_dependency_in_planner": "ABSENT",
+    "_RUN_ROOT_planner_dependency": "ABSENT",
+    "result_json_planner_binding_dependency": "ABSENT",
+    "result_json_postrun_observation": "PRESENT",
+    "planner_scope_calls": [
+      "_planner_task",
+      "count",
+      "dumps",
+      "encode",
+      "get",
+      "hexdigest",
+      "len",
+      "set",
+      "sha256",
+      "split",
+      "str",
+      "update"
+    ],
+    "planner_scope_blocked_hits": [],
+    "plan_ref_source": "CURRENT_PLANNER_REQUEST",
+    "plan_ref_length": 12,
+    "planner_task_fields": [
+      "task_id",
+      "objective",
+      "deliverables",
+      "dependencies",
+      "required_capabilities",
+      "required_tools",
+      "evidence",
+      "affected_resources",
+      "plan_refs"
+    ],
+    "acceptance_in_generated_task": false
+  },
+  "STATIC_PATCH_VERIFICATION": false,
+  "SYNTAX_CHECK": true,
+  "smoke_executed": false,
+  "collector_logical_calls": 0,
+  "transport_attempts": 0,
+  "real_provider_calls": 0,
+  "network_real_calls": 0
+}

@@ -1,0 +1,20 @@
+{
+  "checksum": "2792f93c182e1c4725c9c04834e4fd2c2ef0b0365bf2cb000d4f9b8964e4cce4",
+  "context_pack": {
+    "id": "legacy-full-history",
+    "version": 1
+  },
+  "created_at": 1790835357.9580684,
+  "extra": {},
+  "parent_step_id": null,
+  "run_id": "orchestration",
+  "schema_version": 1,
+  "seq": 9,
+  "state_after": {
+    "status": "BLOCKED"
+  },
+  "state_before": {},
+  "status": "OK",
+  "step_id": "run_terminal_committed",
+  "workflow_fingerprint": null
+}

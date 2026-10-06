@@ -1,0 +1,22 @@
+{
+  "contract": "workspace-materialization@1",
+  "ownership": {
+    "workspace_creation": "harness",
+    "input_seed": "harness",
+    "output_production": "worker",
+    "deliverable_discovery": "runtime",
+    "submission_construction": "runtime",
+    "review_decision": "review_gate"
+  },
+  "failure_codes": [
+    "WORKSPACE_MISSING",
+    "WORKSPACE_NOT_WRITABLE",
+    "REQUIRED_INPUT_MISSING",
+    "PATH_ESCAPE",
+    "DECLARED_DELIVERABLE_MISSING",
+    "EMPTY_DELIVERABLE_SET",
+    "DUPLICATE_DELIVERABLE",
+    "INVALID_PATH"
+  ],
+  "wired_into": "canary_orchestration.run_arm -> materialize_execution_workspace"
+}

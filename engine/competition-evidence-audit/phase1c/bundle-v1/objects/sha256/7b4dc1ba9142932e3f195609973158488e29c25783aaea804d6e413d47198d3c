@@ -1,0 +1,20 @@
+both QEMU bridges did not connect: L4_LISTEN port=19627
+L4_LISTEN port=19628
+L4_LISTEN port=19527
+L4_LISTEN port=19528
+L4_EVENT {"event": "device_connected", "node": "qemu_node_1"}
+L4_EVENT {"event": "device_connected", "node": "qemu_node_2"}
+ 
+ËùÔÚÎ»ÖÃ D:\OH-CoBid-Lite\adapters\ohos\run_l4_cross_device.ps1:156 ×Ö·û: 70
++ ... ectLimit) { throw "both QEMU bridges did not connect: $(Read-Shared $ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (both QEMU bridg...emu_node_2"}
+ :String) [], RuntimeException
+    + FullyQualifiedErrorId : both QEMU bridges did not connect: L4_LISTEN port=19627
+L4_LISTEN port=19628
+L4_LISTEN port=19527
+L4_LISTEN port=19528
+L4_EVENT {"event": "device_connected", "node": "qemu_node_1"}
+L4_EVENT {"event": "device_connected", "node": "qemu_node_2"}
+ 
+ 

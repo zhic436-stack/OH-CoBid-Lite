@@ -1,0 +1,16 @@
+{
+  "checksum": "1ddc5c80ecb4cdc35efa86b71b2269b92b29c3ae104c8c706ba196b721ec378c",
+  "event_id": "0008-submit_rejected",
+  "kind": "submit_rejected",
+  "parent": "0006-model_call",
+  "payload": {
+    "problems": [
+      "changed_resources 与实际交付改动不一致：实际=[\"sandbox/a.txt\"] 你声明=[]"
+    ]
+  },
+  "prev": "0007-submit",
+  "schema_version": 2,
+  "seq": 8,
+  "stream_id": "T1",
+  "ts": 1790834648.7420995
+}

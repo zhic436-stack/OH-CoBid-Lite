@@ -1,0 +1,15 @@
+chore(debug): 抓 __unparsable__ 原始字节（head/声明长度/body hex）+ 运行脚本展示不再用白名单过滤
+
+Parser attribution 实验的观测层，不改任何行为：
+- bridge_host.py: read_frame 保留 __unparsable__/__invalid__ 的原始取证（4 字节头 hex、
+  声明长度、body 实际长度、body hex 前 512 字节），新增 record_bad() 落进 host-bridge.json
+  的 bad_frames[]，并打印 HOST_BAD_FRAME。目的：判定那条 __unparsable__ 究竟是「我们的 recv
+  帧但被写坏」还是「别的字节凑巧像帧头」。read_frame 只有在头+体都读齐且 body 非 JSON 时才
+  返回 __unparsable__，所以它不是「什么都没收到」。
+- bridge_host.py: 25 秒收帧窗口现在也把每个帧类型记进 frames_seen（此前只统计 recv，别的帧
+  在该窗口内完全不可见）。
+- run_bridge_channel.ps1:319/384 展示过滤器由白名单改为「全量输出非空行」。旧过滤只匹配
+  BRIDGE_/SESSION_/RECEIVED，会隐藏 CALLBACK_ENTER/CALLBACK_BODY/TTY_FORWARD_ATTEMPT，
+  使健康的回调看起来不存在（2026-09-16 19:45 轮）。调试后期隐藏信息比噪声危险。
+
+判定输入（OPEN/SEND/CALLBACK/TTY_FORWARD 四元组与 recv_frames）不变；不含 worker、锁、协议。

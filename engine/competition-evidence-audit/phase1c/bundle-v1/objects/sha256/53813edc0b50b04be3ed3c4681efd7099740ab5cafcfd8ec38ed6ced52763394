@@ -1,0 +1,36 @@
+test(vdr): VDR 单元测试 + 隔离护栏测试（全量 349 项通过）
+
+按会诊给定的验收清单补测。测的是**理论假设**，不是代码行数。
+
+一、tests/test_vdr.py（40 项）
+  1) 状态机完整性：新增 LEGAL_TRANSITIONS 表 + IllegalTransition 异常。
+     OPEN → VERIFYING → VALIDATED → RESOLVED → ARCHIVED 单向；
+     参数化覆盖 6 种非法跳转（ARCHIVED→OPEN 不得复活、OPEN→RESOLVED 跳过验证等）。
+  2) 阻断判据：已验证且权重达阈值才阻断；边界值 0.60 阻断 / 0.59 不阻断；
+     低可信只记录不阻断；DISPUTED（无证据）不阻断；已解决不阻断。
+  3) history 指标：resolved_count/detected_count 必须看 history 而非 status
+     ——回归 demo 第二版那个「已解决永远统计成 0、主指标被污染」的缺陷；
+     并回归 demo 第一版「修正成功只关一条 → 同轮其他异议悬空 → 已修正却仍阻断 Lock」。
+  4) 终止性：参数化 4×4 组合下 rounds ≤ max_rounds、attempts ≤ resolution_budget；
+     同一条异议内容哈希去重不可重开（恶意 Agent 反复提同一异议只算一条）；
+     恶意 Agent 每轮换说法也不能突破硬上限；非法参数抛 ValueError。
+
+二、tests/test_vdr_isolation.py（11 项，三条腿）
+  L1 源码字节未变：cross_check.py / locking.py / cobid.py / calibration.py /
+     frozen_v1.json 的 sha256 等于登记值（CRLF→LF 归一，避免跨机器误报）；
+     另锁 frozen_v1.json 的语义字段（方法集 + runs_expected=900）。
+  L2 依赖图不可达：在全新子进程里 import G3 路径后 sys.modules 不含
+     ohcobid.protocol.vdr；静态扫描既有文件不出现 vdr 引用。
+  L3 产物数值未变：Phase 2-A 的 G3 汇总仍为 succ=0.9333/undet=0.0/calls=1.0/tok=126.63，
+     180 个 task 文件仍在。
+  （更强的一条腿——真实 LLM 重跑 G3 逐字段比对——**故意不做**：需要网络且属于大规模
+   运行，超出边界；L1+L2+L3 已足以证明「加文件不改行为」。）
+
+三、护栏的负向验证（证明它不是摆设）
+  给 cross_check.py 追加一行注释 → 护栏立刻 FAIL 并打印新旧 hash 对比 → git checkout 还原 → 全绿。
+
+四、顺带修掉的两处
+  * vdr.py 缺合法迁移表（原来任何迁移都放行）→ 补 LEGAL_TRANSITIONS + IllegalTransition；
+  * 参数 disputed_blocks 是实现为 no-op 的死代码 → 删除（写测试时发现）。
+
+全量：349 项通过。既有实验链、通信底座、frozen_v1、Phase 2-A 产物一行未动。

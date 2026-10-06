@@ -1,0 +1,17 @@
+{
+  "agent_id": "glm-4-flash",
+  "checksum": "5c50daae6b8fdbdb58e5ab3d5bd1dff95c54e92216542d2899dd30f0536803ae",
+  "content": "{\"verdict\": \"REJECTED\", \"reason\": \"修订后该缺陷不再成立\"}",
+  "created_at": 1790181651.9384892,
+  "family": "zhipu-glm",
+  "key": "e2161458ed465d69684b908c194a0c04",
+  "model": "glm-4-flash",
+  "request_id": "ck-e2161458ed46",
+  "run_id": "20260924-004050-81c6b5ec",
+  "schema_version": 1,
+  "step_id": "evidence_done",
+  "usage": {
+    "completion_tokens": 11,
+    "prompt_tokens": 210
+  }
+}

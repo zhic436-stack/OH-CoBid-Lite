@@ -1,0 +1,323 @@
+{
+  "arms": {
+    "mandatory_only": {
+      "attribution": {
+        "capability_warning": "事实完整 ≠ 决策充分：文本里出现 written/last_failure，不代表模型下一步不需要重新读文件。不要据此推断「事实越多越好」。",
+        "no_combined_score": true,
+        "note": "本模块不提供任何加权总分/综合分。指标只能**分开看、一起读**：renderer_state_fact_ratio 高但 recon_rate 也高 = 压缩过度；state_reconstruction_cost 大不等于收益大。",
+        "read_together": [
+          "recon_rate",
+          "progress_events",
+          "calls",
+          "evidence"
+        ],
+        "real_run_only": {
+          "calls": "unknown",
+          "evidence": "unknown",
+          "progress_events": "unknown",
+          "recon_rate": "unknown"
+        },
+        "real_run_only_reason": "合成轨迹上没有真实 Agent 行为，recon/progress/calls/evidence 一律 unknown（**不写 0**）",
+        "tail_burden": {
+          "history_pairs": 200,
+          "note": "用来回答「snapshot 变小了，但 tail 是不是还背着 90% 历史」",
+          "tail_pairs_kept_ratio": 0.01,
+          "tail_tokens_share_of_total": 0.0917
+        }
+      },
+      "evidence_class": "offline_fixture",
+      "metrics": {
+        "actions_per_prefix_reset": {
+          "components": {
+            "actions": 200,
+            "resets": 15
+          },
+          "evidence_class": "offline_fixture",
+          "unit": "actions/reset",
+          "value": 13.333
+        },
+        "dropped_facts_after_reset": {
+          "components": {
+            "detail": []
+          },
+          "evidence_class": "offline_fixture",
+          "unit": "facts",
+          "value": 0
+        },
+        "dynamic_suffix_tokens": {
+          "components": {
+            "last": 216,
+            "max": 348,
+            "state_last": 196,
+            "tail_last": 20
+          },
+          "evidence_class": "offline_fixture",
+          "unit": "tokens",
+          "value": 216
+        },
+        "max_segment_tokens": {
+          "components": {
+            "budget": 320
+          },
+          "evidence_class": "offline_fixture",
+          "unit": "tokens",
+          "value": 302
+        },
+        "prefix_promise_kept": {
+          "components": {
+            "stable_messages": 2
+          },
+          "evidence_class": "offline_fixture",
+          "note": "稳定区 ①②③ 在整条轨迹上逐字节不变",
+          "unit": "bool",
+          "value": true
+        },
+        "prefix_resets": {
+          "components": {
+            "epoch_changes": 190
+          },
+          "evidence_class": "offline_fixture",
+          "note": "段内前缀延长被破坏的次数（装配层）",
+          "unit": "count",
+          "value": 15
+        },
+        "progress_events_per_prefix_reset": {
+          "components": {
+            "progress_events": 100,
+            "resets": 15
+          },
+          "evidence_class": "offline_fixture",
+          "unit": "events/reset",
+          "value": 6.667
+        },
+        "renderer_state_fact_ratio": {
+          "components": {
+            "epoch_state_tokens": 196,
+            "state_plus_tail_tokens": 216,
+            "tail_tokens": 20
+          },
+          "evidence_class": "offline_fixture",
+          "note": "**token 占比**，不是事实条数；只是归因工具，高不等于好",
+          "unit": "token share",
+          "value": 0.9074
+        },
+        "segment_append_only_ratio": {
+          "components": {
+            "breaks": 15,
+            "comparisons": 199
+          },
+          "evidence_class": "offline_fixture",
+          "unit": "ratio",
+          "value": 0.9246
+        },
+        "snapshot_rederive_match": {
+          "components": {
+            "steps_checked": 200
+          },
+          "evidence_class": "offline_fixture",
+          "note": "增量链 == 全量重算（机制层硬门）",
+          "unit": "bool",
+          "value": true
+        },
+        "state_grounding_errors": {
+          "evidence_class": "offline_fixture",
+          "note": "声称「内容就在下面」但不在窗口里的次数",
+          "unit": "count",
+          "value": 0
+        },
+        "state_reconstruction_cost": {
+          "components": {
+            "epoch_state_tokens": 196,
+            "legacy_state_rebuild_tokens": 1328
+          },
+          "evidence_class": "offline_fixture",
+          "note": "**不是收益**：只回答「L3 替代了多少历史负担」；若 tail 仍背着大部分历史，说明结构没变",
+          "unit": "tokens",
+          "value": 1132
+        },
+        "tokens_per_prefix_reset": {
+          "components": {
+            "resets": 15,
+            "state_tokens_total": 44000
+          },
+          "evidence_class": "offline_fixture",
+          "unit": "tokens/reset",
+          "value": 2933.333
+        }
+      },
+      "pack": "layered-context@3",
+      "renderer": "epoch-segment-v1",
+      "steps": 200
+    },
+    "realistic_tail": {
+      "attribution": {
+        "capability_warning": "事实完整 ≠ 决策充分：文本里出现 written/last_failure，不代表模型下一步不需要重新读文件。不要据此推断「事实越多越好」。",
+        "no_combined_score": true,
+        "note": "本模块不提供任何加权总分/综合分。指标只能**分开看、一起读**：renderer_state_fact_ratio 高但 recon_rate 也高 = 压缩过度；state_reconstruction_cost 大不等于收益大。",
+        "read_together": [
+          "recon_rate",
+          "progress_events",
+          "calls",
+          "evidence"
+        ],
+        "real_run_only": {
+          "calls": "unknown",
+          "evidence": "unknown",
+          "progress_events": "unknown",
+          "recon_rate": "unknown"
+        },
+        "real_run_only_reason": "合成轨迹上没有真实 Agent 行为，recon/progress/calls/evidence 一律 unknown（**不写 0**）",
+        "tail_burden": {
+          "history_pairs": 200,
+          "note": "用来回答「snapshot 变小了，但 tail 是不是还背着 90% 历史」",
+          "tail_pairs_kept_ratio": 0.045,
+          "tail_tokens_share_of_total": 0.2774
+        }
+      },
+      "evidence_class": "offline_fixture",
+      "metrics": {
+        "actions_per_prefix_reset": {
+          "components": {
+            "actions": 200,
+            "resets": 15
+          },
+          "evidence_class": "offline_fixture",
+          "unit": "actions/reset",
+          "value": 13.333
+        },
+        "dropped_facts_after_reset": {
+          "components": {
+            "detail": []
+          },
+          "evidence_class": "offline_fixture",
+          "unit": "facts",
+          "value": 0
+        },
+        "dynamic_suffix_tokens": {
+          "components": {
+            "last": 272,
+            "max": 402,
+            "state_last": 196,
+            "tail_last": 76
+          },
+          "evidence_class": "offline_fixture",
+          "unit": "tokens",
+          "value": 272
+        },
+        "max_segment_tokens": {
+          "components": {
+            "budget": 320
+          },
+          "evidence_class": "offline_fixture",
+          "unit": "tokens",
+          "value": 302
+        },
+        "prefix_promise_kept": {
+          "components": {
+            "stable_messages": 2
+          },
+          "evidence_class": "offline_fixture",
+          "note": "稳定区 ①②③ 在整条轨迹上逐字节不变",
+          "unit": "bool",
+          "value": true
+        },
+        "prefix_resets": {
+          "components": {
+            "epoch_changes": 190
+          },
+          "evidence_class": "offline_fixture",
+          "note": "段内前缀延长被破坏的次数（装配层）",
+          "unit": "count",
+          "value": 15
+        },
+        "progress_events_per_prefix_reset": {
+          "components": {
+            "progress_events": 100,
+            "resets": 15
+          },
+          "evidence_class": "offline_fixture",
+          "unit": "events/reset",
+          "value": 6.667
+        },
+        "renderer_state_fact_ratio": {
+          "components": {
+            "epoch_state_tokens": 196,
+            "state_plus_tail_tokens": 272,
+            "tail_tokens": 76
+          },
+          "evidence_class": "offline_fixture",
+          "note": "**token 占比**，不是事实条数；只是归因工具，高不等于好",
+          "unit": "token share",
+          "value": 0.7206
+        },
+        "segment_append_only_ratio": {
+          "components": {
+            "breaks": 15,
+            "comparisons": 199
+          },
+          "evidence_class": "offline_fixture",
+          "unit": "ratio",
+          "value": 0.9246
+        },
+        "snapshot_rederive_match": {
+          "components": {
+            "steps_checked": 200
+          },
+          "evidence_class": "offline_fixture",
+          "note": "增量链 == 全量重算（机制层硬门）",
+          "unit": "bool",
+          "value": true
+        },
+        "state_grounding_errors": {
+          "evidence_class": "offline_fixture",
+          "note": "声称「内容就在下面」但不在窗口里的次数",
+          "unit": "count",
+          "value": 0
+        },
+        "state_reconstruction_cost": {
+          "components": {
+            "epoch_state_tokens": 196,
+            "legacy_state_rebuild_tokens": 1328
+          },
+          "evidence_class": "offline_fixture",
+          "note": "**不是收益**：只回答「L3 替代了多少历史负担」；若 tail 仍背着大部分历史，说明结构没变",
+          "unit": "tokens",
+          "value": 1132
+        },
+        "tokens_per_prefix_reset": {
+          "components": {
+            "resets": 15,
+            "state_tokens_total": 44000
+          },
+          "evidence_class": "offline_fixture",
+          "unit": "tokens/reset",
+          "value": 2933.333
+        }
+      },
+      "pack": "layered-context@3",
+      "renderer": "epoch-segment-v1",
+      "steps": 200
+    }
+  },
+  "claims_about_real_runs": false,
+  "evidence_class": "offline_fixture",
+  "how_to_read": [
+    "1) 先看 tail_burden：若历史仍主要压在 tail 上，说明结构没变，ratio 再高也没意义；",
+    "2) 再看 renderer_state_fact_ratio：它只是归因，高不等于好（压缩过度会让模型重新读文件）；",
+    "3) state_reconstruction_cost 不是收益，只回答「L3 替代了多少历史负担」；",
+    "4) 任何一项都不得单独用来宣布成功。"
+  ],
+  "note": "合成轨迹、0 API。只说明机制/装配的性质，**不构成任何收益结论**。真实收益指标（recon_rate / progress / calls / evidence）离线一律 unknown。",
+  "policy_used": {
+    "_note": "offline fixture only; never write into context_policy.json (D1)",
+    "state_segment": {
+      "max_deltas": 12,
+      "min_steps_remaining": null,
+      "reset_on_artifact_churn": false,
+      "reset_on_failure": false,
+      "reset_on_reject": true,
+      "segment_token_budget": 320
+    }
+  },
+  "title": "L3 @3 structural metrics（13 项分开报，不给综合分）"
+}

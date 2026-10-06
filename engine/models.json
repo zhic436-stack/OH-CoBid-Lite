@@ -1,0 +1,262 @@
+{
+  "policy_note": "provider-binding migration（宪法不变量未变；deployment binding 迁移）",
+  "updated": "2026-10-03",
+  "models": [
+    {
+      "model_id": "gpt-5.5",
+      "agent_id": "gpt-5.5",
+      "model": "gpt-5.5",
+      "provider": "lingyu",
+      "family": "openai-gpt",
+      "base_url_ref": "LINGYU_BASE_URL",
+      "key_ref": "LINGYU_API_KEY",
+      "capabilities": [
+        "reasoning",
+        "planning",
+        "critique",
+        "verify",
+        "architecture"
+      ],
+      "cost_tier": 2,
+      "latency_tier": 2,
+      "supports": {
+        "tools": false,
+        "json": true,
+        "vision": false
+      },
+      "availability": "AVAILABLE",
+      "role_eligibility": {
+        "planner": true,
+        "critic": true,
+        "verifier": true,
+        "worker": false
+      },
+      "last_verified": "2026-10-03 09:44:48",
+      "last_error": null,
+      "notes": "provider-binding migration: logical=gpt-5.5 physical=gpt-5.5",
+      "request_dialect": {
+        "stream": true,
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "note": "2026-10-04 r169 critic/judge 可行性实测：本中转单次响应约 60s 硬切；无 thinking-off 时 critic 全份方案在 60.9s 被切（content 不完整）；加 {\"thinking\":{\"type\":\"disabled\"}} 后 20.0s 完成（finish_reason=stop、content_len=1011 完整 JSON 异议）。"
+    },
+    {
+      "model_id": "glm-4-flash",
+      "agent_id": "glm-4-flash",
+      "model": "glm-5.3-flash",
+      "provider": "zhipu",
+      "family": "zhipu-glm",
+      "base_url_ref": "ZHIPU_BASE_URL",
+      "key_ref": "ZHIPU_API_KEY",
+      "capabilities": [
+        "critique",
+        "zh_writing",
+        "cheap"
+      ],
+      "cost_tier": 1,
+      "latency_tier": 1,
+      "supports": {
+        "tools": false,
+        "json": true,
+        "vision": false
+      },
+      "availability": "AVAILABLE",
+      "role_eligibility": {
+        "planner": false,
+        "critic": "LOW_COST_ONLY",
+        "verifier": false,
+        "worker": false
+      },
+      "last_verified": "2026-10-03 09:44:48",
+      "last_error": null,
+      "notes": "provider-binding migration: logical=glm-4-flash physical=glm-5.3-flash",
+      "request_dialect": {
+        "stream": true
+      },
+      "note": "2026-10-04：与 glm-5.3 同绑 physical glm-5.3-flash，两者同时进判定池会让 blocking 异议的双判定变成同一物理模型的自证；保留 glm-5.3 作唯一独立第三方判定者。 | 2026-10-04 14:12 实测（_probe_glm_critic.py，用 r168 的**同一** critic 形状请求：system=SYS_CRITIQUE 396 字 + user='任务：'+objective(296)+'\\n\\n待审方案：'+scheme(8492)，user 共 8798 字）：① stream=true（现行方言）：61.01s 被上游硬切，收到 2123 chunk 全为 reasoning_content（reasoning_len=22018）、content_len=0、finish_reason=null、usage=null ⇒ canonical gateway 判 TIMEOUT（无 finish_reason 且无 [DONE]）；② 关闭思考在本通道**不可能**：thinking={\"type\":\"disabled\"} / enable_thinking=false / max_tokens=16000 三种挑法一律 HTTP 400 invalid_request_error『当前模型必须开启深度思考』；③ 非流更差：60.95s RemoteDisconnected。**反证（同日 13:25 r172 的 canonical 账本）**：6 次 glm-5.3-flash 携带方案正文的调用全部成功（content 194-274 字符、completion_tokens 797-2122、judge verdict 逐字如 {\"verdict\":\"VALIDATED\",...}）；r157 的 glm-4-flash critic 两次也成功（content 177/269）。⇒ 正确结论：该 physical 模型**推理长度可变**，有时超出上游 ~60s 硬切窗口而拿不到 content（r162 TIMEOUT / r168 EMPTY_CONTENT / 本探针即此类），不是结构性不可用。如实记录，不改 availability / 资格（是否调整 role 偏好属部署绑定决策）。"
+    },
+    {
+      "model_id": "deepseek-chat",
+      "agent_id": "deepseek-chat",
+      "model": "deepseek-v4.1-flash",
+      "provider": "deepseek",
+      "family": "deepseek",
+      "base_url_ref": "DEEPSEEK_BASE_URL",
+      "key_ref": "DEEPSEEK_API_KEY",
+      "capabilities": [
+        "reasoning",
+        "coding",
+        "critique",
+        "verify",
+        "logic"
+      ],
+      "cost_tier": 2,
+      "latency_tier": 2,
+      "supports": {
+        "tools": true,
+        "json": true,
+        "vision": false
+      },
+      "availability": "AVAILABLE",
+      "role_eligibility": {
+        "planner": true,
+        "critic": true,
+        "verifier": true,
+        "worker": true
+      },
+      "last_verified": "2026-10-05 23:45:12",
+      "last_error": null,
+      "notes": "provider-binding migration: logical=deepseek-chat physical=deepseek-v4.1-flash（2026-10-05 23:45 由 deepseek-v4-pro 改绑，HUMAN 授权选项 A）｜上游退役证据：DEEPSEEK 组 GET /v1/models 只剩 1 个 id `deepseek-v4.1-flash`；`deepseek-v4-pro` 自 2026-10-05 02:29 起持续 HTTP 503 `model_not_found: No available channel for model deepseek-v4-pro under group deepseek (distributor)`（21 小时、120+ 次探针、三道 40×150s 窗口全 DOWN）｜改绑 readiness PASS：同一 DEEPSEEK key 直连 `deepseek-v4.1-flash` HTTP 200 / content='OK' / 8.7s / finish_reason=stop（_model_ping.py，2026-10-05 23:44）｜worker-role ✓；critic-role 需偏好规避（EMPTY_CONTENT，如实记录） | request_dialect: thinking disabled（中转方言；probe content 293 chars）",
+      "request_dialect": {
+        "thinking": {
+          "type": "disabled"
+        },
+        "stream": true
+      }
+    },
+    {
+      "model_id": "glm-5.3",
+      "agent_id": "glm-5.3",
+      "model": "glm-5.3-flash",
+      "provider": "zhipu",
+      "family": "zhipu-glm",
+      "base_url_ref": "ZHIPU_BASE_URL",
+      "key_ref": "ZHIPU_API_KEY",
+      "capabilities": [
+        "reasoning",
+        "coding",
+        "critique"
+      ],
+      "cost_tier": 1,
+      "latency_tier": 1,
+      "supports": {
+        "tools": false,
+        "json": true,
+        "vision": false
+      },
+      "availability": "AVAILABLE",
+      "role_eligibility": {
+        "planner": true,
+        "critic": true,
+        "verifier": true,
+        "worker": false
+      },
+      "last_verified": "2026-10-03 09:55:49",
+      "last_error": null,
+      "notes": "provider-binding migration: logical=glm-5.3 physical=glm-5.3-flash；critic-role probe ✓（JSON 223 chars）",
+      "request_dialect": {
+        "stream": true
+      },
+      "note": "2026-10-04 14:12 实测（_probe_glm_critic.py，用 r168 的**同一** critic 形状请求：system=SYS_CRITIQUE 396 字 + user='任务：'+objective(296)+'\\n\\n待审方案：'+scheme(8492)，user 共 8798 字）：① stream=true（现行方言）：61.01s 被上游硬切，收到 2123 chunk 全为 reasoning_content（reasoning_len=22018）、content_len=0、finish_reason=null、usage=null ⇒ canonical gateway 判 TIMEOUT（无 finish_reason 且无 [DONE]）；② 关闭思考在本通道**不可能**：thinking={\"type\":\"disabled\"} / enable_thinking=false / max_tokens=16000 三种挑法一律 HTTP 400 invalid_request_error『当前模型必须开启深度思考』；③ 非流更差：60.95s RemoteDisconnected。**反证（同日 13:25 r172 的 canonical 账本）**：6 次 glm-5.3-flash 携带方案正文的调用全部成功（content 194-274 字符、completion_tokens 797-2122、judge verdict 逐字如 {\"verdict\":\"VALIDATED\",...}）；r157 的 glm-4-flash critic 两次也成功（content 177/269）。⇒ 正确结论：该 physical 模型**推理长度可变**，有时超出上游 ~60s 硬切窗口而拿不到 content（r162 TIMEOUT / r168 EMPTY_CONTENT / 本探针即此类），不是结构性不可用。如实记录，不改 availability / 资格（是否调整 role 偏好属部署绑定决策）。"
+    },
+    {
+      "model_id": "glm-4.6",
+      "agent_id": "glm-4.6",
+      "model": "glm-4.6",
+      "provider": "zhipu",
+      "family": "zhipu-glm",
+      "base_url_ref": "ZHIPU_BASE_URL",
+      "key_ref": "ZHIPU_API_KEY",
+      "capabilities": [
+        "reasoning",
+        "critique"
+      ],
+      "cost_tier": 1,
+      "latency_tier": 1,
+      "supports": {
+        "tools": false,
+        "json": true,
+        "vision": false
+      },
+      "availability": "UNAVAILABLE",
+      "role_eligibility": {
+        "planner": true,
+        "critic": true,
+        "verifier": true,
+        "worker": false
+      },
+      "last_verified": "2026-10-03 09:44:48",
+      "last_error": {
+        "kind": "BAD_SHAPE",
+        "message": "响应体不含 choices"
+      },
+      "notes": "历史 unavailable（catalog 无替代）"
+    },
+    {
+      "model_id": "gpt-5.6",
+      "agent_id": "gpt-5.6",
+      "model": "gpt-5.6",
+      "provider": "lingyu",
+      "family": "openai-gpt",
+      "base_url_ref": "LINGYU_BASE_URL",
+      "key_ref": "LINGYU_API_KEY",
+      "capabilities": [
+        "reasoning",
+        "planning"
+      ],
+      "cost_tier": 2,
+      "latency_tier": 2,
+      "supports": {
+        "tools": false,
+        "json": true,
+        "vision": false
+      },
+      "availability": "UNAVAILABLE",
+      "role_eligibility": {
+        "planner": true,
+        "critic": true,
+        "verifier": true,
+        "worker": false
+      },
+      "last_verified": "2026-10-03 09:44:48",
+      "last_error": {
+        "kind": "NO_CHANNEL_IN_CURRENT_CATALOG",
+        "message": "probe: gpt-5.6-sol/terra 等均 HTTP 502"
+      },
+      "notes": "历史 unavailable（当前 catalog 无可用 GPT 替代）"
+    },
+    {
+      "model_id": "gpt-5.4",
+      "agent_id": "gpt-5.4",
+      "model": "gpt-5.4",
+      "provider": "lingyu",
+      "family": "openai-gpt",
+      "base_url_ref": "LINGYU_BASE_URL",
+      "key_ref": "LINGYU_API_KEY",
+      "capabilities": [
+        "reasoning",
+        "critique"
+      ],
+      "cost_tier": 2,
+      "latency_tier": 2,
+      "supports": {
+        "tools": false,
+        "json": true,
+        "vision": false
+      },
+      "availability": "UNAVAILABLE",
+      "role_eligibility": {
+        "planner": true,
+        "critic": true,
+        "verifier": true,
+        "worker": false
+      },
+      "last_verified": "2026-10-03 09:44:48",
+      "last_error": {
+        "kind": "NO_CHANNEL_IN_CURRENT_CATALOG",
+        "message": "probe: 当前 catalog 无该 id 渠道"
+      },
+      "notes": "历史 unavailable（当前 catalog 无可用 GPT 替代）"
+    }
+  ],
+  "planner_preference": [
+    "deepseek-chat",
+    "gpt-5.5"
+  ],
+  "critic_preference": [
+    "gpt-5.5",
+    "glm-5.3"
+  ]
+}

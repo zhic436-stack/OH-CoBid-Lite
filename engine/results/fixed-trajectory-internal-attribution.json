@@ -1,0 +1,679 @@
+{
+  "arms": {
+    "layered-context@3": [
+      {
+        "components": [
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 321,
+            "kind": "immutable_prefix",
+            "messages": 1,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 1111,
+            "utf8_share": 0.6295
+          },
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 147,
+            "kind": "task_context_pack",
+            "messages": 1,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 542,
+            "utf8_share": 0.3071
+          },
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 26,
+            "kind": "state_snapshot",
+            "messages": 1,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 102,
+            "utf8_share": 0.0578
+          },
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 3,
+            "kind": "tail_hint",
+            "messages": 1,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 10,
+            "utf8_share": 0.0057
+          }
+        ],
+        "estimated_prompt_tokens": 497,
+        "messages": 4,
+        "pack": "layered-context@3",
+        "renderer": "epoch-segment-v1",
+        "step": 1,
+        "utf8_bytes_total": 1765
+      },
+      {
+        "components": [
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 321,
+            "kind": "immutable_prefix",
+            "messages": 1,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 1111,
+            "utf8_share": 0.59
+          },
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 147,
+            "kind": "task_context_pack",
+            "messages": 1,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 542,
+            "utf8_share": 0.2878
+          },
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 31,
+            "kind": "observation_tail",
+            "messages": 2,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 118,
+            "utf8_share": 0.0627
+          },
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 26,
+            "kind": "state_snapshot",
+            "messages": 1,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 102,
+            "utf8_share": 0.0542
+          },
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 3,
+            "kind": "tail_hint",
+            "messages": 1,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 10,
+            "utf8_share": 0.0053
+          }
+        ],
+        "estimated_prompt_tokens": 528,
+        "messages": 6,
+        "pack": "layered-context@3",
+        "renderer": "epoch-segment-v1",
+        "step": 2,
+        "utf8_bytes_total": 1883
+      },
+      {
+        "components": [
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 321,
+            "kind": "immutable_prefix",
+            "messages": 1,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 1111,
+            "utf8_share": 0.5308
+          },
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 147,
+            "kind": "task_context_pack",
+            "messages": 1,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 542,
+            "utf8_share": 0.259
+          },
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 85,
+            "kind": "observation_tail",
+            "messages": 4,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 328,
+            "utf8_share": 0.1567
+          },
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 26,
+            "kind": "state_snapshot",
+            "messages": 1,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 102,
+            "utf8_share": 0.0487
+          },
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 3,
+            "kind": "tail_hint",
+            "messages": 1,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 10,
+            "utf8_share": 0.0048
+          }
+        ],
+        "estimated_prompt_tokens": 582,
+        "messages": 8,
+        "pack": "layered-context@3",
+        "renderer": "epoch-segment-v1",
+        "step": 3,
+        "utf8_bytes_total": 2093
+      },
+      {
+        "components": [
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 321,
+            "kind": "immutable_prefix",
+            "messages": 1,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 1111,
+            "utf8_share": 0.4507
+          },
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 172,
+            "kind": "observation_tail",
+            "messages": 6,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 656,
+            "utf8_share": 0.2661
+          },
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 147,
+            "kind": "task_context_pack",
+            "messages": 1,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 542,
+            "utf8_share": 0.2199
+          },
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 26,
+            "kind": "state_snapshot",
+            "messages": 1,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 102,
+            "utf8_share": 0.0414
+          },
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 11,
+            "kind": "state_delta",
+            "messages": 1,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 44,
+            "utf8_share": 0.0178
+          },
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 3,
+            "kind": "tail_hint",
+            "messages": 1,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 10,
+            "utf8_share": 0.0041
+          }
+        ],
+        "estimated_prompt_tokens": 680,
+        "messages": 11,
+        "pack": "layered-context@3",
+        "renderer": "epoch-segment-v1",
+        "step": 4,
+        "utf8_bytes_total": 2465
+      },
+      {
+        "components": [
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 452,
+            "kind": "observation_tail",
+            "messages": 8,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 1746,
+            "utf8_share": 0.4845
+          },
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 321,
+            "kind": "immutable_prefix",
+            "messages": 1,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 1111,
+            "utf8_share": 0.3083
+          },
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 147,
+            "kind": "task_context_pack",
+            "messages": 1,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 542,
+            "utf8_share": 0.1504
+          },
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 26,
+            "kind": "state_snapshot",
+            "messages": 1,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 102,
+            "utf8_share": 0.0283
+          },
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 24,
+            "kind": "state_delta",
+            "messages": 2,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 93,
+            "utf8_share": 0.0258
+          },
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 3,
+            "kind": "tail_hint",
+            "messages": 1,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 10,
+            "utf8_share": 0.0028
+          }
+        ],
+        "estimated_prompt_tokens": 973,
+        "messages": 14,
+        "pack": "layered-context@3",
+        "renderer": "epoch-segment-v1",
+        "step": 5,
+        "utf8_bytes_total": 3604
+      },
+      {
+        "components": [
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 575,
+            "kind": "observation_tail",
+            "messages": 10,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 2220,
+            "utf8_share": 0.5384
+          },
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 321,
+            "kind": "immutable_prefix",
+            "messages": 1,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 1111,
+            "utf8_share": 0.2695
+          },
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 147,
+            "kind": "task_context_pack",
+            "messages": 1,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 542,
+            "utf8_share": 0.1315
+          },
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 36,
+            "kind": "state_delta",
+            "messages": 3,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 138,
+            "utf8_share": 0.0335
+          },
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 26,
+            "kind": "state_snapshot",
+            "messages": 1,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 102,
+            "utf8_share": 0.0247
+          },
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 3,
+            "kind": "tail_hint",
+            "messages": 1,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 10,
+            "utf8_share": 0.0024
+          }
+        ],
+        "estimated_prompt_tokens": 1108,
+        "messages": 17,
+        "pack": "layered-context@3",
+        "renderer": "epoch-segment-v1",
+        "step": 6,
+        "utf8_bytes_total": 4123
+      },
+      {
+        "components": [
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 577,
+            "kind": "observation_tail",
+            "messages": 8,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 2235,
+            "utf8_share": 0.5327
+          },
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 321,
+            "kind": "immutable_prefix",
+            "messages": 1,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 1111,
+            "utf8_share": 0.2648
+          },
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 147,
+            "kind": "task_context_pack",
+            "messages": 1,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 542,
+            "utf8_share": 0.1292
+          },
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 51,
+            "kind": "state_delta",
+            "messages": 4,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 196,
+            "utf8_share": 0.0467
+          },
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 26,
+            "kind": "state_snapshot",
+            "messages": 1,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 102,
+            "utf8_share": 0.0243
+          },
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 3,
+            "kind": "tail_hint",
+            "messages": 1,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 10,
+            "utf8_share": 0.0024
+          }
+        ],
+        "estimated_prompt_tokens": 1125,
+        "messages": 16,
+        "pack": "layered-context@3",
+        "renderer": "epoch-segment-v1",
+        "step": 7,
+        "utf8_bytes_total": 4196
+      }
+    ],
+    "legacy": [
+      {
+        "components": [
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 321,
+            "kind": "immutable_prefix",
+            "messages": 1,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 1111,
+            "utf8_share": 0.6721
+          },
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 147,
+            "kind": "task_context_pack",
+            "messages": 1,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 542,
+            "utf8_share": 0.3279
+          }
+        ],
+        "estimated_prompt_tokens": 468,
+        "messages": 2,
+        "pack": "legacy-full-history@1",
+        "renderer": null,
+        "step": 1,
+        "utf8_bytes_total": 1653
+      },
+      {
+        "components": [
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 321,
+            "kind": "immutable_prefix",
+            "messages": 1,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 1111,
+            "utf8_share": 0.6273
+          },
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 147,
+            "kind": "task_context_pack",
+            "messages": 1,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 542,
+            "utf8_share": 0.306
+          },
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 31,
+            "kind": "observation_tail",
+            "messages": 2,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 118,
+            "utf8_share": 0.0666
+          }
+        ],
+        "estimated_prompt_tokens": 499,
+        "messages": 4,
+        "pack": "legacy-full-history@1",
+        "renderer": null,
+        "step": 2,
+        "utf8_bytes_total": 1771
+      },
+      {
+        "components": [
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 321,
+            "kind": "immutable_prefix",
+            "messages": 1,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 1111,
+            "utf8_share": 0.5608
+          },
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 147,
+            "kind": "task_context_pack",
+            "messages": 1,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 542,
+            "utf8_share": 0.2736
+          },
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 85,
+            "kind": "observation_tail",
+            "messages": 4,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 328,
+            "utf8_share": 0.1656
+          }
+        ],
+        "estimated_prompt_tokens": 553,
+        "messages": 6,
+        "pack": "legacy-full-history@1",
+        "renderer": null,
+        "step": 3,
+        "utf8_bytes_total": 1981
+      },
+      {
+        "components": [
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 321,
+            "kind": "immutable_prefix",
+            "messages": 1,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 1111,
+            "utf8_share": 0.4812
+          },
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 172,
+            "kind": "observation_tail",
+            "messages": 6,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 656,
+            "utf8_share": 0.2841
+          },
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 147,
+            "kind": "task_context_pack",
+            "messages": 1,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 542,
+            "utf8_share": 0.2347
+          }
+        ],
+        "estimated_prompt_tokens": 640,
+        "messages": 8,
+        "pack": "legacy-full-history@1",
+        "renderer": null,
+        "step": 4,
+        "utf8_bytes_total": 2309
+      },
+      {
+        "components": [
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 452,
+            "kind": "observation_tail",
+            "messages": 8,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 1746,
+            "utf8_share": 0.5137
+          },
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 321,
+            "kind": "immutable_prefix",
+            "messages": 1,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 1111,
+            "utf8_share": 0.3269
+          },
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 147,
+            "kind": "task_context_pack",
+            "messages": 1,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 542,
+            "utf8_share": 0.1595
+          }
+        ],
+        "estimated_prompt_tokens": 920,
+        "messages": 10,
+        "pack": "legacy-full-history@1",
+        "renderer": null,
+        "step": 5,
+        "utf8_bytes_total": 3399
+      },
+      {
+        "components": [
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 575,
+            "kind": "observation_tail",
+            "messages": 10,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 2220,
+            "utf8_share": 0.5732
+          },
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 321,
+            "kind": "immutable_prefix",
+            "messages": 1,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 1111,
+            "utf8_share": 0.2869
+          },
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 147,
+            "kind": "task_context_pack",
+            "messages": 1,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 542,
+            "utf8_share": 0.1399
+          }
+        ],
+        "estimated_prompt_tokens": 1043,
+        "messages": 12,
+        "pack": "legacy-full-history@1",
+        "renderer": null,
+        "step": 6,
+        "utf8_bytes_total": 3873
+      },
+      {
+        "components": [
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 662,
+            "kind": "observation_tail",
+            "messages": 12,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 2563,
+            "utf8_share": 0.6079
+          },
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 321,
+            "kind": "immutable_prefix",
+            "messages": 1,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 1111,
+            "utf8_share": 0.2635
+          },
+          {
+            "basis": "recorded_message_utf8_bytes",
+            "estimated_tokens": 147,
+            "kind": "task_context_pack",
+            "messages": 1,
+            "token_basis": "project_token_estimator",
+            "utf8_bytes": 542,
+            "utf8_share": 0.1286
+          }
+        ],
+        "estimated_prompt_tokens": 1130,
+        "messages": 14,
+        "pack": "legacy-full-history@1",
+        "renderer": null,
+        "step": 7,
+        "utf8_bytes_total": 4216
+      }
+    ]
+  },
+  "canonical_trajectory_digest": "2bfdf522f66a33d69ebd1878ee7c2777429e45525b1865d8fcaad6b1bb2fef43",
+  "forbidden": "禁止 `provider_tokens_in_<component>`：component 级 provider 归因未被证明。",
+  "frozen_before_provider_calls": true,
+  "frozen_prompt_set_digest": "782dcadf8101ae02b1a0ef6dcf40a4884a14d2da967fb1ffc1308323812573df",
+  "layers": {
+    "Layer1_authoritative_whole_prompt": "provider prompt_tokens（见 probe 结果）",
+    "Layer2_explanatory": "context_boundary + UTF-8 bytes + project_token_estimator"
+  },
+  "probe": "fixed-traj-20260928"
+}

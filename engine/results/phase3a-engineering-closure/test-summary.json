@@ -1,0 +1,8 @@
+{
+  "empty_output_gate_invocations": 0,
+  "states": {
+    "T-A": "BLOCKED",
+    "T-B": "READY",
+    "T-C": "READY"
+  }
+}

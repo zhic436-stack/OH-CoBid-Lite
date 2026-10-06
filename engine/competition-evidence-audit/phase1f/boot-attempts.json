@@ -1,0 +1,6 @@
+{
+  "boot_attempts": 0,
+  "max_allowed": 2,
+  "performed": false,
+  "reason": "BOOT_IMAGE_STAGING_FEASIBLE=false ⇒ 按 §12 直接 STOP，不造 image"
+}

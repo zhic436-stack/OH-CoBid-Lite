@@ -1,0 +1,23 @@
+{
+  "checksum": "99caf29c2c74bc8fe7c9b78844ba91f08ec21e64e74fd2f5cd5fa7790e7079bc",
+  "event_id": "0001-task_started",
+  "kind": "task_started",
+  "parent": null,
+  "payload": {
+    "declared": [
+      "sandbox/port_util.py"
+    ],
+    "evidence": [
+      "python -m pytest sandbox/test_port_util.py -q"
+    ],
+    "objective": "修好 sandbox/port_util.py 里的 get_port，让 sandbox/test_port_util.py 全部通过；保持最小改动，不要改测试文件。",
+    "owner": "deepseek-chat",
+    "task_id": "T1",
+    "workspace": "D:\\CoBid-Desk\\demo-ws\\b3"
+  },
+  "prev": null,
+  "schema_version": 1,
+  "seq": 1,
+  "stream_id": "T1",
+  "ts": 1790266087.9081135
+}

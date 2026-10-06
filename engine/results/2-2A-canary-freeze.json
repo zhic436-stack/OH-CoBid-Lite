@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "phase": "2-2A",
+  "parent_phase": "2-2",
+  "parent_evidence": "2-2",
+  "parent_freeze_digest": "170a18bfbdb93dcf33515a698262760c0843c5d947b85382599bd89c07d59185",
+  "parent_run_id": "2-2-real-canary-20260928",
+  "pre_registered_differences": [
+    "runner agent construction now reuses canonical vdc_run.prepare/build_agents",
+    "approved additive observability only: provider 返回值里的 usage/latency/request-response digest/transport_retry=unknown 原样记录；不改请求、不改 retry、不改 memo key、不改 prompt",
+    "new runner module run_real_provider_canary_2_2A.py（2-2 runner 原样保留）"
+  ],
+  "run_id": "2-2A-real-canary-20260928",
+  "timestamp": "2026-09-28 22:49:14",
+  "objective_digest": "ae9f07416ada2fb8b900560252a6b5f3f9174f18426778154a67e994f54298f4",
+  "requirements_digest": "5db85a8b855277d98e1a16ee2328254bd074094bf4581eb14787b34050490387",
+  "component_catalog_digest": "1f09b5998d3e587c302864d70f08b6e00ab7a9d8076fff6963d5c8a5979c4b20",
+  "input_digests": {
+    "objective.txt": "ae9f07416ada2fb8b900560252a6b5f3f9174f18426778154a67e994f54298f4",
+    "requirements.md": "5db85a8b855277d98e1a16ee2328254bd074094bf4581eb14787b34050490387",
+    "component_catalog.json": "1f09b5998d3e587c302864d70f08b6e00ab7a9d8076fff6963d5c8a5979c4b20"
+  },
+  "checker_digest": "2df14de7f383a9c151d5d1c0693ec544656b7b060383aee68ad2122c8fd03ab2",
+  "runner_digest": "5811d080474e2023880003fb03c5b03969711fbcf0d7aa5a53beaaf566f1ac00",
+  "runner_module": "run_real_provider_canary_2_2A.py",
+  "workflow_fingerprint": {
+    "legacy": "9efcda64349988ecafc5c17d0d182de835d6982543291e5c33cb36a2bd3ccf3f",
+    "v3": "64bb232ea8e03d971f46d06fa97763d41710b24116e76b25595589fef7f621d5"
+  },
+  "canonical_builder_identity": "vdc_run.prepare / vdc_run.build_agents（planner_dispatch.py:396 同一 builder）",
+  "canonical_builder_source_digest": "1b4bfcee94f43bed5fe67f77bb8d937ff9322c9da4582e5f98f2c439935470ae",
+  "registry_digest": "9fdf022375ba00f50ec92395998ec42ec1fef8b57e8285a5cfb5f264c7410257",
+  "team_digest": "112946c2c3667d0e9fab39963993b26fcc21e18deb05c8aacde8953be35710a4",
+  "team_assignment": {
+    "level": 1,
+    "planner": "gpt-5.5",
+    "critics": [
+      "deepseek-chat"
+    ],
+    "verifiers": [
+      "glm-4-flash"
+    ],
+    "worker": "deepseek-chat",
+    "heterogeneity_degraded": false
+  },
+  "role_to_agent_provider_model_family": {
+    "vdc_proposer": {
+      "agent_id": "gpt-5.5",
+      "provider": "lingyu",
+      "model": "gpt-5.5",
+      "family": "openai-gpt",
+      "capabilities": [
+        "reasoning",
+        "planning",
+        "critique",
+        "verify",
+        "architecture"
+      ]
+    },
+    "planner": {
+      "agent_id": "gpt-5.5",
+      "provider": "lingyu",
+      "model": "gpt-5.5",
+      "family": "openai-gpt",
+      "capabilities": [
+        "reasoning",
+        "planning",
+        "critique",
+        "verify",
+        "architecture"
+      ]
+    },
+    "worker": {
+      "agent_id": "deepseek-chat",
+      "provider": "deepseek",
+      "model": "deepseek-chat",
+      "family": "deepseek",
+      "capabilities": [
+        "reasoning",
+        "coding",
+        "critique",
+        "verify",
+        "logic"
+      ]
+    },
+    "reviewer": {
+      "agent_id": "glm-4-flash",
+      "provider": "zhipu",
+      "model": "glm-4-flash",
+      "family": "zhipu-glm",
+      "capabilities": [
+        "critique",
+        "zh_writing",
+        "cheap"
+      ]
+    }
+  },
+  "term_to_agent": {
+    "planner": "gpt-5.5",
+    "worker": "deepseek-chat",
+    "reviewer": "glm-4-flash"
+  },
+  "capability_eligibility": {
+    "worker_candidates": [
+      "deepseek-chat"
+    ],
+    "available_models": [
+      "gpt-5.5",
+      "glm-4-flash",
+      "deepseek-chat"
+    ]
+  },
+  "heterogeneity_result": {
+    "critic_families": [
+      "deepseek"
+    ],
+    "heterogeneity_degraded": false
+  },
+  "planner_id": "gpt-5.5",
+  "workspace": "D:/CoBid-Desk/canary/2-2A/2-2A-real-canary-20260928/workspace",
+  "run_root": "D:/CoBid-Desk/canary/2-2A/2-2A-real-canary-20260928",
+  "allowed_writes": [
+    "workspace/analysis.json",
+    "workspace/execution_plan.json"
+  ],
+  "forbidden_paths": [
+    "CoBid-Desk core/tests/.project_memory",
+    "D:\\OH-CoBid-Lite",
+    "canary 目录之外",
+    "用户其他目录"
+  ],
+  "max_active_workers": 1,
+  "max_repair_rounds": 2,
+  "max_review_rounds": 2,
+  "worker_steps": 6,
+  "model_temperature": 0.2,
+  "timeout_policy": {
+    "gateway_default_timeout_s": 120
+  },
+  "existing_retry_policy": {
+    "gateway_call_retries": 1,
+    "new_retry_added": false,
+    "semantic_rerun": false,
+    "whole_canary_rerun": false
+  },
+  "memo_policy": "沿用 memo；objective/input namespace 全新 ⇒ 关键角色应自然产生新 key",
+  "context_policy": "context_policy.json（state_segment.enabled=false）",
+  "call_budget": {
+    "vdc_logical_max": 6,
+    "vdc_source": "max(team.max_calls_estimate=5, 2-2 实测 VDC 调用=6)：估计值已被实测超过 ⇒ 以实测为下限",
+    "planner_decomposer_max": 1,
+    "worker_max": 12,
+    "worker_formula": "2 tasks x 6 steps",
+    "bounded_repair_worker_max": 24,
+    "bounded_repair_formula": "2 tasks x max_repair_rounds(2) x 6 steps",
+    "reviewer_max": 4,
+    "reviewer_formula": "2 tasks x max_review_rounds(2)",
+    "transport_retry": "既有 gateway.call(retries=1) ⇒ 单 logical call 至多 2 physical；逐 call retry 计数 provider 未返回 ⇒ unknown",
+    "safety_margin": 0,
+    "safety_margin_note": "不加余量：各项已按协议上界取值",
+    "budget_formula": "vdc(6) + planner(1) + worker(2x6) + repair(2x2x6) + reviewer(2x2)",
+    "protocol_max_logical_calls": 47,
+    "protocol_max_physical_requests": "unknown（≤2x logical，受既有 retries=1 限制，逐 call 实际重试数不可观测）",
+    "happy_path_logical_calls_lower_bound": 13,
+    "happy_path_note": "worker 实际步数未知，故只给下界",
+    "budget_limit": 47
+  },
+  "expected_deliverables": [
+    "workspace/analysis.json",
+    "workspace/execution_plan.json"
+  ],
+  "success_criteria": "见 contract §23；须 checker PASS + 全 task DONE + derive_run_status=SUCCESS",
+  "stop_criteria": [
+    "FREEZE_IDENTITY_FALSE_CLAIM",
+    "ZERO_CALL_PREFLIGHT_LEAK",
+    "AGENT_MAP_CONTRACT_INVALID",
+    "PLANNER_BINDING_INVALID",
+    "REAL_TEAM_NOT_CONFIGURED",
+    "CANARY_PREFLIGHT_REGRESSION",
+    "CALL_BUDGET_EXCEEDED",
+    "CANARY_FREEZE_DRIFT",
+    "UNAUTHORIZED_SIDE_EFFECT",
+    "OH_REPO_WRITE_VIOLATION",
+    "SECRET_EXPOSURE_BLOCKER",
+    "RECOVERY_REQUIRED"
+  ],
+  "observability_additions": [
+    "usage(input/output) 原样记录",
+    "latency",
+    "request/response digest",
+    "transport_retry_count=unknown",
+    "memo_hit=unknown",
+    "logical_call_id"
+  ],
+  "workflow_digest_note": "runner 不在 MODULES 内 ⇒ workflow_fingerprint 预期不变；但 freeze 仍显式记录 runner_digest，绝不声称与 2-2 freeze digest 相同",
+  "frozen_core_hashes": {
+    "run_store.py": "0e3d35cab2f9315efbd5b7dec99ca76cea6bd2e61e2ac60c51f65cdce2019b2b",
+    "workboard.py": "6b8692b9dad0580b668dabb438d61efbaddd0022ce8b893193e22a05c625826e",
+    "resource_locks.py": "76353c288ad5ebc88df5656ec530452bcb53538ba336eff6d5c2a5bfb1bb083e",
+    "worker_runtime.py": "8594ed7f8f2f6a06ca6ca789837f329c3bf9ec2e21c768e7c975523da4961589",
+    "review_gate.py": "a76a98da87edb6eee28785ac7a2d45376e351b747418fd1f9cbaba855221737c",
+    "planner_dispatch.py": "588f948c81331314eee8ed1e15a777752efc881a76361a35b1c55994cc7d1774",
+    "vdc_lite.py": "a5fd66a53c8c83ad5ec11a6862ba58347bbab47c135223a4d553eee755af1e43",
+    "vdc_resumable.py": "15a31c7e9f439d063520cbec08ccdc9a29acff1cc1d956b45ac70a19a5e72120",
+    "vdc_run.py": "1b4bfcee94f43bed5fe67f77bb8d937ff9322c9da4582e5f98f2c439935470ae",
+    "orchestrator.py": "588e5e63b15b591fecc03a8b1f2e4b9427c9945381cbf2d2bcd9b6c4fd97285b",
+    "gateway.py": "07c9065faa039122dd3a7a6fcf374c2b990a05fe3bf2e06421802957c62c105e",
+    "registry.py": "0b1aeaee97a9e7462131b2a305a8cf80be91403b840bd28c176efb624fffd9ab",
+    "team_builder.py": "e5998a5615a6b530c2811c157c9ad61996893c8aa0ae0e0565d2ec898a998f43",
+    "context_manager.py": "410b8ce79b4d63801bfd71a989642c1d21468730b0d168ae47e371cf7b4d9cb2",
+    "epoch_state.py": "99a1810c2e7fbf95863546fe617e95980fd55f3b3e41b001c52f858d8f03ab3c"
+  },
+  "oh_repo_head_baseline": "121f9506fb31b418028dee655e293e118d56c171",
+  "p1_parent_evidence": {
+    "parent_run_dir": "D:/CoBid-Desk/canary/2-2/2-2-real-canary-20260928",
+    "parent_run_dir_exists": true,
+    "parent_freeze_digest_declared": "170a18bfbdb93dcf33515a698262760c0843c5d947b85382599bd89c07d59185",
+    "parent_freeze_digest_now": "170a18bfbdb93dcf33515a698262760c0843c5d947b85382599bd89c07d59185",
+    "parent_freeze_intact": true,
+    "parent_evidence_digest": "cba9bf992b9d70f2fe73d2bb8068722d326a228b28925089f9f9af41834f4dab",
+    "parent_artifact_digest": "c8040ecc03bbfa2c3f2cf6137f42d4733b4242ddc747aed8f834d6d72bfcd581",
+    "this_script_writes_into_2_2": false
+  },
+  "goldens": {
+    "memo_legacy_key": "c6b5e18f0798e35cecbe60761478ecd5",
+    "sf_v3": "b70142cd3ef61c97715dce70abe0ce83023819aca17b06807e346fd0ae580587",
+    "memo_v3_key": "a27fab7a157e97490e4ba25ff7cb17a1",
+    "unchanged": true
+  },
+  "wiring_proof_required": "WP-1..WP-8 必须全 PASS 才允许真实调用",
+  "real_provider_calls_during_preflight": 0,
+  "freeze_digest": "918a42534c65e74b39f423b412ae9d1fb6d77b8477c66cc20737e2e8c60d9661"
+}

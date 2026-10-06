@@ -1,0 +1,34 @@
+{
+  "checksum": "e7dcaddd101fe562a85796e5dbae57263ec7c55774037f226c5721211d68e37c",
+  "context_pack": {
+    "id": "legacy-full-history",
+    "version": 1
+  },
+  "created_at": 1790836101.6484625,
+  "extra": {},
+  "parent_step_id": null,
+  "run_id": "orchestration",
+  "schema_version": 1,
+  "seq": 8,
+  "state_after": {
+    "keys": [
+      "input/requirements.md",
+      "input/component_catalog.json",
+      "workspace 根目录结构"
+    ],
+    "result": {
+      "ok": true,
+      "reason": "RELEASED",
+      "released": [
+        "d:/cobid-desk/results/phase3b-r1/smoke-run-root/workspace/input/component_catalog.json",
+        "d:/cobid-desk/results/phase3b-r1/smoke-run-root/workspace/input/requirements.md",
+        "d:/cobid-desk/results/phase3b-r1/smoke-run-root/workspace/workspace 根目录结构"
+      ],
+      "skipped": []
+    }
+  },
+  "state_before": {},
+  "status": "OK",
+  "step_id": "locks_released_after_blocked-T1",
+  "workflow_fingerprint": null
+}

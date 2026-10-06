@@ -1,0 +1,12 @@
+L4 最小 G3 离线跑通：新增 results/l4_min_g3.json
+
+命令：PYTHONPATH=src python -m ohcobid.experiments --tasks datasets/tasks_v1.json --seeds 0 --limit 3 --name l4_min_g3
+（与 README 复现口径一致；results/ 里此前只有 e2e_g2，从未跑过 G3）
+
+3 任务 x 1 seed（mock）：G3_ohcobid_full 成功率 1.000 / 未检出错误率 0.000；
+消融 G3 去校准 降到 0.333 且异议率 0.67；G0_single 未检出错误率 0.667。
+
+docs/execution_status.md 阶段 4 由 NOT STARTED 更新为 OFFLINE MINIMAL DONE，
+并把「跨设备 G3 仍开放（桥的 send 是桩）」记为下一个 gate。
+
+边界：仅 1 seed x 3 任务且为 mock 离线管线，属 L4 最小形态，非统计结论。

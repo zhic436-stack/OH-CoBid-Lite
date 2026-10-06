@@ -1,0 +1,49 @@
+{
+  "states": {
+    "T-A": "DONE",
+    "T-B": "DONE",
+    "T-C": "DONE"
+  },
+  "review_gate_invocations": 3,
+  "review_gate_tasks": [
+    "T-A",
+    "T-B",
+    "T-C"
+  ],
+  "worker_invocations": [
+    "T-A",
+    "T-B",
+    "T-C"
+  ],
+  "reviewer_model_calls": 3,
+  "pre_review_state": {
+    "T-A": "REVIEW",
+    "T-B": "REVIEW",
+    "T-C": "REVIEW"
+  },
+  "trace": [
+    {
+      "T-A": "DONE",
+      "T-B": "READY",
+      "T-C": "READY"
+    },
+    {
+      "T-A": "DONE",
+      "T-B": "DONE",
+      "T-C": "READY"
+    },
+    {
+      "T-A": "DONE",
+      "T-B": "DONE",
+      "T-C": "DONE"
+    }
+  ],
+  "run_status": {
+    "status": "SUCCESS",
+    "reason": "所有 task DONE",
+    "root_blockers": [],
+    "causally_blocked": [],
+    "waiting_on": []
+  },
+  "note": "reviewer_model_calls 与 review_gate_invocations 严格分开统计"
+}

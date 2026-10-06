@@ -1,0 +1,17 @@
+{
+  "checksum": "b36569cd2a150695d2718efa1ccd51b5394fdb0aba5dffdfc91770bbceace1cc",
+  "event_id": "0005-list_dir",
+  "kind": "list_dir",
+  "parent": "0004-model_call",
+  "payload": {
+    "items": [
+      "sandbox/"
+    ],
+    "path": "."
+  },
+  "prev": "0004-model_call",
+  "schema_version": 2,
+  "seq": 5,
+  "stream_id": "T1",
+  "ts": 1790527222.3522797
+}

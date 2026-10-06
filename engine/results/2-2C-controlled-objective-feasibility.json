@@ -1,0 +1,14 @@
+{
+  "phase": "2-2C",
+  "question": "当前 controlled objective 能否在新的 worker capability domain 中**诚实表达**？",
+  "CONTRACT_EXPRESSIBLE": true,
+  "why": "objective 只要求'生成 analysis.json / execution_plan.json'等文件交付物与依赖关系；它**未**要求任何 worker capability。新 worker domain = [\"coding\", \"critique\", \"logic\", \"reasoning\", \"verify\"]，其中的 coding/reasoning/verify/logic/critique 足以描述该类任务的执行需求（'制定计划'是任务内容，不是执行者的 registry capability）。",
+  "RUNTIME_GUARANTEED": null,
+  "RUNTIME_GUARANTEED_note": "**不声称**：真实 Planner 仍可能合法地声明 infeasibility 或产出被 validator 拒绝的输出；那是允许结果。",
+  "objective_terms_seen": [
+    "analysis.json",
+    "execution_plan.json",
+    "plan",
+    "计划"
+  ]
+}

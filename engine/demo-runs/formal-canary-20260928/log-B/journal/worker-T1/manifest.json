@@ -1,0 +1,39 @@
+{
+  "checksum": "c82047aa8fcb0b61ef06004dce90506128d04d6eb56bbd882bd84afcc10e697e",
+  "context_pack": {
+    "id": "layered-context",
+    "version": 3
+  },
+  "created_at": 1790527221.1936665,
+  "finish_extra": {
+    "canary_finalized_event": "0032-canary_finalized",
+    "finalized_by": "canary_orchestration.finalize_run",
+    "freeze_id": "formal-canary-20260928",
+    "out_present": true,
+    "pack": "layered-context@3",
+    "run_error": null,
+    "runner_mode": "worker-only",
+    "side_effects_semantics": "event-derived: 副作用事实在事件链里，不在 side_effects/",
+    "step_count": 7,
+    "step_count_crosscheck": {
+      "action_events": 7,
+      "model_call_events": 7
+    },
+    "step_count_source": "event_log:model_call",
+    "steps_semantics": "not_applicable: worker-only runner 不 commit journal steps",
+    "worker_rc": 0
+  },
+  "finished_at": 1790527230.421935,
+  "latest_seq": 0,
+  "latest_step_id": null,
+  "meta": {
+    "kind": "P1-C worker",
+    "task_id": "T1"
+  },
+  "run_id": "worker-T1",
+  "schema_version": 1,
+  "status": "SUBMITTED",
+  "step_count": 0,
+  "updated_at": 1790527230.4219348,
+  "workflow_fingerprint": null
+}

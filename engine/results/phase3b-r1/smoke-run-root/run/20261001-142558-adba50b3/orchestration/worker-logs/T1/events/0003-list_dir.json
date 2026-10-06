@@ -1,0 +1,15 @@
+{
+  "checksum": "ba02d07a17f8216d9d72522d6ce97da55f528dc749720ffe1a54a4db647745c5",
+  "event_id": "0003-list_dir",
+  "kind": "list_dir",
+  "parent": "0002-model_call",
+  "payload": {
+    "items": [],
+    "path": "."
+  },
+  "prev": "0002-model_call",
+  "schema_version": 2,
+  "seq": 3,
+  "stream_id": "T1",
+  "ts": 1790836096.1495051
+}

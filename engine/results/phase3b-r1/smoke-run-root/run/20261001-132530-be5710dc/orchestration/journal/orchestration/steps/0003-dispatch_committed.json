@@ -1,0 +1,21 @@
+{
+  "checksum": "98e0db1dd19567304210c5e2efea7e1a18d26aa589e8dc1309d91edac07063af",
+  "context_pack": {
+    "id": "legacy-full-history",
+    "version": 1
+  },
+  "created_at": 1790832330.2130413,
+  "extra": {},
+  "parent_step_id": null,
+  "run_id": "orchestration",
+  "schema_version": 1,
+  "seq": 3,
+  "state_after": {
+    "digest": "2156e34688a4e30a56ca25284f66354f21150518239c2c168a4fdc90b6ef45a7",
+    "status": "DISPATCH_INVALID"
+  },
+  "state_before": {},
+  "status": "OK",
+  "step_id": "dispatch_committed",
+  "workflow_fingerprint": null
+}

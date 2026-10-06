@@ -1,0 +1,22 @@
+{
+  "checksum": "673d81fbeb6b5f734c47cb609caa10dbbea164546ece965def96d65cad7ef9a1",
+  "context_pack": {
+    "id": "legacy-full-history",
+    "version": 1
+  },
+  "created_at": 1790835357.9281142,
+  "extra": {},
+  "parent_step_id": null,
+  "run_id": "orchestration",
+  "schema_version": 1,
+  "seq": 7,
+  "state_after": {
+    "out": "D:\\CoBid-Desk\\results\\phase3b-r1\\smoke-run-root\\run\\20261001-141557-3b811d7d\\orchestration\\worker-logs\\T1\\worker-out.json",
+    "rc": 1,
+    "task_id": "T1"
+  },
+  "state_before": {},
+  "status": "OK",
+  "step_id": "worker_returned-T1",
+  "workflow_fingerprint": null
+}

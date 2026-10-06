@@ -1,0 +1,34 @@
+{
+  "checksum": "63b8f2c3c105f32c7f33e79b4ac671c301445e49a23f22bdf4bfa196fe20c936",
+  "event_id": "0004-model_call",
+  "kind": "model_call",
+  "parent": null,
+  "payload": {
+    "canonical_digest": "8b0ab29e5a8ada08e6d04d10c6470a962b2710ef54c5afa01fddf2aef79910d4",
+    "chars": 32,
+    "dropped_pairs": 0,
+    "estimated_prompt_tokens": 497,
+    "immutable_prefix_hash": "c99abb7a68fcebd92dc31084169cace563d571c4d180170bddfc4864195bdeaa",
+    "kept_pairs": 0,
+    "memo_scheme": 2,
+    "pack": "layered-context@3",
+    "prompt_prefix_hashes": [
+      "c99abb7a68fcebd92dc31084169cace563d571c4d180170bddfc4864195bdeaa",
+      "4f507d2a67ffdecb53050ae463a0895061392566ff8148ad6f7c8f2a69abfdda",
+      "c3893d09a33af9a41e07be7b04f868b3dc0adc92481af53bee6594d451d13060",
+      "f53ae2332581ef3fc225d468158700f98e041eff8c2d184cded4ca2f1cd697d5"
+    ],
+    "renderer_id": "epoch-segment-v1",
+    "semantics_fingerprint": "b70142cd3ef61c97715dce70abe0ce83023819aca17b06807e346fd0ae580587",
+    "step": 1,
+    "usage": {
+      "completion_tokens": 10,
+      "prompt_tokens": 447
+    }
+  },
+  "prev": "0003-task_started",
+  "schema_version": 2,
+  "seq": 4,
+  "stream_id": "T1",
+  "ts": 1790527222.3391097
+}

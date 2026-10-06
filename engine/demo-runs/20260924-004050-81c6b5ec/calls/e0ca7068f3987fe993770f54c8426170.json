@@ -1,0 +1,17 @@
+{
+  "agent_id": "glm-4-flash",
+  "checksum": "31cf3adf81d23c7465d7591b2e8ff9ce9ea67b73e26e67cd57f8d643ac15e052",
+  "content": "{\"verdict\": \"VALIDATED\", \"reason\": \"离线替身判定：方案里仍然带着 or 默认值\"}",
+  "created_at": 1790181651.8706548,
+  "family": "zhipu-glm",
+  "key": "e0ca7068f3987fe993770f54c8426170",
+  "model": "glm-4-flash",
+  "request_id": "ck-e0ca7068f398",
+  "run_id": "20260924-004050-81c6b5ec",
+  "schema_version": 1,
+  "step_id": "critics_done",
+  "usage": {
+    "completion_tokens": 14,
+    "prompt_tokens": 207
+  }
+}

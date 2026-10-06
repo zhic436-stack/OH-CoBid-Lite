@@ -1,0 +1,42 @@
+{
+  "checksum": "c3254dc755ef978aac669ae56c2ee2761358cf282dfdbe14ecaac0cd1e266a82",
+  "event_id": "0024-pair_pushed",
+  "kind": "pair_pushed",
+  "parent": null,
+  "payload": {
+    "assistant_raw": "{\"action\": \"submit\", \"deliverables\": [], \"changed_resources\": [], \"evidence_claims\": [{\"evidence\": \"test -s input/requirements.md && test -s input/component_catalog.json\", \"result\": \"FAIL\"}], \"unresolved_issues\": [\"workspace 根目录为空，input/ 目录不存在，input/requirements.md 与 input/component_catalog.json 均不存在，无法读取或核对任何内容\", \"允许执行的命令前缀受限，无法运行 ls/test 等命令来进一步探查或验证\", \"因此无法生成需求约束、mandatory 组件和合法组件 ID 清单，也无法产出 analysis.json / execution_plan.json\"]}",
+    "command": null,
+    "content_sha256": null,
+    "exit_code": null,
+    "index": 5,
+    "kind": "submit_rejected",
+    "ok": false,
+    "path": null,
+    "request": {
+      "action": "submit",
+      "changed_resources": [],
+      "deliverables": [],
+      "evidence_claims": [
+        {
+          "evidence": "test -s input/requirements.md && test -s input/component_catalog.json",
+          "result": "FAIL"
+        }
+      ],
+      "unresolved_issues": [
+        "workspace 根目录为空，input/ 目录不存在，input/requirements.md 与 input/component_catalog.json 均不存在，无法读取或核对任何内容",
+        "允许执行的命令前缀受限，无法运行 ls/test 等命令来进一步探查或验证",
+        "因此无法生成需求约束、mandatory 组件和合法组件 ID 清单，也无法产出 analysis.json / execution_plan.json"
+      ]
+    },
+    "request_role": "semantic_evidence_only",
+    "serialization": "serialize_assistant",
+    "serialized_matches": true,
+    "sha256": null,
+    "user_raw": "你的提交被程序打回，原因：[\"deliverables 为空\"]。请修正后重新提交。事实（实际改动 / 程序实跑的验收结果）以程序为准。"
+  },
+  "prev": "0023-submit_rejected",
+  "schema_version": 2,
+  "seq": 24,
+  "stream_id": "T1",
+  "ts": 1790612847.6455982
+}

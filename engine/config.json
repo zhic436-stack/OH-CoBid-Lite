@@ -1,0 +1,22 @@
+{
+  "agents": [
+    {
+      "name": "gpt-5.6",
+      "env_prefix": "LINGYU",
+      "model": "gpt-5.6",
+      "enabled": true
+    },
+    {
+      "name": "gpt-5.4",
+      "env_prefix": "LINGYU",
+      "model": "gpt-5.4",
+      "enabled": true
+    },
+    {
+      "name": "glm-4-flash",
+      "env_prefix": "ZHIPU",
+      "model": "glm-4-flash",
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "agent": "deepseek-chat",
+  "board_transition": {
+    "from": "RUNNING",
+    "ok": true,
+    "task_id": "T1",
+    "to": "BLOCKED"
+  },
+  "calls": 6,
+  "changed_resources": [],
+  "deliverables": [],
+  "detail": "步数用尽（6 步）仍未通过完成契约",
+  "evidence_results": [],
+  "log_dir": "D:\\CoBid-Desk\\canary\\2-2C\\2-2C-real-canary-20260928\\run\\20260929-002508-084839ea\\orchestration\\worker-logs\\T1",
+  "ok": false,
+  "status": "UNRESOLVED",
+  "steps": 6,
+  "task_id": "T1",
+  "tokens_in": 4991,
+  "tokens_out": 232,
+  "unexpected_changes": [],
+  "unresolved_issues": [
+    "步数用尽（6 步）仍未通过完成契约"
+  ],
+  "workspace": "D:\\CoBid-Desk\\canary\\2-2C\\2-2C-real-canary-20260928\\workspace"
+}

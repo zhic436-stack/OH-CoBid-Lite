@@ -1,0 +1,25 @@
+{
+  "phase": "2-2C",
+  "real_provider_calls": 0,
+  "capability_contract_version": "role-scoped-execution-capabilities@1",
+  "worker_capability_domain": [
+    "coding",
+    "critique",
+    "logic",
+    "reasoning",
+    "verify"
+  ],
+  "capabilities_outside_worker_domain": [
+    "architecture",
+    "cheap",
+    "planning",
+    "zh_writing"
+  ],
+  "planning_in_worker_domain": false,
+  "consumer_hard_gate_unchanged": true,
+  "registry_modified": false,
+  "team_builder_modified": false,
+  "hardcode_task_id": false,
+  "hardcode_capability": false,
+  "capability_universe_intact": true
+}

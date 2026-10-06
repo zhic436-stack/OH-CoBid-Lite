@@ -1,0 +1,1389 @@
+{
+  "generated_at": "2026-09-29 02:08:45",
+  "parser_fixed": "不再对 porcelain 整段 .strip()；用 -uall；保留前导状态字符",
+  "dirty_count": 196,
+  "by_class": {
+    "CANONICAL_EVIDENCE": 0,
+    "OTHER_EVIDENCE": 192,
+    "SOURCE": 0,
+    "DOC": 4,
+    "BUILD_ARTIFACT": 0,
+    "CACHE": 0,
+    "OTHER": 0
+  },
+  "affecting_evidence_reproducibility": 192,
+  "entries": [
+    {
+      "code": " M",
+      "index_status": " ",
+      "worktree_status": "M",
+      "path": "adapters/ohos/evidence/qemu-runs/session.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-120258-bridge/host-bridge.err.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-120258-bridge/host-bridge.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-120700-bridge/host-bridge.err.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-120700-bridge/host-bridge.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-121032-bridge/bridge-log-12346.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-121032-bridge/bridge-log-12347.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-121032-bridge/bridge-start-12346.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-121032-bridge/bridge-start-12347.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-121032-bridge/build_id.txt",
+      "class": "DOC"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-121032-bridge/go",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-121032-bridge/host-bridge.err.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-121032-bridge/host-bridge.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-121032-bridge/host-bridge.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-121032-bridge/node1-hichain-host.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-121032-bridge/node1-listeners.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-121032-bridge/node2-hichain-join.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-121032-bridge/node2-listeners.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-121032-bridge/provision-node1.txt",
+      "class": "DOC"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-121032-bridge/provision-node2.txt",
+      "class": "DOC"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-121032-bridge/verdict.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-121032-bridge/verdict.txt",
+      "class": "DOC"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-121036/node1.serial.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-121036/node1.stderr.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-121036/node2.serial.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-121036/node2.stderr.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-173154-l4/l4-relay.err.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-173154-l4/l4-relay.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-173154-l4/l4-relay.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-173154-l4/node1-l4-bridge.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-173154-l4/relay.stop",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-174257-l4/deploy-12346-fixbind.so.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-174257-l4/deploy-12346-hichain_pair.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-174257-l4/deploy-12346-softbus_bridge.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-174257-l4/deploy-12347-fixbind.so.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-174257-l4/deploy-12347-hichain_pair.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-174257-l4/deploy-12347-softbus_bridge.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-174257-l4/l4-relay.err.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-174257-l4/l4-relay.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-174257-l4/l4-relay.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-174257-l4/node1-l4-bridge.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-174257-l4/node1-provision.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-174257-l4/node2-provision.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-174257-l4/relay.stop",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-174257/node1.serial.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-174257/node1.stderr.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-174257/node2.serial.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-174257/node2.stderr.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-201139-l4/l4-relay.err.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-201139-l4/l4-relay.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-201139-l4/l4-relay.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-201139-l4/node1-l4-bridge.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-201139-l4/relay.stop",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-201140/node1.serial.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-201140/node1.stderr.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-201140/node2.serial.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-201140/node2.stderr.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-201740-l4/deploy-12346-fixbind.so.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-201740-l4/deploy-12346-hichain_pair.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-201740-l4/deploy-12346-softbus_bridge.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-201740-l4/deploy-12347-fixbind.so.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-201740-l4/deploy-12347-hichain_pair.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-201740-l4/deploy-12347-softbus_bridge.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-201740-l4/l4-relay.err.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-201740-l4/l4-relay.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-201740-l4/l4-relay.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-201740-l4/node1-hichain-after-retry.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-201740-l4/node1-l4-bridge.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-201740-l4/node1-provision.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-201740-l4/node2-hichain-retry.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-201740-l4/node2-l4-bridge.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-201740-l4/node2-provision.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-201740-l4/relay.stop",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-201741/node1.serial.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-201741/node1.stderr.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-201741/node2.serial.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-201741/node2.stderr.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-202819-l4/deploy-12346-fixbind.so.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-202819-l4/deploy-12346-hichain_pair.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-202819-l4/deploy-12346-softbus_bridge.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-202819-l4/deploy-12347-fixbind.so.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-202819-l4/deploy-12347-hichain_pair.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-202819-l4/deploy-12347-softbus_bridge.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-202819-l4/l4-relay.err.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-202819-l4/l4-relay.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-202819-l4/l4-relay.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-202819-l4/node1-hichain-host.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-202819-l4/node1-l4-bridge.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-202819-l4/node1-provision.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-202819-l4/node2-hichain-join.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-202819-l4/node2-l4-bridge.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-202819-l4/node2-provision.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-202819-l4/qemu-session.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-202819-l4/relay.stop",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-202820/node1.serial.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-202820/node1.stderr.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-202820/node2.serial.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-202820/node2.stderr.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-203342-l4/l4-relay.err.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-203342-l4/l4-relay.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-203342-l4/l4-relay.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-203342-l4/node1-l4-bridge.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-203342-l4/node2-l4-bridge.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-203342-l4/relay.stop",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-203628-l4/deploy-12346-fixbind.so.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-203628-l4/deploy-12346-hichain_pair.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-203628-l4/deploy-12346-softbus_bridge.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-203628-l4/deploy-12347-fixbind.so.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-203628-l4/deploy-12347-hichain_pair.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-203628-l4/deploy-12347-softbus_bridge.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-203628-l4/l4-relay.err.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-203628-l4/l4-relay.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-203628-l4/l4-relay.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-203628-l4/l4-run.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-203628-l4/l4-traces/l4-dsoftbus-mock-20260921-203627.jsonl",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-203628-l4/l4-traces/l4-dsoftbus-mock-20260921-203627.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-203628-l4/l4-verdict.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-203628-l4/node1-hichain-host.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-203628-l4/node1-l4-bridge.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-203628-l4/node1-provision.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-203628-l4/node2-hichain-join.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-203628-l4/node2-l4-bridge.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-203628-l4/node2-provision.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-203628-l4/qemu-session.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-203628-l4/relay.stop",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-203628/node1.serial.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-203628/node1.stderr.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-203628/node2.serial.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-203628/node2.stderr.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-222734-l4/deploy-12346-fixbind.so.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-222734-l4/deploy-12346-hichain_pair.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-222734-l4/deploy-12346-softbus_bridge.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-222734-l4/deploy-12347-fixbind.so.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-222734-l4/deploy-12347-hichain_pair.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-222734-l4/deploy-12347-softbus_bridge.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-222734-l4/l4-relay.err.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-222734-l4/l4-relay.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-222734-l4/l4-relay.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-222734-l4/l4-run.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-222734-l4/l4-traces/l4-dsoftbus-mock-20260921-222734.jsonl",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-222734-l4/l4-traces/l4-dsoftbus-mock-20260921-222734.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-222734-l4/l4-verdict.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-222734-l4/node1-hichain-host.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-222734-l4/node1-l4-bridge.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-222734-l4/node1-provision.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-222734-l4/node2-hichain-join.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-222734-l4/node2-l4-bridge.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-222734-l4/node2-provision.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-222734-l4/qemu-session.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-222734-l4/relay.stop",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-222735/node1.serial.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-222735/node1.stderr.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-222735/node2.serial.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-222735/node2.stderr.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-223750/node1.serial.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-223750/node1.stderr.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-223750/node2.serial.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "adapters/ohos/evidence/qemu-runs/20260921-223750/node2.stderr.log",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "results/l4-dsoftbus-mock-20260921-203627.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "results/l4-dsoftbus-mock-20260921-203627_tasks/math_001_G0_single_seed0.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "results/l4-dsoftbus-mock-20260921-203627_tasks/math_001_G1_independent_seed0.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "results/l4-dsoftbus-mock-20260921-203627_tasks/math_001_G2_debate_seed0.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "results/l4-dsoftbus-mock-20260921-203627_tasks/math_001_G3_ohcobid_full_seed0.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "results/l4-dsoftbus-mock-20260921-203627_tasks/math_001_G3_ohcobid_no_calibration_seed0.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "results/l4-dsoftbus-mock-20260921-203627_tasks/math_001_G3_ohcobid_no_cross_check_seed0.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "results/l4-dsoftbus-mock-20260921-203627_tasks/math_002_G0_single_seed0.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "results/l4-dsoftbus-mock-20260921-203627_tasks/math_002_G1_independent_seed0.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "results/l4-dsoftbus-mock-20260921-203627_tasks/math_002_G2_debate_seed0.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "results/l4-dsoftbus-mock-20260921-203627_tasks/math_002_G3_ohcobid_full_seed0.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "results/l4-dsoftbus-mock-20260921-203627_tasks/math_002_G3_ohcobid_no_calibration_seed0.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "results/l4-dsoftbus-mock-20260921-203627_tasks/math_002_G3_ohcobid_no_cross_check_seed0.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "results/l4-dsoftbus-mock-20260921-203627_tasks/math_003_G0_single_seed0.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "results/l4-dsoftbus-mock-20260921-203627_tasks/math_003_G1_independent_seed0.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "results/l4-dsoftbus-mock-20260921-203627_tasks/math_003_G2_debate_seed0.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "results/l4-dsoftbus-mock-20260921-203627_tasks/math_003_G3_ohcobid_full_seed0.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "results/l4-dsoftbus-mock-20260921-203627_tasks/math_003_G3_ohcobid_no_calibration_seed0.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "results/l4-dsoftbus-mock-20260921-203627_tasks/math_003_G3_ohcobid_no_cross_check_seed0.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "results/l4-dsoftbus-mock-20260921-222734.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "results/l4-dsoftbus-mock-20260921-222734_tasks/math_001_G0_single_seed0.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "results/l4-dsoftbus-mock-20260921-222734_tasks/math_001_G1_independent_seed0.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "results/l4-dsoftbus-mock-20260921-222734_tasks/math_001_G2_debate_seed0.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "results/l4-dsoftbus-mock-20260921-222734_tasks/math_001_G3_ohcobid_full_seed0.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "results/l4-dsoftbus-mock-20260921-222734_tasks/math_001_G3_ohcobid_no_calibration_seed0.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "results/l4-dsoftbus-mock-20260921-222734_tasks/math_001_G3_ohcobid_no_cross_check_seed0.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "results/l4-dsoftbus-mock-20260921-222734_tasks/math_002_G0_single_seed0.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "results/l4-dsoftbus-mock-20260921-222734_tasks/math_002_G1_independent_seed0.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "results/l4-dsoftbus-mock-20260921-222734_tasks/math_002_G2_debate_seed0.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "results/l4-dsoftbus-mock-20260921-222734_tasks/math_002_G3_ohcobid_full_seed0.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "results/l4-dsoftbus-mock-20260921-222734_tasks/math_002_G3_ohcobid_no_calibration_seed0.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "results/l4-dsoftbus-mock-20260921-222734_tasks/math_002_G3_ohcobid_no_cross_check_seed0.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "results/l4-dsoftbus-mock-20260921-222734_tasks/math_003_G0_single_seed0.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "results/l4-dsoftbus-mock-20260921-222734_tasks/math_003_G1_independent_seed0.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "results/l4-dsoftbus-mock-20260921-222734_tasks/math_003_G2_debate_seed0.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "results/l4-dsoftbus-mock-20260921-222734_tasks/math_003_G3_ohcobid_full_seed0.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "results/l4-dsoftbus-mock-20260921-222734_tasks/math_003_G3_ohcobid_no_calibration_seed0.json",
+      "class": "OTHER_EVIDENCE"
+    },
+    {
+      "code": "??",
+      "index_status": "?",
+      "worktree_status": "?",
+      "path": "results/l4-dsoftbus-mock-20260921-222734_tasks/math_003_G3_ohcobid_no_cross_check_seed0.json",
+      "class": "OTHER_EVIDENCE"
+    }
+  ]
+}

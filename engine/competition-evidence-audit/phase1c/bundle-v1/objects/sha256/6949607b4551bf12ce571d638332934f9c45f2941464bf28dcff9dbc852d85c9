@@ -1,0 +1,7 @@
+fresh node2 hichain join did not pass
+ËùÔÚÎ»ÖÃ D:\OH-CoBid-Lite\adapters\ohos\run_l4_cross_device.ps1:143 ×Ö·û: 72
++ ... ration=3 result=0') { throw 'fresh node2 hichain join did not pass' }
++                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (fresh node2 hichain join did not pass:String) [], RuntimeException
+    + FullyQualifiedErrorId : fresh node2 hichain join did not pass
+ 

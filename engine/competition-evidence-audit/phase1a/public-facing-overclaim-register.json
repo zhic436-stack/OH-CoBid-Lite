@@ -1,0 +1,48 @@
+{
+  "generated_at": "2026-09-29 01:36:11",
+  "scope": "仅 README / docs(公开) / deliverables / release 说明",
+  "excluded_from_count": [
+    "source comments",
+    "test strings",
+    "logs",
+    "internal TODO",
+    "dependency/vendored docs",
+    "historical notes",
+    "WORKLOG",
+    "项目状态文档",
+    "internal docs"
+  ],
+  "public_claim_count": 4,
+  "overclaim_risk_count": 4,
+  "note": "Phase 1 的 520 系口径过宽（含内部文档）；此处为真实对外 claim。未改 README。",
+  "claims": [
+    {
+      "path": "README.md",
+      "line": 18,
+      "claim": "1. `validator_pass` 为 1.00 时，`ground_truth_correct` 仍可能只有 0.33。验证器通过不等于问题已经被改对。",
+      "evidence_link": null,
+      "risk": "OVERCLAIM_RISK_UNVERIFIED"
+    },
+    {
+      "path": "README.md",
+      "line": 51,
+      "claim": "| 运行环境 | **openEuler Embedded 22.03-LTS-SP4 + DSoftBus 3.1 兼容栈 + QEMU + LD_PRELOAD shim** |",
+      "evidence_link": null,
+      "risk": "OVERCLAIM_RISK_UNVERIFIED"
+    },
+    {
+      "path": "README.md",
+      "line": 53,
+      "claim": "| 跨设备能力 | 由冻结的桥**单独主张**（六项预登记判据全 PASS）；`transport=loopback` 的结果不得说成跨设备 |",
+      "evidence_link": null,
+      "risk": "OVERCLAIM_RISK_UNVERIFIED"
+    },
+    {
+      "path": "README.md",
+      "line": 131,
+      "claim": "| `adapters/ohos/` | OpenHarmony 侧适配层：DSoftBus 桥 + QEMU 验收证据（含失败运行的登记） |",
+      "evidence_link": null,
+      "risk": "OVERCLAIM_RISK_UNVERIFIED"
+    }
+  ]
+}

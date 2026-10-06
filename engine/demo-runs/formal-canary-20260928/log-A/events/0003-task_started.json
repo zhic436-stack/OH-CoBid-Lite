@@ -1,0 +1,23 @@
+{
+  "checksum": "4177f35ad5fa0247ce90259f64607a0358f0d5d11d3d02fb28661756bb98345a",
+  "event_id": "0003-task_started",
+  "kind": "task_started",
+  "parent": null,
+  "payload": {
+    "declared": [
+      "sandbox/port_util.py"
+    ],
+    "evidence": [
+      "python -m pytest sandbox/test_port_util.py -q"
+    ],
+    "objective": "修好 sandbox/port_util.py 里的 get_port，让 sandbox/test_port_util.py 全部通过；保持最小改动，不要改测试文件。",
+    "owner": "deepseek-chat",
+    "task_id": "T1",
+    "workspace": "D:\\CoBid-Desk\\demo-runs\\formal-canary-20260928\\ws-A"
+  },
+  "prev": "0002-policy_digest",
+  "schema_version": 2,
+  "seq": 3,
+  "stream_id": "T1",
+  "ts": 1790527212.2682133
+}

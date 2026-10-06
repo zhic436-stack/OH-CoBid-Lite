@@ -1,0 +1,113 @@
+{
+  "checks": [
+    {
+      "criteria": "有界臂 max_segment_tokens <= budget 且不随步数增长；对照臂（阈值缺省）必须线性增长",
+      "id": "V1",
+      "name": "Boundedness",
+      "note": "对照臂是必需的：没有它就分不清'有界'与'恒真断言'",
+      "observed": {
+        "bounded_240": 296,
+        "bounded_40": 295,
+        "budget": 320,
+        "reset_storm_steps": 0,
+        "unbounded_240": 2371,
+        "unbounded_40": 401
+      },
+      "verdict": "PASS"
+    },
+    {
+      "criteria": "should_reset(stats, policy) 是纯函数；T1-T5 逐个可触发且 reason 指明触发器；阈值未知必须 threshold_unknown",
+      "id": "V2",
+      "name": "Reset Determinism",
+      "note": "阈值一律来自 policy，代码内不内置任何阈值（D1）",
+      "observed": {
+        "repeatable": true,
+        "triggers": {
+          "T1": true,
+          "T2": true,
+          "T3": true,
+          "T4": true,
+          "T5": true
+        },
+        "unknown_states": {
+          "T1": "threshold_unknown",
+          "T2": "threshold_unknown",
+          "T3": "disabled",
+          "T4": "disabled",
+          "T5": "threshold_unknown"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "criteria": "每一步 增量链(snapshot+deltas) digest == 全量重算 digest；digest 落盘往返不变；必含集齐且无自由文本；无 grounding 违规",
+      "id": "V3",
+      "name": "Snapshot Fidelity (HARD GATE)",
+      "note": "这就是 A-G1 在 snapshot 层的对应物；不过就不准产出任何 structural 结论",
+      "observed": {
+        "digest_after_roundtrip_ok": true,
+        "mismatches": 0,
+        "required_facts_ok": true,
+        "state_grounding_errors": 0,
+        "steps_checked": 120
+      },
+      "verdict": "PASS"
+    },
+    {
+      "criteria": "段内每一次连续调用都必须是前缀延长；断点必须恰好等于换段次数（两个独立计数器一致）",
+      "id": "V4",
+      "name": "Segment Append-Only",
+      "note": "目标不是 append_only 永远 = 1，而是每两次必要 reset 之间有效工作量最大",
+      "observed": {
+        "boundary_resets": 9,
+        "breaks": 9,
+        "comparisons": 119,
+        "prefix_resets": 9,
+        "segment_append_only_ratio": 0.9244,
+        "within_epoch_all_append": true
+      },
+      "verdict": "PASS"
+    },
+    {
+      "criteria": "reset 前后 必含事实 required_before − required_after = 空集；最后一次失败跨 reset 仍在；窗口式实现对照片必须被抓到",
+      "id": "V5",
+      "name": "Fact Preservation",
+      "note": "dropped_facts_after_reset > 0 直接失败，不谈 token",
+      "observed": {
+        "dropped_facts_after_reset": 0,
+        "last_failure_survives_resets": true,
+        "windowed_control_dropped": [
+          "last_failure",
+          "unresolved"
+        ]
+      },
+      "verdict": "PASS"
+    }
+  ],
+  "claims_about_real_runs": false,
+  "evidence_class": "offline_fixture",
+  "failed": [],
+  "gate_order": [
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5"
+  ],
+  "next_if_fail": "停：不调用真实模型，先修机制",
+  "next_if_pass": "1 legacy + 1 v3 真实 canary（仍不比 3x3）；canary 硬门不变",
+  "note": "全部数字来自确定性合成轨迹（l3_fixtures.synthetic_trajectory），0 次模型调用；只支撑机制裁决，不构成对任何真实运行的结论（I9）。",
+  "policy_used": {
+    "_note": "offline fixture only; never write into context_policy.json (D1)",
+    "state_segment": {
+      "max_deltas": 12,
+      "min_steps_remaining": null,
+      "reset_on_artifact_churn": false,
+      "reset_on_failure": false,
+      "reset_on_reject": true,
+      "segment_token_budget": 320
+    }
+  },
+  "title": "L3 / epoch-segment 免费离线验证 V1-V5",
+  "verdict": "PASS"
+}

@@ -1,0 +1,72 @@
+{
+  "task": "Phase3B-R1 Task 3D",
+  "accepted_reference_task": {
+    "task_id": "T-A",
+    "objective": "TASK-A 写 sandbox/a.txt",
+    "deliverables": [
+      "sandbox/a.txt"
+    ],
+    "dependencies": [],
+    "required_capabilities": [
+      "coding"
+    ],
+    "required_tools": [],
+    "evidence": [
+      "python -c pass"
+    ],
+    "affected_resources": [
+      "sandbox/a.txt"
+    ],
+    "plan_refs": [
+      "<PLAN_REF_A>"
+    ]
+  },
+  "task3s_actual_task": {
+    "task_id": "T-A",
+    "objective": "TASK-A 写 sandbox/a.txt",
+    "deliverables": [
+      "sandbox/a.txt"
+    ],
+    "dependencies": [],
+    "required_capabilities": [
+      "coding"
+    ],
+    "required_tools": [],
+    "acceptance": "sandbox/a.txt 存在且非空"
+  },
+  "missing_keys": [
+    "affected_resources",
+    "evidence",
+    "plan_refs"
+  ],
+  "extra_keys": [
+    "acceptance"
+  ],
+  "type_mismatches": [],
+  "value_domain_differences": {},
+  "exact_rejection_code": "DISPATCH_INVALID_OR_INFEASIBLE_SEEN_IN_ARTIFACTS",
+  "codes_seen_in_artifacts": [
+    "DISPATCH_INVALID",
+    "DISPATCH_READY",
+    "INVALID",
+    "reject"
+  ],
+  "planner_raw_3s": {
+    "file": "results\\phase3b-r1\\smoke-run-root\\run\\20261001-132530-be5710dc\\planner-raw\\planner-raw-orchestration-001-59550a4bda92.json",
+    "sha256": "59550a4bda927614a0051fbb718face012e73092d8b2f5882247db450ab8b03e",
+    "raw_text": "{\"tasks\": [{\"task_id\": \"T-A\", \"objective\": \"TASK-A \\u5199 sandbox/a.txt\", \"deliverables\": [\"sandbox/a.txt\"], \"dependencies\": [], \"required_capabilities\": [\"coding\"], \"required_tools\": [], \"acceptance\": \"sandbox/a.txt \\u5b58\\u5728\\u4e14\\u975e\\u7a7a\"}], \"coverage\": {}}"
+  },
+  "planner_raw_all_runs": [
+    {
+      "file": "results\\phase3b-r1\\smoke-run-root\\run\\20261001-132239-97e3a899\\planner-raw\\planner-raw-orchestration-001-78f5b344848f.json",
+      "bytes": 189
+    },
+    {
+      "file": "results\\phase3b-r1\\smoke-run-root\\run\\20261001-132530-be5710dc\\planner-raw\\planner-raw-orchestration-001-59550a4bda92.json",
+      "bytes": 267
+    }
+  ],
+  "worker_binding": null,
+  "real_provider_calls": 0,
+  "network_real_calls": 0
+}

@@ -1,0 +1,19 @@
+{
+  "checksum": "6596d6c192bc528774c7d2284afc87d32fedfdda2e5e1831fff8d92fa3523b27",
+  "event_id": "0021-run_command",
+  "kind": "run_command",
+  "parent": "0020-model_call",
+  "payload": {
+    "command": "python sandbox/check_port_fix.py",
+    "observation": {
+      "exit_code": 1,
+      "stderr": "",
+      "stdout": "FAIL: 找不到当前方案文件 D:\\CoBid-Desk\\demo-ws\\A1\\_vdc_scheme.txt\r\n"
+    }
+  },
+  "prev": "0020-model_call",
+  "schema_version": 1,
+  "seq": 21,
+  "stream_id": "T1",
+  "ts": 1790265367.4846716
+}

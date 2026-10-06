@@ -1,0 +1,24 @@
+{
+  "agent_id": "gpt-5.5",
+  "checksum": "cf19a8e5bf13bde17531c3317f00fe2543adaf2a32ceda8ea8ae04e27c2a5970",
+  "content": "{\"ok\": true, \"note\": \"phase3b deterministic smoke stub\"}",
+  "context_pack": {
+    "id": "legacy-full-history",
+    "version": 1
+  },
+  "created_at": 1790835957.5623102,
+  "family": "openai-gpt",
+  "key": "87339c8f71d3553c9a054ed0153e5620",
+  "memo_scheme": 1,
+  "model": "gpt-5.5",
+  "renderer_id": null,
+  "request_id": "ck-87339c8f71d3",
+  "run_id": "20261001-142557-f938f520",
+  "schema_version": 1,
+  "semantics_fingerprint": null,
+  "step_id": "bootstrap",
+  "usage": {
+    "completion_tokens": 7,
+    "prompt_tokens": 11
+  }
+}

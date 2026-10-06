@@ -1,0 +1,46 @@
+{
+  "contract": "phase4a-project-runner@1",
+  "integration_runs": {
+    "001": "FAILED_PROMPT_SUBSTRING_ROUTING",
+    "002": "FAILED_NONEXISTENT_TASK_ID_PROMPT_ASSUMPTION",
+    "003": "FAILED_NONEXISTENT_DELIVERABLES_JSON_PROMPT_ASSUMPTION",
+    "004": {
+      "status": "SUCCESS",
+      "T1": "DONE",
+      "T2": "DONE",
+      "T3": "DONE",
+      "ReviewGate_invocations": 3,
+      "canonical_terminal": "SUCCESS",
+      "cross_task_artifact_visibility": "PROVEN",
+      "workspace_files": [
+        "input.txt",
+        "artifact-a.txt",
+        "artifact-b.txt",
+        "final.txt"
+      ],
+      "created_files": [
+        "artifact-a.txt",
+        "artifact-b.txt",
+        "final.txt"
+      ]
+    }
+  },
+  "task_identity_source": "STRUCTURED_WORKBOARD_RUNNING_TASK",
+  "PROMPT_TEXT_USED_AS_TASK_IDENTITY": false,
+  "provider_transport": "deterministic_fake",
+  "real_provider_calls": 0,
+  "network_real_calls": 0,
+  "real_reviewer_provider_path_observed": false,
+  "targeted_tests": "1 failed, 8 passed in 0.20s",
+  "targeted_rc": 1,
+  "full_regression": "523 passed in 56.77s",
+  "full_regression_rc": 0,
+  "artifacts": {
+    "phase4a-summary.json": "1b0e75126b9e72a10aff92e4768a563b8172163bcdd99b22cc69955dfa2f001b"
+  },
+  "targeted_tests_collector": "10 passed in 0.06s",
+  "targeted_tests_phase4a": "9 passed",
+  "collector_tests_migrated_to_v2": true,
+  "prior_baseline_blindspot": "长期用 --ignore=test_phase3b_collector.py 造出的 504 绿是带盲区的；已修",
+  "phase4a_status": "CLOSED"
+}

@@ -1,0 +1,34 @@
+{
+  "phase": "2-2C",
+  "worker_capability_domain": [
+    "coding",
+    "critique",
+    "logic",
+    "reasoning",
+    "verify"
+  ],
+  "scanned_dispatch_count": 1,
+  "scanned_task_count": 6,
+  "incompatible_count": 1,
+  "incompatible": [
+    {
+      "artifact": "D:/CoBid-Desk/canary/2-2A/2-2A-real-canary-20260928/run/20260928-224920-be0494cd/orchestration/dispatch.json",
+      "task": "T3",
+      "capability": "planning",
+      "status": "DISPATCH_INVALID"
+    }
+  ],
+  "capability_frequencies": {
+    "coding": 4,
+    "logic": 2,
+    "verify": 5,
+    "reasoning": 3,
+    "planning": 1,
+    "critique": 3
+  },
+  "planning_occurrences": 1,
+  "evidence_paths": [
+    "D:/CoBid-Desk/canary/2-2A/2-2A-real-canary-20260928/run/20260928-224920-be0494cd/orchestration/dispatch.json"
+  ],
+  "note": "2-2A 的 T3（planning）是该规则下唯一不兼容实例，且它当时已被拒绝（非 accepted）"
+}

@@ -1,0 +1,108 @@
+{
+  "claims_about_real_runs": false,
+  "evidence_class": "offline_assembly_fixture",
+  "failed": [],
+  "gates": [
+    {
+      "criteria": "snapshot/delta 真的进入；状态段 <= budget；对照臂（阈值缺省）必须超预算",
+      "id": "V1",
+      "name": "Assembly Boundedness",
+      "note": "用户指定重点：不看 token，只看 snapshot/delta 是否真的进去",
+      "observed": {
+        "budget": 320,
+        "control_worst": 1398,
+        "delta_entered": [
+          true,
+          true,
+          true
+        ],
+        "snapshot_entered": [
+          true,
+          true,
+          true
+        ],
+        "steps": {
+          "20": {
+            "deltas": 8,
+            "epoch": 1,
+            "messages": 16,
+            "state_tokens": 226
+          },
+          "60": {
+            "deltas": 9,
+            "epoch": 4,
+            "messages": 17,
+            "state_tokens": 277
+          },
+          "140": {
+            "deltas": 9,
+            "epoch": 10,
+            "messages": 17,
+            "state_tokens": 255
+          }
+        },
+        "worst_state_tokens": 277
+      },
+      "verdict": "PASS"
+    },
+    {
+      "criteria": "同前缀两次装配逐字节相同；epoch > 0 时必须带 reset_reason",
+      "id": "V2",
+      "name": "Assembly Determinism",
+      "observed": {
+        "deterministic": true,
+        "first_reset": {
+          "epoch": 1,
+          "k": 11,
+          "reason": "T3: {'reject': True, 'failure': True} vs {'reject': True, 'failure': False}"
+        },
+        "resets": 130
+      },
+      "verdict": "PASS"
+    },
+    {
+      "criteria": "从 messages 文本反解出的 written/stale/commands/failed/last_failure/unresolved 与独立重算一致；delta 逐条一致",
+      "id": "V3",
+      "name": "Assembly Fidelity (HARD GATE)",
+      "note": "装配层对应物：不许篡改、截断、漏放事实",
+      "observed": {
+        "mismatches": [],
+        "n_mismatch": 0,
+        "steps_checked": 3
+      },
+      "verdict": "PASS"
+    },
+    {
+      "criteria": "段内必须前缀延长、reset 处必须切换；kept_pairs 升序且含最后一条；含最后一次失败",
+      "id": "V4",
+      "name": "Append-Only + Recency-First Tail",
+      "observed": {
+        "epoch_changes": 10,
+        "n_tail_violations": 0,
+        "tail_violations": [],
+        "violations": 0
+      },
+      "verdict": "PASS"
+    },
+    {
+      "criteria": "snapshot 文本里的 written 集合不得回退；失败发生后跨 reset 必须仍能看到 last failure",
+      "id": "V5",
+      "name": "Assembly Fact Preservation",
+      "observed": {
+        "drops": [],
+        "final_written": [
+          "sandbox/check_range.py",
+          "sandbox/port_util.py"
+        ],
+        "n_drops": 0
+      },
+      "verdict": "PASS"
+    }
+  ],
+  "note": "全部数字来自确定性合成轨迹（l3_fixtures），0 次模型调用；本层验「状态是否真的进入 messages 且未被篡改」，不产出任何收益结论。",
+  "pack": "layered-context@3",
+  "renderer": "epoch-segment-v1",
+  "steps": 200,
+  "title": "L3 @3 装配层 V1-V5",
+  "verdict": "PASS"
+}

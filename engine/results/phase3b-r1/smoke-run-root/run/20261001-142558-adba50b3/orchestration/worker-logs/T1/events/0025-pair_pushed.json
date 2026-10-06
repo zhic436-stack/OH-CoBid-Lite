@@ -1,0 +1,30 @@
+{
+  "checksum": "596be141bc75ab9eb32cd8ad8dfc59a87dacec8b2a136f8b501085dd3f4ba34d",
+  "event_id": "0025-pair_pushed",
+  "kind": "pair_pushed",
+  "parent": null,
+  "payload": {
+    "assistant_raw": "{\"action\": \"run_command\", \"command\": \"test -f input/requirements.md && test -f input/component_catalog.json && find . -maxdepth 1 -type f -printf '%f\\\\n'\"}",
+    "command": "test -f input/requirements.md && test -f input/component_catalog.json && find . -maxdepth 1 -type f -printf '%f\\n'",
+    "content_sha256": null,
+    "exit_code": null,
+    "index": 5,
+    "kind": "run_command",
+    "ok": false,
+    "path": null,
+    "request": {
+      "action": "run_command",
+      "command": "test -f input/requirements.md && test -f input/component_catalog.json && find . -maxdepth 1 -type f -printf '%f\\n'"
+    },
+    "request_role": "semantic_evidence_only",
+    "serialization": "serialize_assistant",
+    "serialized_matches": true,
+    "sha256": null,
+    "user_raw": "观察结果：{\"ok\": false, \"kind\": \"DENIED\", \"command\": \"test -f input/requirements.md && test -f input/component_catalog.json && find . -maxdepth 1 -type f -printf '%f\\\\n'\", \"reason\": \"命中黑名单: &\"}"
+  },
+  "prev": "0024-observation",
+  "schema_version": 2,
+  "seq": 25,
+  "stream_id": "T1",
+  "ts": 1790836101.626861
+}

@@ -1,0 +1,25 @@
+{
+  "checksum": "36c7e7a8b91e3dcca3121a633d4746102558593c5ac07cd64fbd79902ea28a8e",
+  "event_id": "0001-task_started",
+  "kind": "task_started",
+  "parent": null,
+  "payload": {
+    "declared": [
+      "input/requirements.md",
+      "input/component_catalog.json",
+      "workspace 根目录结构"
+    ],
+    "evidence": [
+      "执行 `test -f input/requirements.md && test -f input/component_catalog.json && find . -maxdepth 1 -type f -printf '%f\\n' | sort`，并输出解析得到的 R1..R6、mandatory 标记和组件 ID 清单。"
+    ],
+    "objective": "读取需求文件、组件目录和 workspace 结构，提取 R1..R6、mandatory 标记及允许的组件 ID，并确认 input 文件只读范围。",
+    "owner": "deepseek-chat",
+    "task_id": "T1",
+    "workspace": "D:\\CoBid-Desk\\results\\phase3b-r1\\smoke-run-root\\workspace"
+  },
+  "prev": null,
+  "schema_version": 2,
+  "seq": 1,
+  "stream_id": "T1",
+  "ts": 1790836095.2084785
+}

@@ -1,0 +1,73 @@
+{
+  "cost": {
+    "calls": 5,
+    "per_agent": {
+      "deepseek-chat": {
+        "calls": 1
+      },
+      "glm-4-flash": {
+        "calls": 2
+      },
+      "gpt-5.5": {
+        "calls": 2
+      }
+    },
+    "tokens_in": 945,
+    "tokens_out": 90
+  },
+  "critics": [
+    {
+      "agent_id": "deepseek-chat",
+      "family": "deepseek"
+    }
+  ],
+  "execution_allowed": true,
+  "execution_note": "无 blocking 级未解决异议",
+  "final_scheme": "PLAN-V2: v = config.get(\"port\")，v is None 时用 8080，否则 int(v)",
+  "ledger": [
+    {
+      "affected_part": "get_port 的默认值处理",
+      "claim": "port=0 会被 or 当成未设置，违反需求（0 是合法端口）",
+      "evidence": {
+        "kind": "rule",
+        "target": "no_placeholder"
+      },
+      "evidence_eligible": true,
+      "evidence_result": {
+        "executed": true,
+        "kind": "rule",
+        "output": "未发现占位符",
+        "passed": true
+      },
+      "objection_id": "O-0001",
+      "raised_by": "deepseek-chat",
+      "raised_family": "deepseek",
+      "reason": "修订后原缺陷不再成立；离线替身判定：方案里仍然带着 or 默认值修订后该缺陷不再成立",
+      "repair_round": 1,
+      "severity": "major",
+      "status": "RESOLVED",
+      "verdicts": [
+        {
+          "by": "glm-4-flash",
+          "family": "zhipu-glm",
+          "reason": "修订后该缺陷不再成立",
+          "verdict": "REJECTED"
+        }
+      ]
+    }
+  ],
+  "objections_rejected": 0,
+  "objections_resolved": 1,
+  "objections_total": 1,
+  "recovery": {
+    "calls_replayed_from_journal": 2,
+    "calls_this_process": 3,
+    "checkpoints": 3,
+    "resumed_from": "critics_done"
+  },
+  "run_id": "20260924-004050-81c6b5ec",
+  "state": "LOCK_RESOLVED",
+  "unresolved_objections": [],
+  "verification_grade": "VERIFIED",
+  "verification_note": "evidence.kind = none 的异议永远不能称为 VERIFIED，最高只能到 REVIEWED"
+}

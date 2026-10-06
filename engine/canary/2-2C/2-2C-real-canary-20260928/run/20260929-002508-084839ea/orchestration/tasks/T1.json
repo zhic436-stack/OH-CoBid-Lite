@@ -1,0 +1,24 @@
+{
+  "affected_resources": [
+    "input/requirements.md",
+    "input/component_catalog.json"
+  ],
+  "deliverables": [
+    "已核对的需求约束、mandatory 组件和合法组件 ID 清单"
+  ],
+  "dependencies": [],
+  "evidence": [
+    "执行 `test -s input/requirements.md && test -s input/component_catalog.json`，并使用 JSON 解析器成功解析 `input/component_catalog.json`；生成的清单仅包含目录中存在的组件 ID。"
+  ],
+  "objective": "读取并核对两个输入文件，提取需求约束、mandatory 组件以及目录中的合法组件 ID。",
+  "plan_refs": [
+    "我先读取需求与组件目录，核对 R1..R6、mandatory 组件及目录中的合法组件 ID；"
+  ],
+  "required_capabilities": [
+    "reasoning"
+  ],
+  "required_tools": [
+    "tools"
+  ],
+  "task_id": "T1"
+}

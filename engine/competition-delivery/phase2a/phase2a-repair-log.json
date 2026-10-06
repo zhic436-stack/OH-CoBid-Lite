@@ -1,0 +1,30 @@
+{
+  "generated_at": "2026-09-29 22:16:53",
+  "repair_iterations_used": 2,
+  "max_allowed": 3,
+  "iterations": [
+    {
+      "n": 1,
+      "failure": "PHASE2A_CLAIM_INHERITANCE_FAILURE_SILENT",
+      "root_cause": "synthesis 读取 phase1c/canonical-claims-final.json（不存在）+ 读取失败静默返回 {}",
+      "changed": [
+        "phase2a_claim_registry.py → 新增 phase2a_r 脚本",
+        "primary source 改为 phase1c/bundle-v1/claim-map.json",
+        "loader 改为 fail-closed（FILE_NOT_FOUND/JSON_PARSE_ERROR/…）"
+      ],
+      "validation": "inherited=24 / 3-8-13-0 / CD-001..003 / CD-003 caveats 全 PASS"
+    },
+    {
+      "n": 2,
+      "failure": "STATUS_INFLATION_RISK",
+      "root_cause": "新增 ENV/ARCH claim 可能按类别自动 PROVEN",
+      "changed": [
+        "逐条 evidence 判定 + deterministic status validator",
+        "ARCH-006 降为 PARTIAL（design objective）",
+        "ASP-001/002 = NOT_APPLICABLE"
+      ],
+      "validation": "status_distribution 由 validator 产出"
+    }
+  ],
+  "final": "PASS"
+}

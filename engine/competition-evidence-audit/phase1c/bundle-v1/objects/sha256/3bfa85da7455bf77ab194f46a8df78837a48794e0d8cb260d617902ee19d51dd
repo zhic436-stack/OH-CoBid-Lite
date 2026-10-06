@@ -1,0 +1,7 @@
+QEMU serial command marker was not observed within 25 seconds.
+ËùÔÚÎ»ÖÃ D:\OH-CoBid-Lite\adapters\ohos\send_qemu_serial.ps1:95 ×Ö·û: 13
++             throw "QEMU serial command marker was not observed within ...
++             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (QEMU serial com...hin 25 seconds.:String) [], RuntimeException
+    + FullyQualifiedErrorId : QEMU serial command marker was not observed within 25 seconds.
+ 

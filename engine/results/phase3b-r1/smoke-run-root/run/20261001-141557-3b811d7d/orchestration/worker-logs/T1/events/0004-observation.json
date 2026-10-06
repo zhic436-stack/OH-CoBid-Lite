@@ -1,0 +1,21 @@
+{
+  "checksum": "17e820f3984ea146016653ce75e8f3b3c9a30dddb42158ce63dcbd01e10546d8",
+  "event_id": "0004-observation",
+  "kind": "observation",
+  "parent": "0002-model_call",
+  "payload": {
+    "action": "write_file",
+    "result": {
+      "bytes": 40,
+      "kind": "write_file",
+      "ok": true,
+      "path": "sandbox/a.txt",
+      "sha256": "51807b1ba8caf2dfb715dd929f0230c70402225a875aface4253c2d4c7073f81"
+    }
+  },
+  "prev": "0003-write_file",
+  "schema_version": 2,
+  "seq": 4,
+  "stream_id": "T1",
+  "ts": 1790835357.5692077
+}

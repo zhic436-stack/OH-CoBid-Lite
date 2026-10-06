@@ -1,0 +1,21 @@
+{
+  "checksum": "33364edd1640b44494a0d107541b0bb1c097679a09bfc03977a94fd5e156fffe",
+  "event_id": "0006-list_dir",
+  "kind": "list_dir",
+  "parent": "0005-model_call",
+  "payload": {
+    "items": [
+      "__pycache__/",
+      "check_port_fix.py",
+      "check_range.py",
+      "port_util.py",
+      "test_port_util.py"
+    ],
+    "path": "sandbox"
+  },
+  "prev": "0005-model_call",
+  "schema_version": 1,
+  "seq": 6,
+  "stream_id": "T1",
+  "ts": 1790265360.0244215
+}

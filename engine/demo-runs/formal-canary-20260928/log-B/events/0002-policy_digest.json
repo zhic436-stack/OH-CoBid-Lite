@@ -1,0 +1,16 @@
+{
+  "checksum": "f3506f272aaf8c82c9d0ce4167578a9d450c4e4be8305bb15d2446eddc1f0464",
+  "event_id": "0002-policy_digest",
+  "kind": "policy_digest",
+  "parent": null,
+  "payload": {
+    "phase": "start",
+    "policy_digest": "397f434dea0b3bd72c37fccb4071626aa59219c041f45ec551f4cbc07106dc45",
+    "policy_path": "context_policy.json"
+  },
+  "prev": "0001-freeze_recorded",
+  "schema_version": 2,
+  "seq": 2,
+  "stream_id": "stream",
+  "ts": 1790527221.1714444
+}

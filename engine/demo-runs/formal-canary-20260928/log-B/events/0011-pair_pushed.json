@@ -1,0 +1,30 @@
+{
+  "checksum": "589c6d54030e043e680effafc7bd2c8cde4ccdbd1d42e2c07e82037a03a9976f",
+  "event_id": "0011-pair_pushed",
+  "kind": "pair_pushed",
+  "parent": null,
+  "payload": {
+    "assistant_raw": "{\"action\": \"list_dir\", \"path\": \"sandbox\"}",
+    "command": null,
+    "content_sha256": null,
+    "exit_code": null,
+    "index": 1,
+    "kind": "list_dir",
+    "ok": true,
+    "path": "sandbox",
+    "request": {
+      "action": "list_dir",
+      "path": "sandbox"
+    },
+    "request_role": "semantic_evidence_only",
+    "serialization": "serialize_assistant",
+    "serialized_matches": true,
+    "sha256": null,
+    "user_raw": "观察结果：{\"ok\": true, \"kind\": \"list_dir\", \"path\": \"sandbox\", \"items\": [\"__pycache__/\", \"check_port_fix.py\", \"check_range.py\", \"port_util.py\", \"test_port_util.py\"]}"
+  },
+  "prev": "0010-observation",
+  "schema_version": 2,
+  "seq": 11,
+  "stream_id": "T1",
+  "ts": 1790527223.480497
+}

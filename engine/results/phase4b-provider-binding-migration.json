@@ -1,0 +1,670 @@
+{
+  "kind": "PROVIDER_BINDING_MIGRATION",
+  "generated_at": "2026-10-03 09:39:56",
+  "constitutional_invariants": "UNCHANGED（heterogeneity / role eligibility / capability contract / VDC dual-review / evidence gate / ReviewGate authority / single terminal / fail-closed / verification correctness / objective truth）",
+  "deployment_bindings": "MIGRATED",
+  "provider_catalog_evidence": {
+    "LINGYU": [
+      "gpt-6-sol",
+      "gpt-6-astra",
+      "gpt-5.5",
+      "gpt-6.1-sol",
+      "gpt-5.6-terra",
+      "gpt-5.6-luna",
+      "gpt-5.6-sol"
+    ],
+    "DEEPSEEK": [
+      "deepseek-v4.1-flash",
+      "deepseek-v4-flash",
+      "deepseek-v4-pro"
+    ],
+    "ZHIPU": [
+      "glm-5.2",
+      "glm-5.3-flash"
+    ]
+  },
+  "capability_probe_evidence": {
+    "gpt-5.5": "OK json=True",
+    "deepseek-v4-pro": "OK json=True",
+    "glm-5.2": "OK json=True",
+    "glm-5.3-flash": "OK json=True",
+    "gpt-5.6-sol/terra|gpt-6-sol": "HTTP 502 upstream forbidden",
+    "deepseek-v4-flash|deepseek-v4.1-flash": "non-JSON response"
+  },
+  "old_binding": [
+    {
+      "model_id": "gpt-5.5",
+      "provider": "lingyu",
+      "family": "openai-gpt",
+      "availability": "AVAILABLE",
+      "role_eligibility": {
+        "planner": true,
+        "critic": true,
+        "verifier": true,
+        "worker": false
+      }
+    },
+    {
+      "model_id": "glm-4-flash",
+      "provider": "zhipu",
+      "family": "zhipu-glm",
+      "availability": "AVAILABLE",
+      "role_eligibility": {
+        "planner": false,
+        "critic": "LOW_COST_ONLY",
+        "verifier": "LOW_COST_ONLY",
+        "worker": false
+      }
+    },
+    {
+      "model_id": "deepseek-chat",
+      "provider": "deepseek",
+      "family": "deepseek",
+      "availability": "AVAILABLE",
+      "role_eligibility": {
+        "planner": true,
+        "critic": true,
+        "verifier": true,
+        "worker": true
+      }
+    },
+    {
+      "model_id": "glm-5.3",
+      "provider": "zhipu",
+      "family": "zhipu-glm",
+      "availability": "UNAVAILABLE",
+      "role_eligibility": {
+        "planner": true,
+        "critic": true,
+        "verifier": true,
+        "worker": false
+      }
+    },
+    {
+      "model_id": "glm-4.6",
+      "provider": "zhipu",
+      "family": "zhipu-glm",
+      "availability": "UNAVAILABLE",
+      "role_eligibility": {
+        "planner": true,
+        "critic": true,
+        "verifier": true,
+        "worker": false
+      }
+    },
+    {
+      "model_id": "gpt-5.6",
+      "provider": "lingyu",
+      "family": "openai-gpt",
+      "availability": "UNAVAILABLE",
+      "role_eligibility": {
+        "planner": true,
+        "critic": true,
+        "verifier": true,
+        "worker": false
+      }
+    },
+    {
+      "model_id": "gpt-5.4",
+      "provider": "lingyu",
+      "family": "openai-gpt",
+      "availability": "UNAVAILABLE",
+      "role_eligibility": {
+        "planner": true,
+        "critic": true,
+        "verifier": true,
+        "worker": false
+      }
+    },
+    {
+      "model_id": "gpt-5.2",
+      "provider": "lingyu",
+      "family": "openai-gpt",
+      "availability": "UNAVAILABLE",
+      "role_eligibility": {
+        "planner": true,
+        "critic": true,
+        "verifier": true,
+        "worker": false
+      }
+    }
+  ],
+  "old_team": {
+    "planner": "gpt-5.5",
+    "critics": [
+      "gpt-5.6",
+      "glm-5.3"
+    ],
+    "verifiers": [
+      "glm-4.6",
+      "gpt-5.4"
+    ]
+  },
+  "new_team": {
+    "planner": "gpt-5.5",
+    "critics": [
+      "deepseek-v4-pro",
+      "glm-5.2"
+    ],
+    "verifiers": [
+      "glm-5.3-flash",
+      "deepseek-v4-pro"
+    ]
+  },
+  "reason": "current provider catalog 机械证明历史 model-id 不存在（HTTP 503 model_not_found / 非 JSON）",
+  "secrets": "NONE（仅 id 与端点引用名）",
+  "test_migrations": [
+    {
+      "test": "test_default_runner_e2e.py::test_default_runner_writes_boundary_provenance_and_golden_vectors_hold",
+      "before": "b70142cd3ef61c97715dce70abe0ce83023819aca17b06807e346fd0ae580587",
+      "after": "2f3b6c675872836ed7b01455b37ae666bd6f8207b8eed1dac9e28b0ec2122acc",
+      "why": "golden journal digest 编码了 deployment-level provider binding 快照；migration 后快照变化",
+      "invariant_still_protected": "journal 可序列化/可重开、boundary provenance 被写入、golden vector 稳定（结构不变）",
+      "acceptance_weakened": false
+    },
+    {
+      "tests": [
+        "test_default_runner_e2e.py::test_default_runner_zero_network_e2e_smoke",
+        "test_canary_orchestration.py::test_wire_keys_match_the_bytes_gateway_actually_sends"
+      ],
+      "before": "keys == sorted(WIRE_KEYS)",
+      "after": "keys == expected_wire_keys(model)（基础 keys ∪ deepseek 传输方言 thinking）",
+      "why": "deepseek 经 lingyuapi 中转需 thinking=disabled 才产出 content；WIRE_KEYS 契约文档本身要求随 gateway 变更同步更新",
+      "invariant_still_protected": "线上请求体键集与声明契约**逐字严格相等**（无未声明字段、无静默新增）",
+      "acceptance_weakened": false,
+      "note": "reasoning_effort 属 NEVER_SENT_PARAMS（从不发送），已撤销，未被迁移"
+    }
+  ],
+  "role_protocol_probes": [
+    {
+      "generated_at": "2026-10-03 09:53:24",
+      "critic_role": {
+        "glm-5.3-flash": "OK json 223 chars",
+        "glm-5.2": "[] (内容长度2)",
+        "deepseek-v4-pro": "[] (内容长度2, reasoning 1204)",
+        "gpt-5.5": "[] (长度3)",
+        "deepseek-v4-flash|4.1-flash": "非 JSON"
+      },
+      "worker_role": {
+        "deepseek-v4-pro": "OK json 32 chars",
+        "glm-5.3-flash": "OK json 32 chars",
+        "gpt-5.5": "OK json 33 chars"
+      },
+      "decision": "critics 绑定 glm-5.3 → physical glm-5.3-flash；worker 保留 deepseek-chat → deepseek-v4-pro",
+      "invariant": "critic family(GLM) != planner family(GPT) ⇒ 异构双审保持",
+      "secrets": "NONE"
+    }
+  ],
+  "role_rebindings": [
+    {
+      "at": "2026-10-04 02:27:10",
+      "reason": "当前观测窗口中，较长 GPT 请求重复出现 RemoteDisconnected；短请求同期成功（样本不足以做概率估计）",
+      "old": {
+        "planner": "gpt-5.5（openai-gpt，长 planner 调用）",
+        "critics": "deepseek-chat（deepseek）"
+      },
+      "new": {
+        "planner": "deepseek-chat→deepseek-v4-pro（deepseek；planner-eligible=True，readiness PASS）",
+        "critics": "glm-5.3→glm-5.3-flash（zhipu-glm）",
+        "verifiers": "gpt-5.5（openai-gpt，较短调用）"
+      },
+      "unchanged": [
+        "heterogeneous cognition（planner 族 ≠ critic 族）",
+        "role eligibility semantics",
+        "capability contract",
+        "independent dual review",
+        "Evidence Gate",
+        "ReviewGate authority",
+        "single terminal authority",
+        "fail-closed",
+        "acceptance"
+      ],
+      "classification": "deployment/runtime role binding（非 constitutional change）",
+      "secrets": "NONE"
+    }
+  ],
+  "transport_migrations": [
+    {
+      "at": "2026-10-04 10:37:26",
+      "kind": "transport implementation change（非 constitutional change）",
+      "change": "canonical gateway.call 支持 transport mode：non-stream | stream（同一 normalized result）",
+      "probe_evidence": {
+        "model": "deepseek-v4-pro",
+        "prompt_chars": 10084,
+        "non_stream": {
+          "ok": true,
+          "total_s": 24.4,
+          "finish_reason": "length",
+          "content_len": 3718
+        },
+        "stream": {
+          "ok": true,
+          "ttfc_s": 3.31,
+          "total_s": 13.7,
+          "chunks": 204,
+          "finish_reason": "length",
+          "content_len": 3328
+        }
+      },
+      "deployment_metadata": "models.json / vdc_config.json 的 request_dialect 增加 stream=true（deepseek/glm 长调用角色）",
+      "test_migrations": [
+        {
+          "test": "test_canary_orchestration.py::test_wire_keys_match_the_bytes_gateway_actually_sends",
+          "before": "keys == sorted(WIRE_KEYS)",
+          "after": "keys == expected_wire_keys(model)（基础 keys ∪ 传输层方言 thinking/stream）",
+          "why": "streaming transport 会在请求体加入 stream 键；契约文档要求 WIRE_KEYS 随 gateway 变更同步更新",
+          "invariant_still_protected": "线上请求体键集与声明契约**逐字严格相等**（无未声明字段）",
+          "acceptance_weakened": false
+        }
+      ],
+      "invariants": {
+        "logical identity / role / capability / family / heterogeneity": "UNCHANGED",
+        "bounded / auditable / fail-closed": "UNCHANGED",
+        "partial stream": "≠ success（无 finish_reason ⇒ 失败）",
+        "retry": "未增加（仍为既有有界配置）"
+      },
+      "secrets": "NONE"
+    },
+    {
+      "at": "2026-10-04 13:05:00",
+      "kind": "transport implementation change（非 constitutional change）",
+      "change": "canonical provider 边界（gateway.call）把 entry 的 provider host 加入 no_proxy/NO_PROXY ⇒ provider 流量直连，不继承本机 env 代理",
+      "reason": "本机 env 配置了 HTTP_PROXY/HTTPS_PROXY/ALL_PROXY=http://127.0.0.1:7899（监听进程 D:\\ZipVPN\\xray\\xray.exe），长响应流在该代理路径上约 61s 被截断",
+      "discriminating_probe_evidence": {
+        "same_request": "gpt-5.5 / dialect {stream:true,thinking:disabled} / prompt 9446 字符 critic 形状",
+        "via_env_proxy": {
+          "error": "IncompleteRead: IncompleteRead(203 bytes read)",
+          "total_s": 60.96
+        },
+        "direct": {
+          "stream_thinking_on": {
+            "total_s": 207.29,
+            "finish_reason": "stop",
+            "content_len": 963
+          },
+          "stream_thinking_off": {
+            "total_s": 194.42,
+            "finish_reason": "stop",
+            "content_len": 1941
+          },
+          "timeout_without_thinking_off_at_150s": true
+        },
+        "canonical_gateway_end_to_end": {
+          "no_proxy_augmented": true,
+          "elapsed_s": 168.33,
+          "ok": true,
+          "content_len": 2174,
+          "usage": {
+            "input": 3525,
+            "output": 2933
+          },
+          "content_head": "[{\"claim\":\"布尔返回值的处理顺序错误：Python 中 bool 是 int 的子类"
+        }
+      },
+      "supersedes": "此前 transport_migrations[0] / critic_rebindings[0] 把 ~61s 硬切归因于中转；判别实验证明该截断来自本机代理路径，中转不是限制（直连同一 host 同一请求 168.3s/194.4s 正常 finish_reason=stop）",
+      "implementation": "gateway._exempt_provider_host_from_proxy(base_url)（幂等、只追加、不覆盖既有条目），在 gateway.call 的 base/key 校验之后调用；stream 与非流两条路径同一处生效",
+      "test_evidence": "test_phase4b_provider_direct_transport.py（6 项：host 解析/幂等/无法解析不改 env/non-stream 豁免且保留既有条目/stream 豁免/wire 体键集不变）",
+      "seam": "gateway.request.urlopen 原样保留（冻结工件的 monkeypatch 边界未动：phase3b_collector.py、phase3b_r1_launcher.py、run_orchestration_fake.py、run_phase3b_r1_real_canary.py）",
+      "invariants": {
+        "wire bytes": "UNCHANGED（no_proxy 不是 wire key；无任何新增请求体键）",
+        "retry": "未增加（仍为既有有界配置）",
+        "timeout": "仍有界（未改）",
+        "model / role binding / heterogeneity": "UNCHANGED"
+      },
+      "regression": "python -m pytest -q -p no:cacheprovider → 637 passed / 0 failed",
+      "secrets": "NONE（仅 host、模型名与实测时延/长度；密钥未回显）"
+    }
+  ],
+  "observed_outage_windows": [
+    {
+      "kind": "provider_side_availability（非 transport 缺陷、非契约缺陷）",
+      "window_local": "2026-10-04 13:35 → 至少 13:58（观察窗口内持续）",
+      "affected": "deepseek-chat → deepseek-v4-pro（canonical 链路中唯一 worker-eligible 模型，同时是 VDC planner 与 decomposer 通道）",
+      "unaffected_verified": "gpt-5.5（critic/verifier/reviewer）与 glm-5.3 / glm-4-flash（verifier/judge）同期可用（13:44 通道探针）",
+      "verbatim_error": "HTTP_5XX_UPSTREAM: HTTP 502 {\"error\":{\"message\":\"Upstream service temporarily unavailable\",\"type\":\"upstream_error\",\"param\":\"\",\"code\":null}}",
+      "measurements": [
+        "13:35 起 r172 decomposer：四种变体（极小 12 字符 / 完整 21147 字符 / 方案截断 8K / 完整但 max_tokens 2000）全部 502 ⇒ 与体积、stream、max_tokens 均无关，当时即已短路",
+        "13:46:52 同一通道 13 字符非流请求 → UP 3.9s content='OK'（短请求可过 ⇒ 不是凭据/配额/全断）",
+        "13:47:05 / 13:48:31 / 13:49:46 r173 VDC 三次 attempt 的真实 planner 调用（部署方言含 stream）→ 均 502；fail-closed，未伪造 lock/terminal",
+        "13:51:44 / 13:54:33 / 13:55:54 / 13:57:16 planner 形态探针（7800 字符, max_tokens 1500, stream）→ 均 502，用时 20.8–21.2s（确定性，非抖动）",
+        "13:58:22 A/B 最小对照（同一 7800 字符请求、同一 key/模型）：A non-stream 21.2s 502；B stream 20.9s 502，错误体逐字相同 ⇒ **与 transport mode 无关**"
+      ],
+      "conclusion": "当前阻塞是 provider 侧 upstream 不可用（长请求），不是 long-call transport 缺陷：streaming 与非流在同一窗口以同一错误失败，而此前 r169/r171/r172 的 streaming 长调用（1341–8965 字符输出、150–195s）已完整 finish_reason=stop。故不新增 retry、不改 transport 模式、不改任何契约；正确动作 = 有界等待通道恢复后立即 fresh lifecycle（探针脚本 _wait_big.py 以真实 planner 形态判定，避免用短请求误判为可用）。",
+      "secrets": "NONE（仅模型名、时延、长度与错误体）"
+    },
+    {
+      "kind": "provider_side_availability（升级：该通道整体不可用，非仅长请求）",
+      "window_local": "2026-10-04 14:10 → 至少 14:26（观察中）",
+      "affected": "deepseek-chat → deepseek-v4-pro（canonical VDC planner 与 decomposer 通道）",
+      "unaffected_verified": "同一 gateway 代码路径下 glm-5.3-flash 仍能完成调用（14:12 探针收到 2123 chunks / 61.01s，仅因上游 ~60s 硬切拿不到 content）⇒ 网关代码本身可用，故障在 deepseek relay 的 upstream",
+      "verbatim_error": "HTTP_5XX_UPSTREAM: HTTP 502 {\"error\":{\"message\":\"Upstream service temporarily unavailable\",\"type\":\"upstream_error\",\"param\":\"\",\"code\":null}}",
+      "measurements": [
+        "14:10:23 _probe_channels.py deepseek-chat（13 字符非流, max_tokens=16）→ DOWN 21.0s 502；而 13:46:52 同一脚本同一形态 → UP 3.9s content='OK' ⇒ 由『长请求 502』升级为『该通道整体 502』",
+        "14:20:20 / 14:21:26 / 14:22:32 / 14:24:51 planner 形态探针（7800 字符, max_tokens=1500, stream）→ 均 DOWN 20.6–21.0s（耗时恒定 ⇒ relay 自身 upstream 超时，非抖动、非我方限流）",
+        "r174 未开火：接力窗口 13:52:51–14:06:22 共 10 次探测全 502，D:\\CoBid-ProjectRuns\\phase4b-r174 不存在"
+      ],
+      "conclusion": "体积与 transport 双双不相关（13 字符与 21147 字符同样 502；stream 与非流同样 502）⇒ 指令 §14 允许的『semantic-preserving request compaction』在本窗口**没有可测量收益**（失败发生在请求体被解析之前），故不施工、不动提示词契约；compaction 只在通道回到『短请求 OK / 长请求 502』形态时才是下一顺位可用杠杆。当前动作 = 温和有界等待（_chain175b.ps1：13 字符健康探针 300s 一次 → UP 后才做 planner 形态探测 → decomposer dry-run 验证 F1/F2/F3/F5/F5b → 仅 STATUS: DISPATCH_READY 才开火 r175），不新增 retry、不改绑定、不改 transport、不放宽任何判据。",
+      "secrets": "NONE（仅模型名、时延、字符数、错误体）"
+    },
+    {
+      "kind": "provider_side_availability（第三次观测：transport 形态无关）",
+      "window_local": "2026-10-04 14:20 → 至少 14:41（观察中）",
+      "affected": "deepseek-chat → deepseek-v4-pro（canonical VDC planner 与 decomposer 通道）",
+      "unaffected_verified": "无：本轮连 13 字符健康探针也 502（恒定 ~21s），未观测到任何可用通道",
+      "verbatim_error": "HTTP_5XX_UPSTREAM: HTTP 502 {\"error\":{\"message\":\"Upstream service temporarily unavailable\",\"type\":\"upstream_error\",\"param\":\"\",\"code\":null}}",
+      "measurements": [
+        "14:41 _probe_ab.py deepseek-chat 7800 1500（A=无 stream 方言 / B=request_dialect.stream=True，各 1 次请求）→ A secs=21.0 ok=False content_len=0 reasoning_len=0 finish=None；B secs=20.9 ok=False content_len=0 reasoning_len=0 finish=None，两者逐字同一错误体 ⇒ transport 形态（non-stream/stream）对当前故障**无差别**",
+        "14:26:58–14:38:01 _chain175c.ps1 poll 1..3/24：健康探针（13 字符）连续 DOWN",
+        "r175 未开火：D:\\CoBid-ProjectRuns\\phase4b-r175 不存在"
+      ],
+      "conclusion": "故障发生在请求体被解析之前（短请求与长请求同样 502；stream 与非流同样 502）⇒ 指令 §1 的 streaming 对照实验在当前窗口得不出 transport 结论（B 无法产生 ttfc/chunks）；§14 的 semantic-preserving compaction 同样无可测量收益。已实现的 canonical streaming transport（gateway.py:_aggregate_stream + request_dialect.stream）保持原状，不新增 retry、不改绑定、不改判据。",
+      "secrets": "NONE（仅模型名、时延、字符数、错误体）"
+    }
+  ],
+  "critic_rebindings": [
+    {
+      "at": "2026-10-04 12:06:50",
+      "kind": "deployment/runtime role binding（非 constitutional change）",
+      "reason": "该中转对单次响应约 60s 硬切（streaming 与非流一致）。zhipu-glm 强制深度思考：thinking disabled → HTTP 400「当前模型必须开启深度思考」；对整份方案(8492 字)乃至半份(4246 字)在 60.9s 内 content_len=0 ⇒ 无法担任 Critic。deepseek-v4-pro 在 critic 形状请求上仍产出 9314 reasoning tokens 后被切 ⇒ EMPTY_CONTENT。gpt-5.5 显式关闭 thinking 后 20.0s 产出完整 JSON 异议(finish_reason=stop)。",
+      "probe_evidence": {
+        "relay_single_response_cap_s": 60.9,
+        "glm_stream_full_critic": {
+          "content_len": 0,
+          "reasoning_len": "19k~24k",
+          "finish_reason": null,
+          "total_s": 60.88,
+          "max_tokens_variants": [
+            8000,
+            16000,
+            32000
+          ],
+          "include_usage_variant_same": true
+        },
+        "glm_stream_half_critic": {
+          "scheme_chars": 4246,
+          "content_len": 0,
+          "reasoning_len": 17871,
+          "total_s": 60.96
+        },
+        "deepseek_stream_nothink_full_critic": {
+          "content_len": 0,
+          "reasoning_len": 9314,
+          "ttfc_s": 12.26,
+          "total_s": 60.93
+        },
+        "gpt55_stream_full_critic_without_thinking_off": {
+          "content_len": 1252,
+          "done_seen": false,
+          "finish_reason": null,
+          "cut_at_s": 60.9
+        },
+        "gpt55_stream_thinking_off_full_critic": {
+          "content_len": 1011,
+          "finish_reason": "stop",
+          "done_seen": true,
+          "total_s": 19.99,
+          "ttfc_s": 2.06,
+          "chunks": 414,
+          "reasoning_len": 0,
+          "usage": {
+            "prompt_tokens": 7140,
+            "completion_tokens": 932,
+            "cached_tokens": 3840,
+            "reasoning_tokens": 516
+          },
+          "content_head": "[{\"claim\":\"新增测试文件中 test_auto_apply_to_source_is_false 和 test_successful_run 只有 pass"
+        },
+        "glm_judge_full": {
+          "content_len": 156,
+          "finish_reason": "stop",
+          "total_s": 20.07
+        },
+        "gpt55_judge_full": {
+          "content_len": 126,
+          "finish_reason": "stop",
+          "total_s": 14.72
+        }
+      },
+      "old": {
+        "planner": "deepseek-chat",
+        "critics": [
+          "glm-4-flash"
+        ],
+        "critic_families": [
+          "zhipu-glm"
+        ],
+        "verifiers": [
+          "gpt-5.5"
+        ],
+        "gpt55_request_dialect": {},
+        "glm_4_flash_verifier": "LOW_COST_ONLY"
+      },
+      "new": {
+        "planner": "deepseek-chat",
+        "critics": [
+          "gpt-5.5"
+        ],
+        "critic_families": [
+          "openai-gpt"
+        ],
+        "verifiers": [
+          "glm-5.3"
+        ],
+        "gpt55_request_dialect": {
+          "stream": true,
+          "thinking": {
+            "type": "disabled"
+          }
+        },
+        "glm_4_flash_verifier": false,
+        "measured_team": {
+          "ok": true,
+          "level": 1,
+          "planner": "deepseek-chat",
+          "critics": [
+            "gpt-5.5"
+          ],
+          "critic_families": [
+            "openai-gpt"
+          ],
+          "verifiers": [
+            "glm-5.3"
+          ],
+          "degraded": false,
+          "heterogeneity_degraded": false,
+          "notes": []
+        }
+      },
+      "why_glm_4_flash_verifier_false": "glm-4-flash 与 glm-5.3 同绑 physical glm-5.3-flash；两者同时进判定池会让 blocking 异议的双判定退化为同一物理模型自证。保留 glm-5.3 作唯一独立第三方判定者 ⇒ 与产出既有观测的运行同形。",
+      "contract_sync": "canary_orchestration.expected_wire_keys：gpt-5.5 亦纳入 stream + thinking 方言键（检查仍逐字严格相等）",
+      "deployment_metadata": "models.json / vdc_config.json：gpt-5.5 request_dialect={stream,thinking:disabled}；critic_preference=[gpt-5.5,glm-5.3]；vdc_config binding 同步",
+      "unchanged": "constitutional invariants 全部未变（heterogeneous cognition / role eligibility / capability contract / VDC dual review / Evidence Gate / ReviewGate 权威 / 单一 terminal / fail-closed / verification correctness / objective truth / C11b / strict dispute / NEVER_SENT_PARAMS）；retry 数量未增加；timeout 仍有界",
+      "regression": "python -m pytest -q -p no:cacheprovider → 631 passed / 0 failed",
+      "classification": "deployment/runtime role binding（非 constitutional change）",
+      "correction": {
+        "at": "2026-10-04 13:05:00",
+        "claimed": "该中转对单次响应约 60s 硬切（streaming 与非流一致）",
+        "actually": "~61s 截断来自本机 env 代理路径（127.0.0.1:7899），不是中转限制；直连同一 host 的同一请求 168.3s / 194.4s 正常结束 finish_reason=stop，经 canonical gateway.call 端到端亦 168.33s ok=True",
+        "evidence": "transport_migrations[1].discriminating_probe_evidence",
+        "role_binding_still_valid": true,
+        "why_binding_unchanged": "gpt-5.5 作 Critic 的实测依据（thinking disabled 后产出完整 JSON 异议、finish_reason=stop）在直连下同样成立且更充分；glm-4-flash 同绑 glm-5.3-flash 的独立性论证与传输层无关"
+      },
+      "secrets": "NONE（仅 id、物理模型名与实测时延/长度）"
+    }
+  ],
+  "observed_channel_limitations": [
+    {
+      "kind": "provider_side_model_latency_variance（双峰：长推理被 ~60s 硬切）",
+      "when": "2026-10-04 14:12 前后（本地时间）",
+      "model_id_affected": [
+        "glm-5.3",
+        "glm-4-flash"
+      ],
+      "physical": "glm-5.3-flash",
+      "provider": "zhipu",
+      "probe_script": "D:\\CoBid-Desk\\_probe_glm_critic.py",
+      "probe_input": "r168 canonical critic 请求逐字复用：system=vdc_lite.SYS_CRITIQUE(396 chars) + user='任务：'+objective(296 chars)+'\\n\\n待审方案：'+scheme(8492 chars)；prompt_chars=8798",
+      "measurements": [
+        {
+          "tag": "A_stream_current",
+          "dialect": {
+            "stream": true
+          },
+          "max_tokens": 8000,
+          "ok": true,
+          "total_s": 61.01,
+          "ttfc_s": 3.75,
+          "chunks": 2123,
+          "content_len": 0,
+          "reasoning_len": 22018,
+          "finish_reason": null,
+          "usage": null,
+          "delta_keys": [
+            "content",
+            "reasoning_content",
+            "role"
+          ]
+        },
+        {
+          "tag": "B_stream_thinking_off",
+          "dialect": {
+            "stream": true,
+            "thinking": {
+              "type": "disabled"
+            }
+          },
+          "max_tokens": 8000,
+          "ok": false,
+          "http_status": 400,
+          "total_s": 2.13,
+          "body": "{\"error\":{\"message\":\"当前模型必须开启深度思考\",\"type\":\"invalid_request_error\",\"param\":\"\",\"code\":null}}"
+        },
+        {
+          "tag": "C_nostream",
+          "dialect": {},
+          "max_tokens": 8000,
+          "ok": false,
+          "error": "RemoteDisconnected: Remote end closed connection without response",
+          "total_s": 60.95
+        },
+        {
+          "tag": "D_stream_thinking_off_mt16000",
+          "dialect": {
+            "stream": true,
+            "thinking": {
+              "type": "disabled"
+            }
+          },
+          "max_tokens": 16000,
+          "ok": false,
+          "http_status": 400,
+          "total_s": 1.83,
+          "body": "{\"error\":{\"message\":\"当前模型必须开启深度思考\",\"type\":\"invalid_request_error\",\"param\":\"\",\"code\":null}}"
+        },
+        {
+          "tag": "E_stream_enable_thinking_false",
+          "dialect": {
+            "stream": true,
+            "enable_thinking": false
+          },
+          "max_tokens": 8000,
+          "ok": false,
+          "http_status": 400,
+          "total_s": 1.79,
+          "body": "{\"error\":{\"message\":\"当前模型必须开启深度思考\",\"type\":\"invalid_request_error\",\"param\":\"\",\"code\":null}}"
+        }
+      ],
+      "findings": [
+        "关闭思考在本通道不可能：thinking={\"type\":\"disabled\"} / enable_thinking=false 一律 HTTP 400『当前模型必须开启深度思考』（2.13s / 1.83s / 1.79s 即返回）。",
+        "本探针（14:12）：stream 下 61.01s 硬切，2123 chunks 全为 reasoning_content（22018 字符），content_len=0、无 finish_reason、无 usage。",
+        "本探针（14:12）：非流 60.95s RemoteDisconnected（无任何响应）。",
+        "反证（13:25 r172 canonical 账本）：6 次 glm-5.3-flash 携带方案正文的调用全部成功返回（content 194-274 字符、completion 797-2122 tokens）；r157 的 glm-4-flash critic 2 次成功（content 177/269）。",
+        "⇒ 该模型呈**双峰/不稳定**行为：短 JSON 答复可在窗口内完成；一旦进入长推理即被 ~60s 硬切。不是结构性不可用。"
+      ],
+      "consequence": "携带方案正文的 critic / judge 调用落在该 physical 模型上时**可能**因长推理被上游 ~60s 硬切而失败（canonical 判 TIMEOUT；若上游补发 [DONE] 则判 EMPTY_CONTENT），但并非必然失败（r172 6/6、r157 2/2 成功）。本文件只记录测量；任何 role 偏好调整属部署绑定决策，未做。",
+      "secrets": "NONE",
+      "counter_evidence": {
+        "source": "D:\\CoBid-ProjectRuns\\logs\\_calls_summary.py（provider-free，读 calls/*.json 账本）",
+        "r172_2026-10-04T13:25": "6 次 glm-5.3-flash scheme-bearing 调用全部成功：content_len 230/244/256/194/251/274，completion_tokens 2122/1359/878/797/1448/1404，step_id=critics_done，逐字示例 content={\"verdict\":\"VALIDATED\",\"reason\":\"异议属实且可静态核查…\"}",
+        "r157_2026-10-03T21:54": "glm-4-flash critic 2 次成功：content_len 177 / 269（completion 3186 / 4493）",
+        "meaning": "该 physical 模型不是结构性不可用；推理长度可变，长推理才会超出上游 ~60s 硬切。"
+      },
+      "corrected": "上一版把结论写成『任何携带方案正文的调用在本观测窗口内无法产出 content』——该表述过强，与同日 r172 的 6 次成功调用矛盾，已按反证更正。"
+    }
+  ],
+  "level1_team_selection_2026_10_04": {
+    "source": "D:\\CoBid-ProjectRuns\\logs\\_check_team.py（provider-free，team_builder.build(forced_level)）",
+    "planner_preference": [
+      "deepseek-chat",
+      "gpt-5.5"
+    ],
+    "critic_preference": [
+      "gpt-5.5",
+      "glm-5.3"
+    ],
+    "level1": {
+      "planner": "deepseek-chat",
+      "critics": [
+        "gpt-5.5"
+      ],
+      "critic_families": [
+        "openai-gpt"
+      ],
+      "verifiers": [
+        "glm-5.3"
+      ],
+      "heterogeneity_degraded": false
+    },
+    "level2": {
+      "critics": [
+        "gpt-5.5",
+        "glm-5.3"
+      ],
+      "verifiers": [],
+      "notes": [
+        "Critic 目标 3 个，可用 family 只有 2 个 → 降级组队",
+        "无合格 Verifier，异议只会落到 UNRESOLVED"
+      ]
+    },
+    "level3": {
+      "critics": [
+        "gpt-5.5",
+        "glm-5.3"
+      ],
+      "verifiers": [],
+      "heterogeneity_degraded": true
+    },
+    "implication": "可用 family 只有 openai-gpt 与 zhipu-glm（planner 占 deepseek）⇒ critic 与 verifier 必然分属这两个 family。level-1 当前选择：critic=gpt-5.5（方案正文级调用已实测可用）、verifier=glm-5.3（双峰，可能被 60s 硬切）。level>=2 时 critic 池同时包含 glm-5.3。本文件只记录，未改任何绑定。",
+    "secrets": "NONE"
+  },
+  "binding_rebind_20261005": {
+    "date_local": "2026-10-05 23:45",
+    "decision": "HUMAN 授权选项 A：最小改绑 deepseek-chat 的物理绑定 deepseek-v4-pro → deepseek-v4.1-flash",
+    "trigger": "上游退役该物理 id（非本机问题、非余额问题、非临时抖动）",
+    "evidence": {
+      "catalog_deepseek_group": "GET /v1/models（DEEPSEEK_BASE_URL / DEEPSEEK_API_KEY）total=1，唯一 id `deepseek-v4.1-flash`；deepseek-v4-pro / deepseek-chat / deepseek-reasoner / deepseek-v3 全部 missing",
+      "retired_id_call": "POST /v1/chat/completions model=deepseek-v4-pro → HTTP 503 model_not_found: No available channel for model deepseek-v4-pro under group deepseek (distributor)（02:29→23:44 稳定复现，约 21 小时）",
+      "successor_readiness": "POST model=deepseek-v4.1-flash → HTTP 200、content='OK'、finish_reason=stop、8.7s（同 key、同 base）",
+      "peers_unaffected": "glm-5.3-flash（ZHIPU）HTTP 200 ✅；gpt-5.5（LINGYU）HTTP 200 ✅ —— 仅 deepseek 通道受影响",
+      "bounded_mechanisms_exhausted": "生命周期内 DSH_VDC_RETRY_BUDGET=2 耗尽（r179 VDCFailClosed）；架侧三道声明窗口 40×150s＝300 分钟、120+ 次探针全 DOWN；窗口外探针仍失败"
+    },
+    "changed_files": [
+      "models.json（model 字段 + notes/last_verified）",
+      "vdc_config.json（agent deepseek-chat 的 model 字段）"
+    ],
+    "unchanged": [
+      "R7",
+      "review_gate.py（sha256 5f9b4840769e85ee…）",
+      "预验收 300s 与闭包 R7 1200s",
+      "全部计划期判据 F1..F16",
+      "roster 结构 / 资格 / 能力 / availability",
+      "其余物理绑定（glm-5.3、glm-4-flash、gpt-5.5 等）"
+    ],
+    "authorized_by": "HUMAN（本轮 ask_user_question 选择「A. 授权最小改绑」）",
+    "hashes_after": {
+      "models.json": "19e76fadb2949ddfbbd74e9fcbbe3628c3acaed506c8f0fefedab1197a761d99",
+      "vdc_config.json": "52c66b44417aa10d99b71af8c6859133dbbe139d0ba6e5d8c3906374ace12426"
+    },
+    "next": "python _chain_run.ps1 -N 180 → ladder ⇒ python _fire_run.py 180"
+  }
+}

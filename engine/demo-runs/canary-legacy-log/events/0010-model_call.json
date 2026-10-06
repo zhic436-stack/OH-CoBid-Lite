@@ -1,0 +1,36 @@
+{
+  "checksum": "368a3a81c5399c8cdfb336699af1a0ed37092034d359471c1f1069bc4aadfb55",
+  "event_id": "0010-model_call",
+  "kind": "model_call",
+  "parent": null,
+  "payload": {
+    "canonical_digest": "b84ab3c45fe02f17e2ca1868d7efdf622e3e8945a30ef62cee7e364412ace8cc",
+    "chars": 55,
+    "dropped_pairs": 0,
+    "estimated_prompt_tokens": 553,
+    "immutable_prefix_hash": "c99abb7a68fcebd92dc31084169cace563d571c4d180170bddfc4864195bdeaa",
+    "kept_pairs": 2,
+    "memo_scheme": 1,
+    "pack": "legacy-full-history@1",
+    "prompt_prefix_hashes": [
+      "c99abb7a68fcebd92dc31084169cace563d571c4d180170bddfc4864195bdeaa",
+      "4f507d2a67ffdecb53050ae463a0895061392566ff8148ad6f7c8f2a69abfdda",
+      "18a706a49343692f3f532187d493d34cdddee2f6173e6e06037f85554e6b63d7",
+      "5d1c4966b308823e1d4cb3cef1f13b01b65c9c8ed8280176ebd618efffffe676",
+      "ea60469aaa29575c8a4e8953124d1e6236348ec12a69d55543fce2699b267caa",
+      "13e331e6233a5fff9be4babdb20b00de16c79526f2d5f2b047f01cde88ff1163"
+    ],
+    "renderer_id": null,
+    "semantics_fingerprint": null,
+    "step": 3,
+    "usage": {
+      "completion_tokens": 19,
+      "prompt_tokens": 529
+    }
+  },
+  "prev": "0009-pair_pushed",
+  "schema_version": 2,
+  "seq": 10,
+  "stream_id": "T1",
+  "ts": 1790525748.467587
+}

@@ -1,0 +1,175 @@
+{
+  "checkpoint_version": "phase3a-implementation-checkpoint@1",
+  "phase": "3A",
+  "state": "PHASE3A_CLOSED_FROZEN",
+  "written_at": "2026-09-29",
+  "handoff_type": "SAFE_CONTEXT_HANDOFF_REQUIRED",
+  "tree_safety": {
+    "production_code_modified": true,
+    "production_files_changed": [],
+    "test_files_changed": [],
+    "reason_safe": "本轮为只读侦察，D1-D4 未落任何修改；不存在半修改状态，无需回滚",
+    "vcs_note": "D:\\CoBid-Desk 不是 git 仓库 ⇒ 无 git diff 可给；安全性依据是'零写入生产文件'这一机械事实",
+    "new_non_production_files": [
+      "phase1a_correction.py",
+      "phase1b_binding.py",
+      "phase2a_claim_registry.py",
+      "phase2a_r_recovery.py",
+      "phase2c_artifact_production.py",
+      "phase2d_rc_acceptance.py",
+      "phase2d_visual_fix.py",
+      "phase2d_polish_689.py",
+      "phase2d_final_closure.py",
+      "phase1c_solidify.py",
+      "phase1d_oneshot_l4.py",
+      "phase1e_bootstrap_feasibility.py",
+      "phase1f_boot_feasibility.py",
+      "audit/phase1*",
+      "competition-delivery/*"
+    ]
+  },
+  "completed_items": [
+    "reconnaissance: D1 root cause located with file:line evidence",
+    "reconnaissance: D2/D3 boundary located (orchestrator.py:246 derive_run_status)",
+    "reconnaissance: D4 natural persistence boundary located (canary_orchestration.py freeze bundle)",
+    "frozen: capability contract role-scoped-execution-capabilities@1 (untouched)",
+    "frozen: competition package-v1 / package-rc1 (untouched)"
+  ],
+  "not_completed": [
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "deterministic E2E happy",
+    "deterministic E2E blocked",
+    "regression"
+  ],
+  "D1_evidence": {
+    "root_cause_hypothesis": "canary freeze/preflight 未完成 workspace/input materialization ⇒ Worker 无输入 ⇒ changed=[] ⇒ deliverables 空 ⇒ WorkerRuntime 正确 fail-closed ⇒ ReviewGate 未进入",
+    "hard_evidence": [
+      "workspace.py:176 — seed_initial() 注释：'把初始工件拷进 workspace（只做一次，用于给 Worker 一个起点）' ⇒ 播种属生产者职责",
+      "finalize_2_2C_labels.py:188-189 — 'CANARY3_WORKSPACE_NOT_SEEDED（high）：免费脚本未把 fixtures 拷进 workspace/input/（2-2 preflight 做过）⇒ 真实 Worker 无输入可读（workspace_entries = []）⇒ 产出为空'",
+      "handoff_2_2C.py:75-77 — 归因原文 'harness/preflight 缺陷'；硬证据 workspace_entries=[]；orchestration.log 中 test -s input/... 步失败",
+      "worker_runtime.py:90 — Worker 提示词注入 task['deliverables']",
+      "test_p1c.py:190 test_empty_deliverables_is_rejected — 断言空交付物被拒（消费者 gate 正确，必须保留）",
+      "planner_dispatch.py:39 TASK_FIELDS 含 deliverables；:143 拒绝全空 deliverables 的任务"
+    ],
+    "ownership_boundary": {
+      "harness_execution_preparation": [
+        "workspace creation",
+        "initial input seed",
+        "required directory preparation"
+      ],
+      "worker": [
+        "execution",
+        "actual output production"
+      ],
+      "runtime": [
+        "output validation/discovery",
+        "submission construction",
+        "transition to REVIEW"
+      ],
+      "review_gate": [
+        "DONE / BLOCKED decision"
+      ],
+      "rule": "修生产者，保留消费者 gate；禁止 Harness 在 Worker 执行后替 Worker 创建 deliverable"
+    },
+    "closure_definition": "必须证明完整链路：input seed → Worker-readable workspace → Worker-generated output → deliverable discovery/declaration → submission → REVIEW → ReviewGate。仅证明 workspace/input exists 不算 CLOSED。"
+  },
+  "next_actions_exact": [
+    "1) D3: 读 orchestrator.py 505-560（_status/run loop），删除自建终态判断，接入 canonical authority + runner-integration test",
+    "2) D1 wiring: 让 canary preparation 调 workspace_materialization.prepare + runtime discover",
+    "3) D1 integration test: prepare→Worker 读输入→Worker 产出→discover→submission→REVIEW（证明 output 来自 Worker path）",
+    "4) D4: Planner raw response 持久化（RunStore/artifact 约定，最小修改）+ 三条失败路径测试（valid/malformed/capability-infeasible）",
+    "5) Full E2E happy（T1→T2→T3，review_gate_calls==3，SUCCESS）",
+    "6) Full E2E blocked（T1 正常到 REVIEW → ReviewGate BLOCKED → 传递不可达 → run BLOCKED，review_gate_calls>=1）",
+    "7) empty-output path（ReviewGate calls == 0，fail-closed 前置）",
+    "8) regression: 分组 + full，报 passed/failed/skipped"
+  ],
+  "unresolved_blocker": {
+    "type": "context_budget",
+    "detail": "本会话上下文接近上限，无法在安全前提下完成 D1-D4 实现 + E2E + 全量回归",
+    "not_a_design_decision": true,
+    "rule_applied": "用户 §24：接近预算时写 checkpoint；树安全则报 SAFE_CONTEXT_HANDOFF_REQUIRED"
+  },
+  "hard_constraints_held": {
+    "real_provider_calls": 0,
+    "OH_repo_modified": false,
+    "OH_head": "121f9506fb31b418028dee655e293e118d56c171",
+    "competition_packages_modified": false,
+    "capability_contract_modified": false,
+    "downloads": 0,
+    "installs": 0
+  },
+  "REAL_E2E_CANARY_READY": true,
+  "success_label": "REAL_E2E_PREREQUISITES_CLOSED",
+  "resume_instruction": "下一轮直接实施 next_actions_exact 1→9，无需重新侦察；本轮证据链与 ownership boundary 即为实现输入。",
+  "batch_status": {
+    "batch1_D1": "targeted tests green (21 passed); contract module added; freeze/preflight wiring PENDING",
+    "batch2_D2D3": "derive_run_status 传递闭包 fixed + is_terminal_run_status added; six DAG tests green (12 passed)",
+    "batch3_D4": "not started",
+    "batch4_E2E": "not started",
+    "batch5_regression": "479 passed in 59.18s"
+  },
+  "modified_production_files": [
+    "workspace_materialization.py (new)",
+    "orchestrator.py (derive_run_status closure + is_terminal_run_status)"
+  ],
+  "modified_test_files": [
+    "test_workspace_materialization.py (new, 21)",
+    "test_run_status_transitive.py (new, 12)"
+  ],
+  "repair_iterations_used": 3,
+  "next_action": "Phase 3A Final Integration（happy/blocked/empty-output 三条完整路径）",
+  "debt_status": {
+    "D1": "CLOSED",
+    "D2": "CLOSED",
+    "D3": "CLOSED",
+    "D4": "CLOSED"
+  },
+  "d3_mechanical_evidence": {
+    "helper_defined_at": "orchestrator.py:358",
+    "production_files_mentioning_it": [
+      "orchestrator.py"
+    ],
+    "production_call_sites": [
+      [
+        "orchestrator.py",
+        []
+      ]
+    ],
+    "verdict": "有 helper != runner 已使用 helper；D3 不得记 CLOSED",
+    "next_action": "读 Orchestrator.run() (orchestrator.py:518 起) 与 _status 方法 (513) 找出自建终态判断，统一为 derive_run_status + is_terminal_run_status，并新增 runner-integration test（WAITING/RUNNING/REVIEW 不 terminal；SUCCESS/BLOCKED/INVALID/RECOVERY_REQUIRED terminal）"
+  },
+  "d1_wiring_target": {
+    "allowed": [
+      "当前/未来 canary preparation path",
+      "canary_orchestration.py",
+      "run_real_provider_canary_2_2A.py",
+      "Phase 3B harness"
+    ],
+    "forbidden": [
+      "不得改写 2-2C frozen canary/freeze 脚本",
+      "不得改历史 evidence bundle",
+      "不得改 competition package"
+    ],
+    "reason": "历史失败是历史证据，新契约只影响未来执行"
+  },
+  "repair_iterations_remaining": 2,
+  "d3_call_chain": "Orchestrator.run() → _status() → derive_run_status() → is_terminal_run_status()",
+  "d3_removed_logic": "run loop line~539 的 `in TERMINAL_OUTCOMES`；picked-is-None 的无条件 _finish",
+  "d1_wiring_done": "canary_orchestration.py: run_arm → materialize_execution_workspace → wm.prepare",
+  "d1_contract_hardening_impact": "test_default_runner_e2e.py 的 _arm 原传空 seed 目录，被旧 seed() 静默吞掉；新契约 fail-closed ⇒ 改为显式 seed_dir=None，workspace 仍为空、golden vector 未变",
+  "d4_persistence_boundary": "planner_dispatch.py: _call() → _RAW_SINK(text=txt) → parse_infeasibility/parse_tasks；生产接线 orchestrator.__init__ 设 sink → run_dir/planner-raw",
+  "d4_local_repairs": 4,
+  "d4_lesson": "本代码库 parser 优雅降级（返回空，不抛异常）⇒ raw persistence 是唯一能证明'模型实际返回了什么'的证据；测试不得假设抛异常",
+  "regression": "504 passed in 58.66s",
+  "frozen_at_phase3a_closure": true,
+  "wording_lock": {
+    "reviewer_path_invocations": 3,
+    "provider_transport": "deterministic_fake",
+    "real_provider_calls": 0,
+    "note": "真实 Reviewer provider call 尚未发生"
+  },
+  "phase3b": "READY_NOT_STARTED（需用户单独授权）"
+}

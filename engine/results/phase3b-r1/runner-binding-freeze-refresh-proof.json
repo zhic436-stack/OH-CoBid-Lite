@@ -1,0 +1,83 @@
+{
+  "refresh_classification": "CANONICAL_FREEZE_REFRESH",
+  "historical_freeze_path": "results/2-2A-canary-freeze.json",
+  "historical_freeze_sha256": "182fb3a8785045c5f902b88965be5ad58a3fff33c087000da431660aa6085551",
+  "new_freeze_path": "results/phase3b-r1/phase3b-runner-binding-freeze.json",
+  "new_freeze_sha256": "29aecfbc98c7e9197bea9ef22fe9566115526f322d5ab7b8515d058a55a55dbb",
+  "producer_source": "preflight_2_2A.py",
+  "canonical_runner_path": "run_real_provider_canary_2_2A.py",
+  "canonical_runner_sha256": "5811d080474e2023880003fb03c5b03969711fbcf0d7aa5a53beaaf566f1ac00",
+  "old_runner_digest": "5811d080474e2023880003fb03c5b03969711fbcf0d7aa5a53beaaf566f1ac00",
+  "new_runner_digest": "5811d080474e2023880003fb03c5b03969711fbcf0d7aa5a53beaaf566f1ac00",
+  "historical_core_hashes": {
+    "run_store.py": "0e3d35cab2f9315efbd5b7dec99ca76cea6bd2e61e2ac60c51f65cdce2019b2b",
+    "workboard.py": "6b8692b9dad0580b668dabb438d61efbaddd0022ce8b893193e22a05c625826e",
+    "resource_locks.py": "76353c288ad5ebc88df5656ec530452bcb53538ba336eff6d5c2a5bfb1bb083e",
+    "worker_runtime.py": "8594ed7f8f2f6a06ca6ca789837f329c3bf9ec2e21c768e7c975523da4961589",
+    "review_gate.py": "a76a98da87edb6eee28785ac7a2d45376e351b747418fd1f9cbaba855221737c",
+    "planner_dispatch.py": "588f948c81331314eee8ed1e15a777752efc881a76361a35b1c55994cc7d1774",
+    "vdc_lite.py": "a5fd66a53c8c83ad5ec11a6862ba58347bbab47c135223a4d553eee755af1e43",
+    "vdc_resumable.py": "15a31c7e9f439d063520cbec08ccdc9a29acff1cc1d956b45ac70a19a5e72120",
+    "vdc_run.py": "1b4bfcee94f43bed5fe67f77bb8d937ff9322c9da4582e5f98f2c439935470ae",
+    "orchestrator.py": "588e5e63b15b591fecc03a8b1f2e4b9427c9945381cbf2d2bcd9b6c4fd97285b",
+    "gateway.py": "07c9065faa039122dd3a7a6fcf374c2b990a05fe3bf2e06421802957c62c105e",
+    "registry.py": "0b1aeaee97a9e7462131b2a305a8cf80be91403b840bd28c176efb624fffd9ab",
+    "team_builder.py": "e5998a5615a6b530c2811c157c9ad61996893c8aa0ae0e0565d2ec898a998f43",
+    "context_manager.py": "410b8ce79b4d63801bfd71a989642c1d21468730b0d168ae47e371cf7b4d9cb2",
+    "epoch_state.py": "99a1810c2e7fbf95863546fe617e95980fd55f3b3e41b001c52f858d8f03ab3c"
+  },
+  "current_core_hashes": {
+    "run_store.py": "0e3d35cab2f9315efbd5b7dec99ca76cea6bd2e61e2ac60c51f65cdce2019b2b",
+    "workboard.py": "6b8692b9dad0580b668dabb438d61efbaddd0022ce8b893193e22a05c625826e",
+    "resource_locks.py": "76353c288ad5ebc88df5656ec530452bcb53538ba336eff6d5c2a5bfb1bb083e",
+    "worker_runtime.py": "8594ed7f8f2f6a06ca6ca789837f329c3bf9ec2e21c768e7c975523da4961589",
+    "review_gate.py": "a76a98da87edb6eee28785ac7a2d45376e351b747418fd1f9cbaba855221737c",
+    "planner_dispatch.py": "4926c290d0b932a94c1bc2134cba6f68a8069269ed3f980e6ed03c8a4ddb4740",
+    "vdc_lite.py": "a5fd66a53c8c83ad5ec11a6862ba58347bbab47c135223a4d553eee755af1e43",
+    "vdc_resumable.py": "15a31c7e9f439d063520cbec08ccdc9a29acff1cc1d956b45ac70a19a5e72120",
+    "vdc_run.py": "1b4bfcee94f43bed5fe67f77bb8d937ff9322c9da4582e5f98f2c439935470ae",
+    "orchestrator.py": "2049c322711965a993f5101b1eae3aa7d117223fb5daf5dfffb06c0111ad410a",
+    "gateway.py": "07c9065faa039122dd3a7a6fcf374c2b990a05fe3bf2e06421802957c62c105e",
+    "registry.py": "0b1aeaee97a9e7462131b2a305a8cf80be91403b840bd28c176efb624fffd9ab",
+    "team_builder.py": "e5998a5615a6b530c2811c157c9ad61996893c8aa0ae0e0565d2ec898a998f43",
+    "context_manager.py": "410b8ce79b4d63801bfd71a989642c1d21468730b0d168ae47e371cf7b4d9cb2",
+    "epoch_state.py": "99a1810c2e7fbf95863546fe617e95980fd55f3b3e41b001c52f858d8f03ab3c"
+  },
+  "expected_changed": [
+    "frozen_core_hashes.orchestrator.py",
+    "frozen_core_hashes.planner_dispatch.py"
+  ],
+  "unexpected_changed": [],
+  "changed_detail": {
+    "frozen_core_hashes.planner_dispatch.py": {
+      "old": "588f948c81331314eee8ed1e15a777752efc881a76361a35b1c55994cc7d1774",
+      "new": "4926c290d0b932a94c1bc2134cba6f68a8069269ed3f980e6ed03c8a4ddb4740"
+    },
+    "frozen_core_hashes.orchestrator.py": {
+      "old": "588e5e63b15b591fecc03a8b1f2e4b9427c9945381cbf2d2bcd9b6c4fd97285b",
+      "new": "2049c322711965a993f5101b1eae3aa7d117223fb5daf5dfffb06c0111ad410a"
+    }
+  },
+  "term_to_agent_old": {
+    "planner": "gpt-5.5",
+    "worker": "deepseek-chat",
+    "reviewer": "glm-4-flash"
+  },
+  "term_to_agent_new": {
+    "planner": "gpt-5.5",
+    "worker": "deepseek-chat",
+    "reviewer": "glm-4-flash"
+  },
+  "canonical_drift_validation": "PASS",
+  "drift_probe_output_tail": [
+    "    \"exceeded\": false",
+    "  }",
+    "}",
+    "CANARY_EXIT 0",
+    "D:\\CoBid-Desk\\results\\phase3b-r1\\_drift_probe.py:13: SyntaxWarning: invalid escape sequence '\\C'",
+    "  sys.argv = [\"D:\\CoBid-Desk\\run_real_provider_canary_2_2A.py\", \"--run-root\", r\"D:\\CoBid-Desk\\results\\phase3b-r1\\freeze-probe-run\", \"--freeze\", r\"D:\\CoBid-Desk\\results\\phase3b-r1\\phase3b-runner-binding-freeze.json\", \"--steps\", \"1\"]"
+  ],
+  "real_provider_calls": 0,
+  "network_real_calls": 0,
+  "historical_freeze_untouched": true
+}

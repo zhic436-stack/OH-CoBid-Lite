@@ -1,0 +1,20 @@
+{
+  "agent": "deepseek-chat",
+  "calls": 6,
+  "changed_resources": [],
+  "deliverables": [],
+  "detail": "步数用尽（6 步）仍未通过完成契约",
+  "evidence_results": [],
+  "log_dir": "D:\\CoBid-Desk\\results\\phase3b-r1\\smoke-run-root\\run\\20261001-142558-adba50b3\\orchestration\\worker-logs\\T1",
+  "ok": false,
+  "status": "UNRESOLVED",
+  "steps": 6,
+  "task_id": "T1",
+  "tokens_in": 5341,
+  "tokens_out": 199,
+  "unexpected_changes": [],
+  "unresolved_issues": [
+    "步数用尽（6 步）仍未通过完成契约"
+  ],
+  "workspace": "D:\\CoBid-Desk\\results\\phase3b-r1\\smoke-run-root\\workspace"
+}

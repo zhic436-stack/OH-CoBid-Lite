@@ -1,0 +1,81 @@
+{
+  "fixture_checker": "CHECKER_FAIL",
+  "checker_assignment": {
+    "T-A": {
+      "deps": [],
+      "evidence": [
+        "python -c pass"
+      ],
+      "deliverables": [
+        "sandbox/a.txt"
+      ]
+    },
+    "T-B": {
+      "deps": [
+        "T-A"
+      ],
+      "evidence": [
+        "python -c pass"
+      ],
+      "deliverables": [
+        "sandbox/b.txt"
+      ]
+    },
+    "T-C": {
+      "deps": [
+        "T-B"
+      ],
+      "evidence": [
+        "python sandbox/check_ab.py"
+      ],
+      "deliverables": [
+        "sandbox/verify.log"
+      ]
+    }
+  },
+  "claim_sequence": [
+    "T-A",
+    "T-B",
+    "T-C"
+  ],
+  "trace": [
+    {
+      "T-A": "DONE",
+      "T-B": "READY",
+      "T-C": "READY"
+    },
+    {
+      "T-A": "DONE",
+      "T-B": "DONE",
+      "T-C": "READY"
+    },
+    {
+      "T-A": "DONE",
+      "T-B": "DONE",
+      "T-C": "BLOCKED"
+    }
+  ],
+  "final_states": {
+    "T-A": "DONE",
+    "T-B": "DONE",
+    "T-C": "BLOCKED"
+  },
+  "first_blocked": {
+    "task_id": "T-C",
+    "pass_index": 2
+  },
+  "descendants_of_first_blocked": [],
+  "descendants_claimed_at_all": [],
+  "review_gate_invocations": 3,
+  "reviewer_model_calls": 2,
+  "worker_model_calls": 10,
+  "run_status": {
+    "status": "BLOCKED",
+    "reason": "存在 root blocker，且没有合法前进路径（传递闭包）",
+    "root_blockers": [
+      "T-C"
+    ],
+    "causally_blocked": [],
+    "waiting_on": []
+  }
+}

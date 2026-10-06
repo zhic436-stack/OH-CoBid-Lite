@@ -1,0 +1,19 @@
+{
+  "checksum": "effcf67098aece4c6f52d5173ffa9abf568ca61f93780ac450587cf76a8efe02",
+  "event_id": "0003-reviewer_result",
+  "kind": "reviewer_result",
+  "parent": null,
+  "payload": {
+    "objections": [],
+    "round": 1,
+    "usage": {
+      "completion_tokens": 7,
+      "prompt_tokens": 11
+    }
+  },
+  "prev": "0002-reviewer_brief",
+  "schema_version": 2,
+  "seq": 3,
+  "stream_id": "T1",
+  "ts": 1790835957.8761115
+}

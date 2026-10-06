@@ -1,0 +1,27 @@
+{
+  "checks": {
+    "R1_arm_a_not_applicable_not_verified": true,
+    "R1_arm_b_audit_complete": true,
+    "R2_only_pack_renderer_differ": true,
+    "R2_pair": "PASS",
+    "R2_shared_freeze_id": true,
+    "R3_arm_a_three_way": "PASS",
+    "R3_arm_b_three_way": "PASS",
+    "event_chain_ok": true,
+    "journal_terminal_not_running": true,
+    "seed_recorded_not_sent": true
+  },
+  "evidence_level": "production_wired",
+  "model_calls": 0,
+  "negatives": {
+    "NEG_policy_changed_midway": "CANARY_INVALID",
+    "NEG_start_digest_bypassed": "CANARY_INVALID"
+  },
+  "not_shown_here": {
+    "checker_verified": "见 results/canary_readiness.json（--selftest）",
+    "run_verified": "NOT_YET_RUN"
+  },
+  "note": "本脚本证的是『真实 runner 产生了检查所需证据』；『某次正式 run 真正通过』= run_verified，仍未发生。",
+  "title": "canary production wiring self-verification",
+  "verdict": "PASS"
+}

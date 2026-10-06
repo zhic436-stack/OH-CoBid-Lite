@@ -1,0 +1,40 @@
+{
+  "run_id": "L4-ONESHOT-COMPAT-20260929-094732",
+  "formal_run_started": false,
+  "formal_run_count": 0,
+  "preflight_pass": false,
+  "spec_sha256": "4dac1f4279657960141f20722be228b3385486b5f3aeefc1aa94fe40e2bd416c",
+  "validator_sha256": "9dcad48a1943d8f17e6822cdd1d8118bacd53bf3c1c5b05f684f9cc5ab77df72",
+  "expected_output_locations": [
+    "phase1d/formal-run/raw/{sender,receiver}",
+    "phase1d/formal-run/manifest",
+    "phase1d/formal-run/acceptance"
+  ],
+  "source_provenance": {
+    "head": "121f9506fb31b418028dee655e293e118d56c171",
+    "branch": "codex/l4-submission-hardening",
+    "dirty_state_digest": "d4c6af323117e97fb7261b7567f7a23f70ed3b16bc69cef566a8fff2ec22cd4e",
+    "relevant_source_sha256": {
+      "adapters/ohos/run_l4_cross_device.ps1": "6da3fe01f41d4fcf74a8435b54b81f1f97318c7d97969cd17aeeff05d3115292",
+      "adapters/ohos/run_bridge_channel.ps1": "0ce66416128b7edc1caf89286fe18975589cc274433edd173fc675f6ed0e025a",
+      "adapters/ohos/run_qemu_l3.ps1": "ed843501b197c58df2b10475aeb7a4239db50dd7f146bc727ffaf168aac7cbbd",
+      "adapters/ohos/run_qemu_pair.ps1": "76406acabdd074fa3cf5d74cc881f6032d2e3c835b6932321bb26d9278371653",
+      "adapters/ohos/bridge_host.py": "ec772c3101b31ac25bb42fb544832f1279c9e496ef88452923a1da5561c361fe",
+      "tools/l4_gateway_relay.py": "185c2930cbc57bb5a4df0370b38c16e9855fbfd9b2afbb242ab34fbe446f204f"
+    },
+    "launcher_wrapper_sha256": null,
+    "artifacts": [],
+    "runtime_artifact_provenance_bound": false,
+    "source_build_provenance_bound": false,
+    "note": "formal run 未启动 ⇒ 无 runtime artifact 可绑定"
+  },
+  "environment_identity": "phase1d/formal-run/environment-identity.json",
+  "blockers": [
+    "qemu-system-aarch64_ABSENT",
+    "qemu-system-x86_64_ABSENT",
+    "qemu-img_ABSENT",
+    "hdc_ABSENT",
+    "NO_QEMU_IMAGE_FOUND"
+  ],
+  "formal_freeze_digest": "f30ec57b482f98c0d8114e11e0d57fc6379a737952448913032b6db854b05747"
+}

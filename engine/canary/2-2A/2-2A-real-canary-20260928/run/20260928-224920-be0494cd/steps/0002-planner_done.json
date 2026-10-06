@@ -1,0 +1,67 @@
+{
+  "checksum": "1c9bf191fd025d22dabeb32f721b726177d57db671e13d2f95e9ec13a6ffe087",
+  "context_pack": {
+    "id": "legacy-full-history",
+    "version": 1
+  },
+  "created_at": 1790607011.6838973,
+  "extra": {
+    "calls": 1,
+    "replayed": 0
+  },
+  "parent_step_id": null,
+  "run_id": "20260928-224920-be0494cd",
+  "schema_version": 1,
+  "seq": 2,
+  "state_after": {
+    "execution_allowed": null,
+    "ledger": [],
+    "lock": null,
+    "objection_states": {},
+    "objections_total": 0,
+    "phase": "bootstrap",
+    "plan_sha256": "fb32b0ce0031316e16588384af10a0ff40e2fefe61a439e952107e3b4004c472",
+    "scheme_chars": 472,
+    "team": {
+      "critic_families": [
+        "deepseek"
+      ],
+      "critics": [
+        "deepseek-chat"
+      ],
+      "heterogeneity_degraded": false,
+      "level": 1,
+      "planner": "gpt-5.5",
+      "verifiers": [
+        "glm-4-flash"
+      ]
+    },
+    "verification_grade": null
+  },
+  "state_before": {
+    "execution_allowed": null,
+    "ledger": [],
+    "lock": null,
+    "objection_states": {},
+    "objections_total": 0,
+    "phase": "bootstrap",
+    "team": {
+      "critic_families": [
+        "deepseek"
+      ],
+      "critics": [
+        "deepseek-chat"
+      ],
+      "heterogeneity_degraded": false,
+      "level": 1,
+      "planner": "gpt-5.5",
+      "verifiers": [
+        "glm-4-flash"
+      ]
+    },
+    "verification_grade": null
+  },
+  "status": "OK",
+  "step_id": "planner_done",
+  "workflow_fingerprint": "9efcda64349988ecafc5c17d0d182de835d6982543291e5c33cb36a2bd3ccf3f"
+}

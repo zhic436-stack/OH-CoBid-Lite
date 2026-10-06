@@ -1,0 +1,20 @@
+{
+  "checksum": "336514c2178f8d7aa0684b859d572996b2afea2c4784ef4adc3fa761b85894fb",
+  "event_id": "0020-observation",
+  "kind": "observation",
+  "parent": "0018-model_call",
+  "payload": {
+    "action": "run_command",
+    "result": {
+      "command": "test -f input/requirements.md && test -f input/component_catalog.json && find . -maxdepth 1 -type f -printf '%f\\n' | sort",
+      "kind": "DENIED",
+      "ok": false,
+      "reason": "命中黑名单: |"
+    }
+  },
+  "prev": "0019-denied",
+  "schema_version": 2,
+  "seq": 20,
+  "stream_id": "T1",
+  "ts": 1790836100.541576
+}

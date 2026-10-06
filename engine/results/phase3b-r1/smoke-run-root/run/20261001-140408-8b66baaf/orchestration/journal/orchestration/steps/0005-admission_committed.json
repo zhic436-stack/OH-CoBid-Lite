@@ -1,0 +1,20 @@
+{
+  "checksum": "06d1dd0b08f56ae7d08823f1014ef3f70b2aa98ac5efd7484feaee9179dc4c92",
+  "context_pack": {
+    "id": "legacy-full-history",
+    "version": 1
+  },
+  "created_at": 1790834648.5399568,
+  "extra": {},
+  "parent_step_id": null,
+  "run_id": "orchestration",
+  "schema_version": 1,
+  "seq": 5,
+  "state_after": {
+    "admitted": 1
+  },
+  "state_before": {},
+  "status": "OK",
+  "step_id": "admission_committed",
+  "workflow_fingerprint": null
+}

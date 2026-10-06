@@ -1,0 +1,115 @@
+{
+  "generated_at": "2026-09-29 22:16:53",
+  "overall": "PASS",
+  "fail_closed_codes": [
+    "FILE_NOT_FOUND",
+    "JSON_PARSE_ERROR",
+    "WRONG_SCHEMA",
+    "EMPTY_REQUIRED_DATASET",
+    "CLAIM_COUNT_MISMATCH",
+    "DUPLICATE_CLAIM_ID",
+    "REQUIRED_FIELD_MISSING"
+  ],
+  "inputs": [
+    {
+      "source_path": "D:/CoBid-Desk/competition-evidence-audit/phase1c/bundle-v1/claim-map.json",
+      "expected_role": "primary_canonical_claim_source",
+      "required": true,
+      "expected_min_records": 24,
+      "actual_records": 24,
+      "sha256": "fd2cc8dd6f64674b91b688619ff4351057eebd648d2a3b1127a3175be8259ab2",
+      "schema_validation": "PASS",
+      "status": "PASS"
+    },
+    {
+      "source_path": "D:/CoBid-Desk/competition-evidence-audit/phase1b/canonical-claims-final.json",
+      "expected_role": "secondary_crosscheck_source",
+      "required": true,
+      "expected_min_records": 24,
+      "actual_records": 24,
+      "sha256": "c5965f42526196ea6f17425b63bfcac4196bfd6d89b203b8e726fba6568c35bc",
+      "schema_validation": "PASS",
+      "status": "PASS"
+    },
+    {
+      "source_path": "D:/CoBid-Desk/competition-evidence-audit/phase1c/bundle-v1/bundle-integrity.json",
+      "expected_role": "canonical_bundle_identity",
+      "required": true,
+      "expected_min_records": 1,
+      "actual_records": 1,
+      "sha256": "3c157f5d036d5d6a23bb53cff76be78a2092cbd7caadce9032d2f8784b6c98e9",
+      "schema_validation": "PASS",
+      "status": "PASS"
+    },
+    {
+      "source_path": "D:/CoBid-Desk/competition-evidence-audit/phase1d/formal-run-result.json",
+      "expected_role": "formal_l4_status",
+      "required": true,
+      "expected_min_records": 1,
+      "actual_records": 1,
+      "sha256": "ad78a9a18209ec25c751028486f7311b7c36fba13b2975013ed0f1a3fed26bda",
+      "schema_validation": "PASS",
+      "status": "PASS"
+    },
+    {
+      "source_path": "D:/CoBid-Desk/competition-evidence-audit/phase1f/phase1e-correction.json",
+      "expected_role": "phase1e_correction",
+      "required": true,
+      "expected_min_records": 1,
+      "actual_records": 1,
+      "sha256": "6d691560f68935059bd4014d74d0fb7b5f71d7439644981c6ca95e71d945d351",
+      "schema_validation": "PASS",
+      "status": "PASS"
+    },
+    {
+      "source_path": "D:/CoBid-Desk/competition-evidence-audit/phase1f/boot-feasibility.json",
+      "expected_role": "boot_feasibility",
+      "required": true,
+      "expected_min_records": 1,
+      "actual_records": 1,
+      "sha256": "e9808e78768cb6d18fef9efee4383051d2bc9dac310ea52f80039e66527ad502",
+      "schema_validation": "PASS",
+      "status": "PASS"
+    },
+    {
+      "source_path": "D:/CoBid-Desk/competition-evidence-audit/phase1e/existing-runtime-assets.json",
+      "expected_role": "qemu_asset_evidence",
+      "required": false,
+      "expected_min_records": 1,
+      "actual_records": 1,
+      "sha256": "ae8fe0ac33336012fd7351dc0fa6c8912758b5f7be760558b6b5f1c9f5684484",
+      "schema_validation": "PASS",
+      "status": "PASS"
+    },
+    {
+      "source_path": "D:/CoBid-Desk/competition-evidence-audit/phase1f/sysroot-rootfs-assessment.json",
+      "expected_role": "sysroot_evidence",
+      "required": true,
+      "expected_min_records": 1,
+      "actual_records": 1,
+      "sha256": "335e5ef8ed09a4bf0cb86b646cba4d2aa679c848114e4b35bb4e9c4839c3449e",
+      "schema_validation": "PASS",
+      "status": "PASS"
+    },
+    {
+      "source_path": "D:/CoBid-Desk/competition-evidence-audit/phase1f/architecture-compatibility.json",
+      "expected_role": "arch_evidence",
+      "required": true,
+      "expected_min_records": 1,
+      "actual_records": 1,
+      "sha256": "a7da3d194b2a611572a47b6b8eab1a28f3789c6fbae3984de2830d20e25f74aa",
+      "schema_validation": "PASS",
+      "status": "PASS"
+    },
+    {
+      "source_path": "D:/CoBid-Desk/competition-evidence-audit/phase1f/dynamic-dependency-assessment.json",
+      "expected_role": "deps_evidence",
+      "required": true,
+      "expected_min_records": 1,
+      "actual_records": 1,
+      "sha256": "233aba42b5e0ad0cfe38a1c6dd3a7724f85036f826e3748d8bc034522d50b5b8",
+      "schema_validation": "PASS",
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "checksum": "c07f98a2b87f8a8c0d51d49c7fa06e753e2b74a41228ace438440fef47b2c6dc",
+  "event_id": "0005-model_call",
+  "kind": "model_call",
+  "parent": null,
+  "payload": {
+    "canonical_digest": "37483ea0b8bb75385f750cb73ec7dc048a12171ff47515ab0b8fd5f61a986bdf",
+    "chars": 60,
+    "dropped_pairs": 0,
+    "estimated_prompt_tokens": 963,
+    "immutable_prefix_hash": "c99abb7a68fcebd92dc31084169cace563d571c4d180170bddfc4864195bdeaa",
+    "kept_pairs": 1,
+    "pack": "legacy-full-history@1",
+    "prompt_prefix_hashes": [
+      "c99abb7a68fcebd92dc31084169cace563d571c4d180170bddfc4864195bdeaa",
+      "002cedb3b4f0ab02b4cdcff8f14ff2ce4f1a8fe8e2eebb53021ce8a71f418650",
+      "7245f21a04eb0e1f8a8a1dfec1b538cf0b1c9c473216e1ec89f777e6def5e8cd",
+      "d2afe4cad96900a5628d6363965323c5660c8706909a45b0a3779c40b75d2967"
+    ],
+    "step": 2,
+    "usage": {
+      "completion_tokens": 19,
+      "prompt_tokens": 901
+    }
+  },
+  "prev": "0004-observation",
+  "schema_version": 1,
+  "seq": 5,
+  "stream_id": "T1",
+  "ts": 1790266062.83624
+}

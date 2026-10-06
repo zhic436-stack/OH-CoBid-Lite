@@ -1,0 +1,37 @@
+{
+  "generated_at": "2026-09-29 22:16:53",
+  "primary": "D:/CoBid-Desk/competition-evidence-audit/phase1c/bundle-v1/claim-map.json",
+  "secondary": "D:/CoBid-Desk/competition-evidence-audit/phase1b/canonical-claims-final.json",
+  "count_1c": 24,
+  "count_1b": 24,
+  "ids_1c_match_expected_24": true,
+  "duplicate_claim_ids": [],
+  "diffs": {
+    "missing_in_1c": [],
+    "extra_in_1c": [],
+    "status_mismatch": {},
+    "text_mismatch": []
+  },
+  "semantic_conflict": false,
+  "text_mismatch_note": "text 差异只记录；若 status/集合一致则视为 schema 级差异",
+  "canonical_claim_source": "PHASE1C_BUNDLE_V1_CLAIM_MAP",
+  "phase1b_crosscheck": "PASS",
+  "hard_gates": {
+    "inherited_count_24": true,
+    "inherited_statuses_3_8_13": true,
+    "inherited_contradicted_0": true,
+    "cd_001_002_003_present": true,
+    "cd_003_caveats_present_in_source": true,
+    "cd_003_caveats_preserved": true,
+    "native_oh_l4_risk_claims_present": true,
+    "inherited_24_in_registry": true,
+    "three_proven_in_registry": true
+  },
+  "inherited_status_counts": {
+    "PARTIAL": 8,
+    "UNVERIFIED": 13,
+    "PROVEN": 3
+  },
+  "all_hard_gates_pass": true,
+  "gate_note": "cd_003_caveats_preserved 在 registry 组装后判定（源数据把 caveats 记在 claim-map 的 three_proven_note 层）"
+}

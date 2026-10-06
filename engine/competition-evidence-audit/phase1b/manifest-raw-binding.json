@@ -1,0 +1,280 @@
+{
+  "generated_at": "2026-09-29 02:08:43",
+  "manifest_count": 42,
+  "class_counts": {
+    "SUMMARY_ONLY": 10,
+    "UNRELATED": 32
+  },
+  "manifests": [
+    {
+      "manifest": ".codex-build/submission-manifest.json",
+      "class": "SUMMARY_ONLY",
+      "ref_count": 0,
+      "refs": [],
+      "missing_refs": [],
+      "hash_mismatch": [],
+      "ids": {},
+      "hash_field_count": 0,
+      "references_member_of_candidate_group": false
+    },
+    {
+      "manifest": ".codex-build/clone-audit/adapters/ohos/qemu_image_manifest.example.json",
+      "class": "SUMMARY_ONLY",
+      "ref_count": 0,
+      "refs": [],
+      "missing_refs": [],
+      "hash_mismatch": [],
+      "ids": {},
+      "hash_field_count": 0,
+      "references_member_of_candidate_group": false
+    },
+    {
+      "manifest": ".codex-build/clone-final/adapters/ohos/qemu_image_manifest.example.json",
+      "class": "SUMMARY_ONLY",
+      "ref_count": 0,
+      "refs": [],
+      "missing_refs": [],
+      "hash_mismatch": [],
+      "ids": {},
+      "hash_field_count": 0,
+      "references_member_of_candidate_group": false
+    },
+    {
+      "manifest": ".codex-build/clone-fixed/adapters/ohos/qemu_image_manifest.example.json",
+      "class": "SUMMARY_ONLY",
+      "ref_count": 0,
+      "refs": [],
+      "missing_refs": [],
+      "hash_mismatch": [],
+      "ids": {},
+      "hash_field_count": 0,
+      "references_member_of_candidate_group": false
+    },
+    {
+      "manifest": ".codex-build/presentation/node_modules/playwright-core/lib/vite/traceViewer/manifest.webmanifest",
+      "class": "SUMMARY_ONLY",
+      "ref_count": 0,
+      "refs": [],
+      "missing_refs": [],
+      "hash_mismatch": [],
+      "ids": {},
+      "hash_field_count": 0,
+      "references_member_of_candidate_group": false
+    },
+    {
+      "manifest": ".codex-build/presentation/node_modules/pnpm/artifacts/exe/dist/node_modules/node-gyp/.release-please-manifest.json",
+      "class": "SUMMARY_ONLY",
+      "ref_count": 0,
+      "refs": [],
+      "missing_refs": [],
+      "hash_mismatch": [],
+      "ids": {},
+      "hash_field_count": 0,
+      "references_member_of_candidate_group": false
+    },
+    {
+      "manifest": ".codex-build/presentation/node_modules/pnpm/artifacts/exe/dist/node_modules/node-gyp/gyp/.release-please-manifest.json",
+      "class": "SUMMARY_ONLY",
+      "ref_count": 0,
+      "refs": [],
+      "missing_refs": [],
+      "hash_mismatch": [],
+      "ids": {},
+      "hash_field_count": 0,
+      "references_member_of_candidate_group": false
+    },
+    {
+      "manifest": ".codex-build/presentation/node_modules/pnpm/dist/node_modules/node-gyp/.release-please-manifest.json",
+      "class": "SUMMARY_ONLY",
+      "ref_count": 0,
+      "refs": [],
+      "missing_refs": [],
+      "hash_mismatch": [],
+      "ids": {},
+      "hash_field_count": 0,
+      "references_member_of_candidate_group": false
+    },
+    {
+      "manifest": ".codex-build/presentation/node_modules/pnpm/dist/node_modules/node-gyp/gyp/.release-please-manifest.json",
+      "class": "SUMMARY_ONLY",
+      "ref_count": 0,
+      "refs": [],
+      "missing_refs": [],
+      "hash_mismatch": [],
+      "ids": {},
+      "hash_field_count": 0,
+      "references_member_of_candidate_group": false
+    },
+    {
+      "manifest": ".codex-build/reference/yocto-meta-openeuler-sp4/.oebuild/manifest.yaml",
+      "class": "UNRELATED",
+      "reason": "非 JSON 对象"
+    },
+    {
+      "manifest": ".codex-build/reference/yocto-meta-openeuler-sp4/docs/source/infrastructure/manifest/index.rst",
+      "class": "UNRELATED",
+      "reason": "非 JSON 对象"
+    },
+    {
+      "manifest": ".codex-build/video/chrome-profile/Default/Extension Rules/MANIFEST-000001",
+      "class": "UNRELATED",
+      "reason": "非 JSON 对象"
+    },
+    {
+      "manifest": ".codex-build/video/chrome-profile/Default/Extension Scripts/MANIFEST-000001",
+      "class": "UNRELATED",
+      "reason": "非 JSON 对象"
+    },
+    {
+      "manifest": ".codex-build/video/chrome-profile/Default/Extension State/MANIFEST-000001",
+      "class": "UNRELATED",
+      "reason": "非 JSON 对象"
+    },
+    {
+      "manifest": ".codex-build/video/chrome-profile/Default/GCM Store/MANIFEST-000001",
+      "class": "UNRELATED",
+      "reason": "非 JSON 对象"
+    },
+    {
+      "manifest": ".codex-build/video/chrome-profile/Default/GCM Store/Encryption/MANIFEST-000001",
+      "class": "UNRELATED",
+      "reason": "非 JSON 对象"
+    },
+    {
+      "manifest": ".codex-build/video/chrome-profile/Default/Service Worker/Database/MANIFEST-000001",
+      "class": "UNRELATED",
+      "reason": "非 JSON 对象"
+    },
+    {
+      "manifest": ".codex-build/video/chrome-profile/Default/shared_proto_db/MANIFEST-000001",
+      "class": "UNRELATED",
+      "reason": "非 JSON 对象"
+    },
+    {
+      "manifest": ".codex-build/video/chrome-profile/Default/shared_proto_db/metadata/MANIFEST-000001",
+      "class": "UNRELATED",
+      "reason": "非 JSON 对象"
+    },
+    {
+      "manifest": ".codex-build/video/chrome-profile/Default/Site Characteristics Database/MANIFEST-000001",
+      "class": "UNRELATED",
+      "reason": "非 JSON 对象"
+    },
+    {
+      "manifest": ".codex-build/video/chrome-profile/Default/Sync Data/LevelDB/MANIFEST-000001",
+      "class": "UNRELATED",
+      "reason": "非 JSON 对象"
+    },
+    {
+      "manifest": ".codex-build/video/cp/Default/Extension Rules/MANIFEST-000001",
+      "class": "UNRELATED",
+      "reason": "非 JSON 对象"
+    },
+    {
+      "manifest": ".codex-build/video/cp/Default/Extension Scripts/MANIFEST-000001",
+      "class": "UNRELATED",
+      "reason": "非 JSON 对象"
+    },
+    {
+      "manifest": ".codex-build/video/cp/Default/Extension State/MANIFEST-000001",
+      "class": "UNRELATED",
+      "reason": "非 JSON 对象"
+    },
+    {
+      "manifest": ".codex-build/video/cp/Default/GCM Store/MANIFEST-000001",
+      "class": "UNRELATED",
+      "reason": "非 JSON 对象"
+    },
+    {
+      "manifest": ".codex-build/video/cp/Default/GCM Store/Encryption/MANIFEST-000001",
+      "class": "UNRELATED",
+      "reason": "非 JSON 对象"
+    },
+    {
+      "manifest": ".codex-build/video/cp/Default/Service Worker/Database/MANIFEST-000001",
+      "class": "UNRELATED",
+      "reason": "非 JSON 对象"
+    },
+    {
+      "manifest": ".codex-build/video/cp/Default/shared_proto_db/MANIFEST-000001",
+      "class": "UNRELATED",
+      "reason": "非 JSON 对象"
+    },
+    {
+      "manifest": ".codex-build/video/cp/Default/shared_proto_db/metadata/MANIFEST-000001",
+      "class": "UNRELATED",
+      "reason": "非 JSON 对象"
+    },
+    {
+      "manifest": ".codex-build/video/cp/Default/Site Characteristics Database/MANIFEST-000001",
+      "class": "UNRELATED",
+      "reason": "非 JSON 对象"
+    },
+    {
+      "manifest": ".codex-build/video/cp/Default/Sync Data/LevelDB/MANIFEST-000001",
+      "class": "UNRELATED",
+      "reason": "非 JSON 对象"
+    },
+    {
+      "manifest": ".codex-build/video/cp1/Default/Extension Rules/MANIFEST-000001",
+      "class": "UNRELATED",
+      "reason": "非 JSON 对象"
+    },
+    {
+      "manifest": ".codex-build/video/cp1/Default/Extension Scripts/MANIFEST-000001",
+      "class": "UNRELATED",
+      "reason": "非 JSON 对象"
+    },
+    {
+      "manifest": ".codex-build/video/cp1/Default/Extension State/MANIFEST-000001",
+      "class": "UNRELATED",
+      "reason": "非 JSON 对象"
+    },
+    {
+      "manifest": ".codex-build/video/cp1/Default/GCM Store/MANIFEST-000001",
+      "class": "UNRELATED",
+      "reason": "非 JSON 对象"
+    },
+    {
+      "manifest": ".codex-build/video/cp1/Default/Service Worker/Database/MANIFEST-000001",
+      "class": "UNRELATED",
+      "reason": "非 JSON 对象"
+    },
+    {
+      "manifest": ".codex-build/video/cp1/Default/shared_proto_db/MANIFEST-000001",
+      "class": "UNRELATED",
+      "reason": "非 JSON 对象"
+    },
+    {
+      "manifest": ".codex-build/video/cp1/Default/shared_proto_db/metadata/MANIFEST-000001",
+      "class": "UNRELATED",
+      "reason": "非 JSON 对象"
+    },
+    {
+      "manifest": ".codex-build/video/cp1/Default/Site Characteristics Database/MANIFEST-000001",
+      "class": "UNRELATED",
+      "reason": "非 JSON 对象"
+    },
+    {
+      "manifest": ".codex-build/video/cp1/Default/Sync Data/LevelDB/MANIFEST-000001",
+      "class": "UNRELATED",
+      "reason": "非 JSON 对象"
+    },
+    {
+      "manifest": "adapters/ohos/qemu_image_manifest.example.json",
+      "class": "SUMMARY_ONLY",
+      "ref_count": 0,
+      "refs": [],
+      "missing_refs": [],
+      "hash_mismatch": [],
+      "ids": {},
+      "hash_field_count": 0,
+      "references_member_of_candidate_group": false
+    },
+    {
+      "manifest": "tools/__pycache__/build_submission_manifest.cpython-313.pyc",
+      "class": "UNRELATED",
+      "reason": "非 JSON 对象"
+    }
+  ]
+}

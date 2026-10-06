@@ -1,0 +1,21 @@
+{
+  "checksum": "ca93933311138517f74c0105a2ca8de2c095c3dfe98fbcac01bf1f98febd8a8f",
+  "context_pack": {
+    "id": "legacy-full-history",
+    "version": 1
+  },
+  "created_at": 1790835957.8672678,
+  "extra": {},
+  "parent_step_id": null,
+  "run_id": "review-T1",
+  "schema_version": 1,
+  "seq": 1,
+  "state_after": {
+    "blocking": [],
+    "ok": true
+  },
+  "state_before": {},
+  "status": "OK",
+  "step_id": "pre_accept",
+  "workflow_fingerprint": null
+}

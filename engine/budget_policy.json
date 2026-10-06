@@ -1,0 +1,9 @@
+{
+  "_note": "0-1B 第一阶段：SHADOW（只计算不拦截）。limits 故意留空 —— 候选阈值必须由后续自然产生的真实 accounting 数据算出后由人写入，禁止拍脑袋填写。",
+  "mode": "shadow",
+  "limits": {
+    "reply": { "soft": null, "hard": null, "per_scope": {} },
+    "task":  { "soft": null, "hard": null, "per_scope": {} },
+    "run":   { "soft": null, "hard": null, "per_scope": {} }
+  }
+}

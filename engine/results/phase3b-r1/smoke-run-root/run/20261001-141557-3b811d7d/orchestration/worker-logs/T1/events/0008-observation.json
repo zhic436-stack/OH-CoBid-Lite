@@ -1,0 +1,22 @@
+{
+  "checksum": "6784996da43200496f82ec0c183b4a66f2922914b0ddeb86209f8b3ccb007e1c",
+  "event_id": "0008-observation",
+  "kind": "observation",
+  "parent": "0006-model_call",
+  "payload": {
+    "action": "run_command",
+    "result": {
+      "command": "python -c pass",
+      "exit_code": 0,
+      "kind": "run_command",
+      "ok": true,
+      "stderr": "",
+      "stdout": ""
+    }
+  },
+  "prev": "0007-run_command",
+  "schema_version": 2,
+  "seq": 8,
+  "stream_id": "T1",
+  "ts": 1790835357.6270633
+}

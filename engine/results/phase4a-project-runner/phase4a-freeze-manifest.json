@@ -1,0 +1,17 @@
+{
+  "contract": "phase4a-project-runner-freeze@1",
+  "frozen_at": "2026-10-01 18:25:07",
+  "integration_004": "SUCCESS",
+  "targeted_collector_tests": "10 passed in 0.06s",
+  "targeted_phase4a_tests": "9 passed",
+  "full_regression": "523 passed in 56.77s",
+  "project_runner_sha256": "518e836bb743c0c043c9fc81ef83167770b7abca9d9307cf8c660f074b4989cd",
+  "project_builder_sha256": "ee47f72f623f29e4424344a2b3fa58f99f20245d069b99ba82a4c2ae9b71344b",
+  "phase4a_test_sha256": "e8483efa3460f76b0b6cf9b5066edab66ab42f81e1e41d7360043a3182bd6869",
+  "phase3b_test_sha256": "813054f5ba9e930123c32fdb6770ae41aa6834c27ffbcf82f7f34de8dcfe3587",
+  "phase4a_summary_sha256": "7f91fb76a320dd78744f9f35579866c84b7dff99c3bf7787236733b6cbf38b2e",
+  "invalidated_prior_freeze": "results/phase4a-project-runner/phase4a-freeze-INVALIDATED.json",
+  "deterministic_fixture_identity_source": "STRUCTURED_WORKBOARD_RUNNING_TASK",
+  "production_head": "NOT_A_GIT_REPO",
+  "phase4a_freeze_digest": "2b864aecb957bdfe3053846d2129ebd07845941e70d079f4288ebe207c4e8deb"
+}

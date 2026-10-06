@@ -1,0 +1,36 @@
+{
+  "checksum": "2f0a794475291856e47aec436849ef1a80b79d210e408936a906d0641ad52099",
+  "event_id": "0017-pair_pushed",
+  "kind": "pair_pushed",
+  "parent": null,
+  "payload": {
+    "assistant_raw": "{\"action\": \"submit\", \"deliverables\": [\"sandbox/a.txt\"], \"changed\": [\"sandbox/a.txt\"], \"content\": \"DONE\"}",
+    "command": null,
+    "content_sha256": null,
+    "exit_code": null,
+    "index": 3,
+    "kind": "submit_rejected",
+    "ok": false,
+    "path": null,
+    "request": {
+      "action": "submit",
+      "changed": [
+        "sandbox/a.txt"
+      ],
+      "content": "DONE",
+      "deliverables": [
+        "sandbox/a.txt"
+      ]
+    },
+    "request_role": "semantic_evidence_only",
+    "serialization": "serialize_assistant",
+    "serialized_matches": true,
+    "sha256": null,
+    "user_raw": "你的提交被程序打回，原因：[\"changed_resources 与实际交付改动不一致：实际=[\\\"sandbox/a.txt\\\"] 你声明=[]\"]。请修正后重新提交。事实（实际改动 / 程序实跑的验收结果）以程序为准。"
+  },
+  "prev": "0016-submit_rejected",
+  "schema_version": 2,
+  "seq": 17,
+  "stream_id": "T1",
+  "ts": 1790834648.8784597
+}

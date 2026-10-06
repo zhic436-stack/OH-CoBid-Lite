@@ -1,0 +1,6 @@
+docs: 通信底座冻结 v1.0（Communication Baseline v1.0）
+
+按外部会诊结论冻结已验证的通信链路，写入冻结清单、跑前预登记判据与实测数字链、四层根因分类
+（运行时对象生命周期 / 异步数据所有权 / 跨层长度语义 / 工程验证可信度）、两次观测层假象的方法论
+记录、遗留项处置与引用规则。验证提交 cb285c3，tag bridge-channel-v1.0-verified。
+口径边界写死：openEuler Embedded 兼容栈 QEMU 环境，不是 OpenHarmony 真机。

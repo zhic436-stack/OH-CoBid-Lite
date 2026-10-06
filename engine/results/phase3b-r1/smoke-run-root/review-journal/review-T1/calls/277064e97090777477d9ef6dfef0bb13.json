@@ -1,0 +1,24 @@
+{
+  "agent_id": "glm-4-flash",
+  "checksum": "973e32c9817d548bce2efdb2ac89e8e7d9ca090b7a1b44950648e4c320ddaa6c",
+  "content": "{\"verdict\": \"DONE\", \"reason\": \"deterministic smoke stub\"}",
+  "context_pack": {
+    "id": "legacy-full-history",
+    "version": 1
+  },
+  "created_at": 1790835957.8744438,
+  "family": "zhipu-glm",
+  "key": "277064e97090777477d9ef6dfef0bb13",
+  "memo_scheme": 1,
+  "model": "glm-4-flash",
+  "renderer_id": null,
+  "request_id": null,
+  "run_id": "review-T1",
+  "schema_version": 1,
+  "semantics_fingerprint": null,
+  "step_id": "review_r1",
+  "usage": {
+    "completion_tokens": 7,
+    "prompt_tokens": 11
+  }
+}

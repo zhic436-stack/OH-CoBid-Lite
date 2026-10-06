@@ -1,0 +1,30 @@
+{
+  "checksum": "db71e893822c783c8b64605695cd528781e6dca83587e23f835ef5d4b0eb20ce",
+  "event_id": "0012-pair_pushed",
+  "kind": "pair_pushed",
+  "parent": null,
+  "payload": {
+    "assistant_raw": "{\"action\": \"run_command\", \"command\": \"ls -la\"}",
+    "command": "ls -la",
+    "content_sha256": null,
+    "exit_code": null,
+    "index": 2,
+    "kind": "run_command",
+    "ok": false,
+    "path": null,
+    "request": {
+      "action": "run_command",
+      "command": "ls -la"
+    },
+    "request_role": "semantic_evidence_only",
+    "serialization": "serialize_assistant",
+    "serialized_matches": true,
+    "sha256": null,
+    "user_raw": "观察结果：{\"ok\": false, \"kind\": \"DENIED\", \"command\": \"ls -la\", \"reason\": \"命令不在允许前缀内\"}"
+  },
+  "prev": "0011-observation",
+  "schema_version": 2,
+  "seq": 12,
+  "stream_id": "T1",
+  "ts": 1790612844.3117735
+}

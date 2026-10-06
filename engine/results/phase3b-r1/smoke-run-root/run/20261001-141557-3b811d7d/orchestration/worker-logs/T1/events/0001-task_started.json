@@ -1,0 +1,23 @@
+{
+  "checksum": "b938671dc8c9f12217151db7938cb87ad377d9cb0766bdc642bdff4e332f17fb",
+  "event_id": "0001-task_started",
+  "kind": "task_started",
+  "parent": null,
+  "payload": {
+    "declared": [
+      "sandbox/a.txt"
+    ],
+    "evidence": [
+      "python -c pass"
+    ],
+    "objective": "写 sandbox/a.txt",
+    "owner": "deepseek-chat",
+    "task_id": "T1",
+    "workspace": "D:\\CoBid-Desk\\results\\phase3b-r1\\smoke-run-root\\workspace"
+  },
+  "prev": null,
+  "schema_version": 2,
+  "seq": 1,
+  "stream_id": "T1",
+  "ts": 1790835357.5508466
+}

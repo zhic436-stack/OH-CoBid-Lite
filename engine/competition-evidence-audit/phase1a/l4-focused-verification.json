@@ -1,0 +1,712 @@
+{
+  "generated_at": "2026-09-29 01:36:11",
+  "states": {
+    "CHAIN_CLOSED": 0,
+    "CHAIN_PARTIAL": 14,
+    "CHAIN_AMBIGUOUS": 13,
+    "CHAIN_BROKEN": 0,
+    "NOT_A_CHAIN": 0
+  },
+  "chain_count": 27,
+  "chains": [
+    {
+      "anchor": "payload_digest=08884a2664ec3d09f4d615b9b7aa4c041aef74790ee4ef39613b54cdfec084dd",
+      "member_logs": [
+        ".codex-build/l4-mock-20260921-203627.log",
+        ".codex-build/l4-mock-20260921-222734.log",
+        ".codex-build/l4-mock-20260921-223749.log"
+      ],
+      "sources": [],
+      "destinations": [
+        "terminate"
+      ],
+      "nodes": [
+        "1:"
+      ],
+      "transports": [
+        "dsoftbus"
+      ],
+      "payload_digests": [
+        "08884a2664ec3d09f4d615b9b7aa4c041aef74790ee4ef39613b54cdfec084dd"
+      ],
+      "state": "CHAIN_AMBIGUOUS",
+      "does_not_imply": [
+        "L4 SIX-CRITERIA PASS",
+        "NATIVE_OPENHARMONY_PROVEN",
+        "whole-system acceptance PASS"
+      ]
+    },
+    {
+      "anchor": "message_id=cross-19627-1789545834",
+      "member_logs": [
+        ".codex-build/run-authfix.log",
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-160154-bridge/bridge-log-12346.log",
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-160154-bridge/host-bridge.log",
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-160158/node1.serial.log",
+        ".codex-build/clone-final/adapters/ohos/evidence/qemu-runs/20260916-160154-bridge/bridge-log-12346.log",
+        ".codex-build/clone-final/adapters/ohos/evidence/qemu-runs/20260916-160154-bridge/host-bridge.log"
+      ],
+      "sources": [
+        "CPUs:"
+      ],
+      "destinations": [
+        "clocksource",
+        "terminate"
+      ],
+      "nodes": [
+        "0:",
+        "12346"
+      ],
+      "transports": [
+        "manager",
+        "open"
+      ],
+      "payload_digests": [],
+      "state": "CHAIN_PARTIAL",
+      "does_not_imply": [
+        "L4 SIX-CRITERIA PASS",
+        "NATIVE_OPENHARMONY_PROVEN",
+        "whole-system acceptance PASS"
+      ]
+    },
+    {
+      "anchor": "message_id=cross-19628-1789545834",
+      "member_logs": [
+        ".codex-build/run-authfix.log",
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-160154-bridge/bridge-log-12347.log",
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-160154-bridge/host-bridge.log",
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-160158/node2.serial.log",
+        ".codex-build/clone-final/adapters/ohos/evidence/qemu-runs/20260916-160154-bridge/bridge-log-12347.log",
+        ".codex-build/clone-final/adapters/ohos/evidence/qemu-runs/20260916-160154-bridge/host-bridge.log"
+      ],
+      "sources": [
+        "CPUs:"
+      ],
+      "destinations": [
+        "clocksource",
+        "terminate"
+      ],
+      "nodes": [
+        "0:",
+        "12346"
+      ],
+      "transports": [
+        "manager",
+        "open"
+      ],
+      "payload_digests": [],
+      "state": "CHAIN_PARTIAL",
+      "does_not_imply": [
+        "L4 SIX-CRITERIA PASS",
+        "NATIVE_OPENHARMONY_PROVEN",
+        "whole-system acceptance PASS"
+      ]
+    },
+    {
+      "anchor": "message_id=cross-19627-1789546003",
+      "member_logs": [
+        ".codex-build/run-final.log",
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-160443-bridge/bridge-log-12346.log",
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-160443-bridge/host-bridge.log",
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-160447/node1.serial.log",
+        ".codex-build/clone-final/adapters/ohos/evidence/qemu-runs/20260916-160443-bridge/bridge-log-12346.log",
+        ".codex-build/clone-final/adapters/ohos/evidence/qemu-runs/20260916-160443-bridge/host-bridge.log"
+      ],
+      "sources": [
+        "CPUs:"
+      ],
+      "destinations": [
+        "clocksource",
+        "terminate"
+      ],
+      "nodes": [
+        "0:",
+        "12346"
+      ],
+      "transports": [
+        "manager",
+        "open"
+      ],
+      "payload_digests": [],
+      "state": "CHAIN_PARTIAL",
+      "does_not_imply": [
+        "L4 SIX-CRITERIA PASS",
+        "NATIVE_OPENHARMONY_PROVEN",
+        "whole-system acceptance PASS"
+      ]
+    },
+    {
+      "anchor": "message_id=cross-19628-1789546003",
+      "member_logs": [
+        ".codex-build/run-final.log",
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-160443-bridge/bridge-log-12347.log",
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-160443-bridge/host-bridge.log",
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-160447/node2.serial.log",
+        ".codex-build/clone-final/adapters/ohos/evidence/qemu-runs/20260916-160443-bridge/bridge-log-12347.log",
+        ".codex-build/clone-final/adapters/ohos/evidence/qemu-runs/20260916-160443-bridge/host-bridge.log"
+      ],
+      "sources": [
+        "CPUs:"
+      ],
+      "destinations": [
+        "clocksource",
+        "terminate"
+      ],
+      "nodes": [
+        "0:",
+        "12346"
+      ],
+      "transports": [
+        "manager",
+        "open"
+      ],
+      "payload_digests": [],
+      "state": "CHAIN_PARTIAL",
+      "does_not_imply": [
+        "L4 SIX-CRITERIA PASS",
+        "NATIVE_OPENHARMONY_PROVEN",
+        "whole-system acceptance PASS"
+      ]
+    },
+    {
+      "anchor": "message_id=cross-19627-1789546151",
+      "member_logs": [
+        ".codex-build/run-final2.log",
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-160711-bridge/bridge-log-12346.log",
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-160711-bridge/host-bridge.log",
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-160715/node1.serial.log",
+        ".codex-build/clone-final/adapters/ohos/evidence/qemu-runs/20260916-160711-bridge/bridge-log-12346.log",
+        ".codex-build/clone-final/adapters/ohos/evidence/qemu-runs/20260916-160711-bridge/host-bridge.log"
+      ],
+      "sources": [
+        "CPUs:"
+      ],
+      "destinations": [
+        "clocksource",
+        "terminate"
+      ],
+      "nodes": [
+        "0:",
+        "12346"
+      ],
+      "transports": [
+        "manager",
+        "open"
+      ],
+      "payload_digests": [],
+      "state": "CHAIN_PARTIAL",
+      "does_not_imply": [
+        "L4 SIX-CRITERIA PASS",
+        "NATIVE_OPENHARMONY_PROVEN",
+        "whole-system acceptance PASS"
+      ]
+    },
+    {
+      "anchor": "message_id=cross-19628-1789546151",
+      "member_logs": [
+        ".codex-build/run-final2.log",
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-160711-bridge/bridge-log-12347.log",
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-160711-bridge/host-bridge.log",
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-160715/node2.serial.log",
+        ".codex-build/clone-final/adapters/ohos/evidence/qemu-runs/20260916-160711-bridge/bridge-log-12347.log",
+        ".codex-build/clone-final/adapters/ohos/evidence/qemu-runs/20260916-160711-bridge/host-bridge.log"
+      ],
+      "sources": [
+        "CPUs:"
+      ],
+      "destinations": [
+        "clocksource",
+        "terminate"
+      ],
+      "nodes": [
+        "0:",
+        "12346"
+      ],
+      "transports": [
+        "manager",
+        "open"
+      ],
+      "payload_digests": [],
+      "state": "CHAIN_PARTIAL",
+      "does_not_imply": [
+        "L4 SIX-CRITERIA PASS",
+        "NATIVE_OPENHARMONY_PROVEN",
+        "whole-system acceptance PASS"
+      ]
+    },
+    {
+      "anchor": "message_id=cross-19627-1789558798",
+      "member_logs": [
+        ".codex-build/worklog-append-75.md",
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-193756-bridge/bridge-log-12346.log",
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-193756-bridge/host-bridge.log",
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-193801/node1.serial.log",
+        ".codex-build/clone-final/adapters/ohos/evidence/qemu-runs/20260916-193756-bridge/bridge-log-12346.log",
+        ".codex-build/clone-final/adapters/ohos/evidence/qemu-runs/20260916-193756-bridge/host-bridge.log"
+      ],
+      "sources": [
+        "CPUs:"
+      ],
+      "destinations": [
+        "clocksource"
+      ],
+      "nodes": [
+        "0:"
+      ],
+      "transports": [
+        "manager"
+      ],
+      "payload_digests": [],
+      "state": "CHAIN_PARTIAL",
+      "does_not_imply": [
+        "L4 SIX-CRITERIA PASS",
+        "NATIVE_OPENHARMONY_PROVEN",
+        "whole-system acceptance PASS"
+      ]
+    },
+    {
+      "anchor": "message_id=cross-19627-1789559243",
+      "member_logs": [
+        ".codex-build/worklog-append-76.md",
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-194522-bridge/bridge-log-12346.log",
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-194522-bridge/host-bridge.log",
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-194526/node1.serial.log",
+        ".codex-build/clone-final/adapters/ohos/evidence/qemu-runs/20260916-194522-bridge/bridge-log-12346.log",
+        ".codex-build/clone-final/adapters/ohos/evidence/qemu-runs/20260916-194522-bridge/host-bridge.log"
+      ],
+      "sources": [
+        "CPUs:"
+      ],
+      "destinations": [
+        "clocksource"
+      ],
+      "nodes": [
+        "0:"
+      ],
+      "transports": [
+        "manager"
+      ],
+      "payload_digests": [],
+      "state": "CHAIN_PARTIAL",
+      "does_not_imply": [
+        "L4 SIX-CRITERIA PASS",
+        "NATIVE_OPENHARMONY_PROVEN",
+        "whole-system acceptance PASS"
+      ]
+    },
+    {
+      "anchor": "message_id=cross-19628-1789559618",
+      "member_logs": [
+        ".codex-build/worklog-append-77.md",
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-195137-bridge/bridge-log-12347.log",
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-195137-bridge/host-bridge.log",
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-195141/node2.serial.log",
+        ".codex-build/clone-final/adapters/ohos/evidence/qemu-runs/20260916-195137-bridge/bridge-log-12347.log",
+        ".codex-build/clone-final/adapters/ohos/evidence/qemu-runs/20260916-195137-bridge/host-bridge.log"
+      ],
+      "sources": [
+        "CPUs:",
+        "peer"
+      ],
+      "destinations": [
+        "clocksource"
+      ],
+      "nodes": [
+        "0:"
+      ],
+      "transports": [
+        "manager"
+      ],
+      "payload_digests": [],
+      "state": "CHAIN_PARTIAL",
+      "does_not_imply": [
+        "L4 SIX-CRITERIA PASS",
+        "NATIVE_OPENHARMONY_PROVEN",
+        "whole-system acceptance PASS"
+      ]
+    },
+    {
+      "anchor": "message_id=cross-19627-",
+      "member_logs": [
+        ".codex-build/worklog-append-78.md",
+        ".codex-build/worklog-append10.md"
+      ],
+      "sources": [],
+      "destinations": [],
+      "nodes": [],
+      "transports": [],
+      "payload_digests": [],
+      "state": "CHAIN_AMBIGUOUS",
+      "does_not_imply": [
+        "L4 SIX-CRITERIA PASS",
+        "NATIVE_OPENHARMONY_PROVEN",
+        "whole-system acceptance PASS"
+      ]
+    },
+    {
+      "anchor": "message_id=cross-19627-1789544654",
+      "member_logs": [
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-154257-bridge/host-bridge.log",
+        ".codex-build/clone-final/adapters/ohos/evidence/qemu-runs/20260916-154257-bridge/host-bridge.log",
+        ".codex-build/clone-fixed/adapters/ohos/evidence/qemu-runs/20260916-154257-bridge/host-bridge.log"
+      ],
+      "sources": [],
+      "destinations": [],
+      "nodes": [],
+      "transports": [],
+      "payload_digests": [],
+      "state": "CHAIN_AMBIGUOUS",
+      "does_not_imply": [
+        "L4 SIX-CRITERIA PASS",
+        "NATIVE_OPENHARMONY_PROVEN",
+        "whole-system acceptance PASS"
+      ]
+    },
+    {
+      "anchor": "message_id=cross-19628-1789544654",
+      "member_logs": [
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-154257-bridge/host-bridge.log",
+        ".codex-build/clone-final/adapters/ohos/evidence/qemu-runs/20260916-154257-bridge/host-bridge.log",
+        ".codex-build/clone-fixed/adapters/ohos/evidence/qemu-runs/20260916-154257-bridge/host-bridge.log"
+      ],
+      "sources": [],
+      "destinations": [],
+      "nodes": [],
+      "transports": [],
+      "payload_digests": [],
+      "state": "CHAIN_AMBIGUOUS",
+      "does_not_imply": [
+        "L4 SIX-CRITERIA PASS",
+        "NATIVE_OPENHARMONY_PROVEN",
+        "whole-system acceptance PASS"
+      ]
+    },
+    {
+      "anchor": "message_id=cross-19627-1789544990",
+      "member_logs": [
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-154819-bridge/host-bridge.log",
+        ".codex-build/clone-final/adapters/ohos/evidence/qemu-runs/20260916-154819-bridge/host-bridge.log",
+        ".codex-build/clone-fixed/adapters/ohos/evidence/qemu-runs/20260916-154819-bridge/host-bridge.log"
+      ],
+      "sources": [],
+      "destinations": [],
+      "nodes": [],
+      "transports": [],
+      "payload_digests": [],
+      "state": "CHAIN_AMBIGUOUS",
+      "does_not_imply": [
+        "L4 SIX-CRITERIA PASS",
+        "NATIVE_OPENHARMONY_PROVEN",
+        "whole-system acceptance PASS"
+      ]
+    },
+    {
+      "anchor": "message_id=cross-19628-1789544990",
+      "member_logs": [
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-154819-bridge/host-bridge.log",
+        ".codex-build/clone-final/adapters/ohos/evidence/qemu-runs/20260916-154819-bridge/host-bridge.log",
+        ".codex-build/clone-fixed/adapters/ohos/evidence/qemu-runs/20260916-154819-bridge/host-bridge.log"
+      ],
+      "sources": [],
+      "destinations": [],
+      "nodes": [],
+      "transports": [],
+      "payload_digests": [],
+      "state": "CHAIN_AMBIGUOUS",
+      "does_not_imply": [
+        "L4 SIX-CRITERIA PASS",
+        "NATIVE_OPENHARMONY_PROVEN",
+        "whole-system acceptance PASS"
+      ]
+    },
+    {
+      "anchor": "message_id=cross-19627-1789545152",
+      "member_logs": [
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-155043-bridge/host-bridge.log",
+        ".codex-build/clone-final/adapters/ohos/evidence/qemu-runs/20260916-155043-bridge/host-bridge.log",
+        ".codex-build/clone-fixed/adapters/ohos/evidence/qemu-runs/20260916-155043-bridge/host-bridge.log"
+      ],
+      "sources": [],
+      "destinations": [],
+      "nodes": [],
+      "transports": [],
+      "payload_digests": [],
+      "state": "CHAIN_AMBIGUOUS",
+      "does_not_imply": [
+        "L4 SIX-CRITERIA PASS",
+        "NATIVE_OPENHARMONY_PROVEN",
+        "whole-system acceptance PASS"
+      ]
+    },
+    {
+      "anchor": "message_id=cross-19628-1789545152",
+      "member_logs": [
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-155043-bridge/host-bridge.log",
+        ".codex-build/clone-final/adapters/ohos/evidence/qemu-runs/20260916-155043-bridge/host-bridge.log",
+        ".codex-build/clone-fixed/adapters/ohos/evidence/qemu-runs/20260916-155043-bridge/host-bridge.log"
+      ],
+      "sources": [],
+      "destinations": [],
+      "nodes": [],
+      "transports": [],
+      "payload_digests": [],
+      "state": "CHAIN_AMBIGUOUS",
+      "does_not_imply": [
+        "L4 SIX-CRITERIA PASS",
+        "NATIVE_OPENHARMONY_PROVEN",
+        "whole-system acceptance PASS"
+      ]
+    },
+    {
+      "anchor": "message_id=cross-19627-1789545296",
+      "member_logs": [
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-155307-bridge/host-bridge.log",
+        ".codex-build/clone-final/adapters/ohos/evidence/qemu-runs/20260916-155307-bridge/host-bridge.log",
+        ".codex-build/clone-fixed/adapters/ohos/evidence/qemu-runs/20260916-155307-bridge/host-bridge.log"
+      ],
+      "sources": [],
+      "destinations": [],
+      "nodes": [],
+      "transports": [],
+      "payload_digests": [],
+      "state": "CHAIN_AMBIGUOUS",
+      "does_not_imply": [
+        "L4 SIX-CRITERIA PASS",
+        "NATIVE_OPENHARMONY_PROVEN",
+        "whole-system acceptance PASS"
+      ]
+    },
+    {
+      "anchor": "message_id=cross-19628-1789545296",
+      "member_logs": [
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-155307-bridge/host-bridge.log",
+        ".codex-build/clone-final/adapters/ohos/evidence/qemu-runs/20260916-155307-bridge/host-bridge.log",
+        ".codex-build/clone-fixed/adapters/ohos/evidence/qemu-runs/20260916-155307-bridge/host-bridge.log"
+      ],
+      "sources": [],
+      "destinations": [],
+      "nodes": [],
+      "transports": [],
+      "payload_digests": [],
+      "state": "CHAIN_AMBIGUOUS",
+      "does_not_imply": [
+        "L4 SIX-CRITERIA PASS",
+        "NATIVE_OPENHARMONY_PROVEN",
+        "whole-system acceptance PASS"
+      ]
+    },
+    {
+      "anchor": "message_id=cross-19627-1789545492",
+      "member_logs": [
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-155537-bridge/host-bridge.log",
+        ".codex-build/clone-final/adapters/ohos/evidence/qemu-runs/20260916-155537-bridge/host-bridge.log",
+        ".codex-build/clone-fixed/adapters/ohos/evidence/qemu-runs/20260916-155537-bridge/host-bridge.log"
+      ],
+      "sources": [],
+      "destinations": [],
+      "nodes": [],
+      "transports": [],
+      "payload_digests": [],
+      "state": "CHAIN_AMBIGUOUS",
+      "does_not_imply": [
+        "L4 SIX-CRITERIA PASS",
+        "NATIVE_OPENHARMONY_PROVEN",
+        "whole-system acceptance PASS"
+      ]
+    },
+    {
+      "anchor": "message_id=cross-19628-1789545492",
+      "member_logs": [
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-155537-bridge/host-bridge.log",
+        ".codex-build/clone-final/adapters/ohos/evidence/qemu-runs/20260916-155537-bridge/host-bridge.log",
+        ".codex-build/clone-fixed/adapters/ohos/evidence/qemu-runs/20260916-155537-bridge/host-bridge.log"
+      ],
+      "sources": [],
+      "destinations": [],
+      "nodes": [],
+      "transports": [],
+      "payload_digests": [],
+      "state": "CHAIN_AMBIGUOUS",
+      "does_not_imply": [
+        "L4 SIX-CRITERIA PASS",
+        "NATIVE_OPENHARMONY_PROVEN",
+        "whole-system acceptance PASS"
+      ]
+    },
+    {
+      "anchor": "message_id=cross-19628-1789558798",
+      "member_logs": [
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-193756-bridge/bridge-log-12347.log",
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-193756-bridge/host-bridge.log",
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-193801/node2.serial.log",
+        ".codex-build/clone-final/adapters/ohos/evidence/qemu-runs/20260916-193756-bridge/bridge-log-12347.log",
+        ".codex-build/clone-final/adapters/ohos/evidence/qemu-runs/20260916-193756-bridge/host-bridge.log",
+        ".codex-build/clone-final/adapters/ohos/evidence/qemu-runs/20260916-193801/node2.serial.log"
+      ],
+      "sources": [
+        "CPUs:"
+      ],
+      "destinations": [
+        "clocksource"
+      ],
+      "nodes": [
+        "0:"
+      ],
+      "transports": [
+        "manager"
+      ],
+      "payload_digests": [],
+      "state": "CHAIN_PARTIAL",
+      "does_not_imply": [
+        "L4 SIX-CRITERIA PASS",
+        "NATIVE_OPENHARMONY_PROVEN",
+        "whole-system acceptance PASS"
+      ]
+    },
+    {
+      "anchor": "message_id=cross-19628-1789559243",
+      "member_logs": [
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-194522-bridge/bridge-log-12347.log",
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-194522-bridge/host-bridge.log",
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-194526/node2.serial.log",
+        ".codex-build/clone-final/adapters/ohos/evidence/qemu-runs/20260916-194522-bridge/bridge-log-12347.log",
+        ".codex-build/clone-final/adapters/ohos/evidence/qemu-runs/20260916-194522-bridge/host-bridge.log",
+        ".codex-build/clone-final/adapters/ohos/evidence/qemu-runs/20260916-194526/node2.serial.log"
+      ],
+      "sources": [
+        "CPUs:"
+      ],
+      "destinations": [
+        "clocksource"
+      ],
+      "nodes": [
+        "0:"
+      ],
+      "transports": [
+        "manager"
+      ],
+      "payload_digests": [],
+      "state": "CHAIN_PARTIAL",
+      "does_not_imply": [
+        "L4 SIX-CRITERIA PASS",
+        "NATIVE_OPENHARMONY_PROVEN",
+        "whole-system acceptance PASS"
+      ]
+    },
+    {
+      "anchor": "message_id=cross-19627-1789559618",
+      "member_logs": [
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-195137-bridge/bridge-log-12346.log",
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-195137-bridge/host-bridge.log",
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-195141/node1.serial.log",
+        ".codex-build/clone-final/adapters/ohos/evidence/qemu-runs/20260916-195137-bridge/bridge-log-12346.log",
+        ".codex-build/clone-final/adapters/ohos/evidence/qemu-runs/20260916-195137-bridge/host-bridge.log",
+        ".codex-build/clone-final/adapters/ohos/evidence/qemu-runs/20260916-195141/node1.serial.log"
+      ],
+      "sources": [
+        "CPUs:"
+      ],
+      "destinations": [
+        "clocksource"
+      ],
+      "nodes": [
+        "0:"
+      ],
+      "transports": [
+        "manager"
+      ],
+      "payload_digests": [],
+      "state": "CHAIN_PARTIAL",
+      "does_not_imply": [
+        "L4 SIX-CRITERIA PASS",
+        "NATIVE_OPENHARMONY_PROVEN",
+        "whole-system acceptance PASS"
+      ]
+    },
+    {
+      "anchor": "message_id=cross-19627-1789560337",
+      "member_logs": [
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-200336-bridge/bridge-log-12346.log",
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-200336-bridge/host-bridge.log",
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-200341/node1.serial.log",
+        ".codex-build/clone-final/adapters/ohos/evidence/qemu-runs/20260916-200336-bridge/bridge-log-12346.log",
+        ".codex-build/clone-final/adapters/ohos/evidence/qemu-runs/20260916-200336-bridge/host-bridge.log",
+        ".codex-build/clone-final/adapters/ohos/evidence/qemu-runs/20260916-200341/node1.serial.log"
+      ],
+      "sources": [
+        "CPUs:",
+        "peer"
+      ],
+      "destinations": [
+        "clocksource"
+      ],
+      "nodes": [
+        "0:"
+      ],
+      "transports": [
+        "manager"
+      ],
+      "payload_digests": [],
+      "state": "CHAIN_PARTIAL",
+      "does_not_imply": [
+        "L4 SIX-CRITERIA PASS",
+        "NATIVE_OPENHARMONY_PROVEN",
+        "whole-system acceptance PASS"
+      ]
+    },
+    {
+      "anchor": "message_id=cross-19628-1789560337",
+      "member_logs": [
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-200336-bridge/bridge-log-12347.log",
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-200336-bridge/host-bridge.log",
+        ".codex-build/clone-audit/adapters/ohos/evidence/qemu-runs/20260916-200341/node2.serial.log",
+        ".codex-build/clone-final/adapters/ohos/evidence/qemu-runs/20260916-200336-bridge/bridge-log-12347.log",
+        ".codex-build/clone-final/adapters/ohos/evidence/qemu-runs/20260916-200336-bridge/host-bridge.log",
+        ".codex-build/clone-final/adapters/ohos/evidence/qemu-runs/20260916-200341/node2.serial.log"
+      ],
+      "sources": [
+        "CPUs:",
+        "peer"
+      ],
+      "destinations": [
+        "clocksource"
+      ],
+      "nodes": [
+        "0:"
+      ],
+      "transports": [
+        "manager"
+      ],
+      "payload_digests": [],
+      "state": "CHAIN_PARTIAL",
+      "does_not_imply": [
+        "L4 SIX-CRITERIA PASS",
+        "NATIVE_OPENHARMONY_PROVEN",
+        "whole-system acceptance PASS"
+      ]
+    },
+    {
+      "anchor": "payload_digest=64BD7CCE5A95BF00",
+      "member_logs": [
+        ".codex-build/video/chrome-profile/Default/shared_proto_db/000003.log",
+        ".codex-build/video/cp/Default/shared_proto_db/000003.log",
+        ".codex-build/video/cp1/Default/shared_proto_db/000003.log"
+      ],
+      "sources": [],
+      "destinations": [],
+      "nodes": [],
+      "transports": [],
+      "payload_digests": [
+        "64BD7CCE5A95BF00"
+      ],
+      "state": "CHAIN_AMBIGUOUS",
+      "does_not_imply": [
+        "L4 SIX-CRITERIA PASS",
+        "NATIVE_OPENHARMONY_PROVEN",
+        "whole-system acceptance PASS"
+      ]
+    }
+  ],
+  "note": "CHAIN_CLOSED 只代表该链所描述的通信事实闭合；本轮未出现 CHAIN_CLOSED。",
+  "methodology_fix": "候选链不再要求 acceptance JSON；从已索引 log 的硬标识建锚点。"
+}

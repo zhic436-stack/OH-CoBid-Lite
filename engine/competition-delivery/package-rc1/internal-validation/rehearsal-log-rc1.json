@@ -1,0 +1,33 @@
+{
+  "rehearsal_1": {
+    "mode": "A",
+    "machine_seconds": 0.14,
+    "friction_found": [
+      "BOUNDARY 结尾打印 4 行，与屏幕底栏重复 → 冗余输出",
+      "关键瞬间（LOCK_DISPUTED / execution denied）没有屏上提示，操作员容易冲过去",
+      "命令 `python demo/run_demo.py --mode A` 偏长，现场易敲错"
+    ]
+  },
+  "fixes_applied": [
+    "BOUNDARY 压缩为单行（内容不变，去冗余）",
+    "关键两步加 `>>> STOP AND SAY <<<` 屏上提示（配合讲词停顿）",
+    "新增 `demo/RUN-COMMANDS.md`（可复制命令，避免现场敲错）"
+  ],
+  "rehearsal_2": {
+    "A": {
+      "rc": 0,
+      "machine_seconds": 0.08
+    },
+    "B": {
+      "rc": 0,
+      "machine_seconds": 0.09
+    },
+    "C": {
+      "rc": 0,
+      "machine_seconds": 0.08
+    }
+  },
+  "scripted_live_seconds": 215,
+  "target": "210-270s (3:30-4:30)",
+  "note": "机器耗时不含操作员讲述；现场时长以 scripted_live_seconds 为准"
+}

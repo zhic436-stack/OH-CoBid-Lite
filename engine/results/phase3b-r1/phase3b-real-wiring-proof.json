@@ -1,0 +1,245 @@
+{
+  "step": "1_READ_CANONICAL_REAL_WIRING",
+  "real_provider_calls": 0,
+  "method": "mechanical code-path inspection（file:line），无猜测、无 registry 字段推断",
+  "answers": {
+    "真实 provider adapter 如何进入 VDC/Planner": {
+      "adapter": "vdc_run.make_chat() 内层 _chat(agent, messages, temperature)",
+      "evidence": {
+        "file": "vdc_run.py",
+        "lines": "42-47",
+        "text": [
+          "def make_chat(log=None):",
+          "def _chat(agent, messages, temperature=0.3, **kw):",
+          "entry = {\"model_id\": agent[\"agent_id\"], \"model\": agent[\"model\"],",
+          "\"provider\": agent.get(\"provider\", \"?\"), \"family\": agent.get(\"family\", \"?\"),",
+          "\"base_url\": agent[\"base\"], \"api_key\": agent[\"key\"]}",
+          "res = gateway.call(entry, messages, temperature=temperature,"
+        ]
+      },
+      "mechanism": "chat 调用 gateway.call({... base_url=agent['base'], api_key=agent['key']})"
+    },
+    "Planner 的真实 callable 从哪来": {
+      "evidence": {
+        "file": "run_real_provider_canary_2_2A.py",
+        "lines": "205-206",
+        "text": [
+          "planner_id=team[\"planner\"], planner_chat_fn=chat,",
+          "worker_model=worker_id, reviewer_model=reviewer_id,"
+        ]
+      },
+      "mechanism": "Orchestrator(planner_id=team['planner'], planner_chat_fn=chat, ...) ⇒ chat 即 make_chat() 产物"
+    },
+    "agents map 如何构造": {
+      "evidence": {
+        "file": "vdc_run.py",
+        "lines": "56-64",
+        "text": [
+          "def build_agents(doc, env, team):",
+          "\"\"\"建 agents 表并标注每个模型在本轮里的岗位（participation）。\"\"\"",
+          "agents = {}",
+          "for m in doc[\"models\"]:",
+          "mid = m.get(\"model_id\")",
+          "e = registry.enrich(m, env)",
+          "agents[mid] = {\"agent_id\": mid, \"model\": e[\"model\"], \"family\": e[\"family\"],",
+          "\"provider\": e.get(\"provider\"), \"base\": e[\"base_url\"],",
+          "\"key\": e[\"api_key\"],"
+        ]
+      },
+      "mechanism": "build_agents(doc, env, team) 注入 provider/base=base_url/key=api_key"
+    },
+    "team 如何产生": {
+      "evidence": {
+        "file": "vdc_run.py",
+        "lines": "74-90",
+        "text": [
+          "def prepare(task, doc=None, env=None, policy=None, forced_level=None):",
+          "\"\"\"组队 + 建 agents 表 + 生成 cfg。返回 (team, agents, cfg)；组队失败时 agents/cfg 为 None。\"\"\"",
+          "doc = doc if doc is not None else registry.load()",
+          "env = env if env is not None else load_env()",
+          "team = team_builder.build(doc, task, forced_level=forced_level)",
+          "if not team[\"ok\"]:",
+          "return team, None, None",
+          "agents = build_agents(doc, env, team)",
+          "cfg = {\"planner\": team[\"planner\"], \"critics\": team[\"critics\"],",
+          "\"verifiers\": team[\"verifiers\"], \"policy\": policy or default_policy()}",
+          "return team, agents, cfg",
+          "",
+          "",
+          "def run(task, doc=None, env=None, policy=None, log=print, forced_level=None, on_event=None):",
+          "team, agents, cfg = prepare(task, doc=doc, env=env, policy=policy, forced_level=forced_level)",
+          "if not team[\"ok\"]:",
+          "return {\"state\": \"ABORTED\", \"reason\": team[\"reason\"], \"team\": team}"
+        ]
+      },
+      "mechanism": "vdc_run.prepare(task, doc, env, policy, forced_level) -> (team, agents, cfg)"
+    },
+    "Worker 的真实 provider 从哪来": {
+      "evidence": {
+        "file": "worker_runtime.py",
+        "lines": "566-612",
+        "text": [
+          "def main(argv=None):",
+          "ap = argparse.ArgumentParser(description=\"Worker Runtime（P1-C）\")",
+          "ap.add_argument(\"cmd\", choices=[\"run\"])",
+          "ap.add_argument(\"--task\", required=True, help=\"任务 JSON（含 objective/evidence/affected_resources）\")",
+          "ap.add_argument(\"--scheme-file\", default=\"\")",
+          "ap.add_argument(\"--workspace\", required=True)",
+          "ap.add_argument(\"--seed\", default=\"\")",
+          "ap.add_argument(\"--seed-into\", default=\"\", help=\"种子落点前缀（必须与任务声明的资源路径对齐）\")",
+          "ap.add_argument(\"--log-dir\", default=\"\")",
+          "ap.add_argument(\"--model\", default=\"deepseek-chat\")",
+          "ap.add_argument(\"--db\", default=\"\", help=\"workboard 的 sqlite（给了就 claim + 走到 REVIEW）\")",
+          "ap.add_argument(\"--locks-db\", default=\"\", help=\"resource_locks 的 sqlite（默认与 workboard 同库）\")",
+          "ap.add_argument(\"--steps\", type=int, default=10)",
+          "ap.add_argument(\"--pack\", default=\"legacy\",",
+          "help=\"上下文 pack：legacy（默认）/ layered（=@2，向后兼容）/ 显式 id@version\"",
+          "\"（如 layered-context@3）\")",
+          "ap.add_argument(\"--out\", default=\"\")",
+          "args = ap.parse_args(argv)",
+          "",
+          "with open(args.task, \"r\", encoding=\"utf-8\") as f:",
+          "task = json.load(f)",
+          "scheme = \"\"",
+          "if args.scheme_file and os.path.exists(args.scheme_file):",
+          "with open(args.scheme_file, \"r\", encoding=\"utf-8\") as f:",
+          "scheme = f.read().strip()",
+          "",
+          "ws_root = os.path.abspath(args.workspace)",
+          "log_dir, locks_db, ctrl_err = resolve_control_paths(ws_root, args.log_dir, args.locks_db)",
+          "if ctrl_err:",
+          "print(\"[控制文件位置拒绝] \" + ctrl_err)",
+          "return 5",
+          "if args.seed:",
+          "os.makedirs(ws_root, exist_ok=True)",
+          "ws_mod.Workspace(ws_root, require_lock=False).seed(args.seed, into=args.seed_into or None)",
+          "",
+          "doc = __import__(\"registry\").load()",
+          "env = vdc_run.load_env()",
+          "entry = None",
+          "for m in doc[\"models\"]:",
+          "if m.get(\"model_id\") == args.model:",
+          "e = __import__(\"registry\").enrich(m, env)",
+          "# ⚠ 字段名必须和 gateway.call 的约定一致（base_url / api_key）；",
+          "#   这里第一版写成了 base / key，于是 0 次调用就 HTTP_AUTH 失败。",
+          "entry = {\"model_id\": m[\"model_id\"], \"agent_id\": m[\"model_id\"],",
+          "\"model\": e[\"model\"], \"family\": e[\"family\"],",
+          "\"provider\": e.get(\"provider\"),",
+          "\"base_url\": e[\"base_url\"], \"api_key\": e[\"api_key\"]}"
+        ]
+      },
+      "mechanism": "默认 worker_runner = wr.main(argv)；worker_runtime 自行从 registry resolved entry 取 {'base_url': e['base_url'], 'api_key': e['api_key']} 调 gateway"
+    },
+    "ReviewGate 何时/如何选 Reviewer": {
+      "evidence": {
+        "file": "review_gate.py",
+        "lines": "572-608",
+        "text": [
+          "def main(argv=None):",
+          "ap = argparse.ArgumentParser(description=\"P1-D 交叉验收\")",
+          "ap.add_argument(\"cmd\", choices=[\"run\"])",
+          "ap.add_argument(\"--task\", required=True)",
+          "ap.add_argument(\"--contract\", required=True, help=\"P1-C 的 result.json\")",
+          "ap.add_argument(\"--scheme-file\", default=\"\")",
+          "ap.add_argument(\"--workspace\", required=True)",
+          "ap.add_argument(\"--log-dir\", required=True)",
+          "ap.add_argument(\"--journal-root\", default=\"\")",
+          "ap.add_argument(\"--db\", required=True)",
+          "ap.add_argument(\"--worker\", default=\"deepseek-chat\")",
+          "ap.add_argument(\"--reviewer\", default=\"gpt-5.5\")",
+          "ap.add_argument(\"--max-repair-rounds\", type=int, default=MAX_REPAIR_ROUNDS)",
+          "ap.add_argument(\"--max-review-rounds\", type=int, default=MAX_REVIEW_ROUNDS)",
+          "ap.add_argument(\"--worker-steps\", type=int, default=8)",
+          "ap.add_argument(\"--out\", default=\"\")",
+          "args = ap.parse_args(argv)",
+          "",
+          "with open(args.task, \"r\", encoding=\"utf-8\") as f:",
+          "task = json.load(f)",
+          "with open(args.contract, \"r\", encoding=\"utf-8\") as f:",
+          "contract = json.load(f)",
+          "scheme = \"\"",
+          "if args.scheme_file and os.path.exists(args.scheme_file):",
+          "with open(args.scheme_file, \"r\", encoding=\"utf-8\") as f:",
+          "scheme = f.read().strip()",
+          "",
+          "doc = registry.load()",
+          "env = vdc_run.load_env()",
+          "",
+          "def entry_of(mid):",
+          "for m in doc[\"models\"]:",
+          "if m.get(\"model_id\") == mid:",
+          "e = registry.enrich(m, env)",
+          "return {\"model_id\": m[\"model_id\"], \"agent_id\": m[\"model_id\"], \"model\": e[\"model\"],",
+          "\"family\": e[\"family\"], \"provider\": e.get(\"provider\"),",
+          "\"base_url\": e[\"base_url\"], \"api_key\": e[\"api_key\"]}"
+        ]
+      },
+      "mechanism": "--reviewer 参数（默认 gpt-5.5）；review_gate 自行解析 base_url/api_key 调 gateway"
+    },
+    "Reviewer candidate source": {
+      "evidence": {
+        "file": "run_real_provider_canary.py",
+        "lines": "145-147",
+        "text": [
+          "planner_id=team.get(\"planner\"), planner_chat_fn=real_chat,",
+          "worker_model=team.get(\"worker\"),",
+          "reviewer_model=(team.get(\"verifiers\") or [None])[0],"
+        ]
+      },
+      "mechanism": "reviewer_model = (team.get('verifiers') or [None])[0] ⇒ **来自 team['verifiers'][0]**，不是 registry 的 role_eligibility.reviewer（该键不存在，前次探测错误已更正）"
+    },
+    "credential 解析链": {
+      "evidence": {
+        "file": "registry.py",
+        "lines": "39-40",
+        "text": [
+          "e[\"base_url\"] = env.get(entry.get(\"base_url_ref\", \"\"), \"\")",
+          "e[\"api_key\"] = env.get(entry.get(\"key_ref\", \"\"), \"\")"
+        ]
+      },
+      "mechanism": "entry['base_url']=env[base_url_ref]；entry['api_key']=env[key_ref] ⇒ 凭据来自环境变量，名称为 .env 中的 *_API_KEY / *_BASE_URL"
+    },
+    "heterogeneity constraint": {
+      "status": "UNKNOWN",
+      "note": "由 vdc_run.prepare 的 team 选择负责；本次未读其内部规则，不猜。R1 前如需明确，读 vdc_run.prepare 内部。"
+    }
+  },
+  "harness_reuse_basis": {
+    "conclusion": "R1 不需要新写一套接线：run_real_provider_canary_2_2A.py 已用真实 chat 驱动真实 Orchestrator（planner_chat_fn=chat, worker_model/reviewer_model 来自 team），并调用 .run() ⇒ Worker/ReviewGate 走默认生产 runner（wr.main / rg.main）",
+    "reusable_files": [
+      "run_real_provider_canary_2_2A.py",
+      "vdc_run.py"
+    ],
+    "existing_runner_digests": {
+      "run_real_provider_canary_2_2A.py": "5811d080474e2023880003fb03c5b03969711fbcf0d7aa5a53beaaf566f1ac00",
+      "vdc_run.py": "1b4bfcee94f43bed5fe67f77bb8d937ff9322c9da4582e5f98f2c439935470ae",
+      "gateway.py": "07c9065faa039122dd3a7a6fcf374c2b990a05fe3bf2e06421802957c62c105e",
+      "worker_runtime.py": "8594ed7f8f2f6a06ca6ca789837f329c3bf9ec2e21c768e7c975523da4961589",
+      "review_gate.py": "a76a98da87edb6eee28785ac7a2d45376e351b747418fd1f9cbaba855221737c",
+      "orchestrator.py": "2049c322711965a993f5101b1eae3aa7d117223fb5daf5dfffb06c0111ad410a",
+      "registry.py": "0b1aeaee97a9e7462131b2a305a8cf80be91403b840bd28c176efb624fffd9ab"
+    }
+  },
+  "production_head": "NOT_A_GIT_REPO",
+  "frozen_production_change_required": false,
+  "frozen_production_change_reason": "无需修改 frozen semantics：真实 chat/worker/reviewer 均由既有 canonical 组件提供，collector 通过包装 gateway 传输层接入（已 dry 验证非侵入）",
+  "pre_existing_conditions": [
+    {
+      "model": "glm-5.3",
+      "kind": "BAD_SHAPE",
+      "message": "响应体不含 choices",
+      "status": "historical/pre-existing observation",
+      "rule": "不得作为本次 R1 的 failure evidence；若本次再现 BAD_SHAPE，必须另记本次 logical_call_id/attempt_id/provider/model/timestamp"
+    }
+  ],
+  "instrumentation_limitations": [
+    {
+      "id": "TASK_ID_FROM_PROMPT",
+      "detail": "collector 只能从 prompt 抠 task_marker；authoritative board task_id 必须由 harness 用 set_task_context 显式绑定"
+    },
+    {
+      "id": "OPAQUE_PROVIDER_RETRY",
+      "detail": "若 SDK 内部自动 retry 不可观察，则 attribution 完整性受限；已提供 attempt_failures[] 保留可观察的每次 attempt"
+    }
+  ]
+}

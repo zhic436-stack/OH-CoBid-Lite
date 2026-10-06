@@ -1,0 +1,16 @@
+{
+  "checksum": "f1692019bb71966b48c7f8f5a69b819b8d6a39c70e117b3c63fa6f1fdc60e7fe",
+  "event_id": "0009-read_file",
+  "kind": "read_file",
+  "parent": "0008-model_call",
+  "payload": {
+    "chars": 123,
+    "path": "sandbox/port_util.py",
+    "sha256": "bace3985669b639c076bb69e20702bd4ec9f7645f19e6fe55bd8790200bf7780"
+  },
+  "prev": "0008-model_call",
+  "schema_version": 1,
+  "seq": 9,
+  "stream_id": "T1",
+  "ts": 1790266091.7127867
+}

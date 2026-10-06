@@ -1,0 +1,4 @@
+少御: serial 12346 attempt 1 failed: QEMU serial command marker was not observed within 12 seconds. - retrying
+少御: serial 12346 attempt 2 failed: QEMU serial command marker was not observed within 12 seconds. - retrying
+少御: serial 12346 attempt 1 failed: QEMU serial command marker was not observed within 20 seconds. - retrying
+少御: serial 12346 attempt 2 failed: QEMU serial command marker was not observed within 20 seconds. - retrying

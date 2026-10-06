@@ -1,0 +1,9 @@
+Timed out waiting for pattern 'login:\s*$'. Output so far: 
+[32mqemu-aarch64 ~[m # 
+ËùÔÚÎ»ÖÃ D:\OH-CoBid-Lite\adapters\ohos\expect_qemu_serial.ps1:45 ×Ö·û: 5
++     throw "Timed out waiting for pattern '$Pattern'. Output so far: $ ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Timed out waiti...aarch64 ~[m # :String) [], RuntimeException
+    + FullyQualifiedErrorId : Timed out waiting for pattern 'login:\s*$'. Output so far: 
+[32mqemu-aarch64 ~[m # 
+ 

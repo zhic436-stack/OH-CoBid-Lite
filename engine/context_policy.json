@@ -1,0 +1,11 @@
+{
+  "_note": "provisional 起始值。W 是 estimated_token_budget（不是精确 tokenizer）。依据：在 demo-runs/p1c-log 的真实轨迹上做零成本 dry-run 扫描（N×W 网格）后取的保守值——W 是主旋钮：W<=600 时 layered 稳定 -21%，W>=2000 时反而 +4%（因为窗口几乎不丢东西、还多出 4/6 层开销）。真实 A/B 之后再改。",
+  "observation_tail": {
+    "estimated_token_budget": 600,
+    "max_items": 6
+  },
+  "state_segment": {
+    "enabled": false,
+    "_note": "1-5 Reset Reachability Repair：production **明确关闭** reset（enabled=false）——关闭是一个配置决定，不是字段缺失碰巧不触发。本文件**不选择任何阈值**（threshold tuning 属 1-5 范围外）。开启需显式 enabled=true 并自行给出阈值；三态语义见 epoch_state.reset_reachability。"
+  }
+}

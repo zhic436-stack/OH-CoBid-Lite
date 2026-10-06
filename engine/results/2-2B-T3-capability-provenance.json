@@ -1,0 +1,261 @@
+{
+  "phase": "2-2B",
+  "real_provider_calls": 0,
+  "provenance_chain": [
+    "objective(fixtures/objective.txt)",
+    "locked VDC final_scheme",
+    "planner prompt (SYS_DECOMPOSE + 词表)",
+    "planner raw output **未持久化**（见 gap）",
+    "parsed T3 (2-2A dispatch.json)",
+    "required_capabilities",
+    "dispatch eligibility predicate",
+    "candidate worker set",
+    "NO_ELIGIBLE_AGENT"
+  ],
+  "raw_planner_output_persisted": false,
+  "raw_output_gap": "production path 不持久化 Decomposer 原始文本 ⇒ CC-1 的\"原 parser 重放\"只能从**解析后产物**重放；这是观测缺口，不是本轮修的范围",
+  "objective_digest": "ae9f07416ada2fb8b900560252a6b5f3f9174f18426778154a67e994f54298f4",
+  "t3": {
+    "task_id": "T3",
+    "objective": "仅在 analysis.json 阶段一验收通过后，基于该文件生成包含固定 source_analysis 引用的 execution_plan.json。",
+    "deliverables": [
+      "workspace 根目录 execution_plan.json",
+      "包含 source_analysis、ordered_steps、component_ids、dependencies、requirement_traceability 和 verification_steps 的执行计划"
+    ],
+    "dependencies": [
+      "T2"
+    ],
+    "required_capabilities": [
+      "planning",
+      "coding",
+      "reasoning"
+    ],
+    "required_tools": [
+      "tools"
+    ],
+    "evidence": [
+      "运行计划结构校验脚本，确认 analysis.json 已验收后才生成 execution_plan.json，且 execution_plan.json.source_analysis 严格等于 analysis.json，组件集合与 analysis.json.selected_component_ids 一致"
+    ],
+    "affected_resources": [
+      "analysis.json（只读引用）",
+      "execution_plan.json"
+    ],
+    "plan_refs": [
+      "只有在上述校验全部通过后，才将 `analysis.json` 标记为“阶段一已验收”，并允许进入阶段二。",
+      "`execution_plan.json` 的 `source_analysis` 使用明确的路径引用，固定写为：",
+      "`source_analysis`，值为 `\"analysis.json\"`"
+    ]
+  },
+  "all_task_capabilities": {
+    "T1": [
+      "coding",
+      "logic",
+      "verify"
+    ],
+    "T2": [
+      "coding",
+      "reasoning",
+      "verify"
+    ],
+    "T3": [
+      "planning",
+      "coding",
+      "reasoning"
+    ],
+    "T4": [
+      "logic",
+      "verify",
+      "critique"
+    ],
+    "T5": [
+      "reasoning",
+      "verify",
+      "critique"
+    ],
+    "T6": [
+      "verify",
+      "coding",
+      "critique"
+    ]
+  },
+  "why_coding": "T3 产出 execution_plan.json（写文件交付物）⇒ 需要 coding",
+  "why_reasoning": "需要对 requirements+组件目录做取舍与依赖排序 ⇒ 需要 reasoning",
+  "why_planning": "T3 的 objective 本身是\"制定执行计划\" ⇒ Decomposer 把任务语义直接映射为 capability token；词表里恰好提供 planning（role-blind）",
+  "planning_from_VDC_or_planner": "planner（Decomposer）添加；VDC scheme 未要求 worker planning",
+  "scheme_requires_worker_planning_capability": false,
+  "scheme_mentions": {
+    "planning": 0,
+    "plan": 1,
+    "capability": 0
+  },
+  "planner_prompt": {
+    "system_prompt_symbol": "planner_dispatch.SYS_DECOMPOSE",
+    "system_prompt_line": null,
+    "user_message_builds_vocabulary": "planner_dispatch.dispatch(): 允许使用的 required_capabilities 词表",
+    "vocabulary_source_symbol": "planner_dispatch.capability_universe",
+    "vocabulary_source_line": 208,
+    "vocabulary_is_role_aware": false,
+    "vocabulary_content": [
+      "architecture",
+      "cheap",
+      "coding",
+      "critique",
+      "logic",
+      "planning",
+      "reasoning",
+      "verify",
+      "zh_writing"
+    ],
+    "gives_examples": true,
+    "requires_minimal_set": false,
+    "role_aware_capability_rules": false,
+    "capability_universe_source": "def capability_universe(doc):\n    caps = set()\n    for m in doc.get(\"models\") or []:\n        for c in (m.get(\"capabilities\") or []):\n            caps.add(str(c))\n    return sorted(caps)"
+  },
+  "canonical_replay": {
+    "validator_reproduced_same_issues": true,
+    "issues": [
+      {
+        "kind": "NO_ELIGIBLE_AGENT",
+        "task_id": "T3",
+        "detail": "没有 AVAILABLE + role(worker) 合格 + capability(planning,coding,reasoning) 满足的候选 Agent"
+      }
+    ],
+    "candidate_elimination_trace": [
+      {
+        "model": "gpt-5.5",
+        "provider": "lingyu",
+        "family": "openai-gpt",
+        "available": true,
+        "role_worker_eligible": false,
+        "capabilities": [
+          "architecture",
+          "critique",
+          "planning",
+          "reasoning",
+          "verify"
+        ],
+        "missing_for_T3": [
+          "coding"
+        ],
+        "eliminated_by": "role_not_worker"
+      },
+      {
+        "model": "glm-4-flash",
+        "provider": "zhipu",
+        "family": "zhipu-glm",
+        "available": true,
+        "role_worker_eligible": false,
+        "capabilities": [
+          "cheap",
+          "critique",
+          "zh_writing"
+        ],
+        "missing_for_T3": [
+          "coding",
+          "planning",
+          "reasoning"
+        ],
+        "eliminated_by": "role_not_worker"
+      },
+      {
+        "model": "deepseek-chat",
+        "provider": "deepseek",
+        "family": "deepseek",
+        "available": true,
+        "role_worker_eligible": true,
+        "capabilities": [
+          "coding",
+          "critique",
+          "logic",
+          "reasoning",
+          "verify"
+        ],
+        "missing_for_T3": [
+          "planning"
+        ],
+        "eliminated_by": "missing_capabilities"
+      },
+      {
+        "model": "glm-5.3",
+        "provider": "zhipu",
+        "family": "zhipu-glm",
+        "available": false,
+        "role_worker_eligible": false,
+        "capabilities": [
+          "coding",
+          "critique",
+          "reasoning"
+        ],
+        "missing_for_T3": [
+          "planning"
+        ],
+        "eliminated_by": "status_not_AVAILABLE"
+      },
+      {
+        "model": "glm-4.6",
+        "provider": "zhipu",
+        "family": "zhipu-glm",
+        "available": false,
+        "role_worker_eligible": false,
+        "capabilities": [
+          "critique",
+          "reasoning"
+        ],
+        "missing_for_T3": [
+          "coding",
+          "planning"
+        ],
+        "eliminated_by": "status_not_AVAILABLE"
+      },
+      {
+        "model": "gpt-5.6",
+        "provider": "lingyu",
+        "family": "openai-gpt",
+        "available": false,
+        "role_worker_eligible": false,
+        "capabilities": [
+          "planning",
+          "reasoning"
+        ],
+        "missing_for_T3": [
+          "coding"
+        ],
+        "eliminated_by": "status_not_AVAILABLE"
+      },
+      {
+        "model": "gpt-5.4",
+        "provider": "lingyu",
+        "family": "openai-gpt",
+        "available": false,
+        "role_worker_eligible": false,
+        "capabilities": [
+          "critique",
+          "reasoning"
+        ],
+        "missing_for_T3": [
+          "coding",
+          "planning"
+        ],
+        "eliminated_by": "status_not_AVAILABLE"
+      },
+      {
+        "model": "gpt-5.2",
+        "provider": "lingyu",
+        "family": "openai-gpt",
+        "available": false,
+        "role_worker_eligible": false,
+        "capabilities": [
+          "critique",
+          "reasoning"
+        ],
+        "missing_for_T3": [
+          "coding",
+          "planning"
+        ],
+        "eliminated_by": "status_not_AVAILABLE"
+      }
+    ],
+    "replay_inputs": "2-2A dispatch.json tasks + 2-2A result.json final_scheme + canonical registry doc + 2-2A ledger"
+  },
+  "no_eligible_agent_reproduced": true
+}

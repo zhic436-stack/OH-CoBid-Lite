@@ -1,0 +1,45 @@
+{
+  "phase": "2-2C",
+  "real_provider_calls": 0,
+  "before": {
+    "producer_vocabulary": "capability_universe(doc)（全 registry 并集，role-blind）",
+    "producer_injection": "dispatch() 的 user message：'允许使用的 required_capabilities 词表：'",
+    "prompt_rule": "SYS_DECOMPOSE 规则 4：'只能使用给定的能力词表'",
+    "consumer_known_check": "validate_capabilities_known：known = capability_universe(doc)",
+    "consumer_eligibility": "candidate_agents：AVAILABLE ∧ role=worker ∧ caps ⊆ ∧ tools",
+    "defect": "producer role-blind vs consumer role-scoped ⇒ 可产出结构性无候选的 task"
+  },
+  "after": {
+    "contract_version": "role-scoped-execution-capabilities@1",
+    "definition": "required_capabilities(task) = 执行该 task 的 assignee role 所需的最小执行能力集合。它**不**表示：Planner 自己用了哪些认知能力、分解行为、task 标题里的词、全 registry 中其他 role 的能力。",
+    "producer_vocabulary": "worker_capability_domain(doc) = role_capability_domain(doc,'worker')（按 role_eligibility 推导，不按 AVAILABLE 过滤）",
+    "consumer_known_check": "validate_capabilities_known(..., role='worker')：UNKNOWN_CAPABILITY / ROLE_DOMAIN_CAPABILITY 可区分",
+    "consumer_eligibility": "未变（hard gate：AVAILABLE ∧ role ∧ caps ⊆ ∧ tools）",
+    "infeasibility": "parse_infeasibility：结构化 {capability_infeasible:{4 字段}} ⇒ DISPATCH_INVALID + PLANNER_CAPABILITY_INFEASIBLE，不生成 task",
+    "capability_universe_still_available": true
+  },
+  "universe": [
+    "architecture",
+    "cheap",
+    "coding",
+    "critique",
+    "logic",
+    "planning",
+    "reasoning",
+    "verify",
+    "zh_writing"
+  ],
+  "worker_domain": [
+    "coding",
+    "critique",
+    "logic",
+    "reasoning",
+    "verify"
+  ],
+  "capabilities_outside_worker_domain": [
+    "architecture",
+    "cheap",
+    "planning",
+    "zh_writing"
+  ]
+}

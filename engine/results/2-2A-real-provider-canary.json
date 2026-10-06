@@ -1,0 +1,493 @@
+{
+  "phase": "2-2A",
+  "run_id": "2-2A-real-canary-20260928",
+  "freeze_digest": "918a42534c65e74b39f423b412ae9d1fb6d77b8477c66cc20737e2e8c60d9661",
+  "parent_freeze_digest": "170a18bfbdb93dcf33515a698262760c0843c5d947b85382599bd89c07d59185",
+  "parent_evidence": "2-2",
+  "pre_registered_differences": [
+    "runner agent construction now reuses canonical vdc_run.prepare/build_agents",
+    "approved additive observability only: provider 返回值里的 usage/latency/request-response digest/transport_retry=unknown 原样记录；不改请求、不改 retry、不改 memo key、不改 prompt",
+    "new runner module run_real_provider_canary_2_2A.py（2-2 runner 原样保留）"
+  ],
+  "objective_digest": "ae9f07416ada2fb8b900560252a6b5f3f9174f18426778154a67e994f54298f4",
+  "workflow_fingerprint": {
+    "legacy": "9efcda64349988ecafc5c17d0d182de835d6982543291e5c33cb36a2bd3ccf3f",
+    "v3": "64bb232ea8e03d971f46d06fa97763d41710b24116e76b25595589fef7f621d5"
+  },
+  "canonical_builder": "vdc_run.prepare / vdc_run.build_agents（planner_dispatch.py:396 同一 builder）",
+  "team_map": {
+    "level": 1,
+    "planner": "gpt-5.5",
+    "critics": [
+      "deepseek-chat"
+    ],
+    "verifiers": [
+      "glm-4-flash"
+    ],
+    "worker": "deepseek-chat",
+    "heterogeneity_degraded": false
+  },
+  "role_to_agent_provider_model_family": {
+    "vdc_proposer": {
+      "agent_id": "gpt-5.5",
+      "provider": "lingyu",
+      "model": "gpt-5.5",
+      "family": "openai-gpt",
+      "capabilities": [
+        "reasoning",
+        "planning",
+        "critique",
+        "verify",
+        "architecture"
+      ]
+    },
+    "planner": {
+      "agent_id": "gpt-5.5",
+      "provider": "lingyu",
+      "model": "gpt-5.5",
+      "family": "openai-gpt",
+      "capabilities": [
+        "reasoning",
+        "planning",
+        "critique",
+        "verify",
+        "architecture"
+      ]
+    },
+    "worker": {
+      "agent_id": "deepseek-chat",
+      "provider": "deepseek",
+      "model": "deepseek-chat",
+      "family": "deepseek",
+      "capabilities": [
+        "reasoning",
+        "coding",
+        "critique",
+        "verify",
+        "logic"
+      ]
+    },
+    "reviewer": {
+      "agent_id": "glm-4-flash",
+      "provider": "zhipu",
+      "model": "glm-4-flash",
+      "family": "zhipu-glm",
+      "capabilities": [
+        "critique",
+        "zh_writing",
+        "cheap"
+      ]
+    }
+  },
+  "real_call_counts": {
+    "total": 13,
+    "by_model": {
+      "gpt-5.5": {
+        "count": 4,
+        "provider": "lingyu",
+        "family": "openai-gpt"
+      },
+      "deepseek-chat": {
+        "count": 1,
+        "provider": "deepseek",
+        "family": "deepseek"
+      },
+      "glm-4-flash": {
+        "count": 8,
+        "provider": "zhipu",
+        "family": "zhipu-glm"
+      }
+    },
+    "budget": {
+      "formula": "vdc(6) + planner(1) + worker(2x6) + repair(2x2x6) + reviewer(2x2)",
+      "limit": 47,
+      "used_logical": 13,
+      "exceeded": false
+    }
+  },
+  "real_calls_raw": [
+    {
+      "logical_call_id": 1,
+      "agent_id": "gpt-5.5",
+      "provider": "lingyu",
+      "model": "gpt-5.5",
+      "family": "openai-gpt",
+      "request_digest": "6a8d926beaa323603cf2bba0deb28ed2",
+      "ok": true,
+      "usage": {
+        "input": 4829,
+        "output": 626,
+        "cached": 3840
+      },
+      "response_digest": "fb32b0ce0031316e16588384af10a0ff",
+      "source": "provider",
+      "memo_hit": "unknown",
+      "transport_retry_count": "unknown",
+      "latency_s": 50.946,
+      "timestamp": 1790607011.6784253
+    },
+    {
+      "logical_call_id": 2,
+      "agent_id": "deepseek-chat",
+      "provider": "deepseek",
+      "model": "deepseek-chat",
+      "family": "deepseek",
+      "request_digest": "d3cd28d3cabbfbe211395f4c13db4a12",
+      "ok": true,
+      "usage": {
+        "input": 799,
+        "output": 661,
+        "cached": 384
+      },
+      "response_digest": "60ac7bb88170dd634d85ddb3efdc14d2",
+      "source": "provider",
+      "memo_hit": "unknown",
+      "transport_retry_count": "unknown",
+      "latency_s": 3.291,
+      "timestamp": 1790607014.9810283
+    },
+    {
+      "logical_call_id": 3,
+      "agent_id": "glm-4-flash",
+      "provider": "zhipu",
+      "model": "glm-4-flash",
+      "family": "zhipu-glm",
+      "request_digest": "d2f02f83874e361be456c25ad7d118b6",
+      "ok": true,
+      "usage": {
+        "input": 846,
+        "output": 58,
+        "cached": null
+      },
+      "response_digest": "2237c09defb516883c4c833af9044db0",
+      "source": "provider",
+      "memo_hit": "unknown",
+      "transport_retry_count": "unknown",
+      "latency_s": 3.916,
+      "timestamp": 1790607018.9132216
+    },
+    {
+      "logical_call_id": 4,
+      "agent_id": "glm-4-flash",
+      "provider": "zhipu",
+      "model": "glm-4-flash",
+      "family": "zhipu-glm",
+      "request_digest": "e048ae34ba56ce4f91745fb628db7103",
+      "ok": true,
+      "usage": {
+        "input": 827,
+        "output": 68,
+        "cached": null
+      },
+      "response_digest": "7abf46c9b8957e3cb3538a6bb38228aa",
+      "source": "provider",
+      "memo_hit": "unknown",
+      "transport_retry_count": "unknown",
+      "latency_s": 4.597,
+      "timestamp": 1790607023.5164335
+    },
+    {
+      "logical_call_id": 5,
+      "agent_id": "glm-4-flash",
+      "provider": "zhipu",
+      "model": "glm-4-flash",
+      "family": "zhipu-glm",
+      "request_digest": "eb97e376fdf313561a045ce1a8410169",
+      "ok": true,
+      "usage": {
+        "input": 818,
+        "output": 48,
+        "cached": null
+      },
+      "response_digest": "0983e5663ebfb837e04c183f092a0d84",
+      "source": "provider",
+      "memo_hit": "unknown",
+      "transport_retry_count": "unknown",
+      "latency_s": 4.575,
+      "timestamp": 1790607028.0968995
+    },
+    {
+      "logical_call_id": 6,
+      "agent_id": "glm-4-flash",
+      "provider": "zhipu",
+      "model": "glm-4-flash",
+      "family": "zhipu-glm",
+      "request_digest": "d26eb955189a42fa5d8c8dc8f080af7a",
+      "ok": true,
+      "usage": {
+        "input": 811,
+        "output": 83,
+        "cached": null
+      },
+      "response_digest": "0ad45f379a7d50e98d1da56ec7d91a36",
+      "source": "provider",
+      "memo_hit": "unknown",
+      "transport_retry_count": "unknown",
+      "latency_s": 5.455,
+      "timestamp": 1790607033.5574222
+    },
+    {
+      "logical_call_id": 7,
+      "agent_id": "glm-4-flash",
+      "provider": "zhipu",
+      "model": "glm-4-flash",
+      "family": "zhipu-glm",
+      "request_digest": "3d003eb9cceda37d8a00ecbe587617f8",
+      "ok": true,
+      "usage": {
+        "input": 819,
+        "output": 103,
+        "cached": null
+      },
+      "response_digest": "fdd5278d7efb5b38951c4d3ff908eaae",
+      "source": "provider",
+      "memo_hit": "unknown",
+      "transport_retry_count": "unknown",
+      "latency_s": 7.216,
+      "timestamp": 1790607040.7785048
+    },
+    {
+      "logical_call_id": 8,
+      "agent_id": "gpt-5.5",
+      "provider": "lingyu",
+      "model": "gpt-5.5",
+      "family": "openai-gpt",
+      "request_digest": "cbf2c96fc64ad58c5ab93bc2b1f83a01",
+      "ok": true,
+      "usage": {
+        "input": 5204,
+        "output": 1024,
+        "cached": 3840
+      },
+      "response_digest": "5d5a34fb11494a0763f20eab9442449f",
+      "source": "provider",
+      "memo_hit": "unknown",
+      "transport_retry_count": "unknown",
+      "latency_s": 31.621,
+      "timestamp": 1790607072.4434228
+    },
+    {
+      "logical_call_id": 9,
+      "agent_id": "glm-4-flash",
+      "provider": "zhipu",
+      "model": "glm-4-flash",
+      "family": "zhipu-glm",
+      "request_digest": "dfe0353dcfb9533bd3bcdf504c227890",
+      "ok": true,
+      "usage": {
+        "input": 1468,
+        "output": 51,
+        "cached": null
+      },
+      "response_digest": "437266c03351fa5bbeea4024eed0a30c",
+      "source": "provider",
+      "memo_hit": "unknown",
+      "transport_retry_count": "unknown",
+      "latency_s": 5.378,
+      "timestamp": 1790607077.827124
+    },
+    {
+      "logical_call_id": 10,
+      "agent_id": "glm-4-flash",
+      "provider": "zhipu",
+      "model": "glm-4-flash",
+      "family": "zhipu-glm",
+      "request_digest": "2e49a4c5314a869fb59153fb2aef89b1",
+      "ok": true,
+      "usage": {
+        "input": 1476,
+        "output": 87,
+        "cached": null
+      },
+      "response_digest": "8ad8a2b289a5a9e2feac9fdf9ffe5d52",
+      "source": "provider",
+      "memo_hit": "unknown",
+      "transport_retry_count": "unknown",
+      "latency_s": 5.889,
+      "timestamp": 1790607083.7222686
+    },
+    {
+      "logical_call_id": 11,
+      "agent_id": "gpt-5.5",
+      "provider": "lingyu",
+      "model": "gpt-5.5",
+      "family": "openai-gpt",
+      "request_digest": "5b3e790b9d722fcdccdba89050436298",
+      "ok": true,
+      "usage": {
+        "input": 5848,
+        "output": 1495,
+        "cached": 3840
+      },
+      "response_digest": "aaf6264bbcbc49c09975bc28e154b178",
+      "source": "provider",
+      "memo_hit": "unknown",
+      "transport_retry_count": "unknown",
+      "latency_s": 86.233,
+      "timestamp": 1790607170.0055742
+    },
+    {
+      "logical_call_id": 12,
+      "agent_id": "glm-4-flash",
+      "provider": "zhipu",
+      "model": "glm-4-flash",
+      "family": "zhipu-glm",
+      "request_digest": "6c495b41c5ad50139b474b939caaf0c1",
+      "ok": true,
+      "usage": {
+        "input": 1932,
+        "output": 51,
+        "cached": null
+      },
+      "response_digest": "c10a1081eb613b9ec781a1e826ff11ad",
+      "source": "provider",
+      "memo_hit": "unknown",
+      "transport_retry_count": "unknown",
+      "latency_s": 4.448,
+      "timestamp": 1790607174.4593763
+    },
+    {
+      "logical_call_id": 13,
+      "agent_id": "gpt-5.5",
+      "provider": "lingyu",
+      "model": "gpt-5.5",
+      "family": "openai-gpt",
+      "request_digest": "d92d0ba39bd59ae5308b0475005db916",
+      "ok": true,
+      "usage": {
+        "input": 6337,
+        "output": 1752,
+        "cached": 3840
+      },
+      "response_digest": "9f981509b8c5cc8a2a18ac830ce808b9",
+      "source": "provider",
+      "memo_hit": "unknown",
+      "transport_retry_count": "unknown",
+      "latency_s": 211.353,
+      "timestamp": 1790607385.9155693
+    }
+  ],
+  "token_accounting": {
+    "input": 32014,
+    "output": 6107,
+    "cached": "unknown",
+    "note": "来自 provider 返回值原样记录；provider 未返回的字段记 unknown"
+  },
+  "memo_stats": {
+    "status": "unknown",
+    "why": "provider 返回值未暴露 memo 命中标志；VDC 日志显示 复用=0"
+  },
+  "vdc_result": {
+    "run_dir": "D:\\CoBid-Desk\\canary\\2-2A\\2-2A-real-canary-20260928\\run\\20260928-224920-be0494cd",
+    "state": "LOCK_RESOLVED",
+    "execution_allowed": true,
+    "ledger_size": 5,
+    "final_scheme_chars": 3216,
+    "error": null
+  },
+  "ledger_summary": {
+    "ledger_size": 5,
+    "objections": "O-0001..O-0005（3 blocking + 2 major）",
+    "repair": "2 轮定向修订（O-0004 第1轮 RESOLVED；O-0005 第1轮 VALIDATED→第2轮 RESOLVED）",
+    "note": "真实模型触发了 VDC 自身的有界返修协议，最终 LOCK_RESOLVED"
+  },
+  "dispatch_status": "DISPATCH_INVALID",
+  "dispatch_validation_issues": [
+    {
+      "detail": "没有 AVAILABLE + role(worker) 合格 + capability(planning,coding,reasoning) 满足的候选 Agent",
+      "kind": "NO_ELIGIBLE_AGENT",
+      "task_id": "T3"
+    }
+  ],
+  "task_dag": {
+    "tasks": [
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "T6"
+    ],
+    "topo_order": [
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "T6"
+    ],
+    "dependencies": {
+      "T1": [],
+      "T2": [
+        "T1"
+      ],
+      "T3": [
+        "T2"
+      ],
+      "T4": [
+        "T3"
+      ],
+      "T5": [
+        "T3",
+        "T4"
+      ],
+      "T6": [
+        "T5"
+      ]
+    }
+  },
+  "task_state_transitions": [],
+  "worker_actions": null,
+  "review_gate_decisions": null,
+  "evidence_results": null,
+  "checker_result": {
+    "verdict": "FAIL",
+    "checks": {
+      "1_expected_files_exist": {
+        "ok": false,
+        "detail": {
+          "analysis.json": false,
+          "execution_plan.json": false
+        }
+      }
+    },
+    "note": "无 deliverables ⇒ 按 frozen checker 判 FAIL；未改 checker"
+  },
+  "filesystem_diff_audit": {
+    "frozen_core_unchanged": true,
+    "frozen_core_drift": {},
+    "oh_repo_head_baseline": "121f9506fb31b418028dee655e293e118d56c171",
+    "oh_repo_head_now": "121f9506fb31b418028dee655e293e118d56c171",
+    "oh_repo_unchanged": true,
+    "canary_workspace_entries": [],
+    "canary_inputs_unmodified": true,
+    "allowed_changes_seen": [
+      "canary/2-2A/<run_id>/**"
+    ],
+    "unauthorized_side_effect": false,
+    "worker_wrote_anything": false,
+    "note": "Worker 从未执行（dispatch INVALID）⇒ workspace 无任何产物写入"
+  },
+  "terminal_outcome": "INVALID",
+  "failure_layer": "REAL_PROVIDER_DISPATCH_REJECTED",
+  "failure_analysis": "真实 Planner（gpt-5.5，1 次调用，211s）分解出 6 个 task；deterministic validator 拒绝开工，**只有一条**机械失败：T3 要求 capability(planning,coding,reasoning) 的 worker，而唯一 AVAILABLE+role(worker) 的模型 deepseek-chat 的 capabilities 为 reasoning/coding/critique/verify/logic —— **不含 planning**。⇒ 0 admission / 0 Worker / 0 Review，board 为空（门正确 fail closed）。**不得**为此改 registry/Team Builder/capability gate/task contract（本阶段明令禁止）。",
+  "allowed_conclusion": "REAL_PROVIDER_PLANNER_PATH_OBSERVED",
+  "allowed_conclusion_detail": "VDC 之后真实 Planner 被调用并产出可解析 DAG，但 dispatch 被既有 validator 拒绝 ⇒ **不得**写 REAL_PROVIDER_AUTONOMOUS_CONTROL_PATH_OBSERVED。最强允许表述：REAL_PROVIDER_PLANNER_PATH_OBSERVED（dispatch was rejected/invalid）。",
+  "not_proven": [
+    "dispatch admission",
+    "Workboard execution",
+    "Worker execution",
+    "ReviewGate acceptance",
+    "terminal SUCCESS",
+    "real-provider reliability",
+    "exactly-once",
+    "parallel/multi-worker",
+    "OpenHarmony execution"
+  ],
+  "real_provider_calls": 13,
+  "oh_repo_integrity_evidence": {
+    "head_baseline": "121f9506fb31b418028dee655e293e118d56c171",
+    "head_now": "121f9506fb31b418028dee655e293e118d56c171",
+    "unchanged": true
+  }
+}

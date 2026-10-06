@@ -1,0 +1,15 @@
+{
+  "checksum": "85abe757120ca19d3006cd8d3e750853bd0a59ceb151e6c548fc82b1db14817c",
+  "event_id": "0025-error",
+  "kind": "error",
+  "parent": null,
+  "payload": {
+    "detail": "步数用尽仍未通过提交契约",
+    "phase": "budget"
+  },
+  "prev": "0024-pair_pushed",
+  "schema_version": 2,
+  "seq": 25,
+  "stream_id": "T1",
+  "ts": 1790612847.6488297
+}

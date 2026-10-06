@@ -1,0 +1,139 @@
+{
+  "generated_at": "2026-09-29 22:11:52",
+  "rule": "以下表述在当前证据下禁止；**语义等价改写同样禁止**。",
+  "forbidden": [
+    {
+      "id": "F-01",
+      "text": "已完成 OpenHarmony 6.0.0.1 原生适配",
+      "why": "NOH-001..007 全 UNVERIFIED",
+      "equivalents_also_forbidden": [
+        "全面完成鸿蒙适配",
+        "鸿蒙原生适配完成"
+      ]
+    },
+    {
+      "id": "F-02",
+      "text": "已在 OpenHarmony 6.0.0.1 原生运行",
+      "why": "无 native 执行证据",
+      "equivalents_also_forbidden": [
+        "已在鸿蒙上跑起来",
+        "鸿蒙真机运行"
+      ]
+    },
+    {
+      "id": "F-03",
+      "text": "已完成 native OpenHarmony L4 双端通信验证",
+      "why": "无闭合链；formal run 未启动",
+      "equivalents_also_forbidden": [
+        "鸿蒙 L4 已验证"
+      ]
+    },
+    {
+      "id": "F-04",
+      "text": "L4 raw evidence chain 已闭合",
+      "why": "historical CHAIN_CLOSED=0；formal_run_count=0",
+      "equivalents_also_forbidden": [
+        "L4 链路已打通"
+      ]
+    },
+    {
+      "id": "F-05",
+      "text": "六项标准全部 PASS",
+      "why": "six criteria 定义未机械恢复",
+      "equivalents_also_forbidden": [
+        "六项验收全通过"
+      ]
+    },
+    {
+      "id": "F-06",
+      "text": "MatePad 11 已作为 native OpenHarmony execution node 验证",
+      "why": "MP-002 UNVERIFIED",
+      "equivalents_also_forbidden": [
+        "本项目使用 HarmonyOS 终端作为用户侧交互入口，展示分布式 Agent 协商过程；核心协商实验与通信验证运行于 OpenHarmony 兼容环境（openEuler Embedded + DSoftBus 兼容栈 + QEMU）中。"
+      ]
+    },
+    {
+      "id": "F-07",
+      "text": "CoBid 已完成真实环境端到端自主执行",
+      "why": "最强为 WORKER_EXECUTION_PATH，仅 T1",
+      "equivalents_also_forbidden": [
+        "全链路真实跑通"
+      ]
+    },
+    {
+      "id": "F-08",
+      "text": "所有 Planner tasks 均完成真实执行",
+      "why": "T2/T3 未执行",
+      "equivalents_also_forbidden": [
+        "全部任务执行完成"
+      ]
+    },
+    {
+      "id": "F-09",
+      "text": "ReviewGate 已经过 real-provider execution path 验证",
+      "why": "ReviewGate 未运行、Reviewer=0",
+      "equivalents_also_forbidden": [
+        "审查环节已验证"
+      ]
+    },
+    {
+      "id": "F-10",
+      "text": "exactly-once execution 已证明",
+      "why": "未证明",
+      "equivalents_also_forbidden": [
+        "精确一次语义"
+      ]
+    },
+    {
+      "id": "F-11",
+      "text": "competition ready",
+      "why": "证据边界未闭合",
+      "equivalents_also_forbidden": [
+        "已可提交验收"
+      ]
+    },
+    {
+      "id": "F-12",
+      "text": "production ready",
+      "why": "未证明",
+      "equivalents_also_forbidden": [
+        "达到生产可用"
+      ]
+    },
+    {
+      "id": "F-13",
+      "text": "本机不存在 kernel",
+      "why": "仅证明已检查的项目资产范围内未发现",
+      "equivalents_also_forbidden": [
+        "机器上没有内核"
+      ]
+    },
+    {
+      "id": "F-14",
+      "text": "运行时依赖已证明满足",
+      "why": "仅 static DT_NEEDED 字符串级近似，无真实 guest loader execution",
+      "equivalents_also_forbidden": [
+        "依赖链已验证"
+      ]
+    }
+  ]
+}
+
+---
+
+## Validation Note (Phase 2A-R)
+
+以下行含高风险词但**未映射到 supported claim**，按 repaired registry 应视为 design/future/forbidden：
+
+- L7 `已完成` ⇒ "text": "已完成 OpenHarmony 6.0.0.1 原生适配",
+- L7 `原生` ⇒ "text": "已完成 OpenHarmony 6.0.0.1 原生适配",
+- L11 `原生` ⇒ "鸿蒙原生适配完成"
+- L16 `原生` ⇒ "text": "已在 OpenHarmony 6.0.0.1 原生运行",
+- L17 `native` ⇒ "why": "无 native 执行证据",
+- L25 `已完成` ⇒ "text": "已完成 native OpenHarmony L4 双端通信验证",
+- L25 `native` ⇒ "text": "已完成 native OpenHarmony L4 双端通信验证",
+- L28 `已验证` ⇒ "鸿蒙 L4 已验证"
+- L41 `全部` ⇒ "text": "六项标准全部 PASS",
+- L41 `PASS` ⇒ "text": "六项标准全部 PASS",
+- L49 `native` ⇒ "text": "MatePad 11 已作为 native OpenHarmony execution node 验证",
+- L57 `已完成` ⇒ "text": "CoBid 已完成真实环境端到端自主执行",

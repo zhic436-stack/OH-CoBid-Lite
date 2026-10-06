@@ -1,0 +1,30 @@
+{
+  "agent": "deepseek-chat",
+  "calls": 3,
+  "changed_resources": [
+    "sandbox/a.txt"
+  ],
+  "deliverables": [
+    "sandbox/a.txt"
+  ],
+  "detail": "",
+  "evidence_results": [
+    {
+      "evidence": "python -c pass",
+      "executed": true,
+      "exit_code": 0,
+      "output": "",
+      "passed": true
+    }
+  ],
+  "log_dir": "D:\\CoBid-Desk\\results\\phase3b-r1\\smoke-run-root\\run\\20261001-142557-f938f520\\orchestration\\worker-logs\\T1",
+  "ok": true,
+  "status": "SUBMITTED",
+  "steps": 3,
+  "task_id": "T1",
+  "tokens_in": 33,
+  "tokens_out": 21,
+  "unexpected_changes": [],
+  "unresolved_issues": [],
+  "workspace": "D:\\CoBid-Desk\\results\\phase3b-r1\\smoke-run-root\\workspace"
+}

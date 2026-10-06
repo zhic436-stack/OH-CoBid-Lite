@@ -1,0 +1,105 @@
+{
+  "fallback_note": "GLM 族主 Critic 首选 glm-5.3，fallback glm-4.6；glm-4-flash 只作低成本模式。异构按 family 算，不按模型名算。",
+  "smoke_note": "2026-09-19 单次 smoke 实测：gpt-5.5 通过且返回规定结构；gpt-5.6 / gpt-5.4 返回 HTTP 404；glm-5.3 / glm-4.6 返回体不含 choices。未重试（按不反复死磕外部平台的规则）。",
+  "planner": "deepseek-chat",
+  "critics": [
+    "gpt-5.5"
+  ],
+  "verifiers": [
+    "glm-5.3"
+  ],
+  "agents": [
+    {
+      "agent_id": "gpt-5.5",
+      "model": "gpt-5.5",
+      "base_url_ref": "LINGYU_BASE_URL",
+      "key_ref": "LINGYU_API_KEY",
+      "request_dialect": {
+        "stream": true,
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    {
+      "agent_id": "glm-4-flash",
+      "model": "glm-5.3-flash",
+      "base_url_ref": "ZHIPU_BASE_URL",
+      "key_ref": "ZHIPU_API_KEY",
+      "request_dialect": {
+        "stream": true
+      }
+    },
+    {
+      "agent_id": "deepseek-chat",
+      "model": "deepseek-v4.1-flash",
+      "base_url_ref": "DEEPSEEK_BASE_URL",
+      "key_ref": "DEEPSEEK_API_KEY",
+      "request_dialect": {
+        "thinking": {
+          "type": "disabled"
+        },
+        "stream": true
+      }
+    },
+    {
+      "agent_id": "glm-5.3",
+      "model": "glm-5.3-flash",
+      "base_url_ref": "ZHIPU_BASE_URL",
+      "key_ref": "ZHIPU_API_KEY",
+      "request_dialect": {
+        "stream": true
+      }
+    },
+    {
+      "agent_id": "glm-4.6",
+      "model": "glm-4.6",
+      "base_url_ref": "ZHIPU_BASE_URL",
+      "key_ref": "ZHIPU_API_KEY"
+    },
+    {
+      "agent_id": "gpt-5.6",
+      "model": "gpt-5.6",
+      "base_url_ref": "LINGYU_BASE_URL",
+      "key_ref": "LINGYU_API_KEY"
+    },
+    {
+      "agent_id": "gpt-5.4",
+      "model": "gpt-5.4",
+      "base_url_ref": "LINGYU_BASE_URL",
+      "key_ref": "LINGYU_API_KEY"
+    }
+  ],
+  "policy": {
+    "max_escalation": 1,
+    "max_repair_rounds": 2,
+    "allowed_kinds": [
+      "command",
+      "rule",
+      "none"
+    ],
+    "command_allow_prefix": [
+      "python ",
+      "python3 ",
+      "pytest",
+      "echo "
+    ],
+    "command_denylist": [
+      "rm ",
+      "del ",
+      "format",
+      ">",
+      ">>",
+      "|",
+      "&",
+      "curl",
+      "wget",
+      "Invoke-",
+      "Remove-",
+      "shutdown",
+      "rmdir"
+    ],
+    "command_timeout_s": 30
+  },
+  "binding_note": "2026-10-04 r169 部署级 role binding 与 models.json / team_builder 现场选择对齐：planner=deepseek-chat（GPT/GLM 长调用在该中转均越界）、critics=[gpt-5.5]、verifiers=[glm-5.3]；gpt-5.5 需 {\"thinking\":{\"type\":\"disabled\"}} 才能在该中转 ~60s 硬切内产出完整 critic JSON（实测 20.0s / finish_reason=stop）；glm-4-flash 与 glm-5.3 同绑 physical glm-5.3-flash ⇒ 不作第二个判定者。constitutional invariants 未变。"
+}

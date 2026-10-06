@@ -1,0 +1,38 @@
+{
+  "phase": "2-2B",
+  "capability_under_audit": "planning",
+  "classification": "PLANNING_SEMANTICS_AMBIGUOUS",
+  "evidence": {
+    "vocabulary_includes_planning": true,
+    "vocabulary_is_role_aware": false,
+    "planning_holders_all_roles": [
+      "gpt-5.5",
+      "gpt-5.6"
+    ],
+    "planning_holders_worker_eligible": [],
+    "planning_holders_available": [
+      "gpt-5.5"
+    ],
+    "any_registry_worker_has_planning": false,
+    "predicate_is_role_scoped": true,
+    "role_and_capability_orthogonal": "registry 用 role_eligibility 表角色、capabilities 表能力，二者是**两个字段**；但 capability 的**词表**未按 role 过滤 ⇒ 呈现层非正交、判定层正交",
+    "documented_definition_of_planning": null,
+    "capability_enum_distinguishes_decomposition_vs_execution": false,
+    "capability_alias_or_normalization": "未发现",
+    "historical_source_hits": {
+      "archaeology_2_2B.py": 57,
+      "finalize_2_2A.py": 2,
+      "test_token_account.py": 1,
+      "token_account.py": 2
+    },
+    "accepted_dispatch_with_planning": [
+      {
+        "artifact": "D:/CoBid-Desk/canary/2-2A/2-2A-real-canary-20260928/run/20260928-224920-be0494cd/orchestration/dispatch.json",
+        "task": "T3",
+        "status": "DISPATCH_INVALID"
+      }
+    ]
+  },
+  "classification_source": "planner_dispatch.capability_universe（role-blind 词表） vs candidate_agents/validate_candidates（role-scoped 谓词）",
+  "classification_reason": "词表把 planning 作为合法 required_capability 提供给 Decomposer（producer 侧 role-blind），但没有任何 registry 条目同时满足 worker role + planning（consumer 侧 role-scoped）⇒ 同一 token 被**提供**却不可能被**满足**：两条规则互相矛盾，既不能判 Planner 违反 contract（它被明确提供了该 token），也不能判 Team 缺人（该序列历史上从未存在合法 planning worker）。"
+}

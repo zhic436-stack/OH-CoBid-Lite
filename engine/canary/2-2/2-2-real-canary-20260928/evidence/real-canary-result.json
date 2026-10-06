@@ -1,0 +1,99 @@
+{
+  "run_id": "2-2-real-canary-20260928",
+  "freeze_digest": "170a18bfbdb93dcf33515a698262760c0843c5d947b85382599bd89c07d59185",
+  "vdc": {
+    "run_dir": "D:\\CoBid-Desk\\canary\\2-2\\2-2-real-canary-20260928\\run\\20260928-222456-677b5124",
+    "state": "LOCK_RESOLVED",
+    "execution_allowed": true,
+    "ledger_size": 4,
+    "final_scheme_chars": 684
+  },
+  "real_calls_total": 6,
+  "orchestration": {
+    "error": "KeyError('agent_id')"
+  },
+  "terminal": "RUN_ERROR",
+  "agents_used": [
+    "deepseek-chat",
+    "glm-4-flash",
+    "gpt-5.5"
+  ],
+  "real_calls": [
+    {
+      "agent": "gpt-5.5",
+      "model": "gpt-5.5",
+      "provider": "lingyu",
+      "family": "openai-gpt",
+      "ok": true,
+      "usage": null,
+      "latency_s": 61.478
+    },
+    {
+      "agent": "deepseek-chat",
+      "model": "deepseek-chat",
+      "provider": "deepseek",
+      "family": "deepseek",
+      "ok": true,
+      "usage": null,
+      "latency_s": 2.95
+    },
+    {
+      "agent": "glm-4-flash",
+      "model": "glm-4-flash",
+      "provider": "zhipu",
+      "family": "zhipu-glm",
+      "ok": true,
+      "usage": null,
+      "latency_s": 4.219
+    },
+    {
+      "agent": "glm-4-flash",
+      "model": "glm-4-flash",
+      "provider": "zhipu",
+      "family": "zhipu-glm",
+      "ok": true,
+      "usage": null,
+      "latency_s": 4.284
+    },
+    {
+      "agent": "glm-4-flash",
+      "model": "glm-4-flash",
+      "provider": "zhipu",
+      "family": "zhipu-glm",
+      "ok": true,
+      "usage": null,
+      "latency_s": 7.923
+    },
+    {
+      "agent": "glm-4-flash",
+      "model": "glm-4-flash",
+      "provider": "zhipu",
+      "family": "zhipu-glm",
+      "ok": true,
+      "usage": null,
+      "latency_s": 4.205
+    }
+  ],
+  "real_calls_by_model": {
+    "gpt-5.5": {
+      "count": 1,
+      "provider": "lingyu",
+      "family": "openai-gpt"
+    },
+    "deepseek-chat": {
+      "count": 1,
+      "provider": "deepseek",
+      "family": "deepseek"
+    },
+    "glm-4-flash": {
+      "count": 4,
+      "provider": "zhipu",
+      "family": "zhipu-glm"
+    }
+  },
+  "budget": {
+    "max_real_provider_calls": 46,
+    "used": 6,
+    "exceeded": false
+  }
+}

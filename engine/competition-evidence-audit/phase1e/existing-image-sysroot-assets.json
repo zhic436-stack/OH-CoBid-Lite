@@ -1,0 +1,52 @@
+{
+  "generated_at": "2026-09-29 21:54:55",
+  "read_only": true,
+  "scan_roots": [
+    {
+      "root": "D:\\OH-CoBid-Lite",
+      "max_depth": 2
+    },
+    {
+      "root": "D:\\",
+      "max_depth": 1
+    },
+    {
+      "root": "E:\\",
+      "max_depth": 1
+    },
+    {
+      "root": "C:\\Users\\21828\\Downloads",
+      "max_depth": 2
+    },
+    {
+      "root": "C:\\Users\\21828\\scoop",
+      "max_depth": 3
+    },
+    {
+      "root": "C:\\ProgramData\\chocolatey",
+      "max_depth": 3
+    },
+    {
+      "root": "C:\\Users\\21828\\AppData\\Local\\Microsoft\\WinGet\\Packages",
+      "max_depth": 3
+    }
+  ],
+  "images_found": [
+    {
+      "path": "D:\\OH-CoBid-Lite\\.codex-build\\probe.raw",
+      "size": 240000,
+      "name_matches_keyword": false
+    },
+    {
+      "path": "D:\\OH-CoBid-Lite\\.codex-build\\probe2.raw",
+      "size": 240000,
+      "name_matches_keyword": false
+    }
+  ],
+  "image_count": 2,
+  "bootable_image_found": false,
+  "sysroot_candidates": [],
+  "sysroot_found": false,
+  "note_domain_rule": "SYSROOT_FOUND ≠ BOOTABLE_IMAGE_FOUND（§12）",
+  "hash_policy": "未对 >64MB 文件计算 SHA256（§8 成本纪律）"
+}

@@ -1,0 +1,15 @@
+{
+  "frozen_core_unchanged": true,
+  "frozen_core_drift": {},
+  "oh_repo_head_baseline": "121f9506fb31b418028dee655e293e118d56c171",
+  "oh_repo_head_now": "121f9506fb31b418028dee655e293e118d56c171",
+  "oh_repo_unchanged": true,
+  "canary_workspace_entries": [],
+  "canary_inputs_unmodified": true,
+  "allowed_changes_seen": [
+    "canary/2-2A/<run_id>/**"
+  ],
+  "unauthorized_side_effect": false,
+  "worker_wrote_anything": false,
+  "note": "Worker 从未执行（dispatch INVALID）⇒ workspace 无任何产物写入"
+}

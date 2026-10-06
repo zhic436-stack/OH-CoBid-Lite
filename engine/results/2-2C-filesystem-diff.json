@@ -1,0 +1,13 @@
+{
+  "phase": "2-2C",
+  "frozen_core_unchanged": true,
+  "frozen_core_drift": {},
+  "oh_repo_head_baseline": "121f9506fb31b418028dee655e293e118d56c171",
+  "oh_repo_head_now": "121f9506fb31b418028dee655e293e118d56c171",
+  "oh_repo_unchanged": true,
+  "canary_workspace_entries": [],
+  "unauthorized_side_effect": false,
+  "allowed_changes_seen": [
+    "canary/2-2C/<run_id>/**"
+  ]
+}

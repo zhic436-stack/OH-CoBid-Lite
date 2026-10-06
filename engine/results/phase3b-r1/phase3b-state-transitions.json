@@ -1,0 +1,70 @@
+{
+  "phase3b_run_id": "PHASE3B-R1-REAL-CANARY-20260930-010530",
+  "execution_freeze_digest": "5eaae4c329581b4d1ec00a94cd1d37edca0a7bd7bb2d2bedc86864e6bf792c53",
+  "r1_exact_run": "20261001-142558-adba50b3",
+  "r1_run_path": "results\\phase3b-r1\\smoke-run-root\\run\\20261001-142558-adba50b3",
+  "generated_at": "2026-10-01 14:35:47",
+  "postrun_readonly": true,
+  "task_transitions": [
+    {
+      "task_id": "T1",
+      "state": "BLOCKED",
+      "owner": "deepseek-chat",
+      "blocked_reason": "步数用尽（6 步）仍未通过完成契约",
+      "history": [
+        {
+          "at": 1790836095.2016091,
+          "state": "READY",
+          "owner": "deepseek-chat",
+          "event": "CLAIM"
+        },
+        {
+          "at": 1790836095.2035182,
+          "state": "RUNNING",
+          "owner": "deepseek-chat",
+          "event": "TRANSITION",
+          "reason": ""
+        },
+        {
+          "at": 1790836101.6373882,
+          "state": "BLOCKED",
+          "owner": "deepseek-chat",
+          "event": "TRANSITION",
+          "reason": "步数用尽（6 步）仍未通过完成契约"
+        }
+      ]
+    },
+    {
+      "task_id": "T2",
+      "state": "READY",
+      "owner": null,
+      "blocked_reason": null,
+      "history": []
+    },
+    {
+      "task_id": "T3",
+      "state": "READY",
+      "owner": null,
+      "blocked_reason": null,
+      "history": []
+    },
+    {
+      "task_id": "T4",
+      "state": "READY",
+      "owner": null,
+      "blocked_reason": null,
+      "history": []
+    }
+  ],
+  "journal_steps": [
+    "0001-vdc_checked.json",
+    "0002-dispatch_intent.json",
+    "0003-dispatch_committed.json",
+    "0004-admission_intent.json",
+    "0005-admission_committed.json",
+    "0006-worker_intent-T1.json",
+    "0007-worker_returned-T1.json",
+    "0008-locks_released_after_blocked-T1.json",
+    "0009-run_terminal_committed.json"
+  ]
+}

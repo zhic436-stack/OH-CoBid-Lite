@@ -1,0 +1,20 @@
+{
+  "checksum": "c3be27eb13e75fbfa771cfc218de85ff5e55be63ed63a1dd718cd92a1d6b893e",
+  "context_pack": {
+    "id": "legacy-full-history",
+    "version": 1
+  },
+  "created_at": 1790612790.9403899,
+  "latest_seq": 8,
+  "latest_step_id": "locks_released_after_blocked-T1",
+  "meta": {
+    "kind": "2-1 orchestrator",
+    "owner": "orchestrator"
+  },
+  "run_id": "orchestration",
+  "schema_version": 1,
+  "status": "RUNNING",
+  "step_count": 8,
+  "updated_at": 1790612847.670788,
+  "workflow_fingerprint": null
+}

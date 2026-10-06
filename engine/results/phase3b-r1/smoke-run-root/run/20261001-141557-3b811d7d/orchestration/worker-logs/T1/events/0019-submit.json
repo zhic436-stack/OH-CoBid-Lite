@@ -1,0 +1,40 @@
+{
+  "checksum": "969635782a10036b2ce5ae5ccc322e1ab5dae8ce5f95f8f04acde8a100176fe7",
+  "event_id": "0019-submit",
+  "kind": "submit",
+  "parent": "0018-model_call",
+  "payload": {
+    "claim": {
+      "action": "submit",
+      "changed_resources": [
+        "sandbox/a.txt"
+      ],
+      "deliverables": [
+        "sandbox/a.txt"
+      ],
+      "evidence_claims": [],
+      "unresolved_issues": []
+    },
+    "contract": {
+      "changed_resources": [],
+      "evidence_results": [
+        {
+          "evidence": "python -c pass",
+          "executed": true,
+          "exit_code": 0,
+          "output": "",
+          "passed": true
+        }
+      ],
+      "problems": [
+        "changed_resources 与实际交付改动不一致：实际=[] 你声明=[\"sandbox/a.txt\"]"
+      ],
+      "removed": []
+    }
+  },
+  "prev": "0018-model_call",
+  "schema_version": 2,
+  "seq": 19,
+  "stream_id": "T1",
+  "ts": 1790835357.832625
+}

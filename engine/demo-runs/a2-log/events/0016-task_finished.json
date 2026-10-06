@@ -1,0 +1,41 @@
+{
+  "checksum": "52e99e2e87352c8baf90ece76585f18cfbd25d8bb36f2a69a346dd0eb121fd41",
+  "event_id": "0016-task_finished",
+  "kind": "task_finished",
+  "parent": null,
+  "payload": {
+    "agent": "deepseek-chat",
+    "calls": 5,
+    "changed_resources": [
+      "sandbox/port_util.py"
+    ],
+    "deliverables": [
+      "sandbox/port_util.py 的修复版"
+    ],
+    "detail": "",
+    "evidence_results": [
+      {
+        "evidence": "python -m pytest sandbox/test_port_util.py -q",
+        "executed": true,
+        "exit_code": 0,
+        "output": ".....                                                                    [100%]\r\n5 passed in 0.01s\r\n",
+        "passed": true
+      }
+    ],
+    "log_dir": "D:\\CoBid-Desk\\demo-runs\\a2-log",
+    "ok": true,
+    "status": "SUBMITTED",
+    "steps": 5,
+    "task_id": "T1",
+    "tokens_in": 5920,
+    "tokens_out": 270,
+    "unexpected_changes": [],
+    "unresolved_issues": [],
+    "workspace": "D:\\CoBid-Desk\\demo-ws\\a2"
+  },
+  "prev": "0015-submit",
+  "schema_version": 1,
+  "seq": 16,
+  "stream_id": "T1",
+  "ts": 1790266069.507833
+}

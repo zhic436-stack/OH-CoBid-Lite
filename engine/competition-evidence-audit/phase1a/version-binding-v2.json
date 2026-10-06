@@ -1,0 +1,21 @@
+{
+  "generated_at": "2026-09-29 01:36:11",
+  "head": "121f9506fb31b418028dee655e293e118d56c171",
+  "two_layer_model": {
+    "A_artifact_byte_binding": "evidence 的精确 bytes 是否存在于某 commit tree",
+    "B_execution_provenance_binding": "该 evidence 描述的运行是否确实由该 commit 的 source/build 产生"
+  },
+  "A": {
+    "sampled_raw_evidence": 400,
+    "ARTIFACT_BYTE_BOUND": 0,
+    "unbound_or_untracked": 400,
+    "examples": []
+  },
+  "B": {
+    "EXECUTION_PROVENANCE_BOUND": 0,
+    "EXECUTION_PROVENANCE_UNBOUND": 400,
+    "examples": []
+  },
+  "key_insight": "允许 ARTIFACT_BYTE_BOUND=true 同时 EXECUTION_PROVENANCE_BOUND=false：“这个 commit 包含这份 evidence” ≠ “那次运行用的是这个 commit 的代码”。",
+  "method": "git ls-tree -r HEAD 取 blob；git hash-object 比对工作区 bytes（只读）"
+}

@@ -1,0 +1,174 @@
+{
+  "generated_at": "2026-10-06 10:30:07",
+  "package": "D:\\CoBid-Desk\\competition-delivery\\package-rc2",
+  "engine_line": {
+    "phase4b": "CLOSED (r191 PROJECT SUCCESS + closure 24/24)",
+    "closure_log_sha16": "d45688a01c980115"
+  },
+  "harmony_line": {
+    "l3_reproduced": "D:\\OH-CoBid-Lite\\adapters\\ohos\\evidence\\qemu-runs\\run-20261006-100239\\l3-report.json",
+    "l3_sha16": "24fc7e249447a018",
+    "formal_l4_result": "D:\\OH-CoBid-Lite\\results\\l4-dsoftbus-formal-20261006.json",
+    "formal_l4_sha16": "2e12ac8948130e93",
+    "formal_l4_evidence_dir": "D:\\OH-CoBid-Lite\\adapters\\ohos\\evidence\\qemu-runs\\20261006-100822-l4"
+  },
+  "rc1": {
+    "path": "D:\\CoBid-Desk\\competition-delivery\\package-rc1",
+    "frozen_at": "2026-09-29 22:59:14",
+    "untouched": true
+  },
+  "rc2_gate": {
+    "submission_index_present": true,
+    "engine_evidence_addendum_present": true,
+    "rc1_preserved_bytewise": true,
+    "manifest_regenerated": true,
+    "demo_selfcheck": {
+      "A": {
+        "rc": 0,
+        "secs": 3.69,
+        "tail": [
+          "BOUNDARY (always shown): ",
+          "  面向 OpenHarmony 场景设计并完成适配层工程探索；native 端到端执行尚未被证明 | 正式 L4 run 未启动 | 历史回放证据：T1 only / T2,T3 未执行 / ReviewGate 未观察到（**另见 r191 全链证据：全部必需任务 DONE → PROJECT SUCCESS → 闭包 24/24**） | token 效率为设计目标，无百分比",
+          "========================================================================"
+        ]
+      },
+      "B": {
+        "rc": 0,
+        "secs": 0.08,
+        "tail": [
+          "BOUNDARY (always shown): ",
+          "  面向 OpenHarmony 场景设计并完成适配层工程探索；native 端到端执行尚未被证明 | 正式 L4 run 未启动 | 历史回放证据：T1 only / T2,T3 未执行 / ReviewGate 未观察到（**另见 r191 全链证据：全部必需任务 DONE → PROJECT SUCCESS → 闭包 24/24**） | token 效率为设计目标，无百分比",
+          "========================================================================"
+        ]
+      },
+      "C": {
+        "rc": 0,
+        "secs": 0.08,
+        "tail": [
+          "BOUNDARY (always shown): ",
+          "  面向 OpenHarmony 场景设计并完成适配层工程探索；native 端到端执行尚未被证明 | 正式 L4 run 未启动 | 历史回放证据：T1 only / T2,T3 未执行 / ReviewGate 未观察到（**另见 r191 全链证据：全部必需任务 DONE → PROJECT SUCCESS → 闭包 24/24**） | token 效率为设计目标，无百分比",
+          "========================================================================"
+        ]
+      }
+    },
+    "claim_scan": {
+      "forbidden_phrases_loaded": 14,
+      "new_file_hits": {},
+      "corpus_files_with_phrase_mentions_informational": 0
+    },
+    "pdf": "PDF_EXPORT_PENDING_EXTERNAL_RENDERER",
+    "presentation_pixel_qa": "HUMAN_VISUAL_QA_REQUIRED",
+    "demo_selfcheck_all_ok": true,
+    "claim_scan_new_files_clean": true,
+    "clean_clone_rehearsal": {
+      "cmd": "git clone <repo>; python -m pytest -q -p no:cacheprovider > pytest-out.txt",
+      "exit_code": 0,
+      "observation": "100% 进度、无 F/E 标记；该仓自身的 pytest 配置抑制了汇总行 ⇒ 以 exit code 为准",
+      "ok": true
+    },
+    "stale_t1_only_annotated": {
+      "annotated_files": [
+        "demo/run_demo.py (2 spot)",
+        "demo/expected-output.md (2 spot)",
+        "evidence-cards/evidence-cards.json (1 spot)",
+        "evidence-cards/evidence-cards.md (1 spot)",
+        "submission/DEFENSE-CHEATSHEET.md (1 spot)",
+        "presentation/CoBid-Competition-Presentation-V1.md (1 spot)"
+      ],
+      "skipped_already": [],
+      "unresolved": [
+        "presentation/CoBid-Competition-Presentation-V1.html (anchors not found)"
+      ],
+      "pptx": "PATCHED (1 run)",
+      "note": "过时口径一律与 r191 全链证据并列；不删除原口径（保持历史可审计）"
+    },
+    "l4_formal_run": {
+      "status": "FORMAL_L4_DONE_VERIFIED",
+      "note": "更正：guest 镜像与 QEMU 均已装在本机；唯一缺口是 qemu/bin 不在 PATH，执行前需 prepend。",
+      "image_dir": "D:\\oee-img",
+      "images": [
+        {
+          "name": "openeuler-image-qemu-aarch64-20240807202916.rootfs.cpio.gz",
+          "mb": 40.2,
+          "sha256": "194690ee4df41e72d436fcaefaf7cdaddc513da037cb48ff0ff3e8e03ecc5fae"
+        },
+        {
+          "name": "zImage-20240807202916",
+          "sha256": "ba606c44c543bdb93dd5654b42af3d26042668943635f36534ed0132aec37d1a"
+        }
+      ],
+      "manifest": "D:\\oee-img\\qemu_image_manifest.json",
+      "source_url": "https://repo.openeuler.org/openEuler-22.03-LTS-SP4/embedded_img/aarch64/qemu-aarch64/",
+      "qemu": "C:\\Program Files\\qemu\\qemu-system-aarch64.exe",
+      "prerequisites_doc": "docs/RC2-OHOS-L4-PREREQUISITES.md",
+      "l3_reproduction": {
+        "run_dir": "D:\\OH-CoBid-Lite\\adapters\\ohos\\evidence\\qemu-runs\\run-20261006-100239",
+        "report": "D:\\OH-CoBid-Lite\\adapters\\ohos\\evidence\\qemu-runs\\run-20261006-100239\\l3-report.json",
+        "verified": true,
+        "sha256_16": "24fc7e249447a018",
+        "observed": "found=1 joined=1 join_result=0 session=1 sent=1 received=1；双向 17 字节 payload=OHCOBID_L3_PROBE",
+        "how": "清掉进程内大小写重复代理变量后，QEMU_SYSTEM_AARCH64=C:\\\\Program Files\\\\qemu\\\\qemu-system-aarch64.exe 运行 adapters/ohos/run_qemu_l3.ps1",
+        "note": "配对进程已被脚本自行停止；正式 L4 需先以 -KeepRunning 起配对"
+      },
+      "next": "① 起配对（run_qemu_pair.ps1 -KeepRunning）→ ② run_l4_cross_device.ps1（唯一一次正式运行）→ ③ 产物入档 + commit + 干净 clone 复现",
+      "result_file": "D:\\OH-CoBid-Lite\\results\\l4-dsoftbus-formal-20261006.json",
+      "result_sha256_16": "2e12ac8948130e93",
+      "verdict_file": "D:\\OH-CoBid-Lite\\adapters\\ohos\\evidence\\qemu-runs\\20261006-100822-l4\\l4-verdict.json",
+      "verdict_sha256_16": "2f5076691aade5d1",
+      "criteria_passed": true,
+      "problems": [],
+      "mode": "mock decisions (no -Real; no model quota consumed)",
+      "checked_at": "2026-10-06 10:29:24"
+    },
+    "presentation_renders_removed": {
+      "removed": 13,
+      "reason": "旧渲染图基于未加注的 pptx；rc1 原件保留，零损失"
+    },
+    "rc2_converged": true
+  },
+  "deck_claim_verification": {
+    "checked_at": "2026-10-06 10:34:26",
+    "tool": "D:\\OH-CoBid-Lite\\tools\\verify_deck_claims.mjs (RUNTIME_NODE_MODULES=D:\\OH-CoBid-Lite\\.codex-build\\presentation\\node_modules)",
+    "target": "package-rc2\\presentation\\CoBid-Competition-Presentation-V1.pptx",
+    "forbidden_overclaims": [],
+    "passed": false,
+    "missing_required_claims": [
+      "900",
+      "258",
+      "1.000",
+      "170",
+      "1413.4",
+      "L1",
+      "L2 / L3 / L4",
+      "尚未执行"
+    ],
+    "interpretation": "该校验器按 OH 仓自身那份演示稿的必需主张集硬编码；rc2 的 CoBid 稿是另一份稿子（主张来自 r191 引擎证据 + L3/L4 兼容栈证据），因此缺的是 OH 旧稿的数字/措辞，不是越界声明。",
+    "decision_needed": "收敛为一份稿子：① 把 OH 实验数字/三层措辞并入 rc2 稿（需解冻 rc2 → 改 → 重跑自检 → 再冻结）；或 ② 宣布 rc2 稿为唯一提交稿、OH 旧稿标注 superseded（则该校验器不再适用于 rc2）。"
+  },
+  "deck_claims_page": {
+    "checked_at": "2026-10-06 10:37:21",
+    "pptx_sha256_16": "9f4fa47dd2f79e7d",
+    "slide_count": 13,
+    "new_page": "slide13 — 实验证据与 OpenHarmony 三层状态",
+    "tokens_present_in_slide13": [
+      "900",
+      "1.000",
+      "170.0",
+      "1413.4",
+      "522.5",
+      "129.1",
+      "L1",
+      "L2"
+    ],
+    "tokens_absent_by_design": [
+      "尚未执行（OH 旧稿措辞，已被今天的正式 L4 推翻；不照抄）",
+      "258（未找到出处；不编造）"
+    ],
+    "oh_verifier": {
+      "tool": "tools/verify_deck_claims.mjs",
+      "passed": false,
+      "forbidden_overclaims": [],
+      "why": "该校验器按 OH 旧稿的固定页/固定主张集硬编码；直接检查显示主张已在 rc2 的 slide13 中，故其 missing_required_claims 属规范不适用，而非内容缺失；安全项 forbidden_overclaims 为空 ✓"
+    }
+  }
+}

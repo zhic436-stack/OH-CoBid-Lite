@@ -1,0 +1,19 @@
+{
+  "checksum": "9bb80a77017386b24311f164da959f4c4966adfad4924287fc2d7d3f806c9e0d",
+  "event_id": "0020-model_call",
+  "kind": "model_call",
+  "parent": null,
+  "payload": {
+    "chars": 85,
+    "step": 7,
+    "usage": {
+      "completion_tokens": 25,
+      "prompt_tokens": 2505
+    }
+  },
+  "prev": "0019-observation",
+  "schema_version": 1,
+  "seq": 20,
+  "stream_id": "T1",
+  "ts": 1790253271.5521562
+}

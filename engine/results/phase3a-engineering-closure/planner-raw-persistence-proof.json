@@ -1,0 +1,15 @@
+{
+  "raw_dir": "C:\\Users\\21828\\AppData\\Local\\Temp\\pytest-of-21828\\pytest-972\\test_d4_raw_artifact_produced_0\\run\\planner-raw",
+  "files": [
+    "planner-raw-orchestration-001-12142cd3ad02.json"
+  ],
+  "record": {
+    "run_id": "orchestration",
+    "call_seq": 1,
+    "provider": "lingyu",
+    "model": "gpt-5.5",
+    "sha256": "12142cd3ad022f82e9a5848d2e5de14cb28b22da105ed85bd1f6a7ab1a19b681",
+    "authority": "provenance_only_not_executable"
+  },
+  "digest_recomputed_ok": true
+}

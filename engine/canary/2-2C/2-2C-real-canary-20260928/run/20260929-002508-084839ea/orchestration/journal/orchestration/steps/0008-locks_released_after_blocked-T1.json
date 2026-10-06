@@ -1,0 +1,32 @@
+{
+  "checksum": "2b32567f4a3ce5152e4dcc2cf5f15fb79d60c4ac7c8c2b20af7df0eada7e2e8b",
+  "context_pack": {
+    "id": "legacy-full-history",
+    "version": 1
+  },
+  "created_at": 1790612847.669373,
+  "extra": {},
+  "parent_step_id": null,
+  "run_id": "orchestration",
+  "schema_version": 1,
+  "seq": 8,
+  "state_after": {
+    "keys": [
+      "input/requirements.md",
+      "input/component_catalog.json"
+    ],
+    "result": {
+      "ok": true,
+      "reason": "RELEASED",
+      "released": [
+        "d:/cobid-desk/canary/2-2c/2-2c-real-canary-20260928/workspace/input/component_catalog.json",
+        "d:/cobid-desk/canary/2-2c/2-2c-real-canary-20260928/workspace/input/requirements.md"
+      ],
+      "skipped": []
+    }
+  },
+  "state_before": {},
+  "status": "OK",
+  "step_id": "locks_released_after_blocked-T1",
+  "workflow_fingerprint": null
+}

@@ -1,0 +1,31 @@
+{
+  "checksum": "2ab3edad4ee7ee06247c96532ee0b5f82630ce71f1230c750bc36b44f021bb7a",
+  "event_id": "0021-pair_pushed",
+  "kind": "pair_pushed",
+  "parent": null,
+  "payload": {
+    "assistant_raw": "{\"action\": \"write_file\", \"path\": \"sandbox/port_util.py\", \"content\": \"\\\"\\\"\\\"待审工件：从配置字典里取出服务监听端口。\\\"\\\"\\\"\\n\\nDEFAULT_PORT = 8080\\n\\n\\ndef get_port(config):\\n    port = config.get(\\\"port\\\")\\n    if port is None:\\n        return DEFAULT_PORT\\n    return int(port)\\n\"}",
+    "command": null,
+    "content_sha256": null,
+    "exit_code": null,
+    "index": 4,
+    "kind": "write_file",
+    "ok": true,
+    "path": "sandbox/port_util.py",
+    "request": {
+      "action": "write_file",
+      "content": "\"\"\"待审工件：从配置字典里取出服务监听端口。\"\"\"\n\nDEFAULT_PORT = 8080\n\n\ndef get_port(config):\n    port = config.get(\"port\")\n    if port is None:\n        return DEFAULT_PORT\n    return int(port)\n",
+      "path": "sandbox/port_util.py"
+    },
+    "request_role": "semantic_evidence_only",
+    "serialization": "serialize_assistant",
+    "serialized_matches": true,
+    "sha256": "564efc7a8083f28f5d29b2985a81ba6e294200cfcc77abe485fe0598b5bc4b21",
+    "user_raw": "观察结果：{\"ok\": true, \"kind\": \"write_file\", \"path\": \"sandbox/port_util.py\", \"bytes\": 212, \"sha256\": \"564efc7a8083f28f5d29b2985a81ba6e294200cfcc77abe485fe0598b5bc4b21\"}"
+  },
+  "prev": "0020-observation",
+  "schema_version": 2,
+  "seq": 21,
+  "stream_id": "T1",
+  "ts": 1790525763.8899124
+}
