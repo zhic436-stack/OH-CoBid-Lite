@@ -1,0 +1,27 @@
+{
+  "RC1_generated": true,
+  "slide6_final_polish": true,
+  "slide4_5_frozen": true,
+  "slide8_9_accepted_as_of_structure": true,
+  "presentation_structural_qa": "PASS_WITH_NOTES",
+  "structural_qa_issues": [
+    "slide 8 font <12pt: [11.0, 11.0, 11.0]",
+    "slide 8 density high (767 chars)",
+    "slide 9 font <12pt: [11.0, 10.0, 11.0]"
+  ],
+  "presentation_pixel_qa": "HUMAN_VISUAL_QA_REQUIRED",
+  "slides_rendered": 12,
+  "rehearsal_1_seconds_machine": 0.14,
+  "rehearsal_2_seconds_machine": 0.25,
+  "scripted_live_seconds": 215,
+  "key_moment_stop_and_say": true,
+  "recorded_real_evidence_label": true,
+  "offline": "PASS",
+  "clean_start": "PASS",
+  "mode_A": true,
+  "mode_B": true,
+  "mode_C": true,
+  "external_dependencies": "D:\\CoBid-Desk 仅作可选 sys.path 探测；A/B/C 不依赖",
+  "substantive_contradictions": 0,
+  "pdf": "PDF_EXPORT_PENDING_EXTERNAL_RENDERER"
+}
