@@ -97,3 +97,23 @@ $ES = "D:\ohos-sdk\sdk\ets\ets\build-tools\ets-loader\bin\ark\build-win\bin\es2a
 
 ⇒ **手工链已完成 2/4 步**：资源编译 ✅（`resources.index`）、ArkTS 编译 ✅ 2 个文件（`contract.abc` / `EntryAbility.abc`）；
 剩余：带装饰器的 `Index.ets` 需 ets-loader UI 变换；以及打包 + 签名。
+
+## 离线签名尝试记录（2026-10-07 23:46）
+
+用 SDK 自带材料（`OpenHarmony.p12` 口令 123456 + `OpenHarmonyProfileDebug.pem` + `UnsgnedDebugProfileTemplate.json`）在**不依赖华为服务器**的前提下签包，脚本：[`sign-offline.ps1`](sign-offline.ps1)。
+
+| 步骤 | 结果 |
+|---|---|
+| 1 导出应用证书（keytool 从 p12 导出 `openharmony application release`） | ✅ `app-release-cert.pem`（已清理为单证书块 741B） |
+| 2 生成 profile JSON（`bundle-name` 改为 `com.ohcobid.lite.terminal`；有效期延长至 2050） | ✅ `ohcobid-profile.json` |
+| 3 **签 profile** | ✅ **`sign-profile success`** → `ohcobid.p7b`（3524 B） |
+| 4 签 HAP | ❌ `UNKNOWN_ERROR code:100 Illegal base64 character 20` |
+
+**第 4 步的原因**：`sign-app` 的 `-appCertFile` 要求**完整三级证书链**（leaf → intermediate → root），
+而 `keytool -exportcert` 只导出了 **leaf 一张**（实测：单证书块）。补齐链需要把 p12 中
+`openharmony application ca` / `openharmony application root ca` 一并导出并按序拼接。
+
+**即便补齐也仍不能装机**：签出的是 **OpenHarmony 调试证书**包，华为商用平板要求**华为签发**的证书与 profile。
+⇒ 该脚本的价值是"构建链完整性证据"，**不是**装机的可行路径。
+
+**真正的装机路径仍是 DevEco**：① 勾选自动签名（华为账号，产出华为签发 profile）② 通过 IDE 设备流程装 HDB 驱动（平板无无线调试）。
