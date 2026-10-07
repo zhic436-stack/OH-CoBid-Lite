@@ -41,6 +41,7 @@ if (-not $hvigorw) {
 Write-Host ("  hvigorw = " + $hvigorw.FullName)
 
 Write-Host "== 1/5 设备检查 ==" -ForegroundColor Cyan
+if ($Wireless) { Write-Host "  无线直连 $Wireless"; & $hdc tconn $Wireless; Start-Sleep -Seconds 2 }
 & $hdc list targets
 $targets = (& $hdc list targets) -join "`n"
 if ($targets -notmatch 'DBY|^\w{6,}$' -or $targets -match '\[Empty\]') {
