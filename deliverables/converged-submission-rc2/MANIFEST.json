@@ -1,10 +1,10 @@
 {
   "package": "converged-submission-rc2",
-  "revision": 5,
-  "generated_at": "2026-10-07 01:19:21",
+  "revision": 6,
+  "generated_at": "2026-10-07 21:23:05",
   "v1_untouched": true,
-  "file_count": 53,
-  "total_bytes": 364105,
+  "file_count": 54,
+  "total_bytes": 365601,
   "files": [
     {
       "path": "PHASE2C-FINAL-REPORT.md",
@@ -28,8 +28,8 @@
     },
     {
       "path": "RC2-FROZEN.json",
-      "bytes": 8432,
-      "sha256": "bdde61a3bb78cb1174662c99a095cc5c54d98596b8b2a1c069e2632c1e3a1837"
+      "bytes": 8458,
+      "sha256": "2539c49bde0f26a677184e2a4129c07ab71d1540cf5a1235ab1cd7e2f2407ca0"
     },
     {
       "path": "README.md",
@@ -38,8 +38,8 @@
     },
     {
       "path": "SUBMISSION-INDEX.md",
-      "bytes": 6504,
-      "sha256": "eba147348c62b04983722e25e9246464d27d1aabaac3769e9d0cb2e6543dc1be"
+      "bytes": 6610,
+      "sha256": "002c241c814f6b814cf58eeb70b6db91d4c342128d64d0f89a0fefb107125759"
     },
     {
       "path": "demo/DEMO-SCREEN-SCRIPT.md",
@@ -140,6 +140,11 @@
       "path": "docs/RC3-EVIDENCE-DISCIPLINE.md",
       "bytes": 3782,
       "sha256": "134016375293bbad9407a095c949459755a8a31f5759ff70d3b3c64279db695b"
+    },
+    {
+      "path": "docs/RC3-MECHANISM-ABLATION.md",
+      "bytes": 1364,
+      "sha256": "3fa0747854664fe982931c46806f6d97fc557586788532178b134e35d7b87199"
     },
     {
       "path": "docs/RC3-PPT-SKELETON.md",

@@ -1,5 +1,5 @@
 {
-  "status": "FROZEN_REV5",
+  "status": "FROZEN_REV6",
   "package": "package-rc2",
   "derived_from": "package-rc1",
   "rc1_frozen_at": "2026-09-29 22:59:14",
@@ -168,10 +168,11 @@
     "prose_realign_completed": true,
     "evidence_discipline_page": true,
     "real_layer_smoke_evidence": true,
-    "ppt_skeleton": true
+    "ppt_skeleton": true,
+    "mechanism_ablation": true
   },
-  "frozen_at": "2026-10-07 01:19:21",
+  "frozen_at": "2026-10-07 21:23:05",
   "reopened_at": "2026-10-06 10:35:42",
   "reopen_reason": "事实核对显示 rc2 材料不含 OH 实验数字 ⇒ 按'两条线收敛为一个作品'把实验主张并入",
-  "revision": 5
+  "revision": 6
 }

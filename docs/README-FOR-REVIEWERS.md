@@ -11,6 +11,7 @@
 | **怎么构建 HAP？** | [`../ohos-app/README-BUILD.md`](../ohos-app/README-BUILD.md) · [`../ohos-app/BUILD-TOOLCHAIN.md`](../ohos-app/BUILD-TOOLCHAIN.md)（工具链实测：SDK 可公开下载、`hvigor` 属 DevEco） |
 | **你们的数字是哪来的？** | [`NUMBER-PROVENANCE.md`](NUMBER-PROVENANCE.md)（每个数字的出处 + 两套数据的角色） |
 | **实验数据全吗？有没有缺的？** | [`DATA-COVERAGE-AUDIT.md`](DATA-COVERAGE-AUDIT.md)（只有 seed 0、2×2 缺格、缺什么、怎么补） |
+| **机制到底是哪一项在起作用？** | [`../results/ablation-2x2-seed0-analysis/2x2-COMPLETE.md`](../results/ablation-2x2-seed0-analysis/2x2-COMPLETE.md)（2×2 消融：**交叉检查**是有效机制） |
 | **哪句话能信、哪句只是设计意图？** | [`CLAIM-EVIDENCE-MATRIX.md`](CLAIM-EVIDENCE-MATRIX.md)（断言 → 证据 → 不证明什么） |
 | **答辩怎么讲？** | [`../deliverables/converged-submission-rc2/docs/RC3-PPT-SKELETON.md`](../deliverables/converged-submission-rc2/docs/RC3-PPT-SKELETON.md)（12 页骨架 + 每页不能说的地方）· [`RC3-EVIDENCE-DISCIPLINE.md`](../deliverables/converged-submission-rc2/docs/RC3-EVIDENCE-DISCIPLINE.md) |
 | **提交物是什么？** | [`../deliverables/converged-submission-rc2/SUBMISSION-INDEX.md`](../deliverables/converged-submission-rc2/SUBMISSION-INDEX.md)（单源口径索引） |

@@ -45,6 +45,24 @@
 
 > **数字出处**：本页头牌表出自 `deliverables/作品简介.md` 主结果表（900 次、5 seed）；仓库内另有一套 `results/phase2A_baseline_v1/summary.json`（180 次、1 seed），**两套在 G3 成功率上互相矛盾（1.000 vs 0.9333）**。引用前必读 [`docs/NUMBER-PROVENANCE.md`](docs/NUMBER-PROVENANCE.md)。
 
+## 机制归因（2×2 消融，真实模型，2026-10-07 实测）
+
+| 臂 | 任务成功率 | **未被发现的错误率** | 平均调用 | 平均 tokens |
+|---|---|---|---|---|
+| `G0_single`（单 Agent） | 0.8667 | **0.1333** | 1 | 109.0 |
+| `G1_independent`（独立多 Agent） | 0.8667 | 0.1333 | 3 | 531.7 |
+| **`G3_full`（全机制）** | 0.8667 | **0.0000** | 1 | **117.2** |
+| `G3_no_calibration`（关历史校准） | 0.8667 | 0.0000 | 1 | 117.3 |
+| **`G3_no_cross_check`（关交叉检查）** | 0.8667 | **0.1333** | 1 | 109.1 |
+
+**结论：有效机制是交叉检查。** 关掉它，未被发现的错误率回到 **0.1333**（与单 Agent 相同）；开着即为 **0.0000**；
+`exploration`（探索）与历史校准在本子集上**无差异**。代价 **+8.2 tokens（约 +7.5%）**、调用仍为 **1 次**
+（对比 `G1`：1 次对 3 次、117.2 对 531.7 tokens，约 1/4.5）。
+
+**边界**：15 题（phase2A 前 15）× seed 0 × `--no-debate`、真实模型 ⇒ **方向性证据，非显著性检验**；
+四格成功率均为 0.8667（题集天花板）⇒ 要看的是"未被发现的错误"，不是成功率。
+产物：`results/ablation-2x2-seed0-expon/`、`-expoff/`（各 75 个 per-task）· 完整报告 `results/ablation-2x2-seed0-analysis/2x2-COMPLETE.md`。
+
 ## 架构：模块与功能全图
 
 <p align="center"><img src="docs/assets/architecture.png" alt="模块与功能全图" width="100%"></p>
