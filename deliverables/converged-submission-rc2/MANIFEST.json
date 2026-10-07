@@ -1,10 +1,10 @@
 {
   "package": "converged-submission-rc2",
-  "revision": 7,
-  "generated_at": "2026-10-07 21:54:24",
+  "revision": 8,
+  "generated_at": "2026-10-07 23:44:25",
   "v1_untouched": true,
-  "file_count": 54,
-  "total_bytes": 367265,
+  "file_count": 55,
+  "total_bytes": 370888,
   "files": [
     {
       "path": "PHASE2C-FINAL-REPORT.md",
@@ -28,8 +28,8 @@
     },
     {
       "path": "RC2-FROZEN.json",
-      "bytes": 8490,
-      "sha256": "8dd1633c7028fa1424be03e98b491f645ae3ad63006a6968dc15791ed437b8de"
+      "bytes": 8542,
+      "sha256": "7aae966ea94a6336597c6016534d24313ac6007a4682cdc85bfd2ea66911b361"
     },
     {
       "path": "README.md",
@@ -38,8 +38,8 @@
     },
     {
       "path": "SUBMISSION-INDEX.md",
-      "bytes": 6610,
-      "sha256": "002c241c814f6b814cf58eeb70b6db91d4c342128d64d0f89a0fefb107125759"
+      "bytes": 6729,
+      "sha256": "13c8410d9d3bfb24272f9ffeffebb507537ba3d2f6dd834193cdf763cecad08a"
     },
     {
       "path": "demo/DEMO-SCREEN-SCRIPT.md",
@@ -140,6 +140,11 @@
       "path": "docs/RC3-EVIDENCE-DISCIPLINE.md",
       "bytes": 3782,
       "sha256": "134016375293bbad9407a095c949459755a8a31f5759ff70d3b3c64279db695b"
+    },
+    {
+      "path": "docs/RC3-HAP-BUILD-EVIDENCE.md",
+      "bytes": 3452,
+      "sha256": "8351cdbf37007466e70adda4e05d820e5a08e875a006d435e56ba28e22516d33"
     },
     {
       "path": "docs/RC3-MECHANISM-ABLATION.md",

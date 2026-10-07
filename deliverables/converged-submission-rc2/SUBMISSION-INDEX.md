@@ -46,6 +46,7 @@
 |---|---|
 | `SUBMISSION-INDEX.md` | 本单源索引 |
 | `docs/RC2-ENGINE-EVIDENCE-ADDENDUM.md` | r191 引擎成果并入 + 被取代的过时表述声明 |
+| `docs/RC3-HAP-BUILD-EVIDENCE.md` | **HAP 构建产物证据（文件级：字节码/资源索引/清单字段）** |
 | `docs/RC3-MECHANISM-ABLATION.md` | **机制归因：2×2 消融完成，交叉检查是有效机制** |
 | `docs/RC3-PPT-SKELETON.md` | **答辩 PPT 章节骨架（12 页，含每页不能用的话）** |
 | `docs/RC3-EVIDENCE-DISCIPLINE.md` | **答辩版证据纪律：数字出处 / 两套数据角色 / 三个不能说 / 鸿蒙边界** |
