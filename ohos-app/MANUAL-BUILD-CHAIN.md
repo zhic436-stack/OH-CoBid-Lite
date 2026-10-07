@@ -117,3 +117,24 @@ $ES = "D:\ohos-sdk\sdk\ets\ets\build-tools\ets-loader\bin\ark\build-win\bin\es2a
 ⇒ 该脚本的价值是"构建链完整性证据"，**不是**装机的可行路径。
 
 **真正的装机路径仍是 DevEco**：① 勾选自动签名（华为账号，产出华为签发 profile）② 通过 IDE 设备流程装 HDB 驱动（平板无无线调试）。
+
+### 补充实测（2026-10-07 23:46，第 4 步的进一步定位）
+
+把 `openharmony application release` + `openharmony application ca` + `openharmony application root ca`
+用 `keytool -exportcert` 导出并拼成**三级链**（3 个证书块，2475B）后再签，报错变为：
+
+```
+ERROR - verify certificate chain failed! Signature does not match.
+ERROR - UNKNOWN_ERROR, code: 100. Details: Illegal base64 character 20
+```
+
+⇒ **原因确定**：`keytool` 导出的 ca/root 与 leaf **不构成签发关系**（leaf 不是由这两张签的），
+所以链验证失败。正确做法是用 `hap-sign-tool` 自带的 **`generate-app-cert`** 由 p12 中的 CA
+**重新签发**一张应用证书（再用它签 HAP）。
+
+**该线到此为止（如实结论）**：
+- 已完成：应用证书导出、profile 生成、**`sign-profile success`（`ohcobid.p7b` 3524B）**；
+- 未完成：`sign-app` 需要由 CA 新签的应用证书（脚本已备，命令参数已知）；
+- **即便完成也不改变装机结论**——签出的是 OpenHarmony 调试证书包，华为商用平板要求华为签发证书与 profile，
+  且设备侧仍缺 HDB 基驱动（平板无无线调试）。
+⇒ 真正的装机路径只有 DevEco：勾自动签名（华为账号）+ IDE 设备流程装驱动 + Run。
