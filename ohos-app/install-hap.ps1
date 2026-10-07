@@ -1,4 +1,4 @@
-# 用 SDK 里的 hdc.exe 把签名 HAP 装到鸿蒙设备
+﻿# 用 SDK 里的 hdc.exe 把签名 HAP 装到鸿蒙设备
 # 用法：powershell -ExecutionPolicy Bypass -File ohos-app\install-hap.ps1 -Hap <路径>
 param([Parameter(Mandatory=$true)][string]$Hap)
 $ErrorActionPreference = 'Stop'

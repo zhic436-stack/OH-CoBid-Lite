@@ -1,4 +1,4 @@
-# 环境自检（一页看清所有前置条件）
+﻿# 环境自检（一页看清所有前置条件）
 Write-Host "==== OH-CoBid-Lite 鸿蒙侧环境自检 ====" -ForegroundColor Cyan
 function Chk($name, $ok, $hint) {
   $mark = if ($ok) { "[OK]  " } else { "[!!]  " }

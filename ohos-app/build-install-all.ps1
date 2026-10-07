@@ -1,4 +1,4 @@
-# 一键：构建 → 找 HAP → 装机 → 拉起（DevEco 装好后运行这一条）
+﻿# 一键：构建 → 找 HAP → 装机 → 拉起（DevEco 装好后运行这一条）
 # 用法：powershell -ExecutionPolicy Bypass -File ohos-app\build-install-all.ps1
 # 说明：自动定位 DevEco 的 hvigorw 与 hdc，无需手工配置 PATH。
 

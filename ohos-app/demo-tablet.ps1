@@ -1,4 +1,4 @@
-# 一键：让鸿蒙平板连上本机控制台
+﻿# 一键：让鸿蒙平板连上本机控制台
 # 用法：powershell -ExecutionPolicy Bypass -File ohos-app\demo-tablet.ps1
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
