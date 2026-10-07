@@ -138,3 +138,18 @@ ERROR - UNKNOWN_ERROR, code: 100. Details: Illegal base64 character 20
 - **即便完成也不改变装机结论**——签出的是 OpenHarmony 调试证书包，华为商用平板要求华为签发证书与 profile，
   且设备侧仍缺 HDB 基驱动（平板无无线调试）。
 ⇒ 真正的装机路径只有 DevEco：勾自动签名（华为账号）+ IDE 设备流程装驱动 + Run。
+
+### 续：`generate-app-cert` 成功，`sign-app` 仍被同一错误挡住（2026-10-07 23:48）
+
+| 步骤 | 结果 |
+|---|---|
+| 读 CA subject（`keytool -list -v`） | ✅ `CN=OpenHarmony Application CA, OU=OpenHarmony Team, O=OpenHarmony, C=CN` |
+| **`generate-app-cert`**（用 `.cer` 扩展名 + 上述 issuer + `-outForm certChain`） | ✅ **`generate-app-cert success`** → 3 块证书链 2560B |
+| 清理成纯 PEM 块后 `sign-app` | ❌ 仍为 `UNKNOWN_ERROR code:100 Illegal base64 character 20` |
+
+⇒ 已排除证书链格式（纯 PEM、3 块、无含空格头部）；剩余怀疑在 `ohcobid.p7b` 或工具对 `-profileFile` 的解析。
+**该线终止**（属"构建链完整性"加分项，**不影响装机**：OpenHarmony 调试证书在华为商用平板上会被拒，
+且设备侧仍缺 HDB 基驱动）。脚本与全部中间产物已入库：`ohos-app/sign-offline.ps1`、`ohos-app/signature/`。
+
+**结论一句话**：本项目 HarmonyOS 侧已达到"**源码 → 编译成功 → 可解包 HAP → profile 已签**"，
+距"能安装"只差**华为签发的证书/profile** 与 **HDB 驱动**，两者都只能通过 DevEco（账号绑定）取得。
