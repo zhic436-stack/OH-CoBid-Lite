@@ -103,3 +103,8 @@ python tools\ablation_2x2.py --analyze-existing
 
 **结论**：补跑不是"新增实验能力"，而是"把仓库自带 harness 的两个开关跑全、产物入库"——
 这比另写实验代码更可辩护。规模约 **120 次调用**（4 格 × 30 题 × seed0）。
+
+
+## 更正（2026-10-07）
+
+| **更正（2026-10-07）**：**新跑出的 2×2 产物里成功字段存在**（`metrics.correct`），因此成功率**可从这些新产物复算**；此前"per-task 无成功字段"只适用于**旧产物**（`result` 段无该字段）。新产物另有 `error_detected` / `objection_count` / `input_tokens` / `output_tokens`。
