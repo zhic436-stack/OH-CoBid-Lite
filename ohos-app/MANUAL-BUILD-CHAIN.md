@@ -79,3 +79,21 @@ $ES = "D:\ohos-sdk\sdk\ets\ets\build-tools\ets-loader\bin\ark\build-win\bin\es2a
 - 本条链能证明**"HAP 编得出来"在原理与实际执行上都在推进**（已经产出 2 个 `.abc`），
   但**装机仍需要 DevEco**：平板接口的 **HDB 驱动**与**华为签发的证书/profile**都只随 DevEco 分发（见第 4 节）。
 - 因此对外表述必须分开：**"手工链已能编译部分 ArkTS"**（本条）与 **"尚未产出可安装 HAP、平板尚未运行本项目 App"**（事实）。
+
+### ✅ 又跑通一步：资源编译（2026-10-07 21:40）
+
+```powershell
+# 包装配置（Stage 工程的 module.json5 需包一层含 distro 的 FA 风格 config.json，hvigor 内部也这么做）
+& restool.exe -i ohos-app\entry\src\main\resources -p com.ohcobid.lite.terminal `
+              -o ohos-app\build\res -r ohos-app\build\ResourceTable.js `
+              -j ohos-app\build\fa-config.json -m entry -f
+```
+
+实测输出：**`Info: restool resources compile success.`（exit=0）**，产物 `config.json`(539B) + **`resources.index`(136B)**。
+
+踩过的两个错（都记下来，下次直接跳过）：
+1. `Error: 'distro' not object.` ⇒ 这份 `restool` 走 **FA 模型**配置，Stage 的 `module.json5` 必须先包一层含 `module.distro` 的 config.json；
+2. `Error: ref '$media:icon' don't be defined.` ⇒ 包装配置里**不要**写 `icon`/`label` 这类 `$media:` / `$string:` 引用（资源编译本身不需要它们）。
+
+⇒ **手工链已完成 2/4 步**：资源编译 ✅（`resources.index`）、ArkTS 编译 ✅ 2 个文件（`contract.abc` / `EntryAbility.abc`）；
+剩余：带装饰器的 `Index.ets` 需 ets-loader UI 变换；以及打包 + 签名。
