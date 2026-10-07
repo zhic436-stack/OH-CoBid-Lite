@@ -1,10 +1,10 @@
 {
   "package": "converged-submission-rc2",
-  "revision": 6,
-  "generated_at": "2026-10-07 21:23:05",
+  "revision": 7,
+  "generated_at": "2026-10-07 21:54:24",
   "v1_untouched": true,
   "file_count": 54,
-  "total_bytes": 365601,
+  "total_bytes": 367265,
   "files": [
     {
       "path": "PHASE2C-FINAL-REPORT.md",
@@ -28,8 +28,8 @@
     },
     {
       "path": "RC2-FROZEN.json",
-      "bytes": 8458,
-      "sha256": "2539c49bde0f26a677184e2a4129c07ab71d1540cf5a1235ab1cd7e2f2407ca0"
+      "bytes": 8490,
+      "sha256": "8dd1633c7028fa1424be03e98b491f645ae3ad63006a6968dc15791ed437b8de"
     },
     {
       "path": "README.md",
@@ -143,13 +143,13 @@
     },
     {
       "path": "docs/RC3-MECHANISM-ABLATION.md",
-      "bytes": 1364,
-      "sha256": "3fa0747854664fe982931c46806f6d97fc557586788532178b134e35d7b87199"
+      "bytes": 2676,
+      "sha256": "587cd46636cf4a6bc65ef25196a112e722ff02a72e5e4bfebff77155c5a70914"
     },
     {
       "path": "docs/RC3-PPT-SKELETON.md",
-      "bytes": 4048,
-      "sha256": "6cfbe9eca5a36ff7bcf78765ef7e130593967dd32aaae5505d794e1fc924fac9"
+      "bytes": 4368,
+      "sha256": "a03787a0aef16d5b2143df66379034e36336d556cfb2149cad9f99963471bd0d"
     },
     {
       "path": "docs/README-COMPETITION-V1.md",
