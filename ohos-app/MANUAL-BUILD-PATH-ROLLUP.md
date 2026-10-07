@@ -44,3 +44,18 @@
 
 ⇒ **最短且唯一可行的路径仍是装一次 DevEco Studio**（一并带来 HDB 驱动、hvigor、自动签名），
 随后用 [`build-install-all.ps1`](build-install-all.ps1) 一条命令完成构建→装机→拉起。
+
+## 3/4 步的最后卡点（2026-10-07 实测，已定位到确切行）
+
+要编译带 ArkUI 装饰器的 `Index.ets`，必须调用 ets-loader 的变换函数：
+
+- 目标函数：`lib/fast_build/ets_ui/rollup-plugin-ets-typescript.js` → **`exports.etsTransform`** ✓ 存在；
+- 单独 `require` 该模块会失败：**`_utils.FileLog is not a constructor`** ✗
+  ⇒ 原因：该模块依赖 loader 的**运行时上下文**，必须先执行 **`compile_plugin.js` 的 `initConfig(projectConfig)`**（hvigor 平时喂入的就是这个 `projectConfig`）；
+- 也就是说，复现 3/4 步 = **按 hvigor 的 schema 造一份 `projectConfig`**（字段定义见 `lib/fast_build/common/init_config.js`），
+  再依 `sdkPlugins(projectConfig)` 的顺序驱动打包器（ets-loader 的 `node_modules` 里带 `webpack` ✓ 与 `@rollup/*` ✓）。
+
+**结论**：手工链的 3/4 与 4/4 步属于**"重建 hvigor 内部构建流程"**，是数小时级的工程活；
+即使完成，产物用 OpenHarmony 调试证书签名，**在华为商用平板上大概率被拒装**。
+⇒ 因此本仓库把这条线**停在 2/4（已产出 `resources.index` 与两个 `.abc`）**并完整记录，不继续投入。
+真正解锁"平板上运行"的仍是**一次 DevEco Studio 安装**（HDB 驱动 + hvigor + 华为签名，三样都只随它分发）。
