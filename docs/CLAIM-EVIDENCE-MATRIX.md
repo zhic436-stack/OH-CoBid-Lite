@@ -35,3 +35,5 @@
 
 **补跑方案（把后三项一次补齐）**：`2 × 2 × 30 × seed0 = 120 次`，分析器与预登记已就位
 （`tools/ablation_2x2.py`，产物落 `results/ablation-2x2-seed0/`）。
+
+| **异议条数已实测（不是比例）**：`G3_full` 每格 **4 条**、检出错误 **2 个**；`G0`/`G1`/关交叉检查的 `G3` 均为 **0 条 0 检出** ⇒ 交叉检查是异议的来源。token 归因：`G3_full` 与 `G0` 输入 tokens **完全相同（102.3）**，+8.2 全在输出侧（6.7→14.9）。见 `results/ablation-2x2-seed0-analysis/objections-and-token-attribution.md` |
