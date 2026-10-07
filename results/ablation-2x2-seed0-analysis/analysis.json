@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-10-07 01:17:30",
+  "generated_at": "2026-10-07 08:45:13",
   "mode": "analyze-existing",
-  "files_scanned": 330,
-  "rows_used": 330,
+  "files_scanned": 405,
+  "rows_used": 405,
   "cells": {
     "cross_check=off | seed0 | e2e_tasks": {
-      "n": 3,
-      "distinct_tasks": 3,
+      "n": 18,
+      "distinct_tasks": 15,
       "success_rate": null,
       "success_field_present": 0,
       "undetected_errors": 0,
       "mean_llm_calls": 1.0,
-      "mean_tokens": 71.33
+      "mean_tokens": 102.78
     },
     "cross_check=off | seed0 | l4-dsoftbus-formal-20261006_tasks": {
       "n": 3,
@@ -59,13 +59,13 @@
       "mean_tokens": 126.9
     },
     "cross_check=on | seed0 | e2e_tasks": {
-      "n": 3,
-      "distinct_tasks": 3,
+      "n": 18,
+      "distinct_tasks": 15,
       "success_rate": null,
       "success_field_present": 0,
       "undetected_errors": 0,
       "mean_llm_calls": 1.0,
-      "mean_tokens": 71.33
+      "mean_tokens": 109.56
     },
     "cross_check=on | seed0 | l4-dsoftbus-formal-20261006_tasks": {
       "n": 3,
@@ -122,13 +122,13 @@
       "mean_tokens": 126.63
     },
     "cross_check=on/calibration=off | seed0 | e2e_tasks": {
-      "n": 3,
-      "distinct_tasks": 3,
+      "n": 18,
+      "distinct_tasks": 15,
       "success_rate": null,
       "success_field_present": 0,
       "undetected_errors": 0,
       "mean_llm_calls": 1.0,
-      "mean_tokens": 71.33
+      "mean_tokens": 109.61
     },
     "cross_check=on/calibration=off | seed0 | l4-dsoftbus-formal-20261006_tasks": {
       "n": 3,
@@ -176,13 +176,13 @@
       "mean_tokens": 127.0
     },
     "other:G0_single | seed0 | e2e_tasks": {
-      "n": 3,
-      "distinct_tasks": 3,
+      "n": 18,
+      "distinct_tasks": 15,
       "success_rate": null,
       "success_field_present": 0,
       "undetected_errors": 0,
       "mean_llm_calls": 1.0,
-      "mean_tokens": 71.33
+      "mean_tokens": 102.72
     },
     "other:G0_single | seed0 | l4-dsoftbus-formal-20261006_tasks": {
       "n": 3,
@@ -230,13 +230,13 @@
       "mean_tokens": 127.0
     },
     "other:G1_independent | seed0 | e2e_tasks": {
-      "n": 3,
-      "distinct_tasks": 3,
+      "n": 18,
+      "distinct_tasks": 15,
       "success_rate": null,
       "success_field_present": 0,
       "undetected_errors": 0,
       "mean_llm_calls": 3.0,
-      "mean_tokens": 214.0
+      "mean_tokens": 478.78
     },
     "other:G1_independent | seed0 | l4-dsoftbus-formal-20261006_tasks": {
       "n": 3,
@@ -348,7 +348,7 @@
     }
   },
   "family_values_seen": [],
-  "rows_without_family_field": 330,
+  "rows_without_family_field": 405,
   "two_by_two_status": {
     "available": "只有 cross_check 维度可按臂名区分，且全部仅 seed0；exploration 维度在 per-task 层缺失",
     "missing_cells": {

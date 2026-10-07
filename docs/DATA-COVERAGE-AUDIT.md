@@ -86,5 +86,20 @@ python -m ohcobid.experiments --real --env-file .env --seeds 0 --no-exploration 
 python tools\ablation_2x2.py --analyze-existing
 ```
 
+### 已补齐（2026-10-07，真实模型）
+
+两个开关都跑完了，四格产物全部入库（各 75 个 per-task + e2e.json）：
+
+| 臂 | exploration=ON | exploration=OFF |
+|---|---|---|
+| `G0_single` | 0.8667 / 未发现 0.1333 / 1 次 / 109.0 tk | 0.8667 / 0.1333 / 1 / 108.8 |
+| `G3_full` | 0.8667 / **0.0000** / 1 / 117.2 | 0.8667 / **0.0000** / 1 / 117.3 |
+| `G3_no_cross_check` | 0.8667 / **0.1333** / 1 / 109.1 | 0.8667 / **0.1333** / 1 / 109.1 |
+| `G3_no_calibration` | 0.8667 / 0.0000 / 1 / 117.3 | 0.8667 / 0.0000 / 1 / 117.5 |
+
+⇒ **有效机制＝交叉检查**（关掉即回到单 Agent 水平）；exploration 与 calibration 在本子集上无差异。
+完整报告：[`../results/ablation-2x2-seed0-analysis/2x2-COMPLETE.md`](../results/ablation-2x2-seed0-analysis/2x2-COMPLETE.md)。
+边界：单 seed、15 题、`--no-debate` ⇒ 方向性证据，非显著性检验。
+
 **结论**：补跑不是"新增实验能力"，而是"把仓库自带 harness 的两个开关跑全、产物入库"——
 这比另写实验代码更可辩护。规模约 **120 次调用**（4 格 × 30 题 × seed0）。
