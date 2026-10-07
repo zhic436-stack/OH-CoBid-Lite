@@ -47,3 +47,35 @@ restool [arguments] Package the OHOS resources.
   OpenHarmony 官方仓库 `developtools_hdc` 中**没有** Windows 驱动目录（gitee API 实测返回 `[]`）。
 - ⇒ **最短路径仍是：装一次 DevEco Studio**（同时带来 HDB 驱动、hvigor、自动签名），随后用
   [`build-install-all.ps1`](build-install-all.ps1) 一条命令完成构建→装机→拉起。
+
+## 5. 当日实测进展（2026-10-07 21:38，全部为真实执行结果）
+
+### ✅ 已跑通：ArkTS → Ark 字节码（不需要 DevEco）
+
+```powershell
+$ES = "D:\ohos-sdk\sdk\ets\ets\build-tools\ets-loader\bin\ark\build-win\bin\es2abc.exe"
+& $ES --extension ts --module --output build\contract.abc      ohos-app\entry\src\main\ets\common\contract.ets
+& $ES --extension ts --module --output build\EntryAbility.abc ohos-app\entry\src\main\ets\entryability\EntryAbility.ets
+```
+
+| 输入 | 结果 |
+|---|---|
+| `common/contract.ets` | **✓ exit=0，产出 `contract.abc`（2.7 KB）** |
+| `entryability/EntryAbility.ets` | **✓ exit=0，产出 `EntryAbility.abc`（1.1 KB）** |
+| `pages/Index.ets` | ✗ `SyntaxError: Decorators are not valid here. [Index.ets:28:1]` |
+
+⇒ **结论：SDK 自带工具链能编译 ArkTS/TS**（两个文件已出字节码）；带 **ArkUI 装饰器**（`@Entry/@Component/@State/@Builder`）
+的页面必须**先经 ets-loader 的 UI 变换**再交给 `es2abc`——这是与 hvigor 等价的最后一段。
+
+### ⛔ 两个卡点的确切原因（都拿到原始报错，不再猜）
+
+| 步骤 | 原始报错 | 含义 | 下一步 |
+|---|---|---|---|
+| `restool` 编译资源 | `Error: 'distro' not object.` at `module.json5` | 这份 `restool` 是 **FA 模型**接口，要求配置里有 `distro` 字段；Stage 模型的 `module.json5` 需先包一层 hvigor 会生成的**临时 config.json**（含 `distro`/`app`/`module`） | 合成该包装配置后重试 |
+| `es2abc` 编译 `Index.ets` | `SyntaxError: Decorators are not valid here.` | ArkUI 装饰器需 **ets-loader UI 变换**（`uiTransform`）预处理 | 调 `ets-loader` 的 `bin` 入口（`node`） |
+
+### 与 DevEco 路径的关系（重要）
+
+- 本条链能证明**"HAP 编得出来"在原理与实际执行上都在推进**（已经产出 2 个 `.abc`），
+  但**装机仍需要 DevEco**：平板接口的 **HDB 驱动**与**华为签发的证书/profile**都只随 DevEco 分发（见第 4 节）。
+- 因此对外表述必须分开：**"手工链已能编译部分 ArkTS"**（本条）与 **"尚未产出可安装 HAP、平板尚未运行本项目 App"**（事实）。
