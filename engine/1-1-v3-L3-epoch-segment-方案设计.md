@@ -81,7 +81,7 @@ Snapshot 只允许包含**可由事件日志与 workspace 确定性重建**的�
 | （删除类动作，若未来引入） | op=delete, path |
 
 **硬约束（防止「旧历史换个格式继续追加」）**：
-1. delta **不得**包含已被后续 delta 取代且不再需要的内容 —— 例如某文件的旧 sha256：
+1. delta **不得**包含已被后续 delta 取代且不再需要的内容 ， 例如某文件的旧 sha256：
    它只在被取代前有效，之后由 snapshot 的 stale 集表达；
 2. delta 是**差分**，不是「当前完整状态的副本」；把完整状态写进每条 delta 等于把 v1 的
    原地重写换个名字，**附录 A 给出机检判据**；
@@ -120,7 +120,7 @@ Snapshot 的**必含集**（缺任一项即判 Snapshot 不合法，由程序机
 4. **当前 evidence 状态**：程序实跑结论；
 5. **unresolved issue**：未解决的契约问题清单。
 
-`forbidden` 的反面：**不得**因为 reset 而丢失这五项中的任何一项 —— 这正是「有界但不撒谎」的分界线。
+`forbidden` 的反面：**不得**因为 reset 而丢失这五项中的任何一项 ， 这正是「有界但不撒谎」的分界线。
 
 ---
 
@@ -130,7 +130,7 @@ Snapshot 的**必含集**（缺任一项即判 Snapshot 不合法，由程序机
 - **明确禁止**为了 prefix cache 把最早 observation 留在尾部（用户多次强调的原则）：
   优先级恒为 正确完成 > 有效认知 > 减少 token > cache affinity；
 - 窗口丢弃规则沿用 v1 已验证的两条 mandatory：**总是保留最后一条 observation**、
-  **总是保留最后一次失败** —— 这两条在 v1 已被独立验证过，v3 直接继承，不重新发明。
+  **总是保留最后一次失败** ， 这两条在 v1 已被独立验证过，v3 直接继承，不重新发明。
 
 ---
 
@@ -140,12 +140,12 @@ Snapshot 的**必含集**（缺任一项即判 Snapshot 不合法，由程序机
 
 1. **纯函数可重建**：snapshot 必须等于 snapshot_of(events[0..t], ws_state)；
    同输入必须同输出（确定性，无时间戳、无随机、无 run id）；
-2. **canonical digest**：Snapshot 落盘带 canonical digest（复用 run_store.canonical 的规范序列化），
+2. **canonical digest**：Snapshot 落盘带 canonical digest（再用 run_store.canonical 的规范序列化），
    **digest 进事件日志**（新事件 snapshot_used）；
-3. **机检对账**：每一步都能用「事件日志重建出的 snapshot digest」与「当时实际使用的 digest」比对 ——
+3. **机检对账**：每一步都能用「事件日志重建出的 snapshot digest」与「当时实际使用的 digest」比对 ，
    **这就是 A-G1 在 snapshot 层的对应物**。不等即判装置失效，停止实验。
 
-**推论（重要）**：正因如此，Snapshot **不得**包含任何模型生成的自然语言 —— 否则不可重建，
+**推论（重要）**：正因如此，Snapshot **不得**包含任何模型生成的自然语言 ， 否则不可重建，
 上述对账立刻失效。这条把「用 LLM 摘要做压缩」永久排除在 L3 之外（与产品宪法一致）。
 
 ---
@@ -165,7 +165,7 @@ Snapshot 的**必含集**（缺任一项即判 Snapshot 不合法，由程序机
 **建议补充（都指向"能不能相信这套结构"）**：
 
     segment_append_only_ratio   段内 append-only 成立的调用占比（与全局 append_only 分开报）
-    snapshot_rederive_match     重建 digest == 使用时 digest（布尔/占比）—— Q6 的可观测化
+    snapshot_rederive_match     重建 digest == 使用时 digest（布尔/占比）， Q6 的可观测化
     dropped_facts_after_reset   reset 后不可再查的旧事实条数（证明"没丢关键事实"）
     state_grounding_errors      模型声称与程序事实矛盾的次数（把"snapshot 撒谎"变成可观测）
 
@@ -200,7 +200,7 @@ fake trajectory / 离线事件流，**0 API 成本**）：
 
 **这五条没过之前不调用真实模型。** 真实 canary 仍然最后才跑（1 legacy + 1 v3，不比 3×3）。
 
-**装置校验必须先于一切**：V3 的对账就是本层的 A-G1 —— 过不了就不准产出任何 structural 结论（I9）。
+**装置校验必须先于一切**：V3 的对账就是本层的 A-G1 ， 过不了就不准产出任何 structural 结论（I9）。
 
 ---
 
@@ -234,9 +234,9 @@ fake trajectory / 离线事件流，**0 API 成本**）：
 
 | # | 分岔 | 裁定 | 理由 |
 |---|---|---|---|
-| D1 | 阈值初值 | **留空（全 null）** | 离线只做 sensitivity scan，产出**候选区间**，绝不自动写回生产策略——在单条轨迹上拟合阈值就是过拟合 |
+| D1 | 阈值初值 | **留空（全 null）** | 离线只做 sensitivity scan，产出**候选区间**，绝不自动写回生产策略，在单条轨迹上拟合阈值就是过拟合 |
 | D2 | delta 折叠 | **禁止** | 折叠引入新的表达层 = 新的可撒谎面；要压缩就 reset 出新 snapshot，路径唯一 |
-| D3 | reset 粒度 | **先做整段一次 reset** | 增量式 epoch 留 v3.1——不要提前优化一个还没被证明存在的问题 |
+| D3 | reset 粒度 | **先做整段一次 reset** | 增量式 epoch 留 v3.1，不要提前优化一个还没被证明存在的问题 |
 | D4 | 独立仪器标定 | **需要，且它就是 V3** | snapshot_rederive_match 必须先在全离线轨迹上通过 |
 
 ### 13.2 两条新增内部不变式（用户补充，与 §4 / §5 同级）
@@ -263,7 +263,7 @@ V1 Boundedness       -> V2 Reset Determinism -> V3 Snapshot Fidelity (HARD) -> V
 
 - **V3 是 Snapshot 的资格证**：snapshot_used_digest != snapshot_rederived_digest ⇒ SNAPSHOT_FIDELITY_FAIL
   ⇒ **该 snapshot 不得进入任何 structural metric**（与 I9 同源）；
-- A-G1 保护的是 **replay（输入侧逐字节）**，V3 保护的是 **state compression（状态侧可重建）**——
+- A-G1 保护的是 **replay（输入侧逐字节）**，V3 保护的是 **state compression（状态侧可重建）**，
   同一个 I9 在两个面上的实例化，**两者不许互相顶替**；
 - **任一失败 ⇒ 停，不调用真实模型**；全过之后才决定 canary（1 legacy + 1 v3，仍不比 3×3）。
 
@@ -290,7 +290,7 @@ layered-context@2      status=failed-baseline  default_eligible=False   memo_sch
 layered-context@3      status=candidate        default_eligible=False   memo_scheme=2
 ```
 
-- `legacy()` 仍指向 `legacy-full-history@1` —— **新增 @3 没有改变任何默认解释**；
+- `legacy()` 仍指向 `legacy-full-history@1` ， **新增 @3 没有改变任何默认解释**；
 - 缺 `context_pack` 字段 ⇒ `legacy@1, inferred=True`（G4 通过）；
 - 未知版本（`@999` / `@1` / `@4` / 未知 id）⇒ `PackVersionUnavailable`，**fail closed、无 fallback**，
   且**不被 `allow_fingerprint_change` 放行**（P3 通过）。
@@ -306,7 +306,7 @@ layered-context@3            call_key(...)             = 33a31fb3e5dc15784b85597
 同 messages / model / role / family，**不同 pack ⇒ 不同 key**（三把互不相同）；
 @3 的 `prompt_semantics_fingerprint` = `5cf57c45…`，@2 = `97853907…`（pack 身份进指纹）；
 legacy 的 `prompt_semantics_fingerprint` 恒为 `None`（scheme 1 不用它）；
-@3（scheme 2）缺 `semantics_fingerprint` ⇒ 直接 `RunStoreError`（**拒绝静默复用**）。
+@3（scheme 2）缺 `semantics_fingerprint` ⇒ 直接 `RunStoreError`（**拒绝静默再用**）。
 
 ### 15.3 fingerprint 边界（P4，0-2 的核心）
 
@@ -318,7 +318,7 @@ legacy 的 `prompt_semantics_fingerprint` 恒为 `None`（scheme 1 不用它）�
   `{step, agent, model, family, messages}` 五项，独立重算 `sha256(body)[:32]` 逐位等于黄金值
   ⇒ 「改注释 = 打穿全库历史 memo」在结构上不成立。
 
-**已登记的后果（不是缺陷，是设计属性的代价）**：`MODULES` 是**扁平列表**，不分 pack ——
+**已登记的后果（不是缺陷，是设计属性的代价）**：`MODULES` 是**扁平列表**，不分 pack ，
 加入 `epoch_state.py` 会让**所有旧 run**（含只用 legacy 的）的 `wf_fingerprint` 一起变化，
 旧 run 再 resume 时必须显式 `allow_fingerprint_change`。这是「包实现进指纹」这条既有约定的直接后果；
 「按 pack 分表算指纹」属设计改动，**未做**，登记待裁定。
@@ -329,13 +329,13 @@ legacy 的 `prompt_semantics_fingerprint` 恒为 `None`（scheme 1 不用它）�
 
 证据：`context_manager.py:251` 只判 `cp.is_legacy(decl)`，**其余一律落入同一个分层分支**（`:283-305`）。
 后果：现在把 run 声明为 `layered-context@3`，装配出来的是 **@2 的布局**，而 `meta["pack"]` 与事件日志都会写 `@3`
-——**标签是 @3、装配却是 @2**，正是本阶段要消灭的那类静默错误。
+，**标签是 @3、装配却是 @2**，正是本阶段要消灭的那类静默错误。
 因此：**@3 目前只是「可被声明、可被解析、可进指纹」，还没有装配实现**；
 canary 的准入条件因此是「@3 装配分支 + 声明即装配」，而不是「注册表里有 @3」。
 
 **② `test_context_pack.py::test_04` 存在执行顺序依赖（pre-existing，与本次接线无关）**
 
-证据：单独运行该用例 —— `python -m pytest "test_context_pack.py::test_04_missing_pack_implementation_is_unavailable" -q`
+证据：单独运行该用例 ， `python -m pytest "test_context_pack.py::test_04_missing_pack_implementation_is_unavailable" -q`
 ⇒ `FAILED … AssertionError: 找不到 pack 实现必须拒绝`；整个文件一起跑 ⇒ `17 passed`。
 根因：该用例把 manifest 写成 `layered-context@2` 并注明「未注册」，但 @2 自 1-1 起**已永久注册**
 （`context_pack.py:73`）；它能通过只是因为同文件里更早的用例用 `_drop_v2()` 把 @2 从进程级 REGISTRY 里弹掉了。
@@ -346,11 +346,11 @@ canary 的准入条件因此是「@3 装配分支 + 声明即装配」，而不�
 
 - 新测试 `test_pack_v3_wiring.py`：**16 passed**（P0 ×3 / P1 ×3 / G1 ×1 / G2 ×1 / G3 ×1 / G4 ×1 / P3 ×2 / P4 ×4）；
 - **全量回归 247 passed**（此前 231）；
-- 本阶段**没有**产出任何 token / 收益结论 —— 接线只证明「这套 pack 是可识别、可隔离、可追溯的」。
+- 本阶段**没有**产出任何 token / 收益结论 ， 接线只证明「这套 pack 是可识别、可隔离、可追溯的」。
 
 ### 15.6 canary 准入清单（完成前不跑真实模型）
 
-1. @3 装配分支（`context_manager.py`）—— 声明 @3 必须真的装配 @3；
+1. @3 装配分支（`context_manager.py`）， 声明 @3 必须真的装配 @3；
 2. 装配完成后再过一遍 V1–V5（同一根轨迹，验证装配层而非仅机制层）；
 3. canary 只允许 `legacy@1 vs layered-context@3`（**不比 3×3、不带 @2**）。
 

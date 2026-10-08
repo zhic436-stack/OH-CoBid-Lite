@@ -2,7 +2,7 @@
 
 - 官方地址：https://github.com/OpenHands/OpenHands（`All-Hands-AI/OpenHands` 已重定向至此）｜License: **MIT**（两仓 LICENSE 均实抓）
 - ★88,975（GitHub API 实抓，2026-09-23）｜维护：All Hands AI（公司）+ 社区；SDK 最近 release v1.49.5；pushed_at 2026-09-23
-- ⚠️ 子代理报告「现名 Agent Canvas」——**这条只出现一次、未二次复核，引用时需再确认**
+- ⚠️ 子代理报告「现名 Agent Canvas」，**这条只出现一次、未二次复核，引用时需再确认**
 
 ## 1 解决什么问题
 让 Coding Agent 在有隔离的 workspace 里真跑命令/改文件，并把全过程作为**可回放事件流**服务化。
@@ -19,7 +19,7 @@
 https://github.com/OpenHands/OpenHands ｜ https://raw.githubusercontent.com/OpenHands/OpenHands/main/docs/architecture.md ｜ https://github.com/OpenHands/software-agent-sdk/releases ｜ https://raw.githubusercontent.com/OpenHands/software-agent-sdk/main/openhands-sdk/pyproject.toml ｜ https://raw.githubusercontent.com/OpenHands/OpenHands/main/LICENSE
 
 ## 4 我们已有
-gateway.py（模型调用层 ↔ 它的 LiteLLM 封装位）；vdc_run.py（↔ 其会话编排位）；异构/异议/Lock——**无对应**。
+gateway.py（模型调用层 ↔ 它的 LiteLLM 封装位）；vdc_run.py（↔ 其会话编排位）；异构/异议/Lock，**无对应**。
 
 ## 5 我们缺、它能补
 Worker 执行层（sandbox / workspace / 命令 / 编辑）；跨进程持久化与失败恢复；并行施工认领与防撞车；可回放的事件日志。
@@ -39,17 +39,17 @@ Worker 执行层（sandbox / workspace / 命令 / 编辑）；跨进程持久化
 新增模块 `workspace.py` / `event_log.py` / `resource_locks.py`；**gateway.py 不动**。
 
 ## 9 token 成本
-**低**——锁 / 事件日志 / 池化终端 / 沙箱均 0 次额外 LLM 调用，只增加磁盘 IO。
+**低**，锁 / 事件日志 / 池化终端 / 沙箱均 0 次额外 LLM 调用，只增加磁盘 IO。
 
 ## 10 是否削弱 VDC 差异化
-否——它没有 Objection Ledger / Evidence Gate / LOCK_DISPUTED 语义。
+否，它没有 Objection Ledger / Evidence Gate / LOCK_DISPUTED 语义。
 
 ## 工程采用条件
 - License：MIT（两仓 LICENSE 实抓）
 - 活跃维护：SDK 最近 release v1.49.5；仓库 2026-09 仍在提交（pushed_at 2026-09-23）；维护方 = All Hands AI（公司）+ 社区
-- 是否必须引入整个框架：**否**——机制分在独立发行包（openhands-sdk / -tools / -workspace 各有 pyproject）；**但资源锁与事件日志在 openhands-sdk 内，独立取用要连 pydantic 基类一起带**
-- 能否只借思想/协议/数据结构：**是**——锁策略、事件文件格式、workspace 生命周期都可照设计自实现
-- 与 Python 架构耦合：**高**——要 Python>=3.12 + pydantic2 + litellm + fastmcp；我们无异步 / 无 pydantic / 无容器，直接依赖 = 整套引入
+- 是否必须引入整个框架：**否**，机制分在独立发行包（openhands-sdk / -tools / -workspace 各有 pyproject）；**但资源锁与事件日志在 openhands-sdk 内，独立取用要连 pydantic 基类一起带**
+- 能否只借思想/协议/数据结构：**是**，锁策略、事件文件格式、workspace 生命周期都可照设计自实现
+- 与 Python 架构耦合：**高**，要 Python>=3.12 + pydantic2 + litellm + fastmcp；我们无异步 / 无 pydantic / 无容器，直接依赖 = 整套引入
 
 ## UNVERIFIED
 docs.openhands.dev 的具体锚点页（只抓到首页 /sdk）；release 具体发布日期（只抓到 v1.49.5 changelog 文本）；"并行 tool execution" 仅在 local_conversation.py 注释中见 thread 相关描述，未找到独立官方文档锚点；"现名 Agent Canvas" 未二次复核。

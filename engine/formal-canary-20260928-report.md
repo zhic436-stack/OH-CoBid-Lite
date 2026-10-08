@@ -21,7 +21,7 @@
 | `workspace_initial_digest(A)` | `46cb8a470871e394eae21871554828a0ad551c524e7668059c2d8b366a0443cc` |
 | `workspace_initial_digest(B)` | 同上（**逐字相同**，4 个文件） |
 | common freeze identity | `formal-canary-20260928` |
-| freeze pair 裁决 | **PASS** —— `missing=[]`、`violations=[]`、`identity_violations=[]`、`unexpected_field_differences=[]` |
+| freeze pair 裁决 | **PASS** ， `missing=[]`、`violations=[]`、`identity_violations=[]`、`unexpected_field_differences=[]` |
 | 两臂唯一差异 | `pack` / `renderer`（符合 `ALLOWED_ARM_DIFFERENCES`） |
 | 冻结项 | task `demo-runs/p1c_task.json`、provider `deepseek`、model `deepseek-chat`、temperature `0.2`、`max_tokens 3000`、steps `12`、policy digest `397f434d…dc45`、tool availability + `tool_contract_digest`、`seed` = freeze_id、`seed_meaning = NOT a provider sampling seed` |
 | 实际发送的 generation config | `{model, temperature, max_tokens}`；`seed` / `top_p` / `reasoning_effort` = **`not_sent`** |
@@ -50,7 +50,7 @@
 | event-chain integrity | 32 事件、`corrupt=0`、`broken_chain=[]`、`ok=True`、`head=0032-canary_finalized` | 同左（32 事件） |
 | 事件顺序 | 首事件 = `freeze_recorded`；尾事件 = `canary_finalized`；`policy_digest` ×2 | 同左 |
 | **replay fidelity** | **PASS**（7/7 调用三字段全等），`evidence_class=recorded_raw` | **PASS**，`recorded_raw` |
-| **`unexpected_changes`** | **`unknown/unavailable`**（当前生产路径不产出该字段）——**不写 0** | 同左 |
+| **`unexpected_changes`** | **`unknown/unavailable`**（当前生产路径不产出该字段），**不写 0** | 同左 |
 
 ## B. Behavior（两臂**逐字相同**）
 
@@ -98,12 +98,12 @@ list_dir .  ->  list_dir sandbox  ->  read_file sandbox/port_util.py
 
 **必须如实说明的两点**
 
-1. **`@3` 臂的结构分量在本仪器下是 `unknown`** —— `boundary_basis = "pack 未登记稳定层 ⇒ 不声明边界"`。
+1. **`@3` 臂的结构分量在本仪器下是 `unknown`** ， `boundary_basis = "pack 未登记稳定层 ⇒ 不声明边界"`。
    即：`context_metrics.measure` 只对 legacy 的 layout 声明边界；`layered-context@3` 的生产路径
    **没有把稳定层边界写进可测量的元数据**。因此**本次无法给出 @3 的 stable/state/tail 分解**。
-   这不是 0，也不是"没差别"——是**核不了**。（`structural_metrics.py` 的 13 项此前是在
+   这不是 0，也不是"没差别"，是**核不了**。（`structural_metrics.py` 的 13 项此前是在
    带显式边界的合成 fixture 上验的，与这里的 live 路径不是同一件事。）
-2. **`@3` 末次调用 messages 由 17 回落到 16** —— 这是 epoch reset 的**可观测迹象**，
+2. **`@3` 末次调用 messages 由 17 回落到 16** ， 这是 epoch reset 的**可观测迹象**，
    与 `epoch-segment-v1` 的设计方向一致；但**单次观察，不作因果结论**。
 
 **Provider Cache Realization = `unknown`**
@@ -136,7 +136,7 @@ B 估 5493 / 实 5749）：估计值来自装置自身的估算，**权威是 pr
 
 **禁止（无论数字好不好看）**：@3 节省 token / @3 降低成本 / @3 cache 更好 /
 L3 优于 legacy / L3 已成功 / 应切换默认 pack。
-反之，**若 @3 input 更大也不得据此宣布 @3 架构失败**——必须先解释
+反之，**若 @3 input 更大也不得据此宣布 @3 架构失败**，必须先解释
 **behavior trajectory**，再解释 **context overhead**；本次轨迹相同，故可以说
 "这一对观察中 trajectory confound 较小"，**但不能把 n=1 变成效果证明**。
 
@@ -179,7 +179,7 @@ B: ..."stdout": "..... [100%]\r\n5 passed in 0.02s\r\n"
 > 因此 **"recorded action/observation content confound was not observed" 这句claim 不可用**。
 
 **它不改变本次 canary 的有效性**：协议层成立、硬门全过、evidence 由程序实跑通过；
-但**"干净的结构性对照"这个说法要降级**——这一对观察里存在一处小的 observation 级 confound，
+但**"干净的结构性对照"这个说法要降级**，这一对观察里存在一处小的 observation 级 confound，
 它同时也意味着 `+359` 的解释必须更谨慎。
 
 **同时也说明**：按 kind 比较是不够的（这正是用户要求逐 `raw` 比较的原因）。

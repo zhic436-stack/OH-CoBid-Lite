@@ -66,7 +66,7 @@ freeze digest **`1dada1fde80112a075f70c0f2b52af7e2b93c468bf90a8b6408fee05cb1a94b
 
 `NEXT_MAINLINE = COMPETITION_EVIDENCE_CLOSURE`
 （L4 Evidence Audit + Submission Version Binding + Platform Positioning +
-OpenHarmony 6.0.0.1 Evidence Gap Decision）—— **仅登记，未执行。**
+OpenHarmony 6.0.0.1 Evidence Gap Decision）， **仅登记，未执行。**
 
 **不得**写：production ready / reliability proven / exactly-once / at-least-once / parallel /
 multi-worker / dynamic DAG / online learning / token optimal / OpenHarmony execution proven /

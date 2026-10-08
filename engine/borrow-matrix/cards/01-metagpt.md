@@ -19,7 +19,7 @@
 raw.githubusercontent.com/FoundationAgents/MetaGPT/main/ 下的 LICENSE、requirements.txt、setup.py，以及 metagpt/{team.py, schema.py, llm.py, roles/role.py, roles/project_manager.py, roles/engineer.py, environment/base_env.py, actions/__init__.py, actions/write_prd.py, actions/design_api.py, actions/project_management.py, actions/run_code.py, utils/cost_manager.py, provider/base_llm.py}；docs.deepwisdom.ai 介绍页；releases 页
 
 ## 4 我们已有
-team_builder（组队）、vdc_lite（异议闭环）、gateway（模型调用）、registry、vdc_run（集成）。
+team_builder（组队）、vdc_lite（异议跑通）、gateway（模型调用）、registry、vdc_run（集成）。
 
 ## 5 我们还缺（它能补的）
 Plan Lock 之后的任务分解与调度；跨进程持久化状态与失败恢复；Worker 执行层（subprocess / 工作区）；任务认领与防撞车。
@@ -47,9 +47,9 @@ team_builder（分解与认领）+ 新增模块（plan_lock/decompose、run_stor
 ## 工程采用条件
 - License：MIT（LICENSE 实测）
 - 活跃维护：v0.8.x 系列；社区 + 公司团队发布；**pushed_at=2026-01-21（约 8 个月无推送）**
-- 是否必须引入整个框架：**是**——机制与 metagpt 包运行时强绑定（Action/Role/Environment/Context + pydantic），**无独立可用的子包**
-- 能否只借思想/协议/数据结构：**是**——Plan/Task DAG、Message 三字段路由、serialize 存档都能纯自实现
-- 与 Python 架构耦合：**高**——requirements.txt 需 pydantic>=2.5.3、aiohttp、openai、tenacity、lancedb、faiss_cpu、qdrant-client、semantic-kernel、grpcio 等，且代码全 async
+- 是否必须引入整个框架：**是**，机制与 metagpt 包运行时强绑定（Action/Role/Environment/Context + pydantic），**无独立可用的子包**
+- 能否只借思想/协议/数据结构：**是**，Plan/Task DAG、Message 三字段路由、serialize 存档都能纯自实现
+- 与 Python 架构耦合：**高**，requirements.txt 需 pydantic>=2.5.3、aiohttp、openai、tenacity、lancedb、faiss_cpu、qdrant-client、semantic-kernel、grpcio 等，且代码全 async
 
 ## UNVERIFIED
 releases 的具体发布日期（页面抽取未含日期）；api.github.com/.../releases 因公共 IP 限流未取到（改用 releases HTML 页）；仓库是否有官方公司实体（README 仅提 MGX/mgx.dev，未核实法人）。

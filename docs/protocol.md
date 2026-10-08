@@ -17,7 +17,7 @@
 ```
 
 必填字段：`kind` / `sender` / `receiver` / `task_id` / `message_id` / `payload`。
-缺字段或 `payload` 非对象时，`Message.decode` 抛 `MalformedMessage`——对应 F1 Schema Error。
+缺字段或 `payload` 非对象时，`Message.decode` 抛 `MalformedMessage`，对应 F1 Schema Error。
 
 `kind` 取值：`task` / `bid` / `cross_check` / `lock` / `result` / `ack`。
 
@@ -107,7 +107,7 @@ Lock（有异议则标记 disputed，仍然锁定）
 }
 ```
 
-`decision` 只有两个取值：`lock` 与 `lock_disputed`。**两者都意味着"锁定"**——
+`decision` 只有两个取值：`lock` 与 `lock_disputed`。**两者都意味着"锁定"**，
 发现异议不会触发新一轮协商，只是在结论上留下可追溯的标记。
 
 ## 四、Fatal Error 分类（F1–F4）
@@ -184,11 +184,11 @@ G2 Debate 的轮数**不是无关紧要的实现细节**，它直接决定 H2（
 
 **G3 的消息数几乎恒定在 4 条，与 Debate 轮数无关；Debate 随轮数线性增长。**
 
-`rounds=1` 时每个 Agent 各一次初始作答 + 一次讨论，共 `3 × 2 = 6` 次调用——
-**这才是方案第十九节 profile 的对齐值**。所以对方案而言 H2 不成立，
+`rounds=1` 时每个 Agent 各一次初始作答 + 一次讨论，共 `3 × 2 = 6` 次调用，
+**这才是方案第十九节 profile 的统一值**。所以对方案而言 H2 不成立，
 原因是结构性的：G3 有 3 个通信阶段（bid / result / cross-check），而 1 轮 Debate 只有 1 个。
 
-> **教训**：对齐配置前**必须回到代码或方案确认参数值**。
+> **教训**：统一配置前**必须回到代码或方案确认参数值**。
 > 用错配置去**否定**方案假设是无效的，用错配置去**肯定**它**同样无效**。
 
 G3 稳固的贡献与此无关：**AI 成本**（1 轮约 1/8、2 轮约 1/13、3 轮约 1/18，均显著）
@@ -212,7 +212,7 @@ G3 稳固的贡献与此无关：**AI 成本**（1 轮约 1/8、2 轮约 1/13、
 ```
 
 **实测表现**：真实模型实验中，被锁死的 Agent 在 **60/60 次机会中一次都没上场**，
-G3 因此退化成"几乎总是同一个 Agent 作答"——多 Agent 协作的质量收益完全消失。
+G3 因此退化成"几乎总是同一个 Agent 作答"，多 Agent 协作的质量收益完全消失。
 
 **修复**：让探索配额覆盖所有 cold start 的 Agent
 （`zero_history_only=False`，CLI 开关 `--explore-cold-start`）。
@@ -223,4 +223,4 @@ G3 因此退化成"几乎总是同一个 Agent 作答"——多 Agent 协作的�
 > **教训**：**机制"实现了"不等于机制"生效了"。**
 > 两个模块各自都有单元测试、都按设计工作，
 > 但门槛的**组合**只有在端到端真实数据上才暴露问题。
-> mock 实验的刻意错位恰好掩盖了这一环——它让强势 Agent 一开始就积累了大量历史。
+> mock 实验的刻意错位恰好掩盖了这一环，它让强势 Agent 一开始就积累了大量历史。

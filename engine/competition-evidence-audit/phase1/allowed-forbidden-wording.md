@@ -14,10 +14,10 @@
 
 ## 禁止（当前无机械证据支持）
 
-- 禁止：**「已完成 OpenHarmony 6.0.0.1 原生适配」** —— native OH raw evidence 缺口未闭。
+- 禁止：**「已完成 OpenHarmony 6.0.0.1 原生适配」** ， native OH raw evidence 缺口未闭。
 - 禁止：**「已完成 OpenHarmony 原生执行」** / 「Agent 已在 OpenHarmony 上运行」。
 - 禁止：**「MatePad 11 是 OpenHarmony native node / 分布式协商节点」**。
-- 禁止：**「L4 / 六项标准 PASS 已由 raw evidence 证明」** —— 见 `l4-chain-verification.json`
+- 禁止：**「L4 / 六项标准 PASS 已由 raw evidence 证明」** ， 见 `l4-chain-verification.json`
   （闭合链 = 0）。
 - 禁止：**「全自主执行链已真实跑通」** / 「Reviewer path 已证明」（ReviewGate 从未运行，
   Reviewer calls = 0）。

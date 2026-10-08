@@ -33,7 +33,7 @@ READY --claim--> CLAIMED --start--> RUNNING --submit--> REVIEW --accept--> DONE
 
 - **状态只前进**：`DONE -> RUNNING`、`READY -> DONE` 一律 `ILLEGAL_TRANSITION`；
 - `claim` 会把 `READY` 推进到 `CLAIMED`（用户给的状态机就是这样）；
-- **接管过期租约时停在原状态** —— 于是"恢复动作"永远不会破坏"状态只前进"；
+- **接管过期租约时停在原状态** ， 于是"恢复动作"永远不会破坏"状态只前进"；
 - 唯一允许回到 `READY` 的显式边是 owner 自己的 `release()`；
 - 依赖未 DONE 时 `claim` 返回 `DEPS_NOT_DONE`；
 - **`DISPATCH_INVALID` 的裁决根本进不了 workboard**（`load_dispatch` 直接抛 `NotDispatchable`）。
@@ -41,7 +41,7 @@ READY --claim--> CLAIMED --start--> RUNNING --submit--> REVIEW --accept--> DONE
 ## 四、资源锁的关键设计
 
 - `normalize_key`：像路径的按路径规范化（绝对化 + normcase + 正斜杠），否则当不透明逻辑 key；
-- `normalize_keys` **去重 + 排序** —— 排序就是防死锁：所有竞争者用同一个申请顺序；
+- `normalize_keys` **去重 + 排序** ， 排序就是防死锁：所有竞争者用同一个申请顺序；
 - **单事务 all-or-nothing**：预检发现任何一把被"别人未过期的锁"占着就整单放弃，
   绝不出现"拿到 A、拿不到 B、但 A 还占着"；
 - 释放时逐 key 校验 `owner`，**别人的锁一把都不动**（返回 `skipped: NOT_OWNER`）。
@@ -86,7 +86,7 @@ READY --claim--> CLAIMED --start--> RUNNING --submit--> REVIEW --accept--> DONE
 `@
 
 **这段演示要说的话**：**AI 可以提出谁去干，但谁真正拥有任务、谁能碰文件，由程序决定。**
-这与 Evidence Gate 是同一种权力结构 —— 模型负责智能判断，程序负责不可妥协的边界。
+这与 Evidence Gate 是同一种权力结构 ， 模型负责智能判断，程序负责不可妥协的边界。
 
 ## 七、过程中修掉的三个真问题（都是自测抓出来的）
 
@@ -94,9 +94,9 @@ READY --claim--> CLAIMED --start--> RUNNING --submit--> REVIEW --accept--> DONE
    `database is locked`，两条子进程都失败。已改为先设 busy_timeout + 建表遇锁重试。
 2. **拒绝理由不准**：原来先判状态再判租约，导致"别人持着未过期租约"被报成 `LOST_RACE`。
    已改为**先判"有人持着未过期租约"（与状态无关）**，理由才是 `LEASE_HELD`。
-   顺带把 `transition` 的判定顺序改成**先判归属再判合法性** —— 非 owner 应得到 `NOT_OWNER` 而不是被"合法性"掩盖。
-3. **`rowCount` 上报值恒为 -1**：`COMMIT` 复用了同一个 cursor，把 `rowcount` 复位了。
-   判决本身在 COMMIT 之前已经做过（所以行为是对的），但返回体里的 `rowcount` 是错的 ——
+   顺带把 `transition` 的判定顺序改成**先判归属再判合法性** ， 非 owner 应得到 `NOT_OWNER` 而不是被"合法性"掩盖。
+3. **`rowCount` 上报值恒为 -1**：`COMMIT` 再用了同一个 cursor，把 `rowcount` 复位了。
+   判决本身在 COMMIT 之前已经做过（所以行为是对的），但返回体里的 `rowcount` 是错的 ，
    这会让"rowCount 是唯一裁判"这条**在证据上无法自证**。已改为立刻取值。
 
 ## 八、诚实边界

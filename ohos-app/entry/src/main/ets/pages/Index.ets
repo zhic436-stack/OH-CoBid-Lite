@@ -14,7 +14,7 @@ import common from '@ohos.app.ability.common';
 import util from '@ohos.util';
 import { base, runOncePath, parseOverview, overviewLines } from '../common/contract';
 
-const DEFAULT_HOST: string = '192.168.43.236';
+const DEFAULT_HOST: string = '10.0.2.2';
 const DEFAULT_PORT: string = '8001';
 
 interface Overview {
@@ -48,6 +48,7 @@ struct Index {
     try {
       const res = await req.request(this.base() + path, {
         method: http.RequestMethod.GET,
+          expectDataType: http.HttpDataType.STRING,
         connectTimeout: 6000,
         readTimeout: 6000
       });
@@ -68,7 +69,7 @@ struct Index {
         this.status = `主机返回 ${code}（检查地址与防火墙）`;
       } else {
         const o = JSON.parse(body) as Overview;
-        this.status = `已连接 ${this.base()} · 只读`;
+        this.status = 'DBG code=' + code + ' len=' + body.length + ' head=' + body.substring(0, 90);
         this.overviewText = `transport: ${o.transport ?? '-'}`;
         const agents = o.agents ?? [];
         this.agentsText = `agents: ${agents.length}${agents.length > 0 ? '  [' + agents.join(', ') + ']' : ''}`;

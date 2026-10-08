@@ -8,7 +8,7 @@
 给编码 Agent 一条"懒但不疏忽"的实现纪律：写代码前先爬 7 级阶梯，只在无更小替代时才动手；省行数绝不省校验/错误处理/安全/无障碍。
 
 ## 2 核心机制（全部在 skills/ponytail/SKILL.md）
-- The ladder：需不需要存在 → 复用现有 → 标准库 → 平台原生 → 已装依赖 → 一行 → 最小实现
+- The ladder：需不需要存在 → 再用现有 → 标准库 → 平台原生 → 已装依赖 → 一行 → 最小实现
 - When NOT to be lazy：信任边界校验等四类永不简化
 - Rules 末条：刻意简化必须用 `# ponytail:` 标注天花板与升级路径
 - "Lazy code without its check is unfinished"：非平凡逻辑留一个可运行检查（assert demo / __main__ / 单 test_*）

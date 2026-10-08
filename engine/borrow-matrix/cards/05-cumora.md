@@ -50,7 +50,7 @@ Plan Lock 后的任务分解与调度、Worker 执行层、跨进程持久化与
 ## 工程采用条件
 - License：MIT（LICENSE 文件实测 + API spdx_id=mit）
 - 活跃维护：pushed_at 2026-09-22T13:02Z；npm 0.18.7 @ 2026-09-22，七天内连发 4 版；维护方 = 个人账号 yetone，无公司背书
-- 是否必须引入整个框架：**否（就机制而言）**——认领就是一条带 WHERE 守卫的 UPDATE + rowCount 判胜；但该代码与 Express/Postgres/outbox 事务强绑定，仓库内**没有可独立安装的 claim 包**（agent-cli 是 BYOA daemon 包，不是认领库）
+- 是否必须引入整个框架：**否（就机制而言）**，认领就是一条带 WHERE 守卫的 UPDATE + rowCount 判胜；但该代码与 Express/Postgres/outbox 事务强绑定，仓库内**没有可独立安装的 claim 包**（agent-cli 是 BYOA daemon 包，不是认领库）
 - 能否只借思想/协议/数据结构：**是**。可直接复刻四要素：assignee 字段 + stale 阈值（20min）+ rowCount 单裁判 + 只前进的列语义
 - 与 Python 架构耦合：**低**。sqlite3 单文件即可（UPDATE…WHERE assignee IS NULL OR stale 后读 cursor.rowcount），无需异步框架/pydantic/容器；唯一要自补的是状态变更通知（轮询即可）
 

@@ -43,7 +43,7 @@ rootfs SHA256：`194690ee4df41e72d436fcaefaf7cdaddc513da037cb48ff0ff3e8e03ecc5fa
 ...,"connectParams":"{\"ETH_IP\":\"192.168.10.2\",\"ETH_PORT\":42817}"}
 ```
 
-服务端 cJSON 解析在建立任何网络连接之前就失败了，所以**换端口不可能成功**——
+服务端 cJSON 解析在建立任何网络连接之前就失败了，所以**换端口不可能成功**，
 这也解释了上一轮"试了 5684 和 45449 都不行"的现象。
 
 修复位于 `adapters/ohos/hichain_pair.c::JoinGroup`。同一次修复还包含：
@@ -77,7 +77,7 @@ rootfs SHA256：`194690ee4df41e72d436fcaefaf7cdaddc513da037cb48ff0ff3e8e03ecc5fa
 #    node1: /root/hichain_pair host > /tmp/hichain_host.log 2>&1 &
 #    node2: /root/hichain_pair join <groupId> 192.168.10.2 <node1 认证端口>
 
-# 4) 定向链路：node1 做被动 session server，node2 主动 JoinLNN + OpenSession + SendBytes
+# 4) 定向流程：node1 做被动 session server，node2 主动 JoinLNN + OpenSession + SendBytes
 #    node1: /root/softbus_probe server > /tmp/probe1.log 2>&1 &
 #    node2: /root/softbus_probe 192.168.10.2 42817
 
@@ -106,7 +106,7 @@ PAIR_FINISH requestId=2 operation=3 data={"groupId":"CE12E0CB...D70F","addId":"0
 PAIR_HOST_RESULT operation=3 result=0
 ```
 
-定向链路：
+定向流程：
 
 ```text
 # node2（active）
@@ -131,7 +131,7 @@ RECEIVED id=1 len=17 payload=OHCOBID_L3_PROBE
 
 1. **CoAP 发现未通**：服务端日志显示 `coap discovery init success`、
    `coap start passive publish` / `active discovery`，但客户端 `found=0`。
-   需要确认广播是否真的跨越了 QEMU `-netdev socket` 链路。
+   需要确认广播是否真的跨越了 QEMU `-netdev socket` 流程。
 2. **Python `discover()`** 依赖第 1 项。
 3. **L4 最小端到端**随后已在 `20260921-223749-l4` 完成：3 tasks × 6 组别，宿主 Python
    mock 决策经双 QEMU DSoftBus 兼容栈转发。真实 DeepSeek、ArkTS 与 OpenHarmony 真机仍未验证。
@@ -154,7 +154,7 @@ RECEIVED id=1 len=17 payload=OHCOBID_L3_PROBE
 | 子网广播 `192.168.10.255:37000` | `result=13 errno=0` | ✅ **收到** |
 | 受限广播 `255.255.255.255:37000` | `result=-1 errno=101`(ENETUNREACH) | ❌ 未发出 |
 
-所以 `-netdev socket` 二层链路**能转发 UDP 广播**，发现失败不是链路问题。
+所以 `-netdev socket` 二层流程**能转发 UDP 广播**，发现失败不是流程问题。
 另外记住：本环境上 `255.255.255.255` 没有路由，别拿它当广播地址用。
 
 ### 计数器证据：DSoftBus 的发现报文没有到达对端
@@ -213,7 +213,7 @@ CoAP 发现只影响 Python 侧 `discover()` 的设备列表，**不影响"消�
 而 eth0 一个包都没出去；对端 eth0 rx 自启动以来始终是 0。
 
 **反向验证**：在 node2 上执行 `ip link set lo down` 后重启 softbus，再触发同样的发现：
-OutDatagrams 不再增长（37 → 37），而 `Udp: SndbufErrors` 从 11 涨到 24（**+13**）——
+OutDatagrams 不再增长（37 → 37），而 `Udp: SndbufErrors` 从 11 涨到 24（**+13**），
 发送直接在 socket 层失败。这反证了 socket 绑定的就是 loopback。
 
 ### 已排除的项
@@ -221,14 +221,14 @@ OutDatagrams 不再增长（37 → 37），而 `Udp: SndbufErrors` 从 11 涨到
 * 路由正确：`ip route get 192.168.10.255` → `broadcast 192.168.10.255 dev eth0 src 192.168.10.3`。
 * 客户机只有 lo 与 eth0 两个网卡，且只有一个 UDP socket：`0.0.0.0:1634`（= 5684）。
 * 我们自己的探针用普通 socket 发 192.168.10.255 **能**到达对端（第六节），
-  所以不是链路、不是防火墙、也不是广播本身的问题。
+  所以不是流程、不是防火墙、也不是广播本身的问题。
 
 ### 代码层面的成因（components/nstackx/nstackx_util/platform/unix/sys_dev.c）
 
 `BindToDevice()` 有两种选路：
 
 * `localAddr == NULL`（第 230-238 行）：按“以太网优先”策略挑接口，并且第 214 行会跳过
-  名字太短的接口（lo）——这条路是对的，日志里也确实出现过 binding interface eth0 success。
+  名字太短的接口（lo），这条路是对的，日志里也确实出现过 binding interface eth0 success。
 * `localAddr != NULL`（第 224-229 行）：**按 IP 精确匹配接口，没有长度过滤**。
   若传入的 localAddr 是 127.0.0.1，就会命中 lo，随后 setsockopt(SO_BINDTODEVICE)
   把 socket 钉死在 loopback 上。
@@ -245,7 +245,7 @@ OutDatagrams 不再增长（37 → 37），而 `Udp: SndbufErrors` 从 11 涨到
    然后用 LD_PRELOAD=/root/fixbind.so softbus_server_main ... 启动。
    不改 DSoftBus 源码、不需要 yocto 全量重编，改的正是我们测出来的那一处。
    验证：再跑一次发现，看 lo 计数是否不再增长、eth0 tx 是否增长、对端是否出现 DEVICE_FOUND。
-2. 改 DSoftBus 源码（openEuler 文档支持全量编译）——正确但需要 yocto 构建环境，代价大。
+2. 改 DSoftBus 源码（openEuler 文档支持全量编译），正确但需要 yocto 构建环境，代价大。
 3. **不要**用 ip link set lo down 绕过：实测只会让发送直接失败。
 
 ### 与 L3 结论的关系
@@ -280,7 +280,7 @@ LD_PRELOAD=/root/fixbind.so softbus_server_main > /tmp/softbus_server.log 2>&1 &
 
 构建：`adapters/ohos/build_shim_zig.ps1`（Zig，`-shared -fPIC`，产物 `bin/fixbind.so`，5.8 KB）。
 
-### 效果（**部分成功，必须如实标注**）
+### 效果（部分成功）
 
 改写生效后，三件事同时变了：
 
@@ -353,7 +353,7 @@ B,5,301,301,335,335,84,0,341,353,368,380,132,0
 
 ### 自我反对（必须写下来的结论）
 
-1. **推翻“垫片修好了发现”**：A 臂 5 轮全部失败，且失败时数据面是健康的——
+1. **推翻“垫片修好了发现”**：A 臂 5 轮全部失败，且失败时数据面是健康的，
    报文确实出去了、也确实收到了，只是没有转化成设备发现结果。
    所以第八节那句“至少一次完整走通”只是**一次性的观测**，不能当作可用性证据。
 2. **推翻 B 臂的可比性**：B2–B5 的 node1 全静默，说明该臂的失败是**测试装置缺陷**（很可能是
@@ -452,7 +452,7 @@ A,1, 455,499, 433,481, 24, 0,  459,507, 432,480, 24, 0
 
 > 装上 LD_PRELOAD 垫片（把发现请求的目的地址从 `0.0.0.0` 改写为子网广播）**并且探针存活足够长**时，
 > 两个 QEMU 节点能稳定互相发现，双向拿到 `networkId / deviceName / deviceTypeId` 与 `DEVICE_ADDR`。
-> 20 秒存活窗口下 **0/11** 全败——而三个臂跑的是同一段发现代码，唯一变量是等待窗口。
+> 20 秒存活窗口下 **0/11** 全败，而三个臂跑的是同一段发现代码，唯一变量是等待窗口。
 
 ### 仍未解决的（留给下一轮）
 
@@ -497,7 +497,7 @@ COAP_FIRST/SECOND/LAST_INTERVAL  = 100 / 200 / 500 ms
 * 普通模式：`while (waited < N && !session) { if (有设备) JoinLNN(...); ... sleep(1); }`
 
 而失败轮的 `RESULT` 显示 `found=0`，意味着**那个 `JoinLNN` 分支根本没被触发**（它要求先发现设备）。
-所以现有代码无法解释观测到的差异 —— 我不知道为什么 `server` 模式能发现、普通模式不能。
+所以现有代码无法解释观测到的差异 ， 我不知道为什么 `server` 模式能发现、普通模式不能。
 
 **据此撤回第十、十一节的措辞**：正确的表述是
 
@@ -507,8 +507,8 @@ COAP_FIRST/SECOND/LAST_INTERVAL  = 100 / 200 / 500 ms
 
 ### 装置备注（必须一起读）
 
-* 第十一轮之后的 `pair` 是复用的（`run_qemu_pair.ps1` 报 `PAIR-FAIL` 因为上一会话未停），
-  所以 C 与 W120 是**同一个客户机启动**内的对照——这让结论更强（排除跨启动差异），
+* 第十一轮之后的 `pair` 是再用的（`run_qemu_pair.ps1` 报 `PAIR-FAIL` 因为上一会话未停），
+  所以 C 与 W120 是**同一个客户机启动**内的对照，这让结论更强（排除跨启动差异），
   但 `rounds5` 那一次只写出 1 行 CSV：该轮的 C 控制组在启动时被串口异常打断
   （`ROUNDS-FAIL ... 无法将数据写入传输连接：An existing connection was forcibly closed`），
   所以决定性对照取自 `rounds4` 的 C 行与 `rounds5` 的 W120 行。
@@ -618,7 +618,7 @@ adapters/ohos/run_qemu_l3.ps1
   3    SHA256 校验部署 hichain_pair / softbus_probe / fixbind.so
   3b   用 LD_PRELOAD 垫片重启 DSoftBus      <- 新增；发现能上网线的前提
   4    建群 + 加入（hichain P2P PIN 认证）-> 互认 UDID
-  5    定向链路：JoinLNN / session / 双向定向消息
+  5    定向流程：JoinLNN / session / 双向定向消息
   6    verify_qemu_l3.py 三段判定 -> l3-report.json
 ```
 
@@ -634,13 +634,13 @@ adapters/ohos/run_qemu_l3.ps1
 
 1. 仍是 **openEuler Embedded 22.03-LTS-SP4 的 DSoftBus 兼容栈跑在 QEMU 上**，不是 OpenHarmony 真机。
 2. 发现依赖 **LD_PRELOAD 垫片**：这是对上游「发现请求目的地址为 `0.0.0.0`」的运行时绕过，
-   没有改 DSoftBus 源码。`-NoShim` 跑同一条命令，发现段会失败——这本身就是垫片必要性的对照。
+   没有改 DSoftBus 源码。`-NoShim` 跑同一条命令，发现段会失败，这本身就是垫片必要性的对照。
 3. 信任状态不持久（`/data/data/deviceauth` 在 initramfs），每次重启都要重跑第 4 步；编排脚本已把它自动化。
 
 ### 仍未做（留给下一轮）
 
 * 最小发现窗口未测（本轮工具已支持 `softbus_probe wait <秒>`／`server <秒>`，`W5` 那臂当时未跑出）。
-* Python 侧 `discover()` 尚未接到这条链路（本次验收是 C 探针级别的证明）。
+* Python 侧 `discover()` 尚未接到这条流程（本次验收是 C 探针级别的证明）。
 * L4 最小端到端已在后续 `20260921-223749-l4` 以 mock 决策完成；真实 DeepSeek、ArkTS 与
   OpenHarmony 真机仍未开始。
 
@@ -668,7 +668,7 @@ Python 跑在 Windows 上，桥要跑在 QEMU 客户机里，而 `-netdev socket
 桥实现了：`hello`（记录 node_id）、`discover` → `devices`（真实 DSoftBus 发现结果 + 对端 ETH ip/port）、
 `send` → **故意回 `send_ok{ok:false}`**（会话还没接，宁可让 Python 侧记一次丢包，也不谎报投递成功）。
 
-`trusted` 目前**恒为 false**：CoAP 发现只能证明"看得见"，没有做 deviceauth 群组校验就不敢写 true——
+`trusted` 目前**恒为 false**：CoAP 发现只能证明"看得见"，没有做 deviceauth 群组校验就不敢写 true，
 这正是 `dsoftbus.py` 里写明的那个坑，桥选择站在安全的一侧。
 
 ### 当前卡点：`CreateSessionServer` 返回 -998
@@ -683,7 +683,7 @@ SESSION_SERVER result=-998      <- -998 = SOFTBUS_INVALID_PARAM
 * 探针的包名是 `ohcobid_probe`，桥是 `ohcobid_bridge`；两处 session 名都是 `ohcobid_session`。
   社区源码的 `CheckPackageName()` 只认已注册的包名，**但镜像是打过补丁的 fork，不能直接套用**。
 * 本轮修掉过一个自伤：桥最初把 `ISessionListener` / `IPublishCallback` 写成**全零结构体**，
-  DSoftBus 解引用空回调——探针里本来有真回调，我照抄时漏了。补齐后仍是 -998，故不是这个原因。
+  DSoftBus 解引用空回调，探针里本来有真回调，我照抄时漏了。补齐后仍是 -998，故不是这个原因。
 * 对照实验**没做成功**：本轮两次尝试都被串口问题打断（一次是探针根本没部署到这台机器上 → `Exit 127`；
   一次是两边日志都为空），所以"包名差异是否是原因"**尚无证据**。
 
@@ -694,8 +694,8 @@ SESSION_SERVER result=-998      <- -998 = SOFTBUS_INVALID_PARAM
    * 若两者都 -998 → 是环境（例如残留注册或软总线状态），与包名无关。
 2. 串口是当前最不稳的一环：`send_qemu_serial.ps1` 没有重连重试（只有 `coap_discovery_rounds.ps1` 有），
    应把重试下沉到 `send_qemu_serial.ps1` 或所有调用点，否则对照实验会持续被装置噪声淹没。
-3. Python 侧链路本身已验证可用：`TcpGatewayClient.connect()` 能连上宿主端口并发出 `discover`
-   （超时后返回空列表，而不是异常）——**缺的只是设备侧那把桥**。
+3. Python 侧流程本身已验证可用：`TcpGatewayClient.connect()` 能连上宿主端口并发出 `discover`
+   （超时后返回空列表，而不是异常），**缺的只是设备侧那把桥**。
 
 ### 当前诚实表述
 
@@ -711,7 +711,7 @@ SESSION_SERVER result=-998      <- -998 = SOFTBUS_INVALID_PARAM
 
 ### 2. 找到并修掉一个长期在偷走证据的 bug
 
-完成标记原来是 `echo OHCOBID_CMD_DONE`，而**终端会把这条命令本身回显出来**——
+完成标记原来是 `echo OHCOBID_CMD_DONE`，而**终端会把这条命令本身回显出来**，
 读取循环一看到回显就以为"命令执行完了"，于是真正的输出根本没被读回来：
 现象就是日志忽空忽有、`head` 结果丢失。改为
 
@@ -735,7 +735,7 @@ BRIDGE => SESSION_SERVER result=0 | PUBLISH_REQUEST result=0 | DISCOVERY_REQUEST
 
 ### 4. 脏环境是怎么造出来的（新的装置规则）
 
-反复用 `killall -9 <客户端>` 时，DSoftBus **服务端的会话注册会留成悬空状态**，
+反再用 `killall -9 <客户端>` 时，DSoftBus **服务端的会话注册会留成悬空状态**，
 之后新客户端的 `CreateSessionServer` 会**直接挂住不返回**（不是报错）。
 本轮复现过两次：同一次启动里，先 `-9` 杀掉上一个客户端，下一个客户端就再也出不来任何输出。
 
@@ -750,7 +750,7 @@ BRIDGE => SESSION_SERVER result=0 | PUBLISH_REQUEST result=0 | DISCOVERY_REQUEST
 `TcpGatewayClient` 能连上宿主转发端口并完成一次调用（返回空列表而不是异常），但仍是 `n=0`。
 已知两个坑：
 
-* QEMU 的 `hostfwd` **先接受宿主机连接**，客户机没在监听时宿主机侧也显示"连接成功"——
+* QEMU 的 `hostfwd` **先接受宿主机连接**，客户机没在监听时宿主机侧也显示"连接成功"，
   所以"CONNECTED"不能当作客户机在监听的证据（`nc` 那次也是这个陷阱）。
 * 桥要等 `PublishService` + `StartDiscovery` 之后才 `listen`；这期间宿主机连进来只会白连。
 
@@ -777,7 +777,7 @@ ip neigh                  ->  10.0.2.2 dev eth1  INCOMPLETE
 宿主机 `TcpClient('127.0.0.1', 19527)` 连接成功，而客户机内 `grep -c BRIDGE_CLIENT /tmp/b2.log` = **0**：
 连接被 QEMU 接受，**从未送达客户机的监听 socket**。
 
-根因方向：客户机与 slirp 网关之间**连 ARP 都不通**（`INCOMPLETE`），所以两个方向都不通——
+根因方向：客户机与 slirp 网关之间**连 ARP 都不通**（`INCOMPLETE`），所以两个方向都不通，
 不只是 host→guest，guest→host 也一样（`10.0.2.2` 不可达）。
 
 ### 目前已知的、与这个失败无关的事实
@@ -785,14 +785,14 @@ ip neigh                  ->  10.0.2.2 dev eth1  INCOMPLETE
 * 设备侧桥本身**是好的**：干净启动下 `SESSION_SERVER=0 / PUBLISH_REQUEST=0 / DISCOVERY_REQUEST=0 /
   `BRIDGE_LISTEN port=9527`，客户机 `netstat -lnt` 里能看到 9527 在监听（第十六节已确认）。
 * Python 侧客户端也是好的：能连、能发 `discover`、超时后返回空列表而不是异常。
-* 缺的只是"宿主机的 Python 怎么把帧送进客户机"这一段链路。
+* 缺的只是"宿主机的 Python 怎么把帧送进客户机"这一段流程。
 
 ### 下一轮的候选方案（已按可行性排序）
 
 1. **`-netdev` 顺序 vs `-device` 顺序**：网卡编号（eth0/eth1）由 `-device` 顺序决定，与 `-netdev` 顺序无关。
    可以**让 user 网卡排在 netdev 列表最前、但 device 仍排在 socket 之后**，这样 eth0 仍是 DSoftBus 用的那张，
    同时满足 slirp 可能要求的"第一个 netdev"假设。成本低，先试这个。
-2. 单独起一个只有 user 网卡的 QEMU，验证 slirp 在这个 QEMU 构建里能否工作——用来区分
+2. 单独起一个只有 user 网卡的 QEMU，验证 slirp 在这个 QEMU 构建里能否工作，用来区分
    "slirp 坏了"与"两张网卡组合才坏"。
 3. 宿主机侧 TAP/bridge 网卡（Windows 需要额外驱动与管理员权限，成本最高）。
 4. 换传输：不依赖 host↔guest 的 TCP，而是让 Python 通过**已经在用的串口通道**或

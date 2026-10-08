@@ -16,7 +16,7 @@
 | 层 | 内容 | 状态 |
 |---|---|---|
 | Layer 1 | 平台无关的协商/执行**内核**（盲批判、异构家族约束、证据门控、Plan Lock→Review Gate 权限分离、确定性状态机/租约/资源锁/崩溃恢复） | **已实现并测试**；另有真实 provider 下的完整生命周期证据（见 §3） |
-| Layer 2+ | **QEMU 兼容栈上的 L4 G3 双端闭环**（mock 决策）| **正式 L4 G3 已执行并 verified**（`results/l4-dsoftbus-formal-20261006.json`，`criteria_passed=True`）|
+| Layer 2+ | **QEMU 兼容栈上的 L4 G3 双端跑通**（mock 决策）| **正式 L4 G3 已执行并 verified**（`results/l4-dsoftbus-formal-20261006.json`，`criteria_passed=True`）|
 | Layer 2 | 面向 OpenHarmony 的**兼容适配资产**（DSoftBus 库 / shim / bridge / AARCH64 工件 / QEMU 评估栈） | **资产已存在**；QEMU 环境 L1/L2 ✅、L3 双端信任+发现+定向链 ✅、L4 最小 G3（**mock 决策**）✅ |
 | Layer 3 | **native OpenHarmony 端到端执行** | **未验证**（正式 L4 G3 已于 2026-10-06 执行并 verified，但那是 QEMU 兼容栈；native 端到端仍未证明）|
 
@@ -36,9 +36,9 @@
   （`transport=dsoftbus`，18 runs，76 次跨设备发送/接收，0 拒绝、0 非法帧；**决策为 mock**）。
 
 **未验证（任何场合都不得表述为已完成）**
-- native OpenHarmony 端到端执行；native L4 双端闭环（正式运行未启动）。
+- native OpenHarmony 端到端执行；native L4 双端跑通（正式运行未启动）。
 - 真机（MatePad）上的 native 执行。
-- token 效率的 A/B 数字 —— **不提供任何百分比**。
+- token 效率的 A/B 数字 ， **不提供任何百分比**。
 
 ## 4. 材料清单（本包内）
 

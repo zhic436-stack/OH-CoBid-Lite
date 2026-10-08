@@ -14,14 +14,14 @@
 > 而 registry 中**没有任何条目**能在 worker role 下满足它。
 
 **为何不是其他分类**（逐条机械排除，见 ruling 的 `not_selected`）：
-- **RC-A 不成立**：现有 contract **并未**清楚表明 T3 不应要求 planning —— 词表恰恰明确提供了它；
+- **RC-A 不成立**：现有 contract **并未**清楚表明 T3 不应要求 planning ， 词表恰恰明确提供了它；
 - **RC-B 不成立**：registry 中 `worker_eligible ∧ planning` 的条目数为 **0**（历史从未存在），
   所以不存在"本应被选中却被漏掉"的合法候选 ⇒ 不是编队选择 bug；
 - **RC-D 不成立**：objective 自身没有提 capability，冲突根源就是 RC-C 的词表/谓词矛盾；
 - **RC-E 不成立**：谓词正确实现了 role-scoped 语义，匹配/归一化无机械错误。
 
 **confidence: high**；**unresolved ambiguity**：作者本意（planning 是 planner-only 的*分解能力*，
-还是 worker 可拥有的*任务技能*）无文档可判 —— 需要人工裁定，**本阶段禁止自行决定**。
+还是 worker 可拥有的*任务技能*）无文档可判 ， 需要人工裁定，**本阶段禁止自行决定**。
 
 ## 2. T3 provenance（`results/2-2B-T3-capability-provenance.json`）
 

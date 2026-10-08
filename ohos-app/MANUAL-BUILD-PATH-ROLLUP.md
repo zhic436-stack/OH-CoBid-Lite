@@ -38,7 +38,7 @@
 即使这条流水线全部跑通、产出一个**用 OpenHarmony 调试证书签名**的 HAP：
 
 1. **装不进华为商用平板**：华为设备要求**华为签发的证书与 profile**；
-2. **设备通道本身还没通**：`hdc list targets` = `[Empty]`、`HDB Interface` = `Error`——
+2. **设备通道本身还没通**：`hdc list targets` = `[Empty]`、`HDB Interface` = `Error`，
    HDB 驱动**只随 DevEco Studio 分发**（本机驱动库只有扩展驱动 `hdbusext.inf`，实测被绑到 Intel PCI 设备
    `PCI\VEN_8086&DEV_7F50`；OpenHarmony 官方 `developtools_hdc` 仓库无 Windows 驱动目录，gitee API 实测 `[]`）。
 

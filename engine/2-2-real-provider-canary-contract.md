@@ -7,7 +7,7 @@
 
 2-1A 登记的 `ZERO_RESOURCE_TASK_CANNOT_BE_ACCEPTED_NO_CHANGE` **收窄为**：
 
-> `ZERO_RESOURCE_NO_CHANGE_INTERACTION_OBSERVED` —— **仅**观察到我那个具体 zero-resource fixture
+> `ZERO_RESOURCE_NO_CHANGE_INTERACTION_OBSERVED` ， **仅**观察到我那个具体 zero-resource fixture
 > 因 `NO_CHANGE` 未过预验收。
 
 **不得**固化成"`resources=[]` ⇒ task 结构上不能产生文件变化"。两者是两个维度：
@@ -52,7 +52,7 @@ Worker execution → ReviewGate authority → deterministic terminal derivation*
 ## 3. Provider 边界（不得绕过）
 
 真实 provider 调用**必须**走现有 Gateway / Registry / Team Builder / 既有 chat adapter。
-**禁止**在 runner 里直接 import provider SDK 或直接发 API 请求 —— 本轮测的就是我们自己的系统。
+**禁止**在 runner 里直接 import provider SDK 或直接发 API 请求 ， 本轮测的就是我们自己的系统。
 **禁止**设置 `COBID_FAKE_MODELS=1`。
 
 ## 4. 异构不得放宽
@@ -79,7 +79,7 @@ Immutable 输入（freeze 前固定）：`input/requirements.md`、`input/compon
 **不得**在 harness 里手工伪造 DAG。真实 planner 必须自己产生 dispatch；它若产生另一种**合法** DAG，
 只要满足 objective + dispatch contract 就**不算失败**（测的是"能否产生合法可执行计划"，不是背标准答案）。
 
-## 6. VDC 必须真实进入链路
+## 6. VDC 必须真实进入流程
 
 新增**极薄** runner `run_real_provider_canary.py`：`objective → 既有 ResumableRun → locked result
 → 既有 orchestrator → terminal`。**它不是新的 authority**，不复制 VDC 逻辑，只调用已有模块。

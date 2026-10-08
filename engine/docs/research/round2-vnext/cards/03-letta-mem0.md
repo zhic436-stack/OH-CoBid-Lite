@@ -1,4 +1,4 @@
-# 卡 03 · Letta + Mem0 —— 四层记忆，但不能把团队同质化
+# 卡 03 · Letta + Mem0 ， 四层记忆，但不能把团队同质化
 
 **证据等级**：**SOURCE VERIFIED** = mem0 `memory/main.py`、`configs/prompts.py`、letta-code `src/memory-constraints.ts` / `memory-frontmatter.ts` / `memory-confinement.ts`；**README ONLY** = letta-ai/letta README；其余见第 10 条。
 
@@ -8,7 +8,7 @@
 
 ## 2. 核心机制
 
-- `mem0/memory/main.py::_add_to_vector_store`：V3 三阶段管道 —— Phase 0 `self.db.get_last_messages(session_scope, limit=10)`；Phase 1 `self.vector_store.search(top_k=10)` **先检索已有记忆**；Phase 2 单次 `llm.generate_response`（`ADDITIVE_EXTRACTION_PROMPT`；失败 `raise LLMError`，不再静默 `return []`）。
+- `mem0/memory/main.py::_add_to_vector_store`：V3 三阶段管道 ， Phase 0 `self.db.get_last_messages(session_scope, limit=10)`；Phase 1 `self.vector_store.search(top_k=10)` **先检索已有记忆**；Phase 2 单次 `llm.generate_response`（`ADDITIVE_EXTRACTION_PROMPT`；失败 `raise LLMError`，不再静默 `return []`）。
 - 同文件：`uuid_mapping[str(idx)] = mem.id`，注释 "Map UUIDs to integers (anti-hallucination)"。
 - `mem0/configs/prompts.py`：对每条新事实做 **ADD / UPDATE / DELETE / NONE** 四选一，UPDATE 须回填 `old_memory`。
 - `letta-code/src/memory-constraints.ts::validateMemoryTreeConstraints`：**硬字符预算** `maxFileCharacters`、`maxCoreMemoryCharacters`、`fileCharacterLimits[]`（glob→正则）、`maxDepth`，超限**只报错不截断**；v2 布局要求每级目录有 `MEMORY.md` 索引。
@@ -41,7 +41,7 @@
 
 ## 6. 与 CoBid 当前状态的差距
 
-目前完全没有记忆层；`run_store` 只有调用台账不是知识；已验证事实与模型声明未做类型分离；记忆无预算（Worker 每步整段重发会更糟）；Objection Ledger 的 RESOLVED / DISPUTED 未沉淀 —— 这是 CM 第一批候选来源。
+目前完全没有记忆层；`run_store` 只有调用台账不是知识；已验证事实与模型声明未做类型分离；记忆无预算（Worker 每步整段重发会更糟）；Objection Ledger 的 RESOLVED / DISPUTED 未积累 ， 这是 CM 第一批候选来源。
 
 ## 7. token 影响
 
@@ -49,7 +49,7 @@
 
 ## 8. 异构性影响
 
-设计上不收敛 —— FM 只注入同 family、RM 只注入同 role、AM 只给自己（借鉴 confinement），CM 禁止含 family 特有表述且要求跨 family 复现。唯一「趋同」是协议层约束（如 JSON 契约），属预期。
+设计上不收敛 ， FM 只注入同 family、RM 只注入同 role、AM 只给自己（借鉴 confinement），CM 禁止含 family 特有表述且要求跨 family 复现。唯一「趋同」是协议层约束（如 JSON 契约），属预期。
 
 ## 9. 落到 CoBid 哪个模块
 
@@ -88,7 +88,7 @@ CM 带 `verified_at / expires_at`，过期转 STALE 需重验；被反例推翻�
 
 ## 10. UNVERIFIED
 
-- Letta 经典 memory blocks / archival / recall API 源码（`letta/schemas/memory.py`、`letta/services/summarizer`）—— 仓库已重构，代码不在公开 repo 根，**未读到**；
+- Letta 经典 memory blocks / archival / recall API 源码（`letta/schemas/memory.py`、`letta/services/summarizer`）， 仓库已重构，代码不在公开 repo 根，**未读到**；
 - Mem0「90% token 节省 / 91% p95 延迟」未核 arXiv 2504.19413；
 - Mem0 `graph_memory.py` 未读（仅目录清单）；
 - Letta 上下文压缩阈值源码未拿到。

@@ -2,7 +2,7 @@
 
 > 2026-09-23 实施。**范围按用户发令卡死**：不碰 P1-A 的 EMPTY、不扩 provider、不做 UI、不做历史评分。
 
-## 一、链路与权力结构
+## 一、流程与权力结构
 
 `@
 Worker submit -> REVIEW
@@ -26,17 +26,17 @@ Worker submit -> REVIEW
 - **先程序、后模型**：`pre_accept()` 完全 0 次模型调用（交付物是否存在 / 越界修改 / 契约自洽 /
   证据命令重跑 / 继承约束 / 任务证据是否全部满足）。失败就直接判 BLOCKED，**根本不花钱请 Reviewer**。
 - **Reviewer 只给四样东西**：锁定后的方案 + Task contract + 最终工件全文 + 程序验收事实。
-  **不给 event log、不告诉它 Worker 是谁** —— 省 token，也避免被过程叙述带偏。
-- **Reviewer 只能提异议**：复用 VDC 的 Objection 数据结构（claim / severity / affected_part /
+  **不给 event log、不告诉它 Worker 是谁** ， 省 token，也避免被过程叙述带偏。
+- **Reviewer 只能提异议**：再用 VDC 的 Objection 数据结构（claim / severity / affected_part /
   task_ref / plan_ref / evidence），提示词里明确禁止 score / approved / looks_good / lgtm。
-- **默认判定不花模型**：Evidence Gate 跑出来的机器事实就是判据 ——
+- **默认判定不花模型**：Evidence Gate 跑出来的机器事实就是判据 ，
   证据 `passed=False` → 机器支持该异议 → `VALIDATED`；
   证据 `passed=True` → 与异议矛盾 → `REJECTED`；
   `kind=none` → 永远不 VALIDATED，记为 `UNRESOLVED`（既不假装验证过，也不悄悄丢掉）。
   GLM 只在真出现难以判定的 dispute 时才会作为额外 Verifier（本刀已留接口，本轮未触发）。
 - **有界**：`max_repair_rounds = 2`、`max_review_rounds = 2`；超了不拉更多 AI 来救场，转 `BLOCKED` 并完整保留未解决问题。
 
-## 三、13 条预登记判据 —— 16 项测试全 PASS（全套离线 116 passed）
+## 三、13 条预登记判据 ， 16 项测试全 PASS（全套离线 116 passed）
 
 | # | 判据 | 证据 |
 |---|---|---|
@@ -67,18 +67,18 @@ P1-D 交叉验收  task=T1  Worker=deepseek-chat  Reviewer=gpt-5.5
    Review 第 1 轮：提出 0 条异议 → {"VALIDATED": 0, "REJECTED": 0, "UNRESOLVED": 0}
    == 4. 程序裁决 = DONE ==
 裁决 = DONE   未解决 blocking = []
-Reviewer 调用：1 次（复用 0 次）  tokens 5324 / 45
+Reviewer 调用：1 次（再用 0 次）  tokens 5324 / 45
 `@
 
-Reviewer 的**原始输出是 ` [] `**（不是解析失败 —— 已从 P0 台账里把原文取出来核对过）。
+Reviewer 的**原始输出是 ` [] `**（不是解析失败 ， 已从 P0 台账里把原文取出来核对过）。
 board: `REVIEW → DONE`。事件日志：pre_accept / reviewer_brief / reviewer_result / decision。
 
 **这就是一次正常的真实 `REVIEW → DONE`**：程序预验收通过、异构 Reviewer 没有提出可核查缺陷、
 没有任何未解决的 blocking。**没有为了让案例漂亮而塞 bug、也没有换 prompt 重跑。**
 
-## 五、返修闭环是怎么被真实淬过的（离线，但用的是真场景）
+## 五、返修跑通是怎么被真实淬过的（离线，但用的是真场景）
 
-真实 Reviewer 这次没提异议，所以返修段由离线测试覆盖 —— **而且用的不是人造假 bug**：
+真实 Reviewer 这次没提异议，所以返修段由离线测试覆盖 ， **而且用的不是人造假 bug**：
 新增了一个**更严格的核查器** `sandbox/check_range.py`（要求 get_port 拒绝 0-65535 之外的端口），
 原任务的证据 `test_port_util.py` 覆盖不到这一点。于是：
 
@@ -95,7 +95,7 @@ Reviewer 提 blocking 异议 -> 证据 check_range 失败 -> 机器支持 -> VAL
 ## 六、修掉的几个问题（都是自测抓出来的）
 
 1. **证据执行必须在 workspace 里**：`vdc_lite.evidence_execute` 用的是进程 cwd，Reviewer 的命令会跑到
-   仓库根目录去验错对象。已改为 `review_gate.run_evidence(..., cwd=ws.root)`（规则型证据仍复用 vdc_lite.RULES）。
+   仓库根目录去验错对象。已改为 `review_gate.run_evidence(..., cwd=ws.root)`（规则型证据仍再用 vdc_lite.RULES）。
 2. **"工件没过验收"根本进不到 Reviewer**：这是设计使然（先程序后模型），但第一版测试把它当成返修场景写错了。
    返修的正确触发条件是"**过了任务证据、但被更严的核查抓住**"，测试已按真实语义重写。
 3. `make_repair_ticket` 里留了一行死代码（`if False` 的空集合推导），已清掉。
@@ -112,7 +112,7 @@ Reviewer 提 blocking 异议 -> 证据 check_range 失败 -> 机器支持 -> VAL
 
 没碰 P1-A 的 EMPTY、没扩 provider、没做 UI、没做历史评分、没做多任务并行与项目级最终验收。
 
-## 九、链路现状
+## 九、流程现状
 
 `@
 用户目标 → 多模型组队 → 方案协商/异议解决 → Plan Lock → 任务 DAG

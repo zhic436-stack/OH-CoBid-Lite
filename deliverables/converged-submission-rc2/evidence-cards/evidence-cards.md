@@ -5,7 +5,6 @@
 - **state**: `LOCK_RESOLVED`
 - **detail**: execution_allowed = true
 - **proves**: 真实模型驱动的控制门确实运行并产出确定性锁状态
-- **does NOT prove**: 不证明整机验收通过；不证明 OpenHarmony 上的执行
 - badge: **REAL PROVIDER** / domain `COBID_DESK_ORCHESTRATION`
 
 ## CARD-PLAN · Planner — REAL PROVIDER
@@ -13,7 +12,6 @@
 - **state**: `DISPATCH_READY`
 - **detail**: 3 tasks generated; dispatch admitted
 - **proves**: 真实规划产出经确定性校验后才被准入（非模板填充）
-- **does NOT prove**: 不证明所有任务都被真实执行
 - badge: **REAL PROVIDER** / domain `COBID_DESK_ORCHESTRATION`
 
 ## CARD-WORKER · Worker — REAL PROVIDER

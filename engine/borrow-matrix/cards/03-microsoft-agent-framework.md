@@ -46,9 +46,9 @@ Plan Lock 后的任务分解与调度；跨进程持久化与失败恢复（进�
 ## 工程采用条件
 - License：MIT（LICENSE 实测 + pyproject classifier）
 - 活跃维护：Microsoft；release 1.19.0 @ 2026-09-18（releases 页实测）
-- 是否必须引入整个框架：**否**——编排是独立包 `agent-framework-orchestrations`（v1.2.0），**但硬依赖 `agent-framework-core>=1.19.0,<2`**
-- 能否只借思想/协议/数据结构：**是**——checkpoint 是 dataclass + storage Protocol，可照设计自实现
-- 与 Python 架构耦合：**高**——core 硬依赖 pydantic>=2、msgspec、python-dotenv、opentelemetry-api、pyyaml、regex，并要求 asyncio 事件循环（_checkpoint.py import asyncio / pytest asyncio_mode="auto"）
+- 是否必须引入整个框架：**否**，编排是独立包 `agent-framework-orchestrations`（v1.2.0），**但硬依赖 `agent-framework-core>=1.19.0,<2`**
+- 能否只借思想/协议/数据结构：**是**，checkpoint 是 dataclass + storage Protocol，可照设计自实现
+- 与 Python 架构耦合：**高**，core 硬依赖 pydantic>=2、msgspec、python-dotenv、opentelemetry-api、pyyaml、regex，并要求 asyncio 事件循环（_checkpoint.py import asyncio / pytest asyncio_mode="auto"）
 - **子代理结论：只借设计，不装依赖。**
 
 ## UNVERIFIED

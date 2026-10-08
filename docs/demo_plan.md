@@ -11,8 +11,8 @@
 
 | 项 | 命令 / 检查 |
 |---|---|
-| 离线保险 | `python tools/demo_g3.py` —— 无需凭据，秒级，**先确认能跑通** |
-| 真实模型（可选） | `python tools/demo_g3.py --real --task resource_001` —— 需 `.env`；先试一次确认可用 |
+| 离线保险 | `python tools/demo_g3.py` ， 无需凭据，秒级，**先确认能跑通** |
+| 真实模型（可选） | `python tools/demo_g3.py --real --task resource_001` ， 需 `.env`；先试一次确认可用 |
 | 终端 | 字号调大；窗口高度够（单屏约 60 行）；关掉无关侧边栏 |
 | 兜底 | **若现场网络不稳或 API 失败，直接用 mock 模式讲机制**（机制展示与模型无关）；性能数字改用已跑好的 artifact 页 |
 
@@ -25,7 +25,7 @@
 ### 0:00–0:20 ｜ 问题（不上代码，先讲约束）
 
 > 端侧设备算力与电量都受限。多 Agent 协作如果直接走"自然语言来回辩论"，
-> 每多一个 Agent、每多一轮，就是成倍的大模型调用与 token 消耗——
+> 每多一个 Agent、每多一轮，就是成倍的大模型调用与 token 消耗，
 > **而昂贵的是模型调用，不是消息本身。**
 
 ### 0:20–1:00 ｜ 三个 Agent 与 Bid
@@ -68,7 +68,7 @@ G2_debate         6 call  4136 tok    3 msg
 
 ### 2:20–3:00 ｜ 收束（只讲一句）
 
-> OH-CoBid 不减少所有通信——它减少的是**昂贵的大模型交互**。
+> OH-CoBid 不减少所有通信，它减少的是**昂贵的大模型交互**。
 > 结构化 Bid 与轻量验证通信增加了消息条数，但换来了模型调用与 token 的显著下降，
 > 这正是端侧部署真正在意的成本。
 
@@ -85,7 +85,7 @@ G2_debate         6 call  4136 tok    3 msg
 | 是不是减少通信？ | 不是。看数字：消息条数 G3 反而更多（4 vs 3）。优化目标是最小化**大模型调用**，不是消息条数。 |
 | 这 1 vs 6 是跑出来的还是配置写的？ | 跑出来的。`llm_calls` 取自 LLM 客户端运行期用量计数器，数据文件里带 `actual_llm_calls` 与 `llm_calls_source="runtime_log"`。 |
 | 跑在 OpenHarmony 真机上吗？ | **不是**。实验环境是 openEuler Embedded 22.03-LTS-SP4 + DSoftBus 3.1 兼容栈 + QEMU。跨设备通信能力另行验证（tag `bridge-channel-v1.0-verified`）。 |
-| 质量有没有下降？ | 900 runs 主实验中 G3 与 Debate 正确率差**恰为 0**；Phase 2-A 单 seed 复现轮中 Debate 多对 1 个任务。**不宣称质量更优**——本项目的卖点是同质量下的成本。 |
+| 质量有没有下降？ | 900 runs 主实验中 G3 与 Debate 正确率差**恰为 0**；Phase 2-A 单 seed 复现轮中 Debate 多对 1 个任务。**不宣称质量更优**，本项目的卖点是同质量下的成本。 |
 
 ---
 
@@ -110,7 +110,7 @@ OpenHarmony 提供分布式设备基础设施
 ```
 
 即：**DSoftBus 是基础设施，创新在 Agent 协商机制本身。**
-不要说「用了 DSoftBus = 鸿蒙创新」——这一层经不起追问。
+不要说「用了 DSoftBus = 鸿蒙创新」，这一层经不起追问。
 
 ---
 
@@ -132,4 +132,4 @@ OpenHarmony 提供分布式设备基础设施
 2. 展示 `evidence/qemu-runs/<run>/verdict.json` 的六项判据全 PASS
 3. 展示两端原始 bridge 日志里的 `CALLBACK_ENTER` / `TTY_FORWARD_ATTEMPT`
 
-口径：**这是通信底座验收演示，与算法实验是两件事**——算法实验仍是 loopback。
+口径：**这是通信底座验收演示，与算法实验是两件事**，算法实验仍是 loopback。

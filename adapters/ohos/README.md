@@ -24,7 +24,7 @@ Python 侧（协议、实验、指标）  ── TCP 桥接协议 ──▶  Ark
 
 **分帧**：`[4 字节大端长度][UTF-8 JSON]`。
 
-TCP 是字节流、没有消息边界，必须显式分帧——否则长消息必然被截断。
+TCP 是字节流、没有消息边界，必须显式分帧，否则长消息必然被截断。
 参考实现见 `ohcobid/transport/dsoftbus.py::encode_frame` / `decode_frame`，
 以及测试里的 `FakeGatewayServer`（**它就是本协议的参考实现**）。
 
@@ -40,8 +40,8 @@ TCP 是字节流、没有消息边界，必须显式分帧——否则长消息�
 两条容易做错的约定：
 
 1. **`send_ok.ok = false` 必须如实回**。Python 侧靠它统计 `broadcast_drops`；
-   如果不管成功与否都回 `true`，链路劣化在实验里就完全不可见了。
-2. **`devices[].trusted` 必须区分两条链路**（见下）。把"看得见"当成"能通信"，
+   如果不管成功与否都回 `true`，流程劣化在实验里就完全不可见了。
+2. **`devices[].trusted` 必须区分两条流程**（见下）。把"看得见"当成"能通信"，
    是这套 API 上最常见的坑。
 
 ## 三、设备侧要做的三件事（对应官方 API）
@@ -65,7 +65,7 @@ dm.startDiscovering({ discoverTargetType: 1 });
 dm.bindTarget(deviceId, { bindType: 1 }, (err, data) => { /* ... */ });
 ```
 
-> ⚠️ **发现链路 ≠ 可信设备链路。** `startDiscovering` 成功只说明"看得见"；
+> ⚠️ **发现流程 ≠ 可信设备流程。** `startDiscovering` 成功只说明"看得见"；
 > 真正能发消息必须 `bindTarget` 成功（设备进入 DDS 已同步状态）。
 > Python 侧的 `DeviceInfo.trusted` 就是为这个区分存在的。
 
@@ -94,7 +94,7 @@ Python 侧统一走**字节通道**，正是为了不为大小分叉。
 | 网络 | Wi-Fi 场景要求**同一局域网**（DSoftBus 不支持跨子网） |
 | 组网 | 必须已完成设备绑定认证 |
 | 签名 | OpenHarmony 某些版本要求**系统应用签名**，否则发现失败（`reason=1008 DM_NOT_SYSTEM_APP`） |
-| 发现限制 | 单次发现持续 **2 分钟**、最多 **99 台**——所以 `discover()` 返回的是**快照**，不是实时视图 |
+| 发现限制 | 单次发现持续 **2 分钟**、最多 **99 台**，所以 `discover()` 返回的是**快照**，不是实时视图 |
 
 ## 五、Python 侧的环境变量
 
@@ -117,7 +117,7 @@ Python 侧统一走**字节通道**，正是为了不为大小分叉。
 
 | 脚本 | 用途 |
 |---|---|
-| `run_qemu_l3.ps1` | **一条命令跑完 L3**：启动双节点 → 配置 → 部署 → 建群+加入 → 定向链路 → 验收。支持 `-DryRun` / `-KeepRunning` / `-SkipProvision` / `-SkipDeploy` / `-Stop` |
+| `run_qemu_l3.ps1` | **一条命令跑完 L3**：启动双节点 → 配置 → 部署 → 建群+加入 → 定向流程 → 验收。支持 `-DryRun` / `-KeepRunning` / `-SkipProvision` / `-SkipDeploy` / `-Stop` |
 | `run_l4_cross_device.ps1` | 在已完成 L3 信任的双节点上启动 L4 relay、G3 和证据校验；不清理全局进程 |
 | `run_qemu_pair.ps1` | 校验镜像、启动两个 QEMU 节点、记录 PID/串口端口/日志路径，可用 `-Stop` 只停止本脚本启动的实例。`-NetworkMode Socket` 是本机唯一可用的二层模式（Multicast 会 `can't bind 230.0.0.1`）；`-VirtioSerialHostPortN` + `-BridgeHostListen` 给每节点挂一个 pci-serial 通道（客户机侧就是 `/dev/ttyS0`，ttyS1..3 是无驱动的空节点） |
 | `send_qemu_serial.ps1` | 连接一个 QEMU 串口，执行初始化命令并保存完整回显 |
@@ -128,17 +128,17 @@ Python 侧统一走**字节通道**，正是为了不为大小分叉。
 | `bridge_host.py` | **宿主侧通道**：监听 QEMU pci-serial chardev 的反连（宿主持有监听、QEMU 反连）。帧格式 `[4 字节大端长度][UTF-8 JSON]`；`--go-file` 保证客户机桥就绪前一个字节都不发（早发会滞留 tty 缓冲、让桥读到错位半帧）；`--raw` 是原始字节探针，发 `[无换行, 带换行, 无换行]` 三变体，一次运行即可判别「行规约缓冲」类假设 |
 | `run_bridge_channel.ps1` | **一键判定宿主↔客户机字节通道**：停旧对 → 等端口真可绑 → 宿主监听 → 起 QEMU（Socket + 反向 chardev）→ provision → 部署桥 → `/dev/ttyS0` 起桥 → 见到 `BRIDGE_CHANNEL` 才放行 → 写 `verdict.txt` |
 | `diagnose_serial_channel.ps1` | **方向性诊断**：同一次运行读三个互相独立的计数器（宿主原始字节数、客户机 UART `rx`/`tx`、桥日志），用来区分「字节没过通道」「过了但没人读」「读了但解析失败」 |
-| `verify_qemu_l3.py` | 三段判定（设备信任 / 定向链路 / CoAP 发现），生成可审计的 `l3-report.json` |
+| `verify_qemu_l3.py` | 三段判定（设备信任 / 定向流程 / CoAP 发现），生成可审计的 `l3-report.json` |
 | `hichain_pair.c` | 非交互版 hichain 建群/加入（`host` / `join`），用于建立设备信任 |
 | `softbus_probe.c` | DSoftBus 探针：`server` 被动模式、以及主动 JoinLNN+OpenSession+SendBytes |
-| `bcast_probe.c` | 网络排查探针：`listen` / `send` / `sniff`，用于判断广播是否跨越 QEMU 链路 |
+| `bcast_probe.c` | 网络排查探针：`listen` / `send` / `sniff`，用于判断广播是否跨越 QEMU 流程 |
 | `softbus_bridge.c` | **设备侧桥**：把 DSoftBus 接到 Python 的桥接协议（`hello` / `discover`→`devices`；`send` 暂回 `ok:false`）。用法 `softbus_bridge <tcp端口或字符设备> <秒数>`。字符设备模式（`/dev/ttyS0`，QEMU pci-serial）会设 raw 并**回读 termios 自证**（`BRIDGE_TERMIOS icanon=…`）。帧读写统一用 `read`/`write`：`recv`/`send` 在字符设备上必然失败（ENOTSOCK），这个坑曾让「字节到了 UART 而桥零日志」持续一整轮 |
 
 启动前在 `D:\oee-img` 放置镜像，并可选地按
 `qemu_image_manifest.example.json` 建立 `qemu_image_manifest.json` 记录
 官方来源与 SHA256。脚本不会使用来源不明的镜像替代该步骤。
 
-## 七、当前状态（如实标注）
+## 七、当前状态
 
 | 项 | 状态 |
 |---|---|
@@ -146,13 +146,13 @@ Python 侧统一走**字节通道**，正是为了不为大小分叉。
 | 桥接协议规格（本文档第二节） | ✅ 已冻结 |
 | 参考实现（假网关） | ✅ `tests/test_dsoftbus_transport.py::FakeGatewayServer` |
 | **ArkTS 侧网关 `DSoftBusGateway.ets`** | ⚠️ **已写出骨架，但未在设备上编译或运行** |
-| 端到端设备验证 | ❌ 未做——缺一台运行 **OpenHarmony 6.0.0.1** 的设备与 DevEco 工程 |
+| 端到端设备验证 | ❌ 未做，缺一台运行 **OpenHarmony 6.0.0.1** 的设备与 DevEco 工程 |
 | **C 侧 QEMU 网关、L3/L4 证据脚本** | ✅ 已在双 QEMU 兼容栈编译、部署并运行；L4 通过 DSoftBus 传输完成 3 任务 × 6 组别的 mock 协商验收，详见 `evidence/qemu-runs/20260921-223749-l4/`。Agent 决策仍在宿主 Python，非 OpenHarmony 兼容栈验证（非真机） |
 | **QEMU 双节点运行环境** | ✅ QEMU 11.1.0 + 官方 SP4 镜像；双节点启动、互 ping、DSoftBus 3.1 服务启动 |
-| **QEMU L3 device trust** | ✅ 已通过——hichain P2P 群组加入双端 `result=0`，互认对端 UDID |
-| **QEMU L3 定向链路** | ✅ 已通过——`JoinLNN result=0`、双端 `SESSION_OPENED result=0`、`OHCOBID_L3_PROBE` 完整到达 |
-| **QEMU L3 CoAP 发现** | ✅ 已通过——双端 `DEVICE_FOUND` 互认对端 UDID；**依赖 `fixbind.so` 垫片**（`-NoShim` 可复现失败） |
-| **Python ↔ 设备桥（宿主侧 TCP）** | ❌ **未打通**——`-netdev user` 的 hostfwd 在这套配置下不可用（客户机与 slirp 网关连 ARP 都不通）。设备侧桥本身正常（`BRIDGE_LISTEN` + 客户机内 `netstat` 可见），Python 客户端也正常，缺的只是这一段链路；见 `evidence/L3-REPORT.md` 第十七节 |
+| **QEMU L3 device trust** | ✅ 已通过，hichain P2P 群组加入双端 `result=0`，互认对端 UDID |
+| **QEMU L3 定向流程** | ✅ 已通过，`JoinLNN result=0`、双端 `SESSION_OPENED result=0`、`OHCOBID_L3_PROBE` 完整到达 |
+| **QEMU L3 CoAP 发现** | ✅ 已通过，双端 `DEVICE_FOUND` 互认对端 UDID；**依赖 `fixbind.so` 垫片**（`-NoShim` 可复现失败） |
+| **Python ↔ 设备桥（宿主侧 TCP）** | ❌ **未打通**，`-netdev user` 的 hostfwd 在这套配置下不可用（客户机与 slirp 网关连 ARP 都不通）。设备侧桥本身正常（`BRIDGE_LISTEN` + 客户机内 `netstat` 可见），Python 客户端也正常，缺的只是这一段流程；见 `evidence/L3-REPORT.md` 第十七节 |
 | **L3 证据报告** | `evidence/L3-REPORT.md`，机器可读 `evidence/qemu-runs/l3-report.json` |
 
 > **诚实声明**：`DSoftBusGateway.ets` 目前是**依据官方 API 文档写出的骨架**，

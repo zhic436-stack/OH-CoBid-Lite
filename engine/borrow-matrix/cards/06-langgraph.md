@@ -44,15 +44,15 @@ raw.../main/README.md ｜ raw.../main/LICENSE ｜ raw.../main/libs/langgraph/pyp
 新增模块 `checkpoint_store.py`（每步快照 + run_id 指针 + 恢复入口），由 vdc_run.py 接线；interrupt 语义落 vdc_lite.py 的 Evidence Gate 前置人工闸。
 
 ## 9 token 成本
-**低**。框架本身零模型调用（纯执行 / 持久化）；唯一成本是重放会重跑节点——**若节点内含 LLM 调用会重复计费，需我们自己加「已完成 step 跳过」**。
+**低**。框架本身零模型调用（纯执行 / 持久化）；唯一成本是重放会重跑节点，**若节点内含 LLM 调用会重复计费，需我们自己加「已完成 step 跳过」**。
 
 ## 10 削弱 VDC 差异化
-否。它管「怎么可靠地跑完」，不管「什么算异议被解决」——判定权仍在我们的程序里。
+否。它管「怎么可靠地跑完」，不管「什么算异议被解决」，判定权仍在我们的程序里。
 
 ## 工程采用条件
 - License：MIT（LICENSE 原文 + API spdx_id 一致）
 - 活跃维护：pushed_at 2026-09-23T14:59:12Z；维护方 LangChain, Inc.
-- 是否必须引入整个框架：**否**（但只用 persistence 也不轻——pyproject 声明 langchain-core>=1.4.7、pydantic>=2.7.4、xxhash>=3.5.0，requires-python>=3.10）
+- 是否必须引入整个框架：**否**（但只用 persistence 也不轻，pyproject 声明 langchain-core>=1.4.7、pydantic>=2.7.4、xxhash>=3.5.0，requires-python>=3.10）
 - 能否只借思想/协议/数据结构：**是**（「每步快照 + thread_id 指针 + 从最后快照重放」是纯设计，可自己用 sqlite3/json 实现）
 - 与 Python 架构耦合：**高**（CPython>=3.10 + langchain-core + pydantic + asyncio 基座全部冲突）
 

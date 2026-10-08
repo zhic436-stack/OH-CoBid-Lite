@@ -1,4 +1,4 @@
-# 卡 05 · OpenHarmony 官方源码 —— 从「兼容」走向真正一等架构
+# 卡 05 · OpenHarmony 官方源码 ， 从「兼容」走向真正一等架构
 
 **证据等级**：分条标注（`session.h` / `softbus_bus_center.h` / `*.d.ts` / 官方 sample 源码 = **SOURCE VERIFIED**；`communication_dsoftbus` / `device_qemu` / `device_manager` README = **README ONLY**）
 
@@ -18,7 +18,7 @@
 
 1. `interfaces/kits/transport/session.h`：`CreateSessionServer(pkgName, sessionName, const ISessionListener*)` / `OpenSession` / `SendBytes` / `SendMessage` / `SendStream` / `SendFile` / `CloseSession`；`SessionType = TYPE_MESSAGE | TYPE_BYTES | TYPE_FILE | TYPE_STREAM`；`ISessionListener` 回调 `OnSessionOpened` / `OnBytesReceived` / `OnMessageReceived` / `OnStreamReceived` / `OnSessionClosed`。
 2. `interfaces/kits/bus_center/softbus_bus_center.h`：`JoinLNN` / `LeaveLNN` / `RegNodeDeviceStateCb` / `PublishLNN` / `RefreshLNN` / `GetLocalNodeDeviceInfo` / `GetNodeKeyInfo(NODE_KEY_UDID|UUID|IP_ADDRESS|DEV_NAME…)` / `SetNodeDataChangeFlag(pkgName, networkId, uint16_t)` / `ShiftLNNGear(GearMode 心跳)` / `MAX_PUSH_MSG_SIZE=4096` / `ActiveMetaNode(MetaNodeConfigInfo{udid, deviceName, deviceTypeId, addr[], bypassInfo})` / `GetAllMetaNodeInfo`。
-3. **本轮最大发现（直接纠正我们 `DSoftBusGateway.ets` 的「API 名待核对」）**：ArkTS 真通道有两个，**都是字节通道** ——
+3. **本轮最大发现（直接纠正我们 `DSoftBusGateway.ets` 的「API 名待核对」）**：ArkTS 真通道有两个，**都是字节通道** ，
    - `@ohos.distributedsched.abilityConnectionManager`（**since 18**）：`connect / acceptConnect / reject / sendData / sendMessage / disconnect / on / off`，权限 `INTERNET + GET/SET_NETWORK_INFO + DISTRIBUTED_DATASYNC`；
    - `@ohos.distributedsched.proxyChannelManager`（**since 20**）：`openProxyChannel(ChannelInfo{linkType, peerDevAddr, peerUuid})` / `sendData(ArrayBuffer)` / `closeProxyChannel` / `on / off`，权限 `ohos.permission.ACCESS_BLUETOOTH`，syscap `SystemCapability.DistributedSched.AppCollaboration`。
    - **注意**：两者是**应用层协作通道**（蓝牙 BR / 分布式调度），**不是原生 `session.h`**。
@@ -52,7 +52,7 @@
 
 ## 6. 与当前状态的差距（只写本题相关）
 
-QEMU C 桥走 softbus session + TCP；ArkTS 真通道走 `abilityConnectionManager` / `proxyChannelManager`（BR / 分布式调度）→ **两条链路不同**，transport seam 必须再加一档 `mode="oh-arkts"`。部署链未证：官方样例也带 `signature/{*.p7b, UnsgnedReleasedProfileTemplate.json}`，我们**无 DevEco、无 OH 真机**。
+QEMU C 桥走 softbus session + TCP；ArkTS 真通道走 `abilityConnectionManager` / `proxyChannelManager`（BR / 分布式调度）→ **两条流程不同**，transport seam 必须再加一档 `mode="oh-arkts"`。部署链未证：官方样例也带 `signature/{*.p7b, UnsgnedReleasedProfileTemplate.json}`，我们**无 DevEco、无 OH 真机**。
 
 ### (a) CoBid OpenHarmony Node 职责
 
@@ -78,7 +78,7 @@ QEMU C 桥走 softbus session + TCP；ArkTS 真通道走 `abilityConnectionManag
 
 ## 8. 异构性影响
 
-不破坏，但有一条硬前提 —— **禁止共享可写状态**。DDS 自动同步会让不同 family 的 Agent 看到同一份最新结论，等于消灭盲审；只允许 **pull 式只读 + 哈希引用**。
+不破坏，但有一条硬前提 ， **禁止共享可写状态**。DDS 自动同步会让不同 family 的 Agent 看到同一份最新结论，等于消灭盲审；只允许 **pull 式只读 + 哈希引用**。
 
 ## 9. 落到 CoBid 模块
 

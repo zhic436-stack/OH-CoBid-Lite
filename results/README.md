@@ -33,7 +33,7 @@ DeepSeek 官方 `deepseek-chat`、`temperature = 0.0`、`reset_profiles=False`�
 | `real_rounds3_explore` | `{A: 65, B: 24, C: 1}` | 同上 |
 | `real_hetero_explore` | `{A: 43, B: 16, C: 1}` | 含 `reasoner` |
 | `real_homog_explore` | `{A: 43, B: 16, C: 1}` | 与异质**同分布** → 分配只由 bid 决定 |
-| `real_llmbid_deepseek` | **`{B: 27, C: 3}`** | LLM-Bid 下 A **一次没中**——自评撞上界后格局完全颠倒 |
+| `real_llmbid_deepseek` | **`{B: 27, C: 3}`** | LLM-Bid 下 A **一次没中**，自评撞上界后格局完全颠倒 |
 
 **主实验的关键数字**（详见 [`../README.md`](../README.md) 第七节）：
 
@@ -46,9 +46,9 @@ G3 选中分布      {agent_A: 109, agent_B: 40, agent_C: 1}
 
 > ⚠️ **`robustness_drop*.json` 不在这张表里**：它们是 **mock 模型**跑出来的
 > （`input_tokens=5 / output_tokens=1`，且 `G2 calls=9` 说明用的是 **2 轮** Debate 的旧配置），
-> 只能用来验证"链路劣化可被观测"，**不能作为性能或质量结论**。见第三节。
+> 只能用来验证"流程劣化可被观测"，**不能作为性能或质量结论**。见第三节。
 
-## 二、修复前的对照 —— **死锁的直接证据**
+## 二、修复前的对照 ， **死锁的直接证据**
 
 **这些数字不要作为结论引用**：它们记录的是"机制被自己的门槛锁死"（或刻意关掉探索）
 这一状态，存在的意义正是作为修复前后的证据。详见
@@ -77,7 +77,7 @@ G3 选中分布      {agent_A: 109, agent_B: 40, agent_C: 1}
 
 ## 三、过程与冒烟产物（不建议引用）
 
-规模小、用于验证链路可跑通：
+规模小、用于验证流程可跑通：
 
 | 文件 | runs | 说明 |
 |---|---|---|
@@ -105,9 +105,9 @@ G3 选中分布      {agent_A: 109, agent_B: 40, agent_C: 1}
 
 它证明的是**机制的观测能力**，而不是性能：
 
-- 丢包率升高时 `broadcast_drops` 从 0 单调升到 4.00 —— 说明**广播丢失没有静默**，
+- 丢包率升高时 `broadcast_drops` 从 0 单调升到 4.00 ， 说明**广播丢失没有静默**，
   这正是当初把 `_wire_put` 的返回值设计成 `bool | None` 的目的；
-- G3 的成功率在 0→50% 丢包下**恒定 0.600**，说明协议对链路劣化不敏感。
+- G3 的成功率在 0→50% 丢包下**恒定 0.600**，说明协议对流程劣化不敏感。
 
 > 但**绝对数值不可引用**：这组用的是 mock 模型（tokens 仅 28.6）与 2 轮 Debate 旧配置，
 > 与第一节的最终结论不是同一套设置。
@@ -132,7 +132,7 @@ G3 选中分布      {agent_A: 109, agent_B: 40, agent_C: 1}
 - `summary` 各指标的定义见 [`../docs/experiment_spec.md`](../docs/experiment_spec.md) 第三节。
 - 想要**过程**而非结果，看同名 `logs/<name>.log` 与 `.jsonl`。
 - **实验被中断时** `results/<name>.json` 不会落盘（它是整轮结束时才写的），
-  但 `logs/<name>.jsonl` 是逐条追加的 —— 可以救回来：
+  但 `logs/<name>.jsonl` 是逐条追加的 ， 可以救回来：
 
   ```bash
   PYTHONPATH=src python -m ohcobid.experiments.recover logs/<name>.jsonl --name restored

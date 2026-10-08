@@ -14,7 +14,7 @@
 
 | 项 | 值 |
 |---|---|
-| 修复前 | **`PRODUCTION_RESET_REACHABILITY_BROKEN`** —— 设计/实现存在，但 `policy file → loader → effective policy → should_reset` 这条 production configuration path 没有 `state_segment` 通路，reset 在生产下**永不可达** |
+| 修复前 | **`PRODUCTION_RESET_REACHABILITY_BROKEN`** ， 设计/实现存在，但 `policy file → loader → effective policy → should_reset` 这条 production configuration path 没有 `state_segment` 通路，reset 在生产下**永不可达** |
 | 不叫 `intentionally disabled` | "disabled" 应意味着存在合法配置路径但默认不开；当时连合法路径都不存在 |
 | 不叫 `dead mechanism` | 机制代码存在且可运行（`l3_fixtures` / `test_l3_epoch_segment` 早就直接构造 policy 用过它） |
 | 修复后 | **`REACHABLE_BUT_DEFAULT_DISABLED`** |
@@ -127,5 +127,5 @@ memo key v3       a27fab7a157e97490e4ba25ff7cb17a1   ✓
 - 禁止写：reset 有效 / reset 节省 token / reset 应该开启 / reset threshold 合理 / L3 已完整成功；
 - `D:\OH-CoBid-Lite` 全程只读。
 
-**后续路线 A/B 的选择未执行**（维持 reset 默认关闭 vs 预注册 reset-enabled candidate policy）——
+**后续路线 A/B 的选择未执行**（维持 reset 默认关闭 vs 预注册 reset-enabled candidate policy），
 按发令留到 1-5 通过之后再裁定。

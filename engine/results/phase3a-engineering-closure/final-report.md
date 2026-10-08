@@ -9,7 +9,7 @@
 | Happy T-A→T-B→T-C | DONE ×3；Gate 调用时均 REVIEW；`reviewer_path_invocations = 3`；canonical **SUCCESS** |
 | Upstream blocked | T-A `REVIEW→BLOCKED`；T-B/T-C claim/worker/gate **全 0**；canonical **BLOCKED** |
 | Invalid / empty output | Runtime fail-closed；gate invocations **0** |
-| Scheduler | CASE A —— 无 bug |
+| Scheduler | CASE A ， 无 bug |
 | Full regression | 504 passed / 0 failed / 0 skipped |
 | real_provider_calls | **0** |
 

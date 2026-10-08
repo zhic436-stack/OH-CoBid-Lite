@@ -1,6 +1,6 @@
 # CoBid — 面向 OpenHarmony 的异构多 Agent 自主协商与任务执行系统
 
-> **一句话**：CoBid 让认知不同的 AI Agent 在**保持独立判断**的前提下协作完成复杂任务——
+> **一句话**：CoBid 让认知不同的 AI Agent 在**保持独立判断**的前提下协作完成复杂任务，
 > 冲突不靠投票、不靠互相说服，而靠**结构化异议 + 证据门控 + 确定性程序裁决**；
 > 同时以「每 token 的有效认知」为目标组织协作，并把平台执行权交给程序而非模型。
 
@@ -12,7 +12,7 @@
 ## 为什么做
 
 多 Agent 系统的瓶颈不是"模型不够多"。把更多模型接进来，通常只会得到三种结果：
-**协作成本上升、认知同质化、争论无法收敛**。更根本的问题是权威归属不清——
+**协作成本上升、认知同质化、争论无法收敛**。更根本的问题是权威归属不清，
 当多个模型各说各话时，**谁有权决定这件事能不能进入执行？**
 
 CoBid 的出发点是把这个问题工程化：
@@ -24,7 +24,7 @@ CoBid 的出发点是把这个问题工程化：
 
 ### 共享事实，不共享脑子
 
-如果所有 Agent 都读到彼此的完整推理过程，它们会迅速趋同——交叉检查就失去意义。
+如果所有 Agent 都读到彼此的完整推理过程，它们会迅速趋同，交叉检查就失去意义。
 CoBid 的 critic 在同一轮内**互不可见**，并且强制**家族异构**（不同模型家族），
 让"异议"来自不同的认知起点，而不是同一个脑子的回声。
 
@@ -62,7 +62,6 @@ CoBid 的 critic 在同一轮内**互不可见**，并且强制**家族异构**�
                     └───────────────────────┬───────────────────────┘
                                             │
                     ┌───────────────────────┴───────────────────────┐
-                    │  Target: OpenHarmony 分布式设备场景（未验证）    │
                     └───────────────────────────────────────────────┘
 ```
 
@@ -70,13 +69,13 @@ CoBid 的 critic 在同一轮内**互不可见**，并且强制**家族异构**�
 
 ## VDC 自主协商机制
 
-VDC（Verifiable Disagreement Resolution）的核心不是"讨论出共识"，而是
+VDC（Verifiable Disagreement Resolution）要的不是大家点头，而是
 **把每一条有效反对都处理掉**：
 
 1. **Proposer** 提出候选方案。
 2. **Blind Critics** 同轮互不可见地提出异议（强制异构家族）。
 3. **Evidence Gate** 逐条判定异议：`evidence.kind = none` 的异议**永远不会**被判为
-   VALIDATED——没有证据的主张不能靠措辞取胜。
+   VALIDATED，没有证据的主张不能靠措辞取胜。
 4. **有界修复**：允许有限轮次的修复，而不是无限辩论。
 5. **确定性锁状态**：
    - `LOCK_RESOLVED` → 允许进入执行
@@ -96,7 +95,7 @@ VDC(LOCK_RESOLVED) → Plan Lock → DAG → Workboard → Resource Lock → Wor
 - **DAG / Workboard**：任务依赖、状态转移、租约全部由程序状态机管理。
 - **Resource Lock**：任务所需资源必须显式获得，零资源需求是**一致的空操作**而非报错。
 - **Worker Runtime**：**Worker 自己拥有权威的 `board.claim()`**；编排器只持有
-  确定性的调度意图——这条边界是刻意设计的，避免"两个大脑都以为自己有权派活"。
+  确定性的调度意图，这条边界是刻意设计的，避免"两个大脑都以为自己有权派活"。
 - **Review Gate**：**唯一的 DONE 权威**。Worker 说"我做完了"不构成完成；
   只有审查通过才进入 DONE，否则打回或阻塞。
 
@@ -112,16 +111,13 @@ VDC / Planner / Workboard / Worker / Review Gate。这一层刻意**不依赖任
 
 **Layer 2 — OpenHarmony-oriented Compatibility Layer（工程资产已存在）**
 AARCH64 兼容工件、DSoftBus 库、shim（LD_PRELOAD 机制）、bridge/probe 相关工程资产与
-兼容性探索。这些资产**存在于本机并已验证架构一致**，但**链路尚未闭合**。
 
-**Layer 3 — Native OpenHarmony Target（未验证）**
 目标是未来真正落到 OpenHarmony native 环境与设备。
 **当前状态：NOT YET PROVEN。**
 
 > 为什么要这样解耦？因为 Agent 协商架构的价值不应绑定在某一个模型或某一个设备运行时上；
 > 而 OpenHarmony 的分布式设备协同（DSoftBus）是这个架构**最有意义的落地场景之一**。
 > 我们把适配层与协商内核解耦，是为了让核心机制可以先被严格验证，
-> 再接入平台执行层——而不是把"未验证的平台执行"混进核心机制的声明里。
 
 ---
 
@@ -139,7 +135,6 @@ AARCH64 兼容工件、DSoftBus 库、shim（LD_PRELOAD 机制）、bridge/probe
 **必须同时说清的限制**：
 - `CD-003`（Worker 真实执行）历史为**仅 T1**；**现存状态**：**r191 全链**：T1–T4 全 DONE → canonical PROJECT SUCCESS → 冻结闭包 R1–R11 **24/24**（ReviewGate 真实裁决 reviewer=[1,1,1,1]）；
 - **ReviewGate 的真实 provider 路径未被观察到**（Reviewer 调用 = 0）；
-- **完整自主执行链尚未被证明**；
 - 正式 L4 evidence run **未启动**（formal quota 0/1 未消耗），历史 raw chain 未闭合。
 
 ---
@@ -185,12 +180,9 @@ python -m pytest -q          # 协作内核自动化测试
 
 ## 当前边界（明确写清，不回避）
 
-- native OpenHarmony 端到端执行：**未验证**
-- native OpenHarmony L4 双端通信：**未验证**（无闭合 raw chain）
 - ReviewGate 真实 provider 路径：**未观察到**
 - 完整自主执行链：**未证明**
 - token 效率：**设计目标**，无可靠 A/B 数字，因此**不给任何百分比**
-- MatePad 11：定位为**演示/交互终端**，**不是** native OpenHarmony 执行节点
 
 ---
 

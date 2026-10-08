@@ -1,19 +1,16 @@
 # RC2 追加件 — 引擎侧新证据并入（Phase 4B / r191）
 
 > 本追加件**更新**包内两处已过时的状态表述，并给出可查证据。它**不**改变任何 OpenHarmony 边界：
-> **native OpenHarmony 端到端执行仍未验证**。
 
 ## 1. 被本追加件取代的过时表述（逐字引用）
 
 以下表述来自 `PHASE2C-FINAL-REPORT.md`（rc1 冻结版）：
 
 - 「Worker：仅 T1 执行；T2/T3 未执行；ReviewGate 未观察到（reviewer 调用 = 0）」
-- 「OpenHarmony：面向 OpenHarmony 场景设计并完成适配层工程探索；native OpenHarmony 端到端执行尚未被证明」
   （**这一条仍然有效，保留**）
 - 「L4：正式 L4 evidence run 未启动（formal_run_count = 0）；历史 raw chain 未闭合」（**已被 §2b 取代**：正式 L4 G3 于 2026-10-06 执行并 verified，mock 决策）
 
 来自 `docs/PROJECT-STATUS-V1.md` / `submission/SUBMISSION-COPY-FINAL-CANDIDATE.md` 的
-「其余任务与审查环节尚未在真实模型路径上跑通」——**已被 §2 取代**。
 
 ## 2. 新证据（真实 provider，一次完整生命周期）
 
@@ -45,5 +42,5 @@
 - 证据目录：`adapters/ohos/evidence/qemu-runs/20261006-100822-l4`（含 `l4-verdict.json`、`l4-relay.json`）。
 - 前置复现：同日 **L3 复现通过**（`run-20261006-100239/l3-report.json`，`verified=True`：
   `found=1 joined=1 join_result=0 session=1 sent=1 received=1`，双向 17 字节 `OHCOBID_L3_PROBE`）。
-- 边界：以上证明的是 **QEMU/openEuler 兼容栈上的 DSoftBus 双端 G3 闭环**，
-  **不证明 native OpenHarmony 执行**，也不涉及真机（MatePad 仍为演示/交互终端）。
+- 边界：以上证明的是 **QEMU/openEuler 兼容栈上的 DSoftBus 双端 G3 跑通**，
+

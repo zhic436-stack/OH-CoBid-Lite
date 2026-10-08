@@ -4,7 +4,7 @@
 - 维护：CAMEL-AI 组织/社区；release v0.2.91a7（PR #4313）；pushed_at 2026-09-20（API 实读）
 
 ## 1 解决什么
-多 Agent 的「任务分解 → 分派 → 执行 → 失败恢复」闭环，把角色扮演扩成可扩缩的 workforce 引擎。
+多 Agent 的「任务分解 → 分派 → 执行 → 失败恢复」跑通，把角色扮演扩成可扩缩的 workforce 引擎。
 
 ## 2 核心机制（带源码）
 - **Workforce 编排器**：Coordinator 分派 + Task Planner 分解 + 运行时动态建 worker — `camel/societies/workforce/workforce.py:176-200` docstring；`_decompose_task:1549`；`_create_worker_node_for_task:4186`
@@ -31,7 +31,7 @@ Plan Lock 后的分解调度、任务认领/防撞车、跨进程快照与失败
 
 ## 7 不要照搬
 ① **LLM 自主分派**（Coordinator / Task Planner 两个 ChatAgent 决定谁干活）→ 破坏「纯规则 intake + 按 family 判异构」，可能生成非异构团队
-② **CriticAgent「选一个」+ critic_in_the_loop** → 投票/Judge 范式，会让「有效反对必须被解决」退化成打分，违反核心思想与硬约束③
+② **CriticAgent「选一个」+ critic_in_the_loop** → 投票/Judge 做法，会让「有效反对必须被解决」退化成打分，违反核心思想与硬约束③
 ③ 整框架依赖 pydantic / httpx / openai + 全异步 → 与纯标准库 urllib 直连冲突，违背不堆依赖
 
 ## 8 落点
@@ -41,14 +41,14 @@ team_builder（接 RecoveryStrategy 与 Packet 状态机）+ **新增模块 plan
 中—高（用它的 coordinator/task_agent 则每次分派、分解各多 1 次 LLM 调用；**只借状态机与数据结构则 0 额外调用**）
 
 ## 10 是否削弱 VDC
-否——它以「任务完成」为终点，无异议台账与 Evidence Gate；只要不引入 LLM 分派与投票式 critic 即不冲突
+否，它以「任务完成」为终点，无异议台账与 Evidence Gate；只要不引入 LLM 分派与投票式 critic 即不冲突
 
 ## 工程采用条件
 - License：Apache-2.0（pyproject.toml 实读）
 - 活跃维护：release v0.2.91a7、pushed_at 2026-09-20；CAMEL-AI 组织/社区维护
-- 是否必须引入整个框架：**是**——Workforce 与 ChatAgent / ModelBackend / asyncio 运行时强绑定，无独立包
-- 能否只借思想/协议/数据结构：**是**——Packet 状态机、RecoveryStrategy 枚举、Snapshot 结构可照设计自行实现
-- 与 Python 架构耦合：**高**——requires-python >=3.10,<3.15，依赖 pydantic>=2.10.6、httpx、openai，全程 asyncio；我们无异步框架、无 pydantic
+- 是否必须引入整个框架：**是**，Workforce 与 ChatAgent / ModelBackend / asyncio 运行时强绑定，无独立包
+- 能否只借思想/协议/数据结构：**是**，Packet 状态机、RecoveryStrategy 枚举、Snapshot 结构可照设计自行实现
+- 与 Python 架构耦合：**高**，requires-python >=3.10,<3.15，依赖 pydantic>=2.10.6、httpx、openai，全程 asyncio；我们无异步框架、无 pydantic
 
 ## UNVERIFIED
 官方 Workforce 基准/准确率数字（未抓到）；CriticAgent「选一个」的性能证据。

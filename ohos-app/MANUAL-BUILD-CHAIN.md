@@ -43,7 +43,7 @@ restool [arguments] Package the OHOS resources.
   - 编包：本条链在**原理上可完成**（工具齐备、接口已确认），但第 2 步需要按 `ets-loader` 的 schema 手工构造构建配置，是**实打实的工程活**；
   - 装机：华为商用平板（MatePad 11 / DBY-W09）要求**华为签发的证书与 profile**，OpenHarmony 调试证书签出的包**大概率被拒**；
 - **设备通道本身仍缺 HDB 驱动**（`hdc list targets` = `[Empty]`，`HDB Interface` 状态 `Error`）：
-  该驱动**只随 DevEco Studio 分发**——本机驱动库里只有扩展驱动 `hdbusext.inf`（实测被绑到 Intel PCI 设备 `PCI\VEN_8086&DEV_7F50`，不是平板 USB 接口），
+  该驱动**只随 DevEco Studio 分发**，本机驱动库里只有扩展驱动 `hdbusext.inf`（实测被绑到 Intel PCI 设备 `PCI\VEN_8086&DEV_7F50`，不是平板 USB 接口），
   OpenHarmony 官方仓库 `developtools_hdc` 中**没有** Windows 驱动目录（gitee API 实测返回 `[]`）。
 - ⇒ **最短路径仍是：装一次 DevEco Studio**（同时带来 HDB 驱动、hvigor、自动签名），随后用
   [`build-install-all.ps1`](build-install-all.ps1) 一条命令完成构建→装机→拉起。
@@ -65,7 +65,7 @@ $ES = "D:\ohos-sdk\sdk\ets\ets\build-tools\ets-loader\bin\ark\build-win\bin\es2a
 | `pages/Index.ets` | ✗ `SyntaxError: Decorators are not valid here. [Index.ets:28:1]` |
 
 ⇒ **结论：SDK 自带工具链能编译 ArkTS/TS**（两个文件已出字节码）；带 **ArkUI 装饰器**（`@Entry/@Component/@State/@Builder`）
-的页面必须**先经 ets-loader 的 UI 变换**再交给 `es2abc`——这是与 hvigor 等价的最后一段。
+的页面必须**先经 ets-loader 的 UI 变换**再交给 `es2abc`，这是与 hvigor 等价的最后一段。
 
 ### ⛔ 两个卡点的确切原因（都拿到原始报错，不再猜）
 
@@ -135,7 +135,7 @@ ERROR - UNKNOWN_ERROR, code: 100. Details: Illegal base64 character 20
 **该线到此为止（如实结论）**：
 - 已完成：应用证书导出、profile 生成、**`sign-profile success`（`ohcobid.p7b` 3524B）**；
 - 未完成：`sign-app` 需要由 CA 新签的应用证书（脚本已备，命令参数已知）；
-- **即便完成也不改变装机结论**——签出的是 OpenHarmony 调试证书包，华为商用平板要求华为签发证书与 profile，
+- **即便完成也不改变装机结论**，签出的是 OpenHarmony 调试证书包，华为商用平板要求华为签发证书与 profile，
   且设备侧仍缺 HDB 基驱动（平板无无线调试）。
 ⇒ 真正的装机路径只有 DevEco：勾自动签名（华为账号）+ IDE 设备流程装驱动 + Run。
 

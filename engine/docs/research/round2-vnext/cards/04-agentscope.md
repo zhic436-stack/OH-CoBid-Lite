@@ -1,4 +1,4 @@
-# 卡 04 · AgentScope —— 十几个甚至几十个 Agent 怎么扩而不乱
+# 卡 04 · AgentScope ， 十几个甚至几十个 Agent 怎么扩而不乱
 
 **证据等级**：**SOURCE VERIFIED**（机制 ①–⑥、pydantic / asyncio 依赖）／**DOC VERIFIED**（Agent Team 概念、Routing / Handoffs / Plan / State 文档）／**UNVERIFIED**（见第 10 条）
 
@@ -8,11 +8,11 @@
 
 ## 2. 核心机制
 
-1. `app/_tool/_team_create.py::TeamCreate`（"Create a new team and become its leader"）、`_agent_create.py::AgentCreate`（"Spawn a new worker member into the team you lead"）—— 席位**运行时按需生成**。
-2. `app/middleware/_inbox_middleware.py::InboxMiddleware.on_reasoning`（"Drain the session's inbox and inject HintBlocks **before each** reasoning"）—— 逐 session **拉取式**投递，无全局共享总线；`_team_say.py::TeamSay` 走 storage + message bus 定向 / 广播。
-3. `middleware/_budget.py::ReplyBudgetControlMiddleware`：`cost = w_in·in + w_out·out`，`ModelCallEndEvent` 累加，超 `token_budget` → 注入收尾提示并**强制 `tool_choice="none"`**；状态存 `agent.state.middle_context`，实例可跨 Agent 复用。
-4. `app/middleware/_team_member_middleware.py::TeamMemberLoopMiddleware(leader_name, max_nudges=3)`：`on_reply` "Discard normal ReplyEndEvents until TeamSay reports success" —— **没上报就不许结束回合**，最多催 3 次。
-5. `_agent_create.py::_merge_leader_permissions` —— Worker 权限上下文从模板**分层派生**（layered），**只缩不扩**。
+1. `app/_tool/_team_create.py::TeamCreate`（"Create a new team and become its leader"）、`_agent_create.py::AgentCreate`（"Spawn a new worker member into the team you lead"）， 席位**运行时按需生成**。
+2. `app/middleware/_inbox_middleware.py::InboxMiddleware.on_reasoning`（"Drain the session's inbox and inject HintBlocks **before each** reasoning"）， 逐 session **拉取式**投递，无全局共享总线；`_team_say.py::TeamSay` 走 storage + message bus 定向 / 广播。
+3. `middleware/_budget.py::ReplyBudgetControlMiddleware`：`cost = w_in·in + w_out·out`，`ModelCallEndEvent` 累加，超 `token_budget` → 注入收尾提示并**强制 `tool_choice="none"`**；状态存 `agent.state.middle_context`，实例可跨 Agent 再用。
+4. `app/middleware/_team_member_middleware.py::TeamMemberLoopMiddleware(leader_name, max_nudges=3)`：`on_reply` "Discard normal ReplyEndEvents until TeamSay reports success" ， **没上报就不许结束回合**，最多催 3 次。
+5. `_agent_create.py::_merge_leader_permissions` ， Worker 权限上下文从模板**分层派生**（layered），**只缩不扩**。
 6. `state/_task.py::Task(BaseModel)`：`owner` / `blocks` / `blocked_by` / `state ∈ {pending, in_progress, completed}`，DAG 阻塞是一等公民。
 
 ## 3. 实际访问过的 URL + 文件
@@ -66,4 +66,4 @@
 
 ## 10. UNVERIFIED
 
-`app/message_bus/*`、`_manager/_scheduler/*`、`workspace/*` 与 `app/workspace_manager/*` 八个后端、`storage/*`、`channel/worker` 的**实现正文未读到**（GitHub 未认证 API 60 次/时耗尽），仅见源码树文件路径；`deploy/agent-service` 架构页返回 JS 外壳；`pyproject.toml` 未读 —— 但 `state/_task.py` 与 routing 文档均 `from pydantic import BaseModel`，**pydantic / asyncio 依赖为 SOURCE VERIFIED**。
+`app/message_bus/*`、`_manager/_scheduler/*`、`workspace/*` 与 `app/workspace_manager/*` 八个后端、`storage/*`、`channel/worker` 的**实现正文未读到**（GitHub 未认证 API 60 次/时耗尽），仅见源码树文件路径；`deploy/agent-service` 架构页返回 JS 外壳；`pyproject.toml` 未读 ， 但 `state/_task.py` 与 routing 文档均 `from pydantic import BaseModel`，**pydantic / asyncio 依赖为 SOURCE VERIFIED**。

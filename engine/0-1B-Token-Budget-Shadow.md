@@ -29,7 +29,7 @@
 是**当前唯一的正确答案**。
 
 **一处与发令稿的偏离，需要你确认**：你给的示例里写了 `would_warn = false`。实现里，当限额为
-`unknown` 时我输出的是 **`would_warn=unknown` / `would_abort=unknown`**，而不是 `false` ——
+`unknown` 时我输出的是 **`would_warn=unknown` / `would_abort=unknown`**，而不是 `false` ，
 因为 `false` 意味着「查过了，没问题」，而实际是「根本没有可比的线」。只有在策略文件里真的写了限额、
 并且用量低于它时，才会输出 `false`。
 
@@ -41,7 +41,7 @@
 只统计 token 会得出「花了 10k」，但答案不了「这 10k 有没有换来事」。所以本步同时统计**进展事件**：
 
 - **进展**（会改变世界）：`write_file` / `run_command` / `submit@@`（且 ok=True）
-- **侦察**（不算进展）：`list_dir` / `read_file`（且 ok=True）—— 你点名的「read read read 再 read」
+- **侦察**（不算进展）：`list_dir` / `read_file`（且 ok=True）， 你点名的「read read read 再 read」
 
 干跑指标（**描述性，不设阈值**）：最长「连续无进展」调用数、该段烧掉的 token、全程用在无进展调用上的 token。
 
@@ -52,7 +52,7 @@
     tokens_in_longest_dry_streak  4,966
     tokens_spent_without_progress 4,966
 
-即：**前 5 次调用全是侦察（list_dir×2 + read_file×3），0 生产，烧掉 4,966 token —— 占该 task 总量
+即：**前 5 次调用全是侦察（list_dir×2 + read_file×3），0 生产，烧掉 4,966 token ， 占该 task 总量
 12,605 的 39.4%。** 这正是你说的「只花 5k 却一直 read / read / 解释 / 再 read」的真实样本。
 
 `tokens_per_*` 单位成本在 0-1A 的 `useful_token_efficiency` 里已经给出，本层只把它和预算进度并排看。
@@ -73,7 +73,7 @@
     [reply] 15 个 scope：max=5,684  p50=1,029  min=802
       最大三条：Planner 5,684 / Reviewer 5,369 / Worker 第 8 步 2,684
 
-结论：**这条影子报告已经能回答「哪一层、哪个 scope 最值得优先优化」**，但它**不构成任何硬阈值**——
+结论：**这条影子报告已经能回答「哪一层、哪个 scope 最值得优先优化」**，但它**不构成任何硬阈值**，
 一个样本足够找到瓶颈，不足以制定红线。
 
 ## 六、验收判据（10 条，全部 PASS）
@@ -94,7 +94,7 @@
 ## 七、实现中修掉的两个真缺陷（都是先踩到才发现的）
 
 1. **动作事件没有 `ok` 字段**：`summary` 里最初按动作事件统计，结果是
-   `progress=0 / recon=0 / failed=8` —— 每次动作都被误判成失败。权威结果其实在
+   `progress=0 / recon=0 / failed=8` ， 每次动作都被误判成失败。权威结果其实在
    **`observation`** 事件的 `payload.action` + `payload.result.ok`。已改并加回归测试。
 2. **`load_policy` 的形状不一致**：策略文件不存在时提前返回，`limits` 是空字典，
    与「文件存在但留空」产出两种报告结构。已统一为三层齐全。

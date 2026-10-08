@@ -20,7 +20,7 @@
 1. **机制层与表现层绑死**：V1–V5 证明的是「snapshot / delta / reset / digest 正确」，
    没有证明「这些状态应该如何进入模型消息」。边写边定义，等于把 L3 机制偷换成「某种具体 prompt 组织方式」。
 2. **L3 退化成 L2 换名字**：只要 renderer 把 delta 累积成历史正文，@3 就只是 @2 的另一个写法，
-   `segment_append_only` 的收益归零，而 pack 身份却已经隔离 —— 错误会被记账体系原样吞下。
+   `segment_append_only` 的收益归零，而 pack 身份却已经隔离 ， 错误会被记账体系原样吞下。
 3. **重演 V4 那一类静默错误**：V4 已经证明「把随窗口变化的可见性断言写进段首冻结的字节串」会让段内 append-only 塌掉。
    这类约束在 renderer 里**极其容易再次犯**，所以必须在接口层先关掉入口。
 
@@ -43,7 +43,7 @@ EpochContext = {
 ```
 
 **输入能力限制（硬）**：renderer **不得**接收完整历史 `pairs`。
-它只能看见 `snapshot + deltas + tail` —— 这是 C2 能被机检的前提：
+它只能看见 `snapshot + deltas + tail` ， 这是 C2 能被机检的前提：
 **看不见完整历史，就无法把它渲染成正文。**（能否接收 `pairs` 是本契约的第 1 个待裁定项，见 §4。）
 
 ### 1.2 输出
@@ -116,13 +116,13 @@ renderer 必须声明 `pack` + `renderer` 两项，不能只写 pack。
 
 **追加项 A：`renderer` 身份必须影响 memo 语义。**
 若 `@3 + renderer=epoch-segment-v1` 与 `@3 + renderer=epoch-segment-v2` 共用 call_key，
-换 renderer 会**静默复用旧结果**（与「不同 pack 共用 key」同类，且更隐蔽，因为 pack 身份看起来没变）。
+换 renderer 会**静默再用旧结果**（与「不同 pack 共用 key」同类，且更隐蔽，因为 pack 身份看起来没变）。
 建议：把 `renderer` 并入 `prompt_semantics_fingerprint`（或规定换 renderer 必须 bump pack version）。
 **未做，等你裁。**
 
 **追加项 B：契约/实现文件的指纹归属。**
 `epoch_state.py` 已进 MODULES。`context_manager.py` 也已在 MODULES 里（renderer 会写在里面，自动被覆盖）。
-但**契约本身**（本文件若落成机器可读形式）是否也进指纹 —— 进 = 改契约即换指纹；不进 = 契约可被静默改。
+但**契约本身**（本文件若落成机器可读形式）是否也进指纹 ， 进 = 改契约即换指纹；不进 = 契约可被静默改。
 建议：**随 renderer 实现一次性进**，避免本阶段再触发一次全库指纹变化（每次变化都让旧 run 需要 `allow_fingerprint_change`）。
 
 **追加项 C：段内 delta 上限的表达位置。**
@@ -154,18 +154,18 @@ renderer 必须声明 `pack` + `renderer` 两项，不能只写 pack。
 
 ## 7. 评审裁定生效（2026-09-25，用户逐项裁定 → 契约冻结 → 已实现）
 
-### 7.1 A：renderer 身份进入 memo 语义 —— **同意，必须进入**
+### 7.1 A：renderer 身份进入 memo 语义 ， **同意，必须进入**
 
 - 字段名固定 **`context_renderer_id`**（**不叫 renderer_hash**：hash 是实现细节，语义版本必须是人写的稳定标识）；
 - 指纹组成变为：`prompt_semantics_fingerprint(pack, renderer, role_prompt_version, protocol_version, model, family)`；
 - **实现上的一个必要偏离（必须记录）**：`@2` 在历史上**没有** renderer 概念，若给它补一个，@2 的既有台账 key 会**全部失配**（旧 run resume = 重新付钱）。
   因此实现采用「**可选字段 + 每 pack 声明是否必需**」：
   - `layered-context@3`：`renderer_required=True`，缺 renderer ⇒ `RendererIdentityRequired`（fail closed，**不允许退化成旧 body**）；
-  - `layered-context@2` / `legacy@1`：`renderer_required=False`，且**不传 renderer 时 body 与以前逐字节相同** —— 已用黄金向量钉住：@2 的指纹仍是 `97853907…`、key 仍是 `6e4a5d8b…`。
+  - `layered-context@2` / `legacy@1`：`renderer_required=False`，且**不传 renderer 时 body 与以前逐字节相同** ， 已用黄金向量钉住：@2 的指纹仍是 `97853907…`、key 仍是 `6e4a5d8b…`。
 - **pack identity 必须与实际 renderer identity 一致**：注册表声明 `renderer="epoch-segment-v1"`，实现在 `meta` 里自报同一字符串；
   两者不一致 ⇒ `RendererContractError`，**拒绝装配**（有测试：把注册值改成 ghost-renderer 必须抛）。
 
-### 7.2 B：契约文件是否进 MODULES —— **部分同意**
+### 7.2 B：契约文件是否进 MODULES ， **部分同意**
 
 | 内容 | MODULES | 落地 |
 |---|---|---|
@@ -174,7 +174,7 @@ renderer 必须声明 `pack` + `renderer` 两项，不能只写 pack。
 | schema definitions | 看是否运行时依赖 | `context_pack.py` 在 |
 | **contract markdown（本文件）** | ❌ | **不进**：文档改动不得让历史 run 失效 |
 
-### 7.3 C：delta 上限表达位置 —— **同意**
+### 7.3 C：delta 上限表达位置 ， **同意**
 
 阈值只能来自 `context_policy.json`；renderer **不内置任何数值**（否则「改阈值 = 改代码 = 全库指纹变化」，违反 0-1B）。
 实现上 reset 决策全部走 `epoch_state.should_reset(stats, policy)`，renderer 只渲染已决定好的段。
@@ -185,12 +185,12 @@ renderer 必须声明 `pack` + `renderer` 两项，不能只写 pack。
 
 - 不存在 `message -> 修改 EpochContext`；不存在 `renderer -> 删除事实`；**renderer 是只读视图**。
 - 机检：① 传入 `EpochContext` 前后 deepcopy 相等；② 返回的 `messages` 与入参**不共享可变对象**；
-  ③ 事实保全 —— snapshot 里每个 `written` 路径 / `unresolved` 条目 / `last_failure` 都必须出现在渲染文本里。
+  ③ 事实保全 ， snapshot 里每个 `written` 路径 / `unresolved` 条目 / `last_failure` 都必须出现在渲染文本里。
 
 ### 7.5 C3 补充：旧段 **frozen**、新段 active（不是删除）
 
 旧 epoch 的 delta **不删除、只是不再追加**；renderer 只渲染**当前 epoch** 的 deltas。
-审计链因此不断——完整历史始终在 Event Log 里。
+审计链因此不断，完整历史始终在 Event Log 里。
 
 ### 7.6 C1 / C2 / C4 复核结论（用户评审原文要点）
 
@@ -221,7 +221,7 @@ renderer 必须声明 `pack` + `renderer` 两项，不能只写 pack。
 **三项全 PASS，且三条反向对照全部 FAIL**（说明检查器有牙齿）；**台账侧另有两条对照**（见 §12.7）：
 改 `renderer_id` ⇒ FAIL；删掉该字段 ⇒ 必须变成 `audit_complete=False`（**核不了 ≠ 通过**）。
 
-### 12.1 R1 pack identity —— 四个字段 × 三处（不是字符串比对）
+### 12.1 R1 pack identity ， 四个字段 × 三处（不是字符串比对）
 
 逐一核对 `pack_id` / `renderer_id` / `semantics_fingerprint` / `memo_scheme` 在 ① run manifest、② model_call 台账、③ memo key 的位置。
 结论：**PASS**；`memo_key_filename`（台账文件名 == key 本身，key 为 32 位 hex）与 `memo_scheme==2` 均已核对。
@@ -231,13 +231,13 @@ renderer 必须声明 `pack` + `renderer` 两项，不能只写 pack。
 所以「四字段三处一致」当时只能验两处。用户裁定：**给 `record_call` 增补这两个字段，只允许加法**。
 在此之前 renderer 一致性只能靠装配层的注册表/实现一致性门保证（那一道已经在）。
 **本文件这一节的其余结论不受影响**：R1 当时产出的 PASS 指的是「已记录的值没有错」，而 `unverifiable_fields`
-如实列出了「核不了」的部分 —— 这正是把「没错」与「够不够核」分开报的用处。
+如实列出了「核不了」的部分 ， 这正是把「没错」与「够不够核」分开报的用处。
 
-### 12.2 R2 freeze —— 只冻结任务环境，不要求动作序列相同
+### 12.2 R2 freeze ， 只冻结任务环境，不要求动作序列相同
 
 冻结字段：`workspace_initial_digest` / `seed` / `model` / `temperature` / `policy_digest` / `tool_availability`；
 **两臂之间唯一允许不同的是 `pack` + `renderer`**。按用户口径：**动作序列允许不同**
-（prompt 变了行为就可能变，那正是实验对象）—— 有专门测试钉住「动作列表不同不算违规」。
+（prompt 变了行为就可能变，那正是实验对象）， 有专门测试钉住「动作列表不同不算违规」。
 反向对照：seed / temperature / model / policy / workspace / tool availability 任一不同 ⇒ FAIL；字段缺失 ⇒ FAIL。
 
 ### 12.3 R3 policy digest 进事件日志 + **顺带抓到并修掉一个静默缺陷**
@@ -249,7 +249,7 @@ renderer 必须声明 `pack` + `renderer` 两项，不能只写 pack。
 后果：**第二个 `EventLog` 实例会从 `seq=1` 重新开始，并覆盖已存在的第一个事件**（`0001-*.json` 被静默重写，事件链 `prev` 指针一起断）。
 实测证据：同目录连续 append 两个事件后，`events/` 里只剩 `0001-policy_digest.json` 一个文件。
 
-**为什么这是 R3 的前置**：start 与 end 天然由**不同进程/实例**写入同一份日志 —— 不修这个，canary 的审计链第一环就会丢，而且不会报错。
+**为什么这是 R3 的前置**：start 与 end 天然由**不同进程/实例**写入同一份日志 ， 不修这个，canary 的审计链第一环就会丢，而且不会报错。
 **修法（最小）**：① `_write_head` 写入时自带 `checksum`；② `_load_head` 对**历史无 checksum 的 head** 退回普通 JSON 读取、只取 `seq`，绝不因为读不动就把 seq 归零。
 守卫测试：`test_event_log_second_instance_does_not_overwrite_first_event`（两个实例 ⇒ 必须得到 `0001-first.json` + `0002-second.json`，读回 2 条、0 corrupt）。
 **指纹影响**：`event_log.py` **不在 MODULES 里** ⇒ 本次修复**不改变任何 workflow fingerprint**。
@@ -279,13 +279,13 @@ Epoch Mechanism / Renderer Contract / Structural Metrics   -> 完成
 Real Agent Validation / Cost Benefit / Provider Cache Benefit -> 未开始（pending）
 ```
 
-**并且：暂停新增指标**（用户裁定：继续加指标的收益已低于跑一次真实闭环）。
+**并且：暂停新增指标**（用户裁定：继续加指标的收益已低于跑一次真实跑通）。
 
-### 12.7 model_call 台账增补审计字段（2026-09-25，用户裁定「这不是优化，是审计闭环」）
+### 12.7 model_call 台账增补审计字段（2026-09-25，用户裁定「这不是优化，是审计跑通」）
 
 **背景**：R1 要求 `pack_id` / `renderer_id` / `semantics_fingerprint` / `memo_scheme` 在 ① manifest / ② model_call 台账 /
 ③ memo key 三处一致，但台账里只有 `context_pack` + `memo_scheme` ⇒ **renderer 与 prompt 语义无法从日志事后核对**。
-用户裁定：**同意增加 `renderer_id` 和 `semantics_fingerprint` 到 model_call 台账**；约束是**只允许新增字段**——
+用户裁定：**同意增加 `renderer_id` 和 `semantics_fingerprint` 到 model_call 台账**；约束是**只允许新增字段**，
 不改 key 算法、不改 memo body、不改 legacy 的 key 结构、不顺便重构 `record_call`。
 
 **落地（全部是加法）**：
@@ -295,7 +295,7 @@ Real Agent Validation / Cost Benefit / Provider Cache Benefit -> 未开始（pen
 | `run_store.record_call` | 新增两个可选参数 `renderer_id` / `semantics_fingerprint`，写进记录；`memo_scheme` 取值改为同一处算一次 |
 | `run_store.RunStore.call_identity` | **新增**静态方法：一次返回算 key 与写台账**必须用的同一对** `(sf, renderer_id)`（legacy ⇒ `(None, None)`） |
 | `canary_readiness.check_pack_identity` | 真的去核这两个字段；新增 `applicable` / `audit_complete` / `records` |
-| `SCHEMA_VERSION` | **不变（=1）** —— 改它会让所有旧 manifest 无法加载 |
+| `SCHEMA_VERSION` | **不变（=1）** ， 改它会让所有旧 manifest 无法加载 |
 
 **三条纪律（都有测试钉住）**：
 
@@ -303,10 +303,10 @@ Real Agent Validation / Cost Benefit / Provider Cache Benefit -> 未开始（pen
    **不由本函数从注册表派生**：注册值可能与 key 里的值不一致（调用方可以给 sf 传别的 renderer），
    派生会把它变成一句**未被验证的声明**。@3 这类 `renderer_required` 的 pack 缺它 ⇒ **拒绝写入**。
 2. scheme 2 缺 `semantics_fingerprint` ⇒ **拒绝写入**（否则台账里会出现一条无法追溯语义的记录）。
-3. scheme 1（legacy）的 key **不含**语义指纹 ⇒ 此时给非空 sf ⇒ **拒绝写入** ——
+3. scheme 1（legacy）的 key **不含**语义指纹 ⇒ 此时给非空 sf ⇒ **拒绝写入** ，
    记一个没参与 key 的指纹比不记更糟（它看起来像「key 已绑定语义」）。
 
-**「缺席」与「不适用」必须可区分**：legacy / @2 写 **`None`（不是省略）** ——
+**「缺席」与「不适用」必须可区分**：legacy / @2 写 **`None`（不是省略）** ，
 「记录诞生时该字段已存在，而该 pack 确实没有 renderer」是一个**结论**；旧台账里的「字段不存在」
 只说明记录早于该字段。R1 因此把 `unverifiable_fields` 与 `applicable` 分开报：
 legacy 臂 `applicable=False`（R1 的 renderer/sf 两栏对它**不适用**，不是「已核对」）。
@@ -314,7 +314,7 @@ legacy 臂 `applicable=False`（R1 的 renderer/sf 两栏对它**不适用**，�
 **可机检的不变量**：sf 的 body 含 model 与 family ⇒ 不同 `(model, family)` **必须**得到不同 sf，
 检查器据此抓「把同一个 sf 抄给所有人 / 写死占位值」。
 **反向不检查**（同一组允许多个 sf）：台账看不到 `role_prompt_version` / `protocol_version`，
-按角色区分 prompt 版本时会合法地产生多个 sf —— **校验器不许自己发明规则**（沿用 §9 的不变量）。
+按角色区分 prompt 版本时会合法地产生多个 sf ， **校验器不许自己发明规则**（沿用 §9 的不变量）。
 
 **兼容性与代价**：旧台账记录照常读出（`calls()` / `lookup_call()` 行为不变）；新字段进 checksum（防事后改值）。
 **`run_store.py` 在 MODULES 里 ⇒ 所有既有 run 的 workflow fingerprint 会变**，旧 run resume 需显式
@@ -351,7 +351,7 @@ readiness selftest 重跑 R1/R2/R3 = PASS、`audit_complete=True`、`unverifiabl
 | `prefix_promise_kept` / `snapshot_rederive_match` / `dropped` / `grounding` | True / True / 0 / 0 | 同左 |
 
 > **读法（写进模块，有测试钉住）**：ratio 从 0.9074 掉到 0.7206 只是因为尾窗变宽 ⇒ **它不能单独读**。
-> 先看 `tail_burden`（历史是否仍压在 tail 上），再看 ratio；且 ratio 高**不等于**好 ——
+> 先看 `tail_burden`（历史是否仍压在 tail 上），再看 ratio；且 ratio 高**不等于**好 ，
 > 压缩过度会让模型大量重新读文件。这正是它必须与 `recon_rate` / `progress` / `calls` / `evidence` **一起读**的原因。
 
 ### 10.3 两项的精确口径（防止被当成「收益」）
@@ -366,7 +366,7 @@ readiness selftest 重跑 R1/R2/R3 = PASS、`audit_complete=True`、`unverifiabl
 
 1. `NO_COMBINED_SCORE = True`，任何层级都不许出现 score 类字段（有测试）；
 2. 真实收益四联 `recon_rate` / `progress_events` / `calls` / `evidence` 离线一律 `unknown`，**不写 0**；
-3. 模块自带警告：**事实完整 ≠ 决策充分** —— 文本里出现 written/last_failure，不代表模型下一步不需要重新读文件；
+3. 模块自带警告：**事实完整 ≠ 决策充分** ， 文本里出现 written/last_failure，不代表模型下一步不需要重新读文件；
    **不要据此推断「事实越多越好」**。
 
 ---
@@ -397,16 +397,16 @@ readiness selftest 重跑 R1/R2/R3 = PASS、`audit_complete=True`、`unverifiabl
 | V4 append-only + recency-first | 段内前缀延长、reset 处切换；`kept_pairs` 升序且含最后一条、含最后一次失败 | PASS |
 | V5 事实保全 | snapshot 文本里的 `written` 集合不得回退；失败发生后跨 reset 仍能看到 last failure | PASS |
 
-### 9.1 V3 第一次跑是 FAIL —— 根因、修法、以及它证明了什么
+### 9.1 V3 第一次跑是 FAIL ， 根因、修法、以及它证明了什么
 
 第一次 V3 报 1 处 mismatch（k=25，`stale` 少一项）。**根因不是装配漏事实，而是校验器的基准写错了**：
-渲染规则是「只列**当前不在 seen 里**的 stale」——已经重读过的路径不该再被标成 stale，
+渲染规则是「只列**当前不在 seen 里**的 stale」，已经重读过的路径不该再被标成 stale，
 否则同一份文本会同时说「内容就在下面」和「内容已失效」，自相矛盾。
 
 **修法（重要）**：把这个**隐式展示规则提升为具名函数** `epoch_state.visible_stale(snapshot)`，
 由 **renderer 与校验器共用**；**不是**放宽校验器。
 > 推论（并入 §4 追加项 C 的同族）：**展示规则必须是具名的单一事实源，校验器不许自己发明规则。**
-> 这条同时是「renderer 不得私自生成解释性事实」的第一条执行条款 —— 见 §9.2 登记项。
+> 这条同时是「renderer 不得私自生成解释性事实」的第一条执行条款 ， 见 §9.2 登记项。
 
 反向对照已钉住：删掉一条**应当显示**的 stale 路径 ⇒ 校验器必须报不一致（`test_v3_checker_has_teeth_on_the_stale_rule`）。
 

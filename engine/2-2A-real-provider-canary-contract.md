@@ -32,7 +32,7 @@ ReviewGate policy、bounded repair policy、task acceptance criteria、workspace
   它显式写入 `agent_id` / `base` / `key` / `participation`；
 - 其真实调用点：**`planner_dispatch.py:396`**（生产 planner 路径自身）与 `vdc_run.prepare()`；
 - consumer 契约来自 `vdc_run.make_chat` 的 `_chat`：读 `agent["agent_id"] / ["model"] / ["base"] / ["key"]`
-  —— 2-2 手工 map 缺 `agent_id`，**这就是断点**；
+  ， 2-2 手工 map 缺 `agent_id`，**这就是断点**；
 - 修复：runner 改用 `vdc_run.prepare(objective, forced_level=1)`（一次给出同一份 `team/agents/cfg`），
   **不复制 schema、不手工补字段、不改任何 frozen core**。
   原则：**Harness adapts to the production contract; the production contract does not adapt to the harness.**
@@ -92,7 +92,7 @@ NO_ELIGIBLE_AGENT  T3：没有 AVAILABLE + role(worker) 合格
 ```
 
 唯一 AVAILABLE 且 `role(worker)` 合格的模型是 `deepseek-chat`，其 capabilities 为
-`reasoning, coding, critique, verify, logic` —— **不含 `planning`**。
+`reasoning, coding, critique, verify, logic` ， **不含 `planning`**。
 ⇒ 真实 Planner 合法地提出了一个 worker 阵容无法承担的 capability 要求，
 **既有 deterministic validator 正确地拒绝开工**（fail closed）。
 **不得**为此修改 registry / Team Builder / capability gate / task contract（本阶段明令禁止）。
@@ -100,7 +100,7 @@ NO_ELIGIBLE_AGENT  T3：没有 AVAILABLE + role(worker) 合格
 ## 5. 允许的结论（分层，附未覆盖层）
 
 **`REAL_PROVIDER_PLANNER_PATH_OBSERVED`**
-—— dispatch **was rejected / invalid**；**不得**写 `REAL_PROVIDER_AUTONOMOUS_CONTROL_PATH_OBSERVED`。
+， dispatch **was rejected / invalid**；**不得**写 `REAL_PROVIDER_AUTONOMOUS_CONTROL_PATH_OBSERVED`。
 
 未证明（明确）：dispatch admission、Workboard execution、Worker execution、
 ReviewGate acceptance、terminal SUCCESS、real-provider reliability、exactly-once、

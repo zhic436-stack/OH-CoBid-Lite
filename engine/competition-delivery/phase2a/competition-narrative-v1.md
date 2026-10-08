@@ -19,19 +19,19 @@ evidence / control authority 边界：模型提出与判断，程序裁决状态
 
 ## 4. Innovation（四个轴，均来自 registry 支持的架构 claim）
 
-**I. 异构认知协商** —— critics 同轮互不可见 + family 异构硬门，抵抗趋同。
-**II. VDC + Evidence Gate** —— 冲突不靠无限辩论/多数投票/互相说服，而靠结构化异议、
+**I. 异构认知协商** ， critics 同轮互不可见 + family 异构硬门，抵抗趋同。
+**II. VDC + Evidence Gate** ， 冲突不靠无限辩论/多数投票/互相说服，而靠结构化异议、
 verifier、证据门控与确定性 lock 状态（含 `LOCK_DISPUTED`）。
-**III. 能力感知自主执行** —— Plan Lock → DAG → Workboard → Resource Lock → Worker →
+**III. 能力感知自主执行** ， Plan Lock → DAG → Workboard → Resource Lock → Worker →
 ReviewGate，权限边界由程序持有（含 role-scoped capability contract 与结构化 infeasibility）。
-**IV. Token 效率组织** —— 目标 `effective cognition per token`：稳定事实复用、异构认知、
+**IV. Token 效率组织** ， 目标 `effective cognition per token`：稳定事实再用、异构认知、
 确定性控制平面、最小必要上下文、证据驱动升级（**设计原则**）。
 
 ## 5. OpenHarmony Relevance（三层，强度 A > B > C）
 
-- **Layer A**：Agent 协作内核，平台无关 —— 已实现并测试。
-- **Layer B**：DSoftBus / bridge / shim / AARCH64 兼容适配资产 —— **资产已在，链路未闭合**。
-- **Layer C**：面向 OpenHarmony 的分布式协作场景 —— **native 执行未验证**。
+- **Layer A**：Agent 协作内核，平台无关 ， 已实现并测试。
+- **Layer B**：DSoftBus / bridge / shim / AARCH64 兼容适配资产 ， **资产已在，流程未闭合**。
+- **Layer C**：面向 OpenHarmony 的分布式协作场景 ， **native 执行未验证**。
 
 **本节的允许表述上限**：见 `competition-wording-bank.md` §1。
 
@@ -52,7 +52,7 @@ append-only 记录；**拒绝**用 host relay 冒充正式环境、**拒绝**把
 
 ## 8. Current Boundary
 
-**目前没有证明 native OpenHarmony 端到端执行**；L4 正式运行未启动，historical 闭环为 0。
+**目前没有证明 native OpenHarmony 端到端执行**；L4 正式运行未启动，historical 跑通为 0。
 
 ## 9. Next Step
 
@@ -66,5 +66,5 @@ append-only 记录；**拒绝**用 host relay 冒充正式环境、**拒绝**把
 
 以下行含高风险词但**未映射到 supported claim**，按 repaired registry 应视为 design/future/forbidden：
 
-- L32 `已实现` ⇒ - **Layer A**：Agent 协作内核，平台无关 —— 已实现并测试。
+- L32 `已实现` ⇒ - **Layer A**：Agent 协作内核，平台无关 ， 已实现并测试。
 - L42 `已实现` ⇒ | 架构与测试 | 已实现（含 430+ 自动化测试通过） |

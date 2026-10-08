@@ -1,4 +1,4 @@
-# P1-C · Worker Runtime —— 一个真实 Worker 第一次在受控 workspace 里干完一个真实任务
+# P1-C · Worker Runtime ， 一个真实 Worker 第一次在受控 workspace 里干完一个真实任务
 
 > 2026-09-23 实施。目标（用户原话）：**让一个真实 Worker Agent 第一次在受控 workspace 里完成一个真实任务，
 > 并留下完整、可恢复、可审计的执行轨迹。** 这一刀让项目从"能决策/调度的系统"跨到"真能组织 AI 干活的系统"。
@@ -15,24 +15,24 @@
 
 ## 二、四件事怎么落的
 
-**1. Workspace** —— 两重边界，缺一不可：
+**1. Workspace** ， 两重边界，缺一不可：
 - 物理：`../x`、绝对路径、目录逃逸一律 `OutOfBounds`；
 - 授权：只允许改任务声明过的资源；**写之前必须持有 P1-B 的资源锁**（目录型资源可继承给子文件）。
   真实运行里就上演了一次：模型先试图写 `port_util.py`（不在声明里）→ 被拒 `NOT_DECLARED`，
   它自己改去写 `sandbox/port_util.py` 才成功。
 
-**2. Worker Runtime** —— 给任务书（目标/交付物/验收方式/允许资源/已锁定方案/步数预算），
+**2. Worker Runtime** ， 给任务书（目标/交付物/验收方式/允许资源/已锁定方案/步数预算），
 让模型每一步输出**一个 JSON 动作**（list_dir / read_file / write_file / run_command / submit），
 程序解析→校验→执行→把观测喂回去。可用模型不保证 function-calling，所以用文本 JSON 协议；
 但这与 Evidence Gate 是同一种权力结构：**模型提议，程序决定并执行**。
 命令在 workspace 根目录下跑，带允许前缀 + 黑名单（`rm` / `curl` / `>` 等一律拒绝）。
 
-**3. Event Log** —— 25 个事件、一事件一文件、链式指针、逐个 checksum。
+**3. Event Log** ， 25 个事件、一事件一文件、链式指针、逐个 checksum。
 读、写、命令、观测、拒绝、提交、打回全部留痕，可 `verify()`、可 `derive()` 出事实。
-**硬规矩：它不是裁决权威** —— 有测试专门钉死"往日志里写一条 ′我成功了′ 不会让任务变成 DONE"，
+**硬规矩：它不是裁决权威** ， 有测试专门钉死"往日志里写一条 ′我成功了′ 不会让任务变成 DONE"，
 以及"事件被篡改必须能被发现"。
 
-**4. 完成契约** —— Worker 不能自己说"我做完了"。提交时必须给
+**4. 完成契约** ， Worker 不能自己说"我做完了"。提交时必须给
 `{deliverables, changed_resources, commands_run, evidence_results, unresolved_issues}`，
 而且**事实类字段由程序推导**：`changed_resources` 来自磁盘 diff、`commands_run` 来自事件日志、
 `evidence_results` 由**程序亲自重跑**验收命令。模型的声明与程序事实矛盾就打回重来。
@@ -85,7 +85,7 @@ def get_port(config):
    而 `gateway.call` 要的是 `base_url/api_key` → 0 次调用就 `HTTP_AUTH` 失败。
 2. **seed 把目录展平**：`Workspace.seed()` 把 `sandbox/` 展平到 workspace 根，
    而任务声明的是 `sandbox/port_util.py` → 模型写出两份、验收命令找不到文件。
-   已加 `into=` 前缀参数（**必须与任务声明的资源路径对齐**）。
+   已加 `into=` 前缀参数（**必须与任务声明的资源路径统一**）。
 3. **裸文件名与绝对路径被规范化成两个 key**：`normalize_key("port_util.py")` 判成不透明逻辑 key，
    而 workspace 侧规范化成绝对路径 → **拿着锁却判 LOCK_NOT_HELD**。
    规则改为：**给了 root 就一律按路径处理**。
@@ -133,14 +133,14 @@ topo: ['T1', 'T2']
 - `event_log` 的链是线性链，不是树；做因果回溯够用，做分支重放不够。
 - 文本 JSON 动作协议是**我们的约定**，不是 provider 的 function-calling；
   换模型时要重新确认它肯不肯照这个格式输出。
-- 验收命令**由程序重跑**，所以在证据里看到的是程序的实跑结果，不是模型的自述 —— 这是刻意的。
+- 验收命令**由程序重跑**，所以在证据里看到的是程序的实跑结果，不是模型的自述 ， 这是刻意的。
 
 ## 八、明确没做的事
 
 没做 Cross Review（P1-D）、没做 `exec_policy` 极简策略（P3）、没做多任务并行、没做 UI、
 没扩更多 provider、没为展示做任何额外实验。
 
-## 九、链路现状
+## 九、流程现状
 
 `@
 用户目标 → 多模型组队 → 方案协商/异议解决 → Plan Lock → 任务 DAG

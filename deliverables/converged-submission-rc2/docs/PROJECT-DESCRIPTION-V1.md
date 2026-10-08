@@ -33,12 +33,12 @@ OpenHarmony 生态中的分布式设备协同场景（DSoftBus、多设备协作
 
 ## 3. 设计目标
 
-1. **不信任任何单一 Agent 的自我评价**——包括"我说完了"与"我做得对"。
-2. **所有 AI 至少发布一条异议**——异议是一等对象，不是失败信号。
+1. **不信任任何单一 Agent 的自我评价**，包括"我说完了"与"我做得对"。
+2. **所有 AI 至少发布一条异议**，异议是一等对象，不是失败信号。
 3. **三类机制收敛**：历史校准、交叉检查、可验证反对。
-4. **系统不要求共识**——只要求所有有效反对都被解决。
-5. **权限与秩序由程序持有**——模型不掌握权威状态。
-6. **每 token 的有效认知**（`effective cognition per token`）——这是**设计目标**，
+4. **系统不要求共识**，只要求所有有效反对都被解决。
+5. **权限与秩序由程序持有**，模型不掌握权威状态。
+6. **每 token 的有效认知**（`effective cognition per token`），这是**设计目标**，
    当前**没有**可靠 A/B 数字，因此本说明书不给任何效率百分比。
 
 ---
@@ -66,7 +66,7 @@ OpenHarmony 生态中的分布式设备协同场景（DSoftBus、多设备协作
 - **Reviewer**：审查交付物，裁决 DONE / 打回 / 阻塞。
 
 能力约束：每个角色有**角色范围的执行能力契约**（role-scoped execution capability
-contract @1）。任务所需能力取自**被指派角色**的能力域——能力分类不等于运行时可用性，
+contract @1）。任务所需能力取自**被指派角色**的能力域，能力分类不等于运行时可用性，
 两者被显式区分。
 
 ---
@@ -101,7 +101,7 @@ Propose ──▶ Blind Critique ──▶ Evidence Gate ──▶ Bounded Repai
 
 - 分解结果必须通过**确定性校验**（结构与可执行性），否则 `DISPATCH_INVALID`。
 - 能力不可行时**结构化早退**（`PLANNER_CAPABILITY_INFEASIBLE`），而不是让执行阶段莫名失败。
-- 规划器**不把答案预先写进任务提示**——任务必须是"要做的事"，不是"要抄的答案"。
+- 规划器**不把答案预先写进任务提示**，任务必须是"要做的事"，不是"要抄的答案"。
 
 ---
 
@@ -111,14 +111,14 @@ Propose ──▶ Blind Critique ──▶ Evidence Gate ──▶ Bounded Repai
 **权威认领归 Worker Runtime**；编排器只表达确定的调度意图（刻意的权限分离）。
 
 已知登记缺陷（未修，如实记录）：`DERIVE_RUN_STATUS_BLOCKAGE_NOT_TRANSITIVE`
-——因果阻塞的传递性推导在多层链上不完整。
+，因果阻塞的传递性推导在多层链上不完整。
 
 ---
 
 ## 10. Resource Lock
 
 任务在执行前必须获得其声明的资源锁；释放与续租幂等。
-**零资源需求是一致空操作**（`NO_RESOURCES_REQUIRED`），不产生幻影锁行——
+**零资源需求是一致空操作**（`NO_RESOURCES_REQUIRED`），不产生幻影锁行，
 这个修复来自真实缺陷：早期版本会让"不需要资源的任务"无法被 worker 执行。
 
 ---
@@ -151,7 +151,7 @@ Worker 的自我评价**不构成**完成。
 
 `role-scoped-execution-capabilities@1`：
 `required_capabilities(task)` 取**被指派角色**的最小执行能力集合。
-**能力分类（角色域）≠ 运行时可用性**——这个区分避免了"注册表里有某能力"被误当成
+**能力分类（角色域）≠ 运行时可用性**，这个区分避免了"注册表里有某能力"被误当成
 "该角色能执行该能力"，也避免了把不可行任务推给执行阶段。
 
 ---
@@ -163,7 +163,7 @@ Worker 的自我评价**不构成**完成。
 | 层 | 内容 | 状态 |
 |---|---|---|
 | Layer 1 | Agent Coordination Core（平台无关） | **已实现并测试** |
-| Layer 2 | OpenHarmony-oriented Compatibility Layer（DSoftBus 库 / bridge / shim / AARCH64 工件） | **资产存在；链路未闭合** |
+| Layer 2 | OpenHarmony-oriented Compatibility Layer（DSoftBus 库 / bridge / shim / AARCH64 工件） | **资产存在；流程未闭合** |
 | Layer 3 | Native OpenHarmony 执行 | **未验证** |
 
 环境事实（机械记录）：
@@ -180,7 +180,7 @@ Worker 的自我评价**不构成**完成。
 - **自动化测试**：协作内核控制链（状态机、租约、依赖、审查、恢复）有测试覆盖；
 - **真实验证**：一次冻结的真实 provider canary（累计真实调用 36 次），观察到
   VDC 控制门、Planner 真实生成 + dispatch admission、以及**首层 Worker 执行**；并已 **r191 全链**：T1–T4 全 DONE → canonical PROJECT SUCCESS → 冻结闭包 R1–R11 **24/24**（ReviewGate 真实裁决 reviewer=[1,1,1,1]）；
-- **证据流水线验证**：机械 validator 的契约测试（正例 + 4 个负例）已通过——
+- **证据流水线验证**：机械 validator 的契约测试（正例 + 4 个负例）已通过，
   这不计为通信实验结果，只证明判定工具本身可靠；
 - **环境可行性**：正式 L4 run **未启动**（preflight 因缺少可启动 guest 环境而 fail-closed）。
 
@@ -192,7 +192,7 @@ Worker 的自我评价**不构成**完成。
 **REAL-PROVIDER OBSERVED**：VDC 控制门、Planner 生成 + dispatch admission、首层 Worker（仅 T1）。
 **TESTED**：上述机制的自动化测试。
 **COMPATIBILITY ASSETS**：DSoftBus 库、shim、SDK sysroot、宿主 QEMU。
-**NOT YET PROVEN**：native OpenHarmony 执行、L4 双端闭环、ReviewGate 真实路径、完整自主链、
+**NOT YET PROVEN**：native OpenHarmony 执行、L4 双端跑通、ReviewGate 真实路径、完整自主链、
 exactly-once 语义、token 效率改善数字。
 
 ---
@@ -200,7 +200,6 @@ exactly-once 语义、token 效率改善数字。
 ## 18. 已知边界
 
 （与 §17 NOT YET PROVEN 同口径；**任何材料不得越过这条线**。）
-MatePad 11 为**交互/演示终端**，不是 native OpenHarmony 执行节点。
 
 ---
 

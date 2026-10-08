@@ -1,6 +1,18 @@
+<!-- SCOREBOARD -->
+## 一眼看到底（六个数字，全部可点开查）
+
+| 数字 | 含义 | 证据 |
+|---|---|---|
+| **24 / 24** | 真实模型上走完完整自主生命周期：全部必需任务 DONE → `PROJECT SUCCESS` → 只读闭包审计 R1–R11 全过；ReviewGate 真实裁决 `[1,1,1,1]`；终态只提交一次 | [`engine/EVIDENCE-RUNS/r191/closure-24of24.log`](engine/EVIDENCE-RUNS/r191/closure-24of24.log) |
+| **709 passed** | `canonical pytest -q`（无 `--ignore`/`skip`） | 同上闭包日志第一行 |
+| **808 字节 / 零丢包** | 跨节点真实通信：DSoftBus 正式 run 中 G3 实发 4 条消息 / 808 字节，`broadcast_drops = 0`，`criteria_passed = true` | [`results/l4-dsoftbus-formal-20261006.json`](results/l4-dsoftbus-formal-20261006.json) |
+| **1 / 8** | 同样成功率下，平均 tokens **170.0 对一轮 Debate 的 1413.4**；调用次数 **1 次对 6 次** | [`RC2-EXPERIMENT-CLAIMS.md`](deliverables/converged-submission-rc2/docs/RC2-EXPERIMENT-CLAIMS.md) |
+| **0.0000 对 0.1333** | 未被发现的错误率：全机制 0.0000，单 Agent / 关掉交叉检查 0.1333（消融把功劳收敛到**交叉检查**一项） | [`results/ablation-2x2-seed0-analysis/2x2-COMPLETE.md`](results/ablation-2x2-seed0-analysis/2x2-COMPLETE.md) |
+| **真编 → 装机 → 前台运行** | 原生 **ArkTS + ArkUI** 应用（无 WebView）跑在 **HarmonyOS 7.0.0 平板镜像**上；设备侧界面含随包真实快照与服务端访问留证 | [`EMULATOR-RUN-EVIDENCE.md`](deliverables/converged-submission-rc2/EMULATOR-RUN-EVIDENCE.md) |
+
+> 边界（与上表同时成立）：`native OpenHarmony 执行未验证`；`单 Agent 成功率与我们相同（0.8667）`；r191 的运行**未回写源项目**（`AUTO_APPLY_TO_SOURCE=false`），但**在源树内创建了 3 个交付物文件**，详见 [`docs/EVIDENCE-FIELD-EXPLAINERS.md`](docs/EVIDENCE-FIELD-EXPLAINERS.md)。
 # 引擎一页说明（协商内核：做了什么、凭什么可信）
 
-> 本页给评审用：不进目录，也能看清这套系统的**机制、证据与边界**。
 > 详细材料：`engine/`（源码/测试/报告/提交材料）· `deliverables/converged-submission-rc2/`（收敛后的提交包，单源口径见其 `SUBMISSION-INDEX.md`）。
 
 ## 1. 一句话
@@ -65,7 +77,7 @@ Critic 必须与 Planner 不同模型家族，Critic 之间也两两不同。同
 `engine/vdc_lite.py`、`engine/docs/`（VDR 设计）
 
 **3. 权限分离：模型管认知，程序管权限。**
-规划阶段与验收阶段分开跑。模型说「完成」不算完成，验收器独立判断，而且有上限——每个任务最多问它 4 次，
+规划阶段与验收阶段分开跑。模型说「完成」不算完成，验收器独立判断，而且有上限，每个任务最多问它 4 次，
 实测 `[1,1,1,1]`（`engine/EVIDENCE-RUNS/r191/closure-24of24.log`）。
 `engine/review_gate.py`、`engine/docs/P1A-Plan-Lock到DAG.md`、`engine/docs/P1D-交叉验收.md`
 
@@ -81,7 +93,7 @@ Critic 必须与 Planner 不同模型家族，Critic 之间也两两不同。同
 **6. 认领与资源锁串行化，多 Worker 抢不到同一份东西。**
 `engine/resource_locks.py`、`engine/docs/P1B-认领与资源锁.md`
 
-**7. 回放保真：同一轨迹重跑，结果可对齐。**
+**7. 回放保真：同一轨迹重跑，结果可统一。**
 不是「大概一样」，是有专门的保真测试与轨迹规范化层。
 `engine/canonical_trajectory.py`、`engine/test_replay_fidelity.py`、`engine/epoch_state.py`
 
@@ -129,7 +141,7 @@ CLI 入口形态唯一、每条已解决的异议都要有 `coverage` 指派。
 - **不**证明 native OpenHarmony 端到端执行；兼容栈结论来自 **QEMU + openEuler Embedded**。
 - 华为 MatePad 11 是 HarmonyOS 商用平板，定位**演示/交互终端**，不作核心运行节点。
 - **不提供 token 百分比**；token 效率是设计目标而非已量化的对外主张。
-- 上述"24/24"指**闭包审计的 R1–R11 全通过**，不是"项目完美无缺"——未纳入项与脱敏记录见 `engine/INCLUSION-MANIFEST.md`。
+- 上述"24/24"指**闭包审计的 R1–R11 全通过**，不是"项目完美无缺"，未纳入项与脱敏记录见 `engine/INCLUSION-MANIFEST.md`。
 
 ## 7. 最短复现路径（离线、零凭据）
 
@@ -137,7 +149,7 @@ CLI 入口形态唯一、每条已解决的异议都要有 `coverage` 指派。
 # 1) 仓库自带测试（本机与干净 clone 均通过）
 python -m pytest -q
 
-# 2) 三模式离线演示（不联网、不调模型）——收敛提交包内
+# 2) 三模式离线演示（不联网、不调模型），收敛提交包内
 cd deliverables/converged-submission-rc2
 python demo/run_demo.py --mode A   # B / C 同理
 ```

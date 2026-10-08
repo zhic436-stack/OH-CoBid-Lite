@@ -3,7 +3,7 @@
 > 授权：`Phase 1A`（用户已完整授权，无需额外心跳）。
 > 成本纪律：`real_provider_calls=0`｜`new_experiments=0`｜`full_repo_rescan=0`｜
 > `full_evidence_rehash=0`｜`OH_repo_writes=0`。耗时 0.4s。
-> 复用：Phase 1 的 48MB inventory / 1,010 claims / 3400 logs / 42 manifests。
+> 再用：Phase 1 的 48MB inventory / 1,010 claims / 3400 logs / 42 manifests。
 
 ## 方法学三处纠正
 

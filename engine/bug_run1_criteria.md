@@ -1,4 +1,4 @@
-# 第一条真实闭环 —— 预登记判据（跑之前写死，跑完不改）
+# 第一条真实跑通 ， 预登记判据（跑之前写死，跑完不改）
 
 任务：task_bug.txt（sandbox/port_util.py 的 get_port，port=0 边界陷阱）
 工件：sandbox/port_util.py（含 int(config.get("port") or 8080)）
@@ -17,7 +17,7 @@ C7 终态：LOCK_RESOLVED 且 execution_allowed == true。
 C8 证据等级：verification_grade == "VERIFIED"（不是 REVIEWED）。
 
 ## 预先登记的失败解释
-F1 Critic 未提异议（0 条）-> 记为「真实闭环未验证（模型首次就写对，没有可验证的异议）」，
+F1 Critic 未提异议（0 条）-> 记为「真实跑通未验证（模型首次就写对，没有可验证的异议）」，
    不改 prompt 当场重跑十遍。
 F2 Critic 提了错误异议（evidence_result.passed == true 却被 VALIDATED）
    -> 记为「Evidence Gate / Verifier 有效性存疑」，同样不重跑，先看数据。

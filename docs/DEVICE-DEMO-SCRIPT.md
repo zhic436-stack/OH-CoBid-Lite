@@ -5,7 +5,7 @@
 ## 开场一句话（先说口径，再动手）
 
 > 这是一个**多 Agent 自主协商系统**。协商与实验运行在主机侧，鸿蒙终端负责交互与展示。
-> 我们只调一次模型，把质量门与异议闭环放在程序侧；30 个任务全部成功，平均 170 tokens，
+> 我们只调一次模型，把质量门与异议跑通放在程序侧；30 个任务全部成功，平均 170 tokens，
 > 而一轮 Debate 方案要 1413 tokens。下面在平板上完整走一遍。
 
 ## 第 0 步：主机侧准备（10 秒）
@@ -62,7 +62,7 @@ powershell -ExecutionPolicy Bypass -File ohos-app\demo-tablet.ps1
 
 | 追问 | 回答 |
 |---|---|
-| 这是鸿蒙原生应用吗？ | 是。原生 ArkTS（ArkUI + `@ohos.net.http`），不含 Web 组件——`python ohos-app/verify-structure.py` 会断言这一点。 |
+| 这是鸿蒙原生应用吗？ | 是。原生 ArkTS（ArkUI + `@ohos.net.http`），不含 Web 组件，`python ohos-app/verify-structure.py` 会断言这一点。 |
 | Agent 跑在平板上吗？ | 不。平板是交互终端；协商与实验在主机侧。我们从不声称 Agent 在设备上执行。 |
 | 能在 OpenHarmony 真机上跑吗？ | 未验证。项目的通信验证跑在 QEMU + openEuler Embedded 的 DSoftBus 兼容栈上。 |
 | 为什么 900 次实验里看不出方法差异？ | 因为任务集在单模型下已到天花板（单 Agent 93.3% → G2/G3 1.000）；差异要看**未被发现的错误率**（cross-check 把它从 0.0667 压到 0）。 |

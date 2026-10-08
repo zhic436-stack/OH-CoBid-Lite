@@ -27,7 +27,7 @@
 
 **Q7 谁决定任务最终能不能执行？**
 程序。VDC 的 lock 状态、dispatch 校验、Workboard 状态机、ReviewGate 的
-accept→DONE/reject→BLOCKED —— 都是确定性程序裁决。
+accept→DONE/reject→BLOCKED ， 都是确定性程序裁决。
 
 **Q8 真实模型到底跑到了哪里？**
 在一次冻结 canary 中：真实 VDC 控制门完成 → 真实 Planner 生成任务 + dispatch admission

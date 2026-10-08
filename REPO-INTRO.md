@@ -2,7 +2,7 @@
 
 ## 一句话（约 60 字）
 
-面向 OpenHarmony 场景的多 Agent 自主协商系统：异议必须带证据才生效，闭环由只读审计器复核（R1–R11 24/24）
+面向 OpenHarmony 场景的多 Agent 自主协商系统：异议必须带证据才生效，跑通由只读审计器复核（R1–R11 24/24）
 
 ## 短版（约 150 字）
 
@@ -16,7 +16,7 @@ OH-CoBid-Lite 是一个多 Agent 自主协商与执行系统。它不追求「�
 
 ## 产物可复算性（一句话）
 
-成本侧（调用数 / tokens）可从仓库 per-task 产物复算且与汇总一致；成功率与 family 维度的判定环节不在仓库，2×2 消融尚缺格 —— 详见 `docs/DATA-COVERAGE-AUDIT.md` 与 `docs/CLAIM-EVIDENCE-MATRIX.md`。
+成本侧（调用数 / tokens）可从仓库 per-task 产物复算且与汇总一致；成功率与 family 维度的判定环节不在仓库，2×2 消融尚缺格 ， 详见 `docs/DATA-COVERAGE-AUDIT.md` 与 `docs/CLAIM-EVIDENCE-MATRIX.md`。
 
 ## 关键词
 

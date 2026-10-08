@@ -11,13 +11,13 @@
 | `test_planner_dispatch.py` | 17 项离线验收（硬门、结构、环、范围锚点、候选资格、约束继承、解析） |
 | `p1a_dispatch.json` | 真实运行的裁决记录 |
 
-## 二、链路与硬门
+## 二、流程与硬门
 
 `@
 LOCK_RESOLVED / execution_allowed=True
         │  （未锁定或不允许执行 -> ABORTED，且 0 次模型调用）
         v
-  Decomposer（最多 1 次模型调用，复用该轮的 Planner）
+  Decomposer（最多 1 次模型调用，再用该轮的 Planner）
         v
       Task DAG
         v
@@ -69,9 +69,9 @@ P1-A 裁决 = DISPATCH_INVALID   允许开工 = False
 capability 全在词表内、范围锚点命中、约束继承无遗留（本轮 ledger 里 4 条异议全为 REJECTED，
 按定义不构成必须继承的约束，故 `constraints = []`）。
 
-## 五、为什么是 INVALID —— 两个真实的人才库缺口（**数据决定，不是代码**）
+## 五、为什么是 INVALID ， 两个真实的人才库缺口（**数据决定，不是代码**）
 
-1. **8 个模型全部 `worker: false`** —— 注册表里根本没有人被声明为能接活；
+1. **8 个模型全部 `worker: false`** ， 注册表里根本没有人被声明为能接活；
 2. **8 个模型全部 `supports.tools: false`**，而分解出的两个任务都要求 `tools`。
 
 **这正是要的行为。** 用户原话是「没有合格 Agent -> DISPATCH_INVALID -> 不允许开工，
@@ -82,14 +82,14 @@ capability 全在词表内、范围锚点命中、约束继承无遗留（本轮
 
 - **`plan_refs` 只要求「至少一段是方案原文 >= 12 字」。** T1/T2 各提交 2 段锚点、各命中 1 段（另一段是模型的转述）。
   所以它能挡住"完全无锚点的新目标"，**挡不住"锚点对但目标跑偏"**。
-- **任务质量本身**（这两个任务是否真把方案拆好了）**程序不做评价** —— 那是 P1-D 交叉验收该干的事。
+- **任务质量本身**（这两个任务是否真把方案拆好了）**程序不做评价** ， 那是 P1-D 交叉验收该干的事。
 - 分解只跑了一次、没有做多模型对照；单次观测只能算观察。
 
 ## 七、待拍板（我不替用户决定）
 
 是否在 `models.json` 给 gpt-5.5 / deepseek-chat 开 `worker: true`、以及是否声明 `supports.tools`。
 
-**我的建议：先不改。** 理由是即使开了 `worker`，T1 的 `tools` 要求仍会拦住它 ——
+**我的建议：先不改。** 理由是即使开了 `worker`，T1 的 `tools` 要求仍会拦住它 ，
 因为**确实还没有 Worker 运行时**。让 `DISPATCH_INVALID` 保持为真话，
 等 P1-C 的 workspace/executor 真能做工具调用时，再把 `worker` 与 `tools` 两个声明一起打开，
 那时的 READY 才是真的 READY。

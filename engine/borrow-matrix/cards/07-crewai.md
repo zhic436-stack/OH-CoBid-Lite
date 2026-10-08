@@ -19,7 +19,7 @@ https://github.com/crewAIInc/crewAI ｜ .../main/LICENSE ｜ https://docs.crewai
 关键源码（main 分支已读）：lib/crewai/src/crewai/{flow/dsl/__init__.py, flow/runtime/__init__.py, flow/persistence/base.py, flow/persistence/sqlite.py, crew.py, process.py, tools/agent_tools/delegate_work_tool.py, tools/agent_tools/base_agent_tools.py, translations/en.json, pyproject.toml}
 
 ## 4 我们已有
-team_builder（组队/降级）、vdc_run（集成/回填）、vdc_lite（异议闭环）；「Plan Lock 后的调度」= 无；「跨进程持久化」= 无
+team_builder（组队/降级）、vdc_run（集成/回填）、vdc_lite（异议跑通）；「Plan Lock 后的调度」= 无；「跨进程持久化」= 无
 
 ## 5 我们还缺（它只补这些）
 Plan Lock 之后的任务分解与调度；跨进程状态持久化与失败恢复（进程死 = run 丢）；任务粒度契约（认领/防撞车的载体）

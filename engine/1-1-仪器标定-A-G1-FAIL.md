@@ -1,6 +1,6 @@
 # 1-1 仪器标定：A-G1 FAIL（按裁定立即停）
 
-> 2026-09-25。零成本、未调用任何模型。**未进入 structural readiness 基线** —— 因为 A-G1 未通过。
+> 2026-09-25。零成本、未调用任何模型。**未进入 structural readiness 基线** ， 因为 A-G1 未通过。
 > 裁定原文：「如果 A-G1 不能逐字节复现历史 prompt_prefix_hashes，立即停。」
 > 交付：`context_metrics.py`（只读仪器）、`context_manager.py`（增 layout + 角色感知哈希）、`worker_runtime.py`（抽 `build_brief` 纯函数）。
 
@@ -64,7 +64,7 @@
 
 1. **legacy：只有内容失真，条数一致。** 首个坏消息恒为 index 2（= 第一对的 assistant），
    估算 prompt 最多被少算 **−153 token（1644→1491，−9.3%）**；跳变出现在 `write_file` 那一步（正文被丢）。
-2. **layered：条数本身也失真。** call 1–5 一致，**call 6 起不一致**（记录 12 / 重放 14；记录 10 / 重放 16）——
+2. **layered：条数本身也失真。** call 1–5 一致，**call 6 起不一致**（记录 12 / 重放 14；记录 10 / 重放 16），
    因为 `select_tail` 是按**估算 token 代价**挑窗口的，重放把 assistant 半边算小了，
    ⇒ **重放保留了比真实运行更多的对**。旧 dry-run 测的不是"同一条轨迹的同一套窗口"。
 
@@ -73,7 +73,7 @@
 ## 4. 影响面（必须与 v1 结论分开看）
 
 1. **v1 的 dry-run 曲线不可信**：−20.7%、「有界在 1081 / 1611」、「W 是主要旋钮」等结论全部建立在重放轨迹上；
-   而 **W 恰恰作用在尾部 token 代价上**——那正是重放算错的量。叠加 §3.2 的窗口条数失真，
+   而 **W 恰恰作用在尾部 token 代价上**，那正是重放算错的量。叠加 §3.2 的窗口条数失真，
    旧 dry-run 与真实运行**不是同一个对象**。
 2. **v1 的真实 A/B 不受影响**：那 6 次是真实 API 运行，权威有效。
    **因此 v1「端到端 FAIL」的裁决不变**，v1 作为失败基线的地位不变。
@@ -105,7 +105,7 @@
 > **凡是用重放 / dry-run 得出的数字，必须先在能逐字节复现 `prompt_prefix_hashes` 的日志上标定过；
 > 标定不过，该数字只能叫"估算"，不得用于候选取舍。**
 
-A-G1 这次立功的方式，不是"证明装置可信"，而是**在付任何钱之前证明装置不可信**——
+A-G1 这次立功的方式，不是"证明装置可信"，而是**在付任何钱之前证明装置不可信**，
 并且顺带发现：v1 报告里那句"成本结构确实变成有界"，其 dry-run 依据（1081/1611）同样出自这条不可靠的重放。
 **真实 A/B 的结论仍然成立，但 dry-run 一脉的表述必须撤回。**
 
@@ -130,9 +130,9 @@ A-G1 这次立功的方式，不是"证明装置可信"，而是**在付任何�
 | `event_log.SCHEMA_VERSION` | 1 → **2**。语义：**v1 无 `pair_pushed` ⇒ 只允许 historical recovery；v2 完整 ⇒ 允许精确 replay**。版本语义靠这个字段判定，不靠"有没有 request 字段"猜 |
 | `worker_runtime.serialize_assistant()` | assistant 文本的**唯一**序列化路径（`json.dumps(request)[:1500]`），三个 push 站点全部改走它 |
 | `worker_runtime._push()` | 新增 `request` 参数，并**把 assistant/user 原文原样写进 `pair_pushed` 事件**；同时记 `serialized_matches`（写入时判定） |
-| **BAD_JSON** | 记的是 `txt[:2000]` —— **当时真正进入上下文的那段文本**（诊断用 `raw[:400]` 仍留在 observation 里）。原来这一条完全不可重放 |
+| **BAD_JSON** | 记的是 `txt[:2000]` ， **当时真正进入上下文的那段文本**（诊断用 `raw[:400]` 仍留在 observation 里）。原来这一条完全不可重放 |
 | **submit_rejected** | 现在与普通对同等可重放 |
-| `context_manager` | 新增 `ReplayFidelityError` / `event_schema_versions()` / `read_recorded_pairs()`（规范路径）/ `historical_recovery_pairs()`（A，标 `reconstruction=inferred` + `confidence=assistant_text_lossy`）；`replay_pairs()` 保留为**门**：v2 走规范路径，**v1 直接拒绝**——不许再静默走错路径 |
+| `context_manager` | 新增 `ReplayFidelityError` / `event_schema_versions()` / `read_recorded_pairs()`（规范路径）/ `historical_recovery_pairs()`（A，标 `reconstruction=inferred` + `confidence=assistant_text_lossy`）；`replay_pairs()` 保留为**门**：v2 走规范路径，**v1 直接拒绝**，不许再静默走错路径 |
 
 **★ 一处对裁定的细化（测试实测发现，值得单独立条）**
 
@@ -148,11 +148,11 @@ A-G1 这次立功的方式，不是"证明装置可信"，而是**在付任何�
 
 ⇒ 结论：**承载保真度的是"记录的原文"，不是"记录的 request"**；
 `serialized_matches` 只有在**写入时（进程内）**判定才是有意义的不变式。
-若按"只记 request、replay 时重新序列化"实现，会得到一个**静默的字节错误**——正是这次要消灭的那类缺陷。
+若按"只记 request、replay 时重新序列化"实现，会得到一个**静默的字节错误**，正是这次要消灭的那类缺陷。
 （该陷阱已用一条 characterization 测试钉住：`test_replay_fidelity.py::test_v2_log_replays_exactly_...`。）
 
 **已验证**：新增 `test_replay_fidelity.py` 6 例全过，其中最强的一条是
-**离线 A-G1**——从 v2 日志取回原文后重放，**每一个调用的 `prompt_prefix_hashes` 都与当时记录的一致**（零 API）。
+**离线 A-G1**，从 v2 日志取回原文后重放，**每一个调用的 `prompt_prefix_hashes` 都与当时记录的一致**（零 API）。
 **全量回归 210 passed。**
 
 **下一步（按裁定顺序）**：实施 A（仅作旧日志 recovery）→ 用 A 抢救 a1/b1 → 重跑 A-G1。
@@ -177,7 +177,7 @@ A-G1 这次立功的方式，不是"证明装置可信"，而是**在付任何�
 | **structured request** | `pair_pushed.request`（`request_role="semantic_evidence_only"`） | 审计、分析、未来迁移 |
 | **hash / digest** | 事件 `checksum`、`model_call.prompt_prefix_hashes`、`canonical_digest` | 快速一致性校验 |
 
-事件载荷中的字段名已改为 `*_raw`，并显式标注 `request_role`——**字段名字面就阻止"顺手拿 request 当原文用"**。
+事件载荷中的字段名已改为 `*_raw`，并显式标注 `request_role`，**字段名字面就阻止"顺手拿 request 当原文用"**。
 装配层仍用 `assistant` / `user`（`build_messages` 读的是这两个），但 `read_recorded_pairs()` 返回时同时带
 `evidence_class="recorded_raw"`。
 
@@ -186,7 +186,7 @@ A-G1 这次立功的方式，不是"证明装置可信"，而是**在付任何�
 > **任何未来为了"方便分析"而重新序列化模型输入的代码，都不得用于 replay fidelity。
 > 分析表示与执行原文必须分离。**
 
-今天暴露的是 `sort_keys=True`；以后可能是换 JSON 库、换换行符、Unicode 转义策略、字段顺序、role wrapper——
+今天暴露的是 `sort_keys=True`；以后可能是换 JSON 库、换换行符、Unicode 转义策略、字段顺序、role wrapper，
 **本质是同一个坑**：把"便于人看的表示"当成"当初发出去的字节"。
 
 ### 10.4 A 的判定顺序（**跑之前登记**）
@@ -197,7 +197,7 @@ A-G1 这次立功的方式，不是"证明装置可信"，而是**在付任何�
 2. 是否匹配历史 hash（oracle = 该调用的 `prompt_prefix_hashes`，逐条消息 content 哈希）；
 3. **匹配解有几个**；
 4. 只有**唯一解**才叫 `recovered_unique`；
-5. 多解必须叫 `ambiguous`——**不能挑一个当历史真相**；
+5. 多解必须叫 `ambiguous`，**不能挑一个当历史真相**；
 6. 无解叫 `unrecoverable`，不得声称恢复成功；
 7. **即使唯一，也仍标 `historical_recovery`**，绝不允许冒充 schema v2 的精确 replay。
 
@@ -206,7 +206,7 @@ A-G1 这次立功的方式，不是"证明装置可信"，而是**在付任何�
 逐 pair 分类；**整体 verdict = unique 当且仅当所有 pair 都唯一**；任一对 ambiguous ⇒ 整体 ambiguous。
 
 **★ 预判（先写在这里，明天跑完不改）**：a1 含 **1 次 `write_file`**，而该动作事件的 payload 只有
-`path / bytes / sha256 / created`——**没有 content**；observation 的 result 同样没有 content。
+`path / bytes / sha256 / created`，**没有 content**；observation 的 result 同样没有 content。
 若如此，该 pair 的候选集为空 ⇒ 整体判 **`unrecoverable`** ⇒ 按裁定**停止考古**。
 写成预判而不是"明天再看"，就是为了防止事后把"搜不到"包装成"差不多能对上"。
 
@@ -224,14 +224,14 @@ FORBIDDEN_RECOVERY_EXPANSIONS = (
     "用模型猜测原始 action 文本",
 )
 RECOVERY_FORBIDDEN_NOTE = (
-    "越过这条线就不再是 historical_recovery，而是 historical reconstruction fiction —— "
+    "越过这条线就不再是 historical_recovery，而是 historical reconstruction fiction ， "
     "没有证据就不制造精确结论（I9）。"
 )
 RECOVERY_FAILURE_DOWNGRADE = "historical approximate analysis only"
 ```
 
 登记过的候选空间只有两个自由度：**键序** 与 **是否应用 1500 字符截断**。明天按当前代码跑，**不改搜索空间**。
-（已用测试钉住这四个禁止项、降级名与"fiction"措辞——规则不能被静默删除。）
+（已用测试钉住这四个禁止项、降级名与"fiction"措辞，规则不能被静默删除。）
 
 **A 的三种结局都事先接受了**：
 
@@ -245,6 +245,6 @@ RECOVERY_FAILURE_DOWNGRADE = "historical approximate analysis only"
 未来的 structural readiness **只从 event schema v2 之后的新真实运行开始积累**。
 
 **这一层的真正价值（超出 Context Manager 本身）**：
-系统从今以后不仅知道自己"算出了什么"，还知道自己给出的每个数字**属于哪一类**——
+系统从今以后不仅知道自己"算出了什么"，还知道自己给出的每个数字**属于哪一类**，
 **事实（recorded_raw）/ 推导（declared）/ 恢复（historical_recovery, inferred）/ 估算（estimated）**。
 后面所有的 token 优化都站在这个分类之上，而不是站在一个不知道自己来源的数字上。

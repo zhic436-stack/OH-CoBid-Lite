@@ -31,15 +31,14 @@
 - 宿主 QEMU 可执行文件（绝对路径已知，不在 PATH）
 - 静态 `DT_NEEDED` 字符串级近似：未发现缺失 soname（**静态近似，非运行时验证**）
 
-## ❌ NOT YET PROVEN（明确未证明——不得在任何材料中越过）
+## ❌ NOT YET PROVEN（明确未证明，不得在任何材料中越过）
 - **native OpenHarmony 端到端执行**
-- **native OpenHarmony L4 双端通信闭环**（历史 `CHAIN_CLOSED = 0`）
+- **native OpenHarmony L4 双端通信跑通**（历史 `CHAIN_CLOSED = 0`）
 - **正式 L4 G3 已于 2026-10-06 执行并 verified**（mock 决策；`criteria_passed=true`）
 - **Review Gate 的真实 provider 路径**（Reviewer 调用 = 0）
 - **完整自主执行链**（历史回放：T2/T3 未执行；**现已跑通** **r191 全链**：T1–T4 全 DONE → canonical PROJECT SUCCESS → 冻结闭包 R1–R11 **24/24**（ReviewGate 真实裁决 reviewer=[1,1,1,1]））
 - **exactly-once 语义**（代码内 `EXACTLY_ONCE_CLAIM = False`）
 - **token 效率改善数字**（无可靠 A/B；仅作为设计目标）
-- **MatePad 作为 native OpenHarmony 执行节点**（其定位是演示/交互终端）
 - **可启动 guest 环境**（已检查的项目资产范围内未发现 kernel；sysroot 为 SDK-only）
 
 ## 🔭 FUTURE
@@ -54,4 +53,4 @@
 
 > **协作内核（协商 / 规划 / 执行控制 / 审查 / 恢复）已构建并有测试，
 > 在真实模型上观察到协商→规划→首层执行三段；OpenHarmony 侧完成了适配层工程资产，
-> 但 native 端到端执行与 L4 闭环尚未被证明——我们保留了一次正式验证的额度，并拒绝用替代品冒充它。**
+> 但 native 端到端执行与 L4 跑通尚未被证明，我们保留了一次正式验证的额度，并拒绝用替代品冒充它。**

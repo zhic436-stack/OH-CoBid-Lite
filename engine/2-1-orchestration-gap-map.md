@@ -27,12 +27,12 @@
 1. **不缺零件，缺驱动器。** 状态机（`READY→CLAIMED→RUNNING→REVIEW→DONE` + `BLOCKED→READY`）、
    依赖强制、租约接管、资源锁、预验收、有界返修、DONE 判定**全部已实现且有测试**。
 2. **权威边界已经天然正确**：Worker 只能到 `REVIEW`；`DONE/BLOCKED` 只能由 ReviewGate 的
-   `_decide()` 产生；程序负责状态推进。**没有任何 LLM 有终审权** —— orchestrator 只需**调用**，不得新增判断权。
+   `_decide()` 产生；程序负责状态推进。**没有任何 LLM 有终审权** ， orchestrator 只需**调用**，不得新增判断权。
 3. **依赖是"claim 时拒绝"而非"显式提升"**：编排器必须把 `DEPS_NOT_DONE` 当作
    **"此刻不可运行、去挑下一个"**，而不是错误。这一点如果理解错，会写出错误的调度循环。
 4. **返修不需要第二套循环**：§七要的"有界 retry + 上限后 BLOCKED"**已经存在于 ReviewGate 内部**
    （`max_repair_rounds=2`，耗尽即 `BLOCKED`）。编排器**再加一层 retry 就是重复实现**。
-5. **Worker 的输入是任务 JSON 文件**，而 board 里存的是 payload —— 编排器需要做这一步
+5. **Worker 的输入是任务 JSON 文件**，而 board 里存的是 payload ， 编排器需要做这一步
    payload → 任务文件 的**取出**（这是真实 glue，属编排器职责）。
 
 ## 三、编排器必须自己拥有的东西（且只能是这些）
@@ -41,9 +41,9 @@
   `SUCCESS / BLOCKED / DISPUTED / INVALID` 必须由编排器**从程序状态推导**（不得由模型输出决定）。
 - **确定性调度顺序**：board 已有 `seq`（来自 `topo_order`）⇒ 顺序可由程序定，
   **不需要 LLM 决定"下一个派谁"**。
-- **eligibility 复用**：`planner_dispatch.candidate_agents(task, doc)` /
+- **eligibility 再用**：`planner_dispatch.candidate_agents(task, doc)` /
   `validate_candidates(...)` 已实现硬门（capability → family → role_eligibility → availability）
-  与 `NO_ELIGIBLE_AGENT` 判定 ⇒ 编排器**必须复用**，不得自己猜能力。
+  与 `NO_ELIGIBLE_AGENT` 判定 ⇒ 编排器**必须再用**，不得自己猜能力。
 - **串行**：`max_active_workers = 1`（2-1 范围）。
 
 ## 四、Contract blocker 判定
@@ -55,7 +55,7 @@
 | run 级终态需要新协议？ | **不需要**：从 board + VDC `result.json` 纯程序推导，additive |
 | 依赖传播需要改 workboard？ | **不需要**：claim 时的 `DEPS_NOT_DONE` 已足够；编排器查询 `all_tasks()` 自己筛即可 |
 | 返修需要改 review_gate？ | **不需要**：内部已有界 |
-| resume 需要新协议？ | **不需要**：board 自身就是 task 级 checkpoint；run 级可复用 `RunStore.commit_step/finish`（**待实现时确认签名**，属 additive） |
+| resume 需要新协议？ | **不需要**：board 自身就是 task 级 checkpoint；run 级可再用 `RunStore.commit_step/finish`（**待实现时确认签名**，属 additive） |
 | 需要给 board 加"可运行任务"查询？ | **不需要**：`all_tasks()` + 程序过滤即可，additive |
 
 ⇒ 现有 frozen 核心协议**无需改动**。2-1 可以只做加法。

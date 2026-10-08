@@ -36,7 +36,7 @@ key rotation；per-key RPM/RPD/TPM/TPD 四维账本；跨 provider failover；pr
 
 ## 7 不要照搬
 ① **Fusion panel+judge 的 judge 合成**：judge 会变成"裁判吞异议"，直接违背"不靠投票或 Judge 强行吞掉、解决不了必须显式留 disputed"，也危及硬约束②③
-② **bandit 自动挑"最优模型"**：与 team_builder"Critic 必须与 Planner 不同 family 且彼此不同族"的硬约束①冲突——按分数选会破坏异构性
+② **bandit 自动挑"最优模型"**：与 team_builder"Critic 必须与 Planner 不同 family 且彼此不同族"的硬约束①冲突，按分数选会破坏异构性
 ③ 自更新签名目录 + Premium 计划：单人单机引入外部信任链与订阅依赖，零收益
 
 ## 8 落到哪个模块
@@ -53,7 +53,7 @@ gateway.py（配额账本 / key rotation / failover 属统一调用层）＋ reg
 - 活跃维护：最新 release v0.11.1、最近 commit 约 2026-09-23（GitHub API pushed_at）；维护方 = 个人开发者 Tashfeen Ahmed，无公司背书
 - 是否必须引入整个框架：**是**。机制都在 server/src/services/*.ts 内，无独立可用的 npm 包；server/package.json 依赖只有 express/zod/better-sqlite3/sharp/undici 等通用件 → 配额/路由逻辑与该 Express 运行时强绑定
 - 能否只借思想/协议/数据结构：是。四维滑动窗口、冷却阶梯、lease、pool key 都是通用数据结构与策略，可照文档用 Python 重写
-- 与 Python 架构耦合：低。不需换运行时/事件循环，sqlite3 + threading 即可；反而是它依赖的 better-sqlite3 / node 异步在这里不可用 —— 这正是"只借思想不搬代码"的原因
+- 与 Python 架构耦合：低。不需换运行时/事件循环，sqlite3 + threading 即可；反而是它依赖的 better-sqlite3 / node 异步在这里不可用 ， 这正是"只借思想不搬代码"的原因
 
 ## UNVERIFIED
 release 精确发布日期（实抓到 v0.11.1 正文但未取时间戳，仅 API pushed_at=2026-09-23）；fusion.ts 只实抓前 2.5KB，judge 提示词细节与是否额外计费未逐行核实；"635 端点 / 34 provider / 7.4B tokens" 是 README 自述，未独立复核。

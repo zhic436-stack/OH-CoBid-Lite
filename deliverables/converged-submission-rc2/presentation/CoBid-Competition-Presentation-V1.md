@@ -11,7 +11,6 @@
 
 _Notes_: Opening: establish this is an AI organization governance system, not a chatbot.
 
-_BOUNDARY_: 面向 OpenHarmony 场景设计并完成适配层工程探索；native OpenHarmony 端到端执行尚未被证明
 
 ## 2. Problem
 
@@ -25,7 +24,6 @@ _BOUNDARY_: 面向 OpenHarmony 场景设计并完成适配层工程探索；nati
 
 _Notes_: Make the audience agree the problem is real before showing the system.
 
-_BOUNDARY_: 面向 OpenHarmony 场景设计并完成适配层工程探索；native OpenHarmony 端到端执行尚未被证明
 
 ## 3. Core Insight
 
@@ -38,7 +36,6 @@ _BOUNDARY_: 面向 OpenHarmony 场景设计并完成适配层工程探索；nati
 
 _Notes_: This is the single most important slide of the project.
 
-_BOUNDARY_: 面向 OpenHarmony 场景设计并完成适配层工程探索；native OpenHarmony 端到端执行尚未被证明
 
 ## 4. Overall Architecture
 
@@ -51,7 +48,6 @@ _BOUNDARY_: 面向 OpenHarmony 场景设计并完成适配层工程探索；nati
 
 _Notes_: Show engineering completeness: this is a control system, not a prompt chain.
 
-_BOUNDARY_: 面向 OpenHarmony 场景设计并完成适配层工程探索；native OpenHarmony 端到端执行尚未被证明
 
 ## 5. VDC Negotiation
 
@@ -64,7 +60,6 @@ _BOUNDARY_: 面向 OpenHarmony 场景设计并完成适配层工程探索；nati
 
 _Notes_: Explain the original mechanism; this is where judges decide originality.
 
-_BOUNDARY_: 面向 OpenHarmony 场景设计并完成适配层工程探索；native OpenHarmony 端到端执行尚未被证明
 
 ## 6. Why Not Voting / Debate
 
@@ -77,7 +72,6 @@ _BOUNDARY_: 面向 OpenHarmony 场景设计并完成适配层工程探索；nati
 
 _Notes_: Pre-empt the most likely technical challenge.
 
-_BOUNDARY_: 面向 OpenHarmony 场景设计并完成适配层工程探索；native OpenHarmony 端到端执行尚未被证明
 
 ## 7. Autonomous Execution
 
@@ -90,20 +84,18 @@ _BOUNDARY_: 面向 OpenHarmony 场景设计并完成适配层工程探索；nati
 
 _Notes_: Emphasize that authority is program-held, not model-declared.
 
-_BOUNDARY_: 面向 OpenHarmony 场景设计并完成适配层工程探索；native OpenHarmony 端到端执行尚未被证明
 
 ## 8. OpenHarmony Relationship
 
 > 协商内核与平台适配刻意解耦；OpenHarmony 是目标设备场景。
 
 - Layer 1 Agent Coordination Core — 已实现并测试（强度高）
-- Layer 2 Compatibility / DSoftBus / AARCH64 — 资产存在，链路未闭合（中）
+- Layer 2 Compatibility / DSoftBus / AARCH64 — 资产存在，流程未闭合（中）
 - Layer 3 Native OpenHarmony Target — NOT YET PROVEN
 - 『面向』描述设计目标与适配层工程，不等于已原生运行
 
 _Notes_: State the boundary proactively and visibly; this builds credibility.
 
-_BOUNDARY_: 面向 OpenHarmony 场景设计并完成适配层工程探索；native OpenHarmony 端到端执行尚未被证明
 
 ## 9. What Actually Ran
 
@@ -117,7 +109,6 @@ _BOUNDARY_: 面向 OpenHarmony 场景设计并完成适配层工程探索；nati
 
 _Notes_: The honesty here is what makes the other claims believable.
 
-_BOUNDARY_: 面向 OpenHarmony 场景设计并完成适配层工程探索；native OpenHarmony 端到端执行尚未被证明
 
 ## 10. Demo / Evidence
 
@@ -130,7 +121,6 @@ _BOUNDARY_: 面向 OpenHarmony 场景设计并完成适配层工程探索；nati
 
 _Notes_: This is AI organization governance, not multi-model chat.
 
-_BOUNDARY_: 面向 OpenHarmony 场景设计并完成适配层工程探索；native OpenHarmony 端到端执行尚未被证明
 
 ## 11. Four Innovations
 
@@ -143,7 +133,6 @@ _BOUNDARY_: 面向 OpenHarmony 场景设计并完成适配层工程探索；nati
 
 _Notes_: Keep token efficiency as #4 and explicitly labeled as a design objective.
 
-_BOUNDARY_: 面向 OpenHarmony 场景设计并完成适配层工程探索；native OpenHarmony 端到端执行尚未被证明
 
 ## 12. Vision
 
@@ -156,4 +145,3 @@ _BOUNDARY_: 面向 OpenHarmony 场景设计并完成适配层工程探索；nati
 
 _Notes_: Close with an engineering roadmap, not a slogan.
 
-_BOUNDARY_: 面向 OpenHarmony 场景设计并完成适配层工程探索；native OpenHarmony 端到端执行尚未被证明

@@ -1,4 +1,4 @@
-# Phase 3B-R1 真实异构模型 E2E Canary —— 尸检报告
+# Phase 3B-R1 真实异构模型 E2E Canary ， 尸检报告
 
 R1 exact run: 20261001-142558-adba50b3
 execution_freeze_digest: 5eaae4c329581b4d1ec00a94cd1d37edca0a7bd7bb2d2bedc86864e6bf792c53

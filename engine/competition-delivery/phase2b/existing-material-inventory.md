@@ -26,16 +26,16 @@
 | `D:/OH-CoBid-Lite/docs/鸿蒙终端接入证据.md` | **REWRITE** | 需按 registry 重写 |
 | `D:/OH-CoBid-Lite/docs/assets/README.md` | **REWRITE** | 需按 registry 重写 |
 | `D:/OH-CoBid-Lite/deliverables/README.md` | **REWRITE** | 需按 registry 重写 |
-| `D:/OH-CoBid-Lite/deliverables/仓库整理方案.md` | **REUSE** | 可复用表达/结构 |
-| `D:/OH-CoBid-Lite/deliverables/作品简介.md` | **REUSE** | 可复用表达/结构 |
-| `D:/OH-CoBid-Lite/deliverables/开发设计文档.md` | **RISKY_OVERCLAIM** | 含高风险表述，禁止直接复用 |
-| `D:/OH-CoBid-Lite/deliverables/提交材料检查报告.md` | **REUSE** | 可复用表达/结构 |
-| `D:/OH-CoBid-Lite/deliverables/方法论-从共识驱动到冲突驱动.md` | **REUSE** | 可复用表达/结构 |
-| `D:/OH-CoBid-Lite/deliverables/答辩PPT结构设计.md` | **REUSE** | 可复用表达/结构 |
-| `D:/OH-CoBid-Lite/deliverables/答辩追问库.md` | **RISKY_OVERCLAIM** | 含高风险表述，禁止直接复用 |
-| `D:/OH-CoBid-Lite/deliverables/视频脚本.md` | **REUSE** | 可复用表达/结构 |
-| `D:/OH-CoBid-Lite/deliverables/项目文档.md` | **REUSE** | 可复用表达/结构 |
-| `D:/OH-CoBid-Lite/deliverables/首次访问仓库体验审查.md` | **REUSE** | 可复用表达/结构 |
+| `D:/OH-CoBid-Lite/deliverables/仓库整理方案.md` | **REUSE** | 可再用表达/结构 |
+| `D:/OH-CoBid-Lite/deliverables/作品简介.md` | **REUSE** | 可再用表达/结构 |
+| `D:/OH-CoBid-Lite/deliverables/开发设计文档.md` | **RISKY_OVERCLAIM** | 含高风险表述，禁止直接再用 |
+| `D:/OH-CoBid-Lite/deliverables/提交材料检查报告.md` | **REUSE** | 可再用表达/结构 |
+| `D:/OH-CoBid-Lite/deliverables/方法论-从共识驱动到冲突驱动.md` | **REUSE** | 可再用表达/结构 |
+| `D:/OH-CoBid-Lite/deliverables/答辩PPT结构设计.md` | **REUSE** | 可再用表达/结构 |
+| `D:/OH-CoBid-Lite/deliverables/答辩追问库.md` | **RISKY_OVERCLAIM** | 含高风险表述，禁止直接再用 |
+| `D:/OH-CoBid-Lite/deliverables/视频脚本.md` | **REUSE** | 可再用表达/结构 |
+| `D:/OH-CoBid-Lite/deliverables/项目文档.md` | **REUSE** | 可再用表达/结构 |
+| `D:/OH-CoBid-Lite/deliverables/首次访问仓库体验审查.md` | **REUSE** | 可再用表达/结构 |
 
 
-**结论**：正式材料一律从 frozen registry 重新生成，不复用旧 README 的强 claim 表述。
+**结论**：正式材料一律从 frozen registry 重新生成，不再用旧 README 的强 claim 表述。

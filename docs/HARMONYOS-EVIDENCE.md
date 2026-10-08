@@ -1,4 +1,4 @@
-﻿# 鸿蒙侧证据清单（一页看全）
+# 鸿蒙侧证据清单（一页看全）
 
 本页把「鸿蒙侧到底做了什么、怎么复核、什么还没做」一次说清。所有数字都由**可复跑的命令**产生，
 命令都在仓库里；没有一条是"声称"。
@@ -61,7 +61,7 @@ python ohos-app/contract-test.py       # App 与主机的接口契约：15 项�
 ## 实测结论（2026-10-07，SDK 已下载并解包）
 
 - 下载：`ohos-sdk-windows_linux-public.tar.gz` **2,666,450,421 字节（2.48 GB）**，从华为云镜像取得（HTTP 200，无需登录）。
-- tar 内顶层结构（实测）：`windows/` 与 `linux/` 各五件 ——
+- tar 内顶层结构（实测）：`windows/` 与 `linux/` 各五件 ，
   `{ets,js,native,previewer,toolchains}-{windows,linux}-x64-5.0.0.71-Release.zip`。
 - **`hvigor` / `ohpm` 不在 SDK 内**（正则探测 VERDICT: `hvigor=False, ohpm=False, hdc=False, toolchains=True`）⇒
   构建器仍属 **DevEco 命令行工具**（需登录）。

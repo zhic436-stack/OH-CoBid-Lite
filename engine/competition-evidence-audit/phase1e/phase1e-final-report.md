@@ -31,5 +31,5 @@
 
 Phase 1D 产物未修改（`formal-run-result.status == FORMAL_RUN_NOT_STARTED` ⇒ True）；
 Phase 1C bundle 未触碰；OH-CoBid-Lite 未写；**未消费 formal run quota**（仍为 0）。
-`SYSROOT_FOUND ≠ BOOTABLE_IMAGE_FOUND` —— 若只找到 sysroot，**不得**推断为可启动 image。
+`SYSROOT_FOUND ≠ BOOTABLE_IMAGE_FOUND` ， 若只找到 sysroot，**不得**推断为可启动 image。
 **STOP。**

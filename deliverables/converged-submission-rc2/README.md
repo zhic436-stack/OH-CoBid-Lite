@@ -15,7 +15,7 @@ _staging only — 未上传、未提交任何比赛平台。_
 
 # Phase 2C Final Report — Artifact Production & Demo Productization
 
-> 阶段内自闭环。`provider_calls = 0`｜未改 OH repo｜未改 production architecture。
+> 阶段内自跑通。`provider_calls = 0`｜未改 OH repo｜未改 production architecture。
 
 ## 交付
 
@@ -44,7 +44,7 @@ true unsupported = **0**｜效果口径 `effective_known_unsupported_public_clai
 - one-liner：让认知不同的 AI 保持独立判断，但仍然能够形成可执行的共同决策。
 - OpenHarmony：面向 OpenHarmony 场景设计并完成适配层工程探索；native OpenHarmony 端到端执行尚未被证明
 - L4：正式 L4 G3 **已于 2026-10-06 执行并 verified**（mock 决策，`criteria_passed=true`、`problems=[]`；证据 `adapters/ohos/evidence/qemu-runs/20261006-100822-l4`）
-- Worker（历史回放）：仅 T1 执行；T2/T3 未执行；ReviewGate 未观察到 —— 但 **r191 全链**：T1–T4 全 DONE → canonical PROJECT SUCCESS → 冻结闭包 R1–R11 **24/24**（ReviewGate 真实裁决 reviewer=[1,1,1,1]）
+- Worker（历史回放）：仅 T1 执行；T2/T3 未执行；ReviewGate 未观察到 ， 但 **r191 全链**：T1–T4 全 DONE → canonical PROJECT SUCCESS → 冻结闭包 R1–R11 **24/24**（ReviewGate 真实裁决 reviewer=[1,1,1,1]）
 - Token：token 效率是设计目标（effective cognition per token），无可靠 A/B 数字，故不给百分比（**已降为第四创新点**，首屏不再作卖点）
 
 ## 边界

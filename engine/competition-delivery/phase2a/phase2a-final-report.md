@@ -1,4 +1,4 @@
-# Phase 2A-R — Claim Registry Recovery（同阶段自主闭环）
+# Phase 2A-R — Claim Registry Recovery（同阶段自主跑通）
 
 > 修复轮次 **2 / 3**。未改 OH repo、未改 1C/1D/1E/1F 产物、未改 README/PPT/submission。
 

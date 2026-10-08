@@ -16,11 +16,11 @@
 | 层 | 内容 | 状态 |
 |---|---|---|
 | Layer 1 | 平台无关的协商/执行**内核**（盲批判、异构家族约束、证据门控、Plan Lock→Review Gate 权限分离、确定性状态机/租约/资源锁/崩溃恢复） | **已实现并测试**；另有真实 provider 下的完整生命周期证据（见 §3） |
-| Layer 2+ | **QEMU 兼容栈上的 L4 G3 双端闭环**（mock 决策）| **正式 L4 G3 已执行并 verified**（`results/l4-dsoftbus-formal-20261006.json`，`criteria_passed=True`）|
+| Layer 2+ | **QEMU 兼容栈上的 L4 G3 双端跑通**（mock 决策）| **正式 L4 G3 已执行并 verified**（`results/l4-dsoftbus-formal-20261006.json`，`criteria_passed=True`）|
 | Layer 2 | 面向 OpenHarmony 的**兼容适配资产**（DSoftBus 库 / shim / bridge / AARCH64 工件 / QEMU 评估栈） | **资产已存在**；QEMU 环境 L1/L2 ✅、L3 双端信任+发现+定向链 ✅、L4 最小 G3（**mock 决策**）✅ |
-| Layer 3 | **native OpenHarmony 端到端执行** | **未验证**（正式 L4 G3 已于 2026-10-06 执行并 verified，但那是 QEMU 兼容栈；native 端到端仍未证明）|
+| Layer 3 | **native OpenHarmony 端到端执行** | **未验证**（正式 L4 G3 已于 2026-10-06 执行并 verified，但那是 QEMU 兼容栈；native 端到端仍未证明）。**纪律：任何场合都不得把未验证表述为已完成。**|
 
-设备边界：华为 MatePad 11（DBY-W09）是 HarmonyOS 商用平板，定位为**演示/交互终端**，
+设备侧：
 **不是** native OpenHarmony 执行节点；QEMU/openEuler Embedded 是 DSoftBus 兼容评估环境，
 **不能**作为"已在 OpenHarmony 硬件上验证"的依据。
 
@@ -35,10 +35,8 @@
 - OpenHarmony 方向：QEMU L3（hichain 信任、CoAP 发现、17 字节双向定向载荷）与 L4 最小 G3
   （`transport=dsoftbus`，18 runs，76 次跨设备发送/接收，0 拒绝、0 非法帧；**决策为 mock**）。
 
-**未验证（任何场合都不得表述为已完成）**
-- native OpenHarmony 端到端执行；native L4 双端闭环（正式运行未启动）。
-- 真机（MatePad）上的 native 执行。
-- token 效率的 A/B 数字 —— **不提供任何百分比**。
+- native OpenHarmony 端到端执行；native L4 双端跑通（正式运行未启动）。
+- token 效率的 A/B 数字 ， **不提供任何百分比**。
 
 ## 4. 材料清单（本包内）
 
@@ -87,3 +85,22 @@
 - **提交树 = `D:\CoBid-Desk\competition-delivery\package-rc2`**（rc1 的增量后继；rc1 保持冻结）。
 - `D:\OH-CoBid-Lite` 是**已冻结的历史仓库 + 适配层证据源**：只按它自己的状态文档收尾
   （提交 QEMU/L4 证据 + 干净 clone 复现），正式 README 不改。
+
+## rev9 追加：鸿蒙设备运行证据（模拟器）
+
+- `EMULATOR-RUN-EVIDENCE.md` ， DevEco 本地模拟器（HarmonyOS 7.0.0 平板镜像）上的**真编 / 装机 / 前台运行 / 离线演示渲染 / 服务端访问记录**；
+- `evidence/emulator-offline-demo.png` ， 设备上离线演示的真实对比条截图；
+- `evidence/emulator-app-home.png` ， App 图标出现在鸿蒙桌面；
+
+## rev10 追加：证据字段解释 / 单 Agent 对照 / 端到端 trace（应评委三点追问）
+
+| 文档 | 作用 |
+|---|---|
+| `docs/EVIDENCE-FIELD-EXPLAINERS.md` | 逐字解释 r191 的三个可疑字段：`vdc_real_provider_calls=null`（字段不存在，非 0、非调用证明）、`source_untouched=false`（**附 `project-diff.patch` 全文**：本次只新增 3 个交付物 + 缓存/字节码，无既有源码被改）、以及终态字段区分；并给出建议替换的措辞 |
+| `docs/SINGLE-AGENT-VS-MULTI-AGENT.md` | 回答"单 Agent + 同一校验器是否等效"：成功率四臂相同（0.8667），差异在**未被发现的错误率 0.1333 → 0.0000**，且**归因收敛到交叉检查**；同时列出**不能说**与**未测**（异议生命周期、多 seed 显著性） |
+| `docs/END-TO-END-TRACE.md` | 把引擎生命周期 / 兼容栈跨节点 / 鸿蒙端交互三条链串成一条可追踪记录，**逐步标注执行位置**；并把 `MAX_ROUNDS` 等预算与"最终一致/无冲突/安全执行"形式化主张**分开**（单列假设与证明范围） |
+## rev10 追加 ②：答辩主张（收敛版）唯一入口
+
+| 文档 | 作用 |
+|---|---|
+| `docs/DEFENSE-CLAIMS.md` | **答辩口径唯一入口**：主张「已实现可审计的协作与异议处理机制 + 完成兼容栈通信验证」+ 两条子主张的逐条支撑；随主张必须同时出现的**5 条边界**；以及**逐项补齐后再加入**的更强主张清单（native OH 端到端、真机侧 Agent 执行、安全/一致性形式化、多 Agent 提升效果、异议生命周期量化）与各自补齐条件；末尾附一句话答辩稿 |

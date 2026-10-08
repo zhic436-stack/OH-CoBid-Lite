@@ -1,4 +1,4 @@
-# 到 HAP 的完整链路（工具链 + 签名）
+# 到 HAP 的完整流程（工具链 + 签名）
 
 ## 1. 已核实可达的下载源（2026-10-07 实测）
 
@@ -44,7 +44,7 @@ hdc install entry/build/default/outputs/default/entry-default-signed.hap
 ## 实测结论（2026-10-07，SDK 已下载并解包）
 
 - 下载：`ohos-sdk-windows_linux-public.tar.gz` **2,666,450,421 字节（2.48 GB）**，从华为云镜像取得（HTTP 200，无需登录）。
-- tar 内顶层结构（实测）：`windows/` 与 `linux/` 各五件 ——
+- tar 内顶层结构（实测）：`windows/` 与 `linux/` 各五件 ，
   `{ets,js,native,previewer,toolchains}-{windows,linux}-x64-5.0.0.71-Release.zip`。
 - **`hvigor` / `ohpm` 不在 SDK 内**（正则探测 VERDICT: `hvigor=False, ohpm=False, hdc=False, toolchains=True`）⇒
   构建器仍属 **DevEco 命令行工具**（需登录）。

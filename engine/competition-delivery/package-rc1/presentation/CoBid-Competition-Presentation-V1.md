@@ -97,7 +97,7 @@ _BOUNDARY_: 面向 OpenHarmony 场景设计并完成适配层工程探索；nati
 > 协商内核与平台适配刻意解耦；OpenHarmony 是目标设备场景。
 
 - Layer 1 Agent Coordination Core — 已实现并测试（强度高）
-- Layer 2 Compatibility / DSoftBus / AARCH64 — 资产存在，链路未闭合（中）
+- Layer 2 Compatibility / DSoftBus / AARCH64 — 资产存在，流程未闭合（中）
 - Layer 3 Native OpenHarmony Target — NOT YET PROVEN
 - 『面向』描述设计目标与适配层工程，不等于已原生运行
 

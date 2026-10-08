@@ -18,7 +18,7 @@ RECOVERY_PRINCIPLE = safe_boundary_resume + ambiguous_side_effect_fail_closed
 `CLAIM` / `lease` / `resource lock` 解决的是 **ownership / concurrency / takeover / stale-owner recovery**，
 **不解决**"副作用已发生但尚未持久化就崩溃"。因此 `lease expiry != exactly-once`。
 对 arbitrary `run_command` 尤其如此。要做 exactly-once 需要 idempotency key / effect journal /
-事务化副作用协议 —— **不属于 2-1**。
+事务化副作用协议 ， **不属于 2-1**。
 
 ---
 
@@ -30,7 +30,7 @@ RECOVERY_PRINCIPLE = safe_boundary_resume + ambiguous_side_effect_fail_closed
 |---|---|
 | `run_dir` | VDC 已完成的 run 目录（含 `result.json`） |
 | `workspace` | 被测工作区（真实产物所在） |
-| `doc` / `agents` | 注册表文档与 agents 表（复用 `planner_dispatch` 既有入参） |
+| `doc` / `agents` | 注册表文档与 agents 表（再用 `planner_dispatch` 既有入参） |
 | `planner_id` | locked plan 的 planner（`result.json.team.planner`） |
 | `planner_chat_fn` | 只给 Decomposer 用；**只调用一次** |
 | `worker_model` / `reviewer_model` | 传给现有 Worker/ReviewGate CLI（异构由既有 registry 规则保证） |
@@ -61,7 +61,7 @@ RECOVERY_PRINCIPLE = safe_boundary_resume + ambiguous_side_effect_fail_closed
 | G-3 payload → task JSON | **必修**：deterministic / atomic / digest-checked materialization（见 §6） |
 | G-4 失败后 lease 残留 | **先机械区分 + characterization**：task claim lease 还是 resource lock lease？只有后者且挡住其他合法 task 才算 liveness bug。**不改 frozen core** |
 | G-5 路径靠人保持一致 | **必修但只做 additive glue**：单一 immutable `OrchestrationPaths`，启动时一致性校验 |
-| G-6 无 phase-level resume | **必修且最小**：复用 `RunStore` + `Workboard`；**禁止**造 `orchestrator_state.db` |
+| G-6 无 phase-level resume | **必修且最小**：再用 `RunStore` + `Workboard`；**禁止**造 `orchestrator_state.db` |
 
 ## 4. `READY != runnable`（防止错误实现依赖提升）
 
@@ -91,7 +91,7 @@ RECOVERY_PRINCIPLE = safe_boundary_resume + ambiguous_side_effect_fail_closed
 
 ## 7. Phase journal（G-6）
 
-复用 `RunStore`，只记 **intent / completion 证据**，**永不复制 task state**：
+再用 `RunStore`，只记 **intent / completion 证据**，**永不复制 task state**：
 
 ```
 vdc_checked / dispatch_intent / dispatch_committed / admission_intent / admission_committed

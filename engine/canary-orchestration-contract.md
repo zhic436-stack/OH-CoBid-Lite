@@ -18,7 +18,7 @@
 | `production_wired` | **真实 runner** 确实产生检查所需证据 | 本契约第 2–5 节的机检 |
 | `run_verified` | **某一次正式 run** 真正通过检查 | 尚未发生（formal canary = NOT YET RUN） |
 
-**禁止**再把「R1/R2/R3 PASS」当作笼统结论使用——必须指明是哪一层。
+**禁止**再把「R1/R2/R3 PASS」当作笼统结论使用，必须指明是哪一层。
 
 ---
 
@@ -75,7 +75,7 @@ body 并要求 `WIRE_KEYS` 与之逐字相等 ⇒ **改 gateway 不改本层即�
 
 - **R2**：两臂 6 个必需字段逐项相等（`canary_readiness.check_freeze`），
   且本层额外要求 `freeze_id` 相同、除 `pack`/`renderer` 外无任何顶层字段差异
-  （`verify_pair`）。**动作序列允许不同**——行为变化正是实验对象。
+  （`verify_pair`）。**动作序列允许不同**，行为变化正是实验对象。
 - **R3**：机械验证 **`frozen == start == end`**。任一不等 ⇒ **`CANARY_INVALID`**，
   写进裁决，**不重跑掩盖**。
 - **fail closed**：policy 文件不存在 / digest 算不出 / `freeze_id` 为空 ⇒ 拒绝生成、拒绝开跑。
@@ -127,5 +127,5 @@ worker-only 这个 runner mode **不使用** `steps/` 与 `side_effects/`
   `task_started` 里。离线 replay 时必须由调用方提供，并在审计输出里标 `inputs_source`；
   **禁止**现场搜索候选空间。
 - **同类观察（未改，待裁定）**：`normalize` 对 `prompt_tokens` / `completion_tokens`
-  仍是 `int(u.get(...) or 0)` —— 与 cache 修复前**同一类**的"缺失压成 0"。
+  仍是 `int(u.get(...) or 0)` ， 与 cache 修复前**同一类**的"缺失压成 0"。
   本轮只改被评审过的 cache 字段，不顺手扩大改动面。

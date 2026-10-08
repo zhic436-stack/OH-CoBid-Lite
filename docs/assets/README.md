@@ -1,4 +1,4 @@
-# docs/assets —— README 里的截图
+# docs/assets ， README 里的截图
 
 这四张图**全部由仓库内已有命令真实产出**，没有手绘、没有合成。
 

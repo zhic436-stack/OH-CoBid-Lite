@@ -35,7 +35,7 @@ BUILD SUCCESSFUL in 36 s 494 ms
 | 路径 | `ohos-app/entry/build/default/outputs/default/entry-default-unsigned.hap` |
 | 大小 | 89.0 KB |
 | sha256 | `25d7efe5dd2d91da1f558f1e23cb27affa4fab1ba3a0d66232922d3189ce9ac7` |
-| 签名状态 | **未签名（unsigned）**——hvigor 明确提示 `Will skip sign 'hos_hap'. No signingConfigs profile is configured` |
+| 签名状态 | **未签名（unsigned）**，hvigor 明确提示 `Will skip sign 'hos_hap'. No signingConfigs profile is configured` |
 
 ## 尚未完成（如实）
 

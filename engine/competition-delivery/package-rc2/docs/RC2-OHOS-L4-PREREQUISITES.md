@@ -19,7 +19,7 @@
    `qemu-system-aarch64 --version` 可用。
 2. **取回 guest 镜像**到 `D:\oee-img\`：kernel `zImage` + rootfs
    `openeuler-image-qemu-aarch64-20240807202916.rootfs.cpio.gz`（openEuler Embedded 官方镜像；
-   以 **SHA256 校验**并与 `adapters/ohos/qemu_image_manifest.example.json` 的字段对齐后落一份**填好**的 manifest）。
+   以 **SHA256 校验**并与 `adapters/ohos/qemu_image_manifest.example.json` 的字段统一后落一份**填好**的 manifest）。
 3. **起两节点**：`adapters/ohos/run_qemu_pair.ps1`（两节点各自唯一 SN、同一虚拟 LAN、可互 ping，
    DSoftBus 3.1 起来）。
 4. **重建信任**：`provision_qemu_node.ps1` + `hichain_pair`（信任状态在 initramfs 的
@@ -35,6 +35,6 @@
 
 ## 3. 不得越界（与提交口径一致）
 
-- L4 通过也**只**证明"QEMU 兼容栈上的 DSoftBus 双端闭环"，**不**证明 native OpenHarmony 执行；
+- L4 通过也**只**证明"QEMU 兼容栈上的 DSoftBus 双端跑通"，**不**证明 native OpenHarmony 执行；
 - MatePad 11 仍是**演示/交互终端**，不得表述为参与分布式协商的鸿蒙节点；
 - 不提供 token 百分比；不使用 forbidden-claims 清单里的 14 条表述。

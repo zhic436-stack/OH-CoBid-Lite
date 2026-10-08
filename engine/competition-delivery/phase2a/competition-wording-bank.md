@@ -40,11 +40,11 @@
 ## 4. Token 效率
 
 **Allowed**
-> 以 `effective cognition per token` 为设计目标：稳定事实复用、异构认知、
+> 以 `effective cognition per token` 为设计目标：稳定事实再用、异构认知、
 > 确定性控制平面、最小必要上下文、证据驱动升级。（**设计原则**）
 
 **Forbidden**
-> 相比单 Agent 节省 N% token —— **除非有可靠 A/B 数字；当前没有，不得编造。**
+> 相比单 Agent 节省 N% token ， **除非有可靠 A/B 数字；当前没有，不得编造。**
 
 ## 5. 平台位置（三层，必须保持）
 

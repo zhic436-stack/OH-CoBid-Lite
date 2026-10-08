@@ -2,7 +2,7 @@
 
 > 授权：Phase 1B（一次授权，自主执行完毕）。成本：`real_provider_calls=0`｜`new_experiments=0`｜
 > `full_repo_rescan=0`｜`full_log_rescan=0`｜`full_evidence_rehash=0`｜`OH_repo_writes=0`。
-> 复用 phase1/ + phase1a/。耗时 3.0s。
+> 再用 phase1/ + phase1a/。耗时 3.0s。
 
 ## 口径修正（§3）
 

@@ -12,7 +12,7 @@
 - 必需二进制：`{"qemu-system-aarch64": "ABSENT", "qemu-system-x86_64": "ABSENT", "qemu-img": "ABSENT", "hdc": "ABSENT"}`
 - 找到 image：`无`
 - L4 harness **存在**：`{"adapters/ohos/run_l4_cross_device.ps1": true, "adapters/ohos/run_bridge_channel.ps1": true, "adapters/ohos/run_qemu_l3.ps1": true, "adapters/ohos/run_qemu_pair.ps1": true, "adapters/ohos/bridge_host.py": true, "tools/l4_gateway_relay.py": true}`
-- **未运行** host-relay 类 harness：`['tools/l4_gateway_relay.py（host relay，domain ≠ COMPATIBILITY_STACK）']` —— 它的 domain 不是
+- **未运行** host-relay 类 harness：`['tools/l4_gateway_relay.py（host relay，domain ≠ COMPATIBILITY_STACK）']` ， 它的 domain 不是
   `COMPATIBILITY_STACK`，跑它只能得到**更弱且不同**的 claim，可能被误认为本次授权的结果。
 
 ## Validator 契约测试（§4，工具验证，**不计实验结果**）
@@ -27,7 +27,7 @@
 本阶段锁定的 claim 是 **compatibility-stack 环境**下的双端闭合。当前 QEMU 与 image 均缺失，
 环境**无法实例化** ⇒ 按 §5 必须 STOP，且**不得自行修完环境后继续**（需你重新授权）。
 把唯一那一次 formal run 用在一个不满足 environment identity 的替代品上，会污染
-`evidence_domain` 并制造一次看起来像证据的东西——这比"没跑"更糟。
+`evidence_domain` 并制造一次看起来像证据的东西，这比"没跑"更糟。
 
 ## OH 完整性
 

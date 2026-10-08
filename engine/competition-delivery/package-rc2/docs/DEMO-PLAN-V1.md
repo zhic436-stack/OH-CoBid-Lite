@@ -27,11 +27,11 @@
 1. **任务进入**（`LIVE`）：任务提交，进入 VDC。
 2. **候选 + 盲批判**（`LIVE`）：Proposer 出方案；两位**异构家族** critic **同轮互不可见**地出异议。
    → 指出台上：critic 之间没有互相看到推理。
-3. **证据门控**（`LIVE`）：对一条异议做 `evidence.kind = none` 演示 ——
+3. **证据门控**（`LIVE`）：对一条异议做 `evidence.kind = none` 演示 ，
    **该异议永不 VALIDATED**。再给一条带证据的异议，展示判定差异。
 4. **失败路径（必演）**（`LIVE`）：
    **阻塞异议 + 证据不足** → `LOCK_DISPUTED` → **`execution_allowed = false`，执行被拒绝**。
-   → 解说词："这就是我们不投票的原因——多数不能裁定真值，只有证据能。"
+   → 解说词："这就是我们不投票的原因，多数不能裁定真值，只有证据能。"
 5. **修复后通过**（`LIVE` 或 `RECORDED REAL`）：补足证据 → 有界修复 → `LOCK_RESOLVED`。
 6. **计划成锁**（`LIVE`）：分解 → 确定性校验 → Plan Lock（展示 `DISPATCH_INVALID` 分支如何阻断）。
 7. **执行控制**（`LIVE` + `RECORDED REAL`）：

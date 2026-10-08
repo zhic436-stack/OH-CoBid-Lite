@@ -14,7 +14,7 @@
 ## H2 — Planner 真实生成 + dispatch 准入（CD-002）
 - **Claim**：同一次 canary 中，真实 Planner 生成任务且 dispatch 准入成功，产出 3 个任务。
 - **Evidence**：Planner 输出 + 确定性校验结果（`DISPATCH_READY`）。
-- **证明了什么**：**规划不是模板填充**——真实模型产出经过程序校验后才被准入。
+- **证明了什么**：**规划不是模板填充**，真实模型产出经过程序校验后才被准入。
 - **没有证明什么**：不证明所有任务都被真实执行（见 H3 限制）。
 
 ## H3 — 首层 Worker 真实执行（CD-003）
@@ -38,7 +38,7 @@
 - **Claim**：存在 AARCH64 openEuler **SDK sysroot**；存在 AARCH64 DSoftBus 库与 shim（`fixbind.so`）。
 - **Evidence**：文件存在性 + ELF 架构解析（全部 AARCH64）+ 静态 `DT_NEEDED` 字符串级近似
   （未发现缺失 soname）。
-- **证明了什么**：**适配层工件真实存在且架构一致**——这不是纸面设计。
+- **证明了什么**：**适配层工件真实存在且架构一致**，这不是纸面设计。
 - **没有证明什么**：`SDK_SYSROOT_EXISTS ≠ BOOTABLE_ROOTFS_EXISTS`；
   静态依赖近似 ≠ 运行时加载验证；**工件存在 ≠ 运行时执行已证明**。
 

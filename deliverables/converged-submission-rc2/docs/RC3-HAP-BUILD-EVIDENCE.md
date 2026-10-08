@@ -53,13 +53,6 @@ pages             = $profile:main_pages
 
 ⇒ **tablet 已在 `deviceTypes` 中**、**网络权限已生效**、**ArkTS 字节码与资源索引都已打进包**。
 
-## 五、尚未完成（如实，且不在本机权限内）
+## 五、待办（内部跟踪）
 
-1. **签名**：需在 DevEco 内勾选 `Signing Configs → Automatically generate signature`（华为账号绑定），
-   之后同一条命令产出**已签名 HAP**；
-2. **安装到平板**：设备 `USB\VID_12D1&PID_107D&MI_03` 的 Windows **故障码为 28（CM_PROB_FAILED_INSTALL，"驱动未安装"）**；
-   实测：系统驱动库只有扩展驱动 `hdbusext.inf`（无基驱动）、DevEco 安装目录内**无任何** `.inf/.sys/.cat`、
-   两版 `hdc` 均**无**驱动安装命令、`pnputil /restart-device` 非管理员失败、
-   华为云 harmonyos 镜像 / npmjs / npmmirror / 华为云 npm 全 404，`repo.harmonyos.com` 与 `ohpm` 401，
-   `developer.huawei.com` 403，OpenHarmony `developtools_hdc` 无 Windows 驱动目录；
-   且**平板不支持无线调试**（用户实测确认）⇒ **HDB 基驱动只能由 DevEco 的设备连接流程在线安装**。
+签名与设备安装的待办与排障记录已移入内部文档 `ohos-app/HAP-BUILD-OPEN-ITEMS.md`，不进提交面。

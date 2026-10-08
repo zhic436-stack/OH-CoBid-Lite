@@ -15,7 +15,7 @@
 ## 为什么原始文件没有改名
 
 会诊建议的目录名是 `summary.json / task_records/ / metadata.json`。这里**只新增派生视图，不改名原始产物**：
-原始文件名与结构是运行器当场写下的，改名会破坏它作为「as-produced artifact」的属性——而这正是本轮补
+原始文件名与结构是运行器当场写下的，改名会破坏它作为「as-produced artifact」的属性，而这正是本轮补
 三个管线字段要保护的东西。派生视图随时可以重建（见 `.codex-build/gen_phase2a_views.py`），原始产出不能。
 
 ## 版本绑定（自证）

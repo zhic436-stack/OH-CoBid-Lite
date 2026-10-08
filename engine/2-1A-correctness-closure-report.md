@@ -17,7 +17,7 @@
 ### 根因（精确）
 
 `RunStore.open()` 只做 `_load_manifest + _guard_fingerprint + _resolve_pack_from_manifest +
-_guard_pack` —— **从不恢复 `_seq`**，而 `__init__` 把它置 0。于是 `open()` 之后第一次
+_guard_pack` ， **从不恢复 `_seq`**，而 `__init__` 把它置 0。于是 `open()` 之后第一次
 `commit_step` 从 **seq 1** 重新编号（文件名 `%04d-%s.json`），后果两种：
 
 1. step_id **不同** ⇒ 文件名不撞 ⇒ **seq 重复**（`0001-a.json` 与 `0001-c.json` 并存，
@@ -33,8 +33,8 @@ durable 记录**（P0 已确立 steps 为 source of truth，manifest 只是 fast
 |---|---|
 | 正常 | `next_seq = max_existing_seq + 1` |
 | manifest **落后** | 以 steps 为准；记录 `manifest_behind`；**open 不回写** manifest，由下一次 commit 的 `_write_manifest` 自愈 |
-| manifest **超前** | **fail closed**（`CorruptCheckpoint`）——不制造不存在的 checkpoint |
-| 合法记录间**重复 seq** | **fail closed** ——不按文件名排序猜 |
+| manifest **超前** | **fail closed**（`CorruptCheckpoint`），不制造不存在的 checkpoint |
+| 合法记录间**重复 seq** | **fail closed** ，不按文件名排序猜 |
 | 存在**损坏** step | **遵从既有 corruption 哲学：跳过**（记入 `self.corrupt`）、不参与 seq 恢复、**不升级**为拒绝；同时 `next_seq = 1 + max(磁盘上所有已占用 seq)` ⇒ 坏文件也不会被覆盖 |
 
 > ⚠️ **自我更正**：我第一版把"存在损坏 step"写成直接 `CorruptCheckpoint`，被既有测试
@@ -141,7 +141,7 @@ runs_found = 8   by_class = {clean: 8}   polluted_history_detected = false
   产物 `sandbox/a.txt`/`b.txt`/`verify.log` 完好；`real_provider_calls = 0`；
   `max_active_workers = 1`；journal 终态 SUCCESS。
 - CTRL 关键项重跑全过，**其中 CTRL-7（A DONE 后 crash → resume）现在是在
-  `_aligned()` workaround 已删除的前提下 PASS** —— 这是 D1 真修好的关键证据。
+  `_aligned()` workaround 已删除的前提下 PASS** ， 这是 D1 真修好的关键证据。
 - claim/probe contract CP-1..CP-6 全 PASS：probe **不**改 board、**不**取 lease、**不**取资源锁；
   probe 说 runnable 但真 claim 被拒时**以 claim 为准**；`DEPS_NOT_DONE` 仍是 skip；
   orchestrator 源码里**没有**权威 claim 路径。

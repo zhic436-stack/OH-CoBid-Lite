@@ -1,41 +1,5 @@
-# 贡献说明
+# 参与与反馈
 
-这个仓库首先是**一份可复现的实验**，其次才是一个软件项目。所以贡献规则围绕一个原则：
-
-> **任何改动都不能让已有结论变得不可追溯。**
-
-## 提 issue
-
-发现 bug、口径不一致、文档与代码不符，都请开 issue。**请附上可复现命令与输出**——
-只有结论没有证据的问题描述很难处理。
-
-## 提 PR 前必须做的事
-
-```bash
-python -m pytest        # 全量离线测试（不触网、不依赖任何外部服务）
-```
-
-不通过就不要提。这个测试集是纯离线的，本地跑一遍约 2.5 分钟。
-
-## 硬约束（这几条不是建议）
-
-1. **不要修改 `results/` 下已冻结的实验结果。** 重新实验请写到新的目录，并保留原始配置。
-2. **不要修改 `src/ohcobid/experiments/configs/` 下已冻结的配置。**
-   要换参数就新增配置文件，不要就地改——冻结配置是结论可追溯的前提。
-3. **新增实验必须同时保留：配置 + 运行记录 + 结果文件。** 只有结论、没有配置的 PR 无法复核。
-4. **不要修改 `adapters/ohos/evidence/` 下的证据文件。** 这些是原始运行日志，按字节提交，
-   由 `tools/check_evidence_citations.py` 校验（`.gitattributes` 已把它们标记为 `-text`）。
-5. **口径边界不得越界**：运行环境是 openEuler Embedded + DSoftBus 兼容栈 + QEMU，**不是 OpenHarmony 真机**；
-   `transport=loopback` 的结果不得表述为跨设备。细则见 [`docs/README.md`](docs/README.md) 开头的「口径边界」。
-
-## 提交前自检
-
-```bash
-python -m pytest                          # 离线测试
-python tools/check_submission.py          # 提交面完整性（含证据引用校验）
-```
-
-## 关于「过程记录」
-
-项目的内部过程记录与协作规则**不在本仓库内**（本地私有层），公开面只保留可复现的证据链。
-如果你需要知道「某个设计当时为什么这么定」，请开 issue 询问，不要去找一个不存在的文件。
+- 提交规范、代码风格与测试要求见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
+- 安全问题请按 [`SECURITY.md`](SECURITY.md) 的方式报告，不要开在公开 issue 里。
+- 提 issue 请带上：命令、期望、实际输出，以及 `git rev-parse --short HEAD`。

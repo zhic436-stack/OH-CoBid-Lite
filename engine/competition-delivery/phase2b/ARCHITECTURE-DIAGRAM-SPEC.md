@@ -36,7 +36,7 @@ flowchart TB
     VDC --> PL --> WB --> RL --> WR --> RG
     WB <--> WR
   end
-  subgraph ADAPT["Platform Adaptation (资产已存在, 链路未闭合)"]
+  subgraph ADAPT["Platform Adaptation (资产已存在, 流程未闭合)"]
     DS[DSoftBus 库]:::asset
     SH[shim / fixbind.so]:::asset
     BR[bridge / probe]:::asset
@@ -124,7 +124,7 @@ flowchart LR
 ```mermaid
 flowchart TB
   L1["Layer 1 · Agent Coordination Core（平台无关）<br/>VDC / Planner / Workboard / Worker / ReviewGate<br/><b>已实现并测试</b>"]:::impl
-  L2["Layer 2 · OpenHarmony-oriented Compatibility Layer<br/>DSoftBus 库 / shim / bridge / AARCH64 工件<br/><b>资产存在，链路未闭合</b>"]:::asset
+  L2["Layer 2 · OpenHarmony-oriented Compatibility Layer<br/>DSoftBus 库 / shim / bridge / AARCH64 工件<br/><b>资产存在，流程未闭合</b>"]:::asset
   L3["Layer 3 · Native OpenHarmony Target<br/><b>NOT YET PROVEN</b>"]:::todo
   L1 -.-> L2 -.-> L3
   classDef impl fill:#DBF3FF,stroke:#0077CC,stroke-width:2px

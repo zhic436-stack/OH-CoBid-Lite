@@ -13,7 +13,7 @@
 - 「L4：正式 L4 evidence run 未启动（formal_run_count = 0）；历史 raw chain 未闭合」（**已被 §2b 取代**：正式 L4 G3 于 2026-10-06 执行并 verified，mock 决策）
 
 来自 `docs/PROJECT-STATUS-V1.md` / `submission/SUBMISSION-COPY-FINAL-CANDIDATE.md` 的
-「其余任务与审查环节尚未在真实模型路径上跑通」——**已被 §2 取代**。
+「其余任务与审查环节尚未在真实模型路径上跑通」，**已被 §2 取代**。
 
 ## 2. 新证据（真实 provider，一次完整生命周期）
 
@@ -45,5 +45,5 @@
 - 证据目录：`adapters/ohos/evidence/qemu-runs/20261006-100822-l4`（含 `l4-verdict.json`、`l4-relay.json`）。
 - 前置复现：同日 **L3 复现通过**（`run-20261006-100239/l3-report.json`，`verified=True`：
   `found=1 joined=1 join_result=0 session=1 sent=1 received=1`，双向 17 字节 `OHCOBID_L3_PROBE`）。
-- 边界：以上证明的是 **QEMU/openEuler 兼容栈上的 DSoftBus 双端 G3 闭环**，
+- 边界：以上证明的是 **QEMU/openEuler 兼容栈上的 DSoftBus 双端 G3 跑通**，
   **不证明 native OpenHarmony 执行**，也不涉及真机（MatePad 仍为演示/交互终端）。

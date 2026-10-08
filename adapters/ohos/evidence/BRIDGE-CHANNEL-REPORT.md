@@ -20,7 +20,7 @@
 
 > **引用更正（2026-09-16）**：本节原先写的是 `20260916-123124-bridge`。那个目录的
 > `verdict.txt` 是 `CHANNEL_OK=False / VERDICT=BRIDGE_CHANNEL_FAILED`，`host-bridge.log` 里
-> 只有 `HOST_DISCOVER`、**没有**下面引用的 `HOST_DONE ... devices=True` —— 拿失败运行去支撑
+> 只有 `HOST_DISCOVER`、**没有**下面引用的 `HOST_DONE ... devices=True` ， 拿失败运行去支撑
 > 「已验证」的结论，是证据链里最不能留的错。逐行比对 `host-bridge.log` 后确认本节证据实际来自
 > `20260916-123832-bridge`（12:38 起跑、12:39 落判，`CHANNEL_OK=True`）。错因是落笔时把目录名
 > 写成了相邻一次的失败运行。现在成功那条与失败的反例**都已登记**进 `evidence/citations.json`，
@@ -49,9 +49,9 @@
    EOF 容忍重试，故障形态变成**每 100ms 静默重试、永不报错、永不读到**。
    证据：宿主发 229 字节、客人 UART `rx:229`（硬件计数器完全对上），而桥日志**一条数据行都没有**。
    证据目录：`evidence/qemu-runs/20260916-122135-serial-diag/`（`verdict.txt` 同时给出宿主侧
-   `HOST_RAW_RX_LEN=32` 与客人侧 `tx:32 rx:229`——两个来源各记各的，不互相顶替）。
+   `HOST_RAW_RX_LEN=32` 与客人侧 `tx:32 rx:229`，两个来源各记各的，不互相顶替）。
    修法：统一改用 `read`/`write`（socket 上二者与 `recv`/`send(...,0)` 等价），
-   并让首次读错误必须打印 `BRIDGE_READ_ERROR errno=N`——重试必须伴随可观测的失败信号。
+   并让首次读错误必须打印 `BRIDGE_READ_ERROR errno=N`，重试必须伴随可观测的失败信号。
 
 2. **JSON 字段标记不匹配**。桥用字面量 `"kind":"` 搜索，而 Python `json.dumps` 默认输出
    `{"kind": "hello"}`（冒号后有空格），于是每一帧都解析失败：日志表现为 `BRIDGE_KIND_MISSING` ×13
@@ -64,21 +64,21 @@
    客户机 tty 此后恒 EOF（桥随即自杀）。改为宿主持有监听、QEMU 反连。
    附带发现：**本机 QEMU 构建拒绝 `reconnect`**（`Invalid parameter 'reconnect'`）。
 2. **网络模式**：`run_qemu_pair.ps1` 默认 `Multicast`，本机 `bind 230.0.0.1` 失败；
-   L3 一直显式用 `-NetworkMode Socket`，本轮对齐。
+   L3 一直显式用 `-NetworkMode Socket`，本轮统一。
 3. **判定脚本自己读早了结果文件**（文件刚创建还没写完）→ 通道已通的两次运行仍报 FAILED。
    现在改为 `WaitForExit` + 带重试的解析。
 
 ## 五、被推翻的假设（避免下次重犯）
 
-- 「宿主 connect 成功 = 通道可用」——否，见第三节。
-- 「桥开在 `/dev/ttyS1`」——否，ttyS1..3 是 `uart:unknown` 的空节点，真端口是 `/dev/ttyS0`。
-- 「规范模式（canonical）让 `read()` 不返回」——**否**。桥自证：`tcsetattr=0`、
+- 「宿主 connect 成功 = 通道可用」，否，见第三节。
+- 「桥开在 `/dev/ttyS1`」，否，ttyS1..3 是 `uart:unknown` 的空节点，真端口是 `/dev/ttyS0`。
+- 「规范模式（canonical）让 `read()` 不返回」，**否**。桥自证：`tcsetattr=0`、
   `icanon=0 echo=0 isig=0 vmin=1 vtime=0`，且带换行的变体也无效。
 
 ## 六、残留反对与边界（引用结论时必须一起写）
 
 1. 本报告验证的是**传输通道**：`devices=[]` 是因为本轮没有跑 CoAP 发现，`HOST_DISCOVER devices=0`
-   表示桥如实回报「当前 0 个设备」。**不等于发现了对端**——发现能力另见 L3 报告。
+   表示桥如实回报「当前 0 个设备」。**不等于发现了对端**，发现能力另见 L3 报告。
 2. 本报告对应的早期桥版本中，`send` 仍是桩（`BRIDGE_SEND_UNSUPPORTED`）。后续 C 桥已接入
    DSoftBus session，并在 `20260921-223749-l4` 完成 L4 mock 协商验收；请以该运行目录的
    `node*-l4-bridge.log`、`l4-relay.json` 与 `l4-verdict.json` 为准。
@@ -97,7 +97,7 @@
 
 ## 八、本轮新增的回归测试
 
-`tests/test_bridge_channel_evidence.py`（7 项，全过）——核心是**反假成功**：
+`tests/test_bridge_channel_evidence.py`（7 项，全过），核心是**反假成功**：
 静默对端必须判失败、原始字节数不得为空成功、go 之前一个字节都不许发、
 线上字节必须匹配桥的解析标记、以及 hello 不得被当作需要应答的握手
 （产品契约见 `src/ohcobid/transport/dsoftbus.py`：hello 只发不等，`discover`→`devices` 才是活性判据）。

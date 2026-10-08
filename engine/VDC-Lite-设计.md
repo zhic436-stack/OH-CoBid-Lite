@@ -33,7 +33,7 @@ README 还钉了一条铁律，值得原样搬进我们的执行层：
 - **Fusion（multi-model synthesis）**：请求虚拟模型 `fusion`，router 把 prompt
   **并行**扇出到一组 diverse free models，再由 **judge model** 综合成一个答案。
 - **Smart routing / 6 种策略**：按实时 speed / capability / reliability 排名选链。
-- **429 / 5xx 自动 failover + cooldown + key rotation** —— 这正是我们实测撞到的两个
+- **429 / 5xx 自动 failover + cooldown + key rotation** ， 这正是我们实测撞到的两个
   问题（灵域 502 后 429、智谱 429）。
 - **Unified models & profiles**：同一模型在多 provider 上合并成一条，命名降级链。
 - **Per-key rate tracking**：RPM/RPD/TPM/TPD 计数器。
@@ -72,7 +72,7 @@ README 还钉了一条铁律，值得原样搬进我们的执行层：
 ### 而且它比 OH-CoBid 主实验更强的一点，来自我们自己的实验
 
 OH-CoBid 的 A2 阶段已经测过一个上界：
-**异议的信息量 ≤ 校验器 reason 的信息量** —— 因为那里的异议由**规则校验器**产生。
+**异议的信息量 ≤ 校验器 reason 的信息量** ， 因为那里的异议由**规则校验器**产生。
 
 这套设计里，**Critic 是模型，不是规则**。所以这个天花板被抬高了：
 Critic 能提出规则校验器提不出的问题。**这正是相对主实验的关键升级。**
@@ -153,7 +153,7 @@ Critic A        Critic B        ← 必须不同模型族，独立审查，互�
 
 - `max_escalation = 1`：CONFLICTED 只允许升一级（2 Critic → 1 Verifier），不再往上堆。
 - `max_repair_rounds = 2`：同一异议最多触发 2 轮修订，再多就是没修对，直接落 `UNRESOLVED`。
-- `LOCK_DISPUTED`：**带未决异议锁定**。复用 OH-CoBid 已有的概念，
+- `LOCK_DISPUTED`：**带未决异议锁定**。再用 OH-CoBid 已有的概念，
   结果文件里必须同时给出「未决异议清单」，不许静默 Lock。
 
 ### 4.3 运行状态
@@ -187,7 +187,7 @@ Critic A        Critic B        ← 必须不同模型族，独立审查，互�
 **我加的两个字段都是硬的**：
 
 - `family`：**模型族**。因为我们要的异构性是「错误不相关」，同族做不到。
-- `rpm_limit`：来自我们实测——灵域 502 后连续 429。没有这个字段，
+- `rpm_limit`：来自我们实测，灵域 502 后连续 429。没有这个字段，
   降级策略无从触发。
 
 **注意：凭据只写 `ZHIPU_API_KEY` 这种引用名，真值只存在于 `.env`。**
@@ -258,7 +258,7 @@ rank = (专长覆盖度 desc, cost_tier asc, 当前负载 asc)
 }
 ```
 
-`calls` 与 `tokens` **不是可选项**——「省 token」这个主张的唯一证据来源就是它。
+`calls` 与 `tokens` **不是可选项**，「省 token」这个主张的唯一证据来源就是它。
 
 ---
 
@@ -299,7 +299,7 @@ rank = (专长覆盖度 desc, cost_tier asc, 当前负载 asc)
 - ❌ 不做 Web UI、不做聊天界面（Cumora 那层只借协议，不借壳）
 - ❌ **不碰 `D:/OH-CoBid-Lite`**
 
-**第一刀只做这一条闭环**：
+**第一刀只做这一条跑通**：
 
 > Planner → 两个异构 Critic 独立提「可验证异议」 → Verifier 判定
 > → Planner 修订 → 全部 VALIDATED 异议 RESOLVED 后 Lock。
@@ -312,7 +312,7 @@ rank = (专长覆盖度 desc, cost_tier asc, 当前负载 asc)
 
 1. **模型族够不够**：现在只有 2 族（GPT 系 + GLM 系）。要不要我把智谱从
    `glm-4-flash` 换到 `glm-4.6` / `glm-5.x` 当 Critic？（额度恢复后各试一次，不反复试）
-2. **Evidence Gate 的声明式设计**（§三 ③）你认不认？我坚持它不能由模型判断——
+2. **Evidence Gate 的声明式设计**（§三 ③）你认不认？我坚持它不能由模型判断，
    那是唯一能让「验证」两个字站得住的地方。
 3. **`LOCK_DISPUTED` 这个终态**你认不认？它等于承认「有些异议我们解决不了」，
    我认为这正是这套系统比「投票」诚实的地方。

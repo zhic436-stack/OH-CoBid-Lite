@@ -29,7 +29,7 @@ P1-C 真实实测（`demo-runs/p1c_result.json` + `demo-runs/p1c-log/events/`）
 
 - **legacy 的 prompt 随步数线性增长**，增长项 = 全部历史原文；
 - layered 的目标是让 **prompt_k 近似常数**；
-- 因此 1-1 的核心指标**不是总量**，而是 **`prompt_k` 的曲线（斜率与截距）**——
+- 因此 1-1 的核心指标**不是总量**，而是 **`prompt_k` 的曲线（斜率与截距）**，
   它有界的程度决定收益，而且**在长任务上收益线性放大**：
   8 步时预计只省 10%–30%，20 步以上才是指数级差别。
 - **A/B 的结论必须包含"曲线是否真的变平"**，否则"总量降了 X%"有可能只是这次任务短。
@@ -135,7 +135,7 @@ v1 候选规则（**全部可机检、无模型参与**）：
 | 同 role 可部分共用 | ② 的 role 段 | Worker 的工作方法 |
 | **必须独立** | ② 的 family 段 | DeepSeek / GPT / GLM 的协议适配各自独立 |
 | 同任务事实可共享（只读） | ③ ⑥ | objective / 资源清单 / artifact ref |
-| **每 Agent 独立** | ④ ⑤ | Working State 与 Observation Tail **绝不跨 Agent 复用** |
+| **每 Agent 独立** | ④ ⑤ | Working State 与 Observation Tail **绝不跨 Agent 再用** |
 
 **红线**：不得为了 prefix cache 把不同 family 的 Worker 喂成同一套"思考方式"。
 > 我们共享的是**事实与协议**，不是**认知方式**。
@@ -152,7 +152,7 @@ v1 候选规则（**全部可机检、无模型参与**）：
     memo_scheme        = 2
     semantics_scheme   = 1
 
-- `canonical_messages` **必须由 Context Manager 的最终输出生成**——
+- `canonical_messages` **必须由 Context Manager 的最终输出生成**，
   memo 判断的是 **"实际送给模型的语义输入是否相同"**，**不是**原始 event history 是否相同；
 - `prompt_semantics_fingerprint` 的输入（0-2 已定义接口）= pack 身份 + role prompt 版本 + 协议版本 + model + family；
   **仍然不含整仓 hash**。
@@ -243,7 +243,7 @@ action 数、recon 数、步数。
 |---|---|
 | ④⑤ 压缩掉模型真正需要的信息 ⇒ 任务失败 | 质量硬门一票否决；⑤ 规则 1–3"总是保留"就是为此设的 |
 | 让模型"变笨"（不敢探索、少 read） | **不设任何 read 数量上限**；只改"怎么表示历史"，不改"能不能探索" |
-| 缓存亲和把不同 family 同质化 | ② 的 family 段必须独立；④⑤ 绝不跨 Agent 复用 |
+| 缓存亲和把不同 family 同质化 | ② 的 family 段必须独立；④⑤ 绝不跨 Agent 再用 |
 | `pack_version` 切换污染旧 run | 0-2 已解决：pack 进指纹、key 方案由 pack 决定、旧 run 固定 legacy |
 | 回退 | 把 Worker 的 pack 换回 `legacy@1` 即回到今天的行为（0-2 已保证两者可共存） |
 

@@ -14,7 +14,7 @@
         ↓
    根据真实 run 登记基线
         ↓
-   0-1B Token Budget Policy（三道硬闸）—— 预算数字必须来自 0-1A 的实测，不能拍脑袋
+   0-1B Token Budget Policy（三道硬闸）， 预算数字必须来自 0-1A 的实测，不能拍脑袋
 
 **未改动的模块**：`run_store.py`、`vdc_resumable.py`（P0 冻结，改动会改 workflow_fingerprint
 导致旧 run 拒绝静默恢复）、`vdc_lite.py`、`worker_runtime.py`、`review_gate.py`、
@@ -91,7 +91,7 @@ CLI：
   所以 `total input` 是三个场景之和，**不是**单个任务的成本。
 - 真正值得优先优化的位置由 `per source` 给出：**Worker 12,288 input / 8 次调用**，其中
   `estimated_redundancy_ratio = 0.788`（仅对 `T1/deepseek-chat` 这个可判定的累积追加组）。
-- Verifier 的 4 次调用（918/911/923/927）**不递增**，是一次性独立调用，因此**不进**冗余估算 ——
+- Verifier 的 4 次调用（918/911/923/927）**不递增**，是一次性独立调用，因此**不进**冗余估算 ，
   强行套用会把「逐条验证 4 条异议」误判成浪费。
 
 ## 七、方法学陷阱（都已用证据确认，实现里已处理）
@@ -125,5 +125,5 @@ CLI：
    `demo-ws/T1/sandbox/test_port_util.py` 同名冲突（"import file mismatch"）。根因是 P1-C 演示把夹具复制进了
    演示工作区，`demo-ws/` 是**数据**不是测试。建议修法（未执行）：加 `pytest.ini` 限定
    `norecursedirs = demo-ws demo-runs real-runs`。
-2. `sandbox/test_port_util.py::test_zero_is_a_legal_port@@ 失败是**设计如此**——它是 P1-C 演示任务的
+2. `sandbox/test_port_util.py::test_zero_is_a_legal_port@@ 失败是**设计如此**，它是 P1-C 演示任务的
    待修夹具（Worker 修的是 `demo-ws/T1/sandbox/` 里的副本，没有动原件）。它不该被默认收集。

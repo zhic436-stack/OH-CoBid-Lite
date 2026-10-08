@@ -3,11 +3,11 @@
 > **用途**：设备条件具备后照此逐项执行。每一步都写明**应该看到什么**，
 > 所以它同时是验收标准与排错索引。
 >
-> **当前状态：QEMU 双节点的 L3 信任、CoAP 发现与定向链路已通过。**
+> **当前状态：QEMU 双节点的 L3 信任、CoAP 发现与定向流程已通过。**
 > 两个 QEMU 节点可以启动、互 ping、各自拉起 DSoftBus 3.1；
 > hichain P2P 群组加入两端 `result=0` 且互认对端 UDID；`JoinLNN` 返回 0，
 > session 双端建立，定向消息完整到达（`OHCOBID_L3_PROBE`）。
-> 但 `DEVICE_FOUND` 仍为 `found=0`，所以**不要把"定向链路通过"写成"发现也通过"**。
+> 但 `DEVICE_FOUND` 仍为 `found=0`，所以**不要把"定向流程通过"写成"发现也通过"**。
 > 证据与复现序列见 [`evidence/L3-REPORT.md`](evidence/L3-REPORT.md)。
 
 ---
@@ -18,7 +18,7 @@
 
 | 级别 | 内容 | 状态 |
 |---|---|---|
-| **L1 桩验证** | 假网关 + Python 侧全链路 | ✅ **已通过**（8 项测试） |
+| **L1 桩验证** | 假网关 + Python 侧全流程 | ✅ **已通过**（8 项测试） |
 | **L2 单机验证** | ArkTS 网关能编译、能起、能连本机 Python | ⚠️ QEMU 环境与 DSoftBus 服务已启动；ArkTS 网关仍未验证 |
 | **L3 双机验证** | 两台设备发现 → 绑定 → 传一条消息 | ✅ **已通过（QEMU 兼容栈）**：同一运行中的信任、CoAP `DEVICE_FOUND` 与定向消息均已验证；ArkTS / OpenHarmony 真机仍未验证 |
 | **L4 端到端** | 2–3 台设备跑通一次完整协商（G3 全流程） | ✅ **已通过（双 QEMU DSoftBus 兼容栈、宿主 Python mock 决策）**：18 个 task/group 单元，跨设备收发 76/76；真机、ArkTS 与真实模型尚未验证 |
@@ -39,7 +39,7 @@
 | 组网 | 已完成设备绑定认证 | 只能发现、不能通信 |
 | 签名 | 部分版本要求**系统应用签名** | `reason=1008 DM_NOT_SYSTEM_APP` |
 
-> ⚠️ **发现链路 ≠ 可信设备链路**。`startDiscovering` 成功只说明"看得见"；
+> ⚠️ **发现流程 ≠ 可信设备流程**。`startDiscovering` 成功只说明"看得见"；
 > 真正能发消息必须 `bindTarget` 成功。这是本项目在 `DeviceInfo.trusted` 上
 > 显式建模的原因，也是上机时最容易误判的一点。
 
@@ -53,7 +53,7 @@
 ### 步骤
 
 1. **建 DevEco 工程**，把 `DSoftBusGateway.ets` 放进 `entry/src/main/ets/`
-2. **补齐 `【待核对】` 标记处**——它们是文档没说清、必须对着 API 声明文件确认的字段。
+2. **补齐 `【待核对】` 标记处**，它们是文档没说清、必须对着 API 声明文件确认的字段。
    建议直接在 IDE 里让类型检查报错，逐个改到不报错为止
 3. **在 `module.json5` 声明权限**：
    ```json
@@ -168,7 +168,7 @@ PYTHONPATH=src python -m ohcobid.experiments --real --seeds 0 --limit 6 --name o
 > **执行入口（2026-09-15 实测通过的那一条路）**：
 > `run_qemu_pair.ps1` → `provision_qemu_node.ps1`（IP/SN/服务）→
 > `deploy_qemu_probe.ps1`（SHA256 校验部署）→ `hichain_pair host` + `join`（设备信任）→
-> `softbus_probe server` + `softbus_probe <ip> <port>`（定向链路）→
+> `softbus_probe server` + `softbus_probe <ip> <port>`（定向流程）→
 > `verify_qemu_l3.py`（验收）。
 > 完整序列与证据索引见 [`evidence/L3-REPORT.md`](evidence/L3-REPORT.md)。
 
@@ -196,7 +196,7 @@ PYTHONPATH=src python -m ohcobid.experiments --real --seeds 0 --limit 6 --name o
 #    node2: /root/hichain_pair join <groupId> 192.168.10.2 <node1 认证端口>
 #    认证端口从 node1 的日志取：[CONN]StartBaseListener ... module = 1（实测 42817）
 
-# 5) 定向链路（节点内执行）：
+# 5) 定向流程（节点内执行）：
 #    node1: /root/softbus_probe server > /tmp/probe1.log 2>&1 &
 #    node2: /root/softbus_probe 192.168.10.2 42817
 
@@ -214,7 +214,7 @@ python .\adapters\ohos\verify_qemu_l3.py `
 > `run-20260916-092052/l3-report.json` 的同一运行中通过；Python `discover()`
 > 尚未直接接入该探针路径。
 
-> ⚠️ **本节修正了先前的一个错误判断。** 我曾认为"模拟器触发不了软总线、必须真机"——
+> ⚠️ **本节修正了先前的一个错误判断。** 我曾认为"模拟器触发不了软总线、必须真机"，
 > 更准确的说法是：**DevEco 应用模拟器**确实不行，但
 > **openEuler Embedded + QEMU 这条路官方已实测跑通设备发现**。两者是不同的东西。
 
@@ -276,7 +276,7 @@ qemu-system-aarch64 -M virt-4.0 -m 1G -cpu cortex-a57 -nographic \
 
 | 限制 | 对本项目的影响 |
 |---|---|
-| 只支持局域网 **CoAP** 发现（Wi-Fi / BLE 留待后续版本） | **不构成影响**——命题本就要求同一局域网 |
+| 只支持局域网 **CoAP** 发现（Wi-Fi / BLE 留待后续版本） | **不构成影响**，命题本就要求同一局域网 |
 | 官方模板只支持**双节点 client-server** | **主要约束**：三 Agent 的完整 G3 可能需多实例，或先做双节点演示 |
 | 无射频硬件 | 蓝牙 / Wi-Fi P2P 路径不可用，本项目也用不到 |
 

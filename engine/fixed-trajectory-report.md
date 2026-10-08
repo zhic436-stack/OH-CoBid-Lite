@@ -34,7 +34,7 @@ artifact    = fixed
 
 ---
 
-## 2. Hard gates（裁定 D）—— 10 项全 PASS，且**在 provider 调用之前**
+## 2. Hard gates（裁定 D）， 10 项全 PASS，且**在 provider 调用之前**
 
 | gate | 结果 |
 |---|---|
@@ -61,7 +61,7 @@ artifact    = fixed
 
 ---
 
-## 3. Layer 1 —— provider 观测的整条 prompt 用量（authoritative）
+## 3. Layer 1 ， provider 观测的整条 prompt 用量（authoritative）
 
 每臂 7 次 measurement-only 请求（`max_tokens=1`，两臂同配置；content 标 `ignored_for_trajectory`）。
 
@@ -97,7 +97,7 @@ artifact    = fixed
 
 ---
 
-## 4. Layer 2 —— 内部结构归因（explanatory，**不是** provider token 归属）
+## 4. Layer 2 ， 内部结构归因（explanatory，**不是** provider token 归属）
 
 `basis = recorded_message_utf8_bytes`（字节与摘要），token 估计另标 `project_token_estimator`。
 **禁止** `provider_tokens_in_<component>`。
@@ -135,7 +135,7 @@ artifact    = fixed
 
 **本轮不能说**：
 
-- `@3 architecture globally costs more` —— 只有一条 trajectory；L3 的价值可能在长任务 / 多 reset；
+- `@3 architecture globally costs more` ， 只有一条 trajectory；L3 的价值可能在长任务 / 多 reset；
 - `L3 saves X%` / `L3 优于 legacy` / `应切换默认 pack`；
 - 任何 `provider_tokens_in_state_segment = X` 形式的**分量级 provider 归因**；
 - 从 7 步**外推** crossover 的位置。

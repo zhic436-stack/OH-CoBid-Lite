@@ -16,30 +16,30 @@ CoBid 让认知不同的 AI Agent 在保持独立判断的前提下协作完成�
 CoBid 是一个面向 OpenHarmony 场景的异构多 Agent 自主协商与任务执行系统。
 它研究如何以较低 token 与协调成本组织认知能力不同的 AI Agent：
 通过结构化异议、证据门控、能力约束、任务编排、执行与审查机制完成复杂任务。
-核心主张是「共享事实，不共享脑子」与「程序控制秩序与权限，模型提供认知」——
+核心主张是「共享事实，不共享脑子」与「程序控制秩序与权限，模型提供认知」，
 系统不要求所有 Agent 达成共识，只要求所有有效反对都被解决。
 
 ## 200 字简介
 CoBid 是一个面向 OpenHarmony 场景的异构多 Agent 自主协商与任务执行系统。
-多 Agent 的瓶颈不是模型不够多，而是协作成本、认知同质化、无效争论与权威模糊。
-CoBid 用三层机制回应：①**异构认知协商**——critic 同轮互不可见并强制家族异构，
-避免共享完整推理导致趋同；②**VDC + 证据门控**——异议必须是结构化对象，
+多 Agent 卡住的地方，多半不在模型数量：是协作太贵、大家想得一样、吵起来没结果、谁说了算也不清楚。
+CoBid 用三层机制回应：①**异构认知协商**，critic 同轮互不可见并强制家族异构，
+避免共享完整推理导致趋同；②**VDC + 证据门控**，异议必须是结构化对象，
 没有证据的主张永不生效，未解决的阻塞异议直接使执行被拒绝（`LOCK_DISPUTED`）；
-③**程序持有权威**——从计划成锁、任务 DAG、工作板状态机、资源锁到任务认领与审查裁决，
+③**程序持有权威**，从计划成锁、任务 DAG、工作板状态机、资源锁到任务认领与审查裁决，
 权限边界全部由确定性程序掌握，Review Gate 是唯一的完成权威。
 其设计目标是提高「每 token 的有效认知」，即在不增加 Agent 数量的前提下提升协作质量。
 
 ## 500 字项目介绍
 （在 200 字基础上补足以下两段）
 
-**工程实现**：系统实现了完整控制链——VDC 协商（候选、盲批判、证据门控、有界修复、
+**工程实现**：系统实现了完整控制链，VDC 协商（候选、盲批判、证据门控、有界修复、
 确定性锁状态）、Planner（任务分解 + 确定性校验 + Plan Lock）、Workboard（状态机、租约、
 依赖、阻塞传播）、Resource Lock、Worker Runtime（权威任务认领与执行）与 Review Gate
 （唯一 DONE 权威）。崩溃恢复遵循安全边界续跑与副作用不明确即 fail-closed 的原则，
 以不可变 checkpoint 保证已验证状态不被回退。能力约束采用角色范围执行能力契约
 （role-scoped execution capabilities），并把「能力分类」与「运行时可用性」严格区分。
 
-**验证现状（如实说明）**：在一次冻结的真实模型 canary 中，我们观察到三段真实路径——
+**验证现状（如实说明）**：在一次冻结的真实模型 canary 中，我们观察到三段真实路径，
 VDC 控制门完成、Planner 真实生成任务且 dispatch 准入成功、以及**首层任务 T1 的真实 Worker 执行**；
 历史上 T2/T3 未执行、Review Gate 未被观察到；**现已推进**：**r191 全链**：T1–T4 全 DONE → canonical PROJECT SUCCESS → 冻结闭包 R1–R11 **24/24**（ReviewGate 真实裁决 reviewer=[1,1,1,1]）。
 在 OpenHarmony 方向上，项目已完成适配层的工程资产（AARCH64 的 DSoftBus 库、shim、
@@ -64,7 +64,7 @@ bridge 相关资产）与兼容性探索，但 **native OpenHarmony 端到端执
 
 ## OpenHarmony 相关性
 采用三层结构说明：Layer 1 协作内核（平台无关，已实现并测试）；
-Layer 2 面向 OpenHarmony 的兼容适配资产（已存在，链路未闭合）；
+Layer 2 面向 OpenHarmony 的兼容适配资产（已存在，流程未闭合）；
 Layer 3 native OpenHarmony 执行（**未验证**）。
 协作内核与适配层**刻意解耦**，使协商架构不依赖单一模型或单一设备运行时。
 
@@ -73,7 +73,7 @@ Layer 3 native OpenHarmony 执行（**未验证**）。
 - 真实模型观察到：VDC 控制门、Planner 生成 + dispatch 准入、**首层 Worker 执行（仅 T1）**
 - 已测试：上述机制的自动化测试
 - 兼容资产：AARCH64 DSoftBus 库、shim、SDK sysroot、宿主 QEMU 可执行
-- **尚未证明**：native OpenHarmony 执行、L4 双端闭环、Review Gate 真实路径、
+- **尚未证明**：native OpenHarmony 执行、L4 双端跑通、Review Gate 真实路径、
   完整自主链、exactly-once、token 效率数字
 
 ## 应用价值

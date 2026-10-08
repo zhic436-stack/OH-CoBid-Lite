@@ -104,7 +104,7 @@ results/<name>.json + logs/<name>.{log,jsonl}
 
 - 传输层抽象 + `loopback` 后端（ACK / 超时 / 重试 / 统计 / 丢包与延迟注入）
 - **`dsoftbus` 桥接层**（Python 侧 Transport + TCP 桥接协议，8 项离线测试）
-- 协议全链路（Bid → Calibration → Allocation → Cross-check → Lock）
+- 协议全流程（Bid → Calibration → Allocation → Cross-check → Lock）
 - 6 类可验证任务 + 全程序化 validator（30 个任务）
 - G0 / G1 / **G2** / G3 四组方法 + 两个消融
 - 指标采集、trace 日志、30-task E2E runner
@@ -117,7 +117,7 @@ results/<name>.json + logs/<name>.{log,jsonl}
 **尚未实现 / 已知边界**：
 
 - **DSoftBus 端到端**：Python 侧桥接层已实现并测试，但设备侧 ArkTS 网关
-  **只有骨架**（未编译、未上设备），**"真跨设备"链路尚未跑通**；
+  **只有骨架**（未编译、未上设备），**"真跨设备"流程尚未跑通**；
   当前多节点仍由 loopback 模拟。详见 [`../adapters/ohos/README.md`](../adapters/ohos/README.md)；
 - **样本量**：主实验 N = 30 个任务，检出小效应时功效不足。因此我们**只报告显著项**，
   不把"不显著"解释为"没有差异"；

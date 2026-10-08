@@ -1,4 +1,4 @@
-# 卡 02 · DSPy + AFlow —— AI 公司如何离线变聪明
+# 卡 02 · DSPy + AFlow ， AI 公司如何离线变聪明
 
 **证据等级**：机制条目 = **SOURCE VERIFIED**；外部 `gepa` 包内部与 AFlow README = **UNVERIFIED**
 
@@ -13,7 +13,7 @@
 - DSPy **GEPA** `gepa/gepa.py:193`｜预算三选一 `max_metric_calls` / `max_full_evals` / `auto`(:451)；`reflection_lm` 必填(:465)；`candidate_selection_strategy="pareto"`、`skip_perfect_score`、`use_merge/max_merge_invocations`(:411-421)；`auto_budget:515` 由 predictors×candidates 推 trials。
 - **GEPA 反馈环** `gepa_utils.py:76` `ScoreWithFeedback{score, feedback, objective_scores}`；`DspyAdapter.make_reflective_dataset:352` 逐 predictor 组反思样本，**优先取 FailedPrediction**(:392-401)。
 - **AFlow 主循环** `scripts/optimizer.py:69/118`：`get_top_rounds → select_round`（`data_utils.py _compute_probabilities` α=0.2、λ=0.3 分数加权采样父代）→ LLM 只产**一处**修改 `GraphOptimize{modification, graph, prompt}`(:25) → `experience_utils.check_modification` 拒绝重复尝试 → 评估 → `update_experience`；早停 `convergence_utils.py:68 check_convergence(top_k=3, consecutive_rounds=5)`。
-- **AFlow 的代价盲区** `run.py:85-96`：`--opt_model_name`(claude-3-5-sonnet) ≠ `--exec_model_name`(gpt-4o-mini)；`evaluator.py:37 graph_evaluate` 返回 `(avg_score, avg_cost, total_cost)`，但 `data_utils._load_scores:171` **只按 score 均值排序 —— cost 被记录却从不参与选择**，正是「只优化成功率 → token 爆炸」的现成实例。
+- **AFlow 的代价盲区** `run.py:85-96`：`--opt_model_name`(claude-3-5-sonnet) ≠ `--exec_model_name`(gpt-4o-mini)；`evaluator.py:37 graph_evaluate` 返回 `(avg_score, avg_cost, total_cost)`，但 `data_utils._load_scores:171` **只按 score 均值排序 ， cost 被记录却从不参与选择**，正是「只优化成功率 → token 爆炸」的现成实例。
 
 ## 3. 实际访问过的 URL + 文件
 
@@ -43,7 +43,7 @@
 
 ## 7. token 影响
 
-**离线高、生产零** —— 优化器新增 LLM 调用（必须声明预算，默认 light）；生产路径调用次数不变（promotion 只换 artifact 文本，不改调用次数），Context Pack 变小后生产 token 预期下降。
+**离线高、生产零** ， 优化器新增 LLM 调用（必须声明预算，默认 light）；生产路径调用次数不变（promotion 只换 artifact 文本，不改调用次数），Context Pack 变小后生产 token 预期下降。
 
 ## 8. 异构性影响
 
@@ -51,7 +51,7 @@
 
 ## 9. 落到 CoBid 哪个模块
 
-新增 `retrospective.py`（Run History → Retrospective Dataset）、`offline_optimizer.py`（候选生成 + 预算 + 去重）、`workflow_registry.py`（workflow version + checksum + rollback）；复用 `run_store.py` / `workflow_fingerprint`；`registry.py`、`planner_dispatch.py`、`review_gate.py` 只读消费候选，**硬门一行不动**。
+新增 `retrospective.py`（Run History → Retrospective Dataset）、`offline_optimizer.py`（候选生成 + 预算 + 去重）、`workflow_registry.py`（workflow version + checksum + rollback）；再用 `run_store.py` / `workflow_fingerprint`；`registry.py`、`planner_dispatch.py`、`review_gate.py` 只读消费候选，**硬门一行不动**。
 
 ## 10. UNVERIFIED 清单
 
