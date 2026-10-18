@@ -25,7 +25,7 @@ INK_C = "#EEF2FF"
 config.background_color = "#090C1A"
 
 
-class OhCobidFilm(Scene):
+class OhCobidFilm(MovingCameraScene):
     SPEED = 1.66          # 27.56s -> 约 45.8s（与音轨对齐）
 
     def play(self, *args, **kwargs):
@@ -113,10 +113,13 @@ class OhCobidFilm(Scene):
         gate_lbl = self.txt("执行门", 26, DIM_C).next_to(gate, UP, buff=0.3)
         self.play(Create(gate), GrowFromCenter(lock), FadeIn(lock_lbl, gate_lbl), run_time=1.4 * BEAT)
 
-        obj = Dot(LEFT * 7.2, radius=0.18, color=AMBER_C)
+        obj = Dot(LEFT * 6.0, radius=0.18, color=AMBER_C)
         trail = TracedPath(obj.get_center, stroke_color=AMBER_C, stroke_width=5, stroke_opacity=0.7)
-        obj_lbl = self.txt("异议", 24, AMBER_C).next_to(obj, UP, buff=0.2)
+        obj_lbl = self.txt("异议", 24, AMBER_C).next_to(obj, DOWN, buff=0.22)
         self.play(FadeIn(obj, obj_lbl), Create(trail), run_time=0.5 * BEAT)
+        # 镜头随异议推进微微推近
+        self.play(self.camera.frame.animate.set_width(self.camera.frame.get_width() * 0.88).move_to(gate.get_center() * 0.4),
+                  run_time=1.2 * BEAT)
         self.play(obj.animate.move_to(lock.get_left() + LEFT * 0.2), run_time=2.2 * BEAT, rate_func=rush_into)
 
         # 撞门：门震颤 + 锁转红
@@ -128,6 +131,19 @@ class OhCobidFilm(Scene):
             FadeOut(obj, obj_lbl), FadeIn(hit_txt), FadeIn(hit_txt2, scale=1.4),
             run_time=1.2 * BEAT,
         )
+        # 撞门：整屏震动
+        shaker = Group(*self.mobjects)
+        self.play(shaker.animate.shift(RIGHT * 0.12), run_time=0.12)
+        self.play(shaker.animate.shift(LEFT * 0.24), run_time=0.12)
+        self.play(shaker.animate.shift(RIGHT * 0.12), run_time=0.12)
+        # 三行信息（补信息密度）
+        info = VGroup(
+            self.txt("证据缺失", 22, AMBER_C),
+            self.txt("规则拒绝执行", 22, RED_C),
+            self.txt("拒绝理由写入审计", 22, DIM_C),
+        ).arrange(DOWN, aligned_edge=LEFT, buff=0.22).to_corner(DL, buff=0.7)
+        self.play(LaggedStart(*[FadeIn(x, shift=RIGHT * 0.3) for x in info], lag_ratio=0.2),
+                  run_time=1.4 * BEAT)
         self.play(Circumscribe(hit_txt2, color=RED_C, run_time=0.8 * BEAT))
         self.wait(1.0 * BEAT)
         self.play(*[FadeOut(m) for m in (gate, lock, lock_lbl, gate_lbl, trail, hit_txt, hit_txt2, bg)],
@@ -207,6 +223,7 @@ class OhCobidFilm(Scene):
         t2 = self.txt("把「谁有权决定可以执行」工程化", 40, CYAN_C, NORMAL)
         t3 = self.txt("16 项硬点 · 证据门控 · 权限分离 · 24 项闭包审计", 24, DIM_C, NORMAL)
         VGroup(t1, t2, t3).arrange(DOWN, buff=0.55).move_to(ORIGIN)
+        self.play(self.camera.frame.animate.set_width(self.camera.frame.get_width() * 1.12), run_time=1.2 * BEAT)
         self.play(Write(t1), run_time=1.0 * BEAT)
         self.play(FadeIn(t2, shift=UP * 0.25), run_time=0.9 * BEAT)
         self.play(FadeIn(t3), run_time=0.8 * BEAT)
