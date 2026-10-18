@@ -120,15 +120,15 @@ def scene(t):
 
     # ---------- 1) 0.0-6.5 标题：字距拉开 + 扫光 ----------
     if t < 7.0:
-        a = ease_out(seg(0.2, 1.4, t))
-        sub = ease_out(seg(1.6, 2.6, t))
+        a = ease_out(seg(0.0, 1.25, t))
+        sub = ease_out(seg(1.25, 2.5, t))
         sc = 1.0 + 0.04 * (1 - ease_out(seg(0.2, 2.2, t)))
         title = "OH-CoBid-Lite"
         f = F_XL if sc < 1.02 else F_XL
         alpha_text(im, (W//2, int(H*0.44 - (1-a)*36)), title, f, INK, a, anchor="mm")
         alpha_text(im, (W//2, int(H*0.56)), "可审计的协作与异议处理机制", F_M, DIM, a*0.95, anchor="mm")
         if t > 2.6:
-            sweep = ease_in_out(seg(2.6, 4.0, t))
+            sweep = ease_in_out(seg(2.5, 3.75, t))
             if 0 < sweep < 1:
                 y = int(H*0.30 + (H*0.42) * sweep)
                 layer = Image.new("RGBA", (W, H), (0,0,0,0))
@@ -143,17 +143,17 @@ def scene(t):
         pos = {"A": (cx-330, cy-90), "B": (cx+330, cy-90), "C": (cx, cy+200)}
         # 节点入场
         for i, (k, p) in enumerate(pos.items()):
-            ap = ease_out(seg(6.7 + i*0.45, 7.5 + i*0.45, t))
+            ap = ease_out(seg(6.875 + i*0.3125, 7.5 + i*0.3125, t))
             if ap <= 0: continue
             glow_circle(im, p[0], p[1], int(54 * ap), CYAN, ap)
             alpha_text(im, (p[0], p[1]), k, F_L, INK, ap, anchor="mm")
         # 连线绘制
         pairs = [("A","B"), ("B","C"), ("C","A")]
         for i, (x, y) in enumerate(pairs):
-            dp = ease_in_out(seg(8.3 + i*0.35, 9.6 + i*0.35, t))
+            dp = ease_in_out(seg(8.125 + i*0.3125, 9.375 + i*0.3125, t))
             line(im, pos[x], pos[y], (40, 92, 130), dp*0.9, 3)
         # 异议包：A -> C
-        tp = seg(10.2, 11.8, t)
+        tp = seg(10.0, 11.25, t)
         if tp > 0:
             x = pos["A"][0] + (pos["C"][0]-pos["A"][0]) * ease_in_out(tp)
             y = pos["A"][1] + (pos["C"][1]-pos["A"][1]) * ease_in_out(tp)
@@ -163,31 +163,31 @@ def scene(t):
             lbl_a = min(1, tp*3) * (1 - seg(11.4, 12.0, t))
             alpha_text(im, (x, y-92), "objection", F_TINY, AMBER, lbl_a, anchor="mm")
         # 到达 C：链路变琥珀 + 拦截
-        blk = ease_out(seg(11.8, 12.8, t))
+        blk = ease_out(seg(11.25, 12.5, t))
         if blk > 0:
             line(im, pos["A"], pos["C"], AMBER, blk*0.9, 4)
             glow_circle(im, pos["C"][0], pos["C"][1], int(54 + 10*blk), AMBER, blk)
             alpha_text(im, (pos["C"][0], pos["C"][1] + 96), "缺少证据 → 拦住", F_S, AMBER, blk, anchor="mm")
-        txt_a = ease_out(seg(13.2, 14.4, t))
+        txt_a = ease_out(seg(13.125, 14.375, t))
         alpha_text(im, (W//2, int(H*0.80)), "异议必须先留证据，未解决就无法进入执行", F_M, INK, txt_a, anchor="mm")
 
     # ---------- 3) 17.5-25 24/24 计数 ----------
     if 17.5 <= t < 26.0:
         p = seg(17.5, 26.0, t)
-        n = int(round(24 * ease_in_out(seg(17.9, 22.0, t))))
-        ap = ease_out(seg(17.6, 18.4, t))
+        n = int(round(24 * ease_in_out(seg(18.125, 21.875, t))))
+        ap = ease_out(seg(17.5, 18.125, t))
         r = 190
         cx, cy = W//2, int(H*0.46)
-        arc(im, cx, cy, r, ease_in_out(seg(17.9, 22.2, t)), CYAN, 16, ap)
+        arc(im, cx, cy, r, ease_in_out(seg(18.125, 21.875, t)), CYAN, 16, ap)
         alpha_text(im, (cx, cy-14), f"{n}", F_XXXL, INK, ap, anchor="mm")
         alpha_text(im, (cx, cy+96), "/ 24 闭包审计", F_M, DIM, ap, anchor="mm")
-        lab = ease_out(seg(22.0, 23.2, t))
+        lab = ease_out(seg(21.875, 23.125, t))
         alpha_text(im, (W//2, int(H*0.80)), "任务全 DONE → PROJECT SUCCESS → 审计全过 · 终态只提交一次", F_S, DIM, lab, anchor="mm")
 
     # ---------- 4) 25-33 709 计数 + 808 包流 ----------
     if 25.0 <= t < 34.0:
         ap = ease_out(seg(25.2, 26.0, t))
-        n = int(round(709 * ease_in_out(seg(25.4, 29.0, t))))
+        n = int(round(709 * ease_in_out(seg(25.625, 28.75, t))))
         alpha_text(im, (W//2, int(H*0.34)), f"{fmt(n)}", F_XXL, CYAN, ap, anchor="mm")
         alpha_text(im, (W//2, int(H*0.44)), "canonical pytest passed", F_M, INK, ap, anchor="mm")
         # 包流
@@ -195,20 +195,20 @@ def scene(t):
         x0, x1 = int(W*0.18), int(W*0.82)
         line(im, (x0, y), (x1, y), (30, 70, 100), ap)
         for i in range(4):
-            ph = ((t - 27.4) * 0.9 + i * 0.25) % 1.0
-            if t < 27.4: continue
+            ph = ((t - 27.5) * 0.8 + i * 0.25) % 1.0
+            if t < 27.5: continue
             px = x0 + (x1-x0) * ph
             layer = Image.new("RGBA", (W, H), (0,0,0,0))
             ImageDraw.Draw(layer).ellipse([px-9, y-9, px+9, y+9], fill=CYAN + (240,))
             im.alpha_composite(layer)
-        alpha_text(im, (W//2, y + 74), "808 字节 · 4 条消息 · 零丢包", F_M, INK, ease_out(seg(27.4, 28.4, t)), anchor="mm")
+        alpha_text(im, (W//2, y + 74), "808 字节 · 4 条消息 · 零丢包", F_M, INK, ease_out(seg(27.5, 28.75, t)), anchor="mm")
 
     # ---------- 5) 33-40 成本条 ----------
     if 33.5 <= t < 41.0:
         ap = ease_out(seg(33.7, 34.5, t))
         alpha_text(im, (W//2, int(H*0.20)), "同样的成功率，1/4.3 的 token", F_L, INK, ap, anchor="mm")
         base = int(H*0.78); maxh = int(H*0.40)
-        g1 = ease_out(seg(34.4, 36.4, t)); g2 = ease_out(seg(34.8, 37.4, t))
+        g1 = ease_out(seg(33.75, 36.25, t)); g2 = ease_out(seg(34.375, 36.875, t))
         x1, x2 = int(W*0.36), int(W*0.58)
         bw = 150
         h1 = int(maxh * g1); h2 = int(maxh * (111.3/478.8) * g2) if False else int(maxh * g2)
@@ -227,13 +227,13 @@ def scene(t):
     if 40.5 <= t < 48.5:
         ap = ease_out(seg(40.7, 41.6, t))
         alpha_text(im, (W//2, int(H*0.18)), "机制归因：交叉检查", F_L, INK, ap, anchor="mm")
-        a1 = ease_out(seg(41.4, 42.8, t)); a2 = ease_out(seg(41.8, 43.2, t))
+        a1 = ease_out(seg(41.25, 42.5, t)); a2 = ease_out(seg(41.875, 43.125, t))
         y = int(H*0.48)
         alpha_text(im, (int(W*0.30), y), "0.0000", F_XXL, CYAN, a1, anchor="mm")
         alpha_text(im, (int(W*0.30), y+96), "全机制 · 漏检率", F_S, DIM, a1, anchor="mm")
         alpha_text(im, (int(W*0.70), y), "0.1333", F_XXL, RED, a2, anchor="mm")
         alpha_text(im, (int(W*0.70), y+96), "关掉交叉检查 / 单 Agent", F_S, DIM, a2, anchor="mm")
-        d = ease_out(seg(43.4, 44.6, t))
+        d = ease_out(seg(43.75, 45.0, t))
         line(im, (int(W*0.38), y), (int(W*0.62), y), AMBER, d*0.8, 2)
         alpha_text(im, (W//2, int(H*0.72)), "3 个 seed 上一致复现（0/1/2）", F_M, AMBER, d, anchor="mm")
 
