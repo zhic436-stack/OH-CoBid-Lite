@@ -204,13 +204,65 @@ T(s, Inches(0.85), Inches(5.55), Inches(11.8), Inches(1.5),
   size=19, color=DIM, sp=1.4)
 pageno(s, 9)
 
-# 10 收尾
+# 10 对比表（三列，一眼看出差别）
+s = S(BG_MID)
+T(s, Inches(0.85), Inches(1.1), Inches(11.6), Inches(0.7), "三条路放在一起，差别在哪", size=30, color=WHITE, bold=True)
+cols = [(Inches(4.7), "单 Agent", DIM), (Inches(7.6), "普通多 Agent", DIM), (Inches(10.5), "OH-CoBid-Lite", CYAN)]
+for x, name, col in cols:
+    T(s, x, Inches(2.15), Inches(2.6), Inches(0.5), name, size=19, color=col, bold=True)
+rows = [("成功率", "题集上限", "题集上限", "题集上限"),
+        ("未被发现的错误", "13.33%", "13.33%", "0.0000"),
+        ("平均 token", "108.6", "478.8", "111.3"),
+        ("谁来宣布完成", "模型自己", "模型自己", "程序裁定")]
+for i, (k, a, b, c) in enumerate(rows):
+    yy = Inches(2.85) + i * Inches(0.92)
+    hair(s, Inches(0.85), yy, Inches(11.6), RGBColor(0x1E, 0x33, 0x46), Pt(1))
+    T(s, Inches(0.85), yy + Inches(0.2), Inches(3.6), Inches(0.5), k, size=16, color=DIM)
+    T(s, Inches(4.7), yy + Inches(0.18), Inches(2.5), Inches(0.5), a, size=18, color=RGBColor(0xC8, 0xA8, 0xA8))
+    T(s, Inches(7.6), yy + Inches(0.18), Inches(2.5), Inches(0.5), b, size=18, color=RGBColor(0xC8, 0xA8, 0xA8))
+    T(s, Inches(10.5), yy + Inches(0.18), Inches(2.5), Inches(0.5), c, size=18, color=CYAN, bold=True)
+T(s, Inches(0.85), Inches(6.6), Inches(11.6), Inches(0.4), "同一批 15 道题、三个 seed、真实模型。错的那个不是模型不行，是没有人有义务说不行。",
+  size=14, color=DIM)
+pageno(s, 10)
+
+# 11 用户价值
+s = S(BG_COOL)
+T(s, Inches(0.85), Inches(1.25), Inches(11.6), Inches(0.6), "谁最需要它", size=24, color=CYAN)
+T(s, Inches(0.85), Inches(1.95), Inches(11.8), Inches(1.6), "需要 AI 结果能被人复核的团队。", size=44, color=WHITE, bold=True)
+for i, t in enumerate(["把 AI 决策写进流程、要留痕的组织",
+                       "不能让模型自己宣布「做完了」的场景",
+                       "算力预算被无意义辩论吃掉的团队"]):
+    yy = Inches(3.7) + i * Inches(0.95)
+    hair(s, Inches(0.85), yy, Inches(0.6), CYAN, Pt(3))
+    T(s, Inches(1.7), yy - Inches(0.1), Inches(10.6), Inches(0.6), t, size=22, color=INK)
+pageno(s, 11)
+
+# 12 生态位
+s = S(BG_DARK)
+T(s, Inches(0.85), Inches(1.15), Inches(11.6), Inches(0.6), "它站在哪一层", size=24, color=CYAN)
+T(s, Inches(0.85), Inches(1.8), Inches(11.8), Inches(1.2), "不做模型，也不做设备。做中间那一层。", size=38, color=WHITE, bold=True)
+layers = [("应用与场景", "智能体产品 / 业务流程", RGBColor(0x2B, 0x44, 0x5A)),
+          ("协作与决策层", "OH-CoBid-Lite —— 谁有权决定可以执行", CYAN),
+          ("模型层", "任意模型家族（异构约束强制不同）", RGBColor(0x2B, 0x44, 0x5A)),
+          ("设备与传输", "HarmonyOS · DSoftBus · 分布式设备", RGBColor(0x2B, 0x44, 0x5A))]
+for i, (name, note, col) in enumerate(layers):
+    yy = Inches(3.25) + i * Inches(0.95)
+    box = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.85), yy, Inches(11.6), Inches(0.78))
+    box.adjustments[0] = 0.12
+    box.fill.solid(); box.fill.fore_color.rgb = RGBColor(0x0E, 0x1B, 0x28)
+    box.line.color.rgb = col; box.line.width = Pt(2.5 if col == CYAN else 1)
+    box.shadow.inherit = False
+    T(s, Inches(1.2), yy + Inches(0.16), Inches(4.4), Inches(0.5), name, size=20, color=col, bold=True)
+    T(s, Inches(5.9), yy + Inches(0.2), Inches(6.3), Inches(0.5), note, size=16, color=DIM)
+pageno(s, 12)
+
+# 13 收尾
 s = S(BG_DARK)
 hair(s, Inches(0.85), Inches(1.95), Inches(1.4), CYAN, Pt(4))
 T(s, Inches(0.85), Inches(2.35), Inches(11.8), Inches(1.3), "OH-CoBid-Lite", size=76, color=WHITE, bold=True)
 T(s, Inches(0.9), Inches(3.7), Inches(11.8), Inches(0.9), "把「谁有权决定可以执行」工程化。", size=30, color=CYAN)
 T(s, Inches(0.9), Inches(6.0), Inches(11.8), Inches(0.5), "稚辰.  ·  上海 · 本科在读  ·  ", size=16, color=DIM)
-pageno(s, 10)
+pageno(s, 13)
 
 prs.save(OUT)
 print("SAVED:", OUT, os.path.getsize(OUT), len(prs.slides._sldIdLst), "slides")
