@@ -6,7 +6,7 @@
 - 深色影院质感（#070E16 底 + 青色主色 + 琥珀强调），不套用 PPT 的卡片网格；
 - 手机/评委第一眼：这是一段 motion design，不是幻灯片翻页。
 """
-import math, os, subprocess
+import math, os, subprocess`r`nimport numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 ROOT = r"D:\OH-CoBid-Lite"
@@ -276,6 +276,19 @@ def scene(t):
         im = Image.blend(Image.new("RGBA", (W,H), BG+(255,)), im, t/0.5)
     if t > DUR - 0.8:
         im = Image.blend(im, Image.new("RGBA", (W,H), BG+(255,)), (t-(DUR-0.8))/0.8)
+    # ---- 花哨动效：底鼓闪烁 + 每拍微缩放脉冲（100BPM，一拍 0.6s）----
+    BEAT_S = 0.6
+    ph = (t % BEAT_S) / BEAT_S
+    pulse = np.exp(-ph * 7.0)          # 拍头 1.0，快速衰减
+    # 微缩放（1.006 倍，围绕中心）
+    if pulse > 0.02:
+        z = 1.0 + 0.010 * pulse
+        w2, h2 = int(W / z), int(H / z)
+        im = im.crop(((W - w2) // 2, (H - h2) // 2, (W + w2) // 2, (H + h2) // 2)).resize((W, H), Image.LANCZOS)
+    # 整屏微亮
+    if pulse > 0.02:
+        light = Image.new("RGBA", (W, H), (170, 220, 255, int(26 * pulse)))
+        im = Image.alpha_composite(im, light)
     return im.convert("RGB")
 
 def main():
