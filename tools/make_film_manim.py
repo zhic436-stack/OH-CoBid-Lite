@@ -54,7 +54,21 @@ class OhCobidFilm(MovingCameraScene):
             lines.add(Line([x, -4.5, 0], [x, 4.5, 0], stroke_width=1, color="#141833"))
         for y in range(-4, 5):
             lines.add(Line([-8, y, 0], [8, y, 0], stroke_width=1, color="#141833"))
-        return lines
+        # 网格持续缓慢漂移（让画面永不静止）
+        lines.add_updater(lambda m, dt: m.shift(RIGHT * 0.10 * dt))
+        # 三个光点绕中心缓慢公转 + 呼吸
+        dots = VGroup()
+        for i, col in enumerate([CYAN_C, LIME_C, VIOL_C]):
+            d = Dot(radius=0.055, color=col).move_to(
+                [2.6 * np.cos(i * 2 * PI / 3), 1.5 * np.sin(i * 2 * PI / 3), 0])
+            d.set_opacity(0.75)
+            dots.add(d)
+        ring = VGroup(dots)
+        ring.add_updater(lambda m, dt: m.rotate(0.20 * dt, about_point=ORIGIN))
+        dots.add_updater(lambda m, dt: m.set_opacity(0.55 + 0.35 * abs(np.sin(m.get_center()[0] * 0.6))))
+        g = VGroup(lines, ring)
+        self._bg_group = g
+        return g
 
     # ---------- 1 开场 ----------
     def act_title(self):
@@ -123,7 +137,7 @@ class OhCobidFilm(MovingCameraScene):
         obj_lbl = self.txt("异议", 24, AMBER_C).next_to(obj, DOWN, buff=0.22)
         self.play(FadeIn(obj, obj_lbl), Create(trail), run_time=0.5 * BEAT)
         # 镜头随异议推进微微推近
-        self.play(self.camera.frame.animate.set_width(self.camera.frame.get_width() * 0.88).move_to(gate.get_center() * 0.4),
+        self.play(self.camera.frame.animate.set_width(self.camera.frame.get_width() * 0.88).move_to(ORIGIN),
                   run_time=1.2 * BEAT)
         self.play(obj.animate.move_to(lock.get_left() + LEFT * 0.2), run_time=2.2 * BEAT, rate_func=rush_into)
 
@@ -152,7 +166,7 @@ class OhCobidFilm(MovingCameraScene):
         self.play(Circumscribe(hit_txt2, color=RED_C, run_time=0.8 * BEAT))
         self.wait(1.0 * BEAT)
         self.reset_cam()
-        self.play(*[FadeOut(m) for m in (gate, lock, lock_lbl, gate_lbl, trail, hit_txt, hit_txt2, bg)],
+        self.play(*[FadeOut(m) for m in (gate, lock, lock_lbl, gate_lbl, trail, hit_txt, hit_txt2, info, bg)],
                   run_time=0.8 * BEAT)
 
     # ---------- 4 16 硬点矩阵（同屏多动画联动）----------
@@ -232,7 +246,7 @@ class OhCobidFilm(MovingCameraScene):
         t2 = self.txt("把「谁有权决定可以执行」工程化", 40, CYAN_C, NORMAL)
         t3 = self.txt("16 项硬点 · 证据门控 · 权限分离 · 24 项闭包审计", 24, DIM_C, NORMAL)
         VGroup(t1, t2, t3).arrange(DOWN, buff=0.55).move_to(ORIGIN)
-        self.play(self.camera.frame.animate.set_width(self.camera.frame.get_width() * 1.12), run_time=1.2 * BEAT)
+        self.play(self.camera.frame.animate.set_width(config.frame_width), run_time=1.2 * BEAT)
         self.play(Write(t1), run_time=1.0 * BEAT)
         self.play(FadeIn(t2, shift=UP * 0.25), run_time=0.9 * BEAT)
         self.play(FadeIn(t3), run_time=0.8 * BEAT)
