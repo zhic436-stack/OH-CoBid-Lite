@@ -6,7 +6,8 @@
 - 深色影院质感（#070E16 底 + 青色主色 + 琥珀强调），不套用 PPT 的卡片网格；
 - 手机/评委第一眼：这是一段 motion design，不是幻灯片翻页。
 """
-import math, os, subprocess`r`nimport numpy as np
+import math, os, subprocess
+import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 ROOT = r"D:\OH-CoBid-Lite"
