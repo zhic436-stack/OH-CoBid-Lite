@@ -14,7 +14,7 @@ OUT = os.path.join(ROOT, "docs", "assets", "ohcobid-demo-60s.mp4")
 SHOT = os.path.join(ROOT, "docs", "assets", "device-offline-demo.png")
 FPS = 30
 W, H = 1920, 1080
-DUR = 56.0
+DUR = 49.83
 N = int(FPS * DUR)
 
 BG   = (7, 14, 22)
@@ -38,6 +38,17 @@ F_L = F(64, True); F_M = F(42); F_S = F(30); F_XS = F(24); F_TINY = F(19)
 F_MONO = F(34)
 
 # ---------- 缓动 ----------
+# ---- 100BPM 时间重映射：老时间轴 -> 新拍网格（小节 2.4s，总长 49.83s）----
+OLD = [0.0, 6.5, 17.5, 25.0, 33.5, 40.5, 47.5, 52.5, 56.0]
+NEW = [0.0, 4.8, 16.8, 21.6, 31.2, 38.4, 45.6, 48.0, 49.83]
+
+def remap(t):
+    if t <= OLD[0]: return NEW[0]
+    for i in range(len(OLD) - 1):
+        if t < OLD[i + 1]:
+            k = (t - OLD[i]) / (OLD[i + 1] - OLD[i])
+            return NEW[i] + k * (NEW[i + 1] - NEW[i])
+    return NEW[-1]
 def clamp(x, a=0.0, b=1.0): return max(a, min(b, x))
 def ease_out(t): t = clamp(t); return 1 - (1 - t) ** 3
 def ease_in_out(t):
@@ -116,6 +127,7 @@ def fmt(n): return f"{n:,}"
 
 # ---------- 时间轴 ----------
 def scene(t):
+    t = remap(t)
     im = BGD.copy().convert("RGBA")
 
     # ---------- 1) 0.0-6.5 标题：字距拉开 + 扫光 ----------
