@@ -43,3 +43,11 @@ deliverables/OH-CoBid-Lite-答辩草稿-v*.pptx
 # 内部知识层（过程记录 / 协作规则）：不进公开仓库，仅保留在本机
 .project_memory/
 AGENTS.md
+
+# Manim 渲染中间产物
+tools/media/
+docs/assets/_anim/
+docs/assets/_v2/
+docs/assets/_v3/
+docs/assets/_audio/*.wav
+
