@@ -208,8 +208,15 @@ class OhCobidFilm(MovingCameraScene):
                     links.add(Line(chips[i].get_bottom(), chips[i + 4].get_top(),
                                    stroke_width=2, color=CYAN_C, stroke_opacity=0.0))
         self.add(links)
+        # 行波脉动：16 块按位置相位错开，永远在呼吸（治"死板"）
+        for i, ch in enumerate(chips):
+            ph0 = (i % 4) * 0.7 + (i // 4) * 0.35
+            ch.add_updater(lambda m, dt, p=ph0: m.set_opacity(0.72 + 0.28 * abs(np.sin(p + self.renderer.time * 2.2))))
+        # 连线闪光与脉动同时进行（并行动画，不是串行）
         self.play(LaggedStart(*[ShowPassingFlash(l.copy().set_stroke(width=3), time_width=0.6) for l in links],
-                              lag_ratio=0.02, run_time=2.2 * BEAT))
+                              lag_ratio=0.02, run_time=2.2 * BEAT),
+                  *[Indicate(ch, color=colors[i % 4], scale_factor=1.06) for i, ch in enumerate(chips[:4])],
+                  run_time=2.2 * BEAT)
         for k in range(4):
             idx = (k * 4) % 16
             self.play(Indicate(chips[idx], color=colors[idx % 4], scale_factor=1.1), run_time=0.7 * BEAT)
