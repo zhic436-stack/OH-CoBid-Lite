@@ -290,6 +290,18 @@ def scene(t):
     if pulse > 0.02:
         light = Image.new("RGBA", (W, H), (170, 220, 255, int(26 * pulse)))
         im = Image.alpha_composite(im, light)
+    # ---- 转场"嗖"：每个切点前 0.18s 水平挤压 + 亮闪 ----
+    CUTS_NOW = [4.8, 16.8, 21.6, 31.2, 38.4, 45.6, 48.0]
+    for cb in CUTS_NOW:
+        d = abs(t - cb)
+        if d < 0.18:
+            k = 1.0 - d / 0.18          # 越接近切点越强
+            sx = int(W * 0.05 * k)      # 水平挤压幅度
+            im2 = im.crop((sx, 0, W - sx, H)).resize((W, H), Image.BILINEAR)
+            im = Image.blend(im, im2, 0.85)
+            flash = Image.new("RGBA", (W, H), (200, 235, 255, int(60 * k)))
+            im = Image.alpha_composite(im, flash)
+            break
     return im.convert("RGB")
 
 def main():
