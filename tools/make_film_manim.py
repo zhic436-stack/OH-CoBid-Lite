@@ -45,6 +45,9 @@ class OhCobidFilm(MovingCameraScene):
     def txt(self, s, size=48, color=INK_C, weight=BOLD):
         return Text(s, font="Microsoft YaHei", font_size=size, color=color, weight=weight)
 
+    def reset_cam(self):
+        self.camera.frame.set_width(config.frame_width).move_to(ORIGIN)
+
     def beat_grid_bg(self):
         lines = VGroup()
         for x in range(-7, 8):
@@ -75,6 +78,7 @@ class OhCobidFilm(MovingCameraScene):
 
     # ---------- 2 三光点趋同 ----------
     def act_convergence(self):
+        self.reset_cam()
         bg = self.beat_grid_bg()
         self.add(bg)
         labels = [self.txt(k, 30, CYAN_C) for k in ("Agent A", "Agent B", "Agent C")]
@@ -102,6 +106,7 @@ class OhCobidFilm(MovingCameraScene):
 
     # ---------- 3 异议撞门 ----------
     def act_gate(self):
+        self.reset_cam()
         bg = self.beat_grid_bg()
         self.add(bg)
         gate = RoundedRectangle(width=2.6, height=4.2, corner_radius=0.18,
@@ -146,11 +151,13 @@ class OhCobidFilm(MovingCameraScene):
                   run_time=1.4 * BEAT)
         self.play(Circumscribe(hit_txt2, color=RED_C, run_time=0.8 * BEAT))
         self.wait(1.0 * BEAT)
+        self.reset_cam()
         self.play(*[FadeOut(m) for m in (gate, lock, lock_lbl, gate_lbl, trail, hit_txt, hit_txt2, bg)],
                   run_time=0.8 * BEAT)
 
     # ---------- 4 16 硬点矩阵（同屏多动画联动）----------
     def act_matrix(self):
+        self.reset_cam()
         bg = self.beat_grid_bg()
         self.add(bg)
         title = self.txt("16 项工程硬点，铺在一屏里", 38, INK_C).to_edge(UP, buff=0.5)
@@ -196,6 +203,7 @@ class OhCobidFilm(MovingCameraScene):
 
     # ---------- 5 数字 ----------
     def act_numbers(self):
+        self.reset_cam()
         bg = self.beat_grid_bg()
         self.add(bg)
         items = [("24/24", "闭包审计全过", CYAN_C), ("709", "测试通过", LIME_C),
@@ -217,6 +225,7 @@ class OhCobidFilm(MovingCameraScene):
 
     # ---------- 6 收尾 ----------
     def act_close(self):
+        self.reset_cam()
         bg = self.beat_grid_bg()
         self.add(bg)
         t1 = self.txt("OH-CoBid-Lite", 80, INK_C)
