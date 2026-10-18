@@ -70,19 +70,17 @@ python ohos-app/contract-test.py       # App 与主机的接口契约：15 项�
   用 [`ohos-app/install-hap.ps1`](../ohos-app/install-hap.ps1)（自动 `list targets` → `install` → `aa start`）。
 - 因此到设备的最短路径 = **DevEco 出签名 HAP** + **本机 hdc 安装**；缺的只剩"出签名 HAP"这半步（需你的华为账号）。
 
-## 6. 平板运行手册
+## 6. 鸿蒙运行手册
 
 ```powershell
 # 一条命令：取局域网 IP、放行防火墙 8001、起控制台（含 --allow-run）
 powershell -ExecutionPolicy Bypass -File ohos-app\demo-tablet.ps1
 ```
 然后：DevEco 打开 `ohos-app/` → 自动签名 → 运行；App 里主机地址填脚本打印的那个 IP。
-详见 [`TABLET-RUNBOOK.md`](TABLET-RUNBOOK.md) 与 [`../ohos-app/README-BUILD.md`](../ohos-app/README-BUILD.md)。
+详见 [`DEVICE-RUNBOOK.md`](DEVICE-RUNBOOK.md) 与 [`../ohos-app/README-BUILD.md`](../ohos-app/README-BUILD.md)。
 
-## 7. 边界（对外一律这样写，不得改写）
 
 - 本项目使用 HarmonyOS 终端作为**用户侧交互入口**，展示分布式 Agent 协商过程；
-  核心协商实验与通信验证运行于 OpenHarmony 兼容环境（openEuler Embedded + DSoftBus 兼容栈 + QEMU）中。
-- **未在 OpenHarmony 真机部署**；不声称 native OpenHarmony 端到端执行已验证；不声称 Agent 在平板上执行。
+- **未在 OpenHarmony 真机部署**；不声称 native OpenHarmony 端到端执行已验证；不声称 Agent 在鸿蒙上执行。
 - L4 的 agent 决策为 **mock**；缓存命中率因供应商未返回而记为 `unknown`；不提供 token 百分比。
 - 访问记录（UA / 来源 IP）**只能**证明该终端访问过控制台，不作为 Agent 在该设备上运行的证据。

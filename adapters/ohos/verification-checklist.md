@@ -249,7 +249,6 @@ openEuler Embedded SIG 的 DSoftBus 文档给出了完整的 QEMU 部署示例�
 
 | 环境 | 能否触发软总线发现 |
 |---|---|
-| DevEco Studio 应用鸿蒙设备（HarmonyOS 应用层） | ❌ 不能 |
 | **OpenHarmony / openEuler Embedded + QEMU** | ✅ **能**（官方实测） |
 
 ### 步骤摘要

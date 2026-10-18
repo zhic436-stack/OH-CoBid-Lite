@@ -20,7 +20,7 @@
 | Layer 2 | 面向 OpenHarmony 的**兼容适配资产**（DSoftBus 库 / shim / bridge / AARCH64 工件 / QEMU 评估栈） | **资产已存在**；QEMU 环境 L1/L2 ✅、L3 双端信任+发现+定向链 ✅、L4 最小 G3（**mock 决策**）✅ |
 | Layer 3 | **native OpenHarmony 端到端执行** | **未验证**（正式 L4 G3 已于 2026-10-06 执行并 verified，但那是 QEMU 兼容栈；native 端到端仍未证明）|
 
-设备边界：华为 MatePad 11（DBY-W09）是 HarmonyOS 商用平板，定位为**演示/交互终端**，
+设备边界：华为 MatePad 11（DBY-W09）是 HarmonyOS 商用鸿蒙，定位为**演示/交互终端**，
 **不是** native OpenHarmony 执行节点；QEMU/openEuler Embedded 是 DSoftBus 兼容评估环境，
 **不能**作为"已在 OpenHarmony 硬件上验证"的依据。
 

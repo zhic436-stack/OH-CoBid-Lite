@@ -88,7 +88,7 @@
 
 ## rev9 追加：鸿蒙设备运行证据（鸿蒙设备）
 
-- `DEVICE-RUN-EVIDENCE.md` ， 鸿蒙设备（HarmonyOS 7.0.0 平板镜像）上的**真编 / 装机 / 前台运行 / 离线演示渲染 / 服务端访问记录**；
+- `DEVICE-RUN-EVIDENCE.md` ， 鸿蒙设备（HarmonyOS 7.0.0 鸿蒙镜像）上的**真编 / 装机 / 前台运行 / 离线演示渲染 / 服务端访问记录**；
 - `evidence/harmonyos-offline-demo.png` ， 设备上离线演示的真实对比条截图；
 - `evidence/harmonyos-app-home.png` ， App 图标出现在鸿蒙桌面；
 

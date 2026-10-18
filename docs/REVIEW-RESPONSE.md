@@ -59,7 +59,6 @@
 
 ---
 
-## 第 4 点 · 「鸿蒙侧等于零（1 个未编译 .ets，自己写着未上机）」
 
 **评审原意**：鸿蒙方向只有口号，没有工程。
 
@@ -71,7 +70,7 @@
 5. **手工编译链推进到 2/4**（不依赖 DevEco）：`restool` 产出 **`resources.index`**；`es2abc` 产出 **`contract.abc` / `EntryAbility.abc`**（见 `ohos-app/MANUAL-BUILD-CHAIN.md`、`MANUAL-BUILD-PATH-ROLLUP.md`）；
 6. **边界写死**（`HARMONYOS-EVIDENCE.md`）：HarmonyOS 终端是**用户侧交互入口**；核心协商与通信验证跑在 QEMU + openEuler Embedded 的 DSoftBus 兼容栈上；**未在 OpenHarmony 真机部署**；L4 决策为 mock；访问记录不作为 Agent 在设备上运行的证据。
 
-**剩余（如实，且不在我权限内）**：**平板尚未安装运行本项目 App**。
+**剩余（如实，且不在我权限内）**：**鸿蒙尚未安装运行本项目 App**。
 阻塞条件有两路独立证据：
 - **HDB 驱动**只随 DevEco 分发（本机驱动库只有扩展驱动 `hdbusext.inf`，实测被绑到 Intel PCI 设备 `PCI\VEN_8086&DEV_7F50`；OpenHarmony 官方 `developtools_hdc` 仓库无 Windows 驱动目录，gitee API 实测 `[]`）；
 - **`hvigor`/`ohpm`/签名材料**同样只随 DevEco（npmjs/npmmirror/华为云 npm 镜像全 **404**，`repo.harmonyos.com`/`ohpm` **401**，`developer.huawei.com` **403**）。

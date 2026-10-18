@@ -41,5 +41,5 @@ BUILD SUCCESSFUL in 36 s 494 ms
 
 1. **签名**：需在 DevEco 里勾选 `Signing Configs → Automatically generate signature`（用你的华为账号），
    之后同一条命令会产出**已签名** HAP；
-2. **安装到平板**：`hdc list targets` 仍为 `[Empty]`（`HDB Interface` 状态 `Error`，DevEco 5.x 安装目录内**不含** `.inf` 驱动文件，实测搜索为空），
-   两条可行解：① 用 DevEco GUI 的设备连接流程装驱动；② 平板开启**无线调试**后用 `hdc tconn <ip:port>` 直连（绕开 USB 驱动）。
+2. **安装到鸿蒙**：`hdc list targets` 仍为 `[Empty]`（`HDB Interface` 状态 `Error`，DevEco 5.x 安装目录内**不含** `.inf` 驱动文件，实测搜索为空），
+   两条可行解：① 用 DevEco GUI 的设备连接流程装驱动；② 鸿蒙开启**无线调试**后用 `hdc tconn <ip:port>` 直连（绕开 USB 驱动）。

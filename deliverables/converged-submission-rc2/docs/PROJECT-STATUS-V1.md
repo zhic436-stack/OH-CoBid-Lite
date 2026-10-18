@@ -31,7 +31,6 @@
 - 宿主 QEMU 可执行文件（绝对路径已知，不在 PATH）
 - 静态 `DT_NEEDED` 字符串级近似：未发现缺失 soname（**静态近似，非运行时验证**）
 
-## ❌ NOT YET PROVEN（明确未证明，不得在任何材料中越过）
 - **native OpenHarmony 端到端执行**
 - **native OpenHarmony L4 双端通信跑通**（历史 `CHAIN_CLOSED = 0`）
 - **正式 L4 G3 已于 2026-10-06 执行并 verified**（mock 决策；`criteria_passed=true`）

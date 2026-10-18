@@ -10,7 +10,7 @@
 
 已经跑通的东西（每一条都能可核验，不是设计稿）：
 
-- **鸿蒙端真的跑起来了** ， 原生 **ArkTS + ArkUI** 应用（无 WebView）**真编 → 装机 → 前台运行**在 **HarmonyOS 7.0.0 平板镜像**上，界面带随包真实快照与**服务端访问留证**；真编耗时 36 s，未签名 HAP 直接被设备接受。
+- **鸿蒙端真的跑起来了** ， 原生 **ArkTS + ArkUI** 应用（无 WebView）**真编 → 装机 → 前台运行**在 **HarmonyOS 7.0.0 鸿蒙镜像**上，界面带随包真实快照与**服务端访问留证**；真编耗时 36 s，未签名 HAP 直接被设备接受。
 - **跨节点真的发了消息** ， 冻结的桥（`bridge-channel-v1.0-verified` / `cb285c3`）+ DSoftBus 正式 run：**4 条 / 808 字节，零丢包**。
 - **引擎真的走完了完整生命周期** ， 一条人类 objective → 全部必需任务 **DONE** → canonical `PROJECT SUCCESS` → 只读闭包审计 **24/24**，且 `canonical pytest -q` **709 passed**、终态**只提交一次**。
 
@@ -85,7 +85,7 @@ python tools/dashboard_v2_server.py     # v2（展示层升级版）
 | **1 对 6** | 同样的成功率，G3 一个任务调一次模型，一轮 Debate 调六次 | 同上主结果表 |
 | **170.0 对 1413.4** | 平均 tokens，G3 约为 G2 Debate 的 **1/8** | 同上主结果表 |
 | **0.9333 → 1.0000** | 冷启动死锁修复前后：修复前 30 任务 × 2 种子的 60 次任务全被同一个 Agent 抢走，修完参与分布正常 | 同上 |
-| **鸿蒙端已实际运行** | **原生 ArkTS 应用**（ArkUI + `@ohos.net.http`，无 WebView）**真编 → 装机 → 前台运行**在 **HarmonyOS 7.0.0(26.0.0) 平板镜像**（`hdc list targets` = `127.0.0.1:5555`；`aa dump` = `state #FOREGROUND`）。功能：连接主机只读控制台、看 Transport / Agent 拓扑 / Consensus·Lock、一键拉**服务端访问留证**、**离线演示**（随包真实快照 + 六行真实对比条）、**发起一次协商**（需主机 `--allow-run`，二次确认，主机侧留审计）。工程自检：结构 **74** · 契约 **15** · 逻辑 **10** 全绿；`canonical pytest -q` **709 passed** | [`DEVICE-RUN-EVIDENCE.md`](deliverables/converged-submission-rc2/DEVICE-RUN-EVIDENCE.md) · [`evidence/harmonyos-offline-demo.png`](deliverables/converged-submission-rc2/evidence/harmonyos-offline-demo.png) · [`evidence/`](deliverables/converged-submission-rc2/evidence) |
+| **鸿蒙端已实际运行** | **原生 ArkTS 应用**（ArkUI + `@ohos.net.http`，无 WebView）**真编 → 装机 → 前台运行**在 **HarmonyOS 7.0.0(26.0.0) 鸿蒙镜像**（`hdc list targets` = `127.0.0.1:5555`；`aa dump` = `state #FOREGROUND`）。功能：连接主机只读控制台、看 Transport / Agent 拓扑 / Consensus·Lock、一键拉**服务端访问留证**、**离线演示**（随包真实快照 + 六行真实对比条）、**发起一次协商**（需主机 `--allow-run`，二次确认，主机侧留审计）。工程自检：结构 **74** · 契约 **15** · 逻辑 **10** 全绿；`canonical pytest -q` **709 passed** | [`DEVICE-RUN-EVIDENCE.md`](deliverables/converged-submission-rc2/DEVICE-RUN-EVIDENCE.md) · [`evidence/harmonyos-offline-demo.png`](deliverables/converged-submission-rc2/evidence/harmonyos-offline-demo.png) · [`evidence/`](deliverables/converged-submission-rc2/evidence) |
 | **跨节点已验证** | 冻结的桥 `bridge-channel-v1.0-verified` / `cb285c3` + DSoftBus 正式 run：`G3_ohcobid_full` **实发 4 条 / 808 字节，`broadcast_drops = 0`**，`criteria_passed = true`；L3 双端另有 hichain 信任 + CoAP 发现 + 双向 17 字节定向载荷 | [`results/l4-dsoftbus-formal-20261006.json`](results/l4-dsoftbus-formal-20261006.json) · [`adapters/ohos/evidence/qemu-runs/`](adapters/ohos/evidence/qemu-runs) |
 
 主结果表（仓库内文档原文，不是转述）：
@@ -324,7 +324,6 @@ CLI 入口形态唯一、每条已解决的异议都要有 `coverage` 指派。
 
 | 项 | 说明 |
 |---|---|
-| 设备角色 | 本项目使用 HarmonyOS 终端作为用户侧交互入口，展示分布式 Agent 协商过程；核心协商实验与通信验证运行于 OpenHarmony 兼容环境（openEuler Embedded + DSoftBus 兼容栈 + QEMU）中 |
 | 真机 | 未在 OpenHarmony 真机部署 |
 | L4 决策 | `criteria_passed = true`，其中 agent 决策为 mock |
 | 缓存命中率 | 供应商未返回该字段 ⇒ 记为 `unknown`，不填数 |
@@ -349,7 +348,7 @@ Apache-2.0。
 
 运行证据（真编 / 装机 / 前台运行 / 离线演示截图 / 服务端访问记录）见 [deliverables/converged-submission-rc2/DEVICE-RUN-EVIDENCE.md](deliverables/converged-submission-rc2/DEVICE-RUN-EVIDENCE.md)。
 
-仓库内含**可构建的原生 HarmonyOS 工程** [`ohos-app/`](ohos-app/README-BUILD.md)：ArkUI + `@ohos.net.http`，不使用 Web 组件；功能见下表。装到平板需要 DevEco Studio + 华为账号自动签名。
+仓库内含**可构建的原生 HarmonyOS 工程** [`ohos-app/`](ohos-app/README-BUILD.md)：ArkUI + `@ohos.net.http`，不使用 Web 组件；功能见下表。装到鸿蒙需要 DevEco Studio + 华为账号自动签名。
 
 ### 本机快速验证（无需连接设备）
 
@@ -361,10 +360,10 @@ python ohos-app/contract-test.py      # App 与主机接口契约 15 项
 ### 临时回退路径（仅排查网络用，不是目标形态）
 
 主机侧：`python tools/dashboard_v2_server.py --host 0.0.0.0 --port 8001`
-平板侧：浏览器打开 `http://<主机局域网IP>:8001`
+鸿蒙侧：浏览器打开 `http://<主机局域网IP>:8001`
 
-平板上的这一步是**交互与展示**；协商与实验都运行在主机侧。完整步骤、防火墙与留证方式见
-[`docs/TABLET-RUNBOOK.md`](docs/TABLET-RUNBOOK.md)；要装成 App（出 HAP）见 [`ohos-app/README-BUILD.md`](ohos-app/README-BUILD.md)。
+鸿蒙上的这一步是**交互与展示**；协商与实验都运行在主机侧。完整步骤、防火墙与留证方式见
+[`docs/DEVICE-RUNBOOK.md`](docs/DEVICE-RUNBOOK.md)；要装成 App（出 HAP）见 [`ohos-app/README-BUILD.md`](ohos-app/README-BUILD.md)。
 
 ## 配置
 

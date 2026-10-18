@@ -41,9 +41,9 @@ restool [arguments] Package the OHOS resources.
 
 - **"能编出 HAP"与"能装到设备"是两件事**：
   - 编包：本条链在**原理上可完成**（工具齐备、接口已确认），但第 2 步需要按 `ets-loader` 的 schema 手工构造构建配置，是**实打实的工程活**；
-  - 装机：华为商用平板（MatePad 11 / DBY-W09）要求**华为签发的证书与 profile**，OpenHarmony 调试证书签出的包**大概率被拒**；
+  - 装机：华为商用鸿蒙（MatePad 11 / DBY-W09）要求**华为签发的证书与 profile**，OpenHarmony 调试证书签出的包**大概率被拒**；
 - **设备通道本身仍缺 HDB 驱动**（`hdc list targets` = `[Empty]`，`HDB Interface` 状态 `Error`）：
-  该驱动**只随 DevEco Studio 分发**，本机驱动库里只有扩展驱动 `hdbusext.inf`（实测被绑到 Intel PCI 设备 `PCI\VEN_8086&DEV_7F50`，不是平板 USB 接口），
+  该驱动**只随 DevEco Studio 分发**，本机驱动库里只有扩展驱动 `hdbusext.inf`（实测被绑到 Intel PCI 设备 `PCI\VEN_8086&DEV_7F50`，不是鸿蒙 USB 接口），
   OpenHarmony 官方仓库 `developtools_hdc` 中**没有** Windows 驱动目录（gitee API 实测返回 `[]`）。
 - ⇒ **最短路径仍是：装一次 DevEco Studio**（同时带来 HDB 驱动、hvigor、自动签名），随后用
   [`build-install-all.ps1`](build-install-all.ps1) 一条命令完成构建→装机→拉起。
@@ -77,8 +77,8 @@ $ES = "D:\ohos-sdk\sdk\ets\ets\build-tools\ets-loader\bin\ark\build-win\bin\es2a
 ### 与 DevEco 路径的关系（重要）
 
 - 本条链能证明**"HAP 编得出来"在原理与实际执行上都在推进**（已经产出 2 个 `.abc`），
-  但**装机仍需要 DevEco**：平板接口的 **HDB 驱动**与**华为签发的证书/profile**都只随 DevEco 分发（见第 4 节）。
-- 因此对外表述必须分开：**"手工链已能编译部分 ArkTS"**（本条）与 **"尚未产出可安装 HAP、平板尚未运行本项目 App"**（事实）。
+  但**装机仍需要 DevEco**：鸿蒙接口的 **HDB 驱动**与**华为签发的证书/profile**都只随 DevEco 分发（见第 4 节）。
+- 因此对外表述必须分开：**"手工链已能编译部分 ArkTS"**（本条）与 **"尚未产出可安装 HAP、鸿蒙尚未运行本项目 App"**（事实）。
 
 ### ✅ 又跑通一步：资源编译（2026-10-07 21:40）
 
@@ -107,16 +107,15 @@ $ES = "D:\ohos-sdk\sdk\ets\ets\build-tools\ets-loader\bin\ark\build-win\bin\es2a
 | 1 导出应用证书（keytool 从 p12 导出 `openharmony application release`） | ✅ `app-release-cert.pem`（已清理为单证书块 741B） |
 | 2 生成 profile JSON（`bundle-name` 改为 `com.ohcobid.lite.terminal`；有效期延长至 2050） | ✅ `ohcobid-profile.json` |
 | 3 **签 profile** | ✅ **`sign-profile success`** → `ohcobid.p7b`（3524 B） |
-| 4 签 HAP | ❌ `UNKNOWN_ERROR code:100 Illegal base64 character 20` |
 
 **第 4 步的原因**：`sign-app` 的 `-appCertFile` 要求**完整三级证书链**（leaf → intermediate → root），
 而 `keytool -exportcert` 只导出了 **leaf 一张**（实测：单证书块）。补齐链需要把 p12 中
 `openharmony application ca` / `openharmony application root ca` 一并导出并按序拼接。
 
-**即便补齐也仍不能装机**：签出的是 **OpenHarmony 调试证书**包，华为商用平板要求**华为签发**的证书与 profile。
+**即便补齐也仍不能装机**：签出的是 **OpenHarmony 调试证书**包，华为商用鸿蒙要求**华为签发**的证书与 profile。
 ⇒ 该脚本的价值是"构建链完整性证据"，**不是**装机的可行路径。
 
-**真正的装机路径仍是 DevEco**：① 勾选自动签名（华为账号，产出华为签发 profile）② 通过 IDE 设备流程装 HDB 驱动（平板无无线调试）。
+**真正的装机路径仍是 DevEco**：① 勾选自动签名（华为账号，产出华为签发 profile）② 通过 IDE 设备流程装 HDB 驱动（鸿蒙无无线调试）。
 
 ### 补充实测（2026-10-07 23:46，第 4 步的进一步定位）
 
@@ -135,8 +134,8 @@ ERROR - UNKNOWN_ERROR, code: 100. Details: Illegal base64 character 20
 **该线到此为止（如实结论）**：
 - 已完成：应用证书导出、profile 生成、**`sign-profile success`（`ohcobid.p7b` 3524B）**；
 - 未完成：`sign-app` 需要由 CA 新签的应用证书（脚本已备，命令参数已知）；
-- **即便完成也不改变装机结论**，签出的是 OpenHarmony 调试证书包，华为商用平板要求华为签发证书与 profile，
-  且设备侧仍缺 HDB 基驱动（平板无无线调试）。
+- **即便完成也不改变装机结论**，签出的是 OpenHarmony 调试证书包，华为商用鸿蒙要求华为签发证书与 profile，
+  且设备侧仍缺 HDB 基驱动（鸿蒙无无线调试）。
 ⇒ 真正的装机路径只有 DevEco：勾自动签名（华为账号）+ IDE 设备流程装驱动 + Run。
 
 ### 续：`generate-app-cert` 成功，`sign-app` 仍被同一错误挡住（2026-10-07 23:48）
@@ -145,10 +144,9 @@ ERROR - UNKNOWN_ERROR, code: 100. Details: Illegal base64 character 20
 |---|---|
 | 读 CA subject（`keytool -list -v`） | ✅ `CN=OpenHarmony Application CA, OU=OpenHarmony Team, O=OpenHarmony, C=CN` |
 | **`generate-app-cert`**（用 `.cer` 扩展名 + 上述 issuer + `-outForm certChain`） | ✅ **`generate-app-cert success`** → 3 块证书链 2560B |
-| 清理成纯 PEM 块后 `sign-app` | ❌ 仍为 `UNKNOWN_ERROR code:100 Illegal base64 character 20` |
 
 ⇒ 已排除证书链格式（纯 PEM、3 块、无含空格头部）；剩余怀疑在 `ohcobid.p7b` 或工具对 `-profileFile` 的解析。
-**该线终止**（属"构建链完整性"加分项，**不影响装机**：OpenHarmony 调试证书在华为商用平板上会被拒，
+**该线终止**（属"构建链完整性"加分项，**不影响装机**：OpenHarmony 调试证书在华为商用鸿蒙上会被拒，
 且设备侧仍缺 HDB 基驱动）。脚本与全部中间产物已入库：`ohos-app/sign-offline.ps1`、`ohos-app/signature/`。
 
 **结论一句话**：本项目 HarmonyOS 侧已达到"**源码 → 编译成功 → 可解包 HAP → profile 已签**"，

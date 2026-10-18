@@ -31,7 +31,7 @@ ohos-app/
         └── resources/base/{element,media,profile}
 ```
 
-## 三步装到平板
+## 三步装到鸿蒙
 
 **第 1 步（主机侧）**：起控制台，必须监听所有网卡
 ```bash
@@ -45,7 +45,7 @@ python tools/dashboard_v2_server.py --host 0.0.0.0 --port 8001
 2. `File > Project Structure > Signing Configs` → 勾 **Automatically generate signature**（此处必须登录华为开发者账号，**这一步我无法代做**）
 3. 打开 `entry/src/main/ets/pages/Index.ets`，把 `DEFAULT_HOST` 改成你的主机 IP
 
-**第 3 步**：连平板（USB，开启开发者模式 + USB 调试）→ 点运行；或命令行：
+**第 3 步**：连鸿蒙（USB，开启开发者模式 + USB 调试）→ 点运行；或命令行：
 ```bash
 cd ohos-app
 hvigorw assembleHap --mode module -p product=default
@@ -70,8 +70,8 @@ hdc install entry/build/default/outputs/default/entry-default-signed.hap
 
 ## 不需要 App 的临时验证路径（仅用于排查网络）
 
-平板浏览器打开 `http://<主机IP>:8001` 即可看到同一份控制台数据，但**这不是本工程的目标**，
-本工程的目标是让它在鸿蒙设备上作为原生应用运行。见 [`../docs/TABLET-RUNBOOK.md`](../docs/TABLET-RUNBOOK.md)。
+鸿蒙浏览器打开 `http://<主机IP>:8001` 即可看到同一份控制台数据，但**这不是本工程的目标**，
+本工程的目标是让它在鸿蒙设备上作为原生应用运行。见 [`../docs/DEVICE-RUNBOOK.md`](../docs/DEVICE-RUNBOOK.md)。
 
 ## 关于 hvigorw（包装脚本）
 

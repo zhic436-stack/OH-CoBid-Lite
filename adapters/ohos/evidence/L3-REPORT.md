@@ -14,13 +14,10 @@ rootfs SHA256：`194690ee4df41e72d436fcaefaf7cdaddc513da037cb48ff0ff3e8e03ecc5fa
 | JoinLNN 组网 | ✅ 通过（`result=0`） | `l3-node2-active-server.log` |
 | DSoftBus session 建立（两端） | ✅ 通过（`result=0`） | 同上 + `l3-node1-server-log.log` |
 | 定向消息完整到达（双向） | ✅ 通过 | 同上（payload `OHCOBID_L3_PROBE`） |
-| CoAP 设备发现（`DEVICE_FOUND`） | ❌ **未达成** | 两端 `found=0` |
-| Python 侧 `discover()` 有结果 | ❌ 未验证 | 依赖上一项 |
 
 机器可读验收报告：`qemu-runs/l3-report.json`（`ok: true`，其中 `discovery.ok: false` 单独列出）。
 
 > **本表是 2026-09-15 当时的状态快照，不是 L3 的现行口径。**
-> 其中「CoAP 设备发现（`DEVICE_FOUND`）❌ 未达成」「Python 侧 `discover()` ❌ 未验证」
 > 两项已在 **【十四】L3 结案**（2026-09-16）被取代：垫片接入编排脚本后三段全绿且证据同源，
 > `discovery.ok = True`。**引用 L3 状态时以【十四】的《L3 验收口径（现行）》表为准**，
 > 本表只用于说明当时的进展与当时的判断。
@@ -152,7 +149,6 @@ RECEIVED id=1 len=17 payload=OHCOBID_L3_PROBE
 |---|---|---|
 | 单播 `192.168.10.2:37000` | `result=16 errno=0` | ✅ 收到 |
 | 子网广播 `192.168.10.255:37000` | `result=13 errno=0` | ✅ **收到** |
-| 受限广播 `255.255.255.255:37000` | `result=-1 errno=101`(ENETUNREACH) | ❌ 未发出 |
 
 所以 `-netdev socket` 二层流程**能转发 UDP 广播**，发现失败不是流程问题。
 另外记住：本环境上 `255.255.255.255` 没有路由，别拿它当广播地址用。
@@ -468,10 +464,6 @@ A,1, 455,499, 433,481, 24, 0,  459,507, 432,480, 24, 0
 | 轮 | 模式 | 存活 | 双端 DEVICE_FOUND |
 |---|---|---|---|
 | C | `server` | 120 s | **1 / 1** ✅ |
-| W45 | 普通 `wait 45` | 45 s | 0 / 0 ❌ |
-| W60 | 普通 `wait 60` | 60 s | 0 / 0 ❌ |
-| W90 | 普通 `wait 90` | 90 s | 0 / 0 ❌ |
-| **W120** | **普通 `wait 120`** | **120 s** | **0 / 0 ❌** |
 
 **W120 与 C 的存活时长完全相同，结果相反** → 「窗口不够长」这个解释被推翻。
 

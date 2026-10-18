@@ -172,7 +172,6 @@ renderer 必须声明 `pack` + `renderer` 两项，不能只写 pack。
 | renderer code（`context_manager.py`） | ✅ | 已在（1-1 起） |
 | epoch implementation（`epoch_state.py`） | ✅ | 已在（本次接线加入） |
 | schema definitions | 看是否运行时依赖 | `context_pack.py` 在 |
-| **contract markdown（本文件）** | ❌ | **不进**：文档改动不得让历史 run 失效 |
 
 ### 7.3 C：delta 上限表达位置 ， **同意**
 

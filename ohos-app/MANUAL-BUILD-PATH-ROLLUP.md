@@ -37,7 +37,7 @@
 
 即使这条流水线全部跑通、产出一个**用 OpenHarmony 调试证书签名**的 HAP：
 
-1. **装不进华为商用平板**：华为设备要求**华为签发的证书与 profile**；
+1. **装不进华为商用鸿蒙**：华为设备要求**华为签发的证书与 profile**；
 2. **设备通道本身还没通**：`hdc list targets` = `[Empty]`、`HDB Interface` = `Error`，
    HDB 驱动**只随 DevEco Studio 分发**（本机驱动库只有扩展驱动 `hdbusext.inf`，实测被绑到 Intel PCI 设备
    `PCI\VEN_8086&DEV_7F50`；OpenHarmony 官方 `developtools_hdc` 仓库无 Windows 驱动目录，gitee API 实测 `[]`）。
@@ -56,6 +56,6 @@
   再依 `sdkPlugins(projectConfig)` 的顺序驱动打包器（ets-loader 的 `node_modules` 里带 `webpack` ✓ 与 `@rollup/*` ✓）。
 
 **结论**：手工链的 3/4 与 4/4 步属于**"重建 hvigor 内部构建流程"**，是数小时级的工程活；
-即使完成，产物用 OpenHarmony 调试证书签名，**在华为商用平板上大概率被拒装**。
+即使完成，产物用 OpenHarmony 调试证书签名，**在华为商用鸿蒙上大概率被拒装**。
 ⇒ 因此本仓库把这条线**停在 2/4（已产出 `resources.index` 与两个 `.abc`）**并完整记录，不继续投入。
-真正解锁"平板上运行"的仍是**一次 DevEco Studio 安装**（HDB 驱动 + hvigor + 华为签名，三样都只随它分发）。
+真正解锁"鸿蒙上运行"的仍是**一次 DevEco Studio 安装**（HDB 驱动 + hvigor + 华为签名，三样都只随它分发）。

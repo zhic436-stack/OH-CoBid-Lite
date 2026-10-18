@@ -11,7 +11,7 @@
 |---|---|---|---|---|
 | **A. 引擎自主生命周期（r191）** | 一条人类 objective | 进程内（宿主机） | **宿主机** | 无 |
 | **B. 兼容栈跨节点（L4 正式 run）** | 同题集实验 | **DSoftBus**（QEMU 桥 + openEuler Embedded 兼容栈） | **宿主机**（Python Agent） | 兼容栈节点收发包 |
-| **C. 鸿蒙端交互终端（App）** | 用户点按 | HTTP 到宿主机控制台 | **宿主机** | HarmonyOS 鸿蒙设备/平板 |
+| **C. 鸿蒙端交互终端（App）** | 用户点按 | HTTP 到宿主机控制台 | **宿主机** | HarmonyOS 鸿蒙设备/鸿蒙 |
 
 > ⚠️ **口径（与仓库内既有表述一致）**：`results/l4-dsoftbus-formal-20261006.json → transport_run.scope` 原文为
 > 「**OpenHarmony 兼容栈（openEuler Embedded + DSoftBus）经 QEMU 桥；Python Agent 决策仍在宿主机，不是 OpenHarmony 真机侧 Agent 执行**」。
@@ -62,7 +62,7 @@
 | # | 步骤 | 跑在哪里 | 证据 |
 |---|---|---|---|
 | C1 | App 真编 | 宿主机（DevEco hvigor） | `hvigor BUILD SUCCESSFUL`（全量 36 s 29 ms / 增量 1 s 306 ms） |
-| C2 | 装机 | 鸿蒙设备（HarmonyOS 7.0.0 平板镜像） | `hdc install -r … → msg:install bundle successfully.` |
+| C2 | 装机 | 鸿蒙设备（HarmonyOS 7.0.0 鸿蒙镜像） | `hdc install -r … → msg:install bundle successfully.` |
 | C3 | 启动/前台 | 同上 | `aa dump -l → com.ohcobid.lite.terminal:entry:EntryAbility · state #FOREGROUND` |
 | C4 | 界面渲染（离线演示） | 同上 | `deliverables/converged-submission-rc2/evidence/harmonyos-offline-demo.png` |
 | C5 | **用户点按 → 请求到达主机控制台** | 设备 → QEMU NAT（`10.0.2.2`）→ 宿主机 | 控制台 stdout：`[access] 127.0.0.1 /api/overview`、`/api/access-log` |
@@ -76,7 +76,6 @@
 
 ### 5.1 预算类字段**只**界定了轮数/次数，**不蕴含**任何一致性或安全性结论
 
-| 字段 | 实际含义 | ✅ 能推出 | ❌ 不能推出 |
 |---|---|---|---|
 | `MAX_ROUNDS=2`（及 `budget=3` repair / `budget=4` replan） | **允许**的重试/重规划**轮数上限** | 过程**有界**、且**有留痕**（`0 repair_attempt steps（budget=3）`、`replan attempts=1（budget=4）`） | ~~最终一致~~、~~无冲突~~、~~安全执行~~ |
 | `reviewer ≤ 4/task`（实测 `[1,1,1,1]`） | 审查调用**次数上限** | 审查**有界** | 审查**结果正确** |

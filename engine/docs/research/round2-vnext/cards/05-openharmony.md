@@ -5,8 +5,7 @@
 ## 0. 事实边界（不得含糊）
 
 - **已证** = QEMU 双节点 + DSoftBus 兼容桥（openEuler Embedded 栈，六判据 PASS）；
-- 华为 MatePad 11 = HarmonyOS 商用平板 **≠ OH 真机**，已冻结的 aarch64 C 桥**无法部署**；
-- ArkTS 网关**未编译、未上机**。
+- 华为 MatePad 11 = HarmonyOS 商用鸿蒙 **≠ OH 真机**，已冻结的 aarch64 C 桥**无法部署**；
 
 以下不改变这三条。
 

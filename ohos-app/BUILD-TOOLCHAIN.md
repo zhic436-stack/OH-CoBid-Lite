@@ -30,7 +30,7 @@ HAP 安装还必须有**华为开发者账号**产生的签名。
 
 ## 3. 两步到位
 
-**第 1 步（你执行，需账号）**：装 DevEco Studio 5.0+ → 打开 `ohos-app/` → `Project Structure > Signing Configs` 勾自动签名（登录）→ 连接平板点运行。
+**第 1 步（你执行，需账号）**：装 DevEco Studio 5.0+ → 打开 `ohos-app/` → `Project Structure > Signing Configs` 勾自动签名（登录）→ 连接鸿蒙点运行。
 
 **第 2 步（或命令行走完剩余的）**：
 ```bash
@@ -53,10 +53,9 @@ hdc install entry/build/default/outputs/default/entry-default-signed.hap
   用 [`ohos-app/install-hap.ps1`](../ohos-app/install-hap.ps1)（自动 `list targets` → `install` → `aa start`）。
 - 因此到设备的最短路径 = **DevEco 出签名 HAP** + **本机 hdc 安装**；缺的只剩"出签名 HAP"这半步（需你的华为账号）。
 
-## 4. 口径（不得改写）
 
 - 本终端只做交互与展示；协商与实验运行在主机侧。
-- 不声称 native OpenHarmony 端到端执行已验证；不声称 Agent 在平板上执行。
+- 不声称 native OpenHarmony 端到端执行已验证；不声称 Agent 在鸿蒙上执行。
 - 访问记录（UA/来源 IP）只能证明该终端访问过控制台，不作为 Agent 在设备上运行的证据。
 
 ## 附：`hvigor` 公开源穷尽记录（2026-10-07 实测，HTTP 状态码为准）

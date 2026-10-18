@@ -38,10 +38,9 @@
 ## P8 鸿蒙侧：原生终端 + 可复跑的检查
 - 工程 **74/74**（`python ohos-app/verify-structure.py`）· 契约 **15/15**（`contract-test.py`）· 逻辑 **10/10**（`node ohos-app/logic-test.mjs`）。
 - App 能力：连接 · 刷新 · **访问留证** · **离线演示** · **发起协商**（受控端点，默认关闭、零注入面、写服务端审计）。
-- 图：App 截图（装上平板后现场截）+ `docs/HARMONYOS-EVIDENCE.md`。
+- 图：App 截图（装上鸿蒙后现场截）+ `docs/HARMONYOS-EVIDENCE.md`。
 
 ## P9 鸿蒙边界（主动说清，反而加分）
-- 本项目使用 HarmonyOS 终端作为**用户侧交互入口**，展示分布式 Agent 协商过程；核心协商实验与通信验证运行于 OpenHarmony 兼容环境（openEuler Embedded + DSoftBus 兼容栈 + QEMU）中。
 - **未在 OpenHarmony 真机部署**；L4 的 agent 决策为 mock；缓存命中率 `unknown`；不给 token 百分比；UA **不能**证明 Agent 在该设备上运行。
 
 ## P10 工程纪律（我们敢写不能说什么）
@@ -49,7 +48,7 @@
 - 一句话：**说出来的每一句，都能在仓库里点到出处；点不到的，我们标成"设计意图"。**
 
 ## P11 现场演示（5 步）
-- 见 `docs/DEVICE-DEMO-SCRIPT.md`：主机起控制台 → 平板 App 连接 → 看异议 → **平板发起协商** → 断网离线演示 → 留证。
+- 见 `docs/DEVICE-DEMO-SCRIPT.md`：主机起控制台 → 鸿蒙 App 连接 → 看异议 → **鸿蒙发起协商** → 断网离线演示 → 留证。
 
 ## P12 收尾
 - 待办与边界：2×2 补跑（210–420 次，命令与判据已就位）· 真机部署未做 · PPT 像素级 QA 人工。

@@ -7,7 +7,7 @@
 | **这个系统在解决什么问题？** | [`../README.md`](../README.md)（一句话 + 战绩 + 架构）· [`../ENGINE-OVERVIEW.md`](../ENGINE-OVERVIEW.md)（引擎一页） |
 | **架构长什么样？** | [`assets/architecture.png`](assets/architecture.png)（14 模块 / 56 功能点，PNG）· [`architecture.md`](architecture.md) |
 | **你们在鸿蒙上到底做了什么？** | [`HARMONYOS-EVIDENCE.md`](HARMONYOS-EVIDENCE.md)（工程 74 项 + 契约 15 项 + 原生能力 + 到 HAP 的路） |
-| **怎么在平板上跑起来？** | [`DEVICE-DEMO-SCRIPT.md`](DEVICE-DEMO-SCRIPT.md)（5 步现场演示 + 追问应答 + 回退）· [`TABLET-RUNBOOK.md`](TABLET-RUNBOOK.md) |
+| **怎么在鸿蒙上跑起来？** | [`DEVICE-DEMO-SCRIPT.md`](DEVICE-DEMO-SCRIPT.md)（5 步现场演示 + 追问应答 + 回退）· [`DEVICE-RUNBOOK.md`](DEVICE-RUNBOOK.md) |
 | **怎么构建 HAP？** | [`../ohos-app/README-BUILD.md`](../ohos-app/README-BUILD.md) · [`../ohos-app/BUILD-TOOLCHAIN.md`](../ohos-app/BUILD-TOOLCHAIN.md)（工具链实测：SDK 可公开下载、`hvigor` 属 DevEco） |
 | **你们的数字是哪来的？** | [`NUMBER-PROVENANCE.md`](NUMBER-PROVENANCE.md)（每个数字的出处 + 两套数据的角色） |
 | **实验数据全吗？有没有缺的？** | [`DATA-COVERAGE-AUDIT.md`](DATA-COVERAGE-AUDIT.md)（只有 seed 0、2×2 缺格、缺什么、怎么补） |
