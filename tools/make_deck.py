@@ -164,7 +164,7 @@ s = S(); kicker(s, "战绩", 4)
 head(s, "一次真实模型上的完整自主生命周期")
 for i, (n, l, c) in enumerate([("24/24", "闭包审计 R1–R11", CYAN), ("709", "canonical pytest", CYAN),
                               ("1", "终态提交次数", CYAN), ("0", "repair 次数（budget=3）", CYAN)]):
-    big(s, Inches(0.85 + i * 3.0), Inches(2.6), n, l, c, 72, Inches(1.3))
+    big(s, Inches(0.85 + i * 3.0), Inches(2.6), n, l, c, 52, Inches(2.2))
 T(s, Inches(0.85), Inches(4.55), Inches(11.6), Inches(1.4),
   "全部必需任务 DONE → canonical PROJECT SUCCESS → 只读闭包审计全过；ReviewGate 真实裁决 [1,1,1,1]。",
   size=15, color=INK)
@@ -206,8 +206,8 @@ kvpath(s, "证据：results/ablation-3seed-ANALYSIS.md")
 # ---------------- 07 跨节点 ----------------
 s = S(); kicker(s, "跨节点", 7)
 head(s, "真的发出去了：808 字节，零丢包")
-T(s, Inches(0.85), Inches(2.5), Inches(11.6), Inches(1.0), "808", size=96, color=CYAN, bold=True)
-T(s, Inches(0.85), Inches(3.7), Inches(11.6), Inches(0.4), "字节 · 4 条消息 · broadcast_drops = 0 · criteria_passed = true",
+T(s, Inches(0.85), Inches(2.25), Inches(11.6), Inches(1.2), "808", size=76, color=CYAN, bold=True)
+T(s, Inches(0.85), Inches(3.62), Inches(11.6), Inches(0.4), "字节 · 4 条消息 · broadcast_drops = 0 · criteria_passed = true",
   size=15, color=DIM)
 y = Inches(4.75)
 hair(s, Inches(0.85), y, Inches(11.6), HAIR, Pt(1))
