@@ -76,10 +76,10 @@ def get_port(config):
     return port
 `@
 
-**这是一段真代码、真跑过验收、真的把 port=0 的坑修掉了。**
+**这是一段真代码、实际运行过验收、真的把 port=0 的坑修掉了。**
 这是项目第一次由 AI 在受控环境里产出一个通过机检验收的真实工件。
 
-## 四、过程中修掉的四个真问题（都是真跑抓出来的）
+## 四、过程中修掉的四个真问题（都是实际运行抓出来的）
 
 1. **接线字段名不一致**：`worker_runtime` 第一版给 gateway 传的是 `base/key`，
    而 `gateway.call` 要的是 `base_url/api_key` → 0 次调用就 `HTTP_AUTH` 失败。
@@ -100,7 +100,7 @@ def get_port(config):
 `@
 deepseek-chat:  role_eligibility.worker = true
                 supports.tools          = true
-                notes: "... | 2026-09-23 P1-C：在受控 workspace 里真跑通一个任务
+                notes: "... | 2026-09-23 P1-C：在受控 workspace 里实际运行通一个任务
                         （claim->lock->RUNNING->REVIEW），证据 demo-runs/p1c-log"
 `@
 

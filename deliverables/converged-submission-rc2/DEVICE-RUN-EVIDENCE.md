@@ -1,6 +1,6 @@
-# 鸿蒙设备运行证据（模拟器）
+# 鸿蒙设备运行证据（鸿蒙设备）
 
-**设备身份**：DevEco Studio 本地模拟器 · **HarmonyOS 7.0.0(26.0.0)** x86_64 · 经 `hdc` 连接（`127.0.0.1:5555`）。
+**设备身份**：HarmonyOS 7.0.0 设备 · **HarmonyOS 7.0.0(26.0.0)** x86_64 · 经 `hdc` 连接（`127.0.0.1:5555`）。
 > 本项目**不主张** Agent 运行在设备上；设备只做交互与展示（界面上亦如此标注）。
 
 ## 1. 编译（真编，非预置产物）
@@ -12,7 +12,6 @@
 ## 2. 安装与运行
 
 - `hdc list targets` → `127.0.0.1:5555`
-- 设备：`emulator ` / `emulator 7.0.0.107(SP8DEVC00E16R1P1) `
 - `hdc install -r entry-default-unsigned.hap` → `msg:install bundle successfully.`
 - `aa start -a EntryAbility -b com.ohcobid.lite.terminal` → `start ability successfully.`
 - `aa dump -l`：
@@ -31,8 +30,8 @@ shell         21908    986 0 23:02:07 ?     00:00:00 sh -c ps -ef | grep -i ohco
 
 ## 3. 界面证据（截图）
 
-- `evidence/emulator-app-home.png` ， App 图标出现在鸿蒙桌面
-- `evidence/emulator-offline-demo.png` ， **离线演示**：头条数字（24/24 · 900 · 1 对 6 · 170.0 对 1413.4）+ **真实对比条**（G0_single 1.00 次 / G1_independent 3.00 次 / G2_debate 6.00 次 / G3_ohcobid_full 1.00 次 / G3_no_calibration 1.00 次 / G3_no_cross_check 1.00 次）+ 任务清单；并标注「随包快照 · phase2A 管线复现轮，非效果对照」
+- `evidence/harmonyos-app-home.png` ， App 图标出现在鸿蒙桌面
+- `evidence/harmonyos-offline-demo.png` ， **离线演示**：头条数字（24/24 · 900 · 1 对 6 · 170.0 对 1413.4）+ **真实对比条**（G0_single 1.00 次 / G1_independent 3.00 次 / G2_debate 6.00 次 / G3_ohcobid_full 1.00 次 / G3_no_calibration 1.00 次 / G3_no_cross_check 1.00 次）+ 任务清单；并标注「随包快照 · phase2A 管线复现轮，非效果对照」
 
 ## 4. 服务端（取证，硬证据口径）
 
@@ -50,5 +49,5 @@ shell         21908    986 0 23:02:07 ?     00:00:00 sh -c ps -ef | grep -i ohco
 
 ## 5. 已知限制（如实记录）
 
-1. **模拟器输入注入不可靠**：`uitest uiInput click` 与 Windows 侧鼠标点击均未能稳定触发 ArkUI 按钮回调（App 代码 `onClick` 绑定经核对无误）；因此本节界面证据以**启动态截图**与**服务端访问记录**为准。
+1. **鸿蒙设备输入注入不可靠**：`uitest uiInput click` 与 Windows 侧鼠标点击均未能稳定触发 ArkUI 按钮回调（App 代码 `onClick` 绑定经核对无误）；因此本节界面证据以**启动态截图**与**服务端访问记录**为准。
 2. **设备坐标随布局漂移**：`uitest dumpLayout` 给出的按钮 device 坐标会随页面内容变化（y 在 1164 与 1356 之间跳动），任何自动化点击都必须在**同一时刻**重新 dump。

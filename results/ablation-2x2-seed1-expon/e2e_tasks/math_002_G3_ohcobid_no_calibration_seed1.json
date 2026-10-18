@@ -1,0 +1,82 @@
+{
+  "task_id": "math_002",
+  "method": "G3_ohcobid_no_calibration",
+  "seed": 1,
+  "input": {
+    "task_id": "math_002",
+    "category": "math",
+    "prompt": "计算 39 - 57 的结果。只需输出数字。"
+  },
+  "expected": -18,
+  "result": {
+    "method": "G3_ohcobid_no_calibration",
+    "task_id": "math_002",
+    "answer_text": "-18",
+    "selected_agent": "agent_A",
+    "decision": "lock",
+    "statuses": {
+      "agent_B": "pass",
+      "agent_C": "pass"
+    },
+    "trace": [
+      "Bid agent_A = 0.8924",
+      "Bid agent_B = 0.5748",
+      "Bid agent_C = 0.6896",
+      "Score agent_A = 1.5297",
+      "Score agent_B = 0.8711",
+      "Score agent_C = 1.1084",
+      "Allocation -> agent_A",
+      "Cross-check agent_B -> pass",
+      "Cross-check agent_C -> pass",
+      "Lock -> lock"
+    ],
+    "error": null
+  },
+  "messages": [
+    "Bid agent_A = 0.8924",
+    "Bid agent_B = 0.5748",
+    "Bid agent_C = 0.6896",
+    "Score agent_A = 1.5297",
+    "Score agent_B = 0.8711",
+    "Score agent_C = 1.1084",
+    "Allocation -> agent_A",
+    "Cross-check agent_B -> pass",
+    "Cross-check agent_C -> pass",
+    "Lock -> lock"
+  ],
+  "metrics": {
+    "method": "G3_ohcobid_no_calibration",
+    "task_id": "math_002",
+    "category": "math",
+    "seed": 1,
+    "correct": true,
+    "error_kind": null,
+    "quality_reason": null,
+    "error_detected": null,
+    "messages_sent": 4,
+    "messages_received": 8,
+    "bytes_sent": 815,
+    "bytes_received": 1814,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": 0.03759999526664615,
+    "llm_calls": 1,
+    "input_tokens": 70,
+    "output_tokens": 2,
+    "duration_ms": 4792.660699924454,
+    "selected_agent": "agent_A",
+    "decision": "lock",
+    "objection_count": 0,
+    "total_tokens": 72,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "229680b",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

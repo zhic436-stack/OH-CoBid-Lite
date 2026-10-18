@@ -1,0 +1,70 @@
+{
+  "task_id": "constraint_003",
+  "method": "G1_independent",
+  "seed": 2,
+  "input": {
+    "task_id": "constraint_003",
+    "category": "constraint",
+    "prompt": "已知约束：x + y = 15，x - y = -1。求同时满足这两条约束的 x 与 y。输出一个 JSON 对象，包含键 x 和 y，值为整数。"
+  },
+  "expected": {
+    "x": 7,
+    "y": 8
+  },
+  "result": {
+    "method": "G1_independent",
+    "task_id": "constraint_003",
+    "answer_text": "{\"x\": 7, \"y\": 8}",
+    "selected_agent": null,
+    "decision": null,
+    "statuses": {},
+    "trace": [
+      "agent_A（设备 device_agent_A）独立作答",
+      "agent_B（设备 device_agent_B）独立作答",
+      "agent_C（设备 device_agent_C）独立作答",
+      "汇总规则：多数投票，共 2 种不同答案"
+    ],
+    "error": null
+  },
+  "messages": [
+    "agent_A（设备 device_agent_A）独立作答",
+    "agent_B（设备 device_agent_B）独立作答",
+    "agent_C（设备 device_agent_C）独立作答",
+    "汇总规则：多数投票，共 2 种不同答案"
+  ],
+  "metrics": {
+    "method": "G1_independent",
+    "task_id": "constraint_003",
+    "category": "constraint",
+    "seed": 2,
+    "correct": true,
+    "error_kind": null,
+    "quality_reason": null,
+    "error_detected": null,
+    "messages_sent": 0,
+    "messages_received": 0,
+    "bytes_sent": 0,
+    "bytes_received": 0,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": null,
+    "llm_calls": 3,
+    "input_tokens": 306,
+    "output_tokens": 154,
+    "duration_ms": 17445.341399870813,
+    "selected_agent": null,
+    "decision": null,
+    "objection_count": 0,
+    "total_tokens": 460,
+    "actual_llm_calls": 3,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "08a60e8",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

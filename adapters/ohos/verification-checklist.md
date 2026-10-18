@@ -214,8 +214,8 @@ python .\adapters\ohos\verify_qemu_l3.py `
 > `run-20260916-092052/l3-report.json` 的同一运行中通过；Python `discover()`
 > 尚未直接接入该探针路径。
 
-> ⚠️ **本节修正了先前的一个错误判断。** 我曾认为"模拟器触发不了软总线、必须真机"，
-> 更准确的说法是：**DevEco 应用模拟器**确实不行，但
+> ⚠️ **本节修正了先前的一个错误判断。** 我曾认为"鸿蒙设备触发不了软总线、必须真机"，
+> 更准确的说法是：**DevEco 应用鸿蒙设备**确实不行，但
 > **openEuler Embedded + QEMU 这条路官方已实测跑通设备发现**。两者是不同的东西。
 
 ### 依据
@@ -249,7 +249,7 @@ openEuler Embedded SIG 的 DSoftBus 文档给出了完整的 QEMU 部署示例�
 
 | 环境 | 能否触发软总线发现 |
 |---|---|
-| DevEco Studio 应用模拟器（HarmonyOS 应用层） | ❌ 不能 |
+| DevEco Studio 应用鸿蒙设备（HarmonyOS 应用层） | ❌ 不能 |
 | **OpenHarmony / openEuler Embedded + QEMU** | ✅ **能**（官方实测） |
 
 ### 步骤摘要

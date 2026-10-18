@@ -1,0 +1,77 @@
+{
+  "task_id": "resource_004",
+  "method": "G3_ohcobid_no_cross_check",
+  "seed": 2,
+  "input": {
+    "task_id": "resource_004",
+    "category": "resource",
+    "prompt": "总容量为 3。可选物品：A（占用 2，价值 6）；B（占用 1，价值 10）；C（占用 2，价值 6）；D（占用 1，价值 1）。请选出一组物品，使得总价值最大且总占用不超过容量。输出一个 JSON 数组，元素为被选中物品的名称。"
+  },
+  "expected": 16,
+  "result": {
+    "method": "G3_ohcobid_no_cross_check",
+    "task_id": "resource_004",
+    "answer_text": "[\"B\", \"C\"]",
+    "selected_agent": "agent_C",
+    "decision": "lock",
+    "statuses": {},
+    "trace": [
+      "Bid agent_A = 0.8869",
+      "Bid agent_B = 0.5279",
+      "Bid agent_C = 0.7999",
+      "Score agent_A = 1.2714",
+      "Score agent_B = 0.8058",
+      "Score agent_C = 1.4717",
+      "Allocation -> agent_C",
+      "消融：跳过 Cross-check",
+      "Lock -> lock"
+    ],
+    "error": null
+  },
+  "messages": [
+    "Bid agent_A = 0.8869",
+    "Bid agent_B = 0.5279",
+    "Bid agent_C = 0.7999",
+    "Score agent_A = 1.2714",
+    "Score agent_B = 0.8058",
+    "Score agent_C = 1.4717",
+    "Allocation -> agent_C",
+    "消融：跳过 Cross-check",
+    "Lock -> lock"
+  ],
+  "metrics": {
+    "method": "G3_ohcobid_no_cross_check",
+    "task_id": "resource_004",
+    "category": "resource",
+    "seed": 2,
+    "correct": true,
+    "error_kind": null,
+    "quality_reason": null,
+    "error_detected": null,
+    "messages_sent": 3,
+    "messages_received": 6,
+    "bytes_sent": 668,
+    "bytes_received": 1474,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": 0.02043329489727815,
+    "llm_calls": 1,
+    "input_tokens": 135,
+    "output_tokens": 6,
+    "duration_ms": 4993.021100061014,
+    "selected_agent": "agent_C",
+    "decision": "lock",
+    "objection_count": 0,
+    "total_tokens": 141,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "08a60e8",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

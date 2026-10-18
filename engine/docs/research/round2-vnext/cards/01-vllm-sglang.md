@@ -33,7 +33,7 @@
 2. **只准尾部追加**：一切易变字段（step / board / 预算 / 已改文件）只进 ④，绝不进 ①②③。
 3. **观察摘要化 + 引用化**：⑤ 只留最近 N 条原文，更早的降为 `{step, action, sha256(result), 一行摘要, artifact_ref}`（⑥）。直接砍 Worker 多步膨胀。
 4. **前缀亲和调度**（借 `_sort_by_longest_prefix` 与 in-batch）：同 family / 同 ① 的调用成组连续派发；冷缓存时先派一个暖前缀。落 `planner_dispatch.py`；只对 worker 生效，不碰审阅配对。
-5. **本地前缀模拟器**（借 radix tree 思想，作**诊断**不作控制）：纯标准库 radix tree 对 CoBid 自产 prompt 算 prefix-stability ratio。落新增 `prefix_diag.py`。
+5. **本地前缀鸿蒙设备**（借 radix tree 思想，作**诊断**不作控制）：纯标准库 radix tree 对 CoBid 自产 prompt 算 prefix-stability ratio。落新增 `prefix_diag.py`。
 
 ### Context Pack / Prompt Layout 草案
 

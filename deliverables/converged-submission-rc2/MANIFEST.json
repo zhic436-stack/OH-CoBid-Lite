@@ -1,9 +1,9 @@
 ﻿{
-    "status":  "FROZEN_REV9_1",
-    "generated_at":  "2026-10-08 23:11:21",
-    "note":  "rev9 added emulator run evidence; rev9.1 also committed the real HAP artifact and the run-once audit log that .gitignore had excluded",
-    "file_count":  66,
-    "total_bytes":  869936,
+    "status":  "FROZEN_REV11",
+    "generated_at":  "2026-10-17 22:46:42",
+    "note":  "rev11: 媒体（短片/PPT/设备截图）入提交包",
+    "file_count":  69,
+    "total_bytes":  1693813,
     "files":  [
                   {
                       "path":  "demo/demo_config.json",
@@ -61,39 +61,44 @@
                       "sha256":  "127f0d4b95ff2046c5559afb54b18a04be226b493a2e90b6e1442f05c0de351d"
                   },
                   {
+                      "path":  "DEVICE-RUN-EVIDENCE.md",
+                      "bytes":  3052,
+                      "sha256":  "9139ebaa0363e37367793b7faa5d1c209f95582fd09360c1e99424012f791281"
+                  },
+                  {
                       "path":  "docs/ARCHITECTURE-DIAGRAM-SPEC.md",
                       "bytes":  5752,
-                      "sha256":  "78191d8e9c4c2481104d989eecb2e2d9edc1875546c367fb5834485eed6ab16b"
+                      "sha256":  "a31fe4aed85b6eab346288b4c512fd05011d044fe55f8341f7643acb89665982"
                   },
                   {
                       "path":  "docs/DEMO-PLAN-V1.md",
-                      "bytes":  3454,
-                      "sha256":  "ade7f00ecdaa074e7df758d348f33a0bbdb9e11ffe0eaa65c03cd1f990e51b2e"
+                      "bytes":  3448,
+                      "sha256":  "f72c23e655a7144f08ebc2cb313be3a3f13b7dd408a449258b1c8a53f971acfd"
                   },
                   {
                       "path":  "docs/EVIDENCE-HIGHLIGHTS-V1.md",
-                      "bytes":  4633,
-                      "sha256":  "412c0c878d02d71d1aeaee4e7ba701e751222ffc38e62119cc6bd8cf49847a34"
+                      "bytes":  4627,
+                      "sha256":  "f7b71c14cc517494eb9a9635ded0f0f8e864e40acedc2d04bfc1af19fcb902b2"
                   },
                   {
                       "path":  "docs/existing-material-inventory.md",
                       "bytes":  3130,
-                      "sha256":  "6be1a0945b6f5be41374ad67c8179bb7698f8fb3b19a997bc26745a3580b5699"
+                      "sha256":  "d1e5db9016bc931251d62d8a40016834217c51caf0246cf55d1f00ea5d6c4d86"
                   },
                   {
                       "path":  "docs/PROJECT-DESCRIPTION-V1.md",
-                      "bytes":  9703,
-                      "sha256":  "71051830b1d6ebcf7f23696893139ef832b9bec3f7cd6a055bbaa655db67bef6"
+                      "bytes":  9817,
+                      "sha256":  "50db5ee0c3670745d0cae38ab81b8f9872252ed6c7238ebd4bb89a36c86b6d07"
                   },
                   {
                       "path":  "docs/PROJECT-STATUS-V1.md",
-                      "bytes":  3583,
-                      "sha256":  "d8915d3bc811eac57671853772e168814d761bd41959673d8256c713c7f95b5b"
+                      "bytes":  3543,
+                      "sha256":  "90ba9ee26059bcba10ff41a8aaef0b17fb395838e4f93a7240daccf94ed78c7b"
                   },
                   {
                       "path":  "docs/RC2-ENGINE-EVIDENCE-ADDENDUM.md",
-                      "bytes":  3535,
-                      "sha256":  "610cd675db42618f94557de62394c159b5b7fa06d62516f3909a5e985bd53bed"
+                      "bytes":  3185,
+                      "sha256":  "04fd343350879bc4b3c49731d184c81980ddcf72e2f87ec9dd415d917684ca4e"
                   },
                   {
                       "path":  "docs/RC2-EXPERIMENT-CLAIMS.md",
@@ -102,18 +107,18 @@
                   },
                   {
                       "path":  "docs/RC2-OHOS-L4-PREREQUISITES.md",
-                      "bytes":  3180,
-                      "sha256":  "9c6389dc7bf630315105de59b4ce83357f44de6e5f8974f27f250b1dbf2b9388"
+                      "bytes":  3119,
+                      "sha256":  "2a11fa1b2c3de8705ac0ef187b95b8c4ade0073eb214e9abe8d7aada39cfc11a"
                   },
                   {
                       "path":  "docs/RC3-EVIDENCE-DISCIPLINE.md",
-                      "bytes":  3782,
-                      "sha256":  "134016375293bbad9407a095c949459755a8a31f5759ff70d3b3c64279db695b"
+                      "bytes":  3773,
+                      "sha256":  "d209adc36eedcdc253ef1721ed08f553b0ea3b44d36d48b3666290600a7d4dd8"
                   },
                   {
                       "path":  "docs/RC3-HAP-BUILD-EVIDENCE.md",
-                      "bytes":  3452,
-                      "sha256":  "8351cdbf37007466e70adda4e05d820e5a08e875a006d435e56ba28e22516d33"
+                      "bytes":  2709,
+                      "sha256":  "c2146535ed9327fff536eb030c7b1ddd485b91e00528ffa18e99a4ca82743198"
                   },
                   {
                       "path":  "docs/RC3-MECHANISM-ABLATION.md",
@@ -127,33 +132,28 @@
                   },
                   {
                       "path":  "docs/README-COMPETITION-V1.md",
-                      "bytes":  11223,
-                      "sha256":  "39fa9adc39099d2c0782df98fd17d8e622cee8d75243af1909086bd71501dd26"
+                      "bytes":  10770,
+                      "sha256":  "6c577301dbeb645d4da5a5cabc3c1f9473a959bea851ccb110f8beab9409226e"
                   },
                   {
                       "path":  "docs/SUBMISSION-COPY-V1.md",
-                      "bytes":  5845,
-                      "sha256":  "7213ff6f41fb3f51bc3ec35dd99e5e4189d92908af212024956311b99e97798d"
-                  },
-                  {
-                      "path":  "EMULATOR-RUN-EVIDENCE.md",
-                      "bytes":  3432,
-                      "sha256":  "5cf14c5c6f0059e36e6af3df7f2cebbcc6a9bfae1bccef3dfeb1c19f4b17ff77"
-                  },
-                  {
-                      "path":  "evidence/emulator-app-home.png",
-                      "bytes":  96834,
-                      "sha256":  "2c34adf7fa67151635af02f0942c094be4130853c40da7598818c4a6e6e0c5aa"
-                  },
-                  {
-                      "path":  "evidence/emulator-offline-demo.png",
-                      "bytes":  150820,
-                      "sha256":  "5ea05f3d82605fdbfedd2ebd89adb10cf4578da5f61fc50979efb17ebba2a71e"
+                      "bytes":  5686,
+                      "sha256":  "f1f253917b8f2eac858ac80f306dd3551f9b37aa691b09cf487bcec7f5b6d0a7"
                   },
                   {
                       "path":  "evidence/entry-default-unsigned.hap",
                       "bytes":  91454,
                       "sha256":  "7095d28b2c6ff6858c9135479db39d6cb321c39f0d9ed0ed701662a4802b1b56"
+                  },
+                  {
+                      "path":  "evidence/harmonyos-app-home.png",
+                      "bytes":  96834,
+                      "sha256":  "2c34adf7fa67151635af02f0942c094be4130853c40da7598818c4a6e6e0c5aa"
+                  },
+                  {
+                      "path":  "evidence/harmonyos-offline-demo.png",
+                      "bytes":  150820,
+                      "sha256":  "5ea05f3d82605fdbfedd2ebd89adb10cf4578da5f61fc50979efb17ebba2a71e"
                   },
                   {
                       "path":  "evidence/ohcobid-lite-terminal.hap",
@@ -162,8 +162,8 @@
                   },
                   {
                       "path":  "evidence/README.md",
-                      "bytes":  877,
-                      "sha256":  "768a7eb774df6bfbee5e43a11dde7641baad3b0112c5258ad18eb6bea6da00f1"
+                      "bytes":  1312,
+                      "sha256":  "e0a9d1b8303f9dc57e8565a508bcf1d0d6317f3a1e1cfe876cc2dc47a4b23824"
                   },
                   {
                       "path":  "evidence/run-logs/BUILD.log",
@@ -197,8 +197,8 @@
                   },
                   {
                       "path":  "evidence-cards/evidence-cards.md",
-                      "bytes":  1247,
-                      "sha256":  "584316bb7ea2d7cc770ce55e989a0d54c1e6d38d94043c51c4b46b6ef0192e8c"
+                      "bytes":  1121,
+                      "sha256":  "80019c3f4cf55abfcc0366e7ed43fd6f7acac39db8f207bf37e1df023f710ebe"
                   },
                   {
                       "path":  "internal-validation/material-claim-validation.json",
@@ -236,9 +236,24 @@
                       "sha256":  "a316eebbf502cd6460a315d7ff87936d32b4777234593e96234dbe649cc5001d"
                   },
                   {
+                      "path":  "media/device-offline-demo.png",
+                      "bytes":  150820,
+                      "sha256":  "5ea05f3d82605fdbfedd2ebd89adb10cf4578da5f61fc50979efb17ebba2a71e"
+                  },
+                  {
+                      "path":  "media/ohcobid-demo-60s.mp4",
+                      "bytes":  482343,
+                      "sha256":  "e87cbf4f7c52a5a009d1dc08621bf33404f3fd6997def0f92baeb5a026b66925"
+                  },
+                  {
+                      "path":  "media/OH-CoBid-Lite-deck.pptx",
+                      "bytes":  191084,
+                      "sha256":  "7756e8def5f4a8ca63699293f4bab1c7333fc116f071ffe086426ee0631f8976"
+                  },
+                  {
                       "path":  "PHASE2C-FINAL-REPORT.md",
-                      "bytes":  2555,
-                      "sha256":  "9308f1074784e0f382c090361c151311b3e59b45b2261ee85f9a2df2300c36e3"
+                      "bytes":  2552,
+                      "sha256":  "4519bdd54363d29ce2dd18e79f43e270c22664792b2441e42907297901523390"
                   },
                   {
                       "path":  "presentation/CoBid-Competition-Presentation-V1.html",
@@ -247,8 +262,8 @@
                   },
                   {
                       "path":  "presentation/CoBid-Competition-Presentation-V1.md",
-                      "bytes":  6902,
-                      "sha256":  "4c976ec1bb30f4a0b95929ad0b600d21c19dd98f1c75f9e086ac60b98e7525a8"
+                      "bytes":  5390,
+                      "sha256":  "616671deca0ae5d9360485500e2ceb0da70ae0dd708fef075378edc7688f5c8b"
                   },
                   {
                       "path":  "presentation/CoBid-Competition-Presentation-V1.pptx",
@@ -267,28 +282,28 @@
                   },
                   {
                       "path":  "RC2-ACCEPTANCE.md",
-                      "bytes":  1617,
-                      "sha256":  "d4a9e1bacb5860e14945323e5a0d477c13943e267e4bb664f9a6212543fbe209"
+                      "bytes":  1594,
+                      "sha256":  "381de1d050cbf09e3b1c7527564ec8499c2ac02a5e6fa503a19e5bb4b6223043"
                   },
                   {
                       "path":  "RC2-FROZEN.json",
-                      "bytes":  16385,
-                      "sha256":  "a3bfe5dd23a76866c91aa1b8923a850457ff038c5aad502f1b6aa99eb5afa00f"
+                      "bytes":  16915,
+                      "sha256":  "2009773b00cd455d75d50405a94dae7be2a20247615a5fd4a8aebfcf103e6514"
                   },
                   {
                       "path":  "README.md",
-                      "bytes":  3244,
-                      "sha256":  "1ed9c53f6de530a133fcbf8031efc3d302ef6183e67795f48af03e0a0f20037b"
+                      "bytes":  3241,
+                      "sha256":  "78c5bab6026da97f472ffc139c2f9a066cc622d994e32a24b4e5e43b945a84a5"
                   },
                   {
                       "path":  "submission/SUBMISSION-COPY-FINAL-CANDIDATE.md",
-                      "bytes":  4798,
-                      "sha256":  "8ed28cbd1677384011f7b912cf6a19ad68b89b54f822e444f54d73246b7d4453"
+                      "bytes":  5089,
+                      "sha256":  "9fb61331ec83ad979465449013ca511012c4f0be931b99bcb3aee5f5e6159ec0"
                   },
                   {
                       "path":  "SUBMISSION-INDEX.md",
-                      "bytes":  7273,
-                      "sha256":  "5ccfff6b2387acac1ac0e47ca3bae0c39f2b064c575935b711b8fbc50e2ab277"
+                      "bytes":  9407,
+                      "sha256":  "101f7b44e8939eaba14f21c7d288337ceba9c19af944846b01ddd9db00dab1d8"
                   },
                   {
                       "path":  "visual-assets-manifest.json",

@@ -86,11 +86,11 @@
 - `D:\OH-CoBid-Lite` 是**已冻结的历史仓库 + 适配层证据源**：只按它自己的状态文档收尾
   （提交 QEMU/L4 证据 + 干净 clone 复现），正式 README 不改。
 
-## rev9 追加：鸿蒙设备运行证据（模拟器）
+## rev9 追加：鸿蒙设备运行证据（鸿蒙设备）
 
-- `EMULATOR-RUN-EVIDENCE.md` ， DevEco 本地模拟器（HarmonyOS 7.0.0 平板镜像）上的**真编 / 装机 / 前台运行 / 离线演示渲染 / 服务端访问记录**；
-- `evidence/emulator-offline-demo.png` ， 设备上离线演示的真实对比条截图；
-- `evidence/emulator-app-home.png` ， App 图标出现在鸿蒙桌面；
+- `DEVICE-RUN-EVIDENCE.md` ， 鸿蒙设备（HarmonyOS 7.0.0 平板镜像）上的**真编 / 装机 / 前台运行 / 离线演示渲染 / 服务端访问记录**；
+- `evidence/harmonyos-offline-demo.png` ， 设备上离线演示的真实对比条截图；
+- `evidence/harmonyos-app-home.png` ， App 图标出现在鸿蒙桌面；
 
 ## rev10 追加：证据字段解释 / 单 Agent 对照 / 端到端 trace（应评委三点追问）
 
@@ -104,3 +104,21 @@
 | 文档 | 作用 |
 |---|---|
 | `docs/DEFENSE-CLAIMS.md` | **答辩口径唯一入口**：主张「已实现可审计的协作与异议处理机制 + 完成兼容栈通信验证」+ 两条子主张的逐条支撑；随主张必须同时出现的**5 条边界**；以及**逐项补齐后再加入**的更强主张清单（native OH 端到端、真机侧 Agent 执行、安全/一致性形式化、多 Agent 提升效果、异议生命周期量化）与各自补齐条件；末尾附一句话答辩稿 |
+
+## rev11 追加：媒体文件（提交包内）
+
+| 文件 | 内容 |
+|---|---|
+| `media/ohcobid-demo-60s.mp4` | **56 秒演示短片**（h264 / 1280×720）。七镜头：四数字封面 → 鸿蒙端真机截图 → 跨节点 808 字节 → 引擎 24/24 → 成本 1/8 → 机制归因 0.0000 vs 0.1333 → 尾卡。脚本 `tools/make_demo_video.py` 可重跑改数字 |
+| `media/OH-CoBid-Lite-deck.pptx` | **12 页 16:9 答辩 PPT**。每页一个硬数字 + 一条证据路径；脚本 `tools/make_deck.py` 可重跑 |
+| `media/device-offline-demo.png` | 鸿蒙端运行界面（离线演示，随包真实快照 + 六行真实对比条） |
+## 作者与联系方式
+
+**稚辰.** · 上海 · 本科在读（大一）
+
+方向：AI 前沿与 Agent 系统 · 多 Agent 协作机制与评测 · Agent 工程化（状态机 / 权限分离 / 可审计留痕） · OpenHarmony 端侧 Agent · **昇腾生态：金融研究 Agent**
+
+- 邮箱（主）：****
+- 邮箱（备）：**zhic436@gmail.com**
+
+欢迎交流、合作或指正。

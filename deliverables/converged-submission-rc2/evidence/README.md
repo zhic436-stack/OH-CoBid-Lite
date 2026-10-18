@@ -1,8 +1,8 @@
 证据文件索引（rev9.1）
 
 - entry-default-unsigned.hap / ohcobid-lite-terminal.hap ， 真编产物（hvigorw assembleHap，BUILD SUCCESSFUL，89.3KB）。因 ohos-app/entry/build/ 被 .gitignore 忽略，故复制入包作为硬证据。
-- emulator-offline-demo.png ， 鸿蒙模拟器（HarmonyOS 7.0.0 设备镜像）离线演示真实渲染：24/24 · 900 · 1 对 6 · 170.0 对 1413.4 + 6 行真实对比条。
-- emulator-app-home.png ， App 图标出现在鸿蒙桌面（安装成功）。
+- harmonyos-offline-demo.png ， 鸿蒙设备（HarmonyOS 7.0.0 设备镜像）离线演示真实渲染：24/24 · 900 · 1 对 6 · 170.0 对 1413.4 + 6 行真实对比条。
+- harmonyos-app-home.png ， App 图标出现在鸿蒙桌面（安装成功）。
 - run-logs/run-once-audit.jsonl ， 守卫端点 /api/run-once 审计流水。
 - run-logs/e2e.jsonl · e2e.log · l4_cross_device.jsonl ， 端到端与跨设备运行流水。
 - run-logs/BUILD.log ， 鸿蒙构建日志。

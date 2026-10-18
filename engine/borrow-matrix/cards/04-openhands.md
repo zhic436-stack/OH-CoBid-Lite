@@ -5,7 +5,7 @@
 - ⚠️ 子代理报告「现名 Agent Canvas」，**这条只出现一次、未二次复核，引用时需再确认**
 
 ## 1 解决什么问题
-让 Coding Agent 在有隔离的 workspace 里真跑命令/改文件，并把全过程作为**可回放事件流**服务化。
+让 Coding Agent 在有隔离的 workspace 里实际运行命令/改文件，并把全过程作为**可回放事件流**服务化。
 
 ## 2 核心机制（均实抓源码）
 - **事件流**：`openhands-sdk/openhands/sdk/event/base.py`（Event / EventID / ROOT_PARENT_ID / LLMConvertibleEvent）+ `sdk/conversation/event_store.py`（EventLog：**一事件一文件、parent 链 path_to_root、.eventlog.lock**）

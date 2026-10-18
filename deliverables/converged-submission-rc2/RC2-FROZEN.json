@@ -1,5 +1,5 @@
-﻿{
-    "status":  "FROZEN_REV9_1",
+{
+    "status":  "FROZEN_REV11",
     "package":  "package-rc2",
     "derived_from":  "package-rc1",
     "rc1_frozen_at":  "2026-09-29 22:59:14",
@@ -187,11 +187,11 @@
     "revision":  8,
     "rev9_built_at":  "2026-10-08 23:02:30",
     "rev9_added":  [
-                       "EMULATOR-RUN-EVIDENCE.md",
-                       "evidence/emulator-offline-demo.png",
-                       "evidence/emulator-app-home.png"
+                       "DEVICE-RUN-EVIDENCE.md",
+                       "evidence/harmonyos-offline-demo.png",
+                       "evidence/harmonyos-app-home.png"
                    ],
-    "rev9_note":  "HarmonyOS 7.0.0 emulator run evidence added (real build/install/foreground + offline demo rendering + server-side access records). Physical tablet HDB driver remains unresolved and is recorded separately.",
+    "rev9_note":  "HarmonyOS 7.0.0 HarmonyOS run evidence added (real build/install/foreground + offline demo rendering + server-side access records). Physical tablet HDB driver remains unresolved and is recorded separately.",
     "rev9_1_added":  [
                          "evidence/entry-default-unsigned.hap",
                          "evidence/ohcobid-lite-terminal.hap",
@@ -201,5 +201,10 @@
                          "evidence/run-logs/e2e.log",
                          "evidence/run-logs/l4_cross_device.jsonl",
                          "evidence/run-logs/BUILD.log"
-                     ]
+                     ],
+    "rev11_added":  [
+                        "media/ohcobid-demo-60s.mp4",
+                        "media/OH-CoBid-Lite-deck.pptx",
+                        "media/device-offline-demo.png"
+                    ]
 }

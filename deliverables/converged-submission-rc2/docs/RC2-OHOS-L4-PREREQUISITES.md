@@ -15,7 +15,7 @@
 
 ## 2. 重建步骤（顺序执行，每步留痕）
 
-1. **安装 QEMU**（需你授权；本机无 `qemu-system-aarch64`）：安装 aarch64 system emulator 后确认
+1. **安装 QEMU**（需你授权；本机无 `qemu-system-aarch64`）：安装 aarch64 system HarmonyOS 后确认
    `qemu-system-aarch64 --version` 可用。
 2. **取回 guest 镜像**到 `D:\oee-img\`：kernel `zImage` + rootfs
    `openeuler-image-qemu-aarch64-20240807202916.rootfs.cpio.gz`（openEuler Embedded 官方镜像；

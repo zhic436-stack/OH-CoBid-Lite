@@ -67,8 +67,8 @@ QEMU C 桥走 softbus session + TCP；ArkTS 真通道走 `abilityConnectionManag
 ### (c) 分阶段路线
 
 - **P0 已证** = QEMU 双节点 DSoftBus 兼容桥六判据 PASS（冻结）。
-- **P1**：已证 `transports.py` 接缝与 loopback 两臂不变性；**待证** dsoftbus 臂真跑 3 任务 × 1 seed（当前 `l4_cross_device.json` 是 loopback，**不得当跨设备引用**）。
-- **P2 待证**：ArkTS 网关改用 `abilityConnectionManager` 或 `proxyChannelManager`，在 OH 标准系统模拟器 / QEMU 编译上机，判据 OPEN / SEND / RECV / HEARTBEAT 四元组。
+- **P1**：已证 `transports.py` 接缝与 loopback 两臂不变性；**待证** dsoftbus 臂实际运行 3 任务 × 1 seed（当前 `l4_cross_device.json` 是 loopback，**不得当跨设备引用**）。
+- **P2 待证**：ArkTS 网关改用 `abilityConnectionManager` 或 `proxyChannelManager`，在 OH 标准系统鸿蒙设备 / QEMU 编译上机，判据 OPEN / SEND / RECV / HEARTBEAT 四元组。
 - **P3 待证**：真机需 OH 设备（**非 HarmonyOS 商用机**）+ DevEco 签名 HAP；MatePad 11 只能另走华为签名，**不构成 OH 真机证据**。
 - **P4 待证**：只读 board 镜像 + Evidence Executor 上机，**最终裁决仍在 PC 侧程序**（I6）。
 

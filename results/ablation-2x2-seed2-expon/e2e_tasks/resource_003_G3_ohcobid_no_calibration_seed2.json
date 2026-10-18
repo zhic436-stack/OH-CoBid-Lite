@@ -1,0 +1,82 @@
+{
+  "task_id": "resource_003",
+  "method": "G3_ohcobid_no_calibration",
+  "seed": 2,
+  "input": {
+    "task_id": "resource_003",
+    "category": "resource",
+    "prompt": "总容量为 7。可选物品：A（占用 3，价值 1）；B（占用 5，价值 3）；C（占用 3，价值 1）；D（占用 4，价值 8）。请选出一组物品，使得总价值最大且总占用不超过容量。输出一个 JSON 数组，元素为被选中物品的名称。"
+  },
+  "expected": 9,
+  "result": {
+    "method": "G3_ohcobid_no_calibration",
+    "task_id": "resource_003",
+    "answer_text": "[\"D\"]",
+    "selected_agent": "agent_A",
+    "decision": "lock_disputed",
+    "statuses": {
+      "agent_B": "objection",
+      "agent_C": "objection"
+    },
+    "trace": [
+      "Bid agent_A = 1.0000",
+      "Bid agent_B = 0.6559",
+      "Bid agent_C = 0.6721",
+      "Score agent_A = 1.6513",
+      "Score agent_B = 1.0087",
+      "Score agent_C = 1.0723",
+      "Allocation -> agent_A",
+      "Cross-check agent_B -> objection",
+      "Cross-check agent_C -> objection",
+      "Lock -> lock_disputed"
+    ],
+    "error": null
+  },
+  "messages": [
+    "Bid agent_A = 1.0000",
+    "Bid agent_B = 0.6559",
+    "Bid agent_C = 0.6721",
+    "Score agent_A = 1.6513",
+    "Score agent_B = 1.0087",
+    "Score agent_C = 1.0723",
+    "Allocation -> agent_A",
+    "Cross-check agent_B -> objection",
+    "Cross-check agent_C -> objection",
+    "Lock -> lock_disputed"
+  ],
+  "metrics": {
+    "method": "G3_ohcobid_no_calibration",
+    "task_id": "resource_003",
+    "category": "resource",
+    "seed": 2,
+    "correct": false,
+    "error_kind": "F4_verifiable",
+    "quality_reason": "价值不是最优: 实际 8，最优 9",
+    "error_detected": true,
+    "messages_sent": 8,
+    "messages_received": 12,
+    "bytes_sent": 1777,
+    "bytes_received": 2790,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": 0.06066670175641775,
+    "llm_calls": 1,
+    "input_tokens": 135,
+    "output_tokens": 3,
+    "duration_ms": 5069.693200057372,
+    "selected_agent": "agent_A",
+    "decision": "lock_disputed",
+    "objection_count": 2,
+    "total_tokens": 138,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "08a60e8",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

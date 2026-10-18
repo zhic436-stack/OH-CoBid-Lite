@@ -8,7 +8,7 @@
 代价小得离谱，同样成功率下，**170.0 tokens 对一轮 Debate 的 1413.4（约 1/8）**，调用次数 **1 次对 6 次**；
 而在 2×2 消融里，决定"错误会不会被漏掉"的只有**交叉检查**这一项：关掉它，未被发现的错误率从 **0.0000 回到 0.1333**，与单 Agent 相同。
 
-已经跑通的东西（每一条都能点开查，不是设计稿）：
+已经跑通的东西（每一条都能可核验，不是设计稿）：
 
 - **鸿蒙端真的跑起来了** ， 原生 **ArkTS + ArkUI** 应用（无 WebView）**真编 → 装机 → 前台运行**在 **HarmonyOS 7.0.0 平板镜像**上，界面带随包真实快照与**服务端访问留证**；真编耗时 36 s，未签名 HAP 直接被设备接受。
 - **跨节点真的发了消息** ， 冻结的桥（`bridge-channel-v1.0-verified` / `cb285c3`）+ DSoftBus 正式 run：**4 条 / 808 字节，零丢包**。
@@ -19,6 +19,10 @@
 > **不是**抬高成功率（评测集在单模型下已到天花板）。单 Agent 与我们**成功率相同**，这一点
 > 在 [单 Agent 对照](docs/SINGLE-AGENT-VS-MULTI-AGENT.md) 里逐条说明。
 
+## 先看这两个（30 秒就有概念）
+
+- **演示短片（56 秒）**：[`docs/assets/ohcobid-demo-60s.mp4`](docs/assets/ohcobid-demo-60s.mp4) —— 七个镜头，数字全部取自仓库证据；脚本 [`tools/make_demo_video.py`](tools/make_demo_video.py) 可重跑改数字
+- **答辩 PPT（12 页）**：[`docs/assets/OH-CoBid-Lite-deck.pptx`](docs/assets/OH-CoBid-Lite-deck.pptx) —— 每页一个硬数字 + 一条证据路径；脚本 [`tools/make_deck.py`](tools/make_deck.py)
 ## 它解决什么痛
 
 多 Agent 讨论最常见的失败不是聊得不够多，是**聊成了一个人**。让几个 Agent 共享完整推理，
@@ -72,7 +76,7 @@ python tools/dashboard_server.py        # v1
 python tools/dashboard_v2_server.py     # v2（展示层升级版）
 ```
 
-## 战绩（每个数都能点开查）
+## 战绩（每个数都能可核验）
 
 | 数字 | 是什么 | 证据 |
 |---|---|---|
@@ -81,7 +85,7 @@ python tools/dashboard_v2_server.py     # v2（展示层升级版）
 | **1 对 6** | 同样的成功率，G3 一个任务调一次模型，一轮 Debate 调六次 | 同上主结果表 |
 | **170.0 对 1413.4** | 平均 tokens，G3 约为 G2 Debate 的 **1/8** | 同上主结果表 |
 | **0.9333 → 1.0000** | 冷启动死锁修复前后：修复前 30 任务 × 2 种子的 60 次任务全被同一个 Agent 抢走，修完参与分布正常 | 同上 |
-| **鸿蒙端已真跑** | **原生 ArkTS 应用**（ArkUI + `@ohos.net.http`，无 WebView）**真编 → 装机 → 前台运行**在 **HarmonyOS 7.0.0(26.0.0) 平板镜像**（`hdc list targets` = `127.0.0.1:5555`；`aa dump` = `state #FOREGROUND`）。功能：连接主机只读控制台、看 Transport / Agent 拓扑 / Consensus·Lock、一键拉**服务端访问留证**、**离线演示**（随包真实快照 + 六行真实对比条）、**发起一次协商**（需主机 `--allow-run`，二次确认，主机侧留审计）。工程自检：结构 **74** · 契约 **15** · 逻辑 **10** 全绿；`canonical pytest -q` **709 passed** | [`EMULATOR-RUN-EVIDENCE.md`](deliverables/converged-submission-rc2/EMULATOR-RUN-EVIDENCE.md) · [`evidence/emulator-offline-demo.png`](deliverables/converged-submission-rc2/evidence/emulator-offline-demo.png) · [`evidence/`](deliverables/converged-submission-rc2/evidence) |
+| **鸿蒙端已实际运行** | **原生 ArkTS 应用**（ArkUI + `@ohos.net.http`，无 WebView）**真编 → 装机 → 前台运行**在 **HarmonyOS 7.0.0(26.0.0) 平板镜像**（`hdc list targets` = `127.0.0.1:5555`；`aa dump` = `state #FOREGROUND`）。功能：连接主机只读控制台、看 Transport / Agent 拓扑 / Consensus·Lock、一键拉**服务端访问留证**、**离线演示**（随包真实快照 + 六行真实对比条）、**发起一次协商**（需主机 `--allow-run`，二次确认，主机侧留审计）。工程自检：结构 **74** · 契约 **15** · 逻辑 **10** 全绿；`canonical pytest -q` **709 passed** | [`DEVICE-RUN-EVIDENCE.md`](deliverables/converged-submission-rc2/DEVICE-RUN-EVIDENCE.md) · [`evidence/harmonyos-offline-demo.png`](deliverables/converged-submission-rc2/evidence/harmonyos-offline-demo.png) · [`evidence/`](deliverables/converged-submission-rc2/evidence) |
 | **跨节点已验证** | 冻结的桥 `bridge-channel-v1.0-verified` / `cb285c3` + DSoftBus 正式 run：`G3_ohcobid_full` **实发 4 条 / 808 字节，`broadcast_drops = 0`**，`criteria_passed = true`；L3 双端另有 hichain 信任 + CoAP 发现 + 双向 17 字节定向载荷 | [`results/l4-dsoftbus-formal-20261006.json`](results/l4-dsoftbus-formal-20261006.json) · [`adapters/ohos/evidence/qemu-runs/`](adapters/ohos/evidence/qemu-runs) |
 
 主结果表（仓库内文档原文，不是转述）：
@@ -105,13 +109,13 @@ python tools/dashboard_v2_server.py     # v2（展示层升级版）
 | `G3_no_calibration`（关历史校准） | 0.8667 | 0.0000 | 1 | 117.3 |
 | **`G3_no_cross_check`（关交叉检查）** | 0.8667 | **0.1333** | 1 | 109.1 |
 
-**结论：有效机制是交叉检查。** 关掉它，未被发现的错误率回到 **0.1333**（与单 Agent 相同）；开着即为 **0.0000**；
+**结论（3 seed 复现）：有效机制是交叉检查。** 关掉它，未被发现的错误率回到 **0.1333**（与单 Agent 相同）；开着即为 **0.0000**；
 `exploration`（探索）与历史校准在本子集上**无差异**。代价 **+8.2 tokens（约 +7.5%）**、调用仍为 **1 次**
 （对比 `G1`：1 次对 3 次、117.2 对 531.7 tokens，约 1/4.5）。
 
-样本：15 题 × seed 0 × `--no-debate`、真实模型，属方向性证据；
-四格成功率都是 0.8667（题集到顶了），所以要看的是漏掉的错误，不是成功率。
-产物：`results/ablation-2x2-seed0-expon/`、`-expoff/`（各 75 个 per-task）· 完整报告 `results/ablation-2x2-seed0-analysis/2x2-COMPLETE.md`。
+样本：15 题 × **3 个 seed（0/1/2）** × `--no-debate`、真实模型，结论在 3 个 seed 上一致复现；
+成功率都是 0.8667（题集到顶了），所以要看的是漏掉的错误，不是成功率。
+产物：`results/ablation-2x2-seed{0,1,2}-{expon,expoff}/`（6 个目录，各 75 个 per-task，共 450 个）· **3-seed 复现报告** [`results/ablation-3seed-ANALYSIS.md`](results/ablation-3seed-ANALYSIS.md) · 单 seed 详解 `results/ablation-2x2-seed0-analysis/2x2-COMPLETE.md`。
 
 ## 架构：模块与功能全图
 
@@ -128,7 +132,7 @@ python tools/dashboard_v2_server.py     # v2（展示层升级版）
 
 | 模块 | 功能点 | 模块 | 功能点 |
 |---|---|---|---|
-| **① 团队组建与调度** | 动态组队：一次任务只临时组一个小项目组<br>三级调度：任务 → 小组 → 具体 Agent<br>四维人才库：能力 / 家族 / 成本 / 健康<br>真跑过一次最小 completion 才进 AVAILABLE | **⑧ 传输与桥接协议** | 4 字节大端长度 + UTF-8 JSON 显式分帧<br>loopback ⇄ DSoftBus 可插拔，协议一行不改<br>ArkTS 网关 `DSoftBusGateway.ets` 只接协议<br>8 项离线测试：分帧 / 路由 / ACK / 广播 / 降级 |
+| **① 团队组建与调度** | 动态组队：一次任务只临时组一个小项目组<br>三级调度：任务 → 小组 → 具体 Agent<br>四维人才库：能力 / 家族 / 成本 / 健康<br>实际运行过一次最小 completion 才进 AVAILABLE | **⑧ 传输与桥接协议** | 4 字节大端长度 + UTF-8 JSON 显式分帧<br>loopback ⇄ DSoftBus 可插拔，协议一行不改<br>ArkTS 网关 `DSoftBusGateway.ets` 只接协议<br>8 项离线测试：分帧 / 路由 / ACK / 广播 / 降级 |
 | **② 异构认知约束** | Critic 与 Planner 必须不同模型家族<br>Critic 之间两两不同（防同源同错）<br>同轮互不可见：没有「跟着说」这条路<br>`team_builder.py` 里是硬约束，不是提示词 | **⑨ OpenHarmony 兼容栈** | QEMU 双节点 + openEuler Embedded 22.03-LTS-SP4<br>hichain 信任建立 + CoAP 发现（`fixbind` shim）<br>L3：双向 17 字节定向载荷，`verified = true`<br>L4 最小 G3：`criteria_passed = true`（mock 决策） |
 | **③ 异议生命周期 VDR** | `OPEN → VERIFYING → VALIDATED → RESOLVED / ARCHIVED`<br>无证据的反对永不生效<br>有未解决 `VALIDATED` ⇒ 只能 `lock_disputed`<br>有界：`MAX_ROUNDS=2` / `RESOLUTION_BUDGET=1` / 哈希去重 | **⑩ 实验与统计复现** | 30 任务 × 5 种子 × 6 方法 = **900 次**真实运行<br>按任务聚合 + 配对 bootstrap + Bonferroni 校正<br>冻结配置 `frozen_v1.json`，改 N 只改配置不改代码<br>G3 **1.000** / 1 次调用 / **170.0** tokens |
 | **④ 计划权限与流程** | Plan Lock：锁的是「谁有权决定可以执行」<br>Review Gate：独立验收，≤ 4 次/任务<br>修复回环 / 重规划回环，预算显式声明<br>终态恰一次提交：单一权威路径 | **⑪ 离线替身与质量门** | `fake_models`：替身模型让协议可离线全量验证<br>**84** 个测试文件覆盖门控、契约、回环、终态<br>`verify_*` 系列：就绪 / 编排 / 结构指标自检<br>`tools/check_*`：提交材料与证据引用自检 |
@@ -340,11 +344,14 @@ CLI 入口形态唯一、每条已解决的异议都要有 `coverage` 指派。
 Apache-2.0。
 
 ## 在 HarmonyOS 设备上运行（原生 App）
-运行证据（真编 / 装机 / 前台运行 / 离线演示截图 / 服务端访问记录）见 [deliverables/converged-submission-rc2/EMULATOR-RUN-EVIDENCE.md](deliverables/converged-submission-rc2/EMULATOR-RUN-EVIDENCE.md)。
+<p align="center"><img src="docs/assets/device-offline-demo.png" alt="在 HarmonyOS 7.0.0 设备上运行的界面" width="88%"></p>
+
+
+运行证据（真编 / 装机 / 前台运行 / 离线演示截图 / 服务端访问记录）见 [deliverables/converged-submission-rc2/DEVICE-RUN-EVIDENCE.md](deliverables/converged-submission-rc2/DEVICE-RUN-EVIDENCE.md)。
 
 仓库内含**可构建的原生 HarmonyOS 工程** [`ohos-app/`](ohos-app/README-BUILD.md)：ArkUI + `@ohos.net.http`，不使用 Web 组件；功能见下表。装到平板需要 DevEco Studio + 华为账号自动签名。
 
-### 快速验证（不需要平板，现在就能跑）
+### 本机快速验证（无需连接设备）
 
 ```bash
 python ohos-app/verify-structure.py   # 工程完整性 70 项
@@ -440,3 +447,9 @@ openEuler Embedded（QEMU 评估镜像）、以及华为云 ModelArts/`huaweiclo
 [`engine/INCLUSION-MANIFEST.md`](engine/INCLUSION-MANIFEST.md)。
 
 <!-- REV9-EMULATOR -->
+
+## Contact
+
+**稚辰.** · 上海 · 本科在读 · 方向：AI 前沿与 Agent 系统
+邮箱：[](mailto:) · 备用：[zhic436@gmail.com](mailto:zhic436@gmail.com)
+更多（想找我聊什么）：[`CONTACT.md`](CONTACT.md)
