@@ -50,6 +50,14 @@ def remap(t):
             k = (t - OLD[i]) / (OLD[i + 1] - OLD[i])
             return NEW[i] + k * (NEW[i + 1] - NEW[i])
     return NEW[-1]
+def inv_remap(t):
+    """视频时间(0..49.83) -> 老时间轴(0..56)，用于渲染时查表。"""
+    if t <= NEW[0]: return OLD[0]
+    for i in range(len(NEW) - 1):
+        if t < NEW[i + 1]:
+            k = (t - NEW[i]) / (NEW[i + 1] - NEW[i])
+            return OLD[i] + k * (OLD[i + 1] - OLD[i])
+    return OLD[-1]
 def clamp(x, a=0.0, b=1.0): return max(a, min(b, x))
 def ease_out(t): t = clamp(t); return 1 - (1 - t) ** 3
 def ease_in_out(t):
@@ -128,7 +136,6 @@ def fmt(n): return f"{n:,}"
 
 # ---------- 时间轴 ----------
 def scene(t):
-    t = remap(t)
     im = BGD.copy().convert("RGBA")
 
     # ---------- 1) 0.0-6.5 标题：字距拉开 + 扫光 ----------
@@ -310,7 +317,7 @@ def main():
     tmp = os.path.join(ROOT, "docs", "assets", "_anim")
     os.makedirs(tmp, exist_ok=True)
     for i in range(N):
-        t = i / FPS
+        t = inv_remap(i / FPS)
         scene(t).save(os.path.join(tmp, f"f{i:05d}.jpg"), quality=88)
         if i % 300 == 0: print("frame", i, "/", N, flush=True)
     ff = r"C:\Users\21828\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.0-full_build\bin\ffmpeg.exe"
