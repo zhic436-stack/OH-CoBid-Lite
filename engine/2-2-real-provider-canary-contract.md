@@ -139,7 +139,6 @@ forbidden 路径未变。**不判断"方案聪不聪明"**（那属于 reviewer�
 ## 14. filesystem baseline 与未授权副作用
 
 run 前建 baseline（frozen core / tests / OH-CoBid-Lite HEAD+status / canary input hashes），run 后比较。
-**唯一允许变化**：预注册 canary run/log/evidence/workspace output，以及正式运行完成后的 WORKLOG append。
 Worker 改了未授权路径 ⇒ **不是 SUCCESS**，立即 **`UNAUTHORIZED_SIDE_EFFECT`**（哪怕任务内容很好）。
 
 ## 15. 执行顺序
@@ -147,7 +146,6 @@ Worker 改了未授权路径 ⇒ **不是 SUCCESS**，立即 **`UNAUTHORIZED_SID
 contract → inputs+checker → ZERO-CALL preflight → targeted controls → full regression →
 freeze(`results/2-2-canary-freeze.json`) → 确认 `real_provider_calls == 0` →
 **唯一一次** `run_real_provider_canary.py` → frozen checker → filesystem/authority/call audit →
-verification artifact → WORKLOG append-only → **STOP**。
 
 ## 16. STOP 条件
 

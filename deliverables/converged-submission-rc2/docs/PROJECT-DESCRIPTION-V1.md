@@ -101,7 +101,6 @@ Propose ──▶ Blind Critique ──▶ Evidence Gate ──▶ Bounded Repai
 
 - 分解结果必须通过**确定性校验**（结构与可执行性），否则 `DISPATCH_INVALID`。
 - 能力不可行时**结构化早退**（`PLANNER_CAPABILITY_INFEASIBLE`），而不是让执行阶段莫名失败。
-- 规划器**不把答案预先写进任务提示**，任务必须是"要做的事"，不是"要抄的答案"。
 
 ---
 

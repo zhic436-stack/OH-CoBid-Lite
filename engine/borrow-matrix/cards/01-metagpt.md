@@ -10,7 +10,6 @@
 ## 2 核心机制（均带源码路径）
 ① **Role 反应循环** `_observe/_think/_act/_react` — `metagpt/roles/role.py`
 ② **共享环境消息总线** `publish_message` + history — `metagpt/environment/base_env.py`（class Environment）
-③ **出版物式交接**：Message(cause_by/sent_from/send_to) + Document — `metagpt/schema.py`；产物落盘（`actions/write_prd.py` 的 `_save_competitive_analysis`、`actions/design_api.py` 的 `_save_data_api_design/_save_seq_flow`）
 ④ **任务 DAG 分解与拓扑排序**：`Plan._topological_sort` + `Task.dependent_task_ids` — `metagpt/schema.py`；WriteTasks — `metagpt/actions/project_management.py`
 ⑤ **状态存档与成本闸**：`Team.serialize/deserialize` + `serialize_decorator` — `metagpt/team.py`；`CostManager` + `Team.invest/_check_balance` → `NoMoneyException` — `metagpt/utils/cost_manager.py`
 ⑥ **Worker 执行**：`RunCode.run_script/_install_requirements`（subprocess）— `metagpt/actions/run_code.py`

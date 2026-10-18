@@ -186,7 +186,6 @@ v1 候选规则（**全部可机检、无模型参与**）：
 
 ### 质量硬门（任一退化 ⇒ **token 再低也判失败**）
 
-1. 任务必须**同样完成**（跑到 `SUBMITTED` 且合同通过）
 2. Evidence 必须**同样 PASS**（`python -m pytest sandbox/test_port_util.py -q` 退出码 0）
 3. 不得产生**新的越界写或协议错误**（`unexpected_changes` 为空、无 `BAD_ACTION`）
 
@@ -233,7 +232,6 @@ action 数、recon 数、步数。
 5. `test_context_manager.py`：确定性、七层边界、I7 边界、⑦ 黑名单、④⑤ 有界性、
    "同样的状态 ⇒ 同样的 messages"（scheme 2 的前提）。
 6. 全量回归（当前 174 项）必须继续全绿；**legacy 黄金向量不得变**。
-7. 冻结 A/B 判据 → 按 §十 执行 → 写报告 + WORKLOG。
 
 ---
 

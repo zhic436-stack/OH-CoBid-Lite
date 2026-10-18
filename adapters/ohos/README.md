@@ -55,7 +55,6 @@ const dm = distributedDeviceManager.createDeviceManager('com.example.ohcobid');
 dm.on('discoverSuccess', (data) => { /* data.device: DeviceBasicInfo */ });
 dm.on('deviceStateChange', (data) => { /* data.action / data.device */ });
 dm.startDiscovering({ discoverTargetType: 1 });
-// 退出页面时务必 stopDiscovering() + off(...)
 ```
 
 ### 2. 信任绑定（**能通信的前提**）

@@ -150,7 +150,6 @@ Allocation 恰好一次、Lock 恰好一次。任何让轮数随结果变化的�
 Bid → Allocation 在形式上与 1980 年 Reid Smith 的 **Contract Net Protocol（合同网）**
 同源：都是"招标 — 投标 — 授予"。
 
-因此答辩时必须主动说明差异，否则会被质疑"这只是把老协议搬到新平台"。本项目的增量在：
 
 1. **校准机制**：合同网默认投标者自评可信，本项目用历史成功率归一化 LLM 自报的置信度
    （`CalibratedBid = RawBid * (SuccessRate + eps) / (MeanBid + eps)`）；

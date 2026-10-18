@@ -1,7 +1,6 @@
 # 1-1 v3 方案设计：L3 / epoch-segment 上下文布局
 
 > 状态：**设计稿，待裁定**。本文只设计，不含施工授权。
-> 前提：**A 已裁决为 unrecoverable**（见 WORKLOG 2026-09-25），旧日志考古终结；
 > v1 的 dry-run 一脉永久降级为 historical approximate analysis only；
 > 精确 structural readiness baseline **只从 event schema v2 之后的新真实运行开始积累**。
 > 主任务定义（用户 2026-09-25）：核心问题不是「怎样让 append_only 永远等于 1」，

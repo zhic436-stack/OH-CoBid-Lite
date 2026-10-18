@@ -37,7 +37,6 @@ required_tools / evidence / affected_resources / plan_refs`。
 4. **dependencies 必须存在**（含自依赖检测）；
 5. **DAG 无环**（Kahn 拓扑排序，成环时给出涉事节点）；
 6. **capability 必须来自能力词表**（词表 = 注册表里全部模型 capabilities 的并集，当前 9 个词）；
-7. **任务不得越出已锁定方案范围**：每个任务必须给出 `plan_refs`，至少一段是**方案原文**且 >= 12 字；
 8. **候选 Agent 硬门**：`AVAILABLE` + `role_eligibility[worker]` 为真 + `required_capabilities` 全被覆盖
    + （若要求 tools）`supports.tools` 为真；**缺一不可**；
 9. **约束不得丢失**：ledger 里状态为 `RESOLVED` 的异议（=真发生过且被修好的缺陷）必须被
