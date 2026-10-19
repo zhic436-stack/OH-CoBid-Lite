@@ -85,6 +85,22 @@ def main():
 
     missing_media = [k for k in REQUIRED_MEDIA if not os.path.exists(os.path.join(ROOT, k))]
     unreferenced = [k for k in REQUIRED_MEDIA if os.path.exists(os.path.join(ROOT, k)) and refs[k] == 0]
+    # 仓库规模（只告警）：跟踪文件数 + 体积最大的三个目录
+    try:
+        tracked = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True,
+                                 encoding="utf-8", errors="replace").stdout.splitlines()
+    except Exception:
+        tracked = []
+    tracked_file_count = len(tracked)
+    dir_sizes = {}
+    for rel in tracked:
+        top = rel.split("/")[0] if "/" in rel else "(root)"
+        try:
+            dir_sizes[top] = dir_sizes.get(top, 0) + os.path.getsize(os.path.join(ROOT, rel))
+        except OSError:
+            continue
+    top_dirs = sorted(((k, round(v / (1024 * 1024), 1)) for k, v in dir_sizes.items()),
+                      key=lambda x: -x[1])[:3]
     big = tracked_big()
 
     report = {
@@ -94,6 +110,8 @@ def main():
         "required_media_unreferenced": unreferenced,
         "placeholders": placeholders,
         "big_files_gt_3mb": big,
+        "tracked_file_count": tracked_file_count,
+        "top_dirs_mb": top_dirs,
     }
     # 致命项：死链、必需媒体缺失/未被引用。告警项：占位符、大文件（不阻塞 CI）。
     failed = bool(dead or missing_media or unreferenced)
@@ -113,6 +131,7 @@ def main():
         print(f"[占位符] {len(placeholders)} 处")
         for p in placeholders[:20]:
             print(f"  · {p['in']} 含 {p['token']}")
+        print(f"[仓库规模] 跟踪文件 {tracked_file_count} 个 · 前三大目录 {top_dirs}")
         print(f"[大文件 > {BIG_FILE_MB}MB] {len(big)} 个")
         for b in big[:10]:
             print(f"  · {b['mb']}MB  {b['file']}")
