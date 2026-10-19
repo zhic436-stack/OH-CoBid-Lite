@@ -1,9 +1,9 @@
-﻿{
-    "status":  "FROZEN_REV11",
-    "generated_at":  "2026-10-17 22:46:42",
-    "note":  "rev11: 媒体（短片/PPT/设备截图）入提交包",
+{
+    "status":  "FROZEN_REV12",
+    "generated_at":  "2026-10-20 00:42:17",
+    "note":  "rev12: 视频去重——媒体唯一来源为仓库 docs/assets/ohcobid-demo.mp4，包内 media/README.md 说明该约定",
     "file_count":  69,
-    "total_bytes":  1693813,
+    "total_bytes":  1432309,
     "files":  [
                   {
                       "path":  "demo/demo_config.json",
@@ -62,8 +62,8 @@
                   },
                   {
                       "path":  "DEVICE-RUN-EVIDENCE.md",
-                      "bytes":  3052,
-                      "sha256":  "9139ebaa0363e37367793b7faa5d1c209f95582fd09360c1e99424012f791281"
+                      "bytes":  2986,
+                      "sha256":  "87fbfcb2845fdd60353a2023ef98807c74f43ae76a2f318d15c5ad2cedd0f9d4"
                   },
                   {
                       "path":  "docs/ARCHITECTURE-DIAGRAM-SPEC.md",
@@ -87,13 +87,13 @@
                   },
                   {
                       "path":  "docs/PROJECT-DESCRIPTION-V1.md",
-                      "bytes":  9817,
-                      "sha256":  "50db5ee0c3670745d0cae38ab81b8f9872252ed6c7238ebd4bb89a36c86b6d07"
+                      "bytes":  9703,
+                      "sha256":  "6da3841349682985d52e1a0ab284ca47ae47299612c1f2e361e46a20afff8211"
                   },
                   {
                       "path":  "docs/PROJECT-STATUS-V1.md",
-                      "bytes":  3543,
-                      "sha256":  "90ba9ee26059bcba10ff41a8aaef0b17fb395838e4f93a7240daccf94ed78c7b"
+                      "bytes":  3466,
+                      "sha256":  "438c8379d441a9c0a1fe4931b9ee5e418c43072c15febc4575c4714ac1696d03"
                   },
                   {
                       "path":  "docs/RC2-ENGINE-EVIDENCE-ADDENDUM.md",
@@ -107,13 +107,13 @@
                   },
                   {
                       "path":  "docs/RC2-OHOS-L4-PREREQUISITES.md",
-                      "bytes":  3119,
-                      "sha256":  "2a11fa1b2c3de8705ac0ef187b95b8c4ade0073eb214e9abe8d7aada39cfc11a"
+                      "bytes":  3120,
+                      "sha256":  "5ed60810f791b11f3ab43c524027cff33098862ffb3b87994954a6b4b9c159f4"
                   },
                   {
                       "path":  "docs/RC3-EVIDENCE-DISCIPLINE.md",
-                      "bytes":  3773,
-                      "sha256":  "d209adc36eedcdc253ef1721ed08f553b0ea3b44d36d48b3666290600a7d4dd8"
+                      "bytes":  3297,
+                      "sha256":  "6dcaf9241fdb1213f1d6efc5dd44a82ca355aa6a199783a084ff284dee87b52c"
                   },
                   {
                       "path":  "docs/RC3-HAP-BUILD-EVIDENCE.md",
@@ -127,8 +127,8 @@
                   },
                   {
                       "path":  "docs/RC3-PPT-SKELETON.md",
-                      "bytes":  4368,
-                      "sha256":  "a03787a0aef16d5b2143df66379034e36336d556cfb2149cad9f99963471bd0d"
+                      "bytes":  4191,
+                      "sha256":  "b9689266c6870b8d17b135287261d9bf219e71ca18fb622a2033f3cc24ab3afd"
                   },
                   {
                       "path":  "docs/README-COMPETITION-V1.md",
@@ -241,14 +241,14 @@
                       "sha256":  "5ea05f3d82605fdbfedd2ebd89adb10cf4578da5f61fc50979efb17ebba2a71e"
                   },
                   {
-                      "path":  "media/ohcobid-demo-60s.mp4",
-                      "bytes":  482343,
-                      "sha256":  "e87cbf4f7c52a5a009d1dc08621bf33404f3fd6997def0f92baeb5a026b66925"
+                      "path":  "media/OH-CoBid-Lite-deck.pptx",
+                      "bytes":  411807,
+                      "sha256":  "dc9aae4d1be2a7f905fdebf57b5bf8557f7fb04116193e3c4e89985d9d2284d1"
                   },
                   {
-                      "path":  "media/OH-CoBid-Lite-deck.pptx",
-                      "bytes":  191084,
-                      "sha256":  "7756e8def5f4a8ca63699293f4bab1c7333fc116f071ffe086426ee0631f8976"
+                      "path":  "media/README.md",
+                      "bytes":  405,
+                      "sha256":  "26578c3e47dfec0191cb79de8f2a2a2ec7cd76e1b393098f4b232c0e9d8e31c7"
                   },
                   {
                       "path":  "PHASE2C-FINAL-REPORT.md",
@@ -287,8 +287,8 @@
                   },
                   {
                       "path":  "RC2-FROZEN.json",
-                      "bytes":  16915,
-                      "sha256":  "2009773b00cd455d75d50405a94dae7be2a20247615a5fd4a8aebfcf103e6514"
+                      "bytes":  17132,
+                      "sha256":  "f8910153e83e43ed1a039e6fcd9b3edf35c91b51bbe7209323528f09b78eda5f"
                   },
                   {
                       "path":  "README.md",
@@ -298,12 +298,12 @@
                   {
                       "path":  "submission/SUBMISSION-COPY-FINAL-CANDIDATE.md",
                       "bytes":  5089,
-                      "sha256":  "9fb61331ec83ad979465449013ca511012c4f0be931b99bcb3aee5f5e6159ec0"
+                      "sha256":  "5bbe8f9d9b1766c596c7a59628332232d1cef27a72c7136d45c6bf31d3eed772"
                   },
                   {
                       "path":  "SUBMISSION-INDEX.md",
-                      "bytes":  9407,
-                      "sha256":  "101f7b44e8939eaba14f21c7d288337ceba9c19af944846b01ddd9db00dab1d8"
+                      "bytes":  9810,
+                      "sha256":  "ab72ed7359f4a8f9d13b71058c1e9e2a7d80b56d522dc2431d9ccced7d281471"
                   },
                   {
                       "path":  "visual-assets-manifest.json",

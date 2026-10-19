@@ -1,5 +1,5 @@
 {
-    "status":  "FROZEN_REV11",
+    "status":  "FROZEN_REV12",
     "package":  "package-rc2",
     "derived_from":  "package-rc1",
     "rc1_frozen_at":  "2026-09-29 22:59:14",
@@ -203,7 +203,7 @@
                          "evidence/run-logs/BUILD.log"
                      ],
     "rev11_added":  [
-                        "media/ohcobid-demo-60s.mp4",
+                        "media/README.md（视频唯一来源：docs/assets/ohcobid-demo.mp4）",
                         "media/OH-CoBid-Lite-deck.pptx",
                         "media/device-offline-demo.png"
                     ]
