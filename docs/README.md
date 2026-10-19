@@ -49,8 +49,8 @@
 
 | 文档 | 内容 |
 |---|---|
-| [`openharmony关联证据.md`](openharmony关联证据.md) | **面向 OpenHarmony 的关联证据**：用了什么 / 设计未实现什么 / 不得怎么说 / 答辩问答预案 |
-| [`鸿蒙终端接入证据.md`](鸿蒙终端接入证据.md) | **真机接入证据**：MatePad 11 的 UA 原文、访问日志、网络拓扑、口径边界 |
+| `openharmony关联证据.md` | **面向 OpenHarmony 的关联证据**：用了什么 / 设计未实现什么 / 不得怎么说 / 答辩问答预案 |
+| `鸿蒙终端接入证据.md` | **真机接入证据**：MatePad 11 的 UA 原文、访问日志、网络拓扑、口径边界 |
 | [`通信底座冻结-v1.0.md`](通信底座冻结-v1.0.md) | **主入口**：冻结范围 7 项 / 六项预登记判据 / 实测数字链 / 四层根因分类 / 遗留项 / 引用规则 |
 | [`retrospective-l3.md`](retrospective-l3.md) | L3 复盘：双节点 DSoftBus 第一次打通的完整过程（含失败尝试与根因定位） |
 | `../adapters/ohos/evidence/qemu-runs/*-bridge/` | 验收证据目录：`verdict.txt` / `verdict.json` / `build_id.txt` / 两端原始 bridge 日志 |
@@ -61,7 +61,7 @@
 |---|---|
 | [`phase2A-report.md`](phase2A-report.md) | 本轮最适合进 PPT 的三个亮点 + 正确措辞（含"不要怎么写"） |
 | [`通信底座冻结-v1.0.md`](通信底座冻结-v1.0.md) | 工程故事主线：四层根因 + 两次观测层假象 |
-| [`合规缺口清单.md`](合规缺口清单.md) | 合规对照与剩余缺口 |
+| `合规缺口清单.md` | 合规对照与剩余缺口 |
 | [`../deliverables/`](../deliverables) | 作品简介 / 视频脚本 / 项目文档（**答辩 pptx 草稿为内部产物，不入库**，见 `deliverables/README.md`） |
 
 > `results/`、`adapters/ohos/evidence/`、`docs/`。需要「当时为什么这么决定」的追溯，请在本机的内部知识层查。
