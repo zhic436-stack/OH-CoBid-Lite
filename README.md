@@ -21,7 +21,7 @@
 
 ## 先看这两个（30 秒就有概念）
 
-- **演示短片（56 秒）**：[`docs/assets/ohcobid-demo.mp4`](docs/assets/ohcobid-demo.mp4) —— 七个镜头，数字全部取自仓库证据；脚本 [`tools/make_demo_video.py`](tools/make_demo_video.py) 可重跑改数字
+- **演示短片（45 秒）**：[`docs/assets/ohcobid-demo.mp4`](docs/assets/ohcobid-demo.mp4) —— Manim 矢量动画，六幕：痛点 → 异议撞门 → 16 项硬点 → 真实数据 → 产业定位；脚本 [`tools/make_demo_video.py`](tools/make_demo_video.py) 可重跑改数字
 - **答辩 PPT（12 页）**：[`docs/assets/OH-CoBid-Lite-deck.pptx`](docs/assets/OH-CoBid-Lite-deck.pptx) —— 每页一个硬数字 + 一条证据路径；脚本 [`tools/make_deck.py`](tools/make_deck.py)
 ## 它解决什么痛
 
@@ -163,7 +163,7 @@ python tools/dashboard_v2_server.py     # v2（展示层升级版）
 计划锁定（Plan Lock）管的是「谁有权决定这件事可以开始执行」；
 验收（Review Gate）管的是「交付物是否真的达标」。两条线分开跑，
 模型在两边都只能提供认知，说「完成」不算完成。而且验收有上限，每个任务最多问 4 次。
-`engine/docs/P1A-Plan-Lock到DAG.md`、`engine/docs/P1D-交叉验收.md`、`engine/review_gate.py`
+`engine/P1A-Plan-Lock到DAG.md`、`engine/P1D-交叉验收.md`、`engine/review_gate.py`
 
 ### 四 · 双层审计：计划期契约门 + 只读闭包审计
 
@@ -183,7 +183,7 @@ token 数据分三级：`fact`（权威响应/台账）、`computed`（我们自
 
 恢复走 `workflow_fingerprint`：代码变了，旧 run **拒绝静默恢复**，逼你显式处理。
 避免的是最隐蔽的一类事故，拿着错的血缘继续跑，还相信自己有可恢复性。
-`engine/vdc_resumable.py`、`engine/docs/P0-可恢复Run.md`
+`engine/vdc_resumable.py`、`engine/P0-可恢复Run.md`
 
 ### 七 · 一套协议，换传输不改一行
 
@@ -213,7 +213,7 @@ Critic 必须与 Planner 不同模型家族，Critic 之间也两两不同。同
 **3. 权限分离：模型管认知，程序管权限。**
 规划阶段与验收阶段分开跑。模型说「完成」不算完成，验收器独立判断，而且有上限，每个任务最多问它 4 次，
 实测 `[1,1,1,1]`（`engine/EVIDENCE-RUNS/r191/closure-24of24.log`）。
-`engine/review_gate.py`、`engine/docs/P1A-Plan-Lock到DAG.md`、`engine/docs/P1D-交叉验收.md`
+`engine/review_gate.py`、`engine/P1A-Plan-Lock到DAG.md`、`engine/P1D-交叉验收.md`
 
 **4. 终态只提交一次，而且有测试守着。**
 终态写入的权威只有一条路径，状态机是传递的，不允许两个地方各自宣布「完成」。
@@ -222,7 +222,7 @@ Critic 必须与 Planner 不同模型家族，Critic 之间也两两不同。同
 **5. 跑挂了的 run 能续，且不许悄悄续错。**
 恢复走 `workflow_fingerprint`：代码变了，旧 run 会被拒绝静默恢复，逼你显式处理。
 这条很硬，也最容易被人忽略。
-`engine/vdc_resumable.py`、`engine/docs/P0-可恢复Run.md`、`engine/docs/P0-真实恢复验收.md`
+`engine/vdc_resumable.py`、`engine/P0-可恢复Run.md`、`engine/docs/P0-真实恢复验收.md`
 
 **6. 认领与资源锁串行化，多 Worker 抢不到同一份东西。**
 `engine/resource_locks.py`、`engine/docs/P1B-认领与资源锁.md`
@@ -411,9 +411,9 @@ OH-CoBid-Lite/
 | [`docs/ohos_native_design.md`](docs/ohos_native_design.md) | OpenHarmony 侧设计（含未做部分） |
 | [`engine/0-1A-Token-Accounting.md`](engine/0-1A-Token-Accounting.md) | token 计量层与数据分级纪律 |
 | [`engine/0-1B-Token-Budget-Shadow.md`](engine/0-1B-Token-Budget-Shadow.md) | 影子预算 |
-| [`engine/docs/P0-可恢复Run.md`](engine/docs/P0-可恢复Run.md) | 可恢复 run |
-| [`engine/docs/P1A-Plan-Lock到DAG.md`](engine/docs/P1A-Plan-Lock到DAG.md) | 计划锁定到 DAG |
-| [`engine/docs/P1D-交叉验收.md`](engine/docs/P1D-交叉验收.md) | 交叉验收 |
+| [`engine/P0-可恢复Run.md`](engine/P0-可恢复Run.md) | 可恢复 run |
+| [`engine/P1A-Plan-Lock到DAG.md`](engine/P1A-Plan-Lock到DAG.md) | 计划锁定到 DAG |
+| [`engine/P1D-交叉验收.md`](engine/P1D-交叉验收.md) | 交叉验收 |
 | [`deliverables/converged-submission-rc2/SUBMISSION-INDEX.md`](deliverables/converged-submission-rc2/SUBMISSION-INDEX.md) | 提交面单源口径 |
 
 ## 复现实验与校验
