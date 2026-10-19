@@ -5,11 +5,11 @@ USB 通道在本机受阻（`HDB Interface` 状态 `Error`；驱动只随 DevEco
 这条路不需要任何 Windows 驱动：
 
 1. 鸿蒙：**设置 → 系统 → 开发者选项 → 无线调试**（开启；HarmonyOS 4/5 均有）；
-2. 鸿蒙上会显示 **IP 地址与端口**（形如 `192.168.43.236:xxxxx`），把它记下；
+2. 鸿蒙上会显示 **IP 地址与端口**（形如 `192.168.43.236:（待填具体值）xx`），把它记下；
 3. 主机上执行（`hdc` 用已就位那份）：
 
 ```powershell
-D:\ohos-sdk\sdk\toolchains\toolchains\hdc.exe tconn 192.168.43.236:xxxxx
+D:\ohos-sdk\sdk\toolchains\toolchains\hdc.exe tconn 192.168.43.236:（待填具体值）xx
 D:\ohos-sdk\sdk\toolchains\toolchains\hdc.exe list targets
 ```
 

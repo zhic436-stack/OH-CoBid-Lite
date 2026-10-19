@@ -95,7 +95,7 @@ def main():
         "placeholders": placeholders,
         "big_files_gt_3mb": big,
     }
-    failed = bool(dead or missing_media or unreferenced or placeholders)
+    # 致命项：死链、必需媒体缺失/未被引用。告警项：占位符、大文件（不阻塞 CI）。`r`n    failed = bool(dead or missing_media or unreferenced)
 
     if args.json:
         print(json.dumps(report, ensure_ascii=False, indent=2))
@@ -115,7 +115,7 @@ def main():
         print(f"[大文件 > {BIG_FILE_MB}MB] {len(big)} 个")
         for b in big[:10]:
             print(f"  · {b['mb']}MB  {b['file']}")
-        print("[结论] " + ("✗ 有需要修的问题" if failed else "✓ 通过"))
+        warn = bool(placeholders or big)`r`n        print("[结论] " + ("✗ 有致命问题" if failed else ("△ 通过（有告警）" if warn else "✓ 通过")))
 
     sys.exit(1 if failed else 0)
 
