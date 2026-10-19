@@ -21,3 +21,17 @@ python tools/check_links.py
    必须重算 `MANIFEST.json`，否则体检会失败。
 2. 若你的环境里 `python -m pytest` 报 `No module named pytest`，说明用的是没装开发依赖的解释器；换用装了 `pytest>=8` 的那个即可
    （本机记录：`D:\python\python.exe` 带 pytest 9.1.1）。
+### 跑全量测试会"很慢"，不是挂死
+
+`tests/test_bridge_channel_evidence.py` 里有一组测试会启动子进程并 `communicate(timeout=120)`，
+它们在**没有本地桥 peer** 的机器上会一直等到超时。所以：
+
+```bash
+# 只想快速验证（推荐，20 秒超时 + 首个失败即停）
+python -m pytest -q --timeout=20 -x
+
+# 想跑完整 356 项（会等每个桥测试最多 120 秒）
+python -m pytest -q
+```
+
+`pytest-timeout` 已随 `dev` 依赖装上；若没装，`--timeout` 会报 unknown option。
