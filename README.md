@@ -21,7 +21,7 @@
 
 ## 先看这两个（30 秒就有概念）
 
-- **演示短片（56 秒）**：[`docs/assets/ohcobid-demo-60s.mp4`](docs/assets/ohcobid-demo-60s.mp4) —— 七个镜头，数字全部取自仓库证据；脚本 [`tools/make_demo_video.py`](tools/make_demo_video.py) 可重跑改数字
+- **演示短片（56 秒）**：[`docs/assets/ohcobid-demo.mp4`](docs/assets/ohcobid-demo.mp4) —— 七个镜头，数字全部取自仓库证据；脚本 [`tools/make_demo_video.py`](tools/make_demo_video.py) 可重跑改数字
 - **答辩 PPT（12 页）**：[`docs/assets/OH-CoBid-Lite-deck.pptx`](docs/assets/OH-CoBid-Lite-deck.pptx) —— 每页一个硬数字 + 一条证据路径；脚本 [`tools/make_deck.py`](tools/make_deck.py)
 ## 它解决什么痛
 
