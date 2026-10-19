@@ -62,6 +62,6 @@ python -m ohcobid.experiments --real --env-file .env --seeds 0 --limit 15 --no-d
 |---|---|---|
 | **分布式分工**（多 Agent 并行作答） | 成功率无增量；未发现错误率无增量；成本增至 3 倍调用 / 4.5 倍 tokens | `2x2-COMPLETE.md`（`G1` 行） |
 | **独立证据来源 / 交叉检查** | **未发现错误率 0.1333 → 0.0000**（关掉即退回） | `2x2-COMPLETE.md`（`G3_full` vs `G3_no_cross_check`） |
-| **异议生命周期（VDR）** | **未测**（本消融 `--no-debate`）；主实验中仅按调用/tokens 记录（`G4_objection_loop`） | 待补：同题集、开辩论、与 `G0/G3` 同口径对照 |
+| **异议生命周期（VDR）** | **未测**（本消融 `--no-debate`）；主实验中仅按调用/tokens 记录（`G4_objection_loop`） | 后续工作：同题集、开辩论、与 `G0/G3` 同口径对照 |
 
 > 结论：**在现有证据下，"价值来自多 Agent 协商"这一表述过宽；可辩护的表述是"价值来自交叉检查这一独立证据机制"。**

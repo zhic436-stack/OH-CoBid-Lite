@@ -164,7 +164,7 @@ Bid → Allocation 在形式上与 1980 年 Reid Smith 的 **Contract Net Protoc
 | **Voting（G1）** | 投票只汇总答案、不做分配，也没有能力评估环节 |
 | **Debate（G2）** | Debate 交换完整推理并多轮迭代；本项目只交换结构化结论且**一轮定案** |
 
-> 待补：正式 related work 对比表（需要有文献支撑，不能只写主张）。
+> 后续工作：补正式 related work 对比表（需文献支撑，不以主张替代证据）。
 
 ## 八、指标口径上的一个坑
 
