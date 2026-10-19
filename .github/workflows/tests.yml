@@ -27,3 +27,5 @@ jobs:
 
       - name: Run offline test suite
         run: python -m pytest
+      - name: Repo health (dead links / media refs / placeholders / big files)
+        run: python tools/check_links.py --json > repo-health.json || (cat repo-health.json && exit 1)
