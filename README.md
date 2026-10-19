@@ -406,7 +406,7 @@ OH-CoBid-Lite/
 | [`docs/experiment_spec.md`](docs/experiment_spec.md) | 实验规格（怎么跑的 900 次） |
 | [`docs/execution_status.md`](docs/execution_status.md) | 执行状态板（含 L3/L4 复现记录） |
 | [`docs/使用手册.md`](docs/使用手册.md) | 完整操作手册 |
-| [`docs/retrospective.md`](docs/retrospective.md)、[`retrospective-l3.md`](docs/retrospective-l3.md) | 复盘 |
+| [`docs/retrospective.md`](docs/retrospective.md)、[`retrospective-l3.md`](appendix/internal/retrospective-l3.md) | 复盘 |
 | [`docs/通信底座冻结-v1.0.md`](docs/通信底座冻结-v1.0.md) | 通信底座冻结说明 |
 | [`docs/ohos_native_design.md`](docs/ohos_native_design.md) | OpenHarmony 侧设计（含未做部分） |
 | [`engine/0-1A-Token-Accounting.md`](engine/0-1A-Token-Accounting.md) | token 计量层与数据分级纪律 |

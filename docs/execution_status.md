@@ -4,7 +4,7 @@ Last updated: 2026-09-21
 
 Handoff owner: dsh
 
-L3 bring-up retrospective: [`retrospective-l3.md`](retrospective-l3.md)
+L3 bring-up retrospective: [`retrospective-l3.md`](../appendix/internal/retrospective-l3.md)
 
 This is the compact status board for the competition execution plan. It
 separates completed engineering work from unverified environment claims.
