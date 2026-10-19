@@ -51,3 +51,7 @@ docs/assets/_v2/
 docs/assets/_v3/
 docs/assets/_audio/*.wav
 
+
+docs/assets/_deck_png/
+docs/assets/_bg/
+docs/assets/*_final*.png
