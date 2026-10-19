@@ -21,8 +21,8 @@
 
 ## 先看这两个（30 秒就有概念）
 
-- **演示短片（45 秒）**：[`docs/assets/ohcobid-demo.mp4`](docs/assets/ohcobid-demo.mp4) —— Manim 矢量动画，六幕：痛点 → 异议撞门 → 16 项硬点 → 真实数据 → 产业定位；脚本 [`tools/make_demo_video.py`](tools/make_demo_video.py) 可重跑改数字
-- **答辩 PPT（12 页）**：[`docs/assets/OH-CoBid-Lite-deck.pptx`](docs/assets/OH-CoBid-Lite-deck.pptx) —— 每页一个硬数字 + 一条证据路径；脚本 [`tools/make_deck.py`](tools/make_deck.py)
+- **演示短片（45 秒）**：[`docs/assets/ohcobid-demo.mp4`](docs/assets/ohcobid-demo.mp4) —— Manim 矢量动画，六幕：痛点 → 异议撞门 → 16 项硬点 → 真实数据 → 产业定位；脚本 [`tools/make_film_manim.py`](tools/make_film_manim.py)（Manim 矢量动画，可重渲）；旧版 PIL 生成器保留在 [`tools/make_demo_video.py`](tools/make_demo_video.py)
+- **答辩 PPT（13 页）**：[`docs/assets/OH-CoBid-Lite-deck.pptx`](docs/assets/OH-CoBid-Lite-deck.pptx) —— 每页一个硬数字 + 一条证据路径；脚本 [`tools/make_deck.py`](tools/make_deck.py)
 ## 它解决什么痛
 
 多 Agent 讨论最常见的失败不是聊得不够多，是**聊成了一个人**。让几个 Agent 共享完整推理，
@@ -40,7 +40,7 @@
 ```bash
 # 1) 只跑测试/演示（推荐，最轻）
 git clone <本仓库地址> && cd OH-CoBid-Lite
-python -m pytest -q            # 仓库自带测试，离线
+python -m pytest -q --timeout=20   # 仓库自带测试，离线（加超时：桥测试无 peer 时会等 120s）
 
 # 2) 当作包安装（开发模式）
 pip install -e .
