@@ -277,7 +277,7 @@ s = S(BG_DARK)
 hair(s, Inches(0.85), Inches(1.95), Inches(1.4), CYAN, Pt(4))
 T(s, Inches(0.85), Inches(2.35), Inches(11.8), Inches(1.3), "OH-CoBid-Lite", size=76, color=WHITE, bold=True)
 T(s, Inches(0.9), Inches(3.7), Inches(11.8), Inches(0.9), "把「谁有权决定可以执行」工程化。", size=30, color=CYAN)
-T(s, Inches(0.9), Inches(6.0), Inches(11.8), Inches(0.5), "稚辰.  ·  上海 · 本科在读  ·  ", size=16, color=DIM)
+T(s, Inches(0.9), Inches(6.0), Inches(11.8), Inches(0.5), "稚辰.  ·  上海 · 本科在读", size=16, color=DIM)
 pageno(s, 14)
 
 prs.save(OUT)
