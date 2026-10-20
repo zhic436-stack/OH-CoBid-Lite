@@ -1,0 +1,66 @@
+{
+  "seed": 20261020,
+  "count": 4,
+  "categories": [
+    "conflict",
+    "extraction"
+  ],
+  "tasks": [
+    {
+      "task_id": "hard_json_01",
+      "category": "extraction",
+      "prompt": "从下面的简报里抽取四个字段，只输出一个 JSON 对象，键为 east_revenue_yi / south_revenue_yi / rd_spend_yi / rd_headcount（金额单位统一为亿元）：\n\n2026 年第三季度经营简报：华东区营收 3.2 亿元，同比增长 18%；华南区营收 1.85 亿元，同比下降 4%。全公司研发投入 9 千万元，占营收 8%。员工总数 4,120 人，其中研发 1,236 人。注意：去年同期华东区为 2.7 亿元。",
+      "expected": {
+        "east_revenue_yi": 3.2,
+        "south_revenue_yi": 1.85,
+        "rd_spend_yi": 0.9,
+        "rd_headcount": 1236
+      },
+      "validator": "json_object_match",
+      "metadata": {
+        "trap": "研发投入写成 9 千万 = 0.9 亿；去年同期 2.7 亿是干扰项"
+      }
+    },
+    {
+      "task_id": "hard_json_02",
+      "category": "extraction",
+      "prompt": "根据下面的采购单计算并只输出 JSON 对象，键为 servers_total / switches_total / storage_total / discount_applied / grand_total（单位元，整数）：\n\n采购单：\n  服务器 A × 4 台，单价 12,800 元；\n  交换机 B × 2 台，单价 3,450 元；\n  存储 C × 1 套，单价 56,000 元。\n折扣：服务器与交换机合计满 50,000 元减 3,000 元；存储不参与折扣。",
+      "expected": {
+        "servers_total": 51200,
+        "switches_total": 6900,
+        "storage_total": 56000,
+        "discount_applied": 3000,
+        "grand_total": 111100
+      },
+      "validator": "json_object_match",
+      "metadata": {
+        "trap": "折扣门槛只算服务器+交换机，存储不参与"
+      }
+    },
+    {
+      "task_id": "hard_set_01",
+      "category": "conflict",
+      "prompt": "已知：\n  1) 所有 A 类条目都必须有人复核；\n  2) 实际上有人复核的条目只有：甲、乙、丙、戊；\n  3) A 类条目为：甲、丙、丁、戊、己。\n问：哪些 A 类条目「本应复核但实际没有人复核」？只输出这些条目名的 JSON 数组（顺序不限）。",
+      "expected": [
+        "丁",
+        "己"
+      ],
+      "validator": "set_match",
+      "metadata": {
+        "note": "需要先求集合差，再与 A 类求交集；乙不在 A 类里，不能算违规"
+      }
+    },
+    {
+      "task_id": "hard_set_02",
+      "category": "conflict",
+      "prompt": "有以下三条规则：\n  R1：同一资源在同一时刻只能被一个任务占用；\n  R2：任务 3 与任务 5 都必须占用资源 G，且两者时间完全重叠；\n  R3：任务 3 与任务 5 都必须执行。\n这三条不可能同时成立。问：若要保留 R1 与 R3，必须放弃或修改哪一条？只输出被放弃/修改的规则名 JSON 数组。",
+      "expected": [
+        "R2"
+      ],
+      "validator": "set_match",
+      "metadata": {
+        "note": "R1+R3 与 R2 冲突，二者不可同时成立"
+      }
+    }
+  ]
+}

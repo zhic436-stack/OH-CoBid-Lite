@@ -1,0 +1,141 @@
+{
+  "seed": 20261020,
+  "count": 3,
+  "categories": [
+    "constraint",
+    "resource"
+  ],
+  "tasks": [
+    {
+      "task_id": "hard_lin_02",
+      "category": "constraint",
+      "prompt": "甲每小时完成 a 件，乙每小时完成 b 件（两人的效率是常数）。已知：\n  甲工作 90 分钟、乙工作 150 分钟，合计完成 5 件；\n  甲工作 3 小时、乙工作 1 小时，合计完成 6 件。\n求 a 与 b，只输出 JSON 对象，键为 a/b。",
+      "expected": {
+        "a": 1.6666666666666667,
+        "b": 1.0
+      },
+      "validator": "linear_system",
+      "metadata": {
+        "variables": [
+          "a",
+          "b"
+        ],
+        "equations": [
+          {
+            "label": "eq1",
+            "coefficients": {
+              "a": 1.5,
+              "b": 2.5
+            },
+            "rhs": 5.0
+          },
+          {
+            "label": "eq2",
+            "coefficients": {
+              "a": 3.0,
+              "b": 1.0
+            },
+            "rhs": 6.0
+          }
+        ],
+        "trap": "90 分钟必须换算成 1.5 小时，150 分钟是 2.5 小时"
+      }
+    },
+    {
+      "task_id": "hard_knap_01",
+      "category": "resource",
+      "prompt": "预算上限 50 单位。五个项目各自（名称, 收益, 成本）：(alpha, 60, 10)、(beta, 100, 20)、(gamma, 120, 30)、(delta, 80, 20)、(eps, 55, 10)。每个项目最多选一次，求总成本不超过预算时收益总和的最大值，并只输出达到该最大值的项目名 JSON 数组（顺序不限）。",
+      "expected": 240,
+      "validator": "knapsack_selection",
+      "metadata": {
+        "items": [
+          {
+            "name": "alpha",
+            "value": 60,
+            "size": 10
+          },
+          {
+            "name": "beta",
+            "value": 100,
+            "size": 20
+          },
+          {
+            "name": "gamma",
+            "value": 120,
+            "size": 30
+          },
+          {
+            "name": "delta",
+            "value": 80,
+            "size": 20
+          },
+          {
+            "name": "eps",
+            "value": 55,
+            "size": 10
+          }
+        ],
+        "capacity": 50,
+        "note": "陷阱：性价比最高的 alpha 未必在最优解里"
+      },
+      "_answer_for_check": [
+        "alpha",
+        "beta",
+        "delta"
+      ]
+    },
+    {
+      "task_id": "hard_knap_02",
+      "category": "resource",
+      "prompt": "容量上限 45。七件物品（名称, 价值, 重量）：(w1, 45, 12)、(w2, 70, 18)、(w3, 35, 9)、(w4, 90, 24)、(w5, 25, 6)、(w6, 60, 15)、(w7, 55, 14)。每件最多取一次，求不超容量时价值总和的最大值，并只输出取到的物品名 JSON 数组。",
+      "expected": 175,
+      "validator": "knapsack_selection",
+      "metadata": {
+        "items": [
+          {
+            "name": "w1",
+            "value": 45,
+            "size": 12
+          },
+          {
+            "name": "w2",
+            "value": 70,
+            "size": 18
+          },
+          {
+            "name": "w3",
+            "value": 35,
+            "size": 9
+          },
+          {
+            "name": "w4",
+            "value": 90,
+            "size": 24
+          },
+          {
+            "name": "w5",
+            "value": 25,
+            "size": 6
+          },
+          {
+            "name": "w6",
+            "value": 60,
+            "size": 15
+          },
+          {
+            "name": "w7",
+            "value": 55,
+            "size": 14
+          }
+        ],
+        "capacity": 45
+      },
+      "_answer_for_check": [
+        "w1",
+        "w2",
+        "w3",
+        "w5"
+      ]
+    }
+  ]
+}

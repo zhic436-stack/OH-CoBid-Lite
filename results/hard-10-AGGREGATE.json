@@ -1,0 +1,37 @@
+{
+  "G0_single": {
+    "n": 0,
+    "ok": 0,
+    "undetected": 0,
+    "tokens": 0.0,
+    "calls": 0.0
+  },
+  "G1_independent": {
+    "n": 0,
+    "ok": 0,
+    "undetected": 0,
+    "tokens": 0.0,
+    "calls": 0.0
+  },
+  "G3_ohcobid_full": {
+    "n": 0,
+    "ok": 0,
+    "undetected": 0,
+    "tokens": 0.0,
+    "calls": 0.0
+  },
+  "G3_ohcobid_no_cross_check": {
+    "n": 0,
+    "ok": 0,
+    "undetected": 0,
+    "tokens": 0.0,
+    "calls": 0.0
+  },
+  "G3_ohcobid_no_calibration": {
+    "n": 0,
+    "ok": 0,
+    "undetected": 0,
+    "tokens": 0.0,
+    "calls": 0.0
+  }
+}
