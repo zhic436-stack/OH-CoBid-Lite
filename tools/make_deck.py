@@ -122,6 +122,8 @@ s = S(BG_DARK)
 hair(s, Inches(0.85), Inches(1.62), Inches(1.4), CYAN, Pt(4))
 T(s, Inches(0.85), Inches(2.0), Inches(11.6), Inches(1.6), "OH-CoBid-Lite", size=92, color=WHITE, bold=True)
 T(s, Inches(0.9), Inches(3.72), Inches(11.6), Inches(0.8), "让 AI 的每一次反对，都必须带上证据。", size=32, color=DIM)
+T(s, Inches(0.9), Inches(4.72), Inches(11.6), Inches(1.4),
+  "早上出门前，五台设备要一起决定走哪条路。\n难点不是它们连不上，是意见不一致时谁说了算。", size=22, color=CYAN)
 T(s, Inches(0.9), Inches(6.6), Inches(11.6), Inches(0.5), "HarmonyOS  ·  Multi-Agent  ·  Auditable", size=15, color=CYAN)
 pageno(s, 1)
 

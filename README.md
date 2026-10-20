@@ -23,6 +23,16 @@
 
 - **演示短片（45 秒）**：[`docs/assets/ohcobid-demo.mp4`](docs/assets/ohcobid-demo.mp4) —— Manim 矢量动画，六幕：痛点 → 异议撞门 → 16 项硬点 → 真实数据 → 产业定位；脚本 [`tools/make_film_manim.py`](tools/make_film_manim.py)（Manim 矢量动画，可重渲）；旧版 PIL 生成器保留在 [`tools/make_demo_video.py`](tools/make_demo_video.py)
 - **答辩 PPT（13 页）**：[`docs/assets/OH-CoBid-Lite-deck.pptx`](docs/assets/OH-CoBid-Lite-deck.pptx) —— 每页一个硬数字 + 一条证据路径；脚本 [`tools/make_deck.py`](tools/make_deck.py)
+## 先说一个场景（30 秒）
+
+早上出门前，手机、平板、车机、客厅屏、门锁要一起决定三件事：走哪条路、车里放谁的歌单、空调要不要提前开。
+**难点不是它们连不上，而是意见不一致时谁说了算。**
+
+导航说高架最快，中控屏说高架在施工。谁对？
+我们的做法：**每台设备的 AI 都能反对，但反对必须带证据** —— 没有证据的反对不生效，有证据的反对不被解决，任何一台设备都不能单方面锁定执行。
+
+完整版（含 30 秒可背版本）见 [`docs/SCENARIO-30S.md`](docs/SCENARIO-30S.md)。
+
 ## 先说要什么、不要什么（省得你猜）
 
 我们不打算让你相信一个漂亮的 demo，所以先把边界摊开：
