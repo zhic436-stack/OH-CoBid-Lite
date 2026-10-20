@@ -42,7 +42,7 @@
 **我们明确不主张的**：
 - **L4 跨设备决策是 mock** —— 900 次主实验全部跑在 loopback 上；跨设备能力由**已冻结的桥**（`bridge-channel-v1.0-verified` / `cb285c3`，4 条 / 808 字节 / 零丢包）单独主张，两者不混说。
 - **鸿蒙端不是协商主体** —— 协商与决策在主机侧 Python 跑；鸿蒙端是**交互控制台 + 分布式传输通道**。原因是 OpenHarmony 的分布式能力只经 ArkTS 暴露、没有 Python 绑定，所以**协议-传输解耦是我们刻意的架构决策**，不是没做完。
-- **未在 OpenHarmony 真机部署**；鸿蒙侧证据是 HarmonyOS 7.0.0 镜像上真编装机的原生 ArkTS 应用。
+- **未在 OpenHarmony 真机部署**；鸿蒙侧证据是 **HarmonyOS 7.0.0 模拟器（API 26）上真编、真装、真运行**的原生 ArkTS 应用，截图见 [`docs/assets/emulator-ohcobid.jpg`](docs/assets/emulator-ohcobid.jpg)。
 
 完整口径表见文末[「边界与口径」](#边界与口径)。
 

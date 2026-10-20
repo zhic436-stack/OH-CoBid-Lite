@@ -84,3 +84,33 @@
 > 端到端的双机接线因为**手上只有一台设备**还没完成，这一项我们不主张已实现。」
 
 ⇒ 这条口径的好处：**主动说出没做完的部分**，比被问出来强；而且代码在仓库里，评委可以自己核验到「不是空口」。
+
+## 八、模拟器实测记录（2026-10-21 03:16）
+
+之前的阻塞条件「`hdc` 不可用、无设备」**已解除**：本机装有 DevEco Studio（含 HarmonyOS 7.0.0 / API 26 模拟器镜像），已实测跑通：
+
+```
+# 启动模拟器（注意：不要传 -instancePath，工具自己会拼实例名）
+D:\DevEco Studio\tools\emulator\Emulator.exe -start "MatePad Pro 13"
+
+# 设备
+hdc list targets        →  127.0.0.1:5555   TCP Connected
+
+# 装机（未签名 HAP 被模拟器接受）
+hdc install -r ohos-app/entry/build/default/outputs/default/entry-default-unsigned.hap
+                        →  install bundle successfully
+
+# 启动
+hdc shell aa start -a entry -b com.ohcobid.lite.terminal
+                        →  start ability successfully
+
+# 留证
+hdc shell snapshot_display -f /data/local/tmp/ohcobid.jpeg
+hdc file recv /data/local/tmp/ohcobid.jpeg docs/assets/emulator-ohcobid.jpg
+```
+
+**截图**：[`assets/emulator-ohcobid.jpg`](assets/emulator-ohcobid.jpg) —— 首屏可看到四张硬数字卡片（24/24 · 900 · 1 对 6 · 170.0 对 1413.4）与「刷新 / 发起协商 / 离线演示 / 访问留证」四个操作。
+
+⇒ 现在可以主张的事实：**App 在 HarmonyOS 7.0.0 模拟器（API 26.0.0，x86_64，平板镜像）上真编、真装、真运行**。
+
+**仍未完成**：**双设备**软总线收发。`Emulator.exe` 这个宿主一次只跑一个实例（实测多次尝试 `hdc` 始终只有 `5555` 一台），需要第二台真机或另一套模拟器宿主。
