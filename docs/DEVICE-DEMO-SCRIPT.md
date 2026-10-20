@@ -56,7 +56,7 @@ powershell -ExecutionPolicy Bypass -File ohos-app\demo-tablet.ps1
 ## 第 5 步：留证（5 秒）
 
 回到第 3 步的「访问留证」卡，或让评委看主机上的
-[`logs/run-once-audit.jsonl`](../logs/run-once-audit.jsonl)（若已被 .gitignore 忽略，就直接在终端 `type` 给他看）。
+`logs/run-once-audit.jsonl`（该文件被 `.gitignore` 忽略、不在仓库里，所以不给链接；演示时直接在终端 `type` 给他看）。
 
 ## 可能的追问与标准回答
 
