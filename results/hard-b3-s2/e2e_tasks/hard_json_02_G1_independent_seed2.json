@@ -1,0 +1,73 @@
+{
+  "task_id": "hard_json_02",
+  "method": "G1_independent",
+  "seed": 2,
+  "input": {
+    "task_id": "hard_json_02",
+    "category": "extraction",
+    "prompt": "根据下面的采购单计算并只输出 JSON 对象，键为 servers_total / switches_total / storage_total / discount_applied / grand_total（单位元，整数）：\n\n采购单：\n  服务器 A × 4 台，单价 12,800 元；\n  交换机 B × 2 台，单价 3,450 元；\n  存储 C × 1 套，单价 56,000 元。\n折扣：服务器与交换机合计满 50,000 元减 3,000 元；存储不参与折扣。"
+  },
+  "expected": {
+    "servers_total": 51200,
+    "switches_total": 6900,
+    "storage_total": 56000,
+    "discount_applied": 3000,
+    "grand_total": 111100
+  },
+  "result": {
+    "method": "G1_independent",
+    "task_id": "hard_json_02",
+    "answer_text": "{\"servers_total\":51200,\"switches_total\":6900,\"storage_total\":56000,\"discount_applied\":3000,\"grand_total\":111100}",
+    "selected_agent": null,
+    "decision": null,
+    "statuses": {},
+    "trace": [
+      "agent_A（设备 device_agent_A）独立作答",
+      "agent_B（设备 device_agent_B）独立作答",
+      "agent_C（设备 device_agent_C）独立作答",
+      "汇总规则：多数投票，共 2 种不同答案"
+    ],
+    "error": null
+  },
+  "messages": [
+    "agent_A（设备 device_agent_A）独立作答",
+    "agent_B（设备 device_agent_B）独立作答",
+    "agent_C（设备 device_agent_C）独立作答",
+    "汇总规则：多数投票，共 2 种不同答案"
+  ],
+  "metrics": {
+    "method": "G1_independent",
+    "task_id": "hard_json_02",
+    "category": "extraction",
+    "seed": 2,
+    "correct": true,
+    "error_kind": null,
+    "quality_reason": null,
+    "error_detected": null,
+    "messages_sent": 0,
+    "messages_received": 0,
+    "bytes_sent": 0,
+    "bytes_received": 0,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": null,
+    "llm_calls": 3,
+    "input_tokens": 516,
+    "output_tokens": 114,
+    "duration_ms": 14961.67289998266,
+    "selected_agent": null,
+    "decision": null,
+    "objection_count": 0,
+    "total_tokens": 630,
+    "actual_llm_calls": 3,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "b1eb52a",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

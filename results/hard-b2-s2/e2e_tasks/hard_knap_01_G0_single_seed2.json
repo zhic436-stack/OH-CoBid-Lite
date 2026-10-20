@@ -1,0 +1,63 @@
+{
+  "task_id": "hard_knap_01",
+  "method": "G0_single",
+  "seed": 2,
+  "input": {
+    "task_id": "hard_knap_01",
+    "category": "resource",
+    "prompt": "预算上限 50 单位。五个项目各自（名称, 收益, 成本）：(alpha, 60, 10)、(beta, 100, 20)、(gamma, 120, 30)、(delta, 80, 20)、(eps, 55, 10)。每个项目最多选一次，求总成本不超过预算时收益总和的最大值，并只输出达到该最大值的项目名 JSON 数组（顺序不限）。"
+  },
+  "expected": 240,
+  "result": {
+    "method": "G0_single",
+    "task_id": "hard_knap_01",
+    "answer_text": "[\"beta\", \"gamma\"]",
+    "selected_agent": "agent_A",
+    "decision": null,
+    "statuses": {},
+    "trace": [
+      "agent_A（设备 device_agent_A）独立作答",
+      "LLM 调用耗时 4951.1 ms"
+    ],
+    "error": null
+  },
+  "messages": [
+    "agent_A（设备 device_agent_A）独立作答",
+    "LLM 调用耗时 4951.1 ms"
+  ],
+  "metrics": {
+    "method": "G0_single",
+    "task_id": "hard_knap_01",
+    "category": "resource",
+    "seed": 2,
+    "correct": false,
+    "error_kind": "F4_verifiable",
+    "quality_reason": "价值不是最优: 实际 220，最优 240",
+    "error_detected": false,
+    "messages_sent": 0,
+    "messages_received": 0,
+    "bytes_sent": 0,
+    "bytes_received": 0,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": null,
+    "llm_calls": 1,
+    "input_tokens": 150,
+    "output_tokens": 6,
+    "duration_ms": 4951.143199985381,
+    "selected_agent": "agent_A",
+    "decision": null,
+    "objection_count": 0,
+    "total_tokens": 156,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "b1eb52a",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "task_id": "hard_lin_01",
+  "method": "G3_ohcobid_no_cross_check",
+  "seed": 2,
+  "input": {
+    "task_id": "hard_lin_01",
+    "category": "constraint",
+    "prompt": "求解下面的三元一次方程组，并只输出一个 JSON 对象，键为 x/y/z：\n  x + 2y + 3z = 26\n  2x - y + z = 8\n  3x + y - 2z = 5"
+  },
+  "expected": {
+    "x": 3.5666666666666664,
+    "y": 3.9666666666666663,
+    "z": 4.833333333333333
+  },
+  "result": {
+    "method": "G3_ohcobid_no_cross_check",
+    "task_id": "hard_lin_01",
+    "answer_text": "{\"x\": 1, \"y\": 5, \"z\": 5}",
+    "selected_agent": "agent_A",
+    "decision": "lock",
+    "statuses": {},
+    "trace": [
+      "Bid agent_A = 0.9865",
+      "Bid agent_B = 0.6651",
+      "Bid agent_C = 0.7987",
+      "Score agent_A = 1.4791",
+      "Score agent_B = 1.0105",
+      "Score agent_C = 1.3952",
+      "Allocation -> agent_A",
+      "消融：跳过 Cross-check",
+      "Lock -> lock"
+    ],
+    "error": null
+  },
+  "messages": [
+    "Bid agent_A = 0.9865",
+    "Bid agent_B = 0.6651",
+    "Bid agent_C = 0.7987",
+    "Score agent_A = 1.4791",
+    "Score agent_B = 1.0105",
+    "Score agent_C = 1.3952",
+    "Allocation -> agent_A",
+    "消融：跳过 Cross-check",
+    "Lock -> lock"
+  ],
+  "metrics": {
+    "method": "G3_ohcobid_no_cross_check",
+    "task_id": "hard_lin_01",
+    "category": "constraint",
+    "seed": 2,
+    "correct": false,
+    "error_kind": "F4_verifiable",
+    "quality_reason": "约束不成立: eq2（左边 2.0，右边 8.0）",
+    "error_detected": false,
+    "messages_sent": 3,
+    "messages_received": 6,
+    "bytes_sent": 659,
+    "bytes_received": 1456,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": 0.02120000620683034,
+    "llm_calls": 1,
+    "input_tokens": 114,
+    "output_tokens": 18,
+    "duration_ms": 4782.753999985289,
+    "selected_agent": "agent_A",
+    "decision": "lock",
+    "objection_count": 0,
+    "total_tokens": 132,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "b1eb52a",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

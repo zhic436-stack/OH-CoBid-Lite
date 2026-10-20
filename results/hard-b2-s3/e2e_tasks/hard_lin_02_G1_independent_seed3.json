@@ -1,0 +1,70 @@
+{
+  "task_id": "hard_lin_02",
+  "method": "G1_independent",
+  "seed": 3,
+  "input": {
+    "task_id": "hard_lin_02",
+    "category": "constraint",
+    "prompt": "甲每小时完成 a 件，乙每小时完成 b 件（两人的效率是常数）。已知：\n  甲工作 90 分钟、乙工作 150 分钟，合计完成 5 件；\n  甲工作 3 小时、乙工作 1 小时，合计完成 6 件。\n求 a 与 b，只输出 JSON 对象，键为 a/b。"
+  },
+  "expected": {
+    "a": 1.6666666666666667,
+    "b": 1.0
+  },
+  "result": {
+    "method": "G1_independent",
+    "task_id": "hard_lin_02",
+    "answer_text": "{\"a\": 1.5, \"b\": 1.1}",
+    "selected_agent": null,
+    "decision": null,
+    "statuses": {},
+    "trace": [
+      "agent_A（设备 device_agent_A）独立作答",
+      "agent_B（设备 device_agent_B）独立作答",
+      "agent_C（设备 device_agent_C）独立作答",
+      "汇总规则：多数投票，共 2 种不同答案"
+    ],
+    "error": null
+  },
+  "messages": [
+    "agent_A（设备 device_agent_A）独立作答",
+    "agent_B（设备 device_agent_B）独立作答",
+    "agent_C（设备 device_agent_C）独立作答",
+    "汇总规则：多数投票，共 2 种不同答案"
+  ],
+  "metrics": {
+    "method": "G1_independent",
+    "task_id": "hard_lin_02",
+    "category": "constraint",
+    "seed": 3,
+    "correct": false,
+    "error_kind": "F4_verifiable",
+    "quality_reason": "约束不成立: eq2（左边 5.6，右边 6.0）",
+    "error_detected": false,
+    "messages_sent": 0,
+    "messages_received": 0,
+    "bytes_sent": 0,
+    "bytes_received": 0,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": null,
+    "llm_calls": 3,
+    "input_tokens": 417,
+    "output_tokens": 46,
+    "duration_ms": 13641.562899982091,
+    "selected_agent": null,
+    "decision": null,
+    "objection_count": 0,
+    "total_tokens": 463,
+    "actual_llm_calls": 3,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "b1eb52a",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}
