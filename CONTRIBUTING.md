@@ -30,11 +30,11 @@ python tools/check_links.py
 # 只想快速验证（推荐，20 秒超时 + 首个失败即停）
 python -m pytest -q
 
-# 想跑完整 356 项（会等每个桥测试最多 120 秒）
+# 想跑完整 356 项（约 100 秒：其中有 7 个测试真的要等 5~25 秒，属正常）
 python -m pytest -q
 ```
 
-`pytest-timeout` 已随 `dev` 依赖装上；若没装，`--timeout` 会报 unknown option。  # 注：不要加 --timeout，Windows 上 pytest-timeout 会卡在 join 不返回
+**不要给全量加 `--timeout`**：Windows 上 `pytest-timeout` 的 thread 法会卡在 `threading._handle.join()` 不返回，整个套件会看起来像挂死（我们实测过）。`pytest-timeout` 留在 dev 依赖里只是备用，别写进主命令。  # 注：不要加 --timeout，Windows 上 pytest-timeout 会卡在 join 不返回
 ### 跑真实模型实验：不要用 `--limit 0`
 
 实测 `--limit 0`（一次跑全量）会卡在网络等待里不动；用**切片数据集 + `--limit N`** 分批跑则稳定：
