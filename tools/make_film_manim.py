@@ -169,94 +169,36 @@ class OhCobidFilm(MovingCameraScene):
         self.play(*[FadeOut(m) for m in (gate, lock, lock_lbl, gate_lbl, trail, hit_txt, hit_txt2, info, bg)],
                   run_time=0.8 * BEAT)
 
-    # ---------- 4 16 硬点矩阵（同屏多动画联动）----------
-    def act_matrix(self):
-        self.reset_cam()
-        bg = self.beat_grid_bg()
-        self.add(bg)
-        title = self.txt("16 项工程硬点，铺在一屏里", 38, INK_C).to_edge(UP, buff=0.5)
-        self.play(FadeIn(title), run_time=0.8 * BEAT)
+# ---------- 4 难题集对比（两根柱子，一句话）----------
+title = self.txt("把题变难之后，机制才现原形", 40, INK_C).to_edge(UP, buff=0.55)
+self.play(Write(title), run_time=0.9)
 
-        data = [("状态机", "确定性"), ("租约", "超时回收"), ("资源锁", "独占排队"), ("崩溃恢复", "安全续跑"),
-                ("fail-closed", "副作用不明即拒"), ("能力契约", "角色受限"), ("证据门控", "无证据不生效"), ("盲批判定", "不看别人"),
-                ("异构家族", "强制不同"), ("权限分离", "两把钥匙"), ("双层审计", "契约+闭包"), ("计量纪律", "unknown 即 unknown"),
-                ("指纹锁", "run 唯一"), ("协议抽象", "换传输不改"), ("离线契约", "无绑定也验"), ("单一终态", "只提交一次")]
-        colors = [CYAN_C, VIOL_C, LIME_C, AMBER_C]
-        chips = VGroup()
-        for i, (k, note) in enumerate(data):
-            c = colors[i % 4]
-            box = RoundedRectangle(width=2.9, height=1.05, corner_radius=0.12,
-                                   stroke_color=c, stroke_width=2.5,
-                                   fill_color="#12162A", fill_opacity=0.9)
-            t1 = Text(k, font="Microsoft YaHei", font_size=24, color=c, weight=BOLD)
-            t2 = Text(note, font="Microsoft YaHei", font_size=16, color=DIM_C)
-            g = VGroup(box, VGroup(t1, t2).arrange(DOWN, buff=0.1).move_to(box.get_center()))
-            chips.add(g)
-        chips.arrange_in_grid(rows=4, cols=4, buff=(0.22, 0.22)).move_to(ORIGIN).shift(DOWN * 0.25)
+BASE_Y = -1.9
+BAR_W = 1.5
+MAX_H = 3.6
 
-        self.play(LaggedStart(*[FadeIn(c, scale=0.86, shift=UP * 0.25) for c in chips],
-                              lag_ratio=0.08, run_time=3.4 * BEAT))
-        # 联动：相邻芯片之间闪线 + 轮播高亮（同屏多动画一起动）
-        links = VGroup()
-        for r in range(4):
-            for c in range(4):
-                i = r * 4 + c
-                if c < 3:
-                    links.add(Line(chips[i].get_right(), chips[i + 1].get_left(),
-                                   stroke_width=2, color=LIME_C, stroke_opacity=0.0))
-                if r < 3:
-                    links.add(Line(chips[i].get_bottom(), chips[i + 4].get_top(),
-                                   stroke_width=2, color=CYAN_C, stroke_opacity=0.0))
-        self.add(links)
-        # 行波脉动：16 块按位置相位错开，永远在呼吸（治"死板"）
-        for i, ch in enumerate(chips):
-            ph0 = (i % 4) * 0.7 + (i // 4) * 0.35
-            ch.add_updater(lambda m, dt, p=ph0: m.set_opacity(0.72 + 0.28 * abs(np.sin(p + self.renderer.time * 2.2))))
-        # 连线闪光与脉动同时进行（并行动画，不是串行）
-        self.play(LaggedStart(*[ShowPassingFlash(l.copy().set_stroke(width=3), time_width=0.6) for l in links],
-                              lag_ratio=0.02, run_time=2.2 * BEAT),
-                  *[Indicate(ch, color=colors[i % 4], scale_factor=1.06) for i, ch in enumerate(chips[:4])],
-                  run_time=2.2 * BEAT)
-        for k in range(4):
-            idx = (k * 4) % 16
-            self.play(Indicate(chips[idx], color=colors[idx % 4], scale_factor=1.1), run_time=0.7 * BEAT)
-        self.play(FadeOut(VGroup(chips, links, title, bg)), run_time=0.9 * BEAT)
+def bar(x, value, color, label, sub):
+    h = max(0.06, MAX_H * value)
+    rect = Rectangle(width=BAR_W, height=h, fill_color=color, fill_opacity=0.92,
+                     stroke_color=color, stroke_width=1.2)
+    rect.move_to([x, BASE_Y + h / 2, 0])
+    num = self.txt("%.4f" % value, 40, color).next_to(rect, UP, buff=0.18)
+    name = self.txt(label, 22, INK_C).next_to(rect, DOWN, buff=0.18)
+    tip = self.txt(sub, 15, DIM_C).next_to(name, DOWN, buff=0.10)
+    return VGroup(rect, num, name, tip)
 
-    # ---------- 5 数字 ----------
-    def act_numbers(self):
-        self.reset_cam()
-        bg = self.beat_grid_bg()
-        self.add(bg)
-        items = [("24/24", "闭包审计全过", CYAN_C), ("709", "测试通过", LIME_C),
-                 ("808", "跨节点字节", VIOL_C), ("1/4.3", "token 更省", AMBER_C)]
-        group = VGroup()
-        for num, lab, c in items:
-            n = Text(num, font="Microsoft YaHei", font_size=92, color=c, weight=BOLD)
-            l = Text(lab, font="Microsoft YaHei", font_size=22, color=DIM_C)
-            group.add(VGroup(n, l).arrange(DOWN, buff=0.25))
-        group.arrange(RIGHT, buff=1.6).move_to(ORIGIN)
-        self.play(LaggedStart(*[FadeIn(g, scale=1.3) for g in group], lag_ratio=0.2),
-                  run_time=2.4 * BEAT)
-        self.play(LaggedStart(*[Indicate(g[0], color=WHITE, scale_factor=1.08) for g in group],
-                              lag_ratio=0.2, run_time=1.6 * BEAT))
-        note = self.txt("全部来自真实运行，不是估算", 26, DIM_C).to_edge(DOWN, buff=1.0)
-        self.play(FadeIn(note), run_time=0.8 * BEAT)
-        self.wait(1.0 * BEAT)
-        self.play(FadeOut(VGroup(group, note, bg)), run_time=0.8 * BEAT)
+g_single = bar(-2.6, 0.60, RED_C, "单 Agent", "漏检率 · 3 seed 全是 0.6000")
+g_full   = bar( 2.6, 0.00, CYAN_C, "全机制 G3", "漏检率 · 3 seed 全是 0.0000")
+axis = Line([-4.4, BASE_Y, 0], [4.4, BASE_Y, 0], color=DIM_C, stroke_width=1.4)
 
-    # ---------- 6 收尾 ----------
-    def act_close(self):
-        self.reset_cam()
-        bg = self.beat_grid_bg()
-        self.add(bg)
-        t1 = self.txt("OH-CoBid-Lite", 80, INK_C)
-        t2 = self.txt("把「谁有权决定可以执行」工程化", 40, CYAN_C, NORMAL)
-        t3 = self.txt("16 项硬点 · 证据门控 · 权限分离 · 24 项闭包审计", 24, DIM_C, NORMAL)
-        VGroup(t1, t2, t3).arrange(DOWN, buff=0.55).move_to(ORIGIN)
-        self.play(self.camera.frame.animate.set_width(config.frame_width), run_time=1.2 * BEAT)
-        self.play(Write(t1), run_time=1.0 * BEAT)
-        self.play(FadeIn(t2, shift=UP * 0.25), run_time=0.9 * BEAT)
-        self.play(FadeIn(t3), run_time=0.8 * BEAT)
-        self.play(Circumscribe(t1, color=CYAN_C, run_time=0.9 * BEAT))
-        self.wait(1.4 * BEAT)
-        self.play(FadeOut(VGroup(t1, t2, t3, bg)), run_time=0.9 * BEAT)
+self.play(Create(axis), run_time=0.5)
+self.play(GrowFromEdge(g_single[0], DOWN), Write(g_single[1]), FadeIn(g_single[2]), FadeIn(g_single[3]), run_time=1.1)
+self.play(GrowFromEdge(g_full[0], DOWN), Write(g_full[1]), FadeIn(g_full[2]), FadeIn(g_full[3]), run_time=1.1)
+
+note = VGroup(
+    self.txt("10 道多步推理题 · seed 1 / 2 / 3 两次数一字不差", 21, INK_C),
+    self.txt("成本还只有它的 1/5（170.2 vs 874.7 tokens）", 19, DIM_C),
+).arrange(DOWN, buff=0.16).to_edge(DOWN, buff=0.55)
+self.play(FadeIn(note), run_time=0.9)
+self.wait(2.4)
+
