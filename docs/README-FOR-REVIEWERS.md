@@ -11,6 +11,7 @@
 | **怎么构建 HAP？** | [`../ohos-app/README-BUILD.md`](../ohos-app/README-BUILD.md) · [`../ohos-app/BUILD-TOOLCHAIN.md`](../ohos-app/BUILD-TOOLCHAIN.md)（工具链实测：SDK 可公开下载、`hvigor` 属 DevEco） |
 | **你们的数字是哪来的？** | [`NUMBER-PROVENANCE.md`](NUMBER-PROVENANCE.md)（每个数字的出处 + 两套数据的角色） |
 | **实验数据全吗？有没有缺的？** | [`DATA-COVERAGE-AUDIT.md`](DATA-COVERAGE-AUDIT.md)（只有 seed 0、2×2 缺格、缺什么、怎么补） |
+| **换了难题，机制还成立吗？（最硬的差异点）** | [`../results/hard-10-ANALYSIS-3SEED.md`](../results/hard-10-ANALYSIS-3SEED.md)（10 道多步推理题 × 3 seed：**未被发现的错误率 单 Agent 0.6000 / 0.6000 / 0.6000 vs 全机制 0.0000 / 0.0000 / 0.0000**；成本 170.2 vs 874.7 tokens） |
 | **机制到底是哪一项在起作用？** | [`../results/ablation-2x2-seed0-analysis/2x2-COMPLETE.md`](../results/ablation-2x2-seed0-analysis/2x2-COMPLETE.md)（2×2 消融：**交叉检查**是有效机制） |
 | **哪句话能信、哪句只是设计意图？** | [`CLAIM-EVIDENCE-MATRIX.md`](CLAIM-EVIDENCE-MATRIX.md)（断言 → 证据 → 不证明什么） |
 | **答辩怎么讲？** | [`../deliverables/converged-submission-rc2/docs/RC3-PPT-SKELETON.md`](../deliverables/converged-submission-rc2/docs/RC3-PPT-SKELETON.md)（12 页骨架 + 每页不能说的地方）· [`RC3-EVIDENCE-DISCIPLINE.md`](../deliverables/converged-submission-rc2/docs/RC3-EVIDENCE-DISCIPLINE.md) |
@@ -18,11 +19,12 @@
 | **实验怎么跑？** | [`experiment_spec.md`](experiment_spec.md) · `python tools/ablation_2x2.py --analyze-existing` |
 | **系统状态与里程碑？** | [`execution_status.md`](execution_status.md) · [`../README.md`](../README.md) 的「里程碑」一节 |
 
-## 三条"我们主动说清"的边界（不必替我们圆）
+## 四条"我们主动说清"的边界（不必替我们圆）
 
 1. **鸿蒙侧**：HarmonyOS 终端是**用户侧交互入口**；核心协商实验与通信验证跑在 **QEMU + openEuler Embedded 的 DSoftBus 兼容栈**上；**未在 OpenHarmony 真机部署**。
-2. **数据侧**：仓库内 per-task 只覆盖 **seed 0**；900 次主实验的 per-task **不在仓库**；`exploration × cross_check` 的 2×2 **尚未跑全**（补齐方案与预登记已就位）。
-3. **指标侧**：缓存命中率因供应商未返回而记为 `unknown`；**不提供 token 百分比**。
+2. **L4 侧**：跨设备 L4 实验里的 **agent 决策是 mock**；900 次主实验全部跑在 **loopback** 上。跨设备能力由**已冻结的桥**（`bridge-channel-v1.0-verified` / `cb285c3`，4 条 / 808 字节 / 零丢包）单独主张，两者不混说。
+3. **数据侧**：仓库内 per-task 只覆盖 **seed 0**；900 次主实验的 per-task **不在仓库**；`exploration × cross_check` 的 2×2 **尚未跑全**（补齐方案与预登记已就位）。
+4. **指标侧**：缓存命中率因供应商未返回而记为 `unknown`；**不提供 token 百分比**。
 
 ## 两条 30 秒自证命令（不需要装任何东西）
 
@@ -31,3 +33,11 @@ python ohos-app/verify-structure.py     # 鸿蒙工程完整性：74 项
 python ohos-app/contract-test.py        # App 与主机的接口契约：15 项
 node  ohos-app/logic-test.mjs           # App 逻辑层真执行（对随包真实快照）：10 项
 ```
+
+## 评委 5 分钟路径
+
+1. 打开 [`../README.md`](../README.md) —— 先读开头「**先说要什么、不要什么**」（30 秒知道我们不吹什么）；
+2. 跳到 README 的「**难度提上来之后**」小节 —— 这是我们最硬的差异点；
+3. 点开 [`../results/hard-10-ANALYSIS-3SEED.md`](../results/hard-10-ANALYSIS-3SEED.md) —— 3 个 seed 的完整复现表；
+4. 想验真：`git clone` 后跑 `python -m pytest -q`（约 2–3 分钟全绿）与 `python tools/check_links.py`；
+5. 想看现场：`python tools/dashboard_v2_server.py`（只读 console，含「成本对比」页）。
