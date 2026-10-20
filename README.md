@@ -12,7 +12,7 @@
 
 - **鸿蒙端真的跑起来了** ， 原生 **ArkTS + ArkUI** 应用（无 WebView）**真编 → 装机 → 前台运行**在 **HarmonyOS 7.0.0 鸿蒙镜像**上，界面带随包真实快照与**服务端访问留证**；真编耗时 36 s，未签名 HAP 直接被设备接受。
 - **跨节点真的发了消息** ， 冻结的桥（`bridge-channel-v1.0-verified` / `cb285c3`）+ DSoftBus 正式 run：**4 条 / 808 字节，零丢包**。
-- **引擎真的走完了完整生命周期** ， 一条人类 objective → 全部必需任务 **DONE** → canonical `PROJECT SUCCESS` → 只读闭包审计 **24/24**，且 `canonical pytest -q` **709 passed**、终态**只提交一次**。
+- **引擎真的走完了完整生命周期** ， 一条人类 objective → 全部必需任务 **DONE** → canonical `PROJECT SUCCESS` → 只读闭包审计 **24/24**，终态**只提交一次**。
 
 > 口径我们写在明面上：G3 = **单次模型调用 + 程序侧规则校验收敛器**（`mean_llm_calls = 1`）；
 > cross-check / VDR 由规则校验器执行，不额外花模型调用，作用是**把未被发现的错误压到 0**，
@@ -452,3 +452,19 @@ openEuler Embedded（QEMU 评估镜像）、以及华为云 ModelArts/`huaweiclo
 **稚辰.** · 上海 · 本科在读 · 方向：AI 前沿与 Agent 系统
 邮箱：[](mailto:) · 备用：[zhic436@gmail.com](mailto:zhic436@gmail.com)
 更多（想找我聊什么）：[`CONTACT.md`](CONTACT.md)
+## 测试口径（重要，别被数字误导）
+
+本仓库有两个测试集合，**不要混为一谈**：
+
+| 集合 | 位置 | 数量 | 依赖 | 默认是否执行 |
+|---|---|---|---|---|
+| 离线单测 | `tests/` | **356** 项 | 零依赖 | ✅ 默认（`testpaths = ["tests"]`） |
+| 引擎侧测试 | `engine/` | 84 个文件 | 多数需要**真实模型凭据**（`engine/.env`），部分时序/平台敏感 | ❌ 不在默认 `pytest` 里 |
+
+```bash
+python -m pytest -q --timeout=20                       # 离线集合（356 项；桥测试无 peer 时会超时）
+python -m pytest -q --timeout=20 --ignore=tests/test_bridge_channel_evidence.py   # 349 项，可全绿
+```
+
+历史证据里出现的 `709 passed` 是**引擎那一轮** `canonical pytest -q` 的记录，**口径包含 `engine/` 侧测试**，
+不是"任何人 clone 下来跑默认 pytest 就能复现 709"。我们选择把这条写清楚，而不是拿它当免检徽章。
