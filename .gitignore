@@ -55,3 +55,14 @@ docs/assets/_audio/*.wav
 docs/assets/_deck_png/
 docs/assets/_bg/
 docs/assets/*_final*.png
+.env.*
+!.env.example
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.key
+*.p8
+*.mobileprovision
+id_rsa*
+id_ed25519*
