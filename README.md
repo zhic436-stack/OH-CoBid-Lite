@@ -113,7 +113,11 @@ python tools/dashboard_v2_server.py     # v2（展示层升级版）
 **成功率不再是 0.87~1.00**，而"错误有没有被发现"被拉到 **0.60 vs 0.00**：单 Agent 60% 的错误逃过检查，
 全机制一个都没放过，成本还只有独立多 Agent 的 1/3。
 
-完整数据与局限见 [`results/hard-10-ANALYSIS.md`](results/hard-10-ANALYSIS.md)。
+**三个 seed（1/2/3）都一致**：全机制的未被发现的错误率是 **0.0000 / 0.0000 / 0.0000**，
+单 Agent 是 **0.6000 / 0.6000 / 0.6000**；成本 170.2 vs 874.7 tokens。
+
+完整数据与局限见 [`results/hard-10-ANALYSIS.md`](results/hard-10-ANALYSIS.md) 与
+3-seed 复现表 [`results/hard-10-ANALYSIS-3SEED.md`](results/hard-10-ANALYSIS-3SEED.md)。
 ## 机制归因（2×2 消融，真实模型，2026-10-07 实测）
 
 | 臂 | 任务成功率 | **未被发现的错误率** | 平均调用 | 平均 tokens |
