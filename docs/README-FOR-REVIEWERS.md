@@ -7,6 +7,7 @@
 | **这个系统在解决什么问题？** | [`../README.md`](../README.md)（一句话 + 战绩 + 架构）· [`../ENGINE-OVERVIEW.md`](../ENGINE-OVERVIEW.md)（引擎一页） |
 | **架构长什么样？** | [`assets/architecture.png`](assets/architecture.png)（14 模块 / 56 功能点，PNG）· [`architecture.md`](architecture.md) |
 | **你们在鸿蒙上到底做了什么？** | [`HARMONYOS-EVIDENCE.md`](HARMONYOS-EVIDENCE.md)（工程 74 项 + 契约 15 项 + 原生能力 + 到 HAP 的路） |
+| **App 用了鸿蒙分布式能力吗？** | [`DISTRIBUTED-DEMO-PLAN.md`](DISTRIBUTED-DEMO-PLAN.md)（软总线网关 460 行已在仓库；双机接线因只有一台设备未完成——如实说明与最短路径） |
 | **怎么在鸿蒙上跑起来？** | [`DEVICE-DEMO-SCRIPT.md`](DEVICE-DEMO-SCRIPT.md)（5 步现场演示 + 追问应答 + 回退）· [`DEVICE-RUNBOOK.md`](DEVICE-RUNBOOK.md) |
 | **怎么构建 HAP？** | [`../ohos-app/README-BUILD.md`](../ohos-app/README-BUILD.md) · [`../ohos-app/BUILD-TOOLCHAIN.md`](../ohos-app/BUILD-TOOLCHAIN.md)（工具链实测：SDK 可公开下载、`hvigor` 属 DevEco） |
 | **你们的数字是哪来的？** | [`NUMBER-PROVENANCE.md`](NUMBER-PROVENANCE.md)（每个数字的出处 + 两套数据的角色） |

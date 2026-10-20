@@ -1,0 +1,64 @@
+# 端侧分布式行为：现状、方案与阻塞（如实说明）
+
+> 这一页回答评委最可能问的那句话：**「你的 App 到底用了鸿蒙的分布式能力吗？」**
+> 答案是：**代码写好了，但还没接线，也没在真机上跑通。** 下面是全部细节。
+
+## 一、已经有的东西（可核验）
+
+`adapters/ohos/DSoftBusGateway.ets` —— **460 行**，四个可直接用的部件：
+
+| 部件 | 作用 |
+|---|---|
+| `encodeFrame(payload)` / `FrameReader` | 帧编解码（带长度前缀，流式拼包） |
+| `DeviceRoster` | 可信设备名单与在线状态 |
+| `SessionHub.open(deviceId, context)` / `send(deviceId, frame)` | 按 deviceId 打开会话、发帧 |
+| `BridgeServer.start()` / `handleFrame()` | 接收端：收帧 → 回调 → 回执 |
+
+⇒ 也就是说：**协议层、帧层、会话层、设备名册都在仓库里**，缺的是把它接到 App 的 UI 上。
+
+## 二、缺口到底在哪
+
+现在的 App（`ohos-app/entry/.../Index.ets`，287 行）是一个 **HTTP 只读客户端**：
+连主机的 `/api/overview` 看板、刷新、留证、离线演示。
+
+**没有用到**：软总线（`@ohos.distributedHardware`）、分布式数据服务（`distributedDataObject`）。
+
+## 三、两个补法（按性价比）
+
+### 方案 A：设备 A 经软总线发帧、设备 B 收到并回执
+
+- **要做什么**：App 里加一个页面，用 `SessionHub.open(deviceB, ctx)` 建会话 → `send(peer, encodeFrame(bidFrame))`；B 端用 `BridgeServer.start()` 收帧并回执。
+- **改动量**：约 1 天（接线 + 双机联调）。**决策仍是 mock**，但性质从「传输通道验证」变成「端侧分布式收发演示」。
+- **代价/风险**：需要**两台鸿蒙设备**在同一分布式网络下，且都完成设备互信授权。
+
+### 方案 B：用 `distributedDataObject` 同步协商状态到第二台设备
+
+- **要做什么**：把协商状态放进 `distributedDataObject`，两台设备共享同一对象，B 端实时看到 A 端的状态变化。
+- **改动量**：约 1–2 天，API 面更浅。
+- **代价/风险**：同样需要两台设备 + 互信；只能证明「状态同步」，不证明「协商帧收发」。
+
+## 四、为什么这次没做（如实说）
+
+| 阻塞 | 证据 |
+|---|---|
+| **没有第二台设备** | 项目里唯一真机是华为 MatePad 11（HarmonyOS 商业版） |
+| **当前环境没有设备连接** | `hdc` 不在 PATH，`hdc list targets` 无从执行 |
+| **设备是 HarmonyOS 商用版，不是 OpenHarmony** | 项目 aarch64 C 桥依赖 openEuler Embedded 的 libsoftbus 与 root shell，无法部署在该平板上 |
+| 冻结边界 | 项目已进入维护阶段，不在真机跑 Agent、不改 ArkUI/HAP 的大改 |
+
+⇒ **在没有两台设备的环境里写 ArkTS 接线代码并提交，是无法验证的**——我们不提交跑不通的代码，所以这一项**停下来如实登记**。
+
+## 五、如果给两台设备，这是最快的路径
+
+1. 两台设备都开「开发者模式 + 同一局域网 + 设备互信授权」；
+2. 用一个页面调 `SessionHub.open(otherDeviceId, getContext(this))`，成功后 `send()` 一帧；
+3. 对端 `BridgeServer.start()` 收到帧后回一帧；
+4. 录屏 + `hdc hilog` 抓取收发日志，作为「端侧分布式收发」的硬证据。
+
+## 六、答辩时的口径（背这句）
+
+> 「鸿蒙的分布式能力只经 ArkTS 暴露、没有 Python 绑定。我们把**协议与传输解耦**：
+> 协议层在主机侧完整实现并跑完 900 次实验，传输层已经把软总线网关写完（460 行），
+> 端到端的双机接线因为**手上只有一台设备**还没完成，这一项我们不主张已实现。」
+
+⇒ 这条口径的好处：**主动说出没做完的部分**，比被问出来强；而且代码在仓库里，评委可以自己核验到「不是空口」。
