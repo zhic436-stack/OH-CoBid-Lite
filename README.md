@@ -23,6 +23,19 @@
 
 - **演示短片（45 秒）**：[`docs/assets/ohcobid-demo.mp4`](docs/assets/ohcobid-demo.mp4) —— Manim 矢量动画，六幕：痛点 → 异议撞门 → 16 项硬点 → 真实数据 → 产业定位；脚本 [`tools/make_film_manim.py`](tools/make_film_manim.py)（Manim 矢量动画，可重渲）；旧版 PIL 生成器保留在 [`tools/make_demo_video.py`](tools/make_demo_video.py)
 - **答辩 PPT（13 页）**：[`docs/assets/OH-CoBid-Lite-deck.pptx`](docs/assets/OH-CoBid-Lite-deck.pptx) —— 每页一个硬数字 + 一条证据路径；脚本 [`tools/make_deck.py`](tools/make_deck.py)
+## 先说要什么、不要什么（省得你猜）
+
+我们不打算让你相信一个漂亮的 demo，所以先把边界摊开：
+
+**我们主张的**：VDR 异议闭环机制本身；以及「每条断言都挂证据」的纪律（断言-证据矩阵、`unknown` 不填 0、失败自曝）。
+
+**我们明确不主张的**：
+- **L4 跨设备决策是 mock** —— 900 次主实验全部跑在 loopback 上；跨设备能力由**已冻结的桥**（`bridge-channel-v1.0-verified` / `cb285c3`，4 条 / 808 字节 / 零丢包）单独主张，两者不混说。
+- **鸿蒙端不是协商主体** —— 协商与决策在主机侧 Python 跑；鸿蒙端是**交互控制台 + 分布式传输通道**。原因是 OpenHarmony 的分布式能力只经 ArkTS 暴露、没有 Python 绑定，所以**协议-传输解耦是我们刻意的架构决策**，不是没做完。
+- **未在 OpenHarmony 真机部署**；鸿蒙侧证据是 HarmonyOS 7.0.0 镜像上真编装机的原生 ArkTS 应用。
+
+完整口径表见文末[「边界与口径」](#边界与口径)。
+
 ## 它解决什么痛
 
 多 Agent 讨论最常见的失败不是聊得不够多，是**聊成了一个人**。让几个 Agent 共享完整推理，
