@@ -185,16 +185,30 @@ T(s, Inches(0.85), Inches(4.75), Inches(11.8), Inches(1.5),
   "三个 seed 上完全一样。\n我们把功劳收敛到唯一一项机制——交叉检查。", size=27, color=WHITE, sp=1.32)
 pageno(s, 7)
 
-# 08 设备
+# 07b 难题集（最硬的差异点）
+s = S(BG_DARK)
+T(s, Inches(0.85), Inches(1.15), Inches(11.6), Inches(0.6), "把题变难之后，机制才现原形", size=26, color=CYAN)
+T(s, Inches(0.85), Inches(1.95), Inches(5.6), Inches(1.9), "0.6000", size=104, color=RED, bold=True)
+T(s, Inches(0.85), Inches(3.55), Inches(5.6), Inches(0.5), "单 Agent 漏检率（3 seed 全是这个数）", size=17, color=DIM)
+T(s, Inches(6.9), Inches(1.95), Inches(5.6), Inches(1.9), "0.0000", size=104, color=CYAN, bold=True)
+T(s, Inches(6.9), Inches(3.55), Inches(5.6), Inches(0.5), "全机制漏检率（3 seed 全是这个数）", size=17, color=DIM)
+T(s, Inches(0.85), Inches(4.45), Inches(11.8), Inches(0.55),
+  "10 道多步推理题 · seed 1 / 2 / 3 三次跑，两次数一字不差", size=22, color=WHITE, bold=True)
+T(s, Inches(0.85), Inches(5.15), Inches(11.8), Inches(1.5),
+  "简单题上成功率都到顶，看不出差别；换成需要推理链的题，\n"
+  "单 Agent 60% 的错误逃过检查，全机制一个都没放过 —— 成本还只有 1/5。", size=20, color=DIM, sp=1.35)
+pageno(s, 8)
+
+# 09 设备
 s = S(BG_DARK)
 T(s, Inches(0.85), Inches(1.1), Inches(11.6), Inches(0.7), "原生应用，真的跑在设备上", size=30, color=WHITE, bold=True)
 if os.path.exists(SHOT):
     s.shapes.add_picture(SHOT, Inches(0.85), Inches(2.05), height=Inches(4.55))
 for i, t in enumerate(["ArkTS + ArkUI", "无 WebView", "HarmonyOS 7.0.0", "离线可演示"]):
     T(s, Inches(9.35), Inches(2.35) + i * Inches(0.62), Inches(3.5), Inches(0.5), t, size=18, color=CYAN, bold=True)
-pageno(s, 8)
+pageno(s, 9)
 
-# 09 愿景
+# 10 愿景
 s = S(BG_COOL)
 T(s, Inches(0.85), Inches(1.35), Inches(11.6), Inches(0.6), "下一步，我们想做的是", size=24, color=CYAN)
 T(s, Inches(0.85), Inches(2.05), Inches(11.8), Inches(3.4),
@@ -202,9 +216,9 @@ T(s, Inches(0.85), Inches(2.05), Inches(11.8), Inches(3.4),
 T(s, Inches(0.85), Inches(5.55), Inches(11.8), Inches(1.5),
   "从「讨论出共识」转向「冲突驱动收敛」：每条反对都长出可验证的竞争方案，\n赢的那个不是说得最好的，是被证据支持的那个。",
   size=19, color=DIM, sp=1.4)
-pageno(s, 9)
+pageno(s, 10)
 
-# 10 对比表（三列，一眼看出差别）
+# 11 对比表（三列，一眼看出差别）
 s = S(BG_MID)
 T(s, Inches(0.85), Inches(1.1), Inches(11.6), Inches(0.7), "三条路放在一起，差别在哪", size=30, color=WHITE, bold=True)
 cols = [(Inches(4.7), "单 Agent", DIM), (Inches(7.6), "普通多 Agent", DIM), (Inches(10.5), "OH-CoBid-Lite", CYAN)]
@@ -223,9 +237,9 @@ for i, (k, a, b, c) in enumerate(rows):
     T(s, Inches(10.5), yy + Inches(0.18), Inches(2.5), Inches(0.5), c, size=18, color=CYAN, bold=True)
 T(s, Inches(0.85), Inches(6.6), Inches(11.6), Inches(0.4), "同一批 15 道题、三个 seed、真实模型。错的那个不是模型不行，是没有人有义务说不行。",
   size=14, color=DIM)
-pageno(s, 10)
+pageno(s, 11)
 
-# 11 用户价值
+# 12 用户价值
 s = S(BG_COOL)
 T(s, Inches(0.85), Inches(1.25), Inches(11.6), Inches(0.6), "谁最需要它", size=24, color=CYAN)
 T(s, Inches(0.85), Inches(1.95), Inches(11.8), Inches(1.6), "需要 AI 结果能被人复核的团队。", size=44, color=WHITE, bold=True)
@@ -235,9 +249,9 @@ for i, t in enumerate(["把 AI 决策写进流程、要留痕的组织",
     yy = Inches(3.7) + i * Inches(0.95)
     hair(s, Inches(0.85), yy, Inches(0.6), CYAN, Pt(3))
     T(s, Inches(1.7), yy - Inches(0.1), Inches(10.6), Inches(0.6), t, size=22, color=INK)
-pageno(s, 11)
+pageno(s, 12)
 
-# 12 生态位
+# 13 生态位
 s = S(BG_DARK)
 T(s, Inches(0.85), Inches(1.15), Inches(11.6), Inches(0.6), "它站在哪一层", size=24, color=CYAN)
 T(s, Inches(0.85), Inches(1.8), Inches(11.8), Inches(1.2), "不做模型，也不做设备。做中间那一层。", size=38, color=WHITE, bold=True)
@@ -254,15 +268,15 @@ for i, (name, note, col) in enumerate(layers):
     box.shadow.inherit = False
     T(s, Inches(1.2), yy + Inches(0.16), Inches(4.4), Inches(0.5), name, size=20, color=col, bold=True)
     T(s, Inches(5.9), yy + Inches(0.2), Inches(6.3), Inches(0.5), note, size=16, color=DIM)
-pageno(s, 12)
+pageno(s, 13)
 
-# 13 收尾
+# 14 收尾
 s = S(BG_DARK)
 hair(s, Inches(0.85), Inches(1.95), Inches(1.4), CYAN, Pt(4))
 T(s, Inches(0.85), Inches(2.35), Inches(11.8), Inches(1.3), "OH-CoBid-Lite", size=76, color=WHITE, bold=True)
 T(s, Inches(0.9), Inches(3.7), Inches(11.8), Inches(0.9), "把「谁有权决定可以执行」工程化。", size=30, color=CYAN)
 T(s, Inches(0.9), Inches(6.0), Inches(11.8), Inches(0.5), "稚辰.  ·  上海 · 本科在读  ·  ", size=16, color=DIM)
-pageno(s, 13)
+pageno(s, 14)
 
 prs.save(OUT)
 print("SAVED:", OUT, os.path.getsize(OUT), len(prs.slides._sldIdLst), "slides")
