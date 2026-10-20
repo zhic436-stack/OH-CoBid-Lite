@@ -223,7 +223,7 @@
     {
       "name": "ArkTS 文件数 >= 3",
       "ok": true,
-      "detail": "5"
+      "detail": "7"
     },
     {
       "name": "括号配平 {}: entry/src/main/ets/common/contract.ets",
@@ -242,6 +242,26 @@
     },
     {
       "name": "import 只用 @ohos.* 或相对路径: entry/src/main/ets/common/contract.ets",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "括号配平 {}: entry/src/main/ets/common/DSoftBusGateway.ets",
+      "ok": true,
+      "detail": "100/100"
+    },
+    {
+      "name": "括号配平 (): entry/src/main/ets/common/DSoftBusGateway.ets",
+      "ok": true,
+      "detail": "189/189"
+    },
+    {
+      "name": "括号配平 []: entry/src/main/ets/common/DSoftBusGateway.ets",
+      "ok": true,
+      "detail": "7/7"
+    },
+    {
+      "name": "import 只用 @ohos.* 或相对路径: entry/src/main/ets/common/DSoftBusGateway.ets",
       "ok": true,
       "detail": "[]"
     },
@@ -266,6 +286,26 @@
       "detail": "[]"
     },
     {
+      "name": "括号配平 {}: entry/src/main/ets/pages/DistributedDemo.ets",
+      "ok": true,
+      "detail": "29/29"
+    },
+    {
+      "name": "括号配平 (): entry/src/main/ets/pages/DistributedDemo.ets",
+      "ok": true,
+      "detail": "62/62"
+    },
+    {
+      "name": "括号配平 []: entry/src/main/ets/pages/DistributedDemo.ets",
+      "ok": true,
+      "detail": "2/2"
+    },
+    {
+      "name": "import 只用 @ohos.* 或相对路径: entry/src/main/ets/pages/DistributedDemo.ets",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
       "name": "括号配平 {}: entry/src/main/ets/pages/Index.ets",
       "ok": true,
       "detail": "105/105"
@@ -273,7 +313,7 @@
     {
       "name": "括号配平 (): entry/src/main/ets/pages/Index.ets",
       "ok": true,
-      "detail": "269/269"
+      "detail": "268/268"
     },
     {
       "name": "括号配平 []: entry/src/main/ets/pages/Index.ets",

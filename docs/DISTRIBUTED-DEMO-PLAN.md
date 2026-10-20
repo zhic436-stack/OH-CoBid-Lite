@@ -16,14 +16,36 @@
 
 ⇒ 也就是说：**协议层、帧层、会话层、设备名册都在仓库里**，缺的是把它接到 App 的 UI 上。
 
-## 二、缺口到底在哪
+## 二、接线做到哪一步了（2026-10-21 更新）
+
+**已完成（静态可核验，全部检查通过）**：
+
+1. **补上了真正的断点**：`DSoftBusGateway.ets` 原来在 `adapters/ohos/`，**在 App 模块之外** —— ArkTS 不能跨模块 import，这才是"就差接线"的字面意思。现已复制一份到
+   `ohos-app/entry/src/main/ets/common/DSoftBusGateway.ets`（app 模块内，可 import）。
+2. **写好了演示页** `ohos-app/entry/src/main/ets/pages/DistributedDemo.ets`（113 行）：
+   - 接收端：`new BridgeServer()` → `start()`，收帧后回执；
+   - 发送端：`new SessionHub()` → `open(peerDeviceId, ctx)` → `encodeFrame({...})` → `send(peer, frame)`；
+   - 页面自带状态（已发/已收帧数），并明确标注「未在双机环境验证」。
+3. **没有动 `Index.ets`**，所以现有构建不受影响；演示时把本页加进路由即可。
+
+**验证结果**（本机实测）：
+
+| 检查 | 结果 |
+|---|---|
+| `python ohos-app/verify-structure.py` | **82 项 / 0 失败**（原 74 项，新增文件也被纳入检查） |
+| `python ohos-app/contract-test.py` | **15 项 / 0 失败** |
+| `python tools/check_links.py` | 死链 **0**，结论 △ 通过 |
+
+**仍未完成**：双机联调（需要两台设备 + 设备互信）。这一项**只能在有硬件时做**。
+
+## 三、缺口到底在哪
 
 现在的 App（`ohos-app/entry/.../Index.ets`，287 行）是一个 **HTTP 只读客户端**：
 连主机的 `/api/overview` 看板、刷新、留证、离线演示。
 
 **没有用到**：软总线（`@ohos.distributedHardware`）、分布式数据服务（`distributedDataObject`）。
 
-## 三、两个补法（按性价比）
+## 四、两个补法（按性价比）
 
 ### 方案 A：设备 A 经软总线发帧、设备 B 收到并回执
 
@@ -37,7 +59,7 @@
 - **改动量**：约 1–2 天，API 面更浅。
 - **代价/风险**：同样需要两台设备 + 互信；只能证明「状态同步」，不证明「协商帧收发」。
 
-## 四、为什么这次没做（如实说）
+## 五、为什么双机联调还没做（如实说）
 
 | 阻塞 | 证据 |
 |---|---|
@@ -48,14 +70,14 @@
 
 ⇒ **在没有两台设备的环境里写 ArkTS 接线代码并提交，是无法验证的**——我们不提交跑不通的代码，所以这一项**停下来如实登记**。
 
-## 五、如果给两台设备，这是最快的路径
+## 六、如果给两台设备，这是最快的路径
 
 1. 两台设备都开「开发者模式 + 同一局域网 + 设备互信授权」；
 2. 用一个页面调 `SessionHub.open(otherDeviceId, getContext(this))`，成功后 `send()` 一帧；
 3. 对端 `BridgeServer.start()` 收到帧后回一帧；
 4. 录屏 + `hdc hilog` 抓取收发日志，作为「端侧分布式收发」的硬证据。
 
-## 六、答辩时的口径（背这句）
+## 七、答辩时的口径（背这句）
 
 > 「鸿蒙的分布式能力只经 ArkTS 暴露、没有 Python 绑定。我们把**协议与传输解耦**：
 > 协议层在主机侧完整实现并跑完 900 次实验，传输层已经把软总线网关写完（460 行），

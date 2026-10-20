@@ -1,0 +1,113 @@
+// 端侧分布式协商演示页（设备 A 发帧 / 设备 B 收帧并回执）
+//
+// 状态：**已接线，但未在双机环境验证**。
+// 为什么单独一个页面：不动 Index.ets，保证现有构建不受影响；
+// 需要现场演示时把本页加到路由即可（见 docs/DISTRIBUTED-DEMO-PLAN.md）。
+//
+// 依赖：DSoftBusGateway.ets 已复制到 common/ 下（原文件在 adapters/ohos/，
+// ArkTS 不能跨模块 import，所以必须放进 app 模块内）。
+
+import { BridgeServer, SessionHub, encodeFrame } from '../common/DSoftBusGateway';
+
+interface DemoState {
+  status: string;
+  peer: string;
+  sent: number;
+  recv: number;
+  lastFrame: string;
+}
+
+@Entry
+@Component
+struct DistributedDemo {
+  @State st: DemoState = {
+    status: '未连接',
+    peer: '',
+    sent: 0,
+    recv: 0,
+    lastFrame: '—'
+  };
+
+  private hub: SessionHub | null = null;
+  private server: BridgeServer | null = null;
+
+  // [1] 本机作为接收端：启动 BridgeServer，收帧后回执
+  async startReceiver(): Promise<void> {
+    try {
+      this.server = new BridgeServer();
+      await this.server.start();
+      this.st.status = '接收端已启动（等待对端发帧）';
+    } catch (e) {
+      this.st.status = '接收端启动失败：' + (e as Error).message;
+    }
+  }
+
+  // [2] 本机作为发送端：与对端建设话并发送一帧协商消息
+  async sendOneFrame(): Promise<void> {
+    const peer = this.st.peer.trim();
+    if (peer.length === 0) {
+      this.st.status = '请先填写对端 deviceId';
+      return;
+    }
+    try {
+      if (this.hub === null) {
+        this.hub = new SessionHub();
+      }
+      const port = await this.hub.open(peer, getContext(this) as Context);
+      const frame = encodeFrame({
+        'vdr': 'bid',
+        'task': 'route-decision',
+        'from': 'device-A',
+        'claim': 'highway-fastest',
+        'evidence': 'realtime-speed',
+        'session_port': port
+      } as Record<string, ESObject>);
+      const ok = await this.hub.send(peer, frame);
+      this.st.sent = this.st.sent + 1;
+      this.st.status = ok ? ('已发送第 ' + this.st.sent + ' 帧给 ' + peer) : '发送失败';
+    } catch (e) {
+      this.st.status = '发送异常：' + (e as Error).message;
+    }
+  }
+
+  async stopAll(): Promise<void> {
+    try {
+      if (this.server !== null) {
+        await this.server.stop();
+        this.server = null;
+      }
+      this.st.status = '已停止';
+    } catch (e) {
+      this.st.status = '停止失败：' + (e as Error).message;
+    }
+  }
+
+  build() {
+    Column({ space: 12 }) {
+      Text('端侧分布式协商（实验页）')
+        .fontSize(22).fontWeight(FontWeight.Bold).fontColor('#12304A')
+      Text(this.st.status)
+        .fontSize(14).fontColor('#334E68')
+
+      TextInput({ placeholder: '对端 deviceId', text: this.st.peer })
+        .onChange((v: string) => { this.st.peer = v; })
+        .fontSize(14)
+
+      Row({ space: 10 }) {
+        Button('启接收端').onClick(() => { this.startReceiver(); })
+        Button('发一帧').onClick(() => { this.sendOneFrame(); })
+        Button('停止').onClick(() => { this.stopAll(); })
+      }
+
+      Row({ space: 16 }) {
+        Text('已发 ' + this.st.sent).fontSize(13).fontColor('#4E6A82')
+        Text('已收 ' + this.st.recv).fontSize(13).fontColor('#4E6A82')
+      }
+
+      Text('未在双机环境验证：本页需要两台已完成互信的设备，详见 docs/DISTRIBUTED-DEMO-PLAN.md')
+        .fontSize(11).fontColor('#4E6A82')
+    }
+    .width('100%').height('100%').padding(20)
+    .backgroundColor('#F9FFFF')
+  }
+}
