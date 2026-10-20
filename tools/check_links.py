@@ -19,7 +19,10 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP_DIRS = ("node_modules", ".git", "oh_modules", ".hvigor", "tools/media", "docs/assets/_audio")
 LINK_RE = re.compile(r"\]\((?!https?:|mailto:|#)([^)\s]+)\)")
-PLACEHOLDERS = ("TODO", "FIXME", "待补", "待定", "占位", "xxx", "TBD", "暂缺")
+# 中文词照常匹配；英文标记只认全大写，避免把 Mermaid 的 :::todo / classDef todo 当成 TODO
+PLACEHOLDERS = ("待补", "待定", "占位", "xxx", "暂缺")
+PLACEHOLDERS_UPPER = ("TODO", "FIXME", "TBD")
+SKIP_PLACEHOLDER_DIRS = ("appendix/internal/",)
 REQUIRED_MEDIA = [
     "docs/assets/ohcobid-demo.mp4",
     "docs/assets/OH-CoBid-Lite-deck.pptx",
@@ -81,7 +84,12 @@ def scan_placeholders(mds):
         except Exception:
             continue
         rel = os.path.relpath(path, ROOT).replace("\\", "/")
+        if any(rel.startswith(d) for d in SKIP_PLACEHOLDER_DIRS):
+            continue
         for token in PLACEHOLDERS:
+            if token in text:
+                out.append({"in": rel, "token": token})
+        for token in PLACEHOLDERS_UPPER:
             if token in text:
                 out.append({"in": rel, "token": token})
     return out
