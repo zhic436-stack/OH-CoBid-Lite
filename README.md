@@ -40,7 +40,8 @@
 ```bash
 # 1) 只跑测试/演示（推荐，最轻）
 git clone <本仓库地址> && cd OH-CoBid-Lite
-python -m pytest -q --timeout=20   # 仓库自带测试，离线（加超时：桥测试无 peer 时会等 120s）
+python -m pytest -q                # 全量：356 项，约 100 秒（含真实桥接等待，正常）
+python -m pytest -q --ignore=tests/test_bridge_channel_evidence.py --ignore=tests/test_robustness.py --ignore=tests/test_l4_gateway_relay.py   # 快集：跳过需要真实等待的 3 个文件，约 50 秒
 
 # 2) 当作包安装（开发模式）
 pip install -e .
@@ -422,8 +423,8 @@ openEuler Embedded（QEMU 评估镜像）、以及华为云 ModelArts/`huaweiclo
 | 引擎侧测试 | `engine/` | 84 个文件 | 多数需要**真实模型凭据**（`engine/.env`），部分时序/平台敏感 | ❌ 不在默认 `pytest` 里 |
 
 ```bash
-python -m pytest -q --timeout=20                       # 离线集合（356 项；桥测试无 peer 时会超时）
-python -m pytest -q --timeout=20 --ignore=tests/test_bridge_channel_evidence.py   # 349 项，可全绿
+python -m pytest -q                                    # 离线集合（356 项，约 100 秒）
+python -m pytest -q --ignore=tests/test_bridge_channel_evidence.py --ignore=tests/test_robustness.py --ignore=tests/test_l4_gateway_relay.py   # 快集，约 50 秒
 ```
 
 历史证据里出现的 `709 passed` 是**引擎那一轮** `canonical pytest -q` 的记录，**口径包含 `engine/` 侧测试**，

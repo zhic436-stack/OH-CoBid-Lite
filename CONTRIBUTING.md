@@ -28,7 +28,7 @@ python tools/check_links.py
 
 ```bash
 # 只想快速验证（推荐，20 秒超时 + 首个失败即停）
-python -m pytest -q --timeout=20 -x
+python -m pytest -q
 
 # 想跑完整 356 项（会等每个桥测试最多 120 秒）
 python -m pytest -q
