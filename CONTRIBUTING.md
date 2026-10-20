@@ -35,3 +35,14 @@ python -m pytest -q
 ```
 
 `pytest-timeout` 已随 `dev` 依赖装上；若没装，`--timeout` 会报 unknown option。
+### 跑真实模型实验：不要用 `--limit 0`
+
+实测 `--limit 0`（一次跑全量）会卡在网络等待里不动；用**切片数据集 + `--limit N`** 分批跑则稳定：
+
+```bash
+# 稳定写法：每次 3-4 题，分多个切片文件
+python -m ohcobid.experiments --real --env-file .env \
+  --tasks datasets/slice_4_6.json --seeds 1 --limit 3 --no-debate --output-dir results/hard-b2
+```
+
+判断"跑完"的依据是输出目录里出现 `e2e.json`，不是进程还在不在。
