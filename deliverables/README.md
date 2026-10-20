@@ -4,7 +4,7 @@
 |---|---|---|
 | 参赛作品简介 | `作品简介.md` | Draft present |
 | 项目文档 | `项目文档.md` | Draft present |
-| 项目视频或 PPT | `OH-CoBid-Lite-演示视频.mp4`, `视频脚本.md`, `figures/*.svg` | Video committed; `check_submission.py` verifies 1280×720 / 189.4s and full decode |
+| 项目视频或 PPT | `../docs/assets/ohcobid-demo.mp4`, `视频脚本.md`, `figures/*.svg` | Video committed; `check_submission.py` verifies 1280×720 / 189.4s and full decode |
 | 代码与复现说明 | repository `README.md`, `docs/`, `tests/` | Present; test count is verified in CI / local handoff rather than copied here |
 | OpenHarmony evidence | `adapters/ohos/` | QEMU compatibility stack: L3 trust, discovery and directed chain; L4 mock-decision G3 artifact verified at `qemu-runs/20260921-223749-l4/` |
 | Repository submission | AtomGit / GitCode remote | Configured |
