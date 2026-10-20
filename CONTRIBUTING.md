@@ -34,7 +34,7 @@ python -m pytest -q
 python -m pytest -q
 ```
 
-`pytest-timeout` 已随 `dev` 依赖装上；若没装，`--timeout` 会报 unknown option。
+`pytest-timeout` 已随 `dev` 依赖装上；若没装，`--timeout` 会报 unknown option。  # 注：不要加 --timeout，Windows 上 pytest-timeout 会卡在 join 不返回
 ### 跑真实模型实验：不要用 `--limit 0`
 
 实测 `--limit 0`（一次跑全量）会卡在网络等待里不动；用**切片数据集 + `--limit N`** 分批跑则稳定：
