@@ -40,8 +40,8 @@
 ```bash
 # 1) 只跑测试/演示（推荐，最轻）
 git clone <本仓库地址> && cd OH-CoBid-Lite
-python -m pytest -q                # 全量：356 项，约 100 秒（含真实桥接等待，正常）
-python -m pytest -q --ignore=tests/test_bridge_channel_evidence.py --ignore=tests/test_robustness.py --ignore=tests/test_l4_gateway_relay.py   # 快集：跳过需要真实等待的 3 个文件，约 50 秒
+python -m pytest -q                # 全量：356 项，约 2–3 分钟（本机实测 153 秒；含真实桥接等待，正常）
+python -m pytest -q --ignore=tests/test_bridge_channel_evidence.py --ignore=tests/test_robustness.py --ignore=tests/test_l4_gateway_relay.py   # 快集：跳过需要真实等待的 3 个文件，本机实测 53 秒
 
 # 2) 当作包安装（开发模式）
 pip install -e .
@@ -423,8 +423,8 @@ openEuler Embedded（QEMU 评估镜像）、以及华为云 ModelArts/`huaweiclo
 | 引擎侧测试 | `engine/` | 84 个文件 | 多数需要**真实模型凭据**（`engine/.env`），部分时序/平台敏感 | ❌ 不在默认 `pytest` 里 |
 
 ```bash
-python -m pytest -q                                    # 离线集合（356 项，约 100 秒）
-python -m pytest -q --ignore=tests/test_bridge_channel_evidence.py --ignore=tests/test_robustness.py --ignore=tests/test_l4_gateway_relay.py   # 快集，约 50 秒
+python -m pytest -q                                    # 离线集合（356 项，约 2–3 分钟）
+python -m pytest -q --ignore=tests/test_bridge_channel_evidence.py --ignore=tests/test_robustness.py --ignore=tests/test_l4_gateway_relay.py   # 快集，本机实测 53 秒
 ```
 
 历史证据里出现的 `709 passed` 是**引擎那一轮** `canonical pytest -q` 的记录，**口径包含 `engine/` 侧测试**，
