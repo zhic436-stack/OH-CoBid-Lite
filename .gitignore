@@ -66,3 +66,5 @@ docs/assets/*_final*.png
 *.mobileprovision
 id_rsa*
 id_ed25519*
+# Manim 渲染缓存（可由 tools/make_film_manim.py 重新生成）
+media/
