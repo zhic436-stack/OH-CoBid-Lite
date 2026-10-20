@@ -1,0 +1,63 @@
+{
+  "task_id": "hard_math_01",
+  "method": "G0_single",
+  "seed": 1,
+  "input": {
+    "task_id": "hard_math_01",
+    "category": "math",
+    "prompt": "某仓库有两批货物，A 批 437 件、B 批 913 件。对每一批，先按 3:7 的比例算出其中的「合格候选」数量（合格候选 = 该批件数 × 3/(3+7)），再把两批的合格候选数各自四舍五入到整数后相加。问：两批合格候选数合计是多少？只需输出这个整数。"
+  },
+  "expected": 405,
+  "result": {
+    "method": "G0_single",
+    "task_id": "hard_math_01",
+    "answer_text": "437×3/10=131.1→131  \n913×3/10=273.9→274  \n131+274=405\n\n405",
+    "selected_agent": "agent_A",
+    "decision": null,
+    "statuses": {},
+    "trace": [
+      "agent_A（设备 device_agent_A）独立作答",
+      "LLM 调用耗时 4954.3 ms"
+    ],
+    "error": null
+  },
+  "messages": [
+    "agent_A（设备 device_agent_A）独立作答",
+    "LLM 调用耗时 4954.3 ms"
+  ],
+  "metrics": {
+    "method": "G0_single",
+    "task_id": "hard_math_01",
+    "category": "math",
+    "seed": 1,
+    "correct": false,
+    "error_kind": "F4_verifiable",
+    "quality_reason": "期望 405.0，实际 437.0",
+    "error_detected": false,
+    "messages_sent": 0,
+    "messages_received": 0,
+    "bytes_sent": 0,
+    "bytes_received": 0,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": null,
+    "llm_calls": 1,
+    "input_tokens": 148,
+    "output_tokens": 31,
+    "duration_ms": 4954.287800006568,
+    "selected_agent": "agent_A",
+    "decision": null,
+    "objection_count": 0,
+    "total_tokens": 179,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "46135cf",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

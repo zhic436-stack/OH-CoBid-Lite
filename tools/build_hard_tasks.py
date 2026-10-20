@@ -34,13 +34,14 @@ tasks.append({
     "task_id": "hard_math_01",
     "category": "math",
     "prompt": (
+        f"【答案格式】只输出一个 JSON 对象：{{\"answer\": <整数>}}，不要写计算过程。\n"
         f"某仓库有两批货物，A 批 {total_a} 件、B 批 {total_b} 件。"
         f"对每一批，先按 {ratio_num}:{ratio_den} 的比例算出其中的「合格候选」数量（合格候选 = 该批件数 × {ratio_num}/({ratio_num}+{ratio_den})），"
         "再把两批的合格候选数各自四舍五入到整数后相加。"
-        "问：两批合格候选数合计是多少？只需输出这个整数。"
+        "问：两批合格候选数合计是多少？**只输出最终那个整数本身，不要写任何计算过程或中间数字**。"
     ),
-    "expected": ans1,
-    "validator": "numeric_exact",
+    "expected": {"answer": ans1},
+    "validator": "json_object_match",
     "metadata": {
         "steps": ["按比例分配", "分别四舍五入", "相加"],
         "trap": "若先相加再四舍五入，结果会差 1",
@@ -61,10 +62,10 @@ tasks.append({
     "prompt": (
         f"一件商品标价 {price:.2f} 元。先打 {int(d1*100)}% off，再在折后价上打 {int(d2*100)}% off，"
         f"最后在第二次折后价上加 {int(tax*100)}% 的税。"
-        "问：最终价格是多少元？（四舍五入到分，只需输出数字）"
+        "问：最终价格是多少元？**只输出一个 JSON 对象：{\"answer\": <数字，四舍五入到分>}，不要写计算过程**。"
     ),
-    "expected": ans2,
-    "validator": "numeric_exact",
+    "expected": {"answer": ans2},
+    "validator": "json_object_match",
     "metadata": {
         "steps": ["两次折扣是连乘不是相加", "税在折后价上加"],
         "trap": "把两次折扣合并成 25% off 会得到错误答案",

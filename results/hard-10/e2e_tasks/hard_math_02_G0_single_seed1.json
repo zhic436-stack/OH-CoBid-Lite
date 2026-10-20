@@ -1,0 +1,63 @@
+{
+  "task_id": "hard_math_02",
+  "method": "G0_single",
+  "seed": 1,
+  "input": {
+    "task_id": "hard_math_02",
+    "category": "math",
+    "prompt": "一件商品标价 1288.00 元。先打 15% off，再在折后价上打 10% off，最后在第二次折后价上加 6% 的税。问：最终价格是多少元？（四舍五入到分，只需输出数字）"
+  },
+  "expected": 1044.44,
+  "result": {
+    "method": "G0_single",
+    "task_id": "hard_math_02",
+    "answer_text": "1049.32",
+    "selected_agent": "agent_A",
+    "decision": null,
+    "statuses": {},
+    "trace": [
+      "agent_A（设备 device_agent_A）独立作答",
+      "LLM 调用耗时 4657.9 ms"
+    ],
+    "error": null
+  },
+  "messages": [
+    "agent_A（设备 device_agent_A）独立作答",
+    "LLM 调用耗时 4657.9 ms"
+  ],
+  "metrics": {
+    "method": "G0_single",
+    "task_id": "hard_math_02",
+    "category": "math",
+    "seed": 1,
+    "correct": false,
+    "error_kind": "F4_verifiable",
+    "quality_reason": "期望 1044.44，实际 1049.32",
+    "error_detected": false,
+    "messages_sent": 0,
+    "messages_received": 0,
+    "bytes_sent": 0,
+    "bytes_received": 0,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": null,
+    "llm_calls": 1,
+    "input_tokens": 120,
+    "output_tokens": 4,
+    "duration_ms": 4657.914900002652,
+    "selected_agent": "agent_A",
+    "decision": null,
+    "objection_count": 0,
+    "total_tokens": 124,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "46135cf",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

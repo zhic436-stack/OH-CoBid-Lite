@@ -1,0 +1,82 @@
+{
+  "task_id": "hard_math_02",
+  "method": "G3_ohcobid_full",
+  "seed": 1,
+  "input": {
+    "task_id": "hard_math_02",
+    "category": "math",
+    "prompt": "一件商品标价 1288.00 元。先打 15% off，再在折后价上打 10% off，最后在第二次折后价上加 6% 的税。问：最终价格是多少元？（四舍五入到分，只需输出数字）"
+  },
+  "expected": 1044.44,
+  "result": {
+    "method": "G3_ohcobid_full",
+    "task_id": "hard_math_02",
+    "answer_text": "1048.93",
+    "selected_agent": "agent_C",
+    "decision": "lock_disputed",
+    "statuses": {
+      "agent_A": "objection",
+      "agent_B": "objection"
+    },
+    "trace": [
+      "Bid agent_A = 0.8581",
+      "Bid agent_B = 0.6471",
+      "Bid agent_C = 0.8016",
+      "Score agent_A = 1.2652",
+      "Score agent_B = 1.0282",
+      "Score agent_C = 1.3896",
+      "Allocation -> agent_C",
+      "Cross-check agent_A -> objection",
+      "Cross-check agent_B -> objection",
+      "Lock -> lock_disputed"
+    ],
+    "error": null
+  },
+  "messages": [
+    "Bid agent_A = 0.8581",
+    "Bid agent_B = 0.6471",
+    "Bid agent_C = 0.8016",
+    "Score agent_A = 1.2652",
+    "Score agent_B = 1.0282",
+    "Score agent_C = 1.3896",
+    "Allocation -> agent_C",
+    "Cross-check agent_A -> objection",
+    "Cross-check agent_B -> objection",
+    "Lock -> lock_disputed"
+  ],
+  "metrics": {
+    "method": "G3_ohcobid_full",
+    "task_id": "hard_math_02",
+    "category": "math",
+    "seed": 1,
+    "correct": false,
+    "error_kind": "F4_verifiable",
+    "quality_reason": "期望 1044.44，实际 1048.93",
+    "error_detected": true,
+    "messages_sent": 8,
+    "messages_received": 12,
+    "bytes_sent": 1762,
+    "bytes_received": 2778,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": 0.041916668124031276,
+    "llm_calls": 1,
+    "input_tokens": 120,
+    "output_tokens": 4,
+    "duration_ms": 4982.243399994331,
+    "selected_agent": "agent_C",
+    "decision": "lock_disputed",
+    "objection_count": 2,
+    "total_tokens": 124,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "46135cf",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

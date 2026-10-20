@@ -1,0 +1,84 @@
+{
+  "task_id": "hard_math_01",
+  "method": "G3_ohcobid_full",
+  "seed": 1,
+  "input": {
+    "task_id": "hard_math_01",
+    "category": "math",
+    "prompt": "【答案格式】只输出一个 JSON 对象：{\"answer\": <整数>}，不要写计算过程。\n某仓库有两批货物，A 批 437 件、B 批 913 件。对每一批，先按 3:7 的比例算出其中的「合格候选」数量（合格候选 = 该批件数 × 3/(3+7)），再把两批的合格候选数各自四舍五入到整数后相加。问：两批合格候选数合计是多少？**只输出最终那个整数本身，不要写任何计算过程或中间数字**。"
+  },
+  "expected": {
+    "answer": 405
+  },
+  "result": {
+    "method": "G3_ohcobid_full",
+    "task_id": "hard_math_01",
+    "answer_text": "{\"answer\":568}",
+    "selected_agent": "agent_A",
+    "decision": "lock_disputed",
+    "statuses": {
+      "agent_B": "objection",
+      "agent_C": "objection"
+    },
+    "trace": [
+      "Bid agent_A = 0.9772",
+      "Bid agent_B = 0.5077",
+      "Bid agent_C = 0.8211",
+      "Score agent_A = 1.4687",
+      "Score agent_B = 0.7423",
+      "Score agent_C = 1.4356",
+      "Allocation -> agent_A",
+      "Cross-check agent_B -> objection",
+      "Cross-check agent_C -> objection",
+      "Lock -> lock_disputed"
+    ],
+    "error": null
+  },
+  "messages": [
+    "Bid agent_A = 0.9772",
+    "Bid agent_B = 0.5077",
+    "Bid agent_C = 0.8211",
+    "Score agent_A = 1.4687",
+    "Score agent_B = 0.7423",
+    "Score agent_C = 1.4356",
+    "Allocation -> agent_A",
+    "Cross-check agent_B -> objection",
+    "Cross-check agent_C -> objection",
+    "Lock -> lock_disputed"
+  ],
+  "metrics": {
+    "method": "G3_ohcobid_full",
+    "task_id": "hard_math_01",
+    "category": "math",
+    "seed": 1,
+    "correct": false,
+    "error_kind": "F4_verifiable",
+    "quality_reason": "字段不匹配: ['answer']",
+    "error_detected": true,
+    "messages_sent": 8,
+    "messages_received": 12,
+    "bytes_sent": 1767,
+    "bytes_received": 2794,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": 0.055449997792796545,
+    "llm_calls": 1,
+    "input_tokens": 184,
+    "output_tokens": 5,
+    "duration_ms": 4714.8073999997,
+    "selected_agent": "agent_A",
+    "decision": "lock_disputed",
+    "objection_count": 2,
+    "total_tokens": 189,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "46135cf",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}
