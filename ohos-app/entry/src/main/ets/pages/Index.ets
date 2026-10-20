@@ -69,7 +69,7 @@ struct Index {
         this.status = `主机返回 ${code}（检查地址与防火墙）`;
       } else {
         const o = JSON.parse(body) as Overview;
-        this.status = 'DBG code=' + code + ' len=' + body.length + ' head=' + body.substring(0, 90);
+        this.status = '已连接 · ' + body.length + ' 字节';
         this.overviewText = `transport: ${o.transport ?? '-'}`;
         const agents = o.agents ?? [];
         this.agentsText = `agents: ${agents.length}${agents.length > 0 ? '  [' + agents.join(', ') + ']' : ''}`;
