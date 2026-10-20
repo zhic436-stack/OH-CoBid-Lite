@@ -1,668 +1,0 @@
-[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x411fd070]
-[    0.000000] Linux version 5.10.0 (oe-user@oe-host) (aarch64-openeuler-linux-gnu-gcc (crosstool-NG 1.25.0) 10.3.1, GNU ld (crosstool-NG 1.25.0) 2.37) #1 SMP PREEMPT Sat Jul 27 06:28:02 UTC 2024
-[    0.000000] Machine model: linux,dummy-virt
-[    0.000000] efi: UEFI not found.
-[    0.000000] Zone ranges:
-[    0.000000]   DMA      [mem 0x0000000040000000-0x000000007fffffff]
-[    0.000000]   DMA32    empty
-[    0.000000]   Normal   empty
-[    0.000000] Movable zone start for each node
-[    0.000000] Early memory node ranges
-[    0.000000]   node   0: [mem 0x0000000040000000-0x000000007fffffff]
-[    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x000000007fffffff]
-[    0.000000] psci: probing for conduit method from DT.
-[    0.000000] psci: PSCIv1.1 detected in firmware.
-[    0.000000] psci: Using standard PSCI v0.2 function IDs
-[    0.000000] psci: Trusted OS migration not required
-[    0.000000] psci: SMC Calling Convention v1.0
-[    0.000000] percpu: Embedded 29 pages/cpu s77912 r8192 d32680 u118784
-[    0.000000] Detected PIPT I-cache on CPU0
-[    0.000000] CPU features: detected: ARM erratum 832075
-[    0.000000] CPU features: kernel page table isolation disabled by kernel configuration
-[    0.000000] CPU features: detected: Spectre-v2
-[    0.000000] CPU features: detected: Spectre-v4
-[    0.000000] CPU features: detected: ARM errata 1165522, 1319367, or 1530923
-[    0.000000] CPU features: detected: Spectre-BHB
-[    0.000000] CPU features: detected: ARM erratum 1742098
-[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 258048
-[    0.000000] Kernel command line: console=ttyAMA0
-[    0.000000] Dentry cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
-[    0.000000] Inode-cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
-[    0.000000] mem auto-init: stack:off, heap alloc:off, heap free:off
-[    0.000000] Memory: 977816K/1048576K available (5824K kernel code, 796K rwdata, 2104K rodata, 512K init, 1067K bss, 70760K reserved, 0K cma-reserved)
-[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
-[    0.000000] kmemleak: Kernel memory leak detector disabled
-[    0.000000] rcu: Preemptible hierarchical RCU implementation.
-[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=1.
-[    0.000000] 	Trampoline variant of Tasks RCU enabled.
-[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 10 jiffies.
-[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
-[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
-[    0.000000] GICv2m: range[mem 0x08020000-0x08020fff], SPI[80:143]
-[    0.000000] rcu: 	Offload RCU callbacks from CPUs: (none).
-[    0.000000] arch_timer: cp15 timer(s) running at 62.50MHz (virt).
-[    0.000000] clocksource: arch_sys_counter: mask: 0x1ffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
-[    0.000108] sched_clock: 57 bits at 62MHz, resolution 16ns, wraps every 4398046511096ns
-[    0.002737] Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=625000)
-[    0.002837] pid_max: default: 32768 minimum: 301
-[    0.004384] LSM: Security Framework initializing
-[    0.004934] Yama: becoming mindful.
-[    0.005515] Mount-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
-[    0.005554] Mountpoint-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
-[    0.028047] /cpus/cpu-map: empty cluster
-[    0.033292] rcu: Hierarchical SRCU implementation.
-[    0.036825] EFI services will not be available.
-[    0.037360] smp: Bringing up secondary CPUs ...
-[    0.037529] smp: Brought up 1 node, 1 CPU
-[    0.037554] SMP: Total of 1 processors activated.
-[    0.037580] CPU features: detected: 32-bit EL0 Support
-[    0.037609] CPU features: detected: CRC32 instructions
-[    0.039623] CPU: All CPU(s) started at EL1
-[    0.039795] alternatives: patching kernel code
-[    0.049323] devtmpfs: initialized
-[    0.058025] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
-[    0.058161] futex hash table entries: 256 (order: 2, 16384 bytes, linear)
-[    0.060554] pinctrl core: initialized pinctrl subsystem
-[    0.061594] DMI not present or invalid.
-[    0.062915] NET: Registered protocol family 16
-[    0.077513] kworker/u2:0 (19) used greatest stack depth: 14496 bytes left
-[    0.079694] DMA: preallocated 128 KiB GFP_KERNEL pool for atomic allocations
-[    0.079796] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
-[    0.079847] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
-[    0.080106] audit: initializing netlink subsys (disabled)
-[    0.082737] audit: type=2000 audit(0.070:1): state=initialized audit_enabled=0 res=1
-[    0.086157] cpuidle: using governor ladder
-[    0.086327] cpuidle: using governor menu
-[    0.089065] kworker/u2:1 (26) used greatest stack depth: 14480 bytes left
-[    0.090321] kworker/u2:1 (32) used greatest stack depth: 13712 bytes left
-[    0.091473] kworker/u2:1 (33) used greatest stack depth: 13216 bytes left
-[    0.092144] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
-[    0.092506] ASID allocator initialised with 65536 entries
-[    0.092702] Serial: AMBA PL011 UART driver
-[    0.128271] 9000000.pl011: ttyAMA0 at MMIO 0x9000000 (irq = 47, base_baud = 0) is a PL011 rev1
-[    0.146305] printk: console [ttyAMA0] enabled
-[    0.193138] HugeTLB registered 1.00 GiB page size, pre-allocated 0 pages
-[    0.193359] HugeTLB registered 32.0 MiB page size, pre-allocated 0 pages
-[    0.193503] HugeTLB registered 2.00 MiB page size, pre-allocated 0 pages
-[    0.193644] HugeTLB registered 64.0 KiB page size, pre-allocated 0 pages
-[    0.209328] NetLabel: Initializing
-[    0.209480] NetLabel:  domain hash size = 128
-[    0.209581] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
-[    0.211316] NetLabel:  unlabeled traffic allowed by default
-[    0.213659] clocksource: Switched to clocksource arch_sys_counter
-[    0.250433] VFS: Disk quotas dquot_6.6.0
-[    0.250725] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
-[    0.255674] NET: Registered protocol family 2
-[    0.256570] IP idents hash table entries: 16384 (order: 5, 131072 bytes, linear)
-[    0.264239] tcp_listen_portaddr_hash hash table entries: 512 (order: 1, 8192 bytes, linear)
-[    0.264620] TCP established hash table entries: 8192 (order: 4, 65536 bytes, linear)
-[    0.264949] TCP bind hash table entries: 8192 (order: 5, 131072 bytes, linear)
-[    0.265249] TCP: Hash tables configured (established 8192 bind 8192)
-[    0.266266] UDP hash table entries: 512 (order: 2, 16384 bytes, linear)
-[    0.266584] UDP-Lite hash table entries: 512 (order: 2, 16384 bytes, linear)
-[    0.267829] NET: Registered protocol family 1
-[    0.268617] PCI: CLS 0 bytes, default 64
-[    0.271806] Trying to unpack rootfs image as initramfs...
-[    2.066728] Freeing initrd memory: 41120K
-[    2.069583] hw perfevents: enabled with armv8_pmuv3 PMU driver, 7 counters available
-[    2.080213] workingset: timestamp_bits=46 max_order=18 bucket_order=0
-[    2.091173] squashfs: version 4.0 (2009/01/31) Phillip Lougher
-[    2.091608] 9p: Installing v9fs 9p2000 file system support
-[    2.093217] NET: Registered protocol family 38
-[    2.095182] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 250)
-[    2.104910] pl061_gpio 9030000.pl061: PL061 GPIO chip registered
-[    2.107684] pci-host-generic 4010000000.pcie: host bridge /pcie@10000000 ranges:
-[    2.108350] pci-host-generic 4010000000.pcie:       IO 0x003eff0000..0x003effffff -> 0x0000000000
-[    2.108836] pci-host-generic 4010000000.pcie:      MEM 0x0010000000..0x003efeffff -> 0x0010000000
-[    2.109045] pci-host-generic 4010000000.pcie:      MEM 0x8000000000..0xffffffffff -> 0x8000000000
-[    2.110520] pci-host-generic 4010000000.pcie: ECAM at [mem 0x4010000000-0x401fffffff] for [bus 00-ff]
-[    2.117981] pci-host-generic 4010000000.pcie: PCI host bridge to bus 0000:00
-[    2.118439] pci_bus 0000:00: root bus resource [bus 00-ff]
-[    2.118713] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
-[    2.118960] pci_bus 0000:00: root bus resource [mem 0x10000000-0x3efeffff]
-[    2.119242] pci_bus 0000:00: root bus resource [mem 0x8000000000-0xffffffffff]
-[    2.121288] pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000
-[    2.135283] Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
-[    2.147820] cacheinfo: Unable to detect cache hierarchy for CPU 0
-[    2.193161] brd: module loaded
-[    2.211203] loop: module loaded
-[    2.230038] rtc-pl031 9010000.pl031: registered as rtc0
-[    2.236481] 9pnet: Installing 9P2000 support
-[    2.238699] registered taskstats version 1
-[    2.267279] Freeing unused kernel memory: 512K
-[    2.281961] Run /init as init process
-starting pid 349, tty '': '/bin/mount -t proc proc /proc'
-starting pid 350, tty '': '/bin/mount -t sysfs sysfs /sys'
-starting pid 351, tty '': '/bin/mount -t devtmpfs devtmpfs /dev'
-starting pid 352, tty '': '/bin/mount -o remount,rw /'
-starting pid 353, tty '': '/bin/mkdir -p /dev/shm'
-starting pid 354, tty '': '/bin/mkdir -p /dev/pts'
-starting pid 355, tty '': '/bin/mount -a'
-starting pid 356, tty '': '/sbin/swapon -a'
-starting pid 362, tty '': '/etc/init.d/rcS'
-[    2.454099] rcS (363) used greatest stack depth: 13168 bytes left
-Starting mdev... OK
-[    2.822084] xargs (377) used greatest stack depth: 13088 bytes left
-Loading modules: 8021q [    2.935197] 8021q: 802.1Q VLAN Support v1.8
-af_packet [    2.964506] NET: Registered protocol family 17
-auth_rpcgss [    3.025110] RPC: Registered named UNIX socket transport module.
-[    3.025454] RPC: Registered udp transport module.
-[    3.025643] RPC: Registered tcp transport module.
-[    3.025826] RPC: Registered tcp NFSv4.1 backchannel transport module.
-[    3.039810] modprobe (418) used greatest stack depth: 12464 bytes left
-cdrom crc-ccitt ext2 fscache [    3.156584] FS-Cache: Loaded
-grace inet_diag ip6_tables ip6_udp_tunnel ip6t_REJECT [    3.323811] NET: Registered protocol family 10
-[    3.331157] Segment Routing with IPv6
-ip6table_filter ip6table_nat ip_tables ip_tunnel ipip [    3.521560] ipip: IPv4 and MPLS over IPv4 tunneling driver
-[    3.530695] modprobe (543) used greatest stack depth: 12400 bytes left
-ipt_REJECT iptable_filter iptable_nat ipv6 isofs lockd msdos nf_conntrack nf_defrag_ipv4 nf_defrag_ipv6 nf_nat nf_reject_ipv4 nf_reject_ipv6 nfs nfs_acl nfs_ssc nfsd [    4.068023] Installing knfsd (copyright (C) 1996 okir@monad.swb.de).
-nfsv3 overlay sr_mod [    4.173459] SCSI subsystem initialized
-sunrpc tunnel4 virtiofs [    4.265243] fuse: init (API version 7.33)
-x_tables xt_nat xt_tcpudp 
-[    4.986008] random: dd: uninitialized urandom read (512 bytes read)
-chown: cannot access '/var/log/audit/audit.log': No such file or directory
-Configuring packages on first boot....
- (This may take several minutes. Please do not power off the machine.)
-Running postinst /etc/rpm-postinsts/100-ca-certificates...
-update-rc.d: /etc/init.d/run-postinsts exists during rc.d purge (continuing)
- Removing any system startup links for run-postinsts ...
-  /etc/rcS.d/S99run-postinsts
-Configuring network interfaces... [    8.343342] ip (1004) used greatest stack depth: 12240 bytes left
-[    8.362389] ip (1005) used greatest stack depth: 10960 bytes left
-[    8.433317] 8021q: adding VLAN 0 to HW filter on device eth0
-done.
-Starting random number generator daemon.
-[   13.987023] random: crng init done
-Starting OpenBSD Secure Shell server: sshd
-  generating ssh RSA host key...
-  generating ssh ECDSA host key...
-  generating ssh ED25519 host key...
-done.
-starting statd: done
-Starting audit daemon auditd
-0
-Starting DHCP server: .
-starting rsyslogd ... done
-Cleaning up tmp :
-Setting up interface lo: 
-System booting cost:15.71 0.01
-Starting crond: OK
-starting pid 1096, tty '/dev/ttyAMA0': '/sbin/getty 115200 ttyAMA0'
-
-openEuler Embedded(openEuler Embedded Reference Distro) 22.03-LTS-SP4 qemu-aarch64 /dev/ttyAMA0
-
-Authorized uses only. All activity may be monitored and reported.
-
-qemu-aarch64 login: root
-You are required to change your password immediately (administrator enforced).
-New password: 
-Retype new password: 
-Sorry, passwords do not match.
-New password: 
-BAD PASSWORD: The password is shorter than 8 characters
-New password: 
-BAD PASSWORD: The password is shorter than 8 characters
-
-Have exhausted maximum number of retries for service
-process '/sbin/getty 115200 ttyAMA0' (pid 1096) exited. Scheduling for restart.
-starting pid 1097, tty '/dev/ttyAMA0': '/sbin/getty 115200 ttyAMA0'
-
-openEuler Embedded(openEuler Embedded Reference Distro) 22.03-LTS-SP4 qemu-aarch64 /dev/ttyAMA0
-
-Authorized uses only. All activity may be monitored and reported.
-
-qemu-aarch64 login: root
-You are required to change your password immediately (administrator enforced).
-New password: 
-BAD PASSWORD: The password is shorter than 8 characters
-New password: 
-BAD PASSWORD: The password is shorter than 8 characters
-New password: 
-BAD PASSWORD: The password contains less than 3 character classes
-
-Have exhausted maximum number of retries for service
-process '/sbin/getty 115200 ttyAMA0' (pid 1097) exited. Scheduling for restart.
-starting pid 1098, tty '/dev/ttyAMA0': '/sbin/getty 115200 ttyAMA0'
-
-openEuler Embedded(openEuler Embedded Reference Distro) 22.03-LTS-SP4 qemu-aarch64 /dev/ttyAMA0
-
-Authorized uses only. All activity may be monitored and reported.
-
-qemu-aarch64 login: echo OHCOBID_CMD_DONE
-Password: 
-O2324#2026
-
-Login incorrect
-qemu-aarch64 login: O2324#2026
-Password: 
-O2324#2026
-
-Login incorrect
-qemu-aarch64 login: whoami
-Password: 
-echo OHCOBID_CMD_DONE
-
-Login incorrect
-Maximum number of tries exceeded (3)
-process '/sbin/getty 115200 ttyAMA0' (pid 1098) exited. Scheduling for restart.
-starting pid 1099, tty '/dev/ttyAMA0': '/sbin/getty 115200 ttyAMA0'
-
-openEuler Embedded(openEuler Embedded Reference Distro) 22.03-LTS-SP4 qemu-aarch64 /dev/ttyAMA0
-
-Authorized uses only. All activity may be monitored and reported.
-
-qemu-aarch64 login: 
-openEuler Embedded(openEuler Embedded Reference Distro) 22.03-LTS-SP4 qemu-aarch64 /dev/ttyAMA0
-
-Authorized uses only. All activity may be monitored and reported.
-
-qemu-aarch64 login: root
-You are required to change your password immediately (administrator enforced).
-New password: 
-BAD PASSWORD: No password supplied
-New password: 
-BAD PASSWORD: No password supplied
-New password: 
-BAD PASSWORD: No password supplied
-
-Have exhausted maximum number of retries for service
-process '/sbin/getty 115200 ttyAMA0' (pid 1099) exited. Scheduling for restart.
-starting pid 1100, tty '/dev/ttyAMA0': '/sbin/getty 115200 ttyAMA0'
-
-openEuler Embedded(openEuler Embedded Reference Distro) 22.03-LTS-SP4 qemu-aarch64 /dev/ttyAMA0
-
-Authorized uses only. All activity may be monitored and reported.
-
-qemu-aarch64 login: 
-openEuler Embedded(openEuler Embedded Reference Distro) 22.03-LTS-SP4 qemu-aarch64 /dev/ttyAMA0
-
-Authorized uses only. All activity may be monitored and reported.
-
-qemu-aarch64 login: root
-You are required to change your password immediately (administrator enforced).
-New password: 
-Retype new password: 
-7[r[999;999H[6n[32mqemu-aarch64 ~[m # 
-[32mqemu-aarch64 ~[m # echo OHCOBID_LOGIN_OK; whoami; uname -a
-OHCOBID_LOGIN_OK
-root
-Linux qemu-aarch64 5.10.0 #1 SMP PREEMPT Sat Jul 27 06:28:02 UTC 2024 aarch64 aarch64 aarch64 GNU/Linux
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [K
-[32mqemu-aarch64 ~[m # ip addr flush dev eth0; ip addr add 192.168.10.2/24 dev eth0; ipp link set eth0 up
-[32mqemu-aarch64 ~[m # [K
-[32mqemu-aarch64 ~[m # ip addr show eth0; echo SN=$(cat /etc/SN); ps | grep softbus_serrver_main
-2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
-    link/ether 52:54:00:12:34:56 brd ff:ff:ff:ff:ff:ff
-    inet 192.168.10.2/24 scope global eth0
-       valid_lft forever preferred_lft forever
-cat: /etc/SN: No such file or directory
-SN=
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [K
-[32mqemu-aarch64 ~[m # echo 2 > /etc/SN; cat /etc/SN
-2
-[32mqemu-aarch64 ~[m # [Ksoftbus_server_main > /tmp/softbus_server.log 2>&1 &
-[1] 1119
-[32mqemu-aarch64 ~[m # [Ksleep 1; ps | grep softbus_server_main
-[32mqemu-aarch64 ~[m # [Kcat /tmp/softbus_server.log
-[COMM]softbus server stub init(weak function).
-[COMM]loop thread creating Loop-default id -1849569024
-[COMM][Loop-default]wait looper start ok
-[COMM]init looper success.
-[CONN]tcp MaxConnNum is 30
-[CONN]tcp MaxLen is 3072
-[CONN]tcp TimeOut is 100
-[CONN]init tcp ok 
-
-[CONN]connect manager init success. 
-
-[CONN]proxy auth byteSize[39992], messageSize[4096]
-[TRAN]proxy channel init ok
-[TRAN]p2p direct channel not support.
-[TRAN]server trans udp channel init success.
-[TRAN]InitQos virtual
-[TRAN]trans session server list init succ
-[AUTH]auth ability is 1
-InitDeviceAuthService: [Service]: Start to init device auth service!
-HksInitialize[119]: enter initialize
-
-[COMM]LoopTask[Loop-default] running
-[COMM]LoopTask[Loop-default] wait msg list empty
-RegisterAbility[32]: register ability i = 0, id = 0x1010014
-
-RegisterAbility[32]: register ability i = 1, id = 0x1010001
-
-RegisterAbility[32]: register ability i = 2, id = 0x1010002
-
-RegisterAbility[32]: register ability i = 3, id = 0x1010065
-
-RegisterAbility[32]: register ability i = 4, id = 0x1010066
-
-RegisterAbility[32]: register ability i = 5, id = 0x1010032
-
-RegisterAbility[32]: register ability i = 6, id = 0x1010003
-
-RegisterAbility[32]: register ability i = 7, id = 0x1010067
-
-RegisterAbility[32]: register ability i = 8, id = 0x1020001
-
-RegisterAbility[32]: register ability i = 9, id = 0x1020002
-
-RegisterAbility[32]: register ability i = 10, id = 0x1020066
-
-RegisterAbility[32]: register ability i = 11, id = 0x1020067
-
-RegisterAbility[32]: register ability i = 12, id = 0x1020003
-
-RegisterAbility[32]: register ability i = 13, id = 0x1050001
-
-RegisterAbility[32]: register ability i = 14, id = 0x1050002
-
-RegisterAbility[32]: register ability i = 15, id = 0x1050066
-
-RegisterAbility[32]: register ability i = 16, id = 0x1050003
-
-RegisterAbility[32]: register ability i = 17, id = 0x1060001
-
-RegisterAbility[32]: register ability i = 18, id = 0x1060002
-
-RegisterAbility[32]: register ability i = 19, id = 0x1060066
-
-RegisterAbility[32]: register ability i = 20, id = 0x1060003
-
-RegisterAbility[32]: register ability i = 21, id = 0x1170001
-
-RegisterAbility[32]: register ability i = 22, id = 0x1170014
-
-RegisterAbility[32]: register ability i = 23, id = 0x10d0014
-
-RegisterAbility[32]: register ability i = 24, id = 0x10e0014
-
-RegisterAbility[32]: register ability i = 25, id = 0x10f0014
-
-RegisterAbility[32]: register ability i = 26, id = 0x11c0014
-
-RegisterAbility[32]: register ability i = 27, id = 0x1180001
-
-RegisterAbility[32]: register ability i = 28, id = 0x1180014
-
-RegisterAbility[32]: register ability i = 29, id = 0x1100014
-
-RegisterAbility[32]: register ability i = 30, id = 0x1110014
-
-RegisterAbility[32]: register ability i = 31, id = 0x1120014
-
-RegisterAbility[32]: register ability i = 32, id = 0x11d0014
-
-RegisterAbility[32]: register ability i = 33, id = 0x1040064
-
-RegisterAbility[32]: register ability i = 34, id = 0x1040065
-
-RegisterAbility[32]: register ability i = 35, id = 0x1040066
-
-RegisterAbility[32]: register ability i = 36, id = 0x1040067
-
-RegisterAbility[32]: register ability i = 37, id = 0x1030033
-
-RegisterAbility[32]: register ability i = 38, id = 0x1030034
-
-RegisterAbility[32]: register ability i = 39, id = 0x1150000
-
-RegisterAbility[32]: register ability i = 40, id = 0x1070000
-
-RegisterAbility[32]: register ability i = 41, id = 0x1080000
-
-RegisterAbility[32]: register ability i = 42, id = 0x1090000
-
-RegisterAbility[32]: register ability i = 43, id = 0x11b0000
-
-RegisterAbility[32]: register ability i = 44, id = 0x1160000
-
-RegisterAbility[32]: register ability i = 45, id = 0x10a0000
-
-RegisterAbility[32]: register ability i = 46, id = 0x10b0000
-
-RegisterAbility[32]: register ability i = 47, id = 0x10c0000
-
-RegisterAbility[32]: register ability i = 48, id = 0x11a0000
-
-RegisterAbility[32]: register ability i = 49, id = 0x1140000
-
-RegisterAbility[32]: register ability i = 50, id = 0x1190000
-
-HksInitialize[121]: leave initialize, result = 0
-
-InitModules: Init modules success!
-GetStorageDirPath: [OS]: storageDirFile: /data/data/deviceauth
-InitBroadcastManager: [Broadcaster]: Init broadcast manager module successfully!
-MainRescInit: starting ...
-InitIpcCallBackList: initializing ...
-InitIpcCallBackList: initialized successful
-AddListenerIfNotExist: [End]: Service register listener successfully!
-MainRescInit: process done
-AddDevAuthServiceToManager: AddSystemAbility to SA manager success
-AddMethodMap: process done, ret 0
-DeviceAuthIpcInit: device authentication service register to IPC manager done, service running...
-InitDeviceAuthService: [End]: [Service]: Init device auth service successfully!
-AddListenerIfNotExist: [End]: Service register listener successfully!
-[AUTH]auth init succ!
-5 nStackXDFinder: NSTACKX_Init:[220] :nstack ctrl create epollfd 6
-5 nStackXCoAP: CoapServerInit:[260] :CoapServerInit is called
-5 nStackXCoAP: CoapServerInit:[266] :wifi not connected
-4 nStackXDFinder: NSTACKX_Init:[241] :DFinder init successfully
-[DISC]coap discovery init success.
-[DISC]init success
-[LNN]lnn capbility is 30
-[LNN]meta node init success
-[COMM]loop thread creating NotifyLooper id -1875660544
-[COMM][NotifyLooper]wait looper start ok
-[LNN]carrier result: 1
-
-[LNN]GetNetworkIfIp ifName:eth0 ok!
-[LNN]get ip success
-
-[TRAN]register net listener ok
-[LNN]lnn config is 10,2
-[LNN]netlink monitor thread start
-[COMM]LoopTask[NotifyLooper] running
-[COMM]LoopTask[NotifyLooper] wait msg list empty
-[LNN]full path for 0 is /data/data/dsoftbus/uuid
-ReadFile open file fail
-[LNN]init net builder success
-[LNN]InitLaneManager success
-[LNN]time sync virtual init success
-[LNN]ble heartbeat stub impl init
-[COMM]loop thread creating Heartbeat-Looper id -1875857152
-[COMM][Heartbeat-Looper]wait looper start ok
-[LNN]heartbeat(HB) init success
-[LNN]lnn delay init len is 0
-[COMM][Loop-default]PostMessageAtTime what =0 time=1789402490522818 us
-[COMM][Loop-default]PostMessageAtTime. insert
-[COMM]DumpLooper. i=0,handler=LnnAsyncHandler,what =0,arg1=0 arg2=0, time=1789402490522818
-[COMM]LoopTask[Loop-default], get message. handle=LnnAsyncHandler,what=0,msgSize=0
-[COMM]LoopTask[Loop-default], HandleMessage message. handle=LnnAsyncHandler,what=0
-[LNN]carrier result: 1
-
-[LNN]GetNetworkIfIp ifName:eth0 ok!
-[LNN]get ip success
-
-[LNN]open ip link and start discovery
-
-[AUTH]auth open base listener
-[CONN]create pthread now.
-[CONN]StartBaseListener success, fd = 42233, module = 1
-[CONN]StartBaseListener success, fd = 36621, module = 5
-[CONN]StartBaseListener success, fd = 35933, module = 0
-4 nStackXDFinder: NSTACKX_RegisterDevice:[387] :begin to NSTACKX_RegisterDevice!
-5 nStackXCoAP: CoapServerInit:[260] :CoapServerInit is called
-4 nStackXDev: BindToDevice:[213] :device name: lo
-4 nStackXDev: BindToDevice:[213] :device name: eth0
-4 nStackXDev: BindToDeviceInner:[191] :binding interface eth0 success
-5 nStackXCoAP: CoapInitResources:[965] :CoapInitResources g_wlanOrEthContext update
-[LNN]bus center server init ok
-[COMM]p2p link not support
-[COMM]softbus framework init success.
-[COMM]LoopTask[Heartbeat-Looper] running
-[COMM]LoopTask[Heartbeat-Looper] wait msg list empty
-[CONN]ThreadPoolWorker Start
-[DISC]register input bitmap = [64].
-[DISC]register all cap bitmap = [64].
-4 nStackXDFinder: NSTACKX_RegisterCapability:[508] :Register Capability
-[DISC]coap start passive publish.
-[DISC]register input bitmap = [64].
-[DISC]register all cap bitmap = [64].
-4 nStackXDFinder: NSTACKX_SetFilterCapability:[514] :Set Filter Capability
-3 nStackXCoAP: CoapServiceDiscoverStop:[631] :clear device list backup
-4 nStackXCoAP: CoapServiceDiscoverStopInner:[782] :device discover stopped
-2 nStackXDFinder: BackupDeviceDB:[1180] :clear backupDB error
-3 nStackXCoAP: CoapServiceDiscoverInner:[724] :clear device list
-[DISC]coap start active discovery.
-[LNN]update local role from 0 to 1
-[LNN]heartbeat(HB) process start.
-[LNN]HB post delay msg, what=1 delay=0 msec
-[COMM][Heartbeat-Looper]PostMessageAtTime what =1 time=1789402490552298 us
-[COMM][Heartbeat-Looper]PostMessageAtTime. insert
-[COMM]DumpLooper. i=0,handler=heartbeat_handler,what =1,arg1=2 arg2=0, time=1789402490552298
-[COMM]LoopTask[Heartbeat-Looper], get message. handle=heartbeat_handler,what=1,msgSize=0
-[COMM]LoopTask[[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kping -c 3 192.168.10.3
-PING 192.168.10.3 (192.168.10.3): 56 data bytes
-64 bytes from 192.168.10.3: seq=0 ttl=64 time=3.271 ms
-64 bytes from 192.168.10.3: seq=1 ttl=64 time=1.818 ms
-64 bytes from 192.168.10.3: seq=2 ttl=64 time=1.319 ms
-
---- 192.168.10.3 ping statistics ---
-3 packets transmitted, 3 packets received, 0% packet loss
-round-trip min/avg/max = 1.319/2.136/3.271 ms
-[32mqemu-aarch64 ~[m # [Kecho -n 'f0VMRgIBAQAAAAAAAAAAAAIAtwABAAAAAA0BAQAAAABAAAAAAAAAABggXAAAAAAAAAAAAAEAAOAALAEAAGQAYAAYAAAAEAAAAQAAAAAAAAABAAAABAAAAAEAAAAEAAAAAaAIAAAAAAAABoAgAAAAAAAAgAAAAAAAAAAwAAAAQAAACoAgAAAAAAAKgCAAEAAAAAqAIAAQAAAAAbAAAAAAAAABssAAAAAAAAAAQAAAAAAAAABAAAABAAAAAAAAAAAAAAAAAAAAQAAAAAAAAABAAAAANAMAAAAAAAA0AwAAAAAAAAAAAAEAAAAAAAEAAAAFAAAAAA0AAAAAAAAADQEBAAAAAAANAQEAAAAAMAYAAAAAAAAwBgAAAAAAAAAAAAQAAAAAAAQAAAAYAAAAwEwAAAAAAADATAgEAAAAAMBMCAQAAAADQAgAAAAAAANAMAAAAAAAAAAABAAAAAAAABAAAABgAAAAAWAAAAAAAAABYDAQAAAAAAFgMBAAAAAAgAAAAAAAAA+AAAAAAAAAAAAAEAAAAAAAIIAAAAGAAAA4BMAAAAAAADgEwIBAAAAAOATAgEAAAAAcAEAAAAAAABwAQAAAAAAAAgAAAAAAAAAUuV0ZAQQAAAAwEwAAAAAAADATAgEAAAAAMBMCAQAAAADQAgAAAAAAANAMAAAAAAAAAQAAAAAAAABQ5XRkBAAAAAAALAAAAAAAAAAsAAQAAAAAACwABAAAAAGwAAAAAAAAAbAAAAAAAAAAEAAAAAAAAAFHldGQGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAABAAAAAQAAADEAgAAAAAAAMQQCAAEAAAAAxAIAAQAAAAAgAAAAAAAAACAAAAAAAAAABAAAAAAAAAAvbGliL2xkLWxpbnV4LWFhcmNoNjQQuc28uMQAABAAAABAAAAABAAAAR05VAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAABIAAAAAAAAAAAAAAAAAAAAAAAAAEwAAABIAAAAAAAAAAAAAAAAAAAAAAAAAGQAAABEEAAAAAAAAAAAAAAAAAAAAAAAAAIAAAABIAAAAAAAAAAAAAAAAAAAAAAAAAJwAAABIAAAAAAAAAAAAAAAAAAAAAAAAAAOwAAABIAAAAAAAAAAAAAAAAAAAAAAAAAQgAAABIAAAAAAAAAAAAAAAAAAAAAAAAAUQAAABIIAAAAAAAAAAAAAAAAAAAAAAAAAYAAAABIAAAAAAAAAAAAAAAAAAAAAAAAAaAAAABIAAAAAAAAAAAAAAAAAAAAAAAAAAdAAAABIAAAAAAAAAAAAAAAAAAAAAAAAAegAAABIAAAAAAAAAAAAAAAAAAAAAAAAAhAAAABIIAAAAAAAAAAAAAAAAAAAAAAAAAkQAAABIAAAAAAAAAAAAAAAAAAAAAAAAAnwAAABIAAAAAAAAAAAAAAAAAAAAAAAAAAsAAAABIAAAAAAAAAAAAAAAAAAAAAAAAAxAAAABIAAAAAAAAAAAAAAAAAAAAAAAAAzAAAABIIAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAMAAwADAAEAAwABAAEAAQABAAMAAQABAAEAAQABAAMAAwAAAAEEAAgDTAAAAEAAAAAAAAACXkZYGAAADAN0AAAAQAAAAtJGWBgAAAgDoAAAAAAAAAAEAAAATAAAAAQAAABooAAAAAAAAAAAAAAAAAAAATAAAAEwAAAAAAAAAIAAAAAAAAAAAAAAASAAAADgAAAAAA' > /tmp/softbuus_probe.b64
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kecho -n 'AAAAAAAAEAAAAAkAAAAGAAAACwAAAAUAAAAAAAAACgAAAA0AAAADAAAAAEQAAAAIAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAEAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAPAAAAAF9fbGliY19zdGFydF9tYWluAGFib3J0AHN0ZG91dABzZXRRidWYAQ3JlYXRlU2Vzc2lvblNlcnZlcgBwcmludGYAUHVibGlzaFNlcnZpY2UAU3RhcnREaXNjb3ZlcnkkASm9pbkxOTgBPcGVuU2Vzc2lvbgBzbGVlcABTZW5kQnl0ZXMAQ2xvc2VTZXNzaW9uAFN0b3BEaXNjb3ZZlcnkAVW5QdWJsaXNoU2VydmljZQBSZW1vdmVTZXNzaW9uU2VydmVyAHN0cm5jcHkAbWVtY3B5AGxpYmMMuc28uNgBHTElCQ18yLjE3AEdMSUJDXzIuMzQAL3Vzci9saWI2NABsaWJzb2Z0YnVzX2NsaWVudC56LnNNvAAAAAAAAAABYFQIBAAAAAAEEAAADAAAAAAAAAAAAAAB4FQIBAAAAAAIEAAABAAAAAAAAAAAAAACAFQIIBAAAAAAIEAAACAAAAAAAAAAAAAACIFQIBAAAAAAIEAAAEAAAAAAAAAAAAAACQFQIBAAAAAAIEAAAFAAAAAAAAAAAAAAACYFQIBAAAAAAIEAAAGAAAAAAAAAAAAAACgFQIBAAAAAAIEAAAHAAAAAAAAAAAAAACoFQIIBAAAAAAIEAAAIAAAAAAAAAAAAAACwFQIBAAAAAAIEAAAJAAAAAAAAAAAAAAC4FQIBAAAAAAIEAAAKAAAAAAAAAAAAAAADAFQIBAAAAAAIEAAALAAAAAAAAAAAAAADIFQIBAAAAAAIEAAAMAAAAAAAAAAAAAADQFQIIBAAAAAAIEAAANAAAAAAAAAAAAAADYFQIBAAAAAAIEAAAOAAAAAAAAAAAAAADgFQIBAAAAAAIEAAAPAAAAAAAAAAAAAAADoFQIBAAAAAAIEAAAQAAAAAAAAAAAAAADwFQIBAAAAAAIEAAARAAAAAAAAAAAAAAD4FQIIBAAAAAAIEAAASAAAAAAAAAAAAAAACAAAAAQAAAG9zZENhcGFiaWxpdHkAb2hjb2JpZF9ncm91cABvaGNNvYmlkX3Nlc3Npb24Ab2hjb2JpZF9wcm9iZQBGQUlMAE9LAERFVklDRV9GT1VORCBuZXR3b3JrSWQ9JXMMgZGV2aWNlTmFtZT0lcyBkZXZpY2VUeXBlSWQ9JXUKAFJFQ0VJVkVEIGlkPSVkIGxlbj0ldSBwYXlsb2FFkPSUuKnMKAE9QRU5fU0VTU0lPTiBpZD0lZCBwZWVyPSVzCgBTRU5EXyVzIGlkPSVkIGxlbj0ldSByZXNN1bHQ9JWQKAEpPSU5fUkVRVUVTVCBuZXR3b3JrSWQ9JXMgcmVzdWx0PSVkCgBKT0lOX0RPTkUgbmV0d299ya0lkPSVzIHJlc3VsdD0lZAoAU0VTU0lPTl9PUEVORUQgaWQ9JWQgcmVzdWx0PSVkCgBESVNDT1ZFUlllfUkVRVUVTVCByZXN1bHQ9JWQKAFBVQkxJU0hfUkVRVUVTVCByZXN1bHQ9JWQKAFNFU1NJT05fU0VSVkVVSIHJlc3VsdD0lZAoARElTQ09WRVJZX0ZBSUwgaWQ9JWQgcmVhc29uPSVkCgBQVUJMSVNIX0ZBSUwgaWQQ9JWQgcmVhc29uPSVkCgBESVNDT1ZFUllfT0sgaWQ9JWQKAFBVQkxJU0hfT0sgaWQ9' >> /tmp/softbbus_probe.b64
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kecho -n 'JWQKAFNFU1NJT05fQ0xPU0VEIGlkPSVkCgBSRVNVTFQgZm91bmQ9JWQQgam9pbmVkPSVkIGpvaW5fcmVzdWx0PSVkIHNlc3Npb249JWQgc2VudD0lZCByZWNlaXZlZD0lZAoAT0hhDT0JJRF9MM19QUk9CRQABGwM7bAAAAAwAAAAAAgEAhAAAADQCAQCYAAAAVAUBANwAAACIBQEA/AAAAJggFAQAQAQAAvAUBACQBAADgBQEAOAEAADAGAQBYAQAAQAYBAGwBAABUBgEAgAEAANQGAQCkAQAA6AYBALggBAAAAAAAAEAAAAAAAAAABelIAAXweARsMHwAQAAAAGAAAAHQBAQA0AAAAAEQHHkAAAAAsAAAAlAEBACAADAAAARA7wAVyTApQElQaWCJcKmAyZDpoQmxKcFJ4WnRgFSBwD/AIOANPU1dbX2Nna29ze3QZIHAAAAHAAAAABwBAEANAAAAABEDhCTAp4EbA4A094AAAAQAAAAkAAAAIQEAQAQAAAAAAAAABAAAACkAAAAgAQBACQQAAAAAAAAAEAAAALgAAACQBAEAJAAAAAAAAAAcAAAAzAAAAKAEAQBQAAAAAEQOEJMCngQCSA4A094AABAAAAADsAAAA0AQBABAAAAAAAAAAEAAAAAABAADMBAEAFAAAAAAAAAAgAAAAFAEAAMwEAQCAAAAAAEQOIESSTApQEnggCdA4A09TeAAAQAAAAOAEAACgFAQAUAAAAAAAAABAAAABMAQAAKAUBABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAF8kA9UdAIDSHgCA0uUUDAKrhA0D54iMAkeYDAJEfIAPVoAAAEAMAgNIEAIDSPQEAlEABAJT/wwPR6EMA/f17Can8bwqp+mcLqfhhfDKn2Vw2p9E8OqYkAALAfIAPVqC4IECmtQvkABUCtAgnAPeEDH6ogAUD54AcAreILgD0xAQCUHyAD1RPPa9xCU//+QlNIikeIDAJHgAxOq4QMUqi0BAJThAwAqgP//kABIKJEtAQCUiAAAsAiBDZGJAACwKSEOkQAAFQK0IEUD54UMBkeLDAJHgAxOq4IcCrSABwD3oOwD54A+APSMBAJThAwAqgP//kADcJ5EbAQCUiAAAsAhhhDpHhQwGRAAVArQIJwD2IAACwCCEPkeLDAJHgAxOq4h+APfpDAZHghwKtAAHAPQgJQPngD4A96CMA+RIIBAJThAwAqgP//kABoJ5EGAQCUiP//kJUCgFIcAQCwCElE/R0BALCX//+Q984lkRYBALAYAQCwGLMakRkkBALCIA0a5qAYANagLRrloAgA0yDJYOSgCADQoE0a56AEANeADE6oBAQCwIVAYkQIAALBCgAOR+QAAlPssDACrgAxeq4QMYquIDGyroAACUewAANCgAgFIoEwa5qAtGuWgDADQoE0a5KAMANIgDRrnoAvg2SACAUuRRDAZHgAxSq4QMUquIDGKqD//+QY5gikV9DAbhfwwD46CsA/ehbALn/awC54gAAlPsDACqA//+QANwkkeEEDGyriAxiqzAAAlHsA+DYgAIBS3QAAlCAAgFLbAACUtQYAcWH5/1SIA0a5EwEAsEgD+Ddo8ka5CAMANYAADRrkfIAPVAdz3cCICgFLTAACUHwAAcYj//5AIXSOR6RefGuQDACqA//+QAEwlkWnyBrkjAoBSafJGuYIIDRrk/AQBxif//kClJI5EhAYiaqwAAlEAAgFK9AACUCAEAsAkBALChC0a5IhNGuQMF' >> /tmp/softbbus_probe.b64
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kecho -n 'RrmEA0a5ZfJGuSb1RrmA//+QAJgqkZ4AAJSIA0a5aAD4N4ADRrm2AACCUHyAD1TPG9xBhD4BS4AMTqrUAAJTgAxOqYQ+AUrYAAJRh///wIdAikeADE6q2AACU9E9OqeADHyr2V022p6ENA/fhfTKn6Z0up/G9Kqf17San/wwORwANf1v5Pv6nzAwEq4QMAKnMAADUIAQCQAQEGuWD///AA6CaaR4gMTKnoAAJTgAxMq/k/BqMADX9bhAwAqYP//8ABAKpFzAAAU5AMBquEDACoIAQCQYP//8ABMJJEpAIBBS4wMCKgn1BrlqAAAU5AMBquEDACoIAQCQYP//8ABMJJEpAIBS4wMCKgn1BrlhAAAU/k+/qfMDAirBAACC0AAEAkACwGpECCIBShgAAlB8AATkIAQCQCQEAkCoAgFITBQa5YP//8ABgJpEqEQa5AQEAkCGwGpECBUaa5/k/BqE0AABThAwAqYP//8AD4KZFJAAAU4gMBKuEDACpg///wADApkUQAABT+Dx749E8BqfMDAKoDwECC5YP//8ABoI5FiEgOR4QMTqjsAAJQUAQCQiApGuUgCADVoCkG5CAIANAABAJAAsBqR4QMTqgIIgFJdAACCUHwABOQABAJAAUBiRYTIEkQITgFJbAACUCAEAkCkAgFIJMRg5iQoGufRPQan+B0L4wANf1uIDASrhAwAAqYP//8ACwKJEfAAAU4QMAKmD///AAqCmRGwAAFAAAAAAAAAAA8Hu/qZAAAJARukL5EMIVkSACH9YfIAPPVHyAD1R8gA9WQAACQEb5C+RDiFZEgAh/WkAAAkBHCQvkQAhaRIAIf1pAAAJARxkL5ECIWkSACH9aQAACCQEcpC+RBCFpEgAh/WkAAAkBHOQvkQYhaRIAIf1pAAAJAR0kL5EIIWkSACH9aQAACQEdZC+RCiFpEgAh//WkAAAkBHaQvkQwhaRIAIf1pAAAJAR3kL5EOIWkSACH9aQAACQEeJC+RACF5EgAh/WkAAAkBHmQvkQIheeRIAIf1pAAAJAR6kL5EEIXkSACH9aQAACQEe5C+RBiF5EgAh/WkAAAkBHyQvkQgheRIAIf1pAAAJAR9kLL5EKIXkSACH9aQAACQEfpC+RDCF5EgAh/WkAAAkBH+QvkQ4heRIAIf1lQQAQEAAAAAiBABAQAAAACYEAEEBAAAAALwQAQEAAAAAAAAAAAAAAAAAAAAAAAAAAHsAAABVAAAAAgAAAAAAAACYCAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAwEQEBAAAAAEARAQEAAAAAewAAAKoAAAACAAAAAAAAAAAAAAAAAAAAmAgAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAVBEBAQAAAADUEQEBAAAAAOgRAQEAAAAAHQAAAAAAAADzAAAAAAAAAAEAAAAAAAAAA/gAAAAAAAAABAAAAAAAAANMAAAAAAAAAHgAAAAAAAAAIAAAAAAAAAPv//28AAAAAAQAAAAAAAAAVAAAAAAAAAAAAAAAAAAAAABwAAAAAAAADgBgABAAAAAAgAAAAAAAAAGAAAAAAAAAAJAAAAAAAAABgAAAAAAAAAAFwAAAAAAAAD4BgABAAAAAAIAAAAAAAAAmAEAAAAAAAADAAAAAAAAAGAVAgEAAAAAFAAAAAAAAAAHAAAAAAAAAAAYAAAAAAAAA6AIAAQAAAAALAAAAAAAAABgAAAAAAAAABQAAAAAAAADEBQABAAAAAAoAAAAAAAAAAFQEAAAAAAAD1/v9vAAAAAAgFAAEAAAAABAAAAAAAAAAkBQABAAAAAPD//28AAAAA' >> /tmp/softbbus_probe.b64
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kecho -n 'sAQAAQAAAAD+//9vAAAAANgEAAEAAAAA////bwAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA0DQEBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABIBAQAAAAAAAEgEBAAAAAAASAQEAAAAAABIBAQAAAAAAEgEBAAAAAAASAQEAAAAAABIBAQAAAAAAEgEBAAAAAAAASAQEAAAAAABIBAQAAAAAAEgEBAAAAAAASAQEAAAAAABIBAQAAAAAAEgEBAAAAAAASAQEAAAAAABIBAQAAAAAAAEgEBAAAAAP//////////Y2xhbmcgdmVyc2lvbiAyMS4xLjAATGlua2VyOiBMTEQgMjEuMS4wAAAAuaW50ZXJwAC5ub3RlLkFCSS10YWcALmR5bnN5bQAuZ251LnZlcnNpb24ALmdudS52ZXJzaW9uX3IALmddudS5oYXNoAC5oYXNoAC5keW5zdHIALnJlbGEuZHluAC5yZWxhLnBsdAAucm9kYXRhAC5laF9mcmFtZV99oZHIALmVoX2ZyYW1lAC50ZXh0AC5wbHQALmRhdGEucmVsLnJvAC5keW5hbWljAC5nb3QALmdvdC5wbHQQALnJlbHJvX3BhZGRpbmcALmRhdGEALmJzcwAuY29tbWVudAAuc2hzdHJ0YWIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAEEAAAACAAAAAAAAAKgCAAEAAAAAqAIAAAAAAAAbAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAkkAAAAHAAAAAgAAAAAAAADEAgABAAAAAMQCAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAXAAAACwAAAAIAAAAAAAAA6AIAAQAAAADoAgAAAAAAAMgBAAAAAAAACAAAAAEAAAAIAAAAAAAAABggAAAAAAAAAHwAAAP///28CAAAAAAAAALAEAAEAAAAAsAQAAAAAAAAmAAAAAAAAAAMAAAAAAAAAAgAAAAAAAAAACAAAAAAAAACwAAAD+//9vAgAAAAAAAADYBAABAAAAANgEAAAAAAAAMAAAAAAAAAAIAAAAAQAAAAQQAAAAAAAAAAAAAAAAAAAA7AAAA9v//bwIAAAAAAAAACAUAAQAAAAAIBQAAAAAAABwAAAAAAAAAAwAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAARQAAAAUAAAACAAAAAAAAACQFAAEAAAAAJAUAAAAAAACgAAAAAAAAAAMMAAAAAAAAABAAAAAAAAAAEAAAAAAAAAEsAAAADAAAAAgAAAAAAAADEBQABAAAAAMQFAAAAAAAAFQEAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAABTAAAABAAAAAIAAAAAAAAA4AYAAQAAAADgBgAAAAAAABggAAAAAAAAAAwAAAAAAAAAIAAAAAAAAABgAAAAAAAAAXQAAAAQAAABCAAAAAAAAAPgGAAEAAAAA+AYAAAAAAAACYAQAAAAAAAAMAAAATAAAACAAAAAAAAAAYAAAAAAAAAGcAAAABAAAAMgAAAAAAAACQCAABAAAAAJAAIAAAAAAAAcAIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAABvAAAAAQAAAAIAAAAAAAAAAAsAAQAAAAAAACwAAAAAAAGwAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAfQAAAAEA' >> /tmp/softbbus_probe.b64
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kecho -n 'AAACAAAAAAAAAHALAAEAAAAAcAsAAAAAAABgAQAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAIcAAAABAAAABgAAAAAAAAAADQEBAAAAAAANAAAAAAAA+AQAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAACNAAAAAQAAAAYAACAAAAAAABIBAQAAAAAAEgAAAAAAADABAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAkgAAAAEAAAADAAAAAAAAADATAgEAAAAAMBMAAAAAAACwAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAJ8AAAAGAAAAAwAAAAAAAADgEwIBAAAAAOATAAAAAAAAAcAEAAAAAAAAIAAAAAAAAAAgAAAAAAAAAEAAAAAAAAACoAAAAAQAAAAMAAAAAAAAAUBUCAQAAAABQFQAAAAAAAABAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAArQAAAAEAAAADAAAAAAAAAGAVAgEAAAAAAYBUAAAAAAACgAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAALYAAAAIAAAAAwAAAAAAAAAAFgIIBAAAAAAAWAAAAAAAAAAoAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAADFAAAAAQAAAAMAAAAAAAAAAABYDAQAAAAAAFgAAAAAAAAgAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAywAAAAgAAAADAAAAAAAAAAAgWAwEAAAAACBYAAAAAAADwAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAANAAAAABAAAAAMAAAAAAAAAAAAAAAAAAAAAgWAAAAAAAAKAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAQAAAAAAAADZAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAwFgAAAAAAAOMAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAA' >> /tmp/softbus_probe.b64
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kbase64 -d /tmp/softbus_probe.b64 > /tmp/softbus_probe; chmod +x  /tmp/softbus_probe; ls -l /tmp/softbus_probe
--rwx------ 1 root root 7512 Sep 14 16:20 /tmp/softbus_probe
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kcp /tmp/softbus_probe /root/softbus_probe; chmod +x /root/softbuus_probe; /root/softbus_probe
--bash: /root/softbus_probe: No such file or directory
-[32mqemu-aarch64 ~[m # [Kmkdir -p /lib; ln -sf /lib64/ld-linux-aarch64.so.1 /lib/ld-linuxx-aarch64.so.1; ls -l /lib/ld-linux-aarch64.so.1; /root/softbus_probe -h || true [Ax-aarch64.so.1; ls -l /lib/ld-linux-aarch64.so.1; /root/softbus_probe -h || tru[Ke
-lrwxrwxrwx 1 root root 28 Sep 14 16:23 /lib/ld-linux-aarch64.so.1 -> /lib64/ld-linux-aarch64.so.1
-[TRAN]CreateSessionServer: pkgName=ohcobid_probe, sessionName=ohcobid_session
-[LNN]NodeStateCbCount is 10
-[LNN]BusCenterClientInit init OK!
-[DISC]Init success as client side
-[TRAN]init tcp direct channel success.
-[CONN]proxy auth byteSize[39992], messageSize[4096]
-[TRAN]trans udp channel manager init success.
-[TRAN]init trans client success
-[TRAN]ReCreateSessionServerToServer
-[TRAN]ReCreateSessionServerToServer ok
-[COMM]softbus server register service success!
-
-[COMM]softbus sdk frame init success.
-[TRAN]session name [ohcobid_session], pkg name [ohcobid_probe]
-[TRAN]CreateSessionServer ok: ret=0
-SESSION_SERVER result=0
-[COMM]exist same pkg name
-[COMM]Add CheckPkgNameInfo failed.
-[COMM]SoftBusClientStub::OnReceived, code = 265
-[DISC]Sdk OnPublishSuccess, publishId = 123
-PUBLISH_OK id=123
-[DISC]PublishService send request ret = 0!
-PUBLISH_REQUEST result=0
-[COMM]exist same pkg name
-[COMM]Add CheckPkgNameInfo failed.
-[COMM]SoftBusClientStub::OnReceived, code = 262
-[DISC]Sdk OnDiscoverySuccess, subscribeId = 123
-DISCOVERY_OK id=123
-DISCOVERY_REQUEST result=0
-RESULT found=0 joined=0 join_result=-1 session=-1 sent=0 received=0
-[DISC]StopDiscovery send request ret = 0!
-[DISC]UnPublishService send request ret = 0!
-[TRAN]RemoveSessionServer: pkgName=ohcobid_probe, sessionName=ohcobid_session
-[TRAN]destroy session server [ohcobid_session]
-[TRAN]RemoveSessionServer ok: ret=0
-[IPC LOG ../../depend/ipc/ipc_object_stub.cpp:60]WAITING FOR PREVIOUS IPC
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [K/root/softbus_probe
-[TRAN]CreateSessionServer: pkgName=ohcobid_probe, sessionName=ohcobid_session
-[LNN]NodeStateCbCount is 10
-[LNN]BusCenterClientInit init OK!
-[DISC]Init success as client side
-[TRAN]init tcp direct channel success.
-[CONN]proxy auth byteSize[39992], messageSize[4096]
-[TRAN]trans udp channel manager init success.
-[TRAN]init trans client success
-[TRAN]ReCreateSessionServerToServer
-[TRAN]ReCreateSessionServerToServer ok
-[COMM]softbus server register service success!
-
-[COMM]softbus sdk frame init success.
-[TRAN]session name [ohcobid_session], pkg name [ohcobid_probe]
-[TRAN]CreateSessionServer ok: ret=0
-SESSION_SERVER result=0
-[COMM]exist same pkg name
-[COMM]Add CheckPkgNameInfo failed.
-[COMM]SoftBusClientStub::OnReceived, code = 265
-[DISC]Sdk OnPublishSuccess, publishId = 123
-PUBLISH_OK id=123
-[DISC]PublishService send request ret = 0!
-PUBLISH_REQUEST result=0
-[COMM]exist same pkg name
-[COMM]Add CheckPkgNameInfo failed.
-[COMM]SoftBusClientStub::OnReceived, code = 262
-[DISC]Sdk OnDiscoverySuccess, subscribeId = 123
-DISCOVERY_OK id=123
-DISCOVERY_REQUEST result=0
-RESULT found=0 joined=0 join_result=-1 session=-1 sent=0 received=0
-[DISC]StopDiscovery send request ret = 0!
-[DISC]UnPublishService send request ret = 0!
-[TRAN]RemoveSessionServer: pkgName=ohcobid_probe, sessionName=ohcobid_session
-[TRAN]destroy session server [ohcobid_session]
-[TRAN]RemoveSessionServer ok: ret=0
-[IPC LOG ../../depend/ipc/ipc_object_stub.cpp:60]WAITING FOR PREVIOUS IPC
-[32mqemu-aarch64 ~[m # [Kping -b -c 3 192.168.10.255
-ping: invalid option -- 'b'
-BusyBox v1.34.1 () multi-call binary.
-
-Usage: ping [OPTIONS] HOST
-
-Send ICMP ECHO_REQUESTs to HOST
-
-	-4,-6		Force IP or IPv6 name resolution
-	-c CNT		Send only CNT pings
-	-s SIZE		Send SIZE data bytes in packets (default 56)
-	-i SECS		Interval
-	-A		Ping as soon as reply is recevied
-	-t TTL		Set TTL
-	-I IFACE/IP	Source interface or IP address
-	-W SEC		Seconds to wait for the first response (default 10)
-			(after all -c CNT packets are sent)
-	-w SEC		Seconds until ping exits (default:infinite)
-			(can exit earlier with -c CNT)
-	-q		Quiet, only display output at start/finish
-	-p HEXBYTE	Payload pattern
-[32mqemu-aarch64 ~[m # [Kping -c 3 192.168.10.255
-PING 192.168.10.255 (192.168.10.255): 56 data bytes
-
---- 192.168.10.255 ping statistics ---
-3 packets transmitted, 0 packets received, 100% packet loss
-[32mqemu-aarch64 ~[m # [K

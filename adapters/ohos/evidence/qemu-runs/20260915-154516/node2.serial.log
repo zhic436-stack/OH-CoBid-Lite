@@ -1,372 +1,0 @@
-[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x411fd070]
-[    0.000000] Linux version 5.10.0 (oe-user@oe-host) (aarch64-openeuler-linux-gnu-gcc (crosstool-NG 1.25.0) 10.3.1, GNU ld (crosstool-NG 1.25.0) 2.37) #1 SMP PREEMPT Sat Jul 27 06:28:02 UTC 2024
-[    0.000000] Machine model: linux,dummy-virt
-[    0.000000] efi: UEFI not found.
-[    0.000000] Zone ranges:
-[    0.000000]   DMA      [mem 0x0000000040000000-0x000000007fffffff]
-[    0.000000]   DMA32    empty
-[    0.000000]   Normal   empty
-[    0.000000] Movable zone start for each node
-[    0.000000] Early memory node ranges
-[    0.000000]   node   0: [mem 0x0000000040000000-0x000000007fffffff]
-[    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x000000007fffffff]
-[    0.000000] psci: probing for conduit method from DT.
-[    0.000000] psci: PSCIv1.1 detected in firmware.
-[    0.000000] psci: Using standard PSCI v0.2 function IDs
-[    0.000000] psci: Trusted OS migration not required
-[    0.000000] psci: SMC Calling Convention v1.0
-[    0.000000] percpu: Embedded 29 pages/cpu s77912 r8192 d32680 u118784
-[    0.000000] Detected PIPT I-cache on CPU0
-[    0.000000] CPU features: detected: ARM erratum 832075
-[    0.000000] CPU features: kernel page table isolation disabled by kernel configuration
-[    0.000000] CPU features: detected: Spectre-v2
-[    0.000000] CPU features: detected: Spectre-v4
-[    0.000000] CPU features: detected: ARM errata 1165522, 1319367, or 1530923
-[    0.000000] CPU features: detected: Spectre-BHB
-[    0.000000] CPU features: detected: ARM erratum 1742098
-[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 258048
-[    0.000000] Kernel command line: console=ttyAMA0
-[    0.000000] Dentry cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
-[    0.000000] Inode-cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
-[    0.000000] mem auto-init: stack:off, heap alloc:off, heap free:off
-[    0.000000] Memory: 977816K/1048576K available (5824K kernel code, 796K rwdata, 2104K rodata, 512K init, 1067K bss, 70760K reserved, 0K cma-reserved)
-[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
-[    0.000000] kmemleak: Kernel memory leak detector disabled
-[    0.000000] rcu: Preemptible hierarchical RCU implementation.
-[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=1.
-[    0.000000] 	Trampoline variant of Tasks RCU enabled.
-[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 10 jiffies.
-[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
-[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
-[    0.000000] GICv2m: range[mem 0x08020000-0x08020fff], SPI[80:143]
-[    0.000000] rcu: 	Offload RCU callbacks from CPUs: (none).
-[    0.000000] arch_timer: cp15 timer(s) running at 62.50MHz (virt).
-[    0.000000] clocksource: arch_sys_counter: mask: 0x1ffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
-[    0.000153] sched_clock: 57 bits at 62MHz, resolution 16ns, wraps every 4398046511096ns
-[    0.003138] Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=625000)
-[    0.003263] pid_max: default: 32768 minimum: 301
-[    0.004864] LSM: Security Framework initializing
-[    0.005417] Yama: becoming mindful.
-[    0.006030] Mount-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
-[    0.006070] Mountpoint-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
-[    0.028706] /cpus/cpu-map: empty cluster
-[    0.034326] rcu: Hierarchical SRCU implementation.
-[    0.037143] EFI services will not be available.
-[    0.037569] smp: Bringing up secondary CPUs ...
-[    0.037640] smp: Brought up 1 node, 1 CPU
-[    0.037659] SMP: Total of 1 processors activated.
-[    0.037683] CPU features: detected: 32-bit EL0 Support
-[    0.037711] CPU features: detected: CRC32 instructions
-[    0.039660] CPU: All CPU(s) started at EL1
-[    0.039848] alternatives: patching kernel code
-[    0.050507] devtmpfs: initialized
-[    0.059339] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
-[    0.059479] futex hash table entries: 256 (order: 2, 16384 bytes, linear)
-[    0.062201] pinctrl core: initialized pinctrl subsystem
-[    0.063332] DMI not present or invalid.
-[    0.064767] NET: Registered protocol family 16
-[    0.081431] kworker/u2:0 (19) used greatest stack depth: 14496 bytes left
-[    0.084085] DMA: preallocated 128 KiB GFP_KERNEL pool for atomic allocations
-[    0.084202] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
-[    0.084255] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
-[    0.084520] audit: initializing netlink subsys (disabled)
-[    0.086982] audit: type=2000 audit(0.070:1): state=initialized audit_enabled=0 res=1
-[    0.094601] cpuidle: using governor ladder
-[    0.094796] cpuidle: using governor menu
-[    0.095535] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
-[    0.097013] kworker/u2:1 (29) used greatest stack depth: 13712 bytes left
-[    0.097713] kworker/u2:1 (34) used greatest stack depth: 13216 bytes left
-[    0.097985] ASID allocator initialised with 65536 entries
-[    0.098207] Serial: AMBA PL011 UART driver
-[    0.136868] 9000000.pl011: ttyAMA0 at MMIO 0x9000000 (irq = 47, base_baud = 0) is a PL011 rev1
-[    0.154730] printk: console [ttyAMA0] enabled
-[    0.207092] HugeTLB registered 1.00 GiB page size, pre-allocated 0 pages
-[    0.207332] HugeTLB registered 32.0 MiB page size, pre-allocated 0 pages
-[    0.207481] HugeTLB registered 2.00 MiB page size, pre-allocated 0 pages
-[    0.207623] HugeTLB registered 64.0 KiB page size, pre-allocated 0 pages
-[    0.220720] NetLabel: Initializing
-[    0.220870] NetLabel:  domain hash size = 128
-[    0.220972] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
-[    0.222325] NetLabel:  unlabeled traffic allowed by default
-[    0.227093] clocksource: Switched to clocksource arch_sys_counter
-[    0.262854] VFS: Disk quotas dquot_6.6.0
-[    0.263133] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
-[    0.268202] NET: Registered protocol family 2
-[    0.269242] IP idents hash table entries: 16384 (order: 5, 131072 bytes, linear)
-[    0.278607] tcp_listen_portaddr_hash hash table entries: 512 (order: 1, 8192 bytes, linear)
-[    0.278966] TCP established hash table entries: 8192 (order: 4, 65536 bytes, linear)
-[    0.279269] TCP bind hash table entries: 8192 (order: 5, 131072 bytes, linear)
-[    0.279575] TCP: Hash tables configured (established 8192 bind 8192)
-[    0.280702] UDP hash table entries: 512 (order: 2, 16384 bytes, linear)
-[    0.281003] UDP-Lite hash table entries: 512 (order: 2, 16384 bytes, linear)
-[    0.282248] NET: Registered protocol family 1
-[    0.282755] PCI: CLS 0 bytes, default 64
-[    0.285138] Trying to unpack rootfs image as initramfs...
-[    2.125760] Freeing initrd memory: 41120K
-[    2.128659] hw perfevents: enabled with armv8_pmuv3 PMU driver, 7 counters available
-[    2.136112] workingset: timestamp_bits=46 max_order=18 bucket_order=0
-[    2.146547] squashfs: version 4.0 (2009/01/31) Phillip Lougher
-[    2.146872] 9p: Installing v9fs 9p2000 file system support
-[    2.148714] NET: Registered protocol family 38
-[    2.149229] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 250)
-[    2.154919] pl061_gpio 9030000.pl061: PL061 GPIO chip registered
-[    2.156909] pci-host-generic 4010000000.pcie: host bridge /pcie@10000000 ranges:
-[    2.158044] pci-host-generic 4010000000.pcie:       IO 0x003eff0000..0x003effffff -> 0x0000000000
-[    2.158535] pci-host-generic 4010000000.pcie:      MEM 0x0010000000..0x003efeffff -> 0x0010000000
-[    2.158744] pci-host-generic 4010000000.pcie:      MEM 0x8000000000..0xffffffffff -> 0x8000000000
-[    2.159469] pci-host-generic 4010000000.pcie: ECAM at [mem 0x4010000000-0x401fffffff] for [bus 00-ff]
-[    2.163284] pci-host-generic 4010000000.pcie: PCI host bridge to bus 0000:00
-[    2.163642] pci_bus 0000:00: root bus resource [bus 00-ff]
-[    2.163820] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
-[    2.164042] pci_bus 0000:00: root bus resource [mem 0x10000000-0x3efeffff]
-[    2.164199] pci_bus 0000:00: root bus resource [mem 0x8000000000-0xffffffffff]
-[    2.165675] pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000
-[    2.177027] Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
-[    2.186171] cacheinfo: Unable to detect cache hierarchy for CPU 0
-[    2.219523] brd: module loaded
-[    2.238813] loop: module loaded
-[    2.256920] rtc-pl031 9010000.pl031: registered as rtc0
-[    2.262006] 9pnet: Installing 9P2000 support
-[    2.265275] registered taskstats version 1
-[    2.293818] Freeing unused kernel memory: 512K
-[    2.299561] Run /init as init process
-starting pid 349, tty '': '/bin/mount -t proc proc /proc'
-starting pid 350, tty '': '/bin/mount -t sysfs sysfs /sys'
-starting pid 351, tty '': '/bin/mount -t devtmpfs devtmpfs /dev'
-starting pid 352, tty '': '/bin/mount -o remount,rw /'
-starting pid 353, tty '': '/bin/mkdir -p /dev/shm'
-starting pid 354, tty '': '/bin/mkdir -p /dev/pts'
-starting pid 355, tty '': '/bin/mount -a'
-starting pid 356, tty '': '/sbin/swapon -a'
-starting pid 362, tty '': '/etc/init.d/rcS'
-[    2.479084] rcS (363) used greatest stack depth: 13168 bytes left
-Starting mdev... OK
-[    2.873926] xargs (377) used greatest stack depth: 13088 bytes left
-Loading modules: 8021q [    2.993403] 8021q: 802.1Q VLAN Support v1.8
-af_packet [    3.027286] NET: Registered protocol family 17
-auth_rpcgss [    3.088448] RPC: Registered named UNIX socket transport module.
-[    3.088901] RPC: Registered udp transport module.
-[    3.089151] RPC: Registered tcp transport module.
-[    3.089393] RPC: Registered tcp NFSv4.1 backchannel transport module.
-[    3.105054] modprobe (418) used greatest stack depth: 12464 bytes left
-cdrom crc-ccitt ext2 fscache [    3.222313] FS-Cache: Loaded
-grace inet_diag ip6_tables ip6_udp_tunnel ip6t_REJECT [    3.385679] NET: Registered protocol family 10
-[    3.392896] Segment Routing with IPv6
-ip6table_filter ip6table_nat ip_tables ip_tunnel ipip [    3.571305] ipip: IPv4 and MPLS over IPv4 tunneling driver
-[    3.581411] modprobe (543) used greatest stack depth: 12400 bytes left
-ipt_REJECT iptable_filter iptable_nat ipv6 isofs lockd msdos nf_conntrack nf_defrag_ipv4 nf_defrag_ipv6 nf_nat nf_reject_ipv4 nf_reject_ipv6 nfs nfs_acl nfs_ssc nfsd [    4.091123] Installing knfsd (copyright (C) 1996 okir@monad.swb.de).
-nfsv3 overlay sr_mod [    4.196837] SCSI subsystem initialized
-sunrpc tunnel4 virtiofs [    4.280009] fuse: init (API version 7.33)
-x_tables xt_nat xt_tcpudp 
-[    4.922780] random: dd: uninitialized urandom read (512 bytes read)
-chown: cannot access '/var/log/audit/audit.log': No such file or directory
-chmod: cannot access '/var/log/audit/audit.log': No such file or directory
-Configuring packages on first boot....
- (This may take several minutes. Please do not power off the machine.)
-Running postinst /etc/rpm-postinsts/100-ca-certificates...
-update-rc.d: /etc/init.d/run-postinsts exists during rc.d purge (continuing)
- Removing any system startup links for run-postinsts ...
-  /etc/rcS.d/S99run-postinsts
-Configuring network interfaces... [    7.822307] ip (1004) used greatest stack depth: 12240 bytes left
-[    7.842457] ip (1005) used greatest stack depth: 10960 bytes left
-[    7.894637] 8021q: adding VLAN 0 to HW filter on device eth0
-[    7.899564] ip (1010) used greatest stack depth: 10336 bytes left
-done.
-Starting random number generator daemon.
-[   13.137597] random: crng init done
-Starting OpenBSD Secure Shell server: sshd
-  generating ssh RSA host key...
-  generating ssh ECDSA host key...
-  generating ssh ED25519 host key...
-done.
-starting statd: done
-Starting audit daemon auditd
-0
-Starting DHCP server: .
-starting rsyslogd ... done
-Cleaning up tmp :
-Setting up interface lo: 
-System booting cost:16.24 0.00
-Starting crond: OK
-starting pid 1096, tty '/dev/ttyAMA0': '/sbin/getty 115200 ttyAMA0'
-
-openEuler Embedded(openEuler Embedded Reference Distro) 22.03-LTS-SP4 qemu-aarch64 /dev/ttyAMA0
-
-Authorized uses only. All activity may be monitored and reported.
-
-qemu-aarch64 login: 
-openEuler Embedded(openEuler Embedded Reference Distro) 22.03-LTS-SP4 qemu-aarch64 /dev/ttyAMA0
-
-Authorized uses only. All activity may be monitored and reported.
-
-qemu-aarch64 login: root
-You are required to change your password immediately (administrator enforced).
-New password: 
-Retype new password: 
-7[r[999;999H[6n[32mqemu-aarch64 ~[m # echo OHCOBID_LOGIN_OK; whoami; uname -a
-OHCOBID_LOGIN_OK
-root
-Linux qemu-aarch64 5.10.0 #1 SMP PREEMPT Sat Jul 27 06:28:02 UTC 2024 aarch64 aarch64 aarch64 GNU/Linux
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [K
-[32mqemu-aarch64 ~[m # ip addr flush dev eth0; ip addr add 192.168.10.3/24 dev eth0; ipp link set eth0 up; ip addr show eth0
-2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
-    link/ether 52:54:00:12:34:57 brd ff:ff:ff:ff:ff:ff
-    inet 192.168.10.3/24 scope global eth0
-       valid_lft forever preferred_lft forever
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID-NODE-2 > /etc/SN; cat /etc/SN
-OHCOBID-NODE-2
-[32mqemu-aarch64 ~[m # [Ksoftbus_server_main > /tmp/softbus_server.log 2>&1 &
-[1] 1112
-[32mqemu-aarch64 ~[m # [Kfor i in 1 2 3 4 5 6 7 8 9 10; do grep -q "softbus framework iniit success" /tmp/softbus_server.log && break; sleep 1; done; grep "softbus framewwork init success" /tmp/softbus_server.log; ps | grep softbus_server
-[COMM]softbus framework init success.
- 1112 ?        00:00:00 softbus_server_
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Krm -f /tmp/softbus_probe.b64
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kecho -n 'f0VMRgIBAQAAAAAAAAAAAAIAtwABAAAAQA4BAQAAAABAAAAAAAAAAEAAbAAAAAAAAAAAAAEAAOAALAEAAGQAYAAYAAAAEAAAAQAAAAAAAAABAAAABAAAAAEAAAAEAAAAAaAIAAAAAAAABoAgAAAAAAAAgAAAAAAAAAAwAAAAQAAACoAgAAAAAAAKgCAAEAAAAAqAIAAQAAAAAbAAAAAAAAABssAAAAAAAAAAQAAAAAAAAABAAAABAAAAAAAAAAAAAAAAAAAAQAAAAAAAAABAAAAADAOAAAAAAAAMA4AAAAAAAAAAAAEAAAAAAAEAAAAFAAAAQA4AAAAAAABADgEBAAAAAEAOAQEAAAAAAAkAAAAAAAAACQAAAAAAAAAAAAQAAAAAAAQAAAAYAAABAFwAAAAAAAEAXAgEAAAAAQBcCAQAAAADoAgAAAAAAAMAIAAAAAAAAAAABAAAAAAAABAAAABgAAACgaAAAAAAAAKBoDAQAAAAAoGgMBAAAAAAgAAAAAAAAA/AAAAAAAAAAAAAEAAAAAAAIIAAAAGAAAA8BcAAAAAAADwFwIBAAAAAPAXAgEAAAAAcAEAAAAAAABwAQAAAAAAAAgAAAAAAAAAUuV0ZAQQAAABAFwAAAAAAAEAXAgEAAAAAQBcCAQAAAADoAgAAAAAAAMAIAAAAAAAAAQAAAAAAAABQ5XRkBAAAAFAAMAAAAAAAAUAwAAQAAAABQDAABAAAAAGwAAAAAAAAAbAAAAAAAAAAEAAAAAAAAAFHldGQGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAABAAAAAQAAADEAgAAAAAAAMQQCAAEAAAAAxAIAAQAAAAAgAAAAAAAAACAAAAAAAAAABAAAAAAAAAAvbGliL2xkLWxpbnV4LWFhcmNoNjQQuc28uMQAABAAAABAAAAABAAAAR05VAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAABIAAAAAAAAAAAAAAAAAAAAAAAAAEwAAABIAAAAAAAAAAAAAAAAAAAAAAAAAGQAAABEEAAAAAAAAAAAAAAAAAAAAAAAAAIAAAABIAAAAAAAAAAAAAAAAAAAAAAAAAJwAAABIAAAAAAAAAAAAAAAAAAAAAAAAAALgAAABIAAAAAAAAAAAAAAAAAAAAAAAAANQAAABIAAAAAAAAAAAAAAAAAAAAAAAAAPQAAABIIAAAAAAAAAAAAAAAAAAAAAAAAAQgAAABIAAAAAAAAAAAAAAAAAAAAAAAAASQAAABIAAAAAAAAAAAAAAAAAAAAAAAAAAXQAAABIAAAAAAAAAAAAAAAAAAAAAAAAAbAAAABIAAAAAAAAAAAAAAAAAAAAAAAAAewAAABIIAAAAAAAAAAAAAAAAAAAAAAAAAgQAAABIAAAAAAAAAAAAAAAAAAAAAAAAAiQAAABIAAAAAAAAAAAAAAAAAAAAAAAAAAlQAAABIAAAAAAAAAAAAAAAAAAAAAAAAAnwAAABIAAAAAAAAAAAAAAAAAAAAAAAAArAAAABIIAAAAAAAAAAAAAAAAAAAAAAAAAugAAABIAAAAAAAAAAAAAAAAAAAAAAAAAywAAABIAAAAAAAAAAAAAAAAAAAAAAAAAA3wAAABIAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAMAAwADAAMAAwADAAMAAwABAAEAAQADAAEEAAQABAAEAAQABAAEAAwABAAIA5gAAABAAAAAAAAAAl5GWBgAAAwDwAAAAEAAAALSR' > /tmp/softbuus_probe.b64
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kecho -n 'lgYAAAIA+wAAAAAAAAAAAAAAAQAAABYAAAABAAAAGgAAAAAAAAAAAAAAAAAAAABYAAAAWAAAADQAAABUAAAAAAAAAAAAAAAAAAAAAAAAABQAAABAAAAADAAAAAAAAAAAAAAAAAAAAAFAAAAAAAAAARAAAAEwAAAAQAAAALAAAACgAAABIAAAAOAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAIAAAAJAAAAAAAAAAAAAAAGAAAAAAAAAAEAAAAAAAAADwAAAAAAAAAAAAAAAAAAAAAwAAAAAX19saWJjX3N0YXJ0X21haW4AYWJvcnQAc3Rkb3V0AHNldGJ1ZgBzdHJjbXAAbWVtc2VV0AHN0cm5jcHkAYXRvaQBwcmludGYAQ3JlYXRlU2Vzc2lvblNlcnZlcgBQdWJsaXNoU2VydmljZQBTdGFFydERpc2NvdmVyeQBzbGVlcABKb2luTE5OAE9wZW5TZXNzaW9uAFNlbmRCeXRlcwBDbG9zZVNlc3Npb244AU3RvcERpc2NvdmVyeQBVblB1Ymxpc2hTZXJ2aWNlAFJlbW92ZVNlc3Npb25TZXJ2ZXIAbWVtY3B5AGxxpYmMuc28uNgBHTElCQ18yLjE3AEdMSUJDXzIuMzQAL3Vzci9saWI2NABsaWJzb2Z0YnVzX2NsaWVudC556LnNvAAAAAABoGQIBAAAAAAEEAAADAAAAAAAAAAAAAACIGQIBAAAAAAIEAAABAAAAAAAAAAAAAACQGQIIBAAAAAAIEAAACAAAAAAAAAAAAAACYGQIBAAAAAAIEAAAEAAAAAAAAAAAAAACgGQIBAAAAAAIEAAAFAAAAAAAAAAAAAAACoGQIBAAAAAAIEAAAGAAAAAAAAAAAAAACwGQIBAAAAAAIEAAAHAAAAAAAAAAAAAAC4GQIIBAAAAAAIEAAAIAAAAAAAAAAAAAADAGQIBAAAAAAIEAAAJAAAAAAAAAAAAAADIGQIBAAAAAAIEAAAKAAAAAAAAAAAAAAADQGQIBAAAAAAIEAAALAAAAAAAAAAAAAADYGQIBAAAAAAIEAAAMAAAAAAAAAAAAAADgGQIIBAAAAAAIEAAANAAAAAAAAAAAAAADoGQIBAAAAAAIEAAAOAAAAAAAAAAAAAADwGQIBAAAAAAIEAAAPAAAAAAAAAAAAAAAD4GQIBAAAAAAIEAAAQAAAAAAAAAAAAAAAAGgIBAAAAAAIEAAARAAAAAAAAAAAAAAAIGgIIBAAAAAAIEAAASAAAAAAAAAAAAAAAQGgIBAAAAAAIEAAATAAAAAAAAAAAAAAAYGgIBAAAAAAIEAAAUAAAAAAAAAAAAAAAAgGgIBAAAAAAIEAAAVAAAAAAAAAAAAAAACAAAAAQAAAG9zZENhcGFiaWxpdHkAc2VydmVVyAG9oY29iaWRfZ3JvdXAAb2hjb2JpZF9zZXNzaW9uAG9oY29iaWRfcHJvYmUARkFJTABPSwBERVZJQ0VVfQUREUiBpbmRleD0ldSB0eXBlPSVkIGlwPSVzIHBvcnQ9JXUKAERJUkVDVF9QRUVSIGlwPSVzIHBvcnQQ9JXUKAERFVklDRV9GT1VORCBuZXR3b3JrSWQ9JXMgZGV2aWNlTmFtZT0lcyBkZXZpY2VUeXBlSWQ9JXUUgYWRkcnM9JXUKAFJFQ0VJVkVEIGlkPSVkIGxlbj0ldSBwYXlsb2FkPSUuKnMKAE9QRU5fU0VTU0lPTiBBpZD0lZCBwZWVyPSVzCgBTRU5EXyVzIGlkPSVkIGxlbj0ldSByZXN1bHQ9JWQKAEpP' >> /tmp/softbbus_probe.b64
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kecho -n 'SU5fUkVRVUVTVCBpcD0lcyBuZXR3b3JrSWQ9JXMgcmVzdWx0PSVkCgBBKT0lOX0RPTkUgbmV0d29ya0lkPSVzIHJlc3VsdD0lZAoAU0VTU0lPTl9PUEVORUQgaWQ9JWQgcmVzdWxx0PSVkCgBESVNDT1ZFUllfUkVRVUVTVCByZXN1bHQ9JWQKAFBVQkxJU0hfUkVRVUVTVCByZXN1bHQ9JWQQKAFNFU1NJT05fU0VSVkVSIHJlc3VsdD0lZAoAU0VSVkVSX01PREUgd2FpdD0lZAoARElTQ09WRVJZX0ZZBSUwgaWQ9JWQgcmVhc29uPSVkCgBQVUJMSVNIX0ZBSUwgaWQ9JWQgcmVhc29uPSVkCgBERVZJQ0VfQURREUiBpbmRleD0ldSB0eXBlPSVkCgBESVNDT1ZFUllfT0sgaWQ9JWQKAFBVQkxJU0hfT0sgaWQ9JWQKAFNNFU1NJT05fQ0xPU0VEIGlkPSVkCgBSRVNVTFQgZm91bmQ9JWQgam9pbmVkPSVkIGpvaW5fcmVzdWx0PSVVkIHNlc3Npb249JWQgc2VudD0lZCByZWNlaXZlZD0lZAoAT0hDT0JJRF9MM19QUk9CRQABGwM7bAAAAAwwAAADwAQEAhAAAACQCAQCYAAAAMAcBANwAAABkBwEA/AAAAHQHAQAQAQAAmAcBACQBAAC8BwEAOAEAAAwwIAQBYAQAAHAgBAGwBAAAwCAEAgAEAAGgJAQCwAQAAfAkBAMQBAAAAAAAAEAAAAAAAAAABelIAAXweARssMHwAQAAAAGAAAAGQBAQA0AAAAAEQHHkAAAAAsAAAAhAEBAAwFAAAARA7wAVyTApQElQaWCJcKmAyZDpooQmxKcFJ4WnRgFSBwD6AQOANPU1dbX2Nna29ze3QZIHAAAAHAAAABMBgEANAAAAABEDhCTAp4EbA4A0944AAAAQAAAAkAAAAGAGAQAQAAAAAAAAABAAAACkAAAAXAYBACQAAAAAAAAAEAAAALgAAABsBgEAJAAAAAAAAAAAcAAAAzAAAAHwGAQBQAAAAAEQOEJMCngQCSA4A094AABAAAADsAAAArAYBABAAAAAAAAAAEAAAAAAABAACoBgEAFAAAAAAAAAAsAAAAFAEAAKgGAQA4AQAAAEQOQEyTApQElQaWCJcKmAyeEAMkAQ4A09TV1tffY3gAQAAAARAEAALAHAQAUAAAAAAAAABQAAABYAQAAsAcBABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXyQD1R0AgNIeAIDS5QMAquEDQPniIwCR5gMAkR8gA9WgAAAQAwCA0gQAgNLlAQCU6AEAlP//DA9HoQwD9/XsJqfxvCqn6Zwup+F8MqfZXDan0Tw6piQAAsB8gA9UoRQgQKbVE+QAFQK30AwAqAgnAPfMMDAaogAUD54QMfquAHAK3iC4A91wEAlJ8KAHEVAQCwCwUAVGAGQPkfIAPVQdT3UNQBAJQgAgA0FgEAsNbbSKJHhAx8qwBIAkYISgFLRAQCUYQZA+WgAgFLAEgCRogWAUsgCALnPAQCUnwoAccEAAFSAxoJSBgAAFCggAgFKowig5EAAAFGAKQPnKAQCUCAEAsCkAgFIBAQCwIeAokQkxKzkIAQCwCTUrOYj//5AINSeRIFwAeQII8ABLgAwiqwQEAlJP//5BzLiaRgf//kCHsJZHiAwCR4AMTqr4BAJThAwAqgP//kAC8LJG2AQCUiAAAsAjjBHZGJAACwKWEekQAFQK0IEUD54UMBkeLDAJHgAxOq4IcCrSABwD3oOwD54A+APbAB' >> /tmp/softbbus_probe.b64
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kecho -n 'AJThAwAqgP//kABQLJGkAQCUiAAAsAihHpHhQwGRAAVArQIJwD2IAACCwCGEfkeLDAJHgAxOq4h+APeCHAq0AAcA9CAlA+eAPgD3oIwD5oAEAlOEDACpg///wANwrkZABAJSowmgg5HAEAkBkBAJAaAQCQHQEAkB8FAHHhAQBUYP//8AAkLZEBD4BSEw+AUoQBAJSIK0q5aAD4N6jTSrmIEAAA1IACAUo4BAJRzBgBxIf//VH8AABQIAQCQCDVrOcgHADYTAQCQc9IokWD///AALCaRAgAAkEIwEJHhAxOOqhAEAlPQDACpg///wACgqkQIBAJBCUCuRYRIAkeMDFCpoAQCUdAAANCgAgFJIGwu5kwKAUkgbS7moAAAA1IACAUnABAJRzBgBxYf//VEgbS7kIDAA0CAEAkAgtSrmoCwA1aP//8GD///AA7CWRAKlE/RMBAJBzUiuuRSACAUmP///BjtCWR5EMBkeEDAKriAxOq/0MG+P/DBfjgKwD96FsAuWABAJThAwAqYP//8AA4KZHiAxOOqQwEAlJMCgFKIK0q5iAj4NiAAgFJOAQCUcwYAcWH//1Q/AAAUaP//8PNDAZEUAQCQlNIokQipRP2VAoBBSFgEAkBcBAJD3UiuReP//8BjvJZGIK0q5SAYANcgyazkfBQBxYQIAVEgbS7koAgA1YP//8AAsJpHhAxSSqAgAAkEIwEJE3AQCU+wMAKoESAJFg///wACgqkeIDF6rjAxsqHAEAlHsAADQoAIBSSBsLuSgfS7noAgAA0SBtLuagCADSIK0q5aAL4NkgAgFLkQwGR4AMYquEDGKriAxeqY///8GO0JZF/QgG4f8IA+OgrAP3oWwCC5/2sAuR4BAJThAwAqYP//8AA4KZHiAxeqAQEAlCAAgFIPAQCUtQYAccH5/1SIK0q5EwEAkEgD+DdoIkuu5CAMANYArSrkfIAPVAc33cCICgFIPAQCUHwAAcWj///AIeSaR6RefGuQDACpg///wAKgpkWkiC7kjAoBBSaSJLuYIrSrk/AQBxaf//8CllJpEhAYia4wAAlEAAgFLxAACUCAEAkCEfS7lCG0u5Ay1KuYQrSrlg////wANgvkWUiS7mm00q51wAAlIgrSrloAPg3gCtKufMAAJRz///wcy4mkWEPgFLgAxOq8gAAlOADE6phD4BBS8wAAlGH///Ah7CWR4AMTqvMAAJT0T06p4AMfKvZXTanoQ0D9+F9MqfpnS6n8b0qp/XtJqf/DA5HAA1//W/k+/qfMDASrhAwAqcwAANQgBAJABKQq5YP//8ABcK5HiAxMqswAAlOADEyr+T8GowANf1uEDACpg////wAIAvkawAABTkAwGq4QMAKggBAJBg///wAKgokSkAgFLjAwIqCdEKuaMAABTkAwGq4QMAKggBAJBg////wAKgokSkAgFLjAwIqCdEKuZoAABT+T7+p8wMCKsEAALQAAQCQAFArkQIIgFKLAACUHwABOQgBAJAJAQCCQKgCAUhMtCrlg///wANQqkSoZC7kBAQCQIVArkQItSrn+T8GohgAAFOEDACpg///wADgvkYIAABTiAwEEq4QMAKmD///AA+C2RfQAAFP4PHPj4XwGp9lcCqfRPA6nzAwCqA8BAuQQIQblg///wAKAnkWISA5HhAxOOqcQAAlGgKQbkIBgA09AMfqnX///C1hiaRePoEkXb///DWci6RAuNcuF8MAHFAAABU4gAANeMDGKrgAxWWq4QMUKmQkXXhgAACUBAAAFOADFqrhAxQqXAAAlHcKQbmUBgCRGGMCkZ8CF+vj/f9U' >> /tmp/softbbus_probe.b64
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kecho -n 'FAEAkIgeS7k3BAA0CAQANQABAJAAUCuR4QMTqgIIgFJGAACUczIEkR88AATkAAQCQANAokeEDE6oCE4BSdwAAlGgCQLkfDQBxAAEAVPcGAPFzYgKRQAEAVPr//xcIAQCQHx1LuQooAABQAAQCQANAokeEDE6oCE4BSaAAAlAgBAJApAIBSCTErOYkeC7n0T0Op9ldCqfhfQan+B0T4wANf1uIIDASrhAwAqYP//8AB4LZEqAAAU4QMAKmD///AA6C6RJgAAFAAAAADwe7+pkAAAkBHCRPkQAiaRIAIf1h88gA9UfIAPVHyAD1ZAAAJARxkT5ECImkSACH9aQAACQEcpE+RBCJpEgAh/WkAAAkBHORPkQYiaRIAIf1pAAAAJAR0kT5EIImkSACH9aQAACQEdZE+RCiJpEgAh/WkAAAkBHaRPkQwiaRIAIf1pAAAJAR3kT5EOImkSAACH9aQAACQEeJE+RACJ5EgAh/WkAAAkBHmRPkQIieRIAIf1pAAAJAR6kT5EEInkSACH9aQAACQEe5E+RBBiJ5EgAh/WkAAAkBHyRPkQgieRIAIf1pAAAJAR9kT5EKInkSACH9aQAACQEfpE+RDCJ5EgAh/WkAAAkBHH+RPkQ4ieRIAIf1pAAAJARAkX5EAIokSACH9aQAACQEQZF+RAiKJEgAh/WkAAAkBEKRfkQQiiRIAIf1pAAAAJARDkX5EGIokSACH9aQAACQERJF+RCCKJEgAh/WgBMBAQAAAAC0EwEBAAAAAMQTAQEAAAAA6BMBAQAAAAAAAAAAAAAAAAAAAAAAAAAAAewAAAFUAAAACAAAAAAAAAFgJAAEAAAAAAAAAAAAAAAAAAAAAAAAAAFwwUAQEAAAAAbBQBAQAAAAB7AAAAqgAAAAIAAAAAAAAAAAAAAAAAAABYCQABAAAAAAAAAAAAAAAAAAAAAAAAAAACAFAEBAAAAALgVAQEAAAAAzBUBAQAAAAAdAAAAAAAAAAYBAAAAAAAAAQAAAAAAAAARAQAAAAAAAAEEAAAAAAAAA5gAAAAAAAAAeAAAAAAAAAAgAAAAAAAAA+///bwAAAAABAAAAAAAAABUAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAFgHAAEAAAAACAAAAAAAAAAYAAAAAAAAAAkAAAAAAAAAGAAAAAAAAAAXAAAAAAAAAHAAHAAEAAAAAAgAAAAAAAADgAQAAAAAAAAMAAAAAAAAAcBkCAQAAAAAUAAAAAAAAAAcAAAAAAAAABgAAAAAAAAADoAgABAAAAAAsAAAAAAAAAGAAAAAAAAAAFAAAAAAAAACwGAAEAAAAACgAAAAAAAAAoAQAAAAAAAPXX+/28AAAAAWAUAAQAAAAAEAAAAAAAAAHQFAAEAAAAA8P//bwAAAAD4BAABAAAAAP7//28AAAAAJAUAAQAAAAAD///9vAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHQOAQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgFQEBAAAAAOAVAQEAAAAA4BUBAQAAAADgFQEBAAAAAOAVAQEAAAAA4BUBAQAAAAADgFQEBAAAAAOAVAQEAAAAA4BUBAQAAAADgFQEBAAAAAOAVAQEAAAAA4BUBAQAAAADgFQEBAAAAAOAAVAQEAAAAA4BUBAQAAAADgFQEBAAAAAOAVAQEAAAAA4BUBAQAAAADgFQEBAAAAAOAVAQEAAAAA///////////9jbGFuZyB2ZXJzaW9uIDIxLjEuMABMaW5rZXI6IExMRCAyMS4xLjAAAC5pbnRl' >> /tmp/softbbus_probe.b64
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kecho -n 'cnAALm5vdGUuQUJJLXRhZwAuZHluc3ltAC5nbnUudmVyc2lvbgAuZ2551LnZlcnNpb25fcgAuZ251Lmhhc2gALmhhc2gALmR5bnN0cgAucmVsYS5keW4ALnJlbGEucGx0AC5yb2RRhdGEALmVoX2ZyYW1lX2hkcgAuZWhfZnJhbWUALnRleHQALnBsdAAuZGF0YS5yZWwucm8ALmR5bmFtaWMMALmdvdAAuZ290LnBsdAAucmVscm9fcGFkZGluZwAuZGF0YQAuYnNzAC5jb21tZW50AC5zaHN0cnRhYgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAIAAAAAAAAAqAIAAQAAAACoAgAAAAAAABsAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAACQAAAAcAAAACAAAAAAAAAMQCAAEAAAAAxAIAAAAAAAAgAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAABcAAAALAAAAAgAAAAAAAADoAgABAAAAAOgCAAAAAAAAEAIAAAAAAAAIAAAAAAQAAAAgAAAAAAAAAGAAAAAAAAAAfAAAA////bwIAAAAAAAAA+AQAAQAAAAD4BAAAAAAAACwAAAAAAAAAAAwAAAAAAAAACAAAAAAAAAAIAAAAAAAAALAAAAP7//28CAAAAAAAAACQFAAEAAAAAJAUAAAAAAAAwAAAAAAAAAAAgAAAABAAAABAAAAAAAAAAAAAAAAAAAADsAAAD2//9vAgAAAAAAAABYBQABAAAAAFgFAAAAAAAAAHAAAAAAAAAADAAAAAAAAAAgAAAAAAAAAAAAAAAAAAABFAAAABQAAAAIAAAAAAAAAdAUAAQAAAAB0BQAAAAAAAALgAAAAAAAAAAwAAAAAAAAAEAAAAAAAAAAQAAAAAAAAASwAAAAMAAAACAAAAAAAAACwGAAEAAAAAALAYAAAAAAAAoAQAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAFMAAAAEAAAAAgAAAAAAAABYBwAABAAAAAFgHAAAAAAAAGAAAAAAAAAADAAAAAAAAAAgAAAAAAAAAGAAAAAAAAABdAAAABAAAAEIAAAAAAAAAAcAcAAQAAAABwBwAAAAAAAOABAAAAAAAAAwAAABMAAAAIAAAAAAAAABgAAAAAAAAAZwAAAAEAAAAyAAAAAAAAAAFAJAAEAAAAAUAkAAAAAAAAAAwAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAG8AAAABAAAAAAgAAAAAAAABQDAABAAAAAFAMAAAAAAAAbAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAB9AAAAAAQAAAAIAAAAAAAAAwAwAAQAAAADADAAAAAAAAHABAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAhwAAAAEAAAAGAAAAAAAAAEAOAQEAAAAAQA4AAAAAAACcBwAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAI0AAAABAAAABgAAIAAAAADgFQEBAAAAAOAVAAAAAAAAYAEAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAACSAAAAAQAAAAMAAAAAAAAAQBcCAQAAAABAFwAAAAAAALAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAnwAAAAYAAAADAAAAAAAAAPAXAgEAAAAA8BcAAAAAAABwAQAA' >> /tmp/softbbus_probe.b64
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kecho -n 'AAAAAAgAAAAAAAAACAAAAAAAAAAQAAAAAAAAAKgAAAABAAAAAwAAAAAAAAABgGQIBAAAAAGAZAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAACtAAAAAQAAAAMMAAAAAAAAAcBkCAQAAAABwGQAAAAAAALgAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAtgAAAAggAAAADAAAAAAAAACgaAgEAAAAAKBoAAAAAAADYBQAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAMUUAAAABAAAAAwAAAAAAAAAoGgMBAAAAACgaAAAAAAAACAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAADLAAAACAAAAAMAAAAAAAAAMBoDAQAAAAAwGgAAAAAAAPQAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAA0AAAAAEAAAAwAAAAAAAAAAAAAAAAAAAAMBoAAAAAAAAoAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAABAAAAAAAAANkAAAADAAAAAAAAAAAAAAAAAAAAAAAAAFgaAAAAAAAA4wAAAAAAAAAAAAAAAAAAAAEEAAAAAAAAAAAAAAAAAAAA=' >> /tmp/softbus_probe.b64
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kbase64 -d /tmp/softbus_probe.b64 > /tmp/softbus_probe; cp /tmp/ssoftbus_probe /root/softbus_probe; chmod +x /root/softbus_probe; mkdir -p /lib; lln -sf /lib64/ld-linux-aarch64.so.1 /lib/ld-linux-aarch64.so.1; sha256sum /root/ssoftbus_probe
-608fbc7e364407accd88de80c9a298b8ca26c217258e21aad9f52e09197950fd  /root/softbus_probe
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kls -l /root/softbus_probe 2>&1 | head -2
--rwx------ 1 root root 8576 Sep 15 07:46 /root/softbus_probe
-[32mqemu-aarch64 ~[m # [Kgrep eth0 /proc/net/dev
-  eth0:     266       3    0    0    0     0          0         0      906      11    0    0    0     0       0          0
-[32mqemu-aarch64 ~[m # [Kgrep Udp: /proc/net/snmp
-Udp: InDatagrams NoPorts InErrors OutDatagrams RcvbufErrors SndbufErrors InCsumErrors IgnoredMulti
-Udp: 1 1 0 13 0 0 0 0
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [K/root/softbus_probe > /tmp/disco5.log 2>&1 &
-[2] 1140
-[32mqemu-aarch64 ~[m # [Ksleep 20; echo WINDOW_END
-[2]+  Done                    /root/softbus_probe > /tmp/disco5.log 2>&1
-WINDOW_END
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kgrep eth0 /proc/net/dev
-  eth0:     266       3    0    0    0     0          0         0      906      11    0    0    0     0       0          0
-[32mqemu-aarch64 ~[m # [Kgrep Udp: /proc/net/snmp
-Udp: InDatagrams NoPorts InErrors OutDatagrams RcvbufErrors SndbufErrors InCsumErrors IgnoredMulti
-Udp: 1 1 0 25 0 0 0 0
-[32mqemu-aarch64 ~[m # [Kgrep -E "DISCOVERY|RESULT" /tmp/disco5.log
-DISCOVERY_OK id=123
-DISCOVERY_REQUEST result=0
-RESULT found=0 joined=0 join_result=-1 session=-1 sent=0 received=0
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kip route get 192.168.10.255
-broadcast 192.168.10.255 dev eth0 src 192.168.10.3 uid 0 
-    cache <local,brd> 
-[32mqemu-aarch64 ~[m # [Kip route get 255.255.255.255
-RTNETLINK answers: Network is unreachable
-[32mqemu-aarch64 ~[m # [Kip route
-192.168.10.0/24 dev eth0 proto kernel scope link src 192.168.10.3 
-[32mqemu-aarch64 ~[m # echo ---UDP---
----UDP---
-[32mqemu-aarch64 ~[m # [Kcat /proc/net/udp
-   sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops            
-  453: 00000000:1634 00000000:0000 07 00000000:00000000 00:00000000 00000000     0        0 6330 2 00000000ed518040 0          
-[32mqemu-aarch64 ~[m # [Kecho ---DEV---
----DEV---
-[32mqemu-aarch64 ~[m # [Kcat /proc/net/dev
-Inter-|   Receive                                                |  Transmit
- face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
-    lo:    9633      36    0    0    0     0          0         0     9633      36    0    0    0     0       0          0
-  eth0:     266       3    0    0    0     0          0         0      906      11    0    0    0     0       0          0
- tunl0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kgrep -i "BindToDevice\|binding interface\|device name" /tmp/softtbus_server.log | head -10
-4 nStackXDev: BindToDevice:[213] :device name: lo
-4 nStackXDev: BindToDevice:[213] :device name: eth0
-4 nStackXDev: BindToDeviceInner:[191] :binding interface eth0 success
-[32mqemu-aarch64 ~[m # [Kecho RAWUDP
-RAWUDP
-[32mqemu-aarch64 ~[m # [Kcat /proc/net/udp
-   sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops            
-  453: 00000000:1634 00000000:0000 07 00000000:00000000 00:00000000 00000000     0        0 6330 2 00000000ed518040 0          
-[32mqemu-aarch64 ~[m # [Kecho ENDUDP
-ENDUDP
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kgrep -E "lo:|eth0:" /proc/net/dev
-    lo:    9633      36    0    0    0     0          0         0     9633      36    0    0    0     0       0          0
-  eth0:     266       3    0    0    0     0          0         0      906      11    0    0    0     0       0          0
-[32mqemu-aarch64 ~[m # [Kgrep Udp: /proc/net/snmp
-Udp: InDatagrams NoPorts InErrors OutDatagrams RcvbufErrors SndbufErrors InCsumErrors IgnoredMulti
-Udp: 1 1 0 25 0 0 0 0
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [K/root/softbus_probe > /tmp/disco6.log 2>&1 &
-[2] 1156
-[32mqemu-aarch64 ~[m # [Ksleep 20; echo WINDOW_END
-[2]+  Done                    /root/softbus_probe > /tmp/disco6.log 2>&1
-WINDOW_END
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kgrep -E "lo:|eth0:" /proc/net/dev
-    lo:   14002      48    0    0    0     0          0         0    14002      48    0    0    0     0       0          0
-  eth0:     266       3    0    0    0     0          0         0      906      11    0    0    0     0       0          0
-[32mqemu-aarch64 ~[m # [Kgrep Udp: /proc/net/snmp
-Udp: InDatagrams NoPorts InErrors OutDatagrams RcvbufErrors SndbufErrors InCsumErrors IgnoredMulti
-Udp: 1 1 0 37 0 0 0 0
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kip link set lo down; echo LO_DOWN
-LO_DOWN
-[32mqemu-aarch64 ~[m # [Kkillall softbus_server_main; sleep 2; softbus_server_main > /tmpp/softbus_server.log 2>&1 &
-[1]+  Terminated              softbus_server_main > /tmp/softbus_server.log 2>&1
-[1] 1164
-[32mqemu-aarch64 ~[m # [Ksleep 4; ps | grep softbus_server; grep eth0 /proc/net/dev; grepp Udp: /proc/net/snmp
-echo OHCOBID_CMD_DONE
-/root/softbus_probe > /tmp/disco7.log 2>&1 &
- 1164 ?        00:00:00 softbus_server_
-  eth0:     266       3    0    0    0     0          0         0      906      11    0    0    0     0       0          0
-Udp: InDatagrams NoPorts InErrors OutDatagrams RcvbufErrors SndbufErrors InCsumErrors IgnoredMulti
-Udp: 1 1 0 37 0 11 0 0
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [K/root/softbus_probe > /tmp/disco7.log 2>&1 &
-[2] 1182
-[32mqemu-aarch64 ~[m # [Ksleep 20; echo WINDOW_END
-[2]+  Done                    /root/softbus_probe > /tmp/disco7.log 2>&1
-WINDOW_END
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kgrep eth0 /proc/net/dev
-  eth0:     266       3    0    0    0     0          0         0      906      11    0    0    0     0       0          0
-[32mqemu-aarch64 ~[m # [Kgrep Udp: /proc/net/snmp
-Udp: InDatagrams NoPorts InErrors OutDatagrams RcvbufErrors SndbufErrors InCsumErrors IgnoredMulti
-Udp: 1 1 0 37 0 24 0 0
-[32mqemu-aarch64 ~[m # [Kgrep -E "DISCOVERY|RESULT|DEVICE" /tmp/disco7.log
-DISCOVERY_OK id=123
-DISCOVERY_REQUEST result=0
-RESULT found=0 joined=0 join_result=-1 session=-1 sent=0 received=0
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [K

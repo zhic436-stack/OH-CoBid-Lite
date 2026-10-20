@@ -1,9 +1,0 @@
-﻿printf 'GUEST_TO_HOST_A
-> ' > /dev/ttyS0; sleep 3; printf 'GUEST_TO_HOST_B
-> ' > /dev/ttyS0; sleep 1; echo GUEST_WROTE
-printf 'OHCOBID_%s\n' CMD_DONE
-GUEST_WROTE
-[32mqemu-aarch64 ~[m # [Kprintf 'OHCOBID_%s\n' CMD_DONE
-OHCOBID_CMD_DONE
-
-

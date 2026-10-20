@@ -1,5 +1,0 @@
-﻿grep StartBaseListener /tmp/softbus_server.log
-[CONN]StartBaseListener success, fd = 41975, module = 1
-[CONN]StartBaseListener success, fd = 37019, module = 5
-[CONN]StartBaseListener success, fd = 33747, module = 0
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE

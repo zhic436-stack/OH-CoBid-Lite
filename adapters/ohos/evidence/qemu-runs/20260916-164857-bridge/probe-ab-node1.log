@@ -1,9 +1,0 @@
-﻿grep -E "JOIN_REQUEST|JOIN_DONE|OPEN_SESSION|SESSION_OPENED" /tmmp/probe_ab.log
-JOIN_REQUEST ip=192.168.10.3 networkId= result=0
-JOIN_DONE networkId=3550fb737dbda5b5d06ca637183dae2cfefd14c2c120714170547f3bb4b6aa48 result=0
-OPEN_SESSION id=1 peer=3550fb737dbda5b5d06ca637183dae2cfefd14c2c120714170547f3bb4b6aa48
-SESSION_OPENED id=1 result=-1
-[2]+  Done                    /root/softbus_probe 192.168.10.3 44781 > /tmp/probe_ab.log 2>&1
-[32mqemu-aarch64 ~[m # [Kprintf 'OHCOBID_%s\n' CMD_DONE
-OHCOBID_CMD_DONE
-

@@ -1,7 +1,0 @@
-﻿grep -E "JOIN_REQUEST|JOIN_DONE|OPEN_SESSION|SESSION_OPENED" /tmmp/probe_ab.log
-JOIN_DONE networkId= result=-8997
-JOIN_REQUEST ip=192.168.10.3 networkId= result=0
-[32mqemu-aarch64 ~[m # [Kprintf 'OHCOBID_%s\n' CMD_DONE
-OHCOBID_CMD_DONE
-
-

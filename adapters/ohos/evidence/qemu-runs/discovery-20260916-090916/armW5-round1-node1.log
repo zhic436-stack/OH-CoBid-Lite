@@ -1,3 +1,0 @@
-﻿cat /tmp/round-probe1.log | grep -E "DEVICE_FOUND|DEVICE_ADDR|RESULT"
-echo OHCOBID_CMD_DONE
-

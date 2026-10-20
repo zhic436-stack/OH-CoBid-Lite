@@ -1,5 +1,0 @@
-﻿cat /tmp/l4_bridge.log
-cat: /tmp/l4_bridge.log: No such file or directory
-[32mqemu-aarch64 ~[m # [Kprintf 'OHCOBID_%s\n' CMD_DONE
-OHCOBID_CMD_DONE
-

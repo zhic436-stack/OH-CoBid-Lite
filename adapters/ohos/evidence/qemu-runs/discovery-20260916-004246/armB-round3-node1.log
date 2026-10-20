@@ -1,4 +1,0 @@
-﻿cat /tmp/round-probe1.log | grep -E "DEVICE_FOUND|DEVICE_ADDR|REESULT"
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-
-

@@ -1,4 +1,0 @@
-﻿base64 -d /tmp/fixbind.so.b64 > /tmp/fixbind.so; cp /tmp/fixbindd.so /root/fixbind.so; chmod +x /root/fixbind.so; mkdir -p /lib; ln -sf /lib64/ldd-linux-aarch64.so.1 /lib/ld-linux-aarch64.so.1; sha256sum /root/fixbind.so
-8fb4c054e3f1fbda1d273eb2a7581ed0cdb78619a17984bff1d82660a7487c5d  /root/fixbind.so
-[32mqemu-aarch64 ~[m # [Kprintf 'OHCOBID_%s\n' CMD_DONE
-OHCOBID_CMD_DONE

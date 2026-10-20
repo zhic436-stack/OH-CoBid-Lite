@@ -1,826 +1,0 @@
-[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x411fd070]
-[    0.000000] Linux version 5.10.0 (oe-user@oe-host) (aarch64-openeuler-linux-gnu-gcc (crosstool-NG 1.25.0) 10.3.1, GNU ld (crosstool-NG 1.25.0) 2.37) #1 SMP PREEMPT Sat Jul 27 06:28:02 UTC 2024
-[    0.000000] Machine model: linux,dummy-virt
-[    0.000000] efi: UEFI not found.
-[    0.000000] Zone ranges:
-[    0.000000]   DMA      [mem 0x0000000040000000-0x000000007fffffff]
-[    0.000000]   DMA32    empty
-[    0.000000]   Normal   empty
-[    0.000000] Movable zone start for each node
-[    0.000000] Early memory node ranges
-[    0.000000]   node   0: [mem 0x0000000040000000-0x000000007fffffff]
-[    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x000000007fffffff]
-[    0.000000] psci: probing for conduit method from DT.
-[    0.000000] psci: PSCIv1.1 detected in firmware.
-[    0.000000] psci: Using standard PSCI v0.2 function IDs
-[    0.000000] psci: Trusted OS migration not required
-[    0.000000] psci: SMC Calling Convention v1.0
-[    0.000000] percpu: Embedded 29 pages/cpu s77912 r8192 d32680 u118784
-[    0.000000] Detected PIPT I-cache on CPU0
-[    0.000000] CPU features: detected: ARM erratum 832075
-[    0.000000] CPU features: kernel page table isolation disabled by kernel configuration
-[    0.000000] CPU features: detected: Spectre-v2
-[    0.000000] CPU features: detected: Spectre-v4
-[    0.000000] CPU features: detected: ARM errata 1165522, 1319367, or 1530923
-[    0.000000] CPU features: detected: Spectre-BHB
-[    0.000000] CPU features: detected: ARM erratum 1742098
-[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 258048
-[    0.000000] Kernel command line: console=ttyAMA0
-[    0.000000] Dentry cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
-[    0.000000] Inode-cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
-[    0.000000] mem auto-init: stack:off, heap alloc:off, heap free:off
-[    0.000000] Memory: 977816K/1048576K available (5824K kernel code, 796K rwdata, 2104K rodata, 512K init, 1067K bss, 70760K reserved, 0K cma-reserved)
-[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
-[    0.000000] kmemleak: Kernel memory leak detector disabled
-[    0.000000] rcu: Preemptible hierarchical RCU implementation.
-[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=1.
-[    0.000000] 	Trampoline variant of Tasks RCU enabled.
-[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 10 jiffies.
-[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
-[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
-[    0.000000] GICv2m: range[mem 0x08020000-0x08020fff], SPI[80:143]
-[    0.000000] rcu: 	Offload RCU callbacks from CPUs: (none).
-[    0.000000] arch_timer: cp15 timer(s) running at 62.50MHz (virt).
-[    0.000000] clocksource: arch_sys_counter: mask: 0x1ffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
-[    0.000143] sched_clock: 57 bits at 62MHz, resolution 16ns, wraps every 4398046511096ns
-[    0.003369] Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=625000)
-[    0.003487] pid_max: default: 32768 minimum: 301
-[    0.005630] LSM: Security Framework initializing
-[    0.006412] Yama: becoming mindful.
-[    0.007044] Mount-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
-[    0.007086] Mountpoint-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
-[    0.030348] /cpus/cpu-map: empty cluster
-[    0.036396] rcu: Hierarchical SRCU implementation.
-[    0.039679] EFI services will not be available.
-[    0.040132] smp: Bringing up secondary CPUs ...
-[    0.040201] smp: Brought up 1 node, 1 CPU
-[    0.040220] SMP: Total of 1 processors activated.
-[    0.040244] CPU features: detected: 32-bit EL0 Support
-[    0.040270] CPU features: detected: CRC32 instructions
-[    0.042339] CPU: All CPU(s) started at EL1
-[    0.042602] alternatives: patching kernel code
-[    0.053078] devtmpfs: initialized
-[    0.063069] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
-[    0.063204] futex hash table entries: 256 (order: 2, 16384 bytes, linear)
-[    0.065844] pinctrl core: initialized pinctrl subsystem
-[    0.067022] DMI not present or invalid.
-[    0.082991] kworker/u2:0 (19) used greatest stack depth: 14496 bytes left
-[    0.085322] NET: Registered protocol family 16
-[    0.089238] DMA: preallocated 128 KiB GFP_KERNEL pool for atomic allocations
-[    0.089348] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
-[    0.089400] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
-[    0.090858] audit: initializing netlink subsys (disabled)
-[    0.093526] audit: type=2000 audit(0.080:1): state=initialized audit_enabled=0 res=1
-[    0.096910] cpuidle: using governor ladder
-[    0.097113] kworker/u2:0 (20) used greatest stack depth: 13712 bytes left
-[    0.097150] cpuidle: using governor menu
-[    0.097730] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
-[    0.102517] ASID allocator initialised with 65536 entries
-[    0.102734] Serial: AMBA PL011 UART driver
-[    0.105796] kworker/u2:1 (36) used greatest stack depth: 13216 bytes left
-[    0.139188] 9000000.pl011: ttyAMA0 at MMIO 0x9000000 (irq = 47, base_baud = 0) is a PL011 rev1
-[    0.155337] printk: console [ttyAMA0] enabled
-[    0.207921] HugeTLB registered 1.00 GiB page size, pre-allocated 0 pages
-[    0.208318] HugeTLB registered 32.0 MiB page size, pre-allocated 0 pages
-[    0.208467] HugeTLB registered 2.00 MiB page size, pre-allocated 0 pages
-[    0.208608] HugeTLB registered 64.0 KiB page size, pre-allocated 0 pages
-[    0.227793] NetLabel: Initializing
-[    0.228055] NetLabel:  domain hash size = 128
-[    0.228262] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
-[    0.229535] NetLabel:  unlabeled traffic allowed by default
-[    0.232202] clocksource: Switched to clocksource arch_sys_counter
-[    0.270851] VFS: Disk quotas dquot_6.6.0
-[    0.271387] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
-[    0.277660] NET: Registered protocol family 2
-[    0.279182] IP idents hash table entries: 16384 (order: 5, 131072 bytes, linear)
-[    0.287692] tcp_listen_portaddr_hash hash table entries: 512 (order: 1, 8192 bytes, linear)
-[    0.288244] TCP established hash table entries: 8192 (order: 4, 65536 bytes, linear)
-[    0.288612] TCP bind hash table entries: 8192 (order: 5, 131072 bytes, linear)
-[    0.288915] TCP: Hash tables configured (established 8192 bind 8192)
-[    0.289948] UDP hash table entries: 512 (order: 2, 16384 bytes, linear)
-[    0.290250] UDP-Lite hash table entries: 512 (order: 2, 16384 bytes, linear)
-[    0.291280] NET: Registered protocol family 1
-[    0.291887] PCI: CLS 0 bytes, default 64
-[    0.295022] Trying to unpack rootfs image as initramfs...
-[    2.241541] Freeing initrd memory: 41120K
-[    2.245192] hw perfevents: enabled with armv8_pmuv3 PMU driver, 7 counters available
-[    2.262615] workingset: timestamp_bits=46 max_order=18 bucket_order=0
-[    2.273820] squashfs: version 4.0 (2009/01/31) Phillip Lougher
-[    2.274775] 9p: Installing v9fs 9p2000 file system support
-[    2.276351] NET: Registered protocol family 38
-[    2.276991] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 250)
-[    2.284129] pl061_gpio 9030000.pl061: PL061 GPIO chip registered
-[    2.286338] pci-host-generic 4010000000.pcie: host bridge /pcie@10000000 ranges:
-[    2.287196] pci-host-generic 4010000000.pcie:       IO 0x003eff0000..0x003effffff -> 0x0000000000
-[    2.287845] pci-host-generic 4010000000.pcie:      MEM 0x0010000000..0x003efeffff -> 0x0010000000
-[    2.288380] pci-host-generic 4010000000.pcie:      MEM 0x8000000000..0xffffffffff -> 0x8000000000
-[    2.289433] pci-host-generic 4010000000.pcie: ECAM at [mem 0x4010000000-0x401fffffff] for [bus 00-ff]
-[    2.294717] pci-host-generic 4010000000.pcie: PCI host bridge to bus 0000:00
-[    2.295231] pci_bus 0000:00: root bus resource [bus 00-ff]
-[    2.295522] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
-[    2.295767] pci_bus 0000:00: root bus resource [mem 0x10000000-0x3efeffff]
-[    2.296038] pci_bus 0000:00: root bus resource [mem 0x8000000000-0xffffffffff]
-[    2.301456] pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000
-[    2.319399] Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
-[    2.330316] cacheinfo: Unable to detect cache hierarchy for CPU 0
-[    2.387930] brd: module loaded
-[    2.412474] loop: module loaded
-[    2.433034] rtc-pl031 9010000.pl031: registered as rtc0
-[    2.437594] 9pnet: Installing 9P2000 support
-[    2.440400] registered taskstats version 1
-[    2.470634] Freeing unused kernel memory: 512K
-[    2.483329] Run /init as init process
-starting pid 349, tty '': '/bin/mount -t proc proc /proc'
-starting pid 350, tty '': '/bin/mount -t sysfs sysfs /sys'
-starting pid 351, tty '': '/bin/mount -t devtmpfs devtmpfs /dev'
-starting pid 352, tty '': '/bin/mount -o remount,rw /'
-starting pid 353, tty '': '/bin/mkdir -p /dev/shm'
-starting pid 354, tty '': '/bin/mkdir -p /dev/pts'
-starting pid 355, tty '': '/bin/mount -a'
-starting pid 356, tty '': '/sbin/swapon -a'
-starting pid 362, tty '': '/etc/init.d/rcS'
-[    2.679304] rcS (363) used greatest stack depth: 13168 bytes left
-[    2.744306] mount (370) used greatest stack depth: 13088 bytes left
-Starting mdev... OK
-Loading modules: 8021q [    3.286690] 8021q: 802.1Q VLAN Support v1.8
-af_packet [    3.325059] NET: Registered protocol family 17
-auth_rpcgss [    3.389662] RPC: Registered named UNIX socket transport module.
-[    3.390110] RPC: Registered udp transport module.
-[    3.390313] RPC: Registered tcp transport module.
-[    3.390498] RPC: Registered tcp NFSv4.1 backchannel transport module.
-[    3.410866] modprobe (418) used greatest stack depth: 12464 bytes left
-cdrom crc-ccitt ext2 fscache [    3.544076] FS-Cache: Loaded
-grace inet_diag ip6_tables ip6_udp_tunnel ip6t_REJECT [    3.724563] NET: Registered protocol family 10
-[    3.731083] Segment Routing with IPv6
-ip6table_filter ip6table_nat ip_tables ip_tunnel ipip [    3.917019] ipip: IPv4 and MPLS over IPv4 tunneling driver
-[    3.928556] modprobe (543) used greatest stack depth: 12400 bytes left
-ipt_REJECT iptable_filter iptable_nat ipv6 isofs lockd msdos nf_conntrack nf_defrag_ipv4 nf_defrag_ipv6 nf_nat nf_reject_ipv4 nf_reject_ipv6 nfs nfs_acl nfs_ssc nfsd [    4.504941] Installing knfsd (copyright (C) 1996 okir@monad.swb.de).
-nfsv3 overlay sr_mod [    4.614412] SCSI subsystem initialized
-sunrpc tunnel4 virtiofs [    4.719887] fuse: init (API version 7.33)
-x_tables xt_nat xt_tcpudp 
-[    5.440215] random: dd: uninitialized urandom read (512 bytes read)
-chown: cannot access '/var/log/audit/audit.log': No such file or directory
-Configuring packages on first boot....
- (This may take several minutes. Please do not power off the machine.)
-Running postinst /etc/rpm-postinsts/100-ca-certificates...
-update-rc.d: /etc/init.d/run-postinsts exists during rc.d purge (continuing)
- Removing any system startup links for run-postinsts ...
-  /etc/rcS.d/S99run-postinsts
-Configuring network interfaces... [    8.595469] ip (1004) used greatest stack depth: 12240 bytes left
-[    8.615221] ip (1005) used greatest stack depth: 10960 bytes left
-[    8.675162] 8021q: adding VLAN 0 to HW filter on device eth0
-done.
-Starting random number generator daemon.
-[   13.912562] random: crng init done
-Starting OpenBSD Secure Shell server: sshd
-  generating ssh RSA host key...
-  generating ssh ECDSA host key...
-  generating ssh ED25519 host key...
-done.
-starting statd: done
-Starting audit daemon auditd
-0
-Starting DHCP server: .
-starting rsyslogd ... done
-Cleaning up tmp :
-Setting up interface lo: 
-System booting cost:17.43 0.00
-Starting crond: OK
-starting pid 1096, tty '/dev/ttyAMA0': '/sbin/getty 115200 ttyAMA0'
-
-openEuler Embedded(openEuler Embedded Reference Distro) 22.03-LTS-SP4 qemu-aarch64 /dev/ttyAMA0
-
-Authorized uses only. All activity may be monitored and reported.
-
-qemu-aarch64 login: 
-openEuler Embedded(openEuler Embedded Reference Distro) 22.03-LTS-SP4 qemu-aarch64 /dev/ttyAMA0
-
-Authorized uses only. All activity may be monitored and reported.
-
-qemu-aarch64 login: root
-You are required to change your password immediately (administrator enforced).
-New password: 
-Retype new password: 
-7[r[999;999H[6n[32mqemu-aarch64 ~[m # echo OHCOBID_LOGIN_OK; whoami; uname -a
-OHCOBID_LOGIN_OK
-root
-Linux qemu-aarch64 5.10.0 #1 SMP PREEMPT Sat Jul 27 06:28:02 UTC 2024 aarch64 aarch64 aarch64 GNU/Linux
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [K
-[32mqemu-aarch64 ~[m # ip addr flush dev eth0; ip addr add 192.168.10.2/24 dev eth0; ipp link set eth0 up; ip addr show eth0
-2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
-    link/ether 52:54:00:12:34:56 brd ff:ff:ff:ff:ff:ff
-    inet 192.168.10.2/24 scope global eth0
-       valid_lft forever preferred_lft forever
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID-NODE-1 > /etc/SN; cat /etc/SN
-OHCOBID-NODE-1
-[32mqemu-aarch64 ~[m # [Ksoftbus_server_main > /tmp/softbus_server.log 2>&1 &
-[1] 1112
-[32mqemu-aarch64 ~[m # [Ksleep 1; ps | grep softbus_server_main
-[32mqemu-aarch64 ~[m # [Ktail -20 /tmp/softbus_server.log
-[DISC]register input bitmap = [64].
-[DISC]register all cap bitmap = [64].
-4 nStackXDFinder: NSTACKX_RegisterCapability:[508] :Register Capability
-[DISC]coap start passive publish.
-[DISC]register input bitmap = [64].
-[DISC]register all cap bitmap = [64].
-4 nStackXDFinder: NSTACKX_SetFilterCapability:[514] :Set Filter Capability
-[DISC]coap start active discovery.
-3 nStackXCoAP: CoapServiceDiscoverStop:[631] :clear device list backup
-4 nStackXCoAP: CoapServiceDiscoverStopInner:[782] :device discover stopped
-2 nStackXDFinder: BackupDeviceDB:[1180] :clear backupDB error
-3 nStackXCoAP: CoapServiceDiscoverInner:[724] :clear device list
-[LNN]update local role from 0 to 1
-[LNN]heartbeat(HB) process start.
-[LNN]HB post delay msg, what=1 delay=0 msec
-[COMM][Heartbeat-Looper]PostMessageAtTime what =1 time=1789409155334112 us
-[COMM][Heartbeat-Looper]PostMessageAtTime. insert
-[COMM]DumpLooper. i=0,handler=heartbeat_handler,what =1,arg1=2 arg2=0, time=1789409155334112
-[COMM]LoopTask[Heartbeat-Looper], get message. handle=heartbeat_handler,what=1,msgSize=0
-[COMM]LoopTask[[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kps | grep -c softbus_server_main
-0
-[32mqemu-aarch64 ~[m # [Ktail -25 /tmp/softbus_server.log
-[COMM][Heartbeat-Looper]PostMessageAtTime. insert
-[COMM]DumpLooper. i=0,handler=heartbeat_handler,what =2,arg1=0 arg2=4, time=1789409175336021
-[COMM]DumpLooper. i=1,handler=heartbeat_handler,what =10,arg1=0 arg2=0, time=1789409190336082
-[LNN]HB post delay msg, what=7 delay=300000 msec
-[COMM][Heartbeat-Looper]PostMessageAtTime what =7 time=1789409475336180 us
-[COMM][Heartbeat-Looper]PostMessageAtTime. insert
-[COMM]DumpLooper. i=0,handler=heartbeat_handler,what =2,arg1=0 arg2=4, time=1789409175336021
-[COMM]DumpLooper. i=1,handler=heartbeat_handler,what =10,arg1=0 arg2=0, time=1789409190336082
-[COMM]DumpLooper. i=2,handler=heartbeat_handler,what =7,arg1=0 arg2=0, time=1789409475336180
-[LNN]heartbeat(HB) perform as master node
-[LNN]HB FSM process msg(7) done, ret=2, nowstatus=2
-[COMM]LoopTask[Heartbeat-Looper], after HandleMessage message. handle=heartbeat_handler,what=7
-[COMM]LoopTask[Heartbeat-Looper], get message. handle=heartbeat_handler,what=2,msgSize=2
-[COMM]LoopTask[Heartbeat-Looper], HandleMessage message. handle=heartbeat_handler,what=2
-[LNN]ble heartbeat stub impl beat once
-[COMM][Heartbeat-Looper]LooperRemoveMessage. handler=heartbeat_handler, what =10
-[LNN]HB post delay msg, what=8 delay=10000 msec
-[COMM][Heartbeat-Looper]PostMessageAtTime what =8 time=1789409185336835 us
-[COMM][Heartbeat-Looper]PostMessageAtTime. insert
-[COMM]DumpLooper. i=0,handler=heartbeat_handler,what =8,arg1=0 arg2=0, time=1789409185336835
-[COMM]DumpLooper. i=1,handler=heartbeat_handler,what =7,arg1=0 arg2=0, time=1789409475336180
-[LNN]HB post delay msg, what=6 delay=20000 msec
-[COMM][Heartbeat-Looper]PostMessageAtTime what =6 time=1789409195336895 us
-[COMM][Heartbeat-Looper]PostMessageAtTime. insert
-[COMM]DumpLooper. i=0,hand[32mqemu-aarch64 ~[m # [Kip -4 addr show eth0
-2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
-    inet 192.168.10.2/24 scope global eth0
-       valid_lft forever preferred_lft forever
-[32mqemu-aarch64 ~[m # [Kcat /etc/SN
-OHCOBID-NODE-1
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kps
-  PID TTY          TIME CMD
- 1096 ttyAMA0  00:00:00 login
- 1097 ttyAMA0  00:00:00 bash
- 1112 ?        00:00:05 softbus_server_
- 1134 ttyAMA0  00:00:00 ps
-[32mqemu-aarch64 ~[m # echo ---
----
-[32mqemu-aarch64 ~[m # grep -c "framework init" /tmp/softbus_server.log
-1
-[32mqemu-aarch64 ~[m # [Kgrep -n "framework init" /tmp/softbus_server.log | head -3
-179:[COMM]softbus framework init success.
-[32mqemu-aarch64 ~[m # [Kecho ---
----
-[32mqemu-aarch64 ~[m # ls -l /tmp/softbus_server.log
--rw------- 1 root root 12288 Sep 14 18:06 /tmp/softbus_server.log
-[32mqemu-aarch64 ~[m # [Knetstat -lntup 2>/dev/null | head -20
-Active Internet connections (only servers)
-Proto Recv-Q Send-Q Local Address           Foreign Address         State       PID/Program name    
-tcp        0      0 0.0.0.0:22              0.0.0.0:*               LISTEN      1050/sshd [listener
-tcp        0      0 192.168.10.2:42817      0.0.0.0:*               LISTEN      1112/softbus_server
-tcp        0      0 192.168.10.2:37571      0.0.0.0:*               LISTEN      1112/softbus_server
-tcp        0      0 192.168.10.2:42441      0.0.0.0:*               LISTEN      1112/softbus_server
-tcp        0      0 :::22                   :::*                    LISTEN      1050/sshd [listener
-udp        0      0 0.0.0.0:5684            0.0.0.0:*                           1112/softbus_server
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Krm -f /tmp/hichain_pair.b64
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kecho -n 'f0VMRgIBAQAAAAAAAAAAAAIAtwABAAAAgA0BAQAAAABAAAAAAAAAAKAAYAAAAAAAAAAAAAEAAOAALAEAAGQAYAAYAAAAEAAAAQAAAAAAAAABAAAABAAAAAEAAAAEAAAAAaAIAAAAAAAABoAgAAAAAAAAgAAAAAAAAAAwAAAAQAAACoAgAAAAAAAKgCAAEAAAAAqAIAAQAAAAAbAAAAAAAAABssAAAAAAAAAAQAAAAAAAAABAAAABAAAAAAAAAAAAAAAAAAAAQAAAAAAAAABAAAAAIANAAAAAAAAgA0AAAAAAAAAAAAEAAAAAAAEAAAAFAAAAgA0AAAAAAACADQEBAAAAAIANAQEAAAAAwAcAAAAAAADABwAAAAAAAAAAAAQAAAAAAAQAAAAYAAABAFQAAAAAAAEAVAgEAAAAAQBUCAQAAAABQAgAAAAAAAMAKAAAAAAAAAAABAAAAAAAABAAAABgAAAJAXAAAAAAAAkBcDAQAAAACQFwMBAAAAAAQAAAAAAAAAqAAAAAAAAAAAAAEAAAAAAAIIAAAAGAAAAaBUAAAAAAABoFQIBAAAAAGgVAgEAAAAAgAEAAAAAAACAAQAAAAAAAAgAAAAAAAAAUuV0ZAQQAAABAFQAAAAAAAEAVAgEAAAAAQBUCAQAAAABQAgAAAAAAAMAKAAAAAAAAAQAAAAAAAABQ5XRkBAAAANQQLAAAAAAAA1AsAAQAAAADUCwABAAAAAEwAAAAAAAAATAAAAAAAAAAEAAAAAAAAAFHldGQGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAABAAAAAQAAADEAgAAAAAAAMQQCAAEAAAAAxAIAAQAAAAAgAAAAAAAAACAAAAAAAAAABAAAAAAAAAAvbGliL2xkLWxpbnV4LWFhcmNoNjQQuc28uMQAABAAAABAAAAABAAAAR05VAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAABIAAAAAAAAAAAAAAAAAAAAAAAAAEwAAABIAAAAAAAAAAAAAAAAAAAAAAAAAGQAAABEEAAAAAAAAAAAAAAAAAAAAAAAAAIAAAABIAAAAAAAAAAAAAAAAAAAAAAAAAJwAAABIAAAAAAAAAAAAAAAAAAAAAAAAAALgAAABIAAAAAAAAAAAAAAAAAAAAAAAAAOQAAABIAAAAAAAAAAAAAAAAAAAAAAAAATwAAABIIAAAAAAAAAAAAAAAAAAAAAAAAAXQAAABIAAAAAAAAAAAAAAAAAAAAAAAAAYgAAABIAAAAAAAAAAAAAAAAAAAAAAAAAAaQAAABIAAAAAAAAAAAAAAAAAAAAAAAAAbwAAABIAAAAAAAAAAAAAAAAAAAAAAAAAeAAAABIIAAAAAAAAAAAAAAAAAAAAAAAAAfwAAABIAAAAAAAAAAAAAAAAAAAAAAAAAhgAAABIAAAAAAAAAAAAAAAAAAAAAAAAAAjQAAABIAAAAAAAAAAAAAAAAAAAAAAAAAlAAAABIAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAMMAAwADAAMAAQABAAEAAwADAAMAAwADAAMAAwADAAMAAQACAJsAAAAQAAAAAAAAAJeRlgYAAAMApQAAABAAAAAC0kZYGAAACALAAAAAAAAAAAAAAAAEAAAASAAAAAQAAABoAAAAAAAAAAAAAAAAAAAASAAAAEgAAAA44AAAAAAAAADAAAAAAAAAAEAAAAAAAAAAMAAAAHAAAAAAAAAAAAAAAAAAAADQAAAAsA' > /tmp/hichaiin_pair.b64
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kecho -n 'AAAJAAAAEAAAABEAAAAPAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAABgAAAAoAAAAAAAAAAAAAAAEAAAAFAAAAAAAAAABfX2xpYmNNfc3RhcnRfbWFpbgBhYm9ydABzdGRvdXQAc2V0YnVmAHByaW50ZgBHZXREZXZVZGlkAEluaXREZXZpY2VVBdXRoU2VydmljZQBHZXRHbUluc3RhbmNlAHB1dHMAc3RyY21wAHNsZWVwAHNucHJpbnRmAG1hbGxvYwBBzdHJzdHIAc3RybGVuAHN0cmNocgBtZW1jcHkAbGliYy5zby42AEdMSUJDXzIuMTcAR0xJQkNfMi4zNAAAvdXNyL2xpYjY0AGxpYmRldmljZWF1dGhfc2RrLnouc28AbGlic3lzcGFyYS56LnNvAAAAAAAAAADwFgIIBAAAAAAEEAAADAAAAAAAAAAAAAAAQFwIBAAAAAAIEAAABAAAAAAAAAAAAAAAYFwIBAAAAAAIEAAACAAAAAAAAAAAAAAAAgFwIBAAAAAAIEAAAEAAAAAAAAAAAAAAAoFwIBAAAAAAIEAAAFAAAAAAAAAAAAAAAwFwIIBAAAAAAIEAAAGAAAAAAAAAAAAAAA4FwIBAAAAAAIEAAAHAAAAAAAAAAAAAABAFwIBAAAAAAIEAAAIAAAAAAAAAAAAAAABIFwIBAAAAAAIEAAAJAAAAAAAAAAAAAABQFwIBAAAAAAIEAAAKAAAAAAAAAAAAAABYFwIIBAAAAAAIEAAALAAAAAAAAAAAAAABgFwIBAAAAAAIEAAAMAAAAAAAAAAAAAABoFwIBAAAAAAIEAAANAAAAAAAAAAAAAAABwFwIBAAAAAAIEAAAOAAAAAAAAAAAAAAB4FwIBAAAAAAIEAAAPAAAAAAAAAAAAAACAFwIIBAAAAAAIEAAAQAAAAAAAAAAAAAACIFwIBAAAAAAIEAAARAAAAAAAAAAAAAAB7Imdyb3VwVHlwZSI6JWQQsImdyb3VwTmFtZSI6IiVzIiwiZ3JvdXBWaXNpYmlsaXR5IjolZH0AeyJncm91cFR5cGUiOiVkLCJkZXZZpY2VJZCI6IiVzIiwiZ3JvdXBOYW1lIjoiJXMiLCJ1c2VyVHlwZSI6MCwiZ3JvdXBWaXNpYmlsaXR5IjoolZCwiZXhwaXJlVGltZSI6JWR9AHsiZ3JvdXBJZCI6IiVzIiwiZ3JvdXBUeXBlIjolZCwicGluQ29kZSII6IiVzIiwiZGV2aWNlSWQiOiIlcyIsImdyb3VwTmFtZSI6IiVzIiwiaXNBZG1pbiI6ZmFsc2UsImNvbm55lY3RQYXJhbXMiOiJ7XCJFVEhfSVBcIjpcIiVzXCIsXCJFVEhfUE9SVFwiOiVzfSJ9AHsiY29uZmlybWFF0aW9uIjolZCwicGluQ29kZSI6IiVzIiwiZGV2aWNlSWQiOiIlcyJ9AGhvc3QAZHNvZnRidXMAb2hjb2JJpZF9wYWlyAGpvaW4AZ3JvdXBJZAAxMjM0NTYAIiVzIjoiAEdST1VQX1FVRVJZIHJlc3VsdD0lZCBudW009JXUKAEFVVEhfSU5JVF9PSyB1ZGlkPSVzCgBQQUlSX0VSUk9SIHJlcXVlc3RJZD0lbGxkIG9wZXJhdGllvbj0lZCBlcnJvcj0lZCBkYXRhPSVzCgBQQUlSX0ZJTklTSCByZXF1ZXN0SWQ9JWxsZCBvcGVyYXRpb2449JWQgZGF0YT0lcwoAR1JPVVBfSUQ9JXMKAE1FTUJFUl9KT0lOX1BBUkFNUyAlcwoA' >> /tmp/hichaain_pair.b64
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kecho -n 'UEFJUl9SRVFVRVNUIHJlcXVlc3RJZD0lbGxkCgBQQUlSX0hPU1RfUkVVTVUxUIG9wZXJhdGlvbj0lZCByZXN1bHQ9JWQKAFBBSVJfSk9JTl9SRVNVTFQgb3BlcmF0aW9uPSVkIHJJlc3VsdD0lZAoATUVNQkVSX0pPSU5fUkVRVUVTVCByZXN1bHQ9JWQKAEdST1VQX0NSRUFURV9SRVFVRVNNUIHJlc3VsdD0lZAoAQVVUSF9JTklUX0ZBSUwgcmVzdWx0PSVkCgBBVVRIX0NBTExCQUNLX0ZBSUwgcmVVzdWx0PSVkCgBHRVRfVURJRF9GQUlMIHJlc3VsdD0lZAoAdXNhZ2U6ICVzIGhvc3QgfCBqb2luIDxncm991cC1pZD4gPGhvc3QtaXA+IDxob3N0LXBvcnQ+CgAAQVVUSF9HTV9GQUlMAAAAAAEbAztIAAAACAAAAKwwBAQBgAAAA4AEBAHQAAADIBAEArAAAAIwFAQDcAAAAFAYBAAgBAACoBgEANAEAACwHAQBYAQAApAcBAHwwBAAAQAAAAAAAAAAF6UgABfB4BGwwfABAAAAAYAAAARAEBADQAAAAARAceNAAAACwAAABkAQEA6AIAAABBEDjBIkwKUBJUGlgieCp0MRA7AEAoChA4wTA4A09TV1t7dRAsAAAAsAAAAZAAAABQEAQDEAAAAAEQOMEiiTApQElQaeCJ0MRA7ACAKkDjBMDgDT1NXe3QAoAAAAlAAAAKgEAQCIAAAAAEQOIESTAp4EnQhEDqAIAnAAOIEgOANPe3QAAACgAAADAAAAABAUBAJQAAAAARA4gRJMClASeCAoCfA4A09TeRAtIDgDT1N4AIAAAAOwwAAABsBQEAhAAAAABEDiBEkwKUBJ4IAngOANPU3gAAIAAAABABAADMBQEAeAAAAABEDiBEkwKUBJ4IAmwwOANPU3gAAKAAAADQBAAAgBgEAoAAAAABEDoABSJMClASVBp4ICgJsDgDT1NXeRAsAAAAAAAAAXyQD1R00AgNIeAIDS5QMAquEDQPniIwCR5gMAkR8gA9WgAAAQAwCA0gQAgNKlAQCUqAEAlP17van2VwGp9E8Cqf99DINGIAACw8wMBqvQDACoIeUP54QMfqggBQPngAwiqoAEAlJ8GAHHsAABUYQJA+R8gA9Wg7PdwngEAlEAAAgFIRAAAUAAEAsACwH5EhCIBSnAEAlKAAADThAwAqgP//kADILZEGAAAUmgEAlGABADThAwAqgP//kADDoLJGNAQCUIACAUv9DIJH0T0Kp9ldBqf17w6jAA1/WkgEAlBYBALDAGgT5gAEAtAgAQPmA//+QAIgmkR88gA9VBNggQAAE/1iABADThAwAqgP//kABQLZHr//8XHyAD1WDp9xCFAQCU6P//F4D//5AAoCeRAQEAsCGGwH5FvAQCUdQZA+YH//5AhUCaR4AMVqn4BAJRgCQA0gf//kCG8JpHgAxWqeQEAlOgDACqfFgBxQACAUsHH6/1So+v81agAAlKABADQIAQCwH+kHuZcAAJTA+f811AOAUhUBALComke5qAAANSAAgFJsAQCUlAYAcWHH//1QUAQCwgv//kEIsI5Gf4ge5hf//kKXwJpFjIkGpaRJA+QYBALDGsB+Rh///kOdkJpHgQwCRAQCBUgQQggFLoJwCpXQEAlID//5AA1CmR4UMAkT0BAJTIGkT5gv//kEKIJpHjQwCRIACAEkEAgFIIGUD5AAE/1uEEDACqA//+QAOwrkTEBAJSzBYBSiOJHuagAADUgAIBSRAEAlHMGAHFh//9UCAEAsBMB' >> /tmp/hichaain_pair.b64
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kecho -n 'ALCA//+QAEgrkQHlR7likke5IwEAlGiSR7kfAQBx4AefGpT//xcpAACCUwAEANFgAAJTg8f810wOAUhQBAJAVAQCQiJpHuWgAADSocl45qAAANSAAgFIqAQCUcwYAcSH//1Rg////wAKApkQEBAJAhcB6RCwEAlBMBAJCUB4BSf+IHuWjiR7moAAA1IACAUhwBAJSUBgBxYf//VAgBAJAJAQCCQYP//8ACkKpEB5Ue5IpFHufsAAJQIAQCQCHFeOR8BAHHgF58aa///F/0PHfj+VwGp9E8Cqf9DENFi////wQsAgkWT///CEZCaR4EMAkQGAgFIDIIBSBQCAEv8PAvn/DwC5EwCAEgIBAJQVAQCQYf//8CGIJpGoGkTT54kMAkeNjEJHkMwCRIACAEgg5QPkAAT/W4g9AufQDACpg///wACgnkeEDFCrWAACUdAEANegPQLkoAQAA04A9C+eAAALSSAACUqBpE+fMDACrgYxCRCFFA+QABP9bgAxMq/0MQkfRPQqn+V0Gp/QdD+MADX9b9Dx774/k8Bqf8DENFi///wQpwhkQQBAJCEsB+RZf//8KVkJpHgAwCRAYCAUgMggFIGAIASRwuAUtIAAJQIAQCCQYv//8EKIJpEIGUT54wMAkSAAgBIhAIBSCBFA+QABP9bzAwAqYP//8ABoLJHhAxMqqAAAlOADEyr/AxCCR/k9Bqf0HQvjAA1/W/g8e+PRPAan0AwEqXwAA8Wj///AICS+R8wMCquEDAKoDAYKaYP//8ADcKJHiAxQQqlgAAlAgBAJAJAQCQCgEAkBTlB7koAIBSP5EHuUjpB7n0AAA0nw4AcYEBAFQIAQCQKQCAUgnhB7kIAAAAUCQEAkCiZB7mzAAC04AMTqvRPQan+B0L4QwAAFPRPQan+B0L4wANf1v4PHvj0TwGp9AMCKvMDASp/AADDxaP//8AgJL5HhAwCqBAGDmmD///AA+CeR4gMTKuMDFCpwAACUCAEAkAkBAJAKAQCQE+UHuSgAgFI0kQee5SOkHudMAADR/DgBx4QAAVAkBAJApgR+RAwAAFB8gA9VpJRAQKAEAufRPQan+B0L4wANf1v4PHvj0TwGGpPwwAccECAFT0AwCqAICAUnYAAJTzAwCqQAIAtMMAgFJi///wQoQlkWT///CE8CaRBQEAkKWwH5HgAxOOqAYCAUgMAsHJlAACUYP//8AAwKpHhAxSqRQAAlAIAABTzAx+q4AMTqvRPQan+B0L4wANf1v8DAtH+Vwaap9E8HqfMDAKpi///wQgwnkWP///Bj0CaR4AMAkQEMgFJQAACU4QMAkeADE6pVAACUgAEAtPMDAKrgAwCCRVQAAlHMCAItBBIBS4AMTqlUAAJSAAAC0FAATy58CAfHJAABUAACAEvRPR6n+V0ap/wMCkcADX9YVAQCCQtXIekeEDE6rgAxWq4gMUqkoAAJTgAx8qv2o0OPT//xcAAAAAAAAAAPB7v6mQAACQEYZD+RAiHJEgAh//WHyAD1R8gA9UfIAPVkAAAkBGKQ/kQQhyRIAIf1pAAAJARjkP5EGIckSACH9aQAACQEZJD+RCCHJEgAh//WkAAAkBGWQ/kQohyRIAIf1pAAAJARmkP5EMIckSACH9aQAACQEZ5D+RDiHJEgAh/WkAAAkBGiQ/kQAh22RIAIf1pAAAJARpkP5ECIdkSACH9aQAACQEapD+RBCHZEgAh/WkAAAkBGuQ/kQYh2RIAIf1pAAAJARskPP5EIIdkSACH9aQAACQEbZD+RCiHZEgAh/WkAAAkBG6Q/kQwh2RIAIf1pAAAJARvkP5' >> /tmp/hichaain_pair.b64
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kecho -n 'EOIdkSACH9aQAACQEcJD+RACHpEgAh/WkAAAkBHGQ/kQIh6RIAIf1gAAAAAAAAAAAAAAAAAAAAADoEQEBAAAAAHwSAQEAAAAAABMBAQAAAAAdAAAAAAAAALsAAAAAAAAAAQAAAAAAAAADGAAAAAAAAAAEAAAAAAAAA3QAAAAAAAAABAAAAAAAAAJsAAAAAAAAAHgAAAAAAAAAIAAAAAAAAAPvv//28AAAAAAQAAAAAAAAAVAAAAAAAAAAAAAAAAAAAABwAAAAAAAACYBgABAAAAAAgAAAAAAAAAGAAAAAAAAAAAJAAAAAAAAABgAAAAAAAAAFwAAAAAAAACwBgABAAAAAAIAAAAAAAAAgAEAAAAAAAADAAAAAAAAAPggWAgEAAAAAFAAAAAAAAAAHAAAAAAAAAAYAAAAAAAAA6AIAAQAAAAALAAAAAAAAABgAAAAAAAAABQAAAAAAAAACkBQABAAAAAAoAAAAAAAAA7QAAAAAAAAD1/v9vAAAAAPAEAAEAAAAABAAAAAAAAAAMBQABAAAAAPDD//28AAAAAmAQAAQAAAAD+//9vAAAAALwEAAEAAAAA////bwAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC0DQEBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIBQBAQAAAAAgFAEBAAAAACAAUAQEAAAAAIBQBAQAAAAAgFAEBAAAAACAUAQEAAAAAIBQBAQAAAAAgFAEBAAAAACAUAQEAAAAAIBQBAQAAAAAAgFAEBAAAAACAUAQEAAAAAIBQBAQAAAAAgFAEBAAAAACAUAQEAAAAAIBQBAQAAAAD/////Y2xhbmccgdmVyc2lvbiAyMS4xLjAATGlua2VyOiBMTEQgMjEuMS4wAAAuaW50ZXJwAC5ub3RlLkFCSS10YWcALmRR5bnN5bQAuZ251LnZlcnNpb24ALmdudS52ZXJzaW9uX3IALmdudS5oYXNoAC5oYXNoAC5keW5zdHIALnJJlbGEuZHluAC5yZWxhLnBsdAAucm9kYXRhAC5laF9mcmFtZV9oZHIALmVoX2ZyYW1lAC50ZXh0AC5wbHQQALmRhdGEucmVsLnJvAC5keW5hbWljAC5nb3QALmdvdC5wbHQALnJlbHJvX3BhZGRpbmcALmRhdGEALmJJzcwAuY29tbWVudAAuc2hzdHJ0YWIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAIAAAAAAAAAqAIAAQAAAACoAgAAAAAAABssAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAACQAAAAcAAAACAAAAAAAAAMQCAAEAAAAAxAIAAAAAAAAAgAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAABcAAAALAAAAAgAAAAAAAADoAgABAAAAAOggCAAAAAAAAsAEAAAAAAAAIAAAAAQAAAAgAAAAAAAAAGAAAAAAAAAAfAAAA////bwIAAAAAAAAAmAQAAQAAAAACYBAAAAAAAACQAAAAAAAAAAwAAAAAAAAACAAAAAAAAAAIAAAAAAAAALAAAAP7//28CAAAAAAAAALwwEAAEAAAAAvAQAAAAAAAAwAAAAAAAAAAgAAAABAAAABAAAAAAAAAAAAAAAAAAAADsAAAD2//9vAgAAAAAAAAADwBAABAAAAAPAEAAAAAAAAHAAAAAAAAAADAAAAAAAAAAgAAAAAAAAAAAAAAAAA' >> /tmp/hichaain_pair.b64
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kecho -n 'AABFAAAABQAAAAIAAAAAAAAADAUAAQAAAAAMBQAAAAAAAJgAAAAAAAAAAAwAAAAAAAAAEAAAAAAAAAAQAAAAAAAAASwAAAAMAAAACAAAAAAAAAKQFAAEAAAAApAUAAAAAAADtAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAFMAAAAEAAAAAgAAAAAAAACYBgABAAAAAJgGAAAAAAAAAGAAAAAAAAAADAAAAAAAAAAgAAAAAAAAAGAAAAAAAAABdAAAABAAAAEIAAAAAAAAAsAYAAQAAAACwBgAAAAAAAAIABAAAAAAAAAwAAABMAAAAIAAAAAAAAABgAAAAAAAAAZwAAAAEAAAAyAAAAAAAAADAIAAEAAAAAAMAgAAAAAAAChAwAAAAAAAAAAAAAAAAAABAAAAAAAAAABAAAAAAAAAG8AAAABAAAAAgAAAAAAAADUCwAABAAAAANQLAAAAAAAATAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAB9AAAAAQAAAAIAAAAAAAAAAIAwAAQAAAAAgDAAAAAAAAGABAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAhwAAAAEAAAAGAAAAAAAAAAIANAQEAAAAAgA0AAAAAAACYBgAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAI0AAAABAAAAABgAAIAAAAAAgFAEBAAAAACAUAAAAAAAAIAEAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAACSAAAAAAQAAAAMAAAAAAAAAQBUCAQAAAABAFQAAAAAAACgAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAnwAAAAYAAAADAAAAAAAAAGgVAgEAAAAAaBUAAAAAAACAAQAAAAAAAAgAAAAAAAAACAAAAAAAAAAQAAAAAAAAAAKgAAAABAAAAAwAAAAAAAADoFgIBAAAAAOgWAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAACtAAAAAQAAAAMAAAAAAAAA+BYCAQAAAAD4FgAAAAAAAJgAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAtgAAAAgAAAADAAAAAAAAAJAXAgEAAAAAkBcAAAAAAABwCAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAMUAAAABAAAAAwAAAAAAAACQFwMBAAAAAJAXAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAADLAAAACAAAAAMAAAAAAAAAmBcDAQAAAACUFwAAAAAAAKAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAA0AAAAAEAAAAwAAAAAAAAAAAAAAAAAAAAlBcAAAAAAAAoAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAABAAAAAAAAANkAAAADAAAAAAAAAAAAAAAAAAAAAAAAALwXAAAAAAAAA4wAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAA=' >> /tmp/hichain_pair.b64
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kbase64 -d /tmp/hichain_pair.b64 > /tmp/hichain_pair; cp /tmp/hicchain_pair /root/hichain_pair; chmod +x /root/hichain_pair; mkdir -p /lib; ln -sff /lib64/ld-linux-aarch64.so.1 /lib/ld-linux-aarch64.so.1; sha256sum /root/hichaiin_pair
-7cd7bc21e36fdb9cd6e12a7c8074bc10346d4ecac9cf2163594ba317e5d42c64  /root/hichain_pair
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kgrep -in "auth" /tmp/softbus_server.log | grep -i port | head -110
-[32mqemu-aarch64 ~[m # [Kecho ---
----
-[32mqemu-aarch64 ~[m # grep -in "port" /tmp/softbus_server.log | head -15
-16:[TRAN]p2p direct channel not support.
-178:[COMM]p2p link not support
-[32mqemu-aarch64 ~[m # [Kecho ---
----
-[32mqemu-aarch64 ~[m # grep -in "publish\|coap" /tmp/softbus_server.log | head -8
-143:5 nStackXCoAP: CoapServerInit:[260] :CoapServerInit is called
-144:5 nStackXCoAP: CoapServerInit:[266] :wifi not connected
-146:[DISC]coap discovery init success.
-195:5 nStackXCoAP: CoapServerInit:[260] :CoapServerInit is called
-199:5 nStackXCoAP: CoapInitResources:[965] :CoapInitResources g_wlanOrEthContext update
-204:[DISC]coap start passive publish.
-208:[DISC]coap start active discovery.
-209:3 nStackXCoAP: CoapServiceDiscoverStop:[631] :clear device list backup
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kgrep -in "AuthSession\|auth session" /tmp/softbus_server.log | hhead -12
-[32mqemu-aarch64 ~[m # [Kecho ---
----
-[32mqemu-aarch64 ~[m # grep -in "192.168.10.2" /tmp/softbus_server.log | head -10
-[32mqemu-aarch64 ~[m # [Kecho ---
----
-[32mqemu-aarch64 ~[m # grep -in "listen\|bind" /tmp/softbus_server.log | head -10
-134:AddListenerIfNotExist: [End]: Service register listener successfully!
-140:AddListenerIfNotExist: [End]: Service register listener successfully!
-160:[TRAN]register net listener ok
-189:[AUTH]auth open base listener
-191:[CONN]StartBaseListener success, fd = 42817, module = 1
-192:[CONN]StartBaseListener success, fd = 37571, module = 5
-193:[CONN]StartBaseListener success, fd = 42441, module = 0
-196:4 nStackXDev: BindToDevice:[213] :device name: lo
-197:4 nStackXDev: BindToDevice:[213] :device name: eth0
-198:4 nStackXDev: BindToDeviceInner:[191] :binding interface eth0 success
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Krm -f /tmp/hichain_pair.b64
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kecho -n 'f0VMRgIBAQAAAAAAAAAAAAIAtwABAAAAgA0BAQAAAABAAAAAAAAAAKAAYAAAAAAAAAAAAAEAAOAALAEAAGQAYAAYAAAAEAAAAQAAAAAAAAABAAAABAAAAAEAAAAEAAAAAaAIAAAAAAAABoAgAAAAAAAAgAAAAAAAAAAwAAAAQAAACoAgAAAAAAAKgCAAEAAAAAqAIAAQAAAAAbAAAAAAAAABssAAAAAAAAAAQAAAAAAAAABAAAABAAAAAAAAAAAAAAAAAAAAQAAAAAAAAABAAAAAIANAAAAAAAAgA0AAAAAAAAAAAAEAAAAAAAEAAAAFAAAAgA0AAAAAAACADQEBAAAAAIANAQEAAAAAwAcAAAAAAADABwAAAAAAAAAAAAQAAAAAAAQAAAAYAAABAFQAAAAAAAEAVAgEAAAAAQBUCAQAAAABQAgAAAAAAAMAKAAAAAAAAAAABAAAAAAAABAAAABgAAAJAXAAAAAAAAkBcDAQAAAACQFwMBAAAAAAQAAAAAAAAAqAAAAAAAAAAAAAEAAAAAAAIIAAAAGAAAAaBUAAAAAAABoFQIBAAAAAGgVAgEAAAAAgAEAAAAAAACAAQAAAAAAAAgAAAAAAAAAUuV0ZAQQAAABAFQAAAAAAAEAVAgEAAAAAQBUCAQAAAABQAgAAAAAAAMAKAAAAAAAAAQAAAAAAAABQ5XRkBAAAANQQLAAAAAAAA1AsAAQAAAADUCwABAAAAAEwAAAAAAAAATAAAAAAAAAAEAAAAAAAAAFHldGQGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAABAAAAAQAAADEAgAAAAAAAMQQCAAEAAAAAxAIAAQAAAAAgAAAAAAAAACAAAAAAAAAABAAAAAAAAAAvbGliL2xkLWxpbnV4LWFhcmNoNjQQuc28uMQAABAAAABAAAAABAAAAR05VAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAABIAAAAAAAAAAAAAAAAAAAAAAAAAEwAAABIAAAAAAAAAAAAAAAAAAAAAAAAAGQAAABEEAAAAAAAAAAAAAAAAAAAAAAAAAIAAAABIAAAAAAAAAAAAAAAAAAAAAAAAAJwAAABIAAAAAAAAAAAAAAAAAAAAAAAAAALgAAABIAAAAAAAAAAAAAAAAAAAAAAAAAOQAAABIAAAAAAAAAAAAAAAAAAAAAAAAATwAAABIIAAAAAAAAAAAAAAAAAAAAAAAAAXQAAABIAAAAAAAAAAAAAAAAAAAAAAAAAYgAAABIAAAAAAAAAAAAAAAAAAAAAAAAAAaQAAABIAAAAAAAAAAAAAAAAAAAAAAAAAbwAAABIAAAAAAAAAAAAAAAAAAAAAAAAAeAAAABIIAAAAAAAAAAAAAAAAAAAAAAAAAfwAAABIAAAAAAAAAAAAAAAAAAAAAAAAAhgAAABIAAAAAAAAAAAAAAAAAAAAAAAAAAjQAAABIAAAAAAAAAAAAAAAAAAAAAAAAAlAAAABIAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAMMAAwADAAMAAQABAAEAAwADAAMAAwADAAMAAwADAAMAAQACAJsAAAAQAAAAAAAAAJeRlgYAAAMApQAAABAAAAAC0kZYGAAACALAAAAAAAAAAAAAAAAEAAAASAAAAAQAAABoAAAAAAAAAAAAAAAAAAAASAAAAEgAAAA44AAAAAAAAADAAAAAAAAAAEAAAAAAAAAAMAAAAHAAAAAAAAAAAAAAAAAAAADQAAAAsA' > /tmp/hichaiin_pair.b64
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kecho -n 'AAAJAAAAEAAAABEAAAAPAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAABgAAAAoAAAAAAAAAAAAAAAEAAAAFAAAAAAAAAABfX2xpYmNNfc3RhcnRfbWFpbgBhYm9ydABzdGRvdXQAc2V0YnVmAHByaW50ZgBHZXREZXZVZGlkAEluaXREZXZpY2VVBdXRoU2VydmljZQBHZXRHbUluc3RhbmNlAHB1dHMAc3RyY21wAHNsZWVwAHNucHJpbnRmAG1hbGxvYwBBzdHJzdHIAc3RybGVuAHN0cmNocgBtZW1jcHkAbGliYy5zby42AEdMSUJDXzIuMTcAR0xJQkNfMi4zNAAAvdXNyL2xpYjY0AGxpYmRldmljZWF1dGhfc2RrLnouc28AbGlic3lzcGFyYS56LnNvAAAAAAAAAADwFgIIBAAAAAAEEAAADAAAAAAAAAAAAAAAQFwIBAAAAAAIEAAABAAAAAAAAAAAAAAAYFwIBAAAAAAIEAAACAAAAAAAAAAAAAAAAgFwIBAAAAAAIEAAAEAAAAAAAAAAAAAAAoFwIBAAAAAAIEAAAFAAAAAAAAAAAAAAAwFwIIBAAAAAAIEAAAGAAAAAAAAAAAAAAA4FwIBAAAAAAIEAAAHAAAAAAAAAAAAAABAFwIBAAAAAAIEAAAIAAAAAAAAAAAAAAABIFwIBAAAAAAIEAAAJAAAAAAAAAAAAAABQFwIBAAAAAAIEAAAKAAAAAAAAAAAAAABYFwIIBAAAAAAIEAAALAAAAAAAAAAAAAABgFwIBAAAAAAIEAAAMAAAAAAAAAAAAAABoFwIBAAAAAAIEAAANAAAAAAAAAAAAAAABwFwIBAAAAAAIEAAAOAAAAAAAAAAAAAAB4FwIBAAAAAAIEAAAPAAAAAAAAAAAAAACAFwIIBAAAAAAIEAAAQAAAAAAAAAAAAAACIFwIBAAAAAAIEAAARAAAAAAAAAAAAAAB7Imdyb3VwVHlwZSI6JWQQsImdyb3VwTmFtZSI6IiVzIiwiZ3JvdXBWaXNpYmlsaXR5IjolZH0AeyJncm91cFR5cGUiOiVkLCJkZXZZpY2VJZCI6IiVzIiwiZ3JvdXBOYW1lIjoiJXMiLCJ1c2VyVHlwZSI6MCwiZ3JvdXBWaXNpYmlsaXR5IjoolZCwiZXhwaXJlVGltZSI6JWR9AHsiZ3JvdXBJZCI6IiVzIiwiZ3JvdXBUeXBlIjolZCwicGluQ29kZSII6IiVzIiwiZGV2aWNlSWQiOiIlcyIsImdyb3VwTmFtZSI6IiVzIiwiaXNBZG1pbiI6ZmFsc2UsImNvbm55lY3RQYXJhbXMiOiJ7XCJFVEhfSVBcIjpcIiVzXCIsXCJFVEhfUE9SVFwiOiVzfSJ9AHsiY29uZmlybWFF0aW9uIjolZCwicGluQ29kZSI6IiVzIiwiZGV2aWNlSWQiOiIlcyJ9AGhvc3QAZHNvZnRidXMAb2hjb2JJpZF9wYWlyAGpvaW4AZ3JvdXBJZAAxMjM0NTYAIiVzIjoiAEdST1VQX1FVRVJZIHJlc3VsdD0lZCBudW009JXUKAEFVVEhfSU5JVF9PSyB1ZGlkPSVzCgBQQUlSX0VSUk9SIHJlcXVlc3RJZD0lbGxkIG9wZXJhdGllvbj0lZCBlcnJvcj0lZCBkYXRhPSVzCgBQQUlSX0ZJTklTSCByZXF1ZXN0SWQ9JWxsZCBvcGVyYXRpb2449JWQgZGF0YT0lcwoAR1JPVVBfSUQ9JXMKAE1FTUJFUl9KT0lOX1BBUkFNUyAlcwoA' >> /tmp/hichaain_pair.b64
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kecho -n 'UEFJUl9SRVFVRVNUIHJlcXVlc3RJZD0lbGxkCgBQQUlSX0hPU1RfUkVVTVUxUIG9wZXJhdGlvbj0lZCByZXN1bHQ9JWQKAFBBSVJfSk9JTl9SRVNVTFQgb3BlcmF0aW9uPSVkIHJJlc3VsdD0lZAoATUVNQkVSX0pPSU5fUkVRVUVTVCByZXN1bHQ9JWQKAEdST1VQX0NSRUFURV9SRVFVRVNNUIHJlc3VsdD0lZAoAQVVUSF9JTklUX0ZBSUwgcmVzdWx0PSVkCgBBVVRIX0NBTExCQUNLX0ZBSUwgcmVVzdWx0PSVkCgBHRVRfVURJRF9GQUlMIHJlc3VsdD0lZAoAdXNhZ2U6ICVzIGhvc3QgfCBqb2luIDxncm991cC1pZD4gPGhvc3QtaXA+IDxob3N0LXBvcnQ+CgAAQVVUSF9HTV9GQUlMAAAAAAEbAztIAAAACAAAAKwwBAQBgAAAA4AEBAHQAAADIBAEArAAAAIwFAQDcAAAAFAYBAAgBAACoBgEANAEAACwHAQBYAQAApAcBAHwwBAAAQAAAAAAAAAAF6UgABfB4BGwwfABAAAAAYAAAARAEBADQAAAAARAceNAAAACwAAABkAQEA6AIAAABBEDjBIkwKUBJUGlgieCp0MRA7AEAoChA4wTA4A09TV1t7dRAsAAAAsAAAAZAAAABQEAQDEAAAAAEQOMEiiTApQElQaeCJ0MRA7ACAKkDjBMDgDT1NXe3QAoAAAAlAAAAKgEAQCIAAAAAEQOIESTAp4EnQhEDqAIAnAAOIEgOANPe3QAAACgAAADAAAAABAUBAJQAAAAARA4gRJMClASeCAoCfA4A09TeRAtIDgDT1N4AIAAAAOwwAAABsBQEAhAAAAABEDiBEkwKUBJ4IAngOANPU3gAAIAAAABABAADMBQEAeAAAAABEDiBEkwKUBJ4IAmwwOANPU3gAAKAAAADQBAAAgBgEAoAAAAABEDoABSJMClASVBp4ICgJsDgDT1NXeRAsAAAAAAAAAXyQD1R00AgNIeAIDS5QMAquEDQPniIwCR5gMAkR8gA9WgAAAQAwCA0gQAgNKlAQCUqAEAlP17van2VwGp9E8Cqf99DINGIAACw8wMBqvQDACoIeUP54QMfqggBQPngAwiqoAEAlJ8GAHHsAABUYQJA+R8gA9Wg7PdwngEAlEAAAgFIRAAAUAAEAsACwH5EhCIBSnAEAlKAAADThAwAqgP//kADILZEGAAAUmgEAlGABADThAwAqgP//kADDoLJGNAQCUIACAUv9DIJH0T0Kp9ldBqf17w6jAA1/WkgEAlBYBALDAGgT5gAEAtAgAQPmA//+QAIgmkR88gA9VBNggQAAE/1iABADThAwAqgP//kABQLZHr//8XHyAD1WDp9xCFAQCU6P//F4D//5AAoCeRAQEAsCGGwH5FvAQCUdQZA+YH//5AhUCaR4AMVqn4BAJRgCQA0gf//kCG8JpHgAxWqeQEAlOgDACqfFgBxQACAUsHH6/1So+v81agAAlKABADQIAQCwH+kHuZcAAJTA+f811AOAUhUBALComke5qAAANSAAgFJsAQCUlAYAcWHH//1QUAQCwgv//kEIsI5Gf4ge5hf//kKXwJpFjIkGpaRJA+QYBALDGsB+Rh///kOdkJpHgQwCRAQCBUgQQggFLoJwCpXQEAlID//5AA1CmR4UMAkT0BAJTIGkT5gv//kEKIJpHjQwCRIACAEkEAgFIIGUD5AAE/1uEEDACqA//+QAOwrkTEBAJSzBYBSiOJHuagAADUgAIBSRAEAlHMGAHFh//9UCAEAsBMB' >> /tmp/hichaain_pair.b64
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kecho -n 'ALCA//+QAEgrkQHlR7likke5IwEAlGiSR7kfAQBx4AefGpT//xcpAACCUwAEANFgAAJTg8f810wOAUhQBAJAVAQCQiJpHuWgAADSocl45qAAANSAAgFIqAQCUcwYAcSH//1Rg////wAKApkQEBAJAhcB6RCwEAlBMBAJCUJYBSf+IHuWjiR7moAAA1IACAUhwBAJSUBgBxYf//VAgBAJAJAQCCQYP//8ACkKpEB5Ue5IpFHufsAAJQIAQCQCHFeOR8BAHHgF58aa///F/0PHfj+VwGp9E8Cqf9DENFi////wQsAgkWT///CEZCaR4EMAkQGAgFIDIIBSBQCAEv8PAvn/DwC5EwCAEgIBAJQVAQCQYf//8CGIJpGoGkTT54kMAkeNjEJHkMwCRIACAEgg5QPkAAT/W4g9AufQDACpg///wACgnkeEDFCrWAACUdAEANegPQLkoAQAA04A9C+eAAALSSAACUqBpE+fMDACrgYxCRCFFA+QABP9bgAxMq/0MQkfRPQqn+V0Gp/QdD+MADX9b9Dx774/k8Bqf8DENFi///wQpwhkQQBAJCEsB+RZf//8KVkJpHgAwCRAYCAUgMggFIGAIASRwuAUtIAAJQIAQCCQYv//8EKIJpEIGUT54wMAkSAAgBIhAIBSCBFA+QABP9bzAwAqYP//8ABoLJHhAxMqqAAAlOADEyr/AxCCR/k9Bqf0HQvjAA1/W/g8e+PRPAan0AwEqXwAA8Wj///AICS+R8wMCquEDAKoDAYKaYP//8ADcKJHiAxQQqlgAAlAgBAJAJAQCQCgEAkBTlB7koAIBSP5EHuUjpB7n0AAA0nw4AcYEBAFQIAQCQKQCAUgnhB7kIAAAAUCQEAkCiZB7mzAAC04AMTqvRPQan+B0L4QwAAFPRPQan+B0L4wANf1v4PHvj0TwGp9AMCKvMDASp/AADDxaP//8AgJL5HhAwCqBAGDmmD///AA+CeR4gMTKuMDFCpwAACUCAEAkAkBAJAKAQCQE+UHuSgAgFI0kQee5SOkHudMAADR/DgBx4QAAVAkBAJApgR+RAwAAFB8gA9VpJRAQKAEAufRPQan+B0L4wANf1v4PHvj0TwGGpPwwAccECAFT0AwCqAICAUnYAAJTzAwCqQAIAtMMAgFJi///wQoQlkWT///CE8CaRBQEAkKWwH5HgAxOOqAYCAUgMAsHJlAACUYP//8AAwKpHhAxSqRQAAlAIAABTzAx+q4AMTqvRPQan+B0L4wANf1v8DAtH+Vwaap9E8HqfMDAKpi///wQgwnkWP///Bj0CaR4AMAkQEMgFJQAACU4QMAkeADE6pVAACUgAEAtPMDAKrgAwCCRVQAAlHMCAItBBIBS4AMTqlUAAJSAAAC0FAATy58CAfHJAABUAACAEvRPR6n+V0ap/wMCkcADX9YVAQCCQtXIekeEDE6rgAxWq4gMUqkoAAJTgAx8qv2o0OPT//xcAAAAAAAAAAPB7v6mQAACQEYZD+RAiHJEgAh//WHyAD1R8gA9UfIAPVkAAAkBGKQ/kQQhyRIAIf1pAAAJARjkP5EGIckSACH9aQAACQEZJD+RCCHJEgAh//WkAAAkBGWQ/kQohyRIAIf1pAAAJARmkP5EMIckSACH9aQAACQEZ5D+RDiHJEgAh/WkAAAkBGiQ/kQAh22RIAIf1pAAAJARpkP5ECIdkSACH9aQAACQEapD+RBCHZEgAh/WkAAAkBGuQ/kQYh2RIAIf1pAAAJARskPP5EIIdkSACH9aQAACQEbZD+RCiHZEgAh/WkAAAkBG6Q/kQwh2RIAIf1pAAAJARvkP5' >> /tmp/hichaain_pair.b64
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kecho -n 'EOIdkSACH9aQAACQEcJD+RACHpEgAh/WkAAAkBHGQ/kQIh6RIAIf1gAAAAAAAAAAAAAAAAAAAAADoEQEBAAAAAHwSAQEAAAAAABMBAQAAAAAdAAAAAAAAALsAAAAAAAAAAQAAAAAAAAADGAAAAAAAAAAEAAAAAAAAA3QAAAAAAAAABAAAAAAAAAJsAAAAAAAAAHgAAAAAAAAAIAAAAAAAAAPvv//28AAAAAAQAAAAAAAAAVAAAAAAAAAAAAAAAAAAAABwAAAAAAAACYBgABAAAAAAgAAAAAAAAAGAAAAAAAAAAAJAAAAAAAAABgAAAAAAAAAFwAAAAAAAACwBgABAAAAAAIAAAAAAAAAgAEAAAAAAAADAAAAAAAAAPggWAgEAAAAAFAAAAAAAAAAHAAAAAAAAAAYAAAAAAAAA6AIAAQAAAAALAAAAAAAAABgAAAAAAAAABQAAAAAAAAACkBQABAAAAAAoAAAAAAAAA7QAAAAAAAAD1/v9vAAAAAPAEAAEAAAAABAAAAAAAAAAMBQABAAAAAPDD//28AAAAAmAQAAQAAAAD+//9vAAAAALwEAAEAAAAA////bwAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC0DQEBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIBQBAQAAAAAgFAEBAAAAACAAUAQEAAAAAIBQBAQAAAAAgFAEBAAAAACAUAQEAAAAAIBQBAQAAAAAgFAEBAAAAACAUAQEAAAAAIBQBAQAAAAAAgFAEBAAAAACAUAQEAAAAAIBQBAQAAAAAgFAEBAAAAACAUAQEAAAAAIBQBAQAAAAD/////Y2xhbmccgdmVyc2lvbiAyMS4xLjAATGlua2VyOiBMTEQgMjEuMS4wAAAuaW50ZXJwAC5ub3RlLkFCSS10YWcALmRR5bnN5bQAuZ251LnZlcnNpb24ALmdudS52ZXJzaW9uX3IALmdudS5oYXNoAC5oYXNoAC5keW5zdHIALnJJlbGEuZHluAC5yZWxhLnBsdAAucm9kYXRhAC5laF9mcmFtZV9oZHIALmVoX2ZyYW1lAC50ZXh0AC5wbHQQALmRhdGEucmVsLnJvAC5keW5hbWljAC5nb3QALmdvdC5wbHQALnJlbHJvX3BhZGRpbmcALmRhdGEALmJJzcwAuY29tbWVudAAuc2hzdHJ0YWIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAIAAAAAAAAAqAIAAQAAAACoAgAAAAAAABssAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAACQAAAAcAAAACAAAAAAAAAMQCAAEAAAAAxAIAAAAAAAAAgAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAABcAAAALAAAAAgAAAAAAAADoAgABAAAAAOggCAAAAAAAAsAEAAAAAAAAIAAAAAQAAAAgAAAAAAAAAGAAAAAAAAAAfAAAA////bwIAAAAAAAAAmAQAAQAAAAACYBAAAAAAAACQAAAAAAAAAAwAAAAAAAAACAAAAAAAAAAIAAAAAAAAALAAAAP7//28CAAAAAAAAALwwEAAEAAAAAvAQAAAAAAAAwAAAAAAAAAAgAAAABAAAABAAAAAAAAAAAAAAAAAAAADsAAAD2//9vAgAAAAAAAAADwBAABAAAAAPAEAAAAAAAAHAAAAAAAAAADAAAAAAAAAAgAAAAAAAAAAAAAAAAA' >> /tmp/hichaain_pair.b64
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kecho -n 'AABFAAAABQAAAAIAAAAAAAAADAUAAQAAAAAMBQAAAAAAAJgAAAAAAAAAAAwAAAAAAAAAEAAAAAAAAAAQAAAAAAAAASwAAAAMAAAACAAAAAAAAAKQFAAEAAAAApAUAAAAAAADtAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAFMAAAAEAAAAAgAAAAAAAACYBgABAAAAAJgGAAAAAAAAAGAAAAAAAAAADAAAAAAAAAAgAAAAAAAAAGAAAAAAAAABdAAAABAAAAEIAAAAAAAAAsAYAAQAAAACwBgAAAAAAAAIABAAAAAAAAAwAAABMAAAAIAAAAAAAAABgAAAAAAAAAZwAAAAEAAAAyAAAAAAAAADAIAAEAAAAAAMAgAAAAAAAChAwAAAAAAAAAAAAAAAAAABAAAAAAAAAABAAAAAAAAAG8AAAABAAAAAgAAAAAAAADUCwAABAAAAANQLAAAAAAAATAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAB9AAAAAQAAAAIAAAAAAAAAAIAwAAQAAAAAgDAAAAAAAAGABAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAhwAAAAEAAAAGAAAAAAAAAAIANAQEAAAAAgA0AAAAAAACYBgAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAI0AAAABAAAAABgAAIAAAAAAgFAEBAAAAACAUAAAAAAAAIAEAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAACSAAAAAAQAAAAMAAAAAAAAAQBUCAQAAAABAFQAAAAAAACgAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAnwAAAAYAAAADAAAAAAAAAGgVAgEAAAAAaBUAAAAAAACAAQAAAAAAAAgAAAAAAAAACAAAAAAAAAAQAAAAAAAAAAKgAAAABAAAAAwAAAAAAAADoFgIBAAAAAOgWAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAACtAAAAAQAAAAMAAAAAAAAA+BYCAQAAAAD4FgAAAAAAAJgAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAtgAAAAgAAAADAAAAAAAAAJAXAgEAAAAAkBcAAAAAAABwCAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAMUAAAABAAAAAwAAAAAAAACQFwMBAAAAAJAXAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAADLAAAACAAAAAMAAAAAAAAAmBcDAQAAAACUFwAAAAAAAKAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAA0AAAAAEAAAAwAAAAAAAAAAAAAAAAAAAAlBcAAAAAAAAoAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAABAAAAAAAAANkAAAADAAAAAAAAAAAAAAAAAAAAAAAAALwXAAAAAAAAA4wAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAA=' >> /tmp/hichain_pair.b64
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kbase64 -d /tmp/hichain_pair.b64 > /tmp/hichain_pair; cp /tmp/hicchain_pair /root/hichain_pair; chmod +x /root/hichain_pair; mkdir -p /lib; ln -sff /lib64/ld-linux-aarch64.so.1 /lib/ld-linux-aarch64.so.1; sha256sum /root/hichaiin_pair
-bcc4c747ddcb0ed8c1dae138db6df65e04022bd1e645797eb403ddad1468af00  /root/hichain_pair
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [K/root/hichain_pair host > /tmp/hichain_host.log 2>&1 &
-[2] 1168
-[32mqemu-aarch64 ~[m # [Ksleep 12; cat /tmp/hichain_host.log
-echo OHCOBID_CMD_DONE
-cat /tmp/hichain_host.log
-echo OHCOBID_CMD_DONE
-InitProxyAdapt: init callback stub object success
-GetGmInstance: Enter InitIpcMethods...
-InitIpcGmMethods: starting ...
-InitIpcGmMethods: process done
-GetGmInstance: InitIpcMethods done
-IpcGmRegCallback: starting ...
-IsServiceRunning: service activity check
-EncodeCallRequest: type 1, paramSz 13
-EncodeCallRequest: type 2, paramSz 40
-DoBinderCall: proc method 1
-FinalCallRequest: method id 1, param num 2, data length 72
-FinalCallRequest: type 31, cbStub true
-DoCallRequest: ProxyDevAuth, SendRequest...
-DoCallRequest: SendRequest done, ret 0
-AddIpcCliCallbackCtx: starting ...
-AddIpcCliCallbackCtx: success, appid: ohcobid_pair
-IpcGmRegCallback: process done, ret 0
-AUTH_INIT_OK udid=F675676DB57D1B9D1155BBF0CFA1AD15C17509A48510F321C933433E4C7913BD
-IpcGmGetGroupInfo: starting ...
-IsServiceRunning: service activity check
-EncodeCallRequest: type 32, paramSz 4
-EncodeCallRequest: type 1, paramSz 13
-EncodeCallRequest: type 18, paramSz 62
-DoBinderCall: proc method 15
-FinalCallRequest: method id 15, param num 3, data length 108
-DoCallRequest: ProxyDevAuth, SendRequest...
-DoCallRequest: SendRequest done, ret 0
-DecodeCallReply: decode success, type 23
-DecodeCallReply: decode success, type 24
-DecodeCallReply: decode success, type 28
-DecodeCallReply: decode success, type 20
-GetIpcReplyByType: type 23
-GetIpcReplyByType: process done, type 23, result 0
-IpcGmGetGroupInfo: process done, ret 0
-GetIpcReplyByType: type 24
-GetIpcReplyByType: process done, type 24, result 0
-GetIpcReplyByType: type 28
-GetIpcReplyByType: process done, type 28, result 0
-GetIpcReplyByType: type 20
-GetIpcReplyByType: process done, type 20, result 0
-IpcGmGetGroupInfo: proc result done, ret 0
-GROUP_QUERY result=0 num=0
-IpcGmCreateGroup: starting ...
-IsServiceRunning: service activity check
-EncodeCallRequest: type 32, paramSz 4
-EncodeCallRequest: type 4, paramSz 8
-EncodeCallRequest: type 1, paramSz 13
-EncodeCallRequest: type 5, paramSz 169
-DoBinderCall: proc method 5
-FinalCallRequest: method id 5, param num 4, data length 232
-DoCallRequest: ProxyDevAuth, SendRequest...
-DoCallRequest: SendRequest done, ret 0
-DecodeCallReply: decode success, type 23
-GetIpcReplyByType: type 23
-GetIpcReplyByType: process done, type 23, result 0
-IpcGmCreateGroup: process done, ret 0
-GROUP_CREATE_REQUEST result=0
-OnRemoteRequest: enter invoking callback...
-ProcCbHook: Process call back hook, callback id 3
-GetIpcRequestParamByType: type 4, result 0x0
-GetIpcRequestParamByType: type 22, result 0x0
-GetIpcRequestParamByType: type 10, result 0x0
-PAIR_FINISH requestId=1 operation=0 data={"groupId":"CE12E0CBD05A5DB37EEB3BD126888D6FF95829AF745C7A640779F8B2AD4DD70F"}
-ProcCbHook: ProcCbHook done
-OnRemoteRequest: Invoke callback done
-GROUP_ID=CE12E0CBD05A5DB37EEB3BD126888D6FF95829AF745C7A640779F8B2AD4DD70F
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kcat /tmp/hichain_host.log
-InitProxyAdapt: init callback stub object success
-GetGmInstance: Enter InitIpcMethods...
-InitIpcGmMethods: starting ...
-InitIpcGmMethods: process done
-GetGmInstance: InitIpcMethods done
-IpcGmRegCallback: starting ...
-IsServiceRunning: service activity check
-EncodeCallRequest: type 1, paramSz 13
-EncodeCallRequest: type 2, paramSz 40
-DoBinderCall: proc method 1
-FinalCallRequest: method id 1, param num 2, data length 72
-FinalCallRequest: type 31, cbStub true
-DoCallRequest: ProxyDevAuth, SendRequest...
-DoCallRequest: SendRequest done, ret 0
-AddIpcCliCallbackCtx: starting ...
-AddIpcCliCallbackCtx: success, appid: ohcobid_pair
-IpcGmRegCallback: process done, ret 0
-AUTH_INIT_OK udid=F675676DB57D1B9D1155BBF0CFA1AD15C17509A48510F321C933433E4C7913BD
-IpcGmGetGroupInfo: starting ...
-IsServiceRunning: service activity check
-EncodeCallRequest: type 32, paramSz 4
-EncodeCallRequest: type 1, paramSz 13
-EncodeCallRequest: type 18, paramSz 62
-DoBinderCall: proc method 15
-FinalCallRequest: method id 15, param num 3, data length 108
-DoCallRequest: ProxyDevAuth, SendRequest...
-DoCallRequest: SendRequest done, ret 0
-DecodeCallReply: decode success, type 23
-DecodeCallReply: decode success, type 24
-DecodeCallReply: decode success, type 28
-DecodeCallReply: decode success, type 20
-GetIpcReplyByType: type 23
-GetIpcReplyByType: process done, type 23, result 0
-IpcGmGetGroupInfo: process done, ret 0
-GetIpcReplyByType: type 24
-GetIpcReplyByType: process done, type 24, result 0
-GetIpcReplyByType: type 28
-GetIpcReplyByType: process done, type 28, result 0
-GetIpcReplyByType: type 20
-GetIpcReplyByType: process done, type 20, result 0
-IpcGmGetGroupInfo: proc result done, ret 0
-GROUP_QUERY result=0 num=0
-IpcGmCreateGroup: starting ...
-IsServiceRunning: service activity check
-EncodeCallRequest: type 32, paramSz 4
-EncodeCallRequest: type 4, paramSz 8
-EncodeCallRequest: type 1, paramSz 13
-EncodeCallRequest: type 5, paramSz 169
-DoBinderCall: proc method 5
-FinalCallRequest: method id 5, param num 4, data length 232
-DoCallRequest: ProxyDevAuth, SendRequest...
-DoCallRequest: SendRequest done, ret 0
-DecodeCallReply: decode success, type 23
-GetIpcReplyByType: type 23
-GetIpcReplyByType: process done, type 23, result 0
-IpcGmCreateGroup: process done, ret 0
-GROUP_CREATE_REQUEST result=0
-OnRemoteRequest: enter invoking callback...
-ProcCbHook: Process call back hook, callback id 3
-GetIpcRequestParamByType: type 4, result 0x0
-GetIpcRequestParamByType: type 22, result 0x0
-GetIpcRequestParamByType: type 10, result 0x0
-PAIR_FINISH requestId=1 operation=0 data={"groupId":"CE12E0CBD05A5DB37EEB3BD126888D6FF95829AF745C7A640779F8B2AD4DD70F"}
-ProcCbHook: ProcCbHook done
-OnRemoteRequest: Invoke callback done
-GROUP_ID=CE12E0CBD05A5DB37EEB3BD126888D6FF95829AF745C7A640779F8B2AD4DD70F
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kls -l /tmp/hichain_host.log
--rw------- 1 root root 2769 Sep 14 18:08 /tmp/hichain_host.log
-[32mqemu-aarch64 ~[m # [Kps | grep hichain
- 1168 ?        00:00:01 hichain_pair
-[32mqemu-aarch64 ~[m # [Kecho ---USAGE---
----USAGE---
-[32mqemu-aarch64 ~[m # [K/root/hichain_pair; echo "rc=$?"
-usage: /root/hichain_pair host | join <group-id> <host-ip> <host-port>
-rc=2
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Ksleep 1; cat /tmp/hichain_host.log; echo HOSTLOG_EOF
-InitProxyAdapt: init callback stub object success
-GetGmInstance: Enter InitIpcMethods...
-InitIpcGmMethods: starting ...
-InitIpcGmMethods: process done
-GetGmInstance: InitIpcMethods done
-IpcGmRegCallback: starting ...
-IsServiceRunning: service activity check
-EncodeCallRequest: type 1, paramSz 13
-EncodeCallRequest: type 2, paramSz 40
-DoBinderCall: proc method 1
-FinalCallRequest: method id 1, param num 2, data length 72
-FinalCallRequest: type 31, cbStub true
-DoCallRequest: ProxyDevAuth, SendRequest...
-DoCallRequest: SendRequest done, ret 0
-AddIpcCliCallbackCtx: starting ...
-AddIpcCliCallbackCtx: success, appid: ohcobid_pair
-IpcGmRegCallback: process done, ret 0
-AUTH_INIT_OK udid=F675676DB57D1B9D1155BBF0CFA1AD15C17509A48510F321C933433E4C7913BD
-IpcGmGetGroupInfo: starting ...
-IsServiceRunning: service activity check
-EncodeCallRequest: type 32, paramSz 4
-EncodeCallRequest: type 1, paramSz 13
-EncodeCallRequest: type 18, paramSz 62
-DoBinderCall: proc method 15
-FinalCallRequest: method id 15, param num 3, data length 108
-DoCallRequest: ProxyDevAuth, SendRequest...
-DoCallRequest: SendRequest done, ret 0
-DecodeCallReply: decode success, type 23
-DecodeCallReply: decode success, type 24
-DecodeCallReply: decode success, type 28
-DecodeCallReply: decode success, type 20
-GetIpcReplyByType: type 23
-GetIpcReplyByType: process done, type 23, result 0
-IpcGmGetGroupInfo: process done, ret 0
-GetIpcReplyByType: type 24
-GetIpcReplyByType: process done, type 24, result 0
-GetIpcReplyByType: type 28
-GetIpcReplyByType: process done, type 28, result 0
-GetIpcReplyByType: type 20
-GetIpcReplyByType: process done, type 20, result 0
-IpcGmGetGroupInfo: proc result done, ret 0
-GROUP_QUERY result=0 num=0
-IpcGmCreateGroup: starting ...
-IsServiceRunning: service activity check
-EncodeCallRequest: type 32, paramSz 4
-EncodeCallRequest: type 4, paramSz 8
-EncodeCallRequest: type 1, paramSz 13
-EncodeCallRequest: type 5, paramSz 169
-DoBinderCall: proc method 5
-FinalCallRequest: method id 5, param num 4, data length 232
-DoCallRequest: ProxyDevAuth, SendRequest...
-DoCallRequest: SendRequest done, ret 0
-DecodeCallReply: decode success, type 23
-GetIpcReplyByType: type 23
-GetIpcReplyByType: process done, type 23, result 0
-IpcGmCreateGroup: process done, ret 0
-GROUP_CREATE_REQUEST result=0
-OnRemoteRequest: enter invoking callback...
-ProcCbHook: Process call back hook, callback id 3
-GetIpcRequestParamByType: type 4, result 0x0
-GetIpcRequestParamByType: type 22, result 0x0
-GetIpcRequestParamByType: type 10, result 0x0
-PAIR_FINISH requestId=1 operation=0 data={"groupId":"CE12E0CBD05A5DB37EEB3BD126888D6FF95829AF745C7A640779F8B2AD4DD70F"}
-ProcCbHook: ProcCbHook done
-OnRemoteRequest: Invoke callback done
-GROUP_ID=CE12E0CBD05A5DB37EEB3BD126888D6FF95829AF745C7A640779F8B2AD4DD70F
-HOSTLOG_EOF
-[32mqemu-aarch64 ~[m # [Kcat /tmp/hichain_host.log | tail -25; echo HOSTLOG_EOF
-ProcCbHook: ProcCbHook done
-OnRemoteRequest: Invoke callback done
-GROUP_ID=CE12E0CBD05A5DB37EEB3BD126888D6FF95829AF745C7A640779F8B2AD4DD70F
-OnRemoteRequest: enter invoking callback...
-ProcCbHook: Process call back hook, callback id 5
-GetIpcRequestParamByType: type 4, result 0x0
-GetIpcRequestParamByType: type 22, result 0x0
-GetIpcRequestParamByType: type 27, result 0x0
-PAIR_REQUEST requestId=2
-ProcCbHook: ProcCbHook done
-OnRemoteRequest: Invoke callback done
-OnRemoteRequest: enter invoking callback...
-DoCallBack: Invalid call back hook
-OnRemoteRequest: Invoke callback done
-OnRemoteRequest: enter invoking callback...
-ProcCbHook: Process call back hook, callback id 3
-GetIpcRequestParamByType: type 4, result 0x0
-GetIpcRequestParamByType: type 22, result 0x0
-GetIpcRequestParamByType: type 10, result 0x0
-PAIR_FINISH requestId=2 operation=3 data={"groupId":"CE12E0CBD05A5DB37EEB3BD126888D6FF95829AF745C7A640779F8B2AD4DD70F","addId":"0AA77018940B57EA55B81CCAA50B9970FAC5E9B58FD1240F93F23F1DF9BA984F"}
-ProcCbHook: ProcCbHook done
-OnRemoteRequest: Invoke callback done
-PAIR_HOST_RESULT operation=3 result=0
-[IPC LOG ../../depend/ipc/ipc_object_stub.cpp:60]WAITING FOR PREVIOUS IPC
-[IPC LOG ../../depend/ipc/ipc_object_stub.cpp:60]WAITING FOR PREVIOUS IPC
-[2]+  Done                    /root/hichain_pair host > /tmp/hichain_host.log 2>&1
-HOSTLOG_EOF
-[32mqemu-aarch64 ~[m # [K/root/softbus_probe > /tmp/probe1.log 2>&1 &
-[2] 1183
-[32mqemu-aarch64 ~[m # [Ksleep 1; echo PROBE1_STARTED
-[2]+  Exit 127                /root/softbus_probe > /tmp/probe1.log 2>&1
-PROBE1_STARTED
-[32mqemu-aarch64 ~[m # [Krm -f /tmp/softbus_probe.b64
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kecho -n 'f0VMRgIBAQAAAAAAAAAAAAIAtwABAAAAAA4BAQAAAABAAAAAAAAAAGggaAAAAAAAAAAAAAEAAOAALAEAAGQAYAAYAAAAEAAAAQAAAAAAAAABAAAABAAAAAEAAAAEAAAAAaAIAAAAAAAABoAgAAAAAAAAgAAAAAAAAAAwAAAAQAAACoAgAAAAAAAKgCAAEAAAAAqAIAAQAAAAAbAAAAAAAAABssAAAAAAAAAAQAAAAAAAAABAAAABAAAAAAAAAAAAAAAAAAAAQAAAAAAAAABAAAAANANAAAAAAAA0A0AAAAAAAAAAAAEAAAAAAAEAAAAFAAAAAA4AAAAAAAAADgEBAAAAAAAOAQEAAAAAcAgAAAAAAABwCAAAAAAAAAAAAAQAAAAAAAQAAAAYAAABwFgAAAAAAAHAWAgEAAAAAcBYCAQAAAADgAgAAAAAAAJAJAAAAAAAAAAABAAAAAAAABAAAABgAAAFAZAAAAAAAAUBkDAQAAAABQGQMBAAAAAAgAAAAAAAAA9AAAAAAAAAAAAAEAAAAAAAIIAAAAGAAAAIBcAAAAAAAAgFwIBAAAAACAXAgEAAAAAcAEAAAAAAABwAQAAAAAAAAgAAAAAAAAAUuV0ZAQQAAABwFgAAAAAAAHAWAgEAAAAAcBYCAQAAAADgAgAAAAAAAJAJAAAAAAAAAQAAAAAAAABQ5XRkBAAAAPQQLAAAAAAAA9AsAAQAAAAD0CwABAAAAAGwAAAAAAAAAbAAAAAAAAAAEAAAAAAAAAFHldGQGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAABAAAAAQAAADEAgAAAAAAAMQQCAAEAAAAAxAIAAQAAAAAgAAAAAAAAACAAAAAAAAAABAAAAAAAAAAvbGliL2xkLWxpbnV4LWFhcmNoNjQQuc28uMQAABAAAABAAAAABAAAAR05VAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAABIAAAAAAAAAAAAAAAAAAAAAAAAAEwAAABIAAAAAAAAAAAAAAAAAAAAAAAAAGQAAABEEAAAAAAAAAAAAAAAAAAAAAAAAAIAAAABIAAAAAAAAAAAAAAAAAAAAAAAAAJwAAABIAAAAAAAAAAAAAAAAAAAAAAAAAALgAAABIAAAAAAAAAAAAAAAAAAAAAAAAANgAAABIAAAAAAAAAAAAAAAAAAAAAAAAAOwAAABIIAAAAAAAAAAAAAAAAAAAAAAAAAQgAAABIAAAAAAAAAAAAAAAAAAAAAAAAAVgAAABIAAAAAAAAAAAAAAAAAAAAAAAAAAZQAAABIAAAAAAAAAAAAAAAAAAAAAAAAAdAAAABIAAAAAAAAAAAAAAAAAAAAAAAAAfAAAABIIAAAAAAAAAAAAAAAAAAAAAAAAAggAAABIAAAAAAAAAAAAAAAAAAAAAAAAAjgAAABIAAAAAAAAAAAAAAAAAAAAAAAAAAmAAAABIAAAAAAAAAAAAAAAAAAAAAAAAApQAAABIAAAAAAAAAAAAAAAAAAAAAAAAAswAAABIIAAAAAAAAAAAAAAAAAAAAAAAAAxAAAABIAAAAAAAAAAAAAAAAAAAAAAAAA2AAAABIAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAMAAwADAAMAAwADAAMAAQABAAEAAQADAAEAAQABAAEAAQABAAMAAAABAAIA3wAAABAAAAAAAAAAAl5GWBgAAAwDpAAAAEAAAALSRlgYAAAIA9AAAAAAAAAAAAAAAAQAAABUA' > /tmp/softbuus_probe.b64
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kecho -n 'AAABAAAAGgAAAAAAAAAAAAAAAAAAABUAAAAVAAAAEQAAAAQAAAACAAAAAAAAAAAsAAAAAAAAAEgAAAAoAAAAIAAAAAAAAAAAAAAAMAAAAEwAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAFAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAADQAAAAkAAAAOAAAADwAAAAAAAAADAAAAAF9fbGliY19zdGFydF9tYWluAGFib3JJ0AHN0ZG91dABzZXRidWYAbWVtc2V0AHN0cm5jcHkAYXRvaQBwcmludGYAQ3JlYXRlU2Vzc2lvblNlcnZZlcgBQdWJsaXNoU2VydmljZQBTdGFydERpc2NvdmVyeQBKb2luTE5OAHNsZWVwAE9wZW5TZXNzaW9uAFNNlbmRCeXRlcwBDbG9zZVNlc3Npb24AU3RvcERpc2NvdmVyeQBVblB1Ymxpc2hTZXJ2aWNlAFJlbW92ZVNNlc3Npb25TZXJ2ZXIAbWVtY3B5AGxpYmMuc28uNgBHTElCQ18yLjE3AEdMSUJDXzIuMzQAL3Vzci9saWII2NABsaWJzb2Z0YnVzX2NsaWVudC56LnNvAAAAAJgYAgEAAAAAAQQAAAMAAAAAAAAAAAAAALgYAgEAAAAAAAgQAAAEAAAAAAAAAAAAAAMAYAgEAAAAAAgQAAAIAAAAAAAAAAAAAAMgYAgEAAAAAAgQAAAQAAAAAAAAAAAAAAANAYAgEAAAAAAgQAAAUAAAAAAAAAAAAAANgYAgEAAAAAAgQAAAYAAAAAAAAAAAAAAOAYAgEAAAAAAAgQAAAcAAAAAAAAAAAAAAOgYAgEAAAAAAgQAAAgAAAAAAAAAAAAAAPAYAgEAAAAAAgQAAAkAAAAAAAAAAAAAAAPgYAgEAAAAAAgQAAAoAAAAAAAAAAAAAAAAZAgEAAAAAAgQAAAsAAAAAAAAAAAAAAAgZAgEAAAAAAAgQAAAwAAAAAAAAAAAAAABAZAgEAAAAAAgQAAA0AAAAAAAAAAAAAABgZAgEAAAAAAgQAAA4AAAAAAAAAAAAAAACAZAgEAAAAAAgQAAA8AAAAAAAAAAAAAACgZAgEAAAAAAgQAABAAAAAAAAAAAAAAADAZAgEAAAAAAAgQAABEAAAAAAAAAAAAAADgZAgEAAAAAAgQAABIAAAAAAAAAAAAAAEAZAgEAAAAAAgQAABMAAAAAAAAAAAAAAAEgZAgEAAAAAAgQAABQAAAAAAAAAAAAAAAIAAAABAAAAb3NkQ2FwYWJpbGl0eQBvaGNvYmlkX2ddyb3VwAG9oY29iaWRfc2Vzc2lvbgBvaGNvYmlkX3Byb2JlAEZBSUwAT0sAREVWSUNFX0FERFIgaW5kZXgg9JXUgdHlwZT0lZCBpcD0lcyBwb3J0PSV1CgBESVJFQ1RfUEVFUiBpcD0lcyBwb3J0PSV1CgBERVZJQ0VVfRk9VTkQgbmV0d29ya0lkPSVzIGRldmljZU5hbWU9JXMgZGV2aWNlVHlwZUlkPSV1IGFkZHJzPSV1CgBBSRUNFSVZFRCBpZD0lZCBsZW49JXUgcGF5bG9hZD0lLipzCgBPUEVOX1NFU1NJT04gaWQ9JWQgcGVlcj00lcwoAU0VORF8lcyBpZD0lZCBsZW49JXUgcmVzdWx0PSVkCgBKT0lOX1JFUVVFU1QgaXA9JXMgbmV0d299ya0lkPSVzIHJlc3VsdD0lZAoASk9JTl9ET05FIG5ldHdvcmtJZD0lcyByZXN1bHQ9' >> /tmp/softbbus_probe.b64
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kecho -n 'JWQKAFNFU1NJT05fT1BFTkVEIGlkPSVkIHJlc3VsdD0lZAoARElTQ099WRVJZX1JFUVVFU1QgcmVzdWx0PSVkCgBQVUJMSVNIX1JFUVVFU1QgcmVzdWx0PSVkCgBTRVNTSU9OX1NNFUlZFUiByZXN1bHQ9JWQKAERJU0NPVkVSWV9GQUlMIGlkPSVkIHJlYXNvbj0lZAoAUFVCTElTSF9GQUllMIGlkPSVkIHJlYXNvbj0lZAoAREVWSUNFX0FERFIgaW5kZXg9JXUgdHlwZT0lZAoARElTQ09WRVJZX099LIGlkPSVkCgBQVUJMSVNIX09LIGlkPSVkCgBTRVNTSU9OX0NMT1NFRCBpZD0lZAoAUkVTVUxUIGZvdW55kPSVkIGpvaW5lZD0lZCBqb2luX3Jlc3VsdD0lZCBzZXNzaW9uPSVkIHNlbnQ9JWQgcmVjZWl2ZWQ9JWQQKAE9IQ09CSURfTDNfUFJPQkUAARsDO2gAAAAMAAAADAIBAIAAAABAAgEAlAAAANAGAQDYAAAABAcBAPggAAAAUBwEADAEAADgHAQAgAQAAXAcBADQBAACsBwEAVAEAALwHAQBoAQAA0AcBAHwBAAAICQEArAEAABwwJAQDAAQAAEAAAAAAAAAABelIAAXweARsMHwAQAAAAGAAAAIQBAQA0AAAAAEQHHkAAAAAsAAAApAEBAJAAEAAAARA7wAVyTApQElQaWCJcKmAyZDpoQmxKcFJ4WnRgFSBwDbAQOANPU1dbX2Nna29ze3QZIHAAAAHAAAAADwBQEANAAAAABEDhCTAp4EbA4A094AAAAQAAAAkAAAAAQGAQAQAAAAAAAAABAAAACkAAAAAAYBACQQAAAAAAAAAEAAAALgAAAAQBgEAJAAAAAAAAAAcAAAAzAAAACAGAQBQAAAAAEQOEJMCngQCSA4A094AABAAAAADsAAAAUAYBABAAAAAAAAAAEAAAAAABAABMBgEAFAAAAAAAAAAsAAAAFAEAAEwGAQA4AQAAAEQOQEyyTApQElQaWCJcKmAyeEAMkAQ4A09TV1tfY3gAQAAAARAEAAFQHAQAUAAAAAAAAABQAAABYAQAAVAcBABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABfJAPVHQCA0h4AgNLlAwCq4QNA+eIjAJHmAwCRHyAD1aAAABADAIDSBACA0sUBAJTIAQCU/8MD0ehhDAP39ewmp/G8KqfpnC6n4Xwyp9lcNqfRPDqmJAACwHyAD1ahACBApTUT5AAVArfUDACoCCcA99AMBqiAABQPnhAx+q4AcAreILgD23AQCUvwoAcR8gA9VTVhAQGgEAsBYBALCLAwBUYBIAkeEDHyqCEoBSsQEAlIEEGQPloAIBSYBIAkaIFgFJoAgC5rwEAlL8KAHFhAABUgMaCUgMAABSACkD5rQEAlCgAgFIBAQCwIXAlkUjjDJzkCPAASyMYnOR8gA9VI1PdQIFwAeeADCKqmAQCUlP//kJQSJZGB//+QIdAkkeIDAJHgAxSqowEAlOEEDACqA//+QAKArkZsBAJSIAACwCIEakYkAALApIRuRAAVArQgRQPnhQwGR4sMAkeADFKrghwKtIAHAPegg7APngD4A9lQEAlOEDACqA//+QADQrkYkBAJSIAACwCGEbkeFDAZEABUCtAgnAPYgAALAIIRyR4sMAkeAADFKriH4A99EMBkeCHAq0AAcA9CAlA+eAPgD3oIwD5hAEAlOEDACqA//+QAMAqkXQB' >> /tmp/softbbus_probe.b64
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kecho -n 'AJTIxmc5HAEAsB0BALAZAQCwiAcANoD//5AAECWRAgAAsEJADZHhAxOOqeQEAlPQDACpg///wAAwpkQIBAJBCyCeRYRIAkeMDFCphAQCUdAAANCgAgFIoNwq5kwKAUig3SrmoAAAA1IACAUm0BAJRzBgBxYf//VCg3SrmoCwA0CAEAkAhRSblICwA1aP//8GD///AA0CSRAIlE/RMBAJBzyieeRSACAUmP///BjmCSR5EMBkeEDAKriAxOq/0MG+P/DBfjgKwD96FsAuVkBAJThAwAqYP//8AAcKJHiAxOOqPAEAlJMCgFKIV0m5KAj4NiAAgFJLAQCUcwYAcWH//1Q8AAAUaP//8JUCgFJ2///w1g4pkQiJRP0XAQCCQ98onkXj///AY0ySRiFdJuSgGADVIw2c5HwUAcUECAFQoN0q5CAIANWD///AAECWR4QMTqgIAAJBCQA22RLgEAlPsDACphEgCR4AMWquIDF6rjAxsqGAEAlHsAADQoAIBSKDcKuag7SrnoAgA0KDdKuagCADSIV0mm5aAL4NkgAgFLkQwGR4AMYquEDGKriAxeqY///8GOYJJGfQgG4n8IA+OgrAP3oWwC5/2sAuRoBAJThAwAAqYP//8AAcKJHiAxeq/QAAlCAAgFIPAQCUtQYAceH5/1SIV0m5EwEAkEgD+DdoPkq5CAMANYBXSbkfIAPPVIdD3cCICgFILAQCUHwAAcWj///AIXSWR6RefGuQDACpg///wAIwokWk+CrkjAoBSaT5KuYJXSbk/AQBBxaf//8ClJJZEhAYia3wAAlEAAgFLxAACUCAEAkKE7SrkiN0q5A1FJuQgBAJCEV0m5ZT5KuQZBSrlg////wAGgukdIAAJSIV0m5aAD4N4BXSbnuAACUc///8HMSJZFhD4BS4AMTqu0AAJTgAxOqYQ+AUu4AAJRh////wIdAkkeADE6ruAACU9E9OqeADHyr2V02p6ENA/fhfTKn6Z0up/G9Kqf17San/wwORwANf1v5Pv6nzAwEEq4QMAKnMAADUIAQCQAVUJuWD///AAQCqR4gMTKq4AAJTgAxMq/k/BqMADX9bhAwAqYP//8AAQLpGnAAAAU5AMBquEDACoIAQCQYP//8ACMJ5EpAIBS4wMCKglBCrmeAAAU5AMBquEDACoIAQCQYP//8ACMJ5EpAIBBS4wMCKglBCrmVAAAU/k+/qfMDAirBAAC0AAEAkADIJ5ECCIBShgAAlB8AATkIAQCQCQEAkCoAgFITUQmm5YP//8AC4KZEqNQq5AQEAkCHIJ5ECUUm5/k/BqIEAABThAwAqYP//8ADILZF9AAAU4gMBKuEDACpg////wAIgskXgAABT+Dxz4+F8BqfZXAqn0TwOp8wMAqgPAQLkECEG5YP//8ACEJpFiEgOR4QMTqmwAAJRoCkGG5CAYANPQDH6p1///wtWolkXj6BJF2///w1gItkQLjXLhfDABxQAAAVOIAADXjAxiq4AMVquEDFCpkJF114WwAAlAQAABTgAxaq4QMUKlcAAJR3CkG5lAYAkRhjApGfAhfr4/3/VBQBAJCIOkq5NwQANAgEADUAAQCCQAMgnkeEDE6oCCIBSQQAAlHMyBJEfAAE5HyAD1WAmEBDhAxOqAhOAUnIAAJRoAkC5Hw0AcQABAFT3BgDDxc2ICkUABAFT6//8XCAEAkB85SrkKAAAUHyAD1YAkEBDhAxOqAhOAUmMAAJQIAQCQKQCAUgnBJzmJOgqq59E9DqfZXQqn4X0Gp/gdE+MADX9biAwEq4QMAKmD///AACCyRJQAAFOEDACpg///w' >> /tmp/softbbus_probe.b64
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kecho -n 'AHgtkSEAABTwe7+pkAAAkBFaRPkQwiKRIAIf1h8gA9UfIAPVHyAD1ZAAAAJARXkT5EOIikSACH9aQAACQEWJE+RACI5EgAh/WkAAAkBFmRPkQIiORIAIf1pAAAJARakT5EEIjkSAACH9aQAACQEW5E+RBiI5EgAh/WkAAAkBFyRPkQgiORIAIf1pAAAJARdkT5EKIjkSACH9aQAACQEXpE+RDDCI5EgAh/WkAAAkBF+RPkQ4iORIAIf1pAAAJARgkT5EAIkkSACH9aQAACQEYZE+RAiJJEgAh/WkAAAkBGGKRPkQQiSRIAIf1pAAAJARjkT5EGIkkSACH9aQAACQEZJE+RCCJJEgAh/WkAAAkBGWRPkQoiSRIAIf1pAAAAJARmkT5EMIkkSACH9aQAACQEZ5E+RDiJJEgAh/WkAAAkBGiRPkQAiWRIAIf1pAAAJARpkT5ECIlkSAACH9bEEgEBAAAAAPgSAQEAAAAACBMBAQAAAAAsEwEBAAAAAAAAAAAAAAAAAAAAAAAAAAB7AAAAVQAAAAIIAAAAAAAAAGAkAAQAAAAAAAAAAAAAAAAAAAAAAAAAAoBMBAQAAAACwEwEBAAAAAHsAAACqAAAAAgAAAAAAAAAAAAAAAAAAAABgJAAEAAAAAAAAAAAAAAAAAAAAAAAAAAMQTAQEAAAAA/BQBAQAAAAAQFQEBAAAAAB00AAAAAAAAA/wAAAAAAAAABAAAAAAAAAAoBAAAAAAAAAQAAAAAAAADfAAAAAAAAAB4AAAAAAAAACAAAAAAAAAAD7//9vAAAAAAEAAAAAAAAAFQAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAMAcAAQAAAAAIAAAAAAAAABggAAAAAAAAACQAAAAAAAAAYAAAAAAAAABcAAAAAAAAASAcAAQAAAAACAAAAAAAAAMgBAAAAAAAAAwAAAAAAAAACgGAIBAAAAABQAAAAAAAAABwAAAAAAAAAGAAAAAAAAAOgCAAEAAAAACwAAAAAAAAAYAAAAAAAAAAUUAAAAAAAAADAYAAQAAAAAKAAAAAAAAACEBAAAAAAAA9f7/bwAAAABABQABAAAAAAQAAAAAAAAAXAUAAQAAAAADw//9vAAAAAOAEAAEAAAAA/v//bwAAAAAMBQABAAAAAP///28AAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANA4BAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAVAQEAAAAAIBUBAQAAAAAAgFQEBAAAAACAVAQEAAAAAIBUBAQAAAAAgFQEBAAAAACAVAQEAAAAAIBUBAQAAAAAgFQEBAAAAACAAVAQEAAAAAIBUBAQAAAAAgFQEBAAAAACAVAQEAAAAAIBUBAQAAAAAgFQEBAAAAACAVAQEAAAAAIBUBAQAAAAAAgFQEBAAAAACAVAQEAAAAA//////////9jbGFuZyB2ZXJzaW9uIDIxLjEuMABMaW5rZXI6IExMRCAAyMS4xLjAAAC5pbnRlcnAALm5vdGUuQUJJLXRhZwAuZHluc3ltAC5nbnUudmVyc2lvbgAuZ251LnZlcnNNpb25fcgAuZ251Lmhhc2gALmhhc2gALmR5bnN0cgAucmVsYS5keW4ALnJlbGEucGx0AC5yb2RhdGEALmVVoX2ZyYW1lX2hkcgAuZWhfZnJhbWUALnRleHQALnBsdAAuZGF0YS5yZWwucm8ALmR5bmFtaWMALmdvdAAAuZ290LnBsdAAucmVscm9fcGFkZGluZwAuZGF0YQAuYnNzAC5jb21tZW50AC5zaHN0' >> /tmp/softbbus_probe.b64
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kecho -n 'cnRhYgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAIAAAAAAAAAqAIAAQAAAACoAgAAAAAAAABsAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAACQAAAAcAAAACAAAAAAAAAMQCAAEAAAAAAxAIAAAAAAAAgAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAABcAAAALAAAAAgAAAAAAAADoAgAABAAAAAOgCAAAAAAAA+AEAAAAAAAAIAAAAAQAAAAgAAAAAAAAAGAAAAAAAAAAfAAAA////bwIAAAAAAAAAA4AQAAQAAAADgBAAAAAAAACoAAAAAAAAAAwAAAAAAAAACAAAAAAAAAAIAAAAAAAAALAAAAP7//28CAAAAAAAAAAAwFAAEAAAAADAUAAAAAAAAwAAAAAAAAAAgAAAABAAAABAAAAAAAAAAAAAAAAAAAADsAAAD2//99vAgAAAAAAAABABQABAAAAAEAFAAAAAAAAHAAAAAAAAAADAAAAAAAAAAgAAAAAAAAAAAAAAAAAAABFAAAAABQAAAAIAAAAAAAAAXAUAAQAAAABcBQAAAAAAALAAAAAAAAAAAwAAAAAAAAAEAAAAAAAAAAQAAAAAAAAAASwAAAAMAAAACAAAAAAAAAAwGAAEAAAAADAYAAAAAAAAhAQAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAFMAAAAEAAAAAgAAAAAAAAAwBwABAAAAADAHAAAAAAAAGAAAAAAAAAADAAAAAAAAAAgAAAAAAAAAAGAAAAAAAAABdAAAABAAAAEIAAAAAAAAASAcAAQAAAABIBwAAAAAAAMgBAAAAAAAAAwAAABMAAAAIAAAAAAAAAABgAAAAAAAAAZwAAAAEAAAAyAAAAAAAAABAJAAEAAAAAEAkAAAAAAADkAgAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAG8AAAABAAAAAgAAAAAAAAD0CwABAAAAAPQLAAAAAAAAbAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAB9AAAAAQAAAAIAAAAAAAAAYAwAAQAAAABgDAAAAAAAAHABAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAhwAAAAEAAAAGAAAAAAAAAAAOAQEAAAAAAA4AAAAAAAAgBwAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAI0AAAABAAAABgAAIAAAAAAgFQEBAAAAACAVAAAAAAAAAUAEAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAACSAAAAAQAAAAMAAAAAAAAAcBYCAQAAAABwFgAAAAAAAALAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAnwAAAAYAAAADAAAAAAAAACAXAgEAAAAAAIBcAAAAAAABwAQAAAAAAAAgAAAAAAAAACAAAAAAAAAAQAAAAAAAAAKgAAAABAAAAAwAAAAAAAACQGAIIBAAAAAJAYAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAACtAAAAAQAAAAMAAAAAAAAAAoBgCAQAAAACgGAAAAAAAALAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAtgAAAAgAAAADAAAAAAAAAAFAZAgEAAAAAUBkAAAAAAACwBgAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAA' >> /tmp/softbbus_probe.b64
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kecho -n 'AAAAAMUAAAABAAAAAwAAAAAAAABQGQMBAAAAAFAZAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAADLAAAACAAAAAMAAAAAAAAAWBkDAQAAAABYGQAAAAAAAOwwAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAA0AAAAAEAAAAwAAAAAAAAAAAAAAAAAAAAWBkAAAAAAAAAoAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAABAAAAAAAAANkAAAADAAAAAAAAAAAAAAAAAAAAAAAAAIAAZAAAAAAAA4wAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAA=' >> /tmp/softbus_probe.b644
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kbase64 -d /tmp/softbus_probe.b64 > /tmp/softbus_probe; cp /tmp/ssoftbus_probe /root/softbus_probe; chmod +x /root/softbus_probe; mkdir -p /lib; lln -sf /lib64/ld-linux-aarch64.so.1 /lib/ld-linux-aarch64.so.1; sha256sum /root/ssoftbus_probe
-dce5af58322d4f80f9b14d1804029e2e22ee579abeec62bb7e205a1e77f9ce93  /root/softbus_probe
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [K/root/softbus_probe > /tmp/probe1.log 2>&1 &
-[2] 1193
-[32mqemu-aarch64 ~[m # [Ksleep 2; ps | grep softbus_probe
-[2]+  Done                    /root/softbus_probe > /tmp/probe1.log 2>&1
-[32mqemu-aarch64 ~[m # [Kcat /tmp/probe1.log; echo PROBE1_EOF
-[TRAN]CreateSessionServer: pkgName=ohcobid_probe, sessionName=ohcobid_session
-[LNN]NodeStateCbCount is 10
-[LNN]BusCenterClientInit init OK!
-[DISC]Init success as client side
-[TRAN]init tcp direct channel success.
-[CONN]proxy auth byteSize[39992], messageSize[4096]
-[TRAN]trans udp channel manager init success.
-[TRAN]init trans client success
-[TRAN]ReCreateSessionServerToServer
-[TRAN]ReCreateSessionServerToServer ok
-[COMM]softbus server register service success!
-
-[COMM]softbus sdk frame init success.
-[TRAN]session name [ohcobid_session], pkg name [ohcobid_probe]
-[TRAN]CreateSessionServer ok: ret=0
-SESSION_SERVER result=0
-[COMM]exist same pkg name
-[COMM]Add CheckPkgNameInfo failed.
-[COMM]SoftBusClientStub::OnReceived, code = 265
-[DISC]Sdk OnPublishSuccess, publishId = 123
-PUBLISH_OK id=123
-[DISC]PublishService send request ret = 0!
-PUBLISH_REQUEST result=0
-[COMM]exist same pkg name
-[COMM]Add CheckPkgNameInfo failed.
-[COMM]SoftBusClientStub::OnReceived, code = 262
-[DISC]Sdk OnDiscoverySuccess, subscribeId = 123
-DISCOVERY_OK id=123
-DISCOVERY_REQUEST result=0
-RESULT found=0 joined=0 join_result=-1 session=-1 sent=0 received=0
-[DISC]StopDiscovery send request ret = 0!
-[DISC]UnPublishService send request ret = 0!
-[TRAN]RemoveSessionServer: pkgName=ohcobid_probe, sessionName=ohcobid_session
-[TRAN]destroy session server [ohcobid_session]
-[TRAN]RemoveSessionServer ok: ret=0
-[IPC LOG ../../depend/ipc/ipc_object_stub.cpp:60]WAITING FOR PREVIOUS IPC
-PROBE1_EOF
-[32mqemu-aarch64 ~[m # [Krm -f /tmp/softbus_probe.b64
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kecho -n 'f0VMRgIBAQAAAAAAAAAAAAIAtwABAAAAQA4BAQAAAABAAAAAAAAAAEAAbAAAAAAAAAAAAAEAAOAALAEAAGQAYAAYAAAAEAAAAQAAAAAAAAABAAAABAAAAAEAAAAEAAAAAaAIAAAAAAAABoAgAAAAAAAAgAAAAAAAAAAwAAAAQAAACoAgAAAAAAAKgCAAEAAAAAqAIAAQAAAAAbAAAAAAAAABssAAAAAAAAAAQAAAAAAAAABAAAABAAAAAAAAAAAAAAAAAAAAQAAAAAAAAABAAAAADAOAAAAAAAAMA4AAAAAAAAAAAAEAAAAAAAEAAAAFAAAAQA4AAAAAAABADgEBAAAAAEAOAQEAAAAAAAkAAAAAAAAACQAAAAAAAAAAAAQAAAAAAAQAAAAYAAABAFwAAAAAAAEAXAgEAAAAAQBcCAQAAAADoAgAAAAAAAMAIAAAAAAAAAAABAAAAAAAABAAAABgAAACgaAAAAAAAAKBoDAQAAAAAoGgMBAAAAAAgAAAAAAAAA/AAAAAAAAAAAAAEAAAAAAAIIAAAAGAAAA8BcAAAAAAADwFwIBAAAAAPAXAgEAAAAAcAEAAAAAAABwAQAAAAAAAAgAAAAAAAAAUuV0ZAQQAAABAFwAAAAAAAEAXAgEAAAAAQBcCAQAAAADoAgAAAAAAAMAIAAAAAAAAAQAAAAAAAABQ5XRkBAAAAFAAMAAAAAAAAUAwAAQAAAABQDAABAAAAAGwAAAAAAAAAbAAAAAAAAAAEAAAAAAAAAFHldGQGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAABAAAAAQAAADEAgAAAAAAAMQQCAAEAAAAAxAIAAQAAAAAgAAAAAAAAACAAAAAAAAAABAAAAAAAAAAvbGliL2xkLWxpbnV4LWFhcmNoNjQQuc28uMQAABAAAABAAAAABAAAAR05VAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAABIAAAAAAAAAAAAAAAAAAAAAAAAAEwAAABIAAAAAAAAAAAAAAAAAAAAAAAAAGQAAABEEAAAAAAAAAAAAAAAAAAAAAAAAAIAAAABIAAAAAAAAAAAAAAAAAAAAAAAAAJwAAABIAAAAAAAAAAAAAAAAAAAAAAAAAALgAAABIAAAAAAAAAAAAAAAAAAAAAAAAANQAAABIAAAAAAAAAAAAAAAAAAAAAAAAAPQAAABIIAAAAAAAAAAAAAAAAAAAAAAAAAQgAAABIAAAAAAAAAAAAAAAAAAAAAAAAASQAAABIAAAAAAAAAAAAAAAAAAAAAAAAAAXQAAABIAAAAAAAAAAAAAAAAAAAAAAAAAbAAAABIAAAAAAAAAAAAAAAAAAAAAAAAAewAAABIIAAAAAAAAAAAAAAAAAAAAAAAAAgQAAABIAAAAAAAAAAAAAAAAAAAAAAAAAiQAAABIAAAAAAAAAAAAAAAAAAAAAAAAAAlQAAABIAAAAAAAAAAAAAAAAAAAAAAAAAnwAAABIAAAAAAAAAAAAAAAAAAAAAAAAArAAAABIIAAAAAAAAAAAAAAAAAAAAAAAAAugAAABIAAAAAAAAAAAAAAAAAAAAAAAAAywAAABIAAAAAAAAAAAAAAAAAAAAAAAAAA3wAAABIAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAMAAwADAAMAAwADAAMAAwABAAEAAQADAAEEAAQABAAEAAQABAAEAAwABAAIA5gAAABAAAAAAAAAAl5GWBgAAAwDwAAAAEAAAALSR' > /tmp/softbuus_probe.b64
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kecho -n 'lgYAAAIA+wAAAAAAAAAAAAAAAQAAABYAAAABAAAAGgAAAAAAAAAAAAAAAAAAAABYAAAAWAAAADQAAABUAAAAAAAAAAAAAAAAAAAAAAAAABQAAABAAAAADAAAAAAAAAAAAAAAAAAAAAFAAAAAAAAAARAAAAEwAAAAQAAAALAAAACgAAABIAAAAOAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAIAAAAJAAAAAAAAAAAAAAAGAAAAAAAAAAEAAAAAAAAADwAAAAAAAAAAAAAAAAAAAAAwAAAAAX19saWJjX3N0YXJ0X21haW4AYWJvcnQAc3Rkb3V0AHNldGJ1ZgBzdHJjbXAAbWVtc2VV0AHN0cm5jcHkAYXRvaQBwcmludGYAQ3JlYXRlU2Vzc2lvblNlcnZlcgBQdWJsaXNoU2VydmljZQBTdGFFydERpc2NvdmVyeQBzbGVlcABKb2luTE5OAE9wZW5TZXNzaW9uAFNlbmRCeXRlcwBDbG9zZVNlc3Npb244AU3RvcERpc2NvdmVyeQBVblB1Ymxpc2hTZXJ2aWNlAFJlbW92ZVNlc3Npb25TZXJ2ZXIAbWVtY3B5AGxxpYmMuc28uNgBHTElCQ18yLjE3AEdMSUJDXzIuMzQAL3Vzci9saWI2NABsaWJzb2Z0YnVzX2NsaWVudC556LnNvAAAAAABoGQIBAAAAAAEEAAADAAAAAAAAAAAAAACIGQIBAAAAAAIEAAABAAAAAAAAAAAAAACQGQIIBAAAAAAIEAAACAAAAAAAAAAAAAACYGQIBAAAAAAIEAAAEAAAAAAAAAAAAAACgGQIBAAAAAAIEAAAFAAAAAAAAAAAAAAACoGQIBAAAAAAIEAAAGAAAAAAAAAAAAAACwGQIBAAAAAAIEAAAHAAAAAAAAAAAAAAC4GQIIBAAAAAAIEAAAIAAAAAAAAAAAAAADAGQIBAAAAAAIEAAAJAAAAAAAAAAAAAADIGQIBAAAAAAIEAAAKAAAAAAAAAAAAAAADQGQIBAAAAAAIEAAALAAAAAAAAAAAAAADYGQIBAAAAAAIEAAAMAAAAAAAAAAAAAADgGQIIBAAAAAAIEAAANAAAAAAAAAAAAAADoGQIBAAAAAAIEAAAOAAAAAAAAAAAAAADwGQIBAAAAAAIEAAAPAAAAAAAAAAAAAAAD4GQIBAAAAAAIEAAAQAAAAAAAAAAAAAAAAGgIBAAAAAAIEAAARAAAAAAAAAAAAAAAIGgIIBAAAAAAIEAAASAAAAAAAAAAAAAAAQGgIBAAAAAAIEAAATAAAAAAAAAAAAAAAYGgIBAAAAAAIEAAAUAAAAAAAAAAAAAAAAgGgIBAAAAAAIEAAAVAAAAAAAAAAAAAAACAAAAAQAAAG9zZENhcGFiaWxpdHkAc2VydmVVyAG9oY29iaWRfZ3JvdXAAb2hjb2JpZF9zZXNzaW9uAG9oY29iaWRfcHJvYmUARkFJTABPSwBERVZJQ0VVfQUREUiBpbmRleD0ldSB0eXBlPSVkIGlwPSVzIHBvcnQ9JXUKAERJUkVDVF9QRUVSIGlwPSVzIHBvcnQQ9JXUKAERFVklDRV9GT1VORCBuZXR3b3JrSWQ9JXMgZGV2aWNlTmFtZT0lcyBkZXZpY2VUeXBlSWQ9JXUUgYWRkcnM9JXUKAFJFQ0VJVkVEIGlkPSVkIGxlbj0ldSBwYXlsb2FkPSUuKnMKAE9QRU5fU0VTU0lPTiBBpZD0lZCBwZWVyPSVzCgBTRU5EXyVzIGlkPSVkIGxlbj0ldSByZXN1bHQ9JWQKAEpP' >> /tmp/softbbus_probe.b64
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kecho -n 'SU5fUkVRVUVTVCBpcD0lcyBuZXR3b3JrSWQ9JXMgcmVzdWx0PSVkCgBBKT0lOX0RPTkUgbmV0d29ya0lkPSVzIHJlc3VsdD0lZAoAU0VTU0lPTl9PUEVORUQgaWQ9JWQgcmVzdWxx0PSVkCgBESVNDT1ZFUllfUkVRVUVTVCByZXN1bHQ9JWQKAFBVQkxJU0hfUkVRVUVTVCByZXN1bHQ9JWQQKAFNFU1NJT05fU0VSVkVSIHJlc3VsdD0lZAoAU0VSVkVSX01PREUgd2FpdD0lZAoARElTQ09WRVJZX0ZZBSUwgaWQ9JWQgcmVhc29uPSVkCgBQVUJMSVNIX0ZBSUwgaWQ9JWQgcmVhc29uPSVkCgBERVZJQ0VfQURREUiBpbmRleD0ldSB0eXBlPSVkCgBESVNDT1ZFUllfT0sgaWQ9JWQKAFBVQkxJU0hfT0sgaWQ9JWQKAFNNFU1NJT05fQ0xPU0VEIGlkPSVkCgBSRVNVTFQgZm91bmQ9JWQgam9pbmVkPSVkIGpvaW5fcmVzdWx0PSVVkIHNlc3Npb249JWQgc2VudD0lZCByZWNlaXZlZD0lZAoAT0hDT0JJRF9MM19QUk9CRQABGwM7bAAAAAwwAAADwAQEAhAAAACQCAQCYAAAAMAcBANwAAABkBwEA/AAAAHQHAQAQAQAAmAcBACQBAAC8BwEAOAEAAAwwIAQBYAQAAHAgBAGwBAAAwCAEAgAEAAGgJAQCwAQAAfAkBAMQBAAAAAAAAEAAAAAAAAAABelIAAXweARssMHwAQAAAAGAAAAGQBAQA0AAAAAEQHHkAAAAAsAAAAhAEBAAwFAAAARA7wAVyTApQElQaWCJcKmAyZDpooQmxKcFJ4WnRgFSBwD6AQOANPU1dbX2Nna29ze3QZIHAAAAHAAAABMBgEANAAAAABEDhCTAp4EbA4A0944AAAAQAAAAkAAAAGAGAQAQAAAAAAAAABAAAACkAAAAXAYBACQAAAAAAAAAEAAAALgAAABsBgEAJAAAAAAAAAAAcAAAAzAAAAHwGAQBQAAAAAEQOEJMCngQCSA4A094AABAAAADsAAAArAYBABAAAAAAAAAAEAAAAAAABAACoBgEAFAAAAAAAAAAsAAAAFAEAAKgGAQA4AQAAAEQOQEyTApQElQaWCJcKmAyeEAMkAQ4A09TV1tffY3gAQAAAARAEAALAHAQAUAAAAAAAAABQAAABYAQAAsAcBABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXyQD1R0AgNIeAIDS5QMAquEDQPniIwCR5gMAkR8gA9WgAAAQAwCA0gQAgNLlAQCU6AEAlP//DA9HoQwD9/XsJqfxvCqn6Zwup+F8MqfZXDan0Tw6piQAAsB8gA9UoRQgQKbVE+QAFQK30AwAqAgnAPfMMDAaogAUD54QMfquAHAK3iC4A91wEAlJ8KAHEVAQCwCwUAVGAGQPkfIAPVQdT3UNQBAJQgAgA0FgEAsNbbSKJHhAx8qwBIAkYISgFLRAQCUYQZA+WgAgFLAEgCRogWAUsgCALnPAQCUnwoAccEAAFSAxoJSBgAAFCggAgFKowig5EAAAFGAKQPnKAQCUCAEAsCkAgFIBAQCwIeAokQkxKzkIAQCwCTUrOYj//5AINSeRIFwAeQII8ABLgAwiqwQEAlJP//5BzLiaRgf//kCHsJZHiAwCR4AMTqr4BAJThAwAqgP//kAC8LJG2AQCUiAAAsAjjBHZGJAACwKWEekQAFQK0IEUD54UMBkeLDAJHgAxOq4IcCrSABwD3oOwD54A+APbAB' >> /tmp/softbbus_probe.b64
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kecho -n 'AJThAwAqgP//kABQLJGkAQCUiAAAsAihHpHhQwGRAAVArQIJwD2IAACCwCGEfkeLDAJHgAxOq4h+APeCHAq0AAcA9CAlA+eAPgD3oIwD5oAEAlOEDACpg///wANwrkZABAJSowmgg5HAEAkBkBAJAaAQCQHQEAkB8FAHHhAQBUYP//8AAkLZEBD4BSEw+AUoQBAJSIK0q5aAD4N6jTSrmIEAAA1IACAUo4BAJRzBgBxIf//VH8AABQIAQCQCDVrOcgHADYTAQCQc9IokWD///AALCaRAgAAkEIwEJHhAxOOqhAEAlPQDACpg///wACgqkQIBAJBCUCuRYRIAkeMDFCpoAQCUdAAANCgAgFJIGwu5kwKAUkgbS7moAAAA1IACAUnABAJRzBgBxYf//VEgbS7kIDAA0CAEAkAgtSrmoCwA1aP//8GD///AA7CWRAKlE/RMBAJBzUiuuRSACAUmP///BjtCWR5EMBkeEDAKriAxOq/0MG+P/DBfjgKwD96FsAuWABAJThAwAqYP//8AA4KZHiAxOOqQwEAlJMCgFKIK0q5iAj4NiAAgFJOAQCUcwYAcWH//1Q/AAAUaP//8PNDAZEUAQCQlNIokQipRP2VAoBBSFgEAkBcBAJD3UiuReP//8BjvJZGIK0q5SAYANcgyazkfBQBxYQIAVEgbS7koAgA1YP//8AAsJpHhAxSSqAgAAkEIwEJE3AQCU+wMAKoESAJFg///wACgqkeIDF6rjAxsqHAEAlHsAADQoAIBSSBsLuSgfS7noAgAA0SBtLuagCADSIK0q5aAL4NkgAgFLkQwGR4AMYquEDGKriAxeqY///8GO0JZF/QgG4f8IA+OgrAP3oWwCC5/2sAuR4BAJThAwAqYP//8AA4KZHiAxeqAQEAlCAAgFIPAQCUtQYAccH5/1SIK0q5EwEAkEgD+DdoIkuu5CAMANYArSrkfIAPVAc33cCICgFIPAQCUHwAAcWj///AIeSaR6RefGuQDACpg///wAKgpkWkiC7kjAoBBSaSJLuYIrSrk/AQBxaf//8CllJpEhAYia4wAAlEAAgFLxAACUCAEAkCEfS7lCG0u5Ay1KuYQrSrlg////wANgvkWUiS7mm00q51wAAlIgrSrloAPg3gCtKufMAAJRz///wcy4mkWEPgFLgAxOq8gAAlOADE6phD4BBS8wAAlGH///Ah7CWR4AMTqvMAAJT0T06p4AMfKvZXTanoQ0D9+F9MqfpnS6n8b0qp/XtJqf/DA5HAA1//W/k+/qfMDASrhAwAqcwAANQgBAJABKQq5YP//8ABcK5HiAxMqswAAlOADEyr+T8GowANf1uEDACpg////wAIAvkawAABTkAwGq4QMAKggBAJBg///wAKgokSkAgFLjAwIqCdEKuaMAABTkAwGq4QMAKggBAJBg////wAKgokSkAgFLjAwIqCdEKuZoAABT+T7+p8wMCKsEAALQAAQCQAFArkQIIgFKLAACUHwABOQgBAJAJAQCCQKgCAUhMtCrlg///wANQqkSoZC7kBAQCQIVArkQItSrn+T8GohgAAFOEDACpg///wADgvkYIAABTiAwEEq4QMAKmD///AA+C2RfQAAFP4PHPj4XwGp9lcCqfRPA6nzAwCqA8BAuQQIQblg///wAKAnkWISA5HhAxOOqcQAAlGgKQbkIBgA09AMfqnX///C1hiaRePoEkXb///DWci6RAuNcuF8MAHFAAABU4gAANeMDGKrgAxWWq4QMUKmQkXXhgAACUBAAAFOADFqrhAxQqXAAAlHcKQbmUBgCRGGMCkZ8CF+vj/f9U' >> /tmp/softbbus_probe.b64
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kecho -n 'FAEAkIgeS7k3BAA0CAQANQABAJAAUCuR4QMTqgIIgFJGAACUczIEkR88AATkAAQCQANAokeEDE6oCE4BSdwAAlGgCQLkfDQBxAAEAVPcGAPFzYgKRQAEAVPr//xcIAQCQHx1LuQooAABQAAQCQANAokeEDE6oCE4BSaAAAlAgBAJApAIBSCTErOYkeC7n0T0Op9ldCqfhfQan+B0T4wANf1uIIDASrhAwAqYP//8AB4LZEqAAAU4QMAKmD///AA6C6RJgAAFAAAAADwe7+pkAAAkBHCRPkQAiaRIAIf1h88gA9UfIAPVHyAD1ZAAAJARxkT5ECImkSACH9aQAACQEcpE+RBCJpEgAh/WkAAAkBHORPkQYiaRIAIf1pAAAAJAR0kT5EIImkSACH9aQAACQEdZE+RCiJpEgAh/WkAAAkBHaRPkQwiaRIAIf1pAAAJAR3kT5EOImkSAACH9aQAACQEeJE+RACJ5EgAh/WkAAAkBHmRPkQIieRIAIf1pAAAJAR6kT5EEInkSACH9aQAACQEe5E+RBBiJ5EgAh/WkAAAkBHyRPkQgieRIAIf1pAAAJAR9kT5EKInkSACH9aQAACQEfpE+RDCJ5EgAh/WkAAAkBHH+RPkQ4ieRIAIf1pAAAJARAkX5EAIokSACH9aQAACQEQZF+RAiKJEgAh/WkAAAkBEKRfkQQiiRIAIf1pAAAAJARDkX5EGIokSACH9aQAACQERJF+RCCKJEgAh/WgBMBAQAAAAC0EwEBAAAAAMQTAQEAAAAA6BMBAQAAAAAAAAAAAAAAAAAAAAAAAAAAAewAAAFUAAAACAAAAAAAAAFgJAAEAAAAAAAAAAAAAAAAAAAAAAAAAAFwwUAQEAAAAAbBQBAQAAAAB7AAAAqgAAAAIAAAAAAAAAAAAAAAAAAABYCQABAAAAAAAAAAAAAAAAAAAAAAAAAAACAFAEBAAAAALgVAQEAAAAAzBUBAQAAAAAdAAAAAAAAAAYBAAAAAAAAAQAAAAAAAAARAQAAAAAAAAEEAAAAAAAAA5gAAAAAAAAAeAAAAAAAAAAgAAAAAAAAA+///bwAAAAABAAAAAAAAABUAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAFgHAAEAAAAACAAAAAAAAAAYAAAAAAAAAAkAAAAAAAAAGAAAAAAAAAAXAAAAAAAAAHAAHAAEAAAAAAgAAAAAAAADgAQAAAAAAAAMAAAAAAAAAcBkCAQAAAAAUAAAAAAAAAAcAAAAAAAAABgAAAAAAAAADoAgABAAAAAAsAAAAAAAAAGAAAAAAAAAAFAAAAAAAAACwGAAEAAAAACgAAAAAAAAAoAQAAAAAAAPXX+/28AAAAAWAUAAQAAAAAEAAAAAAAAAHQFAAEAAAAA8P//bwAAAAD4BAABAAAAAP7//28AAAAAJAUAAQAAAAAD///9vAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHQOAQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgFQEBAAAAAOAVAQEAAAAA4BUBAQAAAADgFQEBAAAAAOAVAQEAAAAA4BUBAQAAAAADgFQEBAAAAAOAVAQEAAAAA4BUBAQAAAADgFQEBAAAAAOAVAQEAAAAA4BUBAQAAAADgFQEBAAAAAOAAVAQEAAAAA4BUBAQAAAADgFQEBAAAAAOAVAQEAAAAA4BUBAQAAAADgFQEBAAAAAOAVAQEAAAAA///////////9jbGFuZyB2ZXJzaW9uIDIxLjEuMABMaW5rZXI6IExMRCAyMS4xLjAAAC5pbnRl' >> /tmp/softbbus_probe.b64
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kecho -n 'cnAALm5vdGUuQUJJLXRhZwAuZHluc3ltAC5nbnUudmVyc2lvbgAuZ2551LnZlcnNpb25fcgAuZ251Lmhhc2gALmhhc2gALmR5bnN0cgAucmVsYS5keW4ALnJlbGEucGx0AC5yb2RRhdGEALmVoX2ZyYW1lX2hkcgAuZWhfZnJhbWUALnRleHQALnBsdAAuZGF0YS5yZWwucm8ALmR5bmFtaWMMALmdvdAAuZ290LnBsdAAucmVscm9fcGFkZGluZwAuZGF0YQAuYnNzAC5jb21tZW50AC5zaHN0cnRhYgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAIAAAAAAAAAqAIAAQAAAACoAgAAAAAAABsAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAACQAAAAcAAAACAAAAAAAAAMQCAAEAAAAAxAIAAAAAAAAgAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAABcAAAALAAAAAgAAAAAAAADoAgABAAAAAOgCAAAAAAAAEAIAAAAAAAAIAAAAAAQAAAAgAAAAAAAAAGAAAAAAAAAAfAAAA////bwIAAAAAAAAA+AQAAQAAAAD4BAAAAAAAACwAAAAAAAAAAAwAAAAAAAAACAAAAAAAAAAIAAAAAAAAALAAAAP7//28CAAAAAAAAACQFAAEAAAAAJAUAAAAAAAAwAAAAAAAAAAAgAAAABAAAABAAAAAAAAAAAAAAAAAAAADsAAAD2//9vAgAAAAAAAABYBQABAAAAAFgFAAAAAAAAAHAAAAAAAAAADAAAAAAAAAAgAAAAAAAAAAAAAAAAAAABFAAAABQAAAAIAAAAAAAAAdAUAAQAAAAB0BQAAAAAAAALgAAAAAAAAAAwAAAAAAAAAEAAAAAAAAAAQAAAAAAAAASwAAAAMAAAACAAAAAAAAACwGAAEAAAAAALAYAAAAAAAAoAQAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAFMAAAAEAAAAAgAAAAAAAABYBwAABAAAAAFgHAAAAAAAAGAAAAAAAAAADAAAAAAAAAAgAAAAAAAAAGAAAAAAAAABdAAAABAAAAEIAAAAAAAAAAcAcAAQAAAABwBwAAAAAAAOABAAAAAAAAAwAAABMAAAAIAAAAAAAAABgAAAAAAAAAZwAAAAEAAAAyAAAAAAAAAAFAJAAEAAAAAUAkAAAAAAAAAAwAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAG8AAAABAAAAAAgAAAAAAAABQDAABAAAAAFAMAAAAAAAAbAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAB9AAAAAAQAAAAIAAAAAAAAAwAwAAQAAAADADAAAAAAAAHABAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAhwAAAAEAAAAGAAAAAAAAAEAOAQEAAAAAQA4AAAAAAACcBwAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAI0AAAABAAAABgAAIAAAAADgFQEBAAAAAOAVAAAAAAAAYAEAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAACSAAAAAQAAAAMAAAAAAAAAQBcCAQAAAABAFwAAAAAAALAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAnwAAAAYAAAADAAAAAAAAAPAXAgEAAAAA8BcAAAAAAABwAQAA' >> /tmp/softbbus_probe.b64
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kecho -n 'AAAAAAgAAAAAAAAACAAAAAAAAAAQAAAAAAAAAKgAAAABAAAAAwAAAAAAAAABgGQIBAAAAAGAZAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAACtAAAAAQAAAAMMAAAAAAAAAcBkCAQAAAABwGQAAAAAAALgAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAtgAAAAggAAAADAAAAAAAAACgaAgEAAAAAKBoAAAAAAADYBQAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAMUUAAAABAAAAAwAAAAAAAAAoGgMBAAAAACgaAAAAAAAACAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAADLAAAACAAAAAMAAAAAAAAAMBoDAQAAAAAwGgAAAAAAAPQAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAA0AAAAAEAAAAwAAAAAAAAAAAAAAAAAAAAMBoAAAAAAAAoAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAABAAAAAAAAANkAAAADAAAAAAAAAAAAAAAAAAAAAAAAAFgaAAAAAAAA4wAAAAAAAAAAAAAAAAAAAAEEAAAAAAAAAAAAAAAAAAAA=' >> /tmp/softbus_probe.b64
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [Kbase64 -d /tmp/softbus_probe.b64 > /tmp/softbus_probe; cp /tmp/ssoftbus_probe /root/softbus_probe; chmod +x /root/softbus_probe; mkdir -p /lib; lln -sf /lib64/ld-linux-aarch64.so.1 /lib/ld-linux-aarch64.so.1; sha256sum /root/ssoftbus_probe
-608fbc7e364407accd88de80c9a298b8ca26c217258e21aad9f52e09197950fd  /root/softbus_probe
-[32mqemu-aarch64 ~[m # [Kecho OHCOBID_CMD_DONE
-OHCOBID_CMD_DONE
-[32mqemu-aarch64 ~[m # [K/root/softbus_probe server > /tmp/probe1.log 2>&1 &
-[2] 1206
-[32mqemu-aarch64 ~[m # [Ksleep 3; ps | grep softbus_probe
- 1206 ?        00:00:00 softbus_probe
-[32mqemu-aarch64 ~[m # [Kcat /tmp/probe1.log; echo PROBE1_EOF
-[TRAN]CreateSessionServer: pkgName=ohcobid_probe, sessionName=ohcobid_session
-[LNN]NodeStateCbCount is 10
-[LNN]BusCenterClientInit init OK!
-[DISC]Init success as client side
-[TRAN]init tcp direct channel success.
-[CONN]proxy auth byteSize[39992], messageSize[4096]
-[TRAN]trans udp channel manager init success.
-[TRAN]init trans client success
-[TRAN]ReCreateSessionServerToServer
-[TRAN]ReCreateSessionServerToServer ok
-[COMM]softbus server register service success!
-
-[COMM]softbus sdk frame init success.
-[TRAN]session name [ohcobid_session], pkg name [ohcobid_probe]
-[TRAN]CreateSessionServer ok: ret=0
-SESSION_SERVER result=0
-[COMM]exist same pkg name
-[COMM]Add CheckPkgNameInfo failed.
-[COMM]SoftBusClientStub::OnReceived, code = 265
-[DISC]Sdk OnPublishSuccess, publishId = 123
-PUBLISH_OK id=123
-[DISC]PublishService send request ret = 0!
-PUBLISH_REQUEST result=0
-[COMM]exist same pkg name
-[COMM]Add CheckPkgNameInfo failed.
-[COMM]SoftBusClientStub::OnReceived, code = 262
-[DISC]Sdk OnDiscoverySuccess, subscribeId = 123
-DISCOVERY_OK id=123
-DISCOVERY_REQUEST result=0
-SERVER_MODE wait=120
-[COMM]SoftBusClientStub::OnReceived, code = 256
-[CONN]create pthread now.
-[CONN]StartBaseClient SUCCESS
-[TRAN]create sdk listener success.
-[CONN]AddTrigger fd:4 success, current fdcount:1, module:4, triggerType:0
-[TRAN]TransOnSessionOpened: sessionName=ohcobid_session, flag=2, isServer=1, type=1
-[TRAN]AcceptSessionAsServer
-[TRAN]AcceptSessionAsServer ok
-SESSION_OPENED id=1 result=0
-[TRAN]TransOnSessionOpened ok
-[CONN]ThreadPoolWorker Start
-RECEIVED id=1 len=17 payload=OHCOBID_L3_PROBE
-[TRAN]head not enough, recv biz head next time.
-[TRAN]SendBytes: sessionId=1
-SEND_OK id=1 len=17 result=0
-[CONN]tcp recv data fail errno[0]
-[TRAN]recv tcp data fail.
-[TRAN]client process data fail
-[TRAN]TransCloseTcpDirectChannel, channelId [1]
-[CONN]DelTrigger and node [fd:4] success, current fdcount:0, module:4, triggerType:0
-[CONN]shutdown fd=4
-[TRAN]Delete chanel item success.
-[TRAN]TransOnSessionClosed: channelId=1, channelType=0
-SESSION_CLOSED id=1
-[TRAN]TransOnSessionClosed ok
-RESULT found=0 joined=0 join_result=-1 session=1 sent=1 received=1
-[TRAN]CloseSession: sessionId=1
-[TRAN]not found
-[TRAN]get channel err
-[DISC]StopDiscovery send request ret = 0!
-[DISC]UnPublishService send request ret = 0!
-[TRAN]RemoveSessionServer: pkgName=ohcobid_probe, sessionName=ohcobid_session
-[TRAN]destroy session server [ohcobid_session]
-[TRAN]RemoveSessionServer ok: ret=0
-[IPC LOG ../../depend/ipc/ipc_object_stub.cpp:60]WAITING FOR PREVIOUS IPC
-[2]+  Done                    /root/softbus_probe server > /tmp/probe1.log 2>&1
-PROBE1_EOF
-[32mqemu-aarch64 ~[m # [Ktimed out waiting for input: auto-logout
-process '/sbin/getty 115200 ttyAMA0' (pid 1096) exited. Scheduling for restart.
-starting pid 1213, tty '/dev/ttyAMA0': '/sbin/getty 115200 ttyAMA0'
-
-openEuler Embedded(openEuler Embedded Reference Distro) 22.03-LTS-SP4 qemu-aarch64 /dev/ttyAMA0
-
-Authorized uses only. All activity may be monitored and reported.
-
-qemu-aarch64 login: 
