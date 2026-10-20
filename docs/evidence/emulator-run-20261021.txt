@@ -1,0 +1,20 @@
+# HarmonyOS 模拟器运行证据（2026-10-21 03:16-03:21）
+
+设备:
+  机型: emulator 
+  API: 26 
+  软件版本: emulator 7.0.0.107(SP8DEVC00E16R1P1) 
+
+安装:
+  hdc install -r ohos-app/entry/build/default/outputs/default/entry-default-unsigned.hap
+  => install bundle successfully
+
+启动:
+  hdc shell aa start -a entry -b com.ohcobid.lite.terminal
+  => start ability successfully
+
+运行态:
+  com.ohcobid.lite.terminal / entry / EntryAbility  state #FOREGROUND  #ACTIVE
+
+截图:
+  docs/assets/emulator-ohcobid.jpg (1920x2880)

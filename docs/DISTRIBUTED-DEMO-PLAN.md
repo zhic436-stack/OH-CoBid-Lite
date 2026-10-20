@@ -113,4 +113,14 @@ hdc file recv /data/local/tmp/ohcobid.jpeg docs/assets/emulator-ohcobid.jpg
 
 ⇒ 现在可以主张的事实：**App 在 HarmonyOS 7.0.0 模拟器（API 26.0.0，x86_64，平板镜像）上真编、真装、真运行**。
 
-**仍未完成**：**双设备**软总线收发。`Emulator.exe` 这个宿主一次只跑一个实例（实测多次尝试 `hdc` 始终只有 `5555` 一台），需要第二台真机或另一套模拟器宿主。
+**运行态证据**（`docs/evidence/emulator-run-20261021.txt`）：
+
+```
+机型: emulator           API: 26
+软件版本: emulator 7.0.0.107(SP8DEVC00E16R1P1)
+com.ohcobid.lite.terminal / entry / EntryAbility   state #FOREGROUND   #ACTIVE
+```
+
+**仍未完成**：**双设备**软总线收发。实测结论：`Emulator.exe` 宿主是**单例**——先后试过 `-avd`、`-instancePath` 的父/子目录两种写法、并给第二台单独设置 `hw.hdc.port=5557`，`-start` 第二次均被忽略，`hdc list targets` 始终只有 `127.0.0.1:5555` 一台、监听端口也只有 5555。**需要第二台真机**（或在 DevEco Studio 的 Device Manager 里能同时拉起两台时的环境）。
+
+另注：用 `hdc shell uinput -T -c 1082 1736` 点击「离线演示」后截图无变化——因为**离线演示的内容就是默认首屏**（四张数字卡片），这一步不构成新的证据，如实记录。
