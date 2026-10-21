@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/assets/banner.png" alt="OH-CoBid-Lite" width="100%"></p>
+![OH-CoBid-Lite](docs/assets/banner.png)
 
 # OH-CoBid-Lite
 
@@ -21,16 +21,16 @@
 
 ## 先看这两个（30 秒就有概念）
 
-- **演示短片（45 秒）**：[`docs/assets/ohcobid-demo.mp4`](docs/assets/ohcobid-demo.mp4) —— Manim 矢量动画，六幕依次是痛点、异议撞门、16 项硬点、真实数据与产业定位；脚本 [`tools/make_film_manim.py`](tools/make_film_manim.py)（Manim 矢量动画，可重渲）；旧版 PIL 生成器保留在 [`tools/make_demo_video.py`](tools/make_demo_video.py)
-- **答辩 PPT（13 页）**：[`docs/assets/OH-CoBid-Lite-deck.pptx`](docs/assets/OH-CoBid-Lite-deck.pptx) —— 每页一个硬数字 + 一条证据路径；脚本 [`tools/make_deck.py`](tools/make_deck.py)
+- **演示短片（45 秒）**：[`docs/assets/ohcobid-demo.mp4`](docs/assets/ohcobid-demo.mp4)，Manim 矢量动画，六幕依次是痛点、异议撞门、16 项硬点、真实数据与产业定位；脚本 [`tools/make_film_manim.py`](tools/make_film_manim.py)（Manim 矢量动画，可重渲）；旧版 PIL 生成器保留在 [`tools/make_demo_video.py`](tools/make_demo_video.py)
+- **答辩 PPT（13 页）**：[`docs/assets/OH-CoBid-Lite-deck.pptx`](docs/assets/OH-CoBid-Lite-deck.pptx)，每页一个硬数字 + 一条证据路径；脚本 [`tools/make_deck.py`](tools/make_deck.py)
 
 ## 先说一个场景（30 秒）
 
 早上出门前，手机、平板、车机、客厅屏、门锁要一起决定三件事：走哪条路、车里放谁的歌单、空调要不要提前开。
-**难点不是它们连不上，而是意见不一致时谁说了算。**
+**它们都能连上。麻烦的是意见不一致的时候，谁说了算。**
 
 导航说高架最快，中控屏说高架在施工。谁对？
-我们的做法：**每台设备的 AI 都能反对，但反对必须带证据** —— 没有证据的反对不生效，有证据的反对不被解决，任何一台设备都不能单方面锁定执行。
+我们的做法：**每台设备的 AI 都能反对，但反对必须带证据**，没有证据的反对不生效，有证据的反对不被解决，任何一台设备都不能单方面锁定执行。
 
 完整版（含 30 秒可背版本）见 [`docs/SCENARIO-30S.md`](docs/SCENARIO-30S.md)。
 
@@ -41,8 +41,8 @@
 **我们主张的**：VDR 异议闭环机制本身；以及「每条断言都挂证据」的纪律（断言-证据矩阵、`unknown` 不填 0、失败自曝）。
 
 **我们明确不主张的**：
-- **L4 跨设备决策是 mock** —— 900 次主实验全部跑在 loopback 上；跨设备能力由**已冻结的桥**（`bridge-channel-v1.0-verified` / `cb285c3`，4 条 / 808 字节 / 零丢包）单独主张，两者不混说。
-- **鸿蒙端不是协商主体** —— 协商与决策在主机侧 Python 跑；鸿蒙端是**交互控制台与分布式传输通道**。原因是 OpenHarmony 的分布式能力只经 ArkTS 暴露、没有 Python 绑定，所以**协议-传输解耦是我们刻意的架构决策**，不是没做完。
+- **L4 跨设备决策是 mock**，900 次主实验全部跑在 loopback 上；跨设备能力由**已冻结的桥**（`bridge-channel-v1.0-verified` / `cb285c3`，4 条 / 808 字节 / 零丢包）单独主张，两者不混说。
+- **鸿蒙端不是协商主体**，协商与决策在主机侧 Python 跑；鸿蒙端是**交互控制台与分布式传输通道**。原因是 OpenHarmony 的分布式能力只经 ArkTS 暴露、没有 Python 绑定，所以**协议-传输解耦是我们刻意的架构决策**，不是没做完。
 - **未在 OpenHarmony 真机部署**；鸿蒙侧证据是 **HarmonyOS 7.0.0 模拟器（API 26）上真编、真装、真运行**的原生 ArkTS 应用，截图见 [`docs/assets/emulator-ohcobid.jpg`](docs/assets/emulator-ohcobid.jpg)。
 
 完整口径表见文末[「边界与口径」](#边界与口径)。
@@ -185,13 +185,13 @@ python tools/dashboard_v2_server.py     # v2（展示层升级版）
 
 | 模块 | 功能点 | 模块 | 功能点 |
 |---|---|---|---|
-| **1 · 团队组建与调度** | 动态组队：一次任务只临时组一个小项目组<br>三级调度：任务、小组、具体 Agent<br>四维人才库：能力、家族、成本、健康<br>实际运行过一次最小 completion 才进 AVAILABLE | **8 · 传输与桥接协议** | 4 字节大端长度 + UTF-8 JSON 显式分帧<br>loopback 与 DSoftBus 可插拔，协议一行不改<br>ArkTS 网关 `DSoftBusGateway.ets` 只接协议<br>8 项离线测试：分帧 / 路由 / ACK / 广播 / 降级 |
-| **2 · 异构认知约束** | Critic 与 Planner 必须不同模型家族<br>Critic 之间两两不同（防同源同错）<br>同轮互不可见：没有「跟着说」这条路<br>`team_builder.py` 里是硬约束，不是提示词 | **9 · OpenHarmony 兼容栈** | QEMU 双节点 + openEuler Embedded 22.03-LTS-SP4<br>hichain 信任建立 + CoAP 发现（`fixbind` shim）<br>L3：双向 17 字节定向载荷，`verified = true`<br>L4 最小 G3：`criteria_passed = true`（mock 决策） |
-| **3 · 异议生命周期 VDR** | `OPEN`、`VERIFYING`、`VALIDATED`、`RESOLVED`、`ARCHIVED` 依次推进<br>无证据的反对永不生效<br>有未解决 `VALIDATED`，就只能 `lock_disputed`<br>有界：`MAX_ROUNDS=2` / `RESOLUTION_BUDGET=1` / 哈希去重 | **10 · 实验与统计复现** | 30 个任务、5 个种子、6 种方法 = **900 次**真实运行<br>按任务聚合 + 配对 bootstrap + Bonferroni 校正<br>冻结配置 `frozen_v1.json`，改 N 只改配置不改代码<br>G3 **1.000** / 1 次调用 / **170.0** tokens |
-| **4 · 计划权限与流程** | Plan Lock：锁的是「谁有权决定可以执行」<br>Review Gate：独立验收，每个任务最多 4 次<br>修复回环与重规划回环，预算显式声明<br>终态恰一次提交：单一权威路径 | **11 · 离线替身与质量门** | `fake_models`：替身模型让协议可离线全量验证<br>**84** 个测试文件覆盖门控、契约、回环、终态<br>`verify_*` 系列：就绪 / 编排 / 结构指标自检<br>`tools/check_*`：提交材料与证据引用自检 |
-| **5 · 上下文与记忆纪律** | `context_manager`、`context_pack`、`context_metrics`<br>append-only：从不挖掉已发上下文重写<br>`estimated_prefix_stability` 自证没破坏缓存条件<br>`context_boundary`：边界明确，不靠猜 | **12 · 审计与取证** | 只读闭包审计 R1 到 R11（**24 / 24** 通过）<br>`audit_run_evidence` / `audit_runstore_impact`<br>`canonical_trajectory`：轨迹规范化，回放保真<br>evidence digest：证据指纹可比对 |
-| **6 · 调用契约与网关** | `gateway.py`：`call()` 永远返回 envelope，不抛<br>失败带 `error.kind`，上层看不到各家返回体差异<br>流式、直连与方言差异由 gateway 吸收<br>`provider_policy`：按家族与成本选路 | **13 · 金丝雀与就绪预检** | `canary_readiness`：跑真实模型前的就绪判定<br>`canary_orchestration`：金丝雀编排与留痕<br>`preflight` / `verify_models`：凭据与模型可用性<br>供应商异常（404/503）有专项韧性与留痕测试 |
-| **7 · 可观测与台账** | `event_log`：事件级留痕<br>`run_store`：run 级别可追溯<br>调用台账：`request_id` / `agent_id` / `family` / `model` / `step`<br>`structural_metrics`：结构指标可算 | **14 · 项目流水线与交付物** | `project_builder` / `pipeline` / `runner` 三段式<br>交付物真的写进工作区并物化（不是截图）<br>`project-diff.json` / `.patch` 可复核差异<br>收敛提交包 + AtomGit 双分支 + 2 个 tag |
+| **1 · 团队组建与调度** | 动态组队：一次任务只临时组一个小项目组；三级调度：任务、小组、具体 Agent；四维人才库：能力、家族、成本、健康；实际运行过一次最小 completion 才进 AVAILABLE | **8 · 传输与桥接协议** | 4 字节大端长度 + UTF-8 JSON 显式分帧；loopback 与 DSoftBus 可插拔，协议一行不改；ArkTS 网关 `DSoftBusGateway.ets` 只接协议；8 项离线测试：分帧 / 路由 / ACK / 广播 / 降级 |
+| **2 · 异构认知约束** | Critic 与 Planner 必须不同模型家族；Critic 之间两两不同（防同源同错）；同轮互不可见：没有「跟着说」这条路；`team_builder.py` 里是硬约束，不是提示词 | **9 · OpenHarmony 兼容栈** | QEMU 双节点 + openEuler Embedded 22.03-LTS-SP4；hichain 信任建立 + CoAP 发现（`fixbind` shim）；L3：双向 17 字节定向载荷，`verified = true`；L4 最小 G3：`criteria_passed = true`（mock 决策） |
+| **3 · 异议生命周期 VDR** | `OPEN`、`VERIFYING`、`VALIDATED`、`RESOLVED`、`ARCHIVED` 依次推进；无证据的反对永不生效；有未解决 `VALIDATED`，就只能 `lock_disputed`；有界：`MAX_ROUNDS=2` / `RESOLUTION_BUDGET=1` / 哈希去重 | **10 · 实验与统计复现** | 30 个任务、5 个种子、6 种方法 = **900 次**真实运行；按任务聚合 + 配对 bootstrap + Bonferroni 校正；冻结配置 `frozen_v1.json`，改 N 只改配置不改代码；G3 **1.000** / 1 次调用 / **170.0** tokens |
+| **4 · 计划权限与流程** | Plan Lock：锁的是「谁有权决定可以执行」；Review Gate：独立验收，每个任务最多 4 次；修复回环与重规划回环，预算显式声明；终态恰一次提交：单一权威路径 | **11 · 离线替身与质量门** | `fake_models`：替身模型让协议可离线全量验证；**84** 个测试文件覆盖门控、契约、回环、终态；`verify_*` 系列：就绪 / 编排 / 结构指标自检；`tools/check_*`：提交材料与证据引用自检 |
+| **5 · 上下文与记忆纪律** | `context_manager`、`context_pack`、`context_metrics`；append-only：从不挖掉已发上下文重写；`estimated_prefix_stability` 自证没破坏缓存条件；`context_boundary`：边界明确，不靠猜 | **12 · 审计与取证** | 只读闭包审计 R1 到 R11（**24 / 24** 通过）；`audit_run_evidence` / `audit_runstore_impact`；`canonical_trajectory`：轨迹规范化，回放保真；evidence digest：证据指纹可比对 |
+| **6 · 调用契约与网关** | `gateway.py`：`call()` 永远返回 envelope，不抛；失败带 `error.kind`，上层看不到各家返回体差异；流式、直连与方言差异由 gateway 吸收；`provider_policy`：按家族与成本选路 | **13 · 金丝雀与就绪预检** | `canary_readiness`：跑真实模型前的就绪判定；`canary_orchestration`：金丝雀编排与留痕；`preflight` / `verify_models`：凭据与模型可用性；供应商异常（404/503）有专项韧性与留痕测试 |
+| **7 · 可观测与台账** | `event_log`：事件级留痕；`run_store`：run 级别可追溯；调用台账：`request_id` / `agent_id` / `family` / `model` / `step`；`structural_metrics`：结构指标可算 | **14 · 项目流水线与交付物** | `project_builder` / `pipeline` / `runner` 三段式；交付物真的写进工作区并物化（不是截图）；`project-diff.json` / `.patch` 可复核差异；收敛提交包 + AtomGit 双分支 + 2 个 tag |
 
 </details>
 
@@ -253,7 +253,7 @@ OpenHarmony 的分布式能力只通过 ArkTS 暴露，没有 Python 绑定。�
 ## 其余工程细节（不在首屏展开）
 
 首屏只讲四个机制创新（反对闭环 / 异构认知 / 两套权限 / 协议解耦）。
-资源锁、回放保真、指纹锁、计量纪律等实现细节统一收在 [`docs/IMPLEMENTATION-NOTES.md`](docs/IMPLEMENTATION-NOTES.md) —— 它们**是工程基本功，不当作创新点**。
+资源锁、回放保真、指纹锁、计量纪律等实现细节统一收在 [`docs/IMPLEMENTATION-NOTES.md`](docs/IMPLEMENTATION-NOTES.md)，它们**是工程基本功，不当作创新点**。
 
 （原「十六个硬点」整段已移入上述文档，内容一字未删。）
 
@@ -333,7 +333,7 @@ OpenHarmony 的分布式能力只通过 ArkTS 暴露，没有 Python 绑定。�
 | [`deliverables/converged-submission-rc2/`](deliverables/converged-submission-rc2) | 收敛后的提交包，单源口径见 [`SUBMISSION-INDEX.md`](deliverables/converged-submission-rc2/SUBMISSION-INDEX.md) |
 | [`adapters/ohos/`](adapters/ohos) | OpenHarmony 侧适配层与 QEMU 证据 |
 | [`docs/使用手册.md`](docs/使用手册.md) | 完整操作手册 |
-| [`deliverables/开发设计文档-赛道一（脱敏）.docx`](deliverables/开发设计文档-赛道一（脱敏）.docx) | **赛事《开发设计文档》——按官方模板填写**（docx，模板结构完整保留；仅隐去学校与姓名）；同目录另有可在线浏览的 [`.md` 版](deliverables/开发设计文档-赛道一.md) |
+| [`deliverables/开发设计文档-赛道一（脱敏）.docx`](deliverables/开发设计文档-赛道一（脱敏）.docx) | **赛事《开发设计文档》，按官方模板填写**（docx，模板结构完整保留；仅隐去学校与姓名）；同目录另有可在线浏览的 [`.md` 版](deliverables/开发设计文档-赛道一.md) |
 
 Apache-2.0。
 
