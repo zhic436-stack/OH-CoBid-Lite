@@ -323,6 +323,7 @@ OpenHarmony 的分布式能力只通过 ArkTS 暴露，没有 Python 绑定。�
 | [`deliverables/converged-submission-rc2/`](deliverables/converged-submission-rc2) | 收敛后的提交包，单源口径见 [`SUBMISSION-INDEX.md`](deliverables/converged-submission-rc2/SUBMISSION-INDEX.md) |
 | [`adapters/ohos/`](adapters/ohos) | OpenHarmony 侧适配层与 QEMU 证据 |
 | [`docs/使用手册.md`](docs/使用手册.md) | 完整操作手册 |
+| [`deliverables/开发设计文档-赛道一.md`](deliverables/开发设计文档-赛道一.md) | **赛事《开发设计文档》脱敏公开版**（内容与提交版一致，仅隐去学校与姓名） |
 
 Apache-2.0。
 
@@ -433,7 +434,7 @@ openEuler Embedded（QEMU 评估镜像）、以及华为云 ModelArts/`huaweiclo
 
 ## Contact
 
-**稚辰.** · 上海 · 本科在读 · 方向：AI 前沿与 Agent 系统
+**稚辰.** · 上海 · 本科在读 · `1024111787@qq.com` · 方向：AI 前沿与 Agent 系统
 邮箱：[](mailto:) · 备用：[zhic436@gmail.com](mailto:zhic436@gmail.com)
 更多（想找我聊什么）：[`CONTACT.md`](CONTACT.md)
 ## 测试口径（重要，别被数字误导）
