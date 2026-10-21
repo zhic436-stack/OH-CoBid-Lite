@@ -1,73 +1,73 @@
-<p align="center"><img src="docs/assets/banner.png" alt="OH-CoBid-Lite" width="100%"></p>
+（横幅图见 docs/assets/banner.png）
 
 # OH-CoBid-Lite
 
-**三个模型说一样的话，不代表答案对。**
+三个模型说一样的话，不代表答案对。
 
-我们把质量门从模型手里拿走，放到程序侧：**一次模型调用 + 程序侧规则校验收敛**。
-代价小得离谱，同样成功率下，**170.0 tokens 对一轮 Debate 的 1413.4（约 1/8）**，调用次数 **1 次对 6 次**；
-而在四组消融实验里（探索开或关，交叉检查开或关），决定"错误会不会被漏掉"的只有**交叉检查**这一项：关掉它，未被发现的错误率从 **0.0000 回到 0.1333**，与单 Agent 相同。
+我们把质量门从模型手里拿走，放到程序侧：一次模型调用加程序侧规则校验收敛。
+代价小得离谱，同样成功率下，170.0 tokens 对一轮 Debate 的 1413.4（约 1/8），调用次数 1 次对 6 次；
+而在四组消融实验里（探索开或关，交叉检查开或关），决定"错误会不会被漏掉"的只有交叉检查这一项：关掉它，未被发现的错误率从 0.0000 回到 0.1333，与单 Agent 相同。
 
 已经跑通的东西（每一条都能可核验，不是设计稿）：
 
-- **鸿蒙端真的跑起来了** ， 原生 **ArkTS + ArkUI** 应用（无 WebView）**依次真编、装机、前台运行**在 **HarmonyOS 7.0.0 鸿蒙镜像**上，界面带随包真实快照与**服务端访问留证**；**口径**：协商与决策在主机侧执行，鸿蒙端是**交互控制台与分布式传输通道**，不是协商主体；真编耗时 36 s，未签名 HAP 直接被设备接受。
-- **跨节点真的发了消息** ， 冻结的桥（`bridge-channel-v1.0-verified` / `cb285c3`）+ DSoftBus 正式 run：**4 条 / 808 字节，零丢包**。
-- **引擎真的走完了完整生命周期** ， 一条人类 objective 出发，全部必需任务标记 **DONE**，达到 canonical `PROJECT SUCCESS`，只读闭包审计 **24/24** 全过，终态**只提交一次**。
+- 鸿蒙端真的跑起来了 ， 原生 ArkTS 与 ArkUI 应用（无 WebView）依次真编、装机、前台运行在 HarmonyOS 7.0.0 鸿蒙镜像上，界面带随包真实快照与服务端访问留证；口径：协商与决策在主机侧执行，鸿蒙端是交互控制台与分布式传输通道，不是协商主体；真编耗时 36 s，未签名 HAP 直接被设备接受。
+- 跨节点真的发了消息 ， 冻结的桥（bridge-channel-v1.0-verified / cb285c3）+ DSoftBus 正式 run：4 条 / 808 字节，零丢包。
+- 引擎真的走完了完整生命周期 ， 一条人类 objective 出发，全部必需任务标记 DONE，达到 canonical PROJECT SUCCESS，只读闭包审计 24/24 全过，终态只提交一次。
 
-> 口径我们写在明面上：G3 = **单次模型调用 + 程序侧规则校验收敛器**（`mean_llm_calls = 1`）；
-> cross-check / VDR 由规则校验器执行，不额外花模型调用，作用是**把未被发现的错误压到 0**，
-> **不是**抬高成功率（评测集在单模型下已到天花板）。单 Agent 与我们**成功率相同**，这一点
-> 在 [单 Agent 对照](docs/SINGLE-AGENT-VS-MULTI-AGENT.md) 里逐条说明。
+> 口径我们写在明面上：G3 = 单次模型调用加程序侧规则校验收敛器（mean_llm_calls = 1）；
+> cross-check / VDR 由规则校验器执行，不额外花模型调用，作用是把未被发现的错误压到 0，
+> 不是抬高成功率（评测集在单模型下已到天花板）。单 Agent 与我们成功率相同，这一点
+> 在 单 Agent 对照（docs/SINGLE-AGENT-VS-MULTI-AGENT.md） 里逐条说明。
 
 ## 先看这两个（30 秒就有概念）
 
-- **演示短片（45 秒）**：[`docs/assets/ohcobid-demo.mp4`](docs/assets/ohcobid-demo.mp4) —— Manim 矢量动画，六幕依次是痛点、异议撞门、16 项硬点、真实数据与产业定位；脚本 [`tools/make_film_manim.py`](tools/make_film_manim.py)（Manim 矢量动画，可重渲）；旧版 PIL 生成器保留在 [`tools/make_demo_video.py`](tools/make_demo_video.py)
-- **答辩 PPT（13 页）**：[`docs/assets/OH-CoBid-Lite-deck.pptx`](docs/assets/OH-CoBid-Lite-deck.pptx) —— 每页一个硬数字 + 一条证据路径；脚本 [`tools/make_deck.py`](tools/make_deck.py)
+- 演示短片（45 秒）：docs/assets/ohcobid-demo.mp4，Manim 矢量动画，六幕依次是痛点、异议撞门、16 项硬点、真实数据与产业定位；脚本 tools/make_film_manim.py（Manim 矢量动画，可重渲）；旧版 PIL 生成器保留在 tools/make_demo_video.py
+- 答辩 PPT（13 页）：docs/assets/OH-CoBid-Lite-deck.pptx，每页一个硬数字加一条证据路径；脚本 tools/make_deck.py
 
 ## 先说一个场景（30 秒）
 
 早上出门前，手机、平板、车机、客厅屏、门锁要一起决定三件事：走哪条路、车里放谁的歌单、空调要不要提前开。
-**难点不是它们连不上，而是意见不一致时谁说了算。**
+难点不是它们连不上，而是意见不一致时谁说了算。
 
 导航说高架最快，中控屏说高架在施工。谁对？
-我们的做法：**每台设备的 AI 都能反对，但反对必须带证据** —— 没有证据的反对不生效，有证据的反对不被解决，任何一台设备都不能单方面锁定执行。
+我们的做法：每台设备的 AI 都能反对，但反对必须带证据，没有证据的反对不生效，有证据的反对不被解决，任何一台设备都不能单方面锁定执行。
 
-完整版（含 30 秒可背版本）见 [`docs/SCENARIO-30S.md`](docs/SCENARIO-30S.md)。
+完整版（含 30 秒可背版本）见 docs/SCENARIO-30S.md。
 
 ## 先把边界说清楚
 
 为避免口径混淆，这里先说明我们主张什么、不主张什么：
 
-**我们主张的**：VDR 异议闭环机制本身；以及「每条断言都挂证据」的纪律（断言-证据矩阵、`unknown` 不填 0、失败自曝）。
+我们主张的：VDR 异议闭环机制本身；以及「每条断言都挂证据」的纪律（断言-证据矩阵、unknown 不填 0、失败自曝）。
 
-**我们明确不主张的**：
-- **L4 跨设备决策是 mock** —— 900 次主实验全部跑在 loopback 上；跨设备能力由**已冻结的桥**（`bridge-channel-v1.0-verified` / `cb285c3`，4 条 / 808 字节 / 零丢包）单独主张，两者不混说。
-- **鸿蒙端不是协商主体** —— 协商与决策在主机侧 Python 跑；鸿蒙端是**交互控制台与分布式传输通道**。原因是 OpenHarmony 的分布式能力只经 ArkTS 暴露、没有 Python 绑定，所以**协议-传输解耦是我们刻意的架构决策**，不是没做完。
-- **未在 OpenHarmony 真机部署**；鸿蒙侧证据是 **HarmonyOS 7.0.0 模拟器（API 26）上真编、真装、真运行**的原生 ArkTS 应用，截图见 [`docs/assets/emulator-ohcobid.jpg`](docs/assets/emulator-ohcobid.jpg)。
+我们明确不主张的：
+- L4 跨设备决策是 mock，900 次主实验全部跑在 loopback 上；跨设备能力由已冻结的桥（bridge-channel-v1.0-verified / cb285c3，4 条 / 808 字节 / 零丢包）单独主张，两者不混说。
+- 鸿蒙端不是协商主体，协商与决策在主机侧 Python 跑；鸿蒙端是交互控制台与分布式传输通道。原因是 OpenHarmony 的分布式能力只经 ArkTS 暴露、没有 Python 绑定，所以协议-传输解耦是我们刻意的架构决策，不是没做完。
+- 未在 OpenHarmony 真机部署；鸿蒙侧证据是 HarmonyOS 7.0.0 模拟器（API 26）上真编、真装、真运行的原生 ArkTS 应用，截图见 docs/assets/emulator-ohcobid.jpg。
 
-完整口径表见文末[「边界与口径」](#边界与口径)。
+完整口径表见文末「边界与口径」。
 
 ## 它解决什么痛
 
-多 Agent 讨论最常见的失败不是聊得不够多，是**聊成了一个人**。让几个 Agent 共享完整推理，
+多 Agent 讨论最常见的失败不是聊得不够多，是聊成了一个人。让几个 Agent 共享完整推理，
 它们就会给出高度一致的答案，交叉检查失效，错的答案照样被锁定。
 我们遇到的真实场景：三个 Agent 讨论完毕，系统准备锁定结论，答案仍然是错的；
 有时候错误已经被检出，最后还是没被修正。
 
-这里的做法是把「一致」和「正确」拆开：不要求达成共识，只要求**每一条有效反对都被解决**。
-只要还有未解决的 `VALIDATED` 异议，结论就只能是 `lock_disputed`，锁不上。
+这里的做法是把「一致」和「正确」拆开：不要求达成共识，只要求每一条有效反对都被解决。
+只要还有未解决的 VALIDATED 异议，结论就只能是 lock_disputed，锁不上。
 
 ## 安装
 
 零运行时依赖，Python 3.10 以上即可。
 
-```bash
+bash
 
 # 1) 只跑测试/演示（推荐，最轻）
 
 git clone <本仓库地址> && cd OH-CoBid-Lite
-python -m pytest -q                # 全量：356 项，约 2 到 3 分钟（本机实测 153 秒；含真实桥接等待，正常）
-python -m pytest -q --ignore=tests/test_bridge_channel_evidence.py --ignore=tests/test_robustness.py --ignore=tests/test_l4_gateway_relay.py   # 快集：跳过需要真实等待的 3 个文件，本机实测 53 秒
+python -m pytest -q # 全量：356 项，约 2 到 3 分钟（本机实测 153 秒；含真实桥接等待，正常）
+python -m pytest -q --ignore=tests/test_bridge_channel_evidence.py --ignore=tests/test_robustness.py --ignore=tests/test_l4_gateway_relay.py # 快集：跳过需要真实等待的 3 个文件，本机实测 53 秒
 
 # 2) 当作包安装（开发模式）
 
@@ -76,17 +76,15 @@ pip install -e .
 # 3) 连测试工具一起装
 
 pip install -e ".[dev]"
-```
 
 Windows PowerShell 下若直接跑脚本，先设一次路径：
 
-```powershell
+powershell
 $env:PYTHONPATH = "src"
-```
 
 ## 快速开始
 
-```bash
+bash
 
 # 一次协商怎么跑完（零凭据、秒级）
 
@@ -99,27 +97,25 @@ python tools/demo_vdr.py
 # 三模式离线演示：不联网、不调模型
 
 cd deliverables/converged-submission-rc2
-python demo/run_demo.py --mode A     # B / C 同理
-```
+python demo/run_demo.py --mode A # B / C 同理
 
 只读控制台（数据来自仓库内已有 JSON，不重跑实验）：
 
-```bash
-python tools/dashboard_server.py        # v1
-python tools/dashboard_v2_server.py     # v2（展示层升级版）
-```
+bash
+python tools/dashboard_server.py # v1
+python tools/dashboard_v2_server.py # v2（展示层升级版）
 
 ## 战绩（每个数都能可核验）
 
 | 数字 | 是什么 | 证据 |
 |---|---|---|
-| **24 / 24** | 只读闭包审计 R1 到 R11 全过。真实模型上走完一次完整自主生命周期：全部必需任务 DONE，进入终态 `PROJECT SUCCESS`，且只提交一次 | [`engine/EVIDENCE-RUNS/r191/closure-24of24.log`](engine/EVIDENCE-RUNS/r191/closure-24of24.log) |
-| **900** | 30 个任务、5 个种子、6 种方法，`deepseek-chat`，`temperature = 0`；按任务聚合，配对 bootstrap + Bonferroni 校正 | [`RC2-EXPERIMENT-CLAIMS.md`](deliverables/converged-submission-rc2/docs/RC2-EXPERIMENT-CLAIMS.md) |
-| **1 对 6** | 同样的成功率，G3 一个任务调一次模型，一轮 Debate 调六次 | 同上主结果表 |
-| **170.0 对 1413.4** | 平均 tokens，G3 约为 G2 Debate 的 **1/8** | 同上主结果表 |
-| **0.9333 提升到 1.0000** | 冷启动死锁修复前后：修复前 30 个任务、2 个种子共 60 次任务全被同一个 Agent 抢走，修完参与分布正常 | 同上 |
-| **鸿蒙端已实际运行** | **原生 ArkTS 应用**（ArkUI + `@ohos.net.http`，无 WebView）**依次真编、装机、前台运行**在 **HarmonyOS 7.0.0(26.0.0) 鸿蒙镜像**（`hdc list targets` = `127.0.0.1:5555`；`aa dump` = `state #FOREGROUND`）。功能：连接主机只读控制台、看 Transport / Agent 拓扑 / Consensus·Lock、一键拉**服务端访问留证**、**离线演示**（随包真实快照 + 六行真实对比条）、**发起一次协商**（需主机 `--allow-run`，二次确认，主机侧留审计）。工程自检：结构 **74** · 契约 **15** · 逻辑 **10** 全绿；`canonical pytest -q` **709 passed** | [`DEVICE-RUN-EVIDENCE.md`](deliverables/converged-submission-rc2/DEVICE-RUN-EVIDENCE.md) · [`evidence/harmonyos-offline-demo.png`](deliverables/converged-submission-rc2/evidence/harmonyos-offline-demo.png) · [`evidence/`](deliverables/converged-submission-rc2/evidence) |
-| **跨节点已验证** | 冻结的桥 `bridge-channel-v1.0-verified` / `cb285c3` + DSoftBus 正式 run：`G3_ohcobid_full` **实发 4 条 / 808 字节，`broadcast_drops = 0`**，`criteria_passed = true`；L3 双端另有 hichain 信任 + CoAP 发现 + 双向 17 字节定向载荷 | [`results/l4-dsoftbus-formal-20261006.json`](results/l4-dsoftbus-formal-20261006.json) · [`adapters/ohos/evidence/qemu-runs/`](adapters/ohos/evidence/qemu-runs) |
+| 24 / 24 | 只读闭包审计 R1 到 R11 全过。真实模型上走完一次完整自主生命周期：全部必需任务 DONE，进入终态 PROJECT SUCCESS，且只提交一次 | engine/EVIDENCE-RUNS/r191/closure-24of24.log |
+| 900 | 30 个任务、5 个种子、6 种方法，deepseek-chat，temperature = 0；按任务聚合，配对 bootstrap 与 Bonferroni 校正 | deliverables/converged-submission-rc2/docs/RC2-EXPERIMENT-CLAIMS.md |
+| 1 对 6 | 同样的成功率，G3 一个任务调一次模型，一轮 Debate 调六次 | 同上主结果表 |
+| 170.0 对 1413.4 | 平均 tokens，G3 约为 G2 Debate 的 1/8 | 同上主结果表 |
+| 0.9333 提升到 1.0000 | 冷启动死锁修复前后：修复前 30 个任务、2 个种子共 60 次任务全被同一个 Agent 抢走，修完参与分布正常 | 同上 |
+| 鸿蒙端已实际运行 | 原生 ArkTS 应用（ArkUI 与 @ohos.net.http，无 WebView）依次真编、装机、前台运行在 HarmonyOS 7.0.0(26.0.0) 鸿蒙镜像（hdc list targets = 127.0.0.1:5555；aa dump = state #FOREGROUND）。功能：连接主机只读控制台、看 Transport / Agent 拓扑 / Consensus·Lock、一键拉服务端访问留证、离线演示（随包真实快照加六行真实对比条）、发起一次协商（需主机 --allow-run，二次确认，主机侧留审计）。工程自检：结构 74，契约 15，逻辑 10 全绿；canonical pytest -q 709 passed | deliverables/converged-submission-rc2/DEVICE-RUN-EVIDENCE.md，evidence/harmonyos-offline-demo.png（deliverables/converged-submission-rc2/evidence/harmonyos-offline-demo.png），evidence/（deliverables/converged-submission-rc2/evidence） |
+| 跨节点已验证 | 冻结的桥 bridge-channel-v1.0-verified / cb285c3 + DSoftBus 正式 run：G3_ohcobid_full 实发 4 条 / 808 字节，broadcast_drops = 0，criteria_passed = true；L3 双端另有 hichain 信任 + CoAP 发现加双向 17 字节定向载荷 | results/l4-dsoftbus-formal-20261006.json，adapters/ohos/evidence/qemu-runs/ |
 
 主结果表（仓库内文档原文，不是转述）：
 
@@ -128,132 +124,132 @@ python tools/dashboard_v2_server.py     # v2（展示层升级版）
 | G0 单 Agent | 0.933 | 0.067 | 1 | 129.1 |
 | G1 独立多 Agent | 0.927 | 0.073 | 3 | 522.5 |
 | G2 Debate（1 轮） | 1.000 | 0.000 | 6 | 1413.4 |
-| **G3 OH-CoBid-Lite** | **1.000** | **0.000** | **1** | **170.0** |
+| G3 OH-CoBid-Lite | 1.000 | 0.000 | 1 | 170.0 |
 
-> 主结果表（900 次运行、5 seed）出自 [`deliverables/作品简介.md`](deliverables/作品简介.md)。另有一套 180 次运行的管线复现数据，两者用途不同，出处见 [`docs/NUMBER-PROVENANCE.md`](docs/NUMBER-PROVENANCE.md)。
+> 主结果表（900 次运行、5 seed）出自 deliverables/作品简介.md。另有一套 180 次运行的管线复现数据，两者用途不同，出处见 docs/NUMBER-PROVENANCE.md。
 
 ### 难度提上来之后（回答「题太简单」）
 
-主结果表的题集确实偏简单（`22+89` 级别），成功率到顶说明不了机制价值。所以我们另做了一套 **10 道多步推理题**
-（`datasets/tasks_hard_v1.json`，6 种 validator 全覆盖），真实模型实测：
+主结果表的题集确实偏简单（22+89 级别），成功率到顶说明不了机制价值。所以我们另做了一套 10 道多步推理题
+（datasets/tasks_hard_v1.json，6 种 validator 全覆盖），真实模型实测：
 
-| 方法 | 成功率 | **未被发现的错误率** | 平均 tokens | 平均调用 |
+| 方法 | 成功率 | 未被发现的错误率 | 平均 tokens | 平均调用 |
 |---|---|---|---|---|
-| `G0_single` | **0.40** | **0.60** | — | 1 |
-| `G1_independent` | — | **0.50** | 559.7 | 3.00 |
-| **`G3_ohcobid_full`** | **0.50** | **0.00** | **170.0** | **1.00** |
+| G0_single | 0.40 | 0.60 | — | 1 |
+| G1_independent | — | 0.50 | 559.7 | 3.00 |
+| G3_ohcobid_full | 0.50 | 0.00 | 170.0 | 1.00 |
 
-**成功率不再是 0.87~1.00**，而"错误有没有被发现"被拉到 **0.60 vs 0.00**：单 Agent 60% 的错误逃过检查，
+成功率不再是 0.87 到 1.00，而"错误有没有被发现"被拉到 0.60 vs 0.00：单 Agent 60% 的错误逃过检查，
 全机制一个都没放过，成本还只有独立多 Agent 的 1/3。
 
-**三个 seed（1/2/3）都一致**：全机制的未被发现的错误率是 **0.0000 / 0.0000 / 0.0000**，
-单 Agent 是 **0.6000 / 0.6000 / 0.6000**；成本 170.2 vs 874.7 tokens。
+三个 seed（1/2/3）都一致：全机制的未被发现的错误率是 0.0000 / 0.0000 / 0.0000，
+单 Agent 是 0.6000 / 0.6000 / 0.6000；成本 170.2 vs 874.7 tokens。
 
-完整数据与局限见 [`results/hard-10-ANALYSIS.md`](results/hard-10-ANALYSIS.md) 与
-3-seed 复现表 [`results/hard-10-ANALYSIS-3SEED.md`](results/hard-10-ANALYSIS-3SEED.md)。
+完整数据与局限见 results/hard-10-ANALYSIS.md 与
+3-seed 复现表 results/hard-10-ANALYSIS-3SEED.md。
 
 ## 机制归因（四组消融，真实模型，2026-10-07 实测）
 
-| 臂 | 任务成功率 | **未被发现的错误率** | 平均调用 | 平均 tokens |
+| 臂 | 任务成功率 | 未被发现的错误率 | 平均调用 | 平均 tokens |
 |---|---|---|---|---|
-| `G0_single`（单 Agent） | 0.8667 | **0.1333** | 1 | 109.0 |
-| `G1_independent`（独立多 Agent） | 0.8667 | 0.1333 | 3 | 531.7 |
-| **`G3_full`（全机制）** | 0.8667 | **0.0000** | 1 | **117.2** |
-| `G3_no_calibration`（关历史校准） | 0.8667 | 0.0000 | 1 | 117.3 |
-| **`G3_no_cross_check`（关交叉检查）** | 0.8667 | **0.1333** | 1 | 109.1 |
+| G0_single（单 Agent） | 0.8667 | 0.1333 | 1 | 109.0 |
+| G1_independent（独立多 Agent） | 0.8667 | 0.1333 | 3 | 531.7 |
+| G3_full（全机制） | 0.8667 | 0.0000 | 1 | 117.2 |
+| G3_no_calibration（关历史校准） | 0.8667 | 0.0000 | 1 | 117.3 |
+| G3_no_cross_check（关交叉检查） | 0.8667 | 0.1333 | 1 | 109.1 |
 
-**结论（3 seed 复现）：有效机制是交叉检查。** 关掉它，未被发现的错误率回到 **0.1333**（与单 Agent 相同）；开着即为 **0.0000**；
-`exploration`（探索）与历史校准在本子集上**无差异**。代价 **+8.2 tokens（约 +7.5%）**、调用仍为 **1 次**
-（对比 `G1`：1 次对 3 次、117.2 对 531.7 tokens，约 1/4.5）。
+结论（3 seed 复现）：有效机制是交叉检查。 关掉它，未被发现的错误率回到 0.1333（与单 Agent 相同）；开着即为 0.0000；
+exploration（探索）与历史校准在本子集上无差异。代价 +8.2 tokens（约 +7.5%）、调用仍为 1 次
+（对比 G1：1 次对 3 次、117.2 对 531.7 tokens，约 1/4.5）。
 
-样本：15 题，**3 个 seed（0、1、2）**，参数 `--no-debate`、真实模型，结论在 3 个 seed 上一致复现；
+样本：15 题，3 个 seed（0、1、2），参数 --no-debate、真实模型，结论在 3 个 seed 上一致复现；
 成功率都是 0.8667（题集到顶了），所以要看的是漏掉的错误，不是成功率。
-产物：`results/ablation-2x2-seed{0,1,2}-{expon,expoff}/`（6 个目录，各 75 个 per-task，共 450 个）· **3-seed 复现报告** [`results/ablation-3seed-ANALYSIS.md`](results/ablation-3seed-ANALYSIS.md) · 单 seed 详解 `results/ablation-2x2-seed0-analysis/2x2-COMPLETE.md`。
+产物：results/ablation-2x2-seed 0、1、2 号与 expon、expoff 两档/（6 个目录，各 75 个 per-task，共 450 个）· 3-seed 复现报告 results/ablation-3seed-ANALYSIS.md，单 seed 详解 results/ablation-2x2-seed0-analysis/2x2-COMPLETE.md。
 
 ## 架构：模块与功能全图
 
-<p align="center"><img src="docs/assets/architecture.png" alt="模块与功能全图" width="100%"></p>
+（横幅图见 docs/assets/architecture.png）
 
-**14 个模块、56 条功能点**。左边七个是协商内核（团队组建与调度 / 异构认知约束 / 异议生命周期 VDR /
+14 个模块、56 条功能点。左边七个是协商内核（团队组建与调度 / 异构认知约束 / 异议生命周期 VDR /
 计划权限与流程 / 上下文与记忆纪律 / 调用契约与网关 / 可观测与台账）；
-右边七个是 OpenHarmony 与交付（传输与桥接协议 / 兼容栈 / 实验与统计复现 / 离线替身与质量门 /
-审计与取证 / 金丝雀与就绪预检 / 项目流水线与交付物）。
-每条功能点都能在 `engine/` 或本仓对应文件里找到出处，底部是六个可查的数字。
+右边七个是 OpenHarmony 传输与桥接协议 / 兼容栈 / 实验与统计复现 / 离线替身与质量门 /
+审计与取证 / 金丝雀与就绪预检 / 项目流水线与交付物。
+每条功能点都能在 engine/ 或本仓对应文件里找到出处，底部是六个可查的数字。
 
 <details open>
 <summary><b>同样内容的文字版（图片不渲染时看这里）</b></summary>
 
 | 模块 | 功能点 | 模块 | 功能点 |
 |---|---|---|---|
-| **1 · 团队组建与调度** | 动态组队：一次任务只临时组一个小项目组<br>三级调度：任务、小组、具体 Agent<br>四维人才库：能力、家族、成本、健康<br>实际运行过一次最小 completion 才进 AVAILABLE | **8 · 传输与桥接协议** | 4 字节大端长度 + UTF-8 JSON 显式分帧<br>loopback 与 DSoftBus 可插拔，协议一行不改<br>ArkTS 网关 `DSoftBusGateway.ets` 只接协议<br>8 项离线测试：分帧 / 路由 / ACK / 广播 / 降级 |
-| **2 · 异构认知约束** | Critic 与 Planner 必须不同模型家族<br>Critic 之间两两不同（防同源同错）<br>同轮互不可见：没有「跟着说」这条路<br>`team_builder.py` 里是硬约束，不是提示词 | **9 · OpenHarmony 兼容栈** | QEMU 双节点 + openEuler Embedded 22.03-LTS-SP4<br>hichain 信任建立 + CoAP 发现（`fixbind` shim）<br>L3：双向 17 字节定向载荷，`verified = true`<br>L4 最小 G3：`criteria_passed = true`（mock 决策） |
-| **3 · 异议生命周期 VDR** | `OPEN`、`VERIFYING`、`VALIDATED`、`RESOLVED`、`ARCHIVED` 依次推进<br>无证据的反对永不生效<br>有未解决 `VALIDATED`，就只能 `lock_disputed`<br>有界：`MAX_ROUNDS=2` / `RESOLUTION_BUDGET=1` / 哈希去重 | **10 · 实验与统计复现** | 30 个任务、5 个种子、6 种方法 = **900 次**真实运行<br>按任务聚合 + 配对 bootstrap + Bonferroni 校正<br>冻结配置 `frozen_v1.json`，改 N 只改配置不改代码<br>G3 **1.000** / 1 次调用 / **170.0** tokens |
-| **4 · 计划权限与流程** | Plan Lock：锁的是「谁有权决定可以执行」<br>Review Gate：独立验收，每个任务最多 4 次<br>修复回环与重规划回环，预算显式声明<br>终态恰一次提交：单一权威路径 | **11 · 离线替身与质量门** | `fake_models`：替身模型让协议可离线全量验证<br>**84** 个测试文件覆盖门控、契约、回环、终态<br>`verify_*` 系列：就绪 / 编排 / 结构指标自检<br>`tools/check_*`：提交材料与证据引用自检 |
-| **5 · 上下文与记忆纪律** | `context_manager`、`context_pack`、`context_metrics`<br>append-only：从不挖掉已发上下文重写<br>`estimated_prefix_stability` 自证没破坏缓存条件<br>`context_boundary`：边界明确，不靠猜 | **12 · 审计与取证** | 只读闭包审计 R1 到 R11（**24 / 24** 通过）<br>`audit_run_evidence` / `audit_runstore_impact`<br>`canonical_trajectory`：轨迹规范化，回放保真<br>evidence digest：证据指纹可比对 |
-| **6 · 调用契约与网关** | `gateway.py`：`call()` 永远返回 envelope，不抛<br>失败带 `error.kind`，上层看不到各家返回体差异<br>流式、直连与方言差异由 gateway 吸收<br>`provider_policy`：按家族与成本选路 | **13 · 金丝雀与就绪预检** | `canary_readiness`：跑真实模型前的就绪判定<br>`canary_orchestration`：金丝雀编排与留痕<br>`preflight` / `verify_models`：凭据与模型可用性<br>供应商异常（404/503）有专项韧性与留痕测试 |
-| **7 · 可观测与台账** | `event_log`：事件级留痕<br>`run_store`：run 级别可追溯<br>调用台账：`request_id` / `agent_id` / `family` / `model` / `step`<br>`structural_metrics`：结构指标可算 | **14 · 项目流水线与交付物** | `project_builder` / `pipeline` / `runner` 三段式<br>交付物真的写进工作区并物化（不是截图）<br>`project-diff.json` / `.patch` 可复核差异<br>收敛提交包 + AtomGit 双分支 + 2 个 tag |
+| 1 团队组建与调度 | 动态组队：一次任务只临时组一个小项目组；三级调度：任务、小组、具体 Agent；四维人才库：能力、家族、成本、健康；实际运行过一次最小 completion 才进 AVAILABLE | 8 传输与桥接协议 | 4 字节大端长度加 UTF-8 JSON 显式分帧；loopback 与 DSoftBus 可插拔，协议一行不改；ArkTS 网关 DSoftBusGateway.ets 只接协议；8 项离线测试：分帧 / 路由 / ACK / 广播 / 降级 |
+| 2 异构认知约束 | Critic 与 Planner 必须不同模型家族；Critic 之间两两不同（防同源同错）；同轮互不可见：没有「跟着说」这条路；team_builder.py 里是硬约束，不是提示词 | 9 OpenHarmony 兼容栈 | QEMU 双节点 + openEuler Embedded 22.03-LTS-SP4；hichain 信任建立 + CoAP 发现（fixbind shim）；L3：双向 17 字节定向载荷，verified = true；L4 最小 G3：criteria_passed = true（mock 决策） |
+| 3 异议生命周期 VDR | OPEN、VERIFYING、VALIDATED、RESOLVED、ARCHIVED 依次推进；无证据的反对永不生效；有未解决 VALIDATED，就只能 lock_disputed；有界：MAX_ROUNDS=2 / RESOLUTION_BUDGET=1 / 哈希去重 | 10 实验与统计复现 | 30 个任务、5 个种子、6 种方法 = 900 次真实运行；按任务聚合加配对 bootstrap 与 Bonferroni 校正；冻结配置 frozen_v1.json，改 N 只改配置不改代码；G3 1.000 / 1 次调用 / 170.0 tokens |
+| 4 计划权限与流程 | Plan Lock：锁的是「谁有权决定可以执行」；Review Gate：独立验收，每个任务最多 4 次；修复回环与重规划回环，预算显式声明；终态恰一次提交：单一权威路径 | 11 离线替身与质量门 | fake_models：替身模型让协议可离线全量验证；84 个测试文件覆盖门控、契约、回环、终态；verify_ 系列：就绪 / 编排 / 结构指标自检；tools/check_：提交材料与证据引用自检 |
+| 5 上下文与记忆纪律 | context_manager、context_pack、context_metrics；append-only：从不挖掉已发上下文重写；estimated_prefix_stability 自证没破坏缓存条件；context_boundary：边界明确，不靠猜 | 12 审计与取证 | 只读闭包审计 R1 到 R11（24 / 24 通过）；audit_run_evidence / audit_runstore_impact；canonical_trajectory：轨迹规范化，回放保真；evidence digest：证据指纹可比对 |
+| 6 调用契约与网关 | gateway.py：call() 永远返回 envelope，不抛；失败带 error.kind，上层看不到各家返回体差异；流式、直连与方言差异由 gateway 吸收；provider_policy：按家族与成本选路 | 13 金丝雀与就绪预检 | canary_readiness：跑真实模型前的就绪判定；canary_orchestration：金丝雀编排与留痕；preflight / verify_models：凭据与模型可用性；供应商异常（404/503）有专项韧性与留痕测试 |
+| 7 可观测与台账 | event_log：事件级留痕；run_store：run 级别可追溯；调用台账：request_id / agent_id / family / model / step；structural_metrics：结构指标可算 | 14 项目流水线与交付物 | project_builder / pipeline / runner 三段式；交付物真的写进工作区并物化（不是截图）；project-diff.json / .patch 可复核差异；收敛提交包 + AtomGit 双分支 + 2 个 tag |
 
 </details>
 
 ## 创新点（八项，逐条挂证据）
 
-### 一 · 我们不求共识，只求「每条有证据的反对都被解决」
+### 一，我们不求共识，只求「每条有证据的反对都被解决」
 
 大多数多 Agent 方案的判据是「大家一致了没有」。我们把判据换掉了：
-反对**必须带证据**才生效，有效反对**必须被解决**才允许锁定。
-没证据的反对不会阻断流程，有证据的反对谁也压不下去，只要还存在未解决的 `VALIDATED` 异议，
-结论只能是 `lock_disputed`。这一条把「没人反对」和「已经解决」彻底拆开。
-`engine/vdc_lite.py`
+反对必须带证据才生效，有效反对必须被解决才允许锁定。
+没证据的反对不会阻断流程，有证据的反对谁也压不下去，只要还存在未解决的 VALIDATED 异议，
+结论只能是 lock_disputed。这一条把「没人反对」和「已经解决」彻底拆开。
+engine/vdc_lite.py
 
-### 二 · 异构认知是硬约束，写死在组队逻辑里
+### 二，异构认知是硬约束，写死在组队逻辑里
 
-让几个 Agent 共享完整推理，它们就会说一样的话。我们的做法是**结构上不给这条路**：
+让几个 Agent 共享完整推理，它们就会说一样的话。我们的做法是结构上不给这条路：
 同轮批评者互不可见；Critic 与 Planner 必须不同模型家族；Critic 之间两两不同。
-不是「多问几个模型」，是防同源模型同错。`engine/team_builder.py`
+不是「多问几个模型」，是防同源模型同错。engine/team_builder.py
 
-### 三 · 两套权限：锁计划的人，不一定是判验收的人
+### 三，两套权限：锁计划的人，不一定是判验收的人
 
 计划锁定（Plan Lock）管的是「谁有权决定这件事可以开始执行」；
 验收（Review Gate）管的是「交付物是否真的达标」。两条线分开跑，
 模型在两边都只能提供认知，说「完成」不算完成。而且验收有上限，每个任务最多问 4 次。
-`engine/P1A-Plan-Lock-DAG.md`、`engine/P1D-交叉验收.md`、`engine/review_gate.py`
+engine/P1A-Plan-Lock-DAG.md、engine/P1D-交叉验收.md、engine/review_gate.py
 
-### 四 · 双层审计：计划期契约门 + 只读闭包审计
+### 四，双层审计：计划期契约门加只读闭包审计
 
 第一层挡在派发之前：证据必须此刻读得到、必须能被评审看见、极性必须声明式、CLI 入口形态唯一、
-每条已解决的异议都要有覆盖指派。第二层在运行结束后独立复核 R1 到 R11，**审计器是只读的**：
+每条已解决的异议都要有覆盖指派。第二层在运行结束后独立复核 R1 到 R11，审计器是只读的：
 它改不了被测对象，被测对象也不能自己宣布通过。
-`engine/planner_dispatch.py`、`engine/_closure_final.py`、`engine/EVIDENCE-RUNS/r191/closure-24of24.log`
+engine/planner_dispatch.py、engine/_closure_final.py、engine/EVIDENCE-RUNS/r191/closure-24of24.log
 
-### 五 · 计量纪律：`unknown` 就是 `unknown`
+### 五，计量纪律：unknown 就是 unknown
 
-token 数据分三级：`fact`（权威响应/台账）、`computed`（我们自己算得准）、`estimated`（必须带 `estimated_` 前缀）。
-供应商不给 `cached_tokens`，我们就写 `unknown`，**不写 0，也不写一个好看的百分比**。
+token 数据分三级：fact（权威响应/台账）、computed（我们自己算得准）、estimated（必须带 estimated_ 前缀）。
+供应商不给 cached_tokens，我们就写 unknown，不写 0，也不写一个好看的百分比。
 别人 README 里的「缓存命中率 95%」，在这里是不允许出现的。
-`engine/0-1A-Token-Accounting.md`、`engine/0-1B-Token-Budget-Shadow.md`
+engine/0-1A-Token-Accounting.md、engine/0-1B-Token-Budget-Shadow.md
 
-### 六 · 可恢复 run 带指纹锁
+### 六，可恢复 run 带指纹锁
 
-恢复走 `workflow_fingerprint`：代码变了，旧 run **拒绝静默恢复**，逼你显式处理。
+恢复走 workflow_fingerprint：代码变了，旧 run 拒绝静默恢复，逼你显式处理。
 避免的是最隐蔽的一类事故，拿着错的血缘继续跑，还相信自己有可恢复性。
-`engine/vdc_resumable.py`、`engine/P0-可恢复Run.md`
+engine/vdc_resumable.py、engine/P0-可恢复Run.md
 
-### 七 · 一套协议，换传输不改一行
+### 七，一套协议，换传输不改一行
 
 协商协议与传输解耦：从 loopback 换到 DSoftBus，Bid / Calibration / Allocation / Cross-check / Lock
 一行都不用动。桥接协议本身有 8 项离线测试覆盖分帧、路由、ACK、广播与降级。
-`src/ohcobid/transport/dsoftbus.py`、`adapters/ohos/README.md`
+src/ohcobid/transport/dsoftbus.py、adapters/ohos/README.md
 
-### 八 · 把「没有 Python 绑定的平台 API」接成可离线验证的契约
+### 八，把「没有 Python 绑定的平台 API」接成可离线验证的契约
 
 OpenHarmony 的分布式能力只通过 ArkTS 暴露，没有 Python 绑定。我们的拆法让进度不被设备卡住：
 协议、实验、指标全都能在没有设备的情况下跑完，ArkTS 侧只剩一件事，把同一套协议接到 DSoftBus。
-`adapters/ohos/DSoftBusGateway.ets`、`adapters/ohos/README.md`
+adapters/ohos/DSoftBusGateway.ets、adapters/ohos/README.md
 
 ## 其余工程细节（不在首屏展开）
 
 首屏只讲四个机制创新（反对闭环 / 异构认知 / 两套权限 / 协议解耦）。
-资源锁、回放保真、指纹锁、计量纪律等实现细节统一收在 [`docs/IMPLEMENTATION-NOTES.md`](docs/IMPLEMENTATION-NOTES.md) —— 它们**是工程基本功，不当作创新点**。
+资源锁、回放保真、指纹锁、计量纪律等实现细节统一收在 docs/IMPLEMENTATION-NOTES.md，它们是工程基本功，不当作创新点。
 
 （原「十六个硬点」整段已移入上述文档，内容一字未删。）
 
@@ -261,66 +257,64 @@ OpenHarmony 的分布式能力只通过 ArkTS 暴露，没有 Python 绑定。�
 
 三个硬约束，都写在代码里，不是提示词里的建议：
 
-- **同轮批评者互不可见。** 谁也不知道别人说了什么，所以没有「跟着说」这条路。
-- **强制异构模型家族。** Critic 与 Planner 必须不同家族，Critic 之间也两两不同。同源模型容易同错。
-- **异议必须带证据，没证据的反对不生效。** 系统按「反对是否有证据、是否被解决」决定能不能锁定，
-  不按多数票。这条把「有人不同意」和「有人反对并且有理由」分开了。
+- 同轮批评者互不可见。 谁也不知道别人说了什么，所以没有「跟着说」这条路。
+- 强制异构模型家族。 Critic 与 Planner 必须不同家族，Critic 之间也两两不同。同源模型容易同错。
+- 异议必须带证据，没证据的反对不生效。 系统按「反对是否有证据、是否被解决」决定能不能锁定，
+ 不按多数票。这条把「有人不同意」和「有人反对并且有理由」分开了。
 
-异议生命周期（VDR）管最后一段：`OPEN`、`VERIFYING`、`VALIDATED`、`RESOLVED`、`ARCHIVED` 依次推进。
-有界：`MAX_ROUNDS = 2`、`RESOLUTION_BUDGET = 1`、按内容哈希去重、归档不能重开。
-异议由规则校验器产生，**不多花模型调用**（实测 `mean_llm_calls` 是基线的 1.03 倍）。
+异议生命周期（VDR）管最后一段：OPEN、VERIFYING、VALIDATED、RESOLVED、ARCHIVED 依次推进。
+有界：MAX_ROUNDS = 2、RESOLUTION_BUDGET = 1、按内容哈希去重、归档不能重开。
+异议由规则校验器产生，不多花模型调用（实测 mean_llm_calls 是基线的 1.03 倍）。
 
 ## 同样的活，更少的 token：我们把它当工程做
 
 省 token 不是喊口号，是三层东西撑起来的：
 
-**一、少调用。** 一个任务一次模型调用（G3 = 1 次），比一轮 Debate 的 6 次少 5 次。
+一、少调用。 一个任务一次模型调用（G3 = 1 次），比一轮 Debate 的 6 次少 5 次。
 成功率没有变差：两组都是 1.000。
 
-**二、能不出网就不出网。** 调度层有 memo 再用：命中一次 memo，就是**一次 0 token 的调用**
-（`memo_hit_rate` 是我们自己可算的事实，不依赖供应商）。这类「网络调用数」在计量层里是 `computed` 级别，
+二、能不出网就不出网。 调度层有 memo 再用：命中一次 memo，就是一次 0 token 的调用
+（memo_hit_rate 是我们自己可算的事实，不依赖供应商）。这类「网络调用数」在计量层里是 computed 级别，
 自己算得准，不猜。
 
-**三、给供应商创造缓存条件，并且证明我们没破坏它。** 计量层有两个指标：
-`estimated_prefix_stability`（相邻调用的最长公共前缀占本次消息数的比例）与
-`prefix_stability_append_only`（上一次 prompt 是否整体仍是本次的前缀，= 1.0 表示「只追加、不改写」没被破坏）。
-换句话说：**我们从不把已经发过的上下文挖掉重写**，供应商那边的前缀缓存才有机会命中。
+三、给供应商创造缓存条件，并且证明我们没破坏它。 计量层有两个指标：
+estimated_prefix_stability（相邻调用的最长公共前缀占本次消息数的比例）与
+prefix_stability_append_only（上一次 prompt 是否整体仍是本次的前缀，= 1.0 表示「只追加、不改写」没被破坏）。
+换句话说：我们从不把已经发过的上下文挖掉重写，供应商那边的前缀缓存才有机会命中。
 
-> 市面上爱写「缓存命中率 XX%」。我们写不了 ， 供应商在现有 15 次调用里**一次都没返回** `cached_tokens`，
-> 所以这一项在我们的报告里是 `unknown`，**不是 0，也不是 95%**。引擎的纪律是：`fact` / `computed` / `estimated`
-> 三级分开，估算字段必须带 `estimated_` 前缀，供应商不给就写 `unknown`。
-> 见 [`0-1A-Token-Accounting.md`](engine/0-1A-Token-Accounting.md)（18 项离线验收测试）与
-> [`0-1B-Token-Budget-Shadow.md`](engine/0-1B-Token-Budget-Shadow.md)（影子预算：策略文件写 `enforce` 也会被降级为 shadow 并留痕）。
+> 市面上爱写「缓存命中率 XX%」。我们写不了 ， 供应商在现有 15 次调用里一次都没返回 cached_tokens，
+> 所以这一项在我们的报告里是 unknown，不是 0，也不是 95%。引擎的纪律是：fact / computed / estimated
+> 三级分开，估算字段必须带 estimated_ 前缀，供应商不给就写 unknown。
+> 见 engine/0-1A-Token-Accounting.md（18 项离线验收测试）与
+> engine/0-1B-Token-Budget-Shadow.md（影子预算：策略文件写 enforce 也会被降级为 shadow 并留痕）。
 
 ## 分工与工作能力：一个人给目标，系统自己走完
 
-```
 目标
-  → 协商控制门（组队 / 盲批判 / 证据门控 / 锁计划）
-  → 真实规划出任务清单，过计划期契约门
-  → 逐任务派发 → Worker 交付 → ReviewGate 独立验收
-  → 全部必需任务 DONE
-  → PROJECT SUCCESS（终态只提交一次）
-  → 只读闭包审计 R1–R11：24 / 24
-```
+ → 协商控制门（组队 / 盲批判 / 证据门控 / 锁计划）
+ → 真实规划出任务清单，过计划期契约门
+ → 逐任务派发 → Worker 交付 → ReviewGate 独立验收
+ → 全部必需任务 DONE
+ → PROJECT SUCCESS（终态只提交一次）
+ → 只读闭包审计 R1–R11：24 / 24
 
-- **动态组队 + 三级调度**：人才库按能力、家族、成本、健康四维登记，**必须真的通过一次最小 completion
-  才能进 `AVAILABLE`**（不允许「自称可用」）。一次任务只临时组一个小项目组。
-- **权限分离**：模型管认知，程序管权限。计划锁定与验收分开跑，模型说「完成」不算完成。
-- **验收有界**：每个任务最多问验收器 4 次，实测 `[1,1,1,1]`。
-- **交付真的落地**：这次运行的产物 `pipeline-result.json`、`artifacts/project-result.json` 都在
-  [`engine/EVIDENCE-RUNS/r191/`](engine/EVIDENCE-RUNS/r191) 里，不是截图。
+- 动态组队加三级调度：人才库按能力、家族、成本、健康四维登记，必须真的通过一次最小 completion
+ 才能进 AVAILABLE（不允许「自称可用」）。一次任务只临时组一个小项目组。
+- 权限分离：模型管认知，程序管权限。计划锁定与验收分开跑，模型说「完成」不算完成。
+- 验收有界：每个任务最多问验收器 4 次，实测 [1,1,1,1]。
+- 交付真的落地：这次运行的产物 pipeline-result.json、artifacts/project-result.json 都在
+ engine/EVIDENCE-RUNS/r191/ 里，不是截图。
 
 计划期契约门挡在派发之前：证据必须此刻读得到、必须能被评审看见、极性必须写清楚、CLI 入口形态唯一、
-每条已解决的异议都要有 `coverage` 指派。这些门的作用是让「看起来跑通了」在执行前就露馅。
+每条已解决的异议都要有 coverage 指派。这些门的作用是让「看起来跑通了」在执行前就露馅。
 
 ## 边界与口径
 
 | 项 | 说明 |
 |---|---|
 | 真机 | 未在 OpenHarmony 真机部署 |
-| L4 决策 | `criteria_passed = true`，其中 agent 决策为 mock |
-| 缓存命中率 | 供应商未返回该字段，就记为 `unknown`，不填数 |
+| L4 决策 | criteria_passed = true，其中 agent 决策为 mock |
+| 缓存命中率 | 供应商未返回该字段，就记为 unknown，不填数 |
 | token | 只给表格与来源，不给百分比 |
 | 主实验 | 900 次运行在 loopback 上完成，跨设备能力由冻结的桥单独主张 |
 
@@ -328,124 +322,121 @@ OpenHarmony 的分布式能力只通过 ArkTS 暴露，没有 Python 绑定。�
 
 | 位置 | 内容 |
 |---|---|
-| [`ENGINE-OVERVIEW.md`](ENGINE-OVERVIEW.md) | 引擎一页说明（机制、证据、边界） |
-| [`engine/`](engine) | 引擎全量：源码、测试、报告、[`competition-delivery/`](engine/competition-delivery)、[`competition-evidence-audit/`](engine/competition-evidence-audit)、[`results/`](engine/results) |
-| [`deliverables/converged-submission-rc2/`](deliverables/converged-submission-rc2) | 收敛后的提交包，单源口径见 [`SUBMISSION-INDEX.md`](deliverables/converged-submission-rc2/SUBMISSION-INDEX.md) |
-| [`adapters/ohos/`](adapters/ohos) | OpenHarmony 侧适配层与 QEMU 证据 |
-| [`docs/使用手册.md`](docs/使用手册.md) | 完整操作手册 |
-| [`deliverables/开发设计文档-赛道一（脱敏）.docx`](deliverables/开发设计文档-赛道一（脱敏）.docx) | **赛事《开发设计文档》——按官方模板填写**（docx，模板结构完整保留；仅隐去学校与姓名）；同目录另有可在线浏览的 [`.md` 版](deliverables/开发设计文档-赛道一.md) |
+| ENGINE-OVERVIEW.md | 引擎一页说明（机制、证据、边界） |
+| engine/ | 引擎全量：源码、测试、报告、competition-delivery/（engine/competition-delivery）、competition-evidence-audit/（engine/competition-evidence-audit）、results/（engine/results） |
+| deliverables/converged-submission-rc2/ | 收敛后的提交包，单源口径见 deliverables/converged-submission-rc2/SUBMISSION-INDEX.md |
+| adapters/ohos/ | OpenHarmony 侧适配层与 QEMU 证据 |
+| docs/使用手册.md | 完整操作手册 |
+| deliverables/开发设计文档-赛道一（脱敏）.docx（deliverables/开发设计文档-赛道一（脱敏）.docx） | 赛事《开发设计文档》，按官方模板填写（docx，模板结构完整保留；仅隐去学校与姓名）；同目录另有可在线浏览的 .md 版（deliverables/开发设计文档-赛道一.md） |
 
 Apache-2.0。
 
 ## 在 HarmonyOS 设备上运行（原生 App）
 
-<p align="center"><img src="docs/assets/device-offline-demo.png" alt="在 HarmonyOS 7.0.0 设备上运行的界面" width="88%"></p>
+（横幅图见 docs/assets/device-offline-demo.png）
 
-运行证据（真编 / 装机 / 前台运行 / 离线演示截图 / 服务端访问记录）见 [deliverables/converged-submission-rc2/DEVICE-RUN-EVIDENCE.md](deliverables/converged-submission-rc2/DEVICE-RUN-EVIDENCE.md)。
+运行证据（真编 / 装机 / 前台运行 / 离线演示截图 / 服务端访问记录）见 deliverables/converged-submission-rc2/DEVICE-RUN-EVIDENCE.md。
 
-仓库内含**可构建的原生 HarmonyOS 工程** [`ohos-app/`](ohos-app/README-BUILD.md)：ArkUI + `@ohos.net.http`，不使用 Web 组件；功能见下表。装到鸿蒙需要 DevEco Studio + 华为账号自动签名。
+仓库内含可构建的原生 HarmonyOS 工程 ohos-app/README-BUILD.md：ArkUI 与 @ohos.net.http，不使用 Web 组件；功能见下表。装到鸿蒙需要 DevEco Studio + 华为账号自动签名。
 
 ### 本机快速验证（无需连接设备）
 
-```bash
-python ohos-app/verify-structure.py   # 工程完整性 70 项
-python ohos-app/contract-test.py      # App 与主机接口契约 15 项
-```
+bash
+python ohos-app/verify-structure.py # 工程完整性 70 项
+python ohos-app/contract-test.py # App 与主机接口契约 15 项
 
 ### 临时回退路径（仅排查网络用，不是目标形态）
 
-主机侧：`python tools/dashboard_v2_server.py --host 0.0.0.0 --port 8001`
-鸿蒙侧：浏览器打开 `http://<主机局域网IP>:8001`
+主机侧：python tools/dashboard_v2_server.py --host 0.0.0.0 --port 8001
+鸿蒙侧：浏览器打开 http://<主机局域网IP>:8001
 
-鸿蒙上的这一步是**交互与展示**；协商与实验都运行在主机侧。完整步骤、防火墙与留证方式见
-[`docs/DEVICE-RUNBOOK.md`](docs/DEVICE-RUNBOOK.md)；要装成 App（出 HAP）见 [`ohos-app/README-BUILD.md`](ohos-app/README-BUILD.md)。
+鸿蒙上的这一步是交互与展示；协商与实验都运行在主机侧。完整步骤、防火墙与留证方式见
+docs/DEVICE-RUNBOOK.md；要装成 App（出 HAP）见 ohos-app/README-BUILD.md。
 
 ## 配置
 
-想接真实模型时才需要配置。复制 `.env.example` 为 `.env`，填三个键：
+想接真实模型时才需要配置。复制 .env.example 为 .env，填三个键：
 
 | 键 | 用途 |
 |---|---|
-| `DEEPSEEK_API_KEY` | 模型访问凭据（**不要提交到仓库**） |
-| `OHCOBID_LLM_BASE_URL` | 模型网关地址（可指向自建中转） |
-| `OHCOBID_LLM_MODEL` | 模型名 |
+| DEEPSEEK_API_KEY | 模型访问凭据（不要提交到仓库） |
+| OHCOBID_LLM_BASE_URL | 模型网关地址（可指向自建中转） |
+| OHCOBID_LLM_MODEL | 模型名 |
 
-不配也能跑：上面「快速开始」里的演示与测试全部离线，`provider_calls = 0`。
+不配也能跑：上面「快速开始」里的演示与测试全部离线，provider_calls = 0。
 
 ## 项目结构
 
 OH-CoBid-Lite/
-src/ohcobid/          协商协议、VDR 异议生命周期、实验与传输实现
-tests/                仓库测试
-tools/                demo、只读控制台、证据校验器、L4 relay
-adapters/ohos/        OpenHarmony 侧适配层：ArkTS 网关契约、C 探针、QEMU 证据
-results/              实验与 L4 结果 JSON
-docs/                 设计、实验规格、状态板、复盘
-deliverables/         提交物：收敛后的提交包 converged-submission-rc2/
-engine/               协商内核全量：源码、测试、文档、报告、证据审计
-experiments/          实验定义
-datasets/             数据集
-```
+src/ohcobid/ 协商协议、VDR 异议生命周期、实验与传输实现
+tests/ 仓库测试
+tools/ demo、只读控制台、证据校验器、L4 relay
+adapters/ohos/ OpenHarmony 侧适配层：ArkTS 网关契约、C 探针、QEMU 证据
+results/ 实验与 L4 结果 JSON
+docs/ 设计、实验规格、状态板、复盘
+deliverables/ 提交物：收敛后的提交包 converged-submission-rc2/
+engine/ 协商内核全量：源码、测试、文档、报告、证据审计
+experiments/ 实验定义
+datasets/ 数据集
 
 ## 文档索引
 
-修订记录见 [`CHANGELOG.md`](CHANGELOG.md)。
+修订记录见 CHANGELOG.md。
 
 | 文档 | 看什么 |
 |---|---|
-| [`REPO-INTRO.md`](docs/REPO-INTRO.md) | 仓库介绍（一句话 / 短版 / 长版 / 关键词） |
-| [`ENGINE-OVERVIEW.md`](ENGINE-OVERVIEW.md) | 引擎一页说明 |
-| [`docs/architecture.md`](docs/architecture.md) | 系统结构 |
-| [`docs/protocol.md`](docs/protocol.md) | 协商协议 |
-| [`docs/experiment_spec.md`](docs/experiment_spec.md) | 实验规格（怎么跑的 900 次） |
-| [`docs/execution_status.md`](docs/execution_status.md) | 执行状态板（含 L3/L4 复现记录） |
-| [`docs/使用手册.md`](docs/使用手册.md) | 完整操作手册 |
-| [`docs/retrospective.md`](docs/retrospective.md) | 复盘 |
-| [`docs/通信底座冻结-v1.0.md`](docs/通信底座冻结-v1.0.md) | 通信底座冻结说明 |
-| [`docs/ohos_native_design.md`](docs/ohos_native_design.md) | OpenHarmony 侧设计（含未做部分） |
-| [`engine/0-1A-Token-Accounting.md`](engine/0-1A-Token-Accounting.md) | token 计量层与数据分级纪律 |
-| [`engine/0-1B-Token-Budget-Shadow.md`](engine/0-1B-Token-Budget-Shadow.md) | 影子预算 |
-| [`engine/P0-可恢复Run.md`](engine/P0-可恢复Run.md) | 可恢复 run |
-| [`engine/P1A-Plan-Lock-DAG.md`](engine/P1A-Plan-Lock-DAG.md) | 计划锁定到 DAG |
-| [`engine/P1D-交叉验收.md`](engine/P1D-交叉验收.md) | 交叉验收 |
-| [`deliverables/converged-submission-rc2/SUBMISSION-INDEX.md`](deliverables/converged-submission-rc2/SUBMISSION-INDEX.md) | 提交面单源口径 |
+| docs/REPO-INTRO.md | 仓库介绍（一句话 / 短版 / 长版 / 关键词） |
+| ENGINE-OVERVIEW.md | 引擎一页说明 |
+| docs/architecture.md | 系统结构 |
+| docs/protocol.md | 协商协议 |
+| docs/experiment_spec.md | 实验规格（怎么跑的 900 次） |
+| docs/execution_status.md | 执行状态板（含 L3/L4 复现记录） |
+| docs/使用手册.md | 完整操作手册 |
+| docs/retrospective.md | 复盘 |
+| docs/通信底座冻结-v1.0.md | 通信底座冻结说明 |
+| docs/ohos_native_design.md | OpenHarmony 侧设计（含未做部分） |
+| engine/0-1A-Token-Accounting.md | token 计量层与数据分级纪律 |
+| engine/0-1B-Token-Budget-Shadow.md | 影子预算 |
+| engine/P0-可恢复Run.md | 可恢复 run |
+| engine/P1A-Plan-Lock-DAG.md | 计划锁定到 DAG |
+| engine/P1D-交叉验收.md | 交叉验收 |
+| deliverables/converged-submission-rc2/SUBMISSION-INDEX.md | 提交面单源口径 |
 
 ## 复现实验与校验
 
 仓库自带证据校验器，它们不改任何东西，只检查：
 
-```bash
-python tools/check_submission.py            # 提交材料自检
-python tools/check_l4_evidence.py           # L4 证据自检
-python tools/check_evidence_citations.py    # 证据引用自检
-python tools/run_artifact_checks.ps1        # 产物检查（含演示稿主张核验）
-```
+bash
+python tools/check_submission.py # 提交材料自检
+python tools/check_l4_evidence.py # L4 证据自检
+python tools/check_evidence_citations.py # 证据引用自检
+python tools/run_artifact_checks.ps1 # 产物检查（含演示稿主张核验）
 
 QEMU 侧复现步骤（起两节点 → 重建信任 → L3 自检 → 正式 L4）见
-[`deliverables/converged-submission-rc2/docs/RC2-OHOS-L4-PREREQUISITES.md`](deliverables/converged-submission-rc2/docs/RC2-OHOS-L4-PREREQUISITES.md)；
-主实验的配置与判定见 [`docs/experiment_spec.md`](docs/experiment_spec.md)。
+deliverables/converged-submission-rc2/docs/RC2-OHOS-L4-PREREQUISITES.md；
+主实验的配置与判定见 docs/experiment_spec.md。
 
 ## 更多
 
-路线图 [`docs/ROADMAP.md`](docs/ROADMAP.md) · 常见问题 [`docs/FAQ.md`](docs/FAQ.md) · 参与与反馈 [`CONTRIBUTING.md`](CONTRIBUTING.md) · 修订记录 [`CHANGELOG.md`](CHANGELOG.md)
+路线图 docs/ROADMAP.md，常见问题 docs/FAQ.md，参与与反馈 CONTRIBUTING.md，修订记录 CHANGELOG.md
 
 ## 许可与致谢
 
-Apache-2.0，见 [`LICENSE`](LICENSE)。
+Apache-2.0，见 LICENSE。
 
 本项目在通信侧依赖并感谢这些开源成果：OpenHarmony / DSoftBus（分布式软总线）、
-openEuler Embedded（QEMU 评估镜像）、以及华为云 ModelArts/`huaweicloud` 相关开发工具链的支持。
+openEuler Embedded（QEMU 评估镜像）、以及华为云 ModelArts/huaweicloud 相关开发工具链的支持。
 
-`engine/` 目录为该作品协商内核的实现与运行证据，纳入清单与发布前脱敏记录见
-[`engine/INCLUSION-MANIFEST.md`](engine/INCLUSION-MANIFEST.md)。
+engine/ 目录为该作品协商内核的实现与运行证据，纳入清单与发布前脱敏记录见
+engine/INCLUSION-MANIFEST.md。
 
 <!-- REV9-EMULATOR -->
 
 ## Contact
 
-**稚辰.** · 上海 · 本科在读 · 方向：AI 前沿与 Agent 系统
-邮箱：[1024111787@qq.com](mailto:1024111787@qq.com) · 备用：[zhic436@gmail.com](mailto:zhic436@gmail.com)
-更多（想找我聊什么）：[`CONTACT.md`](CONTACT.md)
+稚辰.，上海，本科在读，方向：AI 前沿与 Agent 系统
+邮箱：1024111787@qq.com（mailto:1024111787@qq.com），备用：zhic436@gmail.com（mailto:zhic436@gmail.com）
+更多（想找我聊什么）：CONTACT.md
 
 ## 测试口径：两个测试集合
 
@@ -453,13 +444,12 @@ openEuler Embedded（QEMU 评估镜像）、以及华为云 ModelArts/`huaweiclo
 
 | 集合 | 位置 | 数量 | 依赖 | 默认是否执行 |
 |---|---|---|---|---|
-| 离线单测 | `tests/` | **356** 项 | 零依赖 | 默认（`testpaths = ["tests"]`） |
-| 引擎侧测试 | `engine/` | 84 个文件 | 多数需要**真实模型凭据**（`engine/.env`），部分时序/平台敏感 | 不在默认 `pytest` 里 |
+| 离线单测 | tests/ | 356 项 | 零依赖 | 默认（testpaths = ["tests"]） |
+| 引擎侧测试 | engine/ | 84 个文件 | 多数需要真实模型凭据（engine/.env），部分时序/平台敏感 | 不在默认 pytest 里 |
 
-```bash
-python -m pytest -q                                    # 离线集合（356 项，约 2 到 3 分钟）
-python -m pytest -q --ignore=tests/test_bridge_channel_evidence.py --ignore=tests/test_robustness.py --ignore=tests/test_l4_gateway_relay.py   # 快集，本机实测 53 秒
-```
+bash
+python -m pytest -q # 离线集合（356 项，约 2 到 3 分钟）
+python -m pytest -q --ignore=tests/test_bridge_channel_evidence.py --ignore=tests/test_robustness.py --ignore=tests/test_l4_gateway_relay.py # 快集，本机实测 53 秒
 
-历史证据里出现的 `709 passed` 是**引擎那一轮** `canonical pytest -q` 的记录，**口径包含 `engine/` 侧测试**，
+历史证据里出现的 709 passed 是引擎那一轮 canonical pytest -q 的记录，口径包含 engine/ 侧测试，
 不是"任何人 clone 下来跑默认 pytest 就能复现 709"。我们选择把这条写清楚，而不是拿它当免检徽章。
