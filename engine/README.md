@@ -1,54 +1,52 @@
-# CoBid-Desk
+# engine/ 目录说明
 
-多模型 Agent 团队工作台。**独立目录，与已冻结已提交的 `D:/OH-CoBid-Lite` 无关。**
+> 这个目录是引擎全量：源码、测试、报告、证据。**打开时会看到很多 `_fire_rNNN.py`，它们是证据，不是垃圾。**
+> 本文件解释为什么目录长这样，以及从哪里开始读。
 
-一句话定位：**模型是人才，Agent 是岗位，Team Builder 是项目经理。**
-不造 AI 群聊，造 AI 公司：人才库可以很大，但一次任务只临时组一个小项目组。
+## 一分钟看懂
 
-## 三层底座
-
-| 模块 | 职责 | 关键不变量 |
-|---|---|---|
-| `gateway.py` | 统一调用契约。上层永远看不到某家返回体长什么样 | `call()` 永远返回 envelope，不抛；失败带 `error.kind` |
-| `registry.py` | AI 人才库（能力 / family / 成本 / 健康 四维） | **必须真的通过一次最小 completion 才能进 AVAILABLE** |
-| `team_builder.py` | 任务入口 + 三级调度 + 动态组队 | Critic 必须来自**与 Planner 不同的 family**，且 Critic 之间两两不同族 |
-
-## 还有
-
-| 文件 | 说明 |
+| 你想做什么 | 从这里开始 |
 |---|---|
-| `vdc_lite.py` | VDC-Lite v1 主逻辑：Planner → 异构 Critic 盲审 → 异议账本 → Evidence Gate → Verifier → 定向修订 → Lock |
-| `models.json` | 人才库数据（含每个模型的实测状态与失败原因） |
-| `verify_models.py` | 带预算的验证入口：`python verify_models.py 2`（默认只验 2 个，不搞测试黑洞） |
-| `smoke.py` | 连通性 smoke，失败时打印原始响应体 |
-| `test_platform.py` / `test_vdc_lite.py` / `test_desk_offline.py` | 离线测试 **19 + 15 + 6 = 40 全绿**，全 mock，零真实调用 |
-| `VDC-Lite-设计.md` | 设计稿 |
+| 看引擎做了什么 | [`EVIDENCE-RUNS/r191/`](EVIDENCE-RUNS/r191)（一次完整跑：24/24 闭包审计）|
+| 看机制设计 | 根目录 [`ENGINE-OVERVIEW.md`](../ENGINE-OVERVIEW.md) |
+| 跑测试 | 仓库根 `python -m pytest -q`（`tests/` 那套）；本目录的 `test_*.py` 属引擎侧，多数需真实模型凭据 |
+| 看历史证据 | 本目录各 `*.md` 报告 + `EVIDENCE-RUNS/` |
 
-## 硬约束（写死在代码里，不是注释）
+## 为什么顶层有这么多文件
 
-1. 异构按 `family` 算，不按模型名算。`GPT-A + GPT-B` 不算，`GLM-4.6 + GLM-5.3` 也不算。
-2. 模型只能**提议**证据；程序决定证据是否合法并负责执行。
-   `evidence.kind = none` 的异议**永远不能**让结果变成 `VERIFIED`，最高 `REVIEWED`。
-3. `blocking` 级未解决异议存在时，`execution_allowed = false`。
-4. 同一轮 Critic **互相看不见对方的意见**（防信息级联），有单测钉住。
+`engine/` 顶层共 **556** 个文件 + **14** 个子目录。多数是**一次性驱动脚本**，它们被流水线日志逐条登记，构成「这一轮由谁跑、跑了什么」的历史记录 —— 所以**刻意保留在原来的位置**，没有归档进子目录：
 
-## 用法
+| 前缀 | 数量 | 用途 | 是否可删 |
+|---|---|---|---|
+| `_fire_rNNN.py` | **153** | 逐轮触发脚本，被 `EVIDENCE-RUNS/r191/pipeline-result.json` 记录 | ❌ 不删（历史事件记录）|
+| `_audit*.py` / `_closure*.py` | 3 / 2 | 审计与闭包检查脚本 | ❌ 同上 |
+| `test_*.py` | 72 | 引擎侧测试（多数需要真实模型凭据，`engine/.env`）| ❌ 保留 |
+| `*.md` | 36 | 各阶段报告 | ❌ 证据 |
+| 其他 | 290 | 引擎主流程与配置 | 视情况 |
+
+## 子目录
+
+- `.project_memory/`（0 文件）
+- `EVIDENCE-RUNS/`（3 文件）
+- `_tmp_worker_prov.json/`（1 文件）
+- `borrow-matrix/`（10 文件）
+- `canary/`（125 文件）
+- `competition-delivery/`（172 文件）
+- `competition-evidence-audit/`（112 文件）
+- `demo-runs/`（391 文件）
+- `demo-ws/`（40 文件）
+- `docs/`（6 文件）
+- `real-runs/`（13 文件）
+- `results/`（411 文件）
+- `sandbox/`（4 文件）
+- `test-fixtures/`（1 文件）
+
+## 一次完整跑的入口
 
 ```
-cd D:\CoBid-Desk
-python verify_models.py 2        # 验证 2 个 UNVERIFIED 模型并写回 models.json
-python smoke.py                  # 连通性 + 结构化输出
-python test_platform.py          # 离线回归，不需要网络
+engine/EVIDENCE-RUNS/r191/
+  pipeline-result.json   ← 逐任务结果
+  closure-24of24.log     ← 只读闭包审计日志（24/24）
 ```
 
-凭据只存在于 `.env`（已 gitignore）；`models.json` 里只写引用名，不写值。
-
-## 当前人才库快照（2026-09-19）
-
-- 注册 8 个：**AVAILABLE 2 / UNAVAILABLE 6**，可用 family = `openai-gpt`、`zhipu-glm`
-- 因此 **Level 1 可跑**（1 planner + 1 critic）；Level 2/3 需要更多可用 family
-
-## 下一刀（未做）
-
-把 `vdc_lite.py` 接到 `registry` + `team_builder` 上（现在它还用自己的 `vdc_config.json`）。
-再加：异议去重合并、历史可靠度、任务分派与认领。
+**口径**：本目录的测试与实验是**引擎侧**的；仓库默认 `pytest` 只跑 `tests/`（离线集合）。两者不要混为一谈。
