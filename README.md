@@ -435,7 +435,7 @@ openEuler Embedded（QEMU 评估镜像）、以及华为云 ModelArts/`huaweiclo
 ## Contact
 
 **稚辰.** · 上海 · 本科在读 · `1024111787@qq.com` · 方向：AI 前沿与 Agent 系统
-邮箱：[](mailto:) · 备用：[zhic436@gmail.com](mailto:zhic436@gmail.com)
+邮箱：[1024111787@qq.com](mailto:1024111787@qq.com) · 备用：[zhic436@gmail.com](mailto:zhic436@gmail.com)
 更多（想找我聊什么）：[`CONTACT.md`](CONTACT.md)
 ## 测试口径（重要，别被数字误导）
 
