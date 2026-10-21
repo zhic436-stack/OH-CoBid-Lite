@@ -384,7 +384,7 @@ OH-CoBid-Lite/
 
 | 文档 | 看什么 |
 |---|---|
-| [`REPO-INTRO.md`](REPO-INTRO.md) | 仓库介绍（一句话 / 短版 / 长版 / 关键词） |
+| [`REPO-INTRO.md`](docs/REPO-INTRO.md) | 仓库介绍（一句话 / 短版 / 长版 / 关键词） |
 | [`ENGINE-OVERVIEW.md`](ENGINE-OVERVIEW.md) | 引擎一页说明 |
 | [`docs/architecture.md`](docs/architecture.md) | 系统结构 |
 | [`docs/protocol.md`](docs/protocol.md) | 协商协议 |
