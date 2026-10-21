@@ -33,9 +33,9 @@
 
 完整版（含 30 秒可背版本）见 [`docs/SCENARIO-30S.md`](docs/SCENARIO-30S.md)。
 
-## 先说要什么、不要什么（省得你猜）
+## 先把边界说清楚
 
-我们不打算让你相信一个漂亮的 demo，所以先把边界摊开：
+为避免口径混淆，这里先说明我们主张什么、不主张什么：
 
 **我们主张的**：VDR 异议闭环机制本身；以及「每条断言都挂证据」的纪律（断言-证据矩阵、`unknown` 不填 0、失败自曝）。
 
@@ -391,7 +391,7 @@ OH-CoBid-Lite/
 | [`docs/experiment_spec.md`](docs/experiment_spec.md) | 实验规格（怎么跑的 900 次） |
 | [`docs/execution_status.md`](docs/execution_status.md) | 执行状态板（含 L3/L4 复现记录） |
 | [`docs/使用手册.md`](docs/使用手册.md) | 完整操作手册 |
-| [`docs/retrospective.md`](docs/retrospective.md)、[`retrospective-l3.md`](appendix/internal/retrospective-l3.md) | 复盘 |
+| [`docs/retrospective.md`](docs/retrospective.md) | 复盘 |
 | [`docs/通信底座冻结-v1.0.md`](docs/通信底座冻结-v1.0.md) | 通信底座冻结说明 |
 | [`docs/ohos_native_design.md`](docs/ohos_native_design.md) | OpenHarmony 侧设计（含未做部分） |
 | [`engine/0-1A-Token-Accounting.md`](engine/0-1A-Token-Accounting.md) | token 计量层与数据分级纪律 |
@@ -437,9 +437,9 @@ openEuler Embedded（QEMU 评估镜像）、以及华为云 ModelArts/`huaweiclo
 **稚辰.** · 上海 · 本科在读 · 方向：AI 前沿与 Agent 系统
 邮箱：[1024111787@qq.com](mailto:1024111787@qq.com) · 备用：[zhic436@gmail.com](mailto:zhic436@gmail.com)
 更多（想找我聊什么）：[`CONTACT.md`](CONTACT.md)
-## 测试口径（重要，别被数字误导）
+## 测试口径：两个测试集合
 
-本仓库有两个测试集合，**不要混为一谈**：
+本仓库有两个测试集合，范围不同：
 
 | 集合 | 位置 | 数量 | 依赖 | 默认是否执行 |
 |---|---|---|---|---|
