@@ -172,7 +172,7 @@ python tools/dashboard_v2_server.py     # v2（展示层升级版）
 
 ## 架构：模块与功能全图
 
-<p align="center"><img src="docs/assets/architecture.png" alt="模块与功能全图" width="100%"></p>
+![模块与功能全图](docs/assets/architecture.png)
 
 **14 个模块、56 条功能点**。左边七个是协商内核（团队组建与调度 / 异构认知约束 / 异议生命周期 VDR /
 计划权限与流程 / 上下文与记忆纪律 / 调用契约与网关 / 可观测与台账）；
@@ -180,8 +180,7 @@ python tools/dashboard_v2_server.py     # v2（展示层升级版）
 审计与取证 / 金丝雀与就绪预检 / 项目流水线与交付物）。
 每条功能点都能在 `engine/` 或本仓对应文件里找到出处，底部是六个可查的数字。
 
-<details open>
-<summary><b>同样内容的文字版（图片不渲染时看这里）</b></summary>
+#### 同样内容的文字版（图片不渲染时看这里）
 
 | 模块 | 功能点 | 模块 | 功能点 |
 |---|---|---|---|
@@ -192,8 +191,6 @@ python tools/dashboard_v2_server.py     # v2（展示层升级版）
 | **5 · 上下文与记忆纪律** | `context_manager`、`context_pack`、`context_metrics`；append-only：从不挖掉已发上下文重写；`estimated_prefix_stability` 自证没破坏缓存条件；`context_boundary`：边界明确，不靠猜 | **12 · 审计与取证** | 只读闭包审计 R1 到 R11（**24 / 24** 通过）；`audit_run_evidence` / `audit_runstore_impact`；`canonical_trajectory`：轨迹规范化，回放保真；evidence digest：证据指纹可比对 |
 | **6 · 调用契约与网关** | `gateway.py`：`call()` 永远返回 envelope，不抛；失败带 `error.kind`，上层看不到各家返回体差异；流式、直连与方言差异由 gateway 吸收；`provider_policy`：按家族与成本选路 | **13 · 金丝雀与就绪预检** | `canary_readiness`：跑真实模型前的就绪判定；`canary_orchestration`：金丝雀编排与留痕；`preflight` / `verify_models`：凭据与模型可用性；供应商异常（404/503）有专项韧性与留痕测试 |
 | **7 · 可观测与台账** | `event_log`：事件级留痕；`run_store`：run 级别可追溯；调用台账：`request_id` / `agent_id` / `family` / `model` / `step`；`structural_metrics`：结构指标可算 | **14 · 项目流水线与交付物** | `project_builder` / `pipeline` / `runner` 三段式；交付物真的写进工作区并物化（不是截图）；`project-diff.json` / `.patch` 可复核差异；收敛提交包 + AtomGit 双分支 + 2 个 tag |
-
-</details>
 
 ## 创新点（八项，逐条挂证据）
 
@@ -339,7 +336,7 @@ Apache-2.0。
 
 ## 在 HarmonyOS 设备上运行（原生 App）
 
-<p align="center"><img src="docs/assets/device-offline-demo.png" alt="在 HarmonyOS 7.0.0 设备上运行的界面" width="88%"></p>
+![在 HarmonyOS 7.0.0 设备上运行的界面](docs/assets/device-offline-demo.png)
 
 运行证据（真编 / 装机 / 前台运行 / 离线演示截图 / 服务端访问记录）见 [deliverables/converged-submission-rc2/DEVICE-RUN-EVIDENCE.md](deliverables/converged-submission-rc2/DEVICE-RUN-EVIDENCE.md)。
 
@@ -438,8 +435,6 @@ openEuler Embedded（QEMU 评估镜像）、以及华为云 ModelArts/`huaweiclo
 
 `engine/` 目录为该作品协商内核的实现与运行证据，纳入清单与发布前脱敏记录见
 [`engine/INCLUSION-MANIFEST.md`](engine/INCLUSION-MANIFEST.md)。
-
-<!-- REV9-EMULATOR -->
 
 ## Contact
 
