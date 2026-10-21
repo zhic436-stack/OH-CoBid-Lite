@@ -323,7 +323,7 @@ OpenHarmony 的分布式能力只通过 ArkTS 暴露，没有 Python 绑定。�
 | [`deliverables/converged-submission-rc2/`](deliverables/converged-submission-rc2) | 收敛后的提交包，单源口径见 [`SUBMISSION-INDEX.md`](deliverables/converged-submission-rc2/SUBMISSION-INDEX.md) |
 | [`adapters/ohos/`](adapters/ohos) | OpenHarmony 侧适配层与 QEMU 证据 |
 | [`docs/使用手册.md`](docs/使用手册.md) | 完整操作手册 |
-| [`deliverables/开发设计文档-赛道一.md`](deliverables/开发设计文档-赛道一.md) | **赛事《开发设计文档》脱敏公开版**（内容与提交版一致，仅隐去学校与姓名） |
+| [`deliverables/开发设计文档-赛道一（脱敏）.docx`](deliverables/开发设计文档-赛道一（脱敏）.docx) | **赛事《开发设计文档》——按官方模板填写**（docx，模板结构完整保留；仅隐去学校与姓名）；同目录另有可在线浏览的 [`.md` 版](deliverables/开发设计文档-赛道一.md) |
 
 Apache-2.0。
 
