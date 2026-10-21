@@ -27,3 +27,15 @@ The current honest claim is:
 > UDID), with one caveat: it needs a runtime `LD_PRELOAD` shim because this image
 > sends discovery requests to `0.0.0.0`. The end-to-end G3 pipeline is still open, and
 > none of this has been proven on OpenHarmony hardware.
+
+## 三份设计文档有什么区别（别混）
+
+本目录有三份名字相近的文档，**用途不同，不是重复**：
+
+| 文件 | 是什么 | 该看哪份 |
+|---|---|---|
+| `开发设计文档.md` | **工程视角的设计说明**：为什么需要多 Agent、机制怎么设计、模块与接口 | 想理解**机制**看这份 |
+| `开发设计文档-赛道一（脱敏）.docx` | **赛事官方模板填写的版本**（docx，结构 = 简介/设计描述/总体设计/模块/流程/接口/UI/分工/困难） | 想按**赛事口径**看，看这份 |
+| `开发设计文档-赛道一.md` | 上一份 docx 的**可在线浏览版**（内容一致） | 不想下载 docx 时看这份 |
+
+> 隐私说明：docx 与 md 都是**脱敏版**（学校、真实姓名按隐私要求仅在报名信息中填写）。
