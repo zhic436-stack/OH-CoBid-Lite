@@ -6,13 +6,13 @@
 
 我们把质量门从模型手里拿走，放到程序侧：**一次模型调用 + 程序侧规则校验收敛**。
 代价小得离谱，同样成功率下，**170.0 tokens 对一轮 Debate 的 1413.4（约 1/8）**，调用次数 **1 次对 6 次**；
-而在 2×2 消融里，决定"错误会不会被漏掉"的只有**交叉检查**这一项：关掉它，未被发现的错误率从 **0.0000 回到 0.1333**，与单 Agent 相同。
+而在四组消融实验里（探索开或关，交叉检查开或关），决定"错误会不会被漏掉"的只有**交叉检查**这一项：关掉它，未被发现的错误率从 **0.0000 回到 0.1333**，与单 Agent 相同。
 
 已经跑通的东西（每一条都能可核验，不是设计稿）：
 
-- **鸿蒙端真的跑起来了** ， 原生 **ArkTS + ArkUI** 应用（无 WebView）**真编 → 装机 → 前台运行**在 **HarmonyOS 7.0.0 鸿蒙镜像**上，界面带随包真实快照与**服务端访问留证**；**口径**：协商与决策在主机侧执行，鸿蒙端是**交互控制台 + 分布式传输通道**，不是协商主体；真编耗时 36 s，未签名 HAP 直接被设备接受。
+- **鸿蒙端真的跑起来了** ， 原生 **ArkTS + ArkUI** 应用（无 WebView）**依次真编、装机、前台运行**在 **HarmonyOS 7.0.0 鸿蒙镜像**上，界面带随包真实快照与**服务端访问留证**；**口径**：协商与决策在主机侧执行，鸿蒙端是**交互控制台与分布式传输通道**，不是协商主体；真编耗时 36 s，未签名 HAP 直接被设备接受。
 - **跨节点真的发了消息** ， 冻结的桥（`bridge-channel-v1.0-verified` / `cb285c3`）+ DSoftBus 正式 run：**4 条 / 808 字节，零丢包**。
-- **引擎真的走完了完整生命周期** ， 一条人类 objective → 全部必需任务 **DONE** → canonical `PROJECT SUCCESS` → 只读闭包审计 **24/24**，终态**只提交一次**。
+- **引擎真的走完了完整生命周期** ， 一条人类 objective 出发，全部必需任务标记 **DONE**，达到 canonical `PROJECT SUCCESS`，只读闭包审计 **24/24** 全过，终态**只提交一次**。
 
 > 口径我们写在明面上：G3 = **单次模型调用 + 程序侧规则校验收敛器**（`mean_llm_calls = 1`）；
 > cross-check / VDR 由规则校验器执行，不额外花模型调用，作用是**把未被发现的错误压到 0**，
@@ -21,7 +21,7 @@
 
 ## 先看这两个（30 秒就有概念）
 
-- **演示短片（45 秒）**：[`docs/assets/ohcobid-demo.mp4`](docs/assets/ohcobid-demo.mp4) —— Manim 矢量动画，六幕：痛点 → 异议撞门 → 16 项硬点 → 真实数据 → 产业定位；脚本 [`tools/make_film_manim.py`](tools/make_film_manim.py)（Manim 矢量动画，可重渲）；旧版 PIL 生成器保留在 [`tools/make_demo_video.py`](tools/make_demo_video.py)
+- **演示短片（45 秒）**：[`docs/assets/ohcobid-demo.mp4`](docs/assets/ohcobid-demo.mp4) —— Manim 矢量动画，六幕依次是痛点、异议撞门、16 项硬点、真实数据与产业定位；脚本 [`tools/make_film_manim.py`](tools/make_film_manim.py)（Manim 矢量动画，可重渲）；旧版 PIL 生成器保留在 [`tools/make_demo_video.py`](tools/make_demo_video.py)
 - **答辩 PPT（13 页）**：[`docs/assets/OH-CoBid-Lite-deck.pptx`](docs/assets/OH-CoBid-Lite-deck.pptx) —— 每页一个硬数字 + 一条证据路径；脚本 [`tools/make_deck.py`](tools/make_deck.py)
 
 ## 先说一个场景（30 秒）
@@ -42,7 +42,7 @@
 
 **我们明确不主张的**：
 - **L4 跨设备决策是 mock** —— 900 次主实验全部跑在 loopback 上；跨设备能力由**已冻结的桥**（`bridge-channel-v1.0-verified` / `cb285c3`，4 条 / 808 字节 / 零丢包）单独主张，两者不混说。
-- **鸿蒙端不是协商主体** —— 协商与决策在主机侧 Python 跑；鸿蒙端是**交互控制台 + 分布式传输通道**。原因是 OpenHarmony 的分布式能力只经 ArkTS 暴露、没有 Python 绑定，所以**协议-传输解耦是我们刻意的架构决策**，不是没做完。
+- **鸿蒙端不是协商主体** —— 协商与决策在主机侧 Python 跑；鸿蒙端是**交互控制台与分布式传输通道**。原因是 OpenHarmony 的分布式能力只经 ArkTS 暴露、没有 Python 绑定，所以**协议-传输解耦是我们刻意的架构决策**，不是没做完。
 - **未在 OpenHarmony 真机部署**；鸿蒙侧证据是 **HarmonyOS 7.0.0 模拟器（API 26）上真编、真装、真运行**的原生 ArkTS 应用，截图见 [`docs/assets/emulator-ohcobid.jpg`](docs/assets/emulator-ohcobid.jpg)。
 
 完整口径表见文末[「边界与口径」](#边界与口径)。
@@ -66,7 +66,7 @@
 # 1) 只跑测试/演示（推荐，最轻）
 
 git clone <本仓库地址> && cd OH-CoBid-Lite
-python -m pytest -q                # 全量：356 项，约 2–3 分钟（本机实测 153 秒；含真实桥接等待，正常）
+python -m pytest -q                # 全量：356 项，约 2 到 3 分钟（本机实测 153 秒；含真实桥接等待，正常）
 python -m pytest -q --ignore=tests/test_bridge_channel_evidence.py --ignore=tests/test_robustness.py --ignore=tests/test_l4_gateway_relay.py   # 快集：跳过需要真实等待的 3 个文件，本机实测 53 秒
 
 # 2) 当作包安装（开发模式）
@@ -113,12 +113,12 @@ python tools/dashboard_v2_server.py     # v2（展示层升级版）
 
 | 数字 | 是什么 | 证据 |
 |---|---|---|
-| **24 / 24** | 只读闭包审计 R1–R11 全过。真实模型上走完一次完整自主生命周期：全部必需任务 DONE → 终态 `PROJECT SUCCESS`，终态只提交一次 | [`engine/EVIDENCE-RUNS/r191/closure-24of24.log`](engine/EVIDENCE-RUNS/r191/closure-24of24.log) |
-| **900** | 30 任务 × 5 种子 × 6 方法，`deepseek-chat`，`temperature = 0`；按任务聚合，配对 bootstrap + Bonferroni 校正 | [`RC2-EXPERIMENT-CLAIMS.md`](deliverables/converged-submission-rc2/docs/RC2-EXPERIMENT-CLAIMS.md) |
+| **24 / 24** | 只读闭包审计 R1 到 R11 全过。真实模型上走完一次完整自主生命周期：全部必需任务 DONE，进入终态 `PROJECT SUCCESS`，且只提交一次 | [`engine/EVIDENCE-RUNS/r191/closure-24of24.log`](engine/EVIDENCE-RUNS/r191/closure-24of24.log) |
+| **900** | 30 个任务、5 个种子、6 种方法，`deepseek-chat`，`temperature = 0`；按任务聚合，配对 bootstrap + Bonferroni 校正 | [`RC2-EXPERIMENT-CLAIMS.md`](deliverables/converged-submission-rc2/docs/RC2-EXPERIMENT-CLAIMS.md) |
 | **1 对 6** | 同样的成功率，G3 一个任务调一次模型，一轮 Debate 调六次 | 同上主结果表 |
 | **170.0 对 1413.4** | 平均 tokens，G3 约为 G2 Debate 的 **1/8** | 同上主结果表 |
-| **0.9333 → 1.0000** | 冷启动死锁修复前后：修复前 30 任务 × 2 种子的 60 次任务全被同一个 Agent 抢走，修完参与分布正常 | 同上 |
-| **鸿蒙端已实际运行** | **原生 ArkTS 应用**（ArkUI + `@ohos.net.http`，无 WebView）**真编 → 装机 → 前台运行**在 **HarmonyOS 7.0.0(26.0.0) 鸿蒙镜像**（`hdc list targets` = `127.0.0.1:5555`；`aa dump` = `state #FOREGROUND`）。功能：连接主机只读控制台、看 Transport / Agent 拓扑 / Consensus·Lock、一键拉**服务端访问留证**、**离线演示**（随包真实快照 + 六行真实对比条）、**发起一次协商**（需主机 `--allow-run`，二次确认，主机侧留审计）。工程自检：结构 **74** · 契约 **15** · 逻辑 **10** 全绿；`canonical pytest -q` **709 passed** | [`DEVICE-RUN-EVIDENCE.md`](deliverables/converged-submission-rc2/DEVICE-RUN-EVIDENCE.md) · [`evidence/harmonyos-offline-demo.png`](deliverables/converged-submission-rc2/evidence/harmonyos-offline-demo.png) · [`evidence/`](deliverables/converged-submission-rc2/evidence) |
+| **0.9333 提升到 1.0000** | 冷启动死锁修复前后：修复前 30 个任务、2 个种子共 60 次任务全被同一个 Agent 抢走，修完参与分布正常 | 同上 |
+| **鸿蒙端已实际运行** | **原生 ArkTS 应用**（ArkUI + `@ohos.net.http`，无 WebView）**依次真编、装机、前台运行**在 **HarmonyOS 7.0.0(26.0.0) 鸿蒙镜像**（`hdc list targets` = `127.0.0.1:5555`；`aa dump` = `state #FOREGROUND`）。功能：连接主机只读控制台、看 Transport / Agent 拓扑 / Consensus·Lock、一键拉**服务端访问留证**、**离线演示**（随包真实快照 + 六行真实对比条）、**发起一次协商**（需主机 `--allow-run`，二次确认，主机侧留审计）。工程自检：结构 **74** · 契约 **15** · 逻辑 **10** 全绿；`canonical pytest -q` **709 passed** | [`DEVICE-RUN-EVIDENCE.md`](deliverables/converged-submission-rc2/DEVICE-RUN-EVIDENCE.md) · [`evidence/harmonyos-offline-demo.png`](deliverables/converged-submission-rc2/evidence/harmonyos-offline-demo.png) · [`evidence/`](deliverables/converged-submission-rc2/evidence) |
 | **跨节点已验证** | 冻结的桥 `bridge-channel-v1.0-verified` / `cb285c3` + DSoftBus 正式 run：`G3_ohcobid_full` **实发 4 条 / 808 字节，`broadcast_drops = 0`**，`criteria_passed = true`；L3 双端另有 hichain 信任 + CoAP 发现 + 双向 17 字节定向载荷 | [`results/l4-dsoftbus-formal-20261006.json`](results/l4-dsoftbus-formal-20261006.json) · [`adapters/ohos/evidence/qemu-runs/`](adapters/ohos/evidence/qemu-runs) |
 
 主结果表（仓库内文档原文，不是转述）：
@@ -152,7 +152,7 @@ python tools/dashboard_v2_server.py     # v2（展示层升级版）
 完整数据与局限见 [`results/hard-10-ANALYSIS.md`](results/hard-10-ANALYSIS.md) 与
 3-seed 复现表 [`results/hard-10-ANALYSIS-3SEED.md`](results/hard-10-ANALYSIS-3SEED.md)。
 
-## 机制归因（2×2 消融，真实模型，2026-10-07 实测）
+## 机制归因（四组消融，真实模型，2026-10-07 实测）
 
 | 臂 | 任务成功率 | **未被发现的错误率** | 平均调用 | 平均 tokens |
 |---|---|---|---|---|
@@ -166,7 +166,7 @@ python tools/dashboard_v2_server.py     # v2（展示层升级版）
 `exploration`（探索）与历史校准在本子集上**无差异**。代价 **+8.2 tokens（约 +7.5%）**、调用仍为 **1 次**
 （对比 `G1`：1 次对 3 次、117.2 对 531.7 tokens，约 1/4.5）。
 
-样本：15 题 × **3 个 seed（0/1/2）** × `--no-debate`、真实模型，结论在 3 个 seed 上一致复现；
+样本：15 题，**3 个 seed（0、1、2）**，参数 `--no-debate`、真实模型，结论在 3 个 seed 上一致复现；
 成功率都是 0.8667（题集到顶了），所以要看的是漏掉的错误，不是成功率。
 产物：`results/ablation-2x2-seed{0,1,2}-{expon,expoff}/`（6 个目录，各 75 个 per-task，共 450 个）· **3-seed 复现报告** [`results/ablation-3seed-ANALYSIS.md`](results/ablation-3seed-ANALYSIS.md) · 单 seed 详解 `results/ablation-2x2-seed0-analysis/2x2-COMPLETE.md`。
 
@@ -185,11 +185,11 @@ python tools/dashboard_v2_server.py     # v2（展示层升级版）
 
 | 模块 | 功能点 | 模块 | 功能点 |
 |---|---|---|---|
-| **1 · 团队组建与调度** | 动态组队：一次任务只临时组一个小项目组<br>三级调度：任务 → 小组 → 具体 Agent<br>四维人才库：能力、家族、成本、健康<br>实际运行过一次最小 completion 才进 AVAILABLE | **8 · 传输与桥接协议** | 4 字节大端长度 + UTF-8 JSON 显式分帧<br>loopback 与 DSoftBus 可插拔，协议一行不改<br>ArkTS 网关 `DSoftBusGateway.ets` 只接协议<br>8 项离线测试：分帧 / 路由 / ACK / 广播 / 降级 |
+| **1 · 团队组建与调度** | 动态组队：一次任务只临时组一个小项目组<br>三级调度：任务、小组、具体 Agent<br>四维人才库：能力、家族、成本、健康<br>实际运行过一次最小 completion 才进 AVAILABLE | **8 · 传输与桥接协议** | 4 字节大端长度 + UTF-8 JSON 显式分帧<br>loopback 与 DSoftBus 可插拔，协议一行不改<br>ArkTS 网关 `DSoftBusGateway.ets` 只接协议<br>8 项离线测试：分帧 / 路由 / ACK / 广播 / 降级 |
 | **2 · 异构认知约束** | Critic 与 Planner 必须不同模型家族<br>Critic 之间两两不同（防同源同错）<br>同轮互不可见：没有「跟着说」这条路<br>`team_builder.py` 里是硬约束，不是提示词 | **9 · OpenHarmony 兼容栈** | QEMU 双节点 + openEuler Embedded 22.03-LTS-SP4<br>hichain 信任建立 + CoAP 发现（`fixbind` shim）<br>L3：双向 17 字节定向载荷，`verified = true`<br>L4 最小 G3：`criteria_passed = true`（mock 决策） |
-| **3 · 异议生命周期 VDR** | `OPEN → VERIFYING → VALIDATED → RESOLVED / ARCHIVED`<br>无证据的反对永不生效<br>有未解决 `VALIDATED` → 只能 `lock_disputed`<br>有界：`MAX_ROUNDS=2` / `RESOLUTION_BUDGET=1` / 哈希去重 | **10 · 实验与统计复现** | 30 任务 × 5 种子 × 6 方法 = **900 次**真实运行<br>按任务聚合 + 配对 bootstrap + Bonferroni 校正<br>冻结配置 `frozen_v1.json`，改 N 只改配置不改代码<br>G3 **1.000** / 1 次调用 / **170.0** tokens |
-| **4 · 计划权限与流程** | Plan Lock：锁的是「谁有权决定可以执行」<br>Review Gate：独立验收，≤ 4 次/任务<br>修复回环 / 重规划回环，预算显式声明<br>终态恰一次提交：单一权威路径 | **11 · 离线替身与质量门** | `fake_models`：替身模型让协议可离线全量验证<br>**84** 个测试文件覆盖门控、契约、回环、终态<br>`verify_*` 系列：就绪 / 编排 / 结构指标自检<br>`tools/check_*`：提交材料与证据引用自检 |
-| **5 · 上下文与记忆纪律** | `context_manager` / `context_pack` / `context_metrics`<br>append-only：从不挖掉已发上下文重写<br>`estimated_prefix_stability` 自证没破坏缓存条件<br>`context_boundary`：边界明确，不靠猜 | **12 · 审计与取证** | 只读闭包审计 R1–R11（**24 / 24** 通过）<br>`audit_run_evidence` / `audit_runstore_impact`<br>`canonical_trajectory`：轨迹规范化，回放保真<br>evidence digest：证据指纹可比对 |
+| **3 · 异议生命周期 VDR** | `OPEN`、`VERIFYING`、`VALIDATED`、`RESOLVED`、`ARCHIVED` 依次推进<br>无证据的反对永不生效<br>有未解决 `VALIDATED`，就只能 `lock_disputed`<br>有界：`MAX_ROUNDS=2` / `RESOLUTION_BUDGET=1` / 哈希去重 | **10 · 实验与统计复现** | 30 个任务、5 个种子、6 种方法 = **900 次**真实运行<br>按任务聚合 + 配对 bootstrap + Bonferroni 校正<br>冻结配置 `frozen_v1.json`，改 N 只改配置不改代码<br>G3 **1.000** / 1 次调用 / **170.0** tokens |
+| **4 · 计划权限与流程** | Plan Lock：锁的是「谁有权决定可以执行」<br>Review Gate：独立验收，每个任务最多 4 次<br>修复回环与重规划回环，预算显式声明<br>终态恰一次提交：单一权威路径 | **11 · 离线替身与质量门** | `fake_models`：替身模型让协议可离线全量验证<br>**84** 个测试文件覆盖门控、契约、回环、终态<br>`verify_*` 系列：就绪 / 编排 / 结构指标自检<br>`tools/check_*`：提交材料与证据引用自检 |
+| **5 · 上下文与记忆纪律** | `context_manager`、`context_pack`、`context_metrics`<br>append-only：从不挖掉已发上下文重写<br>`estimated_prefix_stability` 自证没破坏缓存条件<br>`context_boundary`：边界明确，不靠猜 | **12 · 审计与取证** | 只读闭包审计 R1 到 R11（**24 / 24** 通过）<br>`audit_run_evidence` / `audit_runstore_impact`<br>`canonical_trajectory`：轨迹规范化，回放保真<br>evidence digest：证据指纹可比对 |
 | **6 · 调用契约与网关** | `gateway.py`：`call()` 永远返回 envelope，不抛<br>失败带 `error.kind`，上层看不到各家返回体差异<br>流式、直连与方言差异由 gateway 吸收<br>`provider_policy`：按家族与成本选路 | **13 · 金丝雀与就绪预检** | `canary_readiness`：跑真实模型前的就绪判定<br>`canary_orchestration`：金丝雀编排与留痕<br>`preflight` / `verify_models`：凭据与模型可用性<br>供应商异常（404/503）有专项韧性与留痕测试 |
 | **7 · 可观测与台账** | `event_log`：事件级留痕<br>`run_store`：run 级别可追溯<br>调用台账：`request_id` / `agent_id` / `family` / `model` / `step`<br>`structural_metrics`：结构指标可算 | **14 · 项目流水线与交付物** | `project_builder` / `pipeline` / `runner` 三段式<br>交付物真的写进工作区并物化（不是截图）<br>`project-diff.json` / `.patch` 可复核差异<br>收敛提交包 + AtomGit 双分支 + 2 个 tag |
 
@@ -216,12 +216,12 @@ python tools/dashboard_v2_server.py     # v2（展示层升级版）
 计划锁定（Plan Lock）管的是「谁有权决定这件事可以开始执行」；
 验收（Review Gate）管的是「交付物是否真的达标」。两条线分开跑，
 模型在两边都只能提供认知，说「完成」不算完成。而且验收有上限，每个任务最多问 4 次。
-`engine/P1A-Plan-Lock到DAG.md`、`engine/P1D-交叉验收.md`、`engine/review_gate.py`
+`engine/P1A-Plan-Lock-DAG.md`、`engine/P1D-交叉验收.md`、`engine/review_gate.py`
 
 ### 四 · 双层审计：计划期契约门 + 只读闭包审计
 
 第一层挡在派发之前：证据必须此刻读得到、必须能被评审看见、极性必须声明式、CLI 入口形态唯一、
-每条已解决的异议都要有覆盖指派。第二层在运行结束后独立复核 R1–R11，**审计器是只读的**：
+每条已解决的异议都要有覆盖指派。第二层在运行结束后独立复核 R1 到 R11，**审计器是只读的**：
 它改不了被测对象，被测对象也不能自己宣布通过。
 `engine/planner_dispatch.py`、`engine/_closure_final.py`、`engine/EVIDENCE-RUNS/r191/closure-24of24.log`
 
@@ -266,9 +266,9 @@ OpenHarmony 的分布式能力只通过 ArkTS 暴露，没有 Python 绑定。�
 - **异议必须带证据，没证据的反对不生效。** 系统按「反对是否有证据、是否被解决」决定能不能锁定，
   不按多数票。这条把「有人不同意」和「有人反对并且有理由」分开了。
 
-异议生命周期（VDR）管最后一段：`OPEN → VERIFYING → VALIDATED → RESOLVED / ARCHIVED`。
+异议生命周期（VDR）管最后一段：`OPEN`、`VERIFYING`、`VALIDATED`、`RESOLVED`、`ARCHIVED` 依次推进。
 有界：`MAX_ROUNDS = 2`、`RESOLUTION_BUDGET = 1`、按内容哈希去重、归档不能重开。
-异议由规则校验器产生，**不多花模型调用**（实测 `mean_llm_calls` 1.03× 基线）。
+异议由规则校验器产生，**不多花模型调用**（实测 `mean_llm_calls` 是基线的 1.03 倍）。
 
 ## 同样的活，更少的 token：我们把它当工程做
 
@@ -320,7 +320,7 @@ OpenHarmony 的分布式能力只通过 ArkTS 暴露，没有 Python 绑定。�
 |---|---|
 | 真机 | 未在 OpenHarmony 真机部署 |
 | L4 决策 | `criteria_passed = true`，其中 agent 决策为 mock |
-| 缓存命中率 | 供应商未返回该字段 → 记为 `unknown`，不填数 |
+| 缓存命中率 | 供应商未返回该字段，就记为 `unknown`，不填数 |
 | token | 只给表格与来源，不给百分比 |
 | 主实验 | 900 次运行在 loopback 上完成，跨设备能力由冻结的桥单独主张 |
 
@@ -406,7 +406,7 @@ datasets/             数据集
 | [`engine/0-1A-Token-Accounting.md`](engine/0-1A-Token-Accounting.md) | token 计量层与数据分级纪律 |
 | [`engine/0-1B-Token-Budget-Shadow.md`](engine/0-1B-Token-Budget-Shadow.md) | 影子预算 |
 | [`engine/P0-可恢复Run.md`](engine/P0-可恢复Run.md) | 可恢复 run |
-| [`engine/P1A-Plan-Lock到DAG.md`](engine/P1A-Plan-Lock到DAG.md) | 计划锁定到 DAG |
+| [`engine/P1A-Plan-Lock-DAG.md`](engine/P1A-Plan-Lock-DAG.md) | 计划锁定到 DAG |
 | [`engine/P1D-交叉验收.md`](engine/P1D-交叉验收.md) | 交叉验收 |
 | [`deliverables/converged-submission-rc2/SUBMISSION-INDEX.md`](deliverables/converged-submission-rc2/SUBMISSION-INDEX.md) | 提交面单源口径 |
 
@@ -457,7 +457,7 @@ openEuler Embedded（QEMU 评估镜像）、以及华为云 ModelArts/`huaweiclo
 | 引擎侧测试 | `engine/` | 84 个文件 | 多数需要**真实模型凭据**（`engine/.env`），部分时序/平台敏感 | 不在默认 `pytest` 里 |
 
 ```bash
-python -m pytest -q                                    # 离线集合（356 项，约 2–3 分钟）
+python -m pytest -q                                    # 离线集合（356 项，约 2 到 3 分钟）
 python -m pytest -q --ignore=tests/test_bridge_channel_evidence.py --ignore=tests/test_robustness.py --ignore=tests/test_l4_gateway_relay.py   # 快集，本机实测 53 秒
 ```
 
