@@ -104,6 +104,33 @@
 - `validator_strength_repeat_v1/`（1 文件）
 - `validator_strength_v1/`（1 文件）
 
+## 重要：难题集是按「题号分段 × 种子」跑的，单看一个文件会读错
+
+10 道难题被切成三段跑（`b1` 3 题、`b2` 3 题、`b3` 4 题），每段都在三个种子上各跑一遍。
+目录名里的 `-s2` / `-s3` 指的是**第 2、第 3 个种子**，不是第二批、第三批：
+
+| 种子 | 目录 |
+|---|---|
+| seed 1 | `hard-b1` + `hard-b2` + `hard-b3` |
+| seed 2 | `hard-b1-s2` + `hard-b2-s2` + `hard-b3-s2` |
+| seed 3 | `hard-b1-s3` + `hard-b2-s3` + `hard-b3-s3` |
+
+每个 `e2e.json` 里的 `summary` 只覆盖**本段**。所以直接打开单个文件会看到互相矛盾的数：
+
+- `hard-b1/e2e.json`：`G0_single.undetected_error_rate = 1.0`（3 题全错）
+- `hard-b3/e2e.json`：`G0_single.undetected_error_rate = 0.0`（4 题全对）
+
+**两个数都对，但都不是总数。** 同一 seed 的三段合并后才是对外公布的数字：
+
+| 方法 | seed 1 | seed 2 | seed 3 | 算法 |
+|---|---|---|---|---|
+| `G0_single` | 0.6000 | 0.6000 | 0.6000 | (3×1.0 + 3×1.0 + 4×0.0) / 10 |
+| `G1_independent` | 0.5000 | 0.5000 | 0.5000 | 各段按 runs 加权 |
+| `G3_ohcobid_full` | 0.0000 | 0.0000 | 0.0000 | 三段均为 0 |
+| `G3_ohcobid_no_cross_check` | 0.5000 | 0.6000 | 0.6000 | 同上 |
+
+复算方法：每段取 `undetected_error_rate × runs` 求和，再除以该 seed 的 10 次运行。
+
 ## 复现命令
 
 ```bash
