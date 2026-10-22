@@ -25,7 +25,7 @@ PLACEHOLDERS_UPPER = ("TODO", "FIXME", "TBD")
 SKIP_PLACEHOLDER_DIRS = ("appendix/internal/",)
 REQUIRED_MEDIA = [
     "docs/assets/ohcobid-demo.mp4",
-    "docs/assets/OH-CoBid-Lite-deck.pptx",
+    "docs/assets/OH-CoBid-deck.pptx",
 ]
 PKG_DIR = os.path.join(ROOT, "deliverables", "converged-submission-rc2")
 BIG_FILE_MB = 3.0

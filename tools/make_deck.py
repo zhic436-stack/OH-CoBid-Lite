@@ -17,7 +17,7 @@ from pptx.enum.shapes import MSO_SHAPE
 
 ASSETS = r"D:\OH-CoBid-Lite\docs\assets"
 BG_DIR = os.path.join(ASSETS, "_bg")
-OUT = os.path.join(ASSETS, "OH-CoBid-Lite-deck.pptx")
+OUT = os.path.join(ASSETS, "OH-CoBid-deck.pptx")
 SHOT = os.path.join(ASSETS, "device-offline-demo.png")
 os.makedirs(BG_DIR, exist_ok=True)
 
