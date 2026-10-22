@@ -32,6 +32,23 @@
 | App 逻辑层真执行 | node ohos-app/logic-test.mjs | 10 项，0 失败 |
 | 端侧真跑 | hdc install / aa start / snapshot_display | 装机成功、前台运行，截图见 docs/assets/emulator-ohcobid.jpg |
 
+#### 为什么算「框架层」而不是应用层
+
+赛道一考的是内核、驱动、框架等底层技术。**内核与驱动我们没做**，这一点不回避。
+我们做的是**框架层**的一块：把「多 Agent 怎么写结论、怎么互相核对、什么时候允许放行」抽成一层与业务无关的协议。
+
+三条可核验的框架性证据：
+
+1. **协议与传输解耦**：同一套报文既走 loopback，也走 DSoftBus。换传输只换适配层，协议代码一行不改
+   （两套实现都在仓库：`src/ohcobid/transport/` 与 `adapters/ohos/DSoftBusGateway.ets`）。
+2. **协商与校验逻辑零网络依赖**：`protocol/`、`evaluation/`、`tasks/`、`experiments/`、`agents/`、`baselines/`
+   六个子包一行网络代码都没有（实测 0 处 import），可离线跑完全部判定与审计。
+   网络只出现在两处，且都是可替换的边界：模型客户端（`llm/openai_compatible.py`，HTTP）与软总线传输（`transport/dsoftbus.py`，socket）。
+3. **可被别的应用复用**：鸿蒙端只通过 HTTP 只读接口消费结果（`ohos-app/` 82 项结构检查覆盖这条边界），
+   换一个前端或换一类任务，协议层不用动。
+
+换句话说，我们贡献的是**一层可以被别的鸿蒙应用直接拿去用的协作框架**，不是一个应用本身。
+
 这条界线我们主动划清：**机制创新是本作品的主张对象，鸿蒙是它的运行与交互环境**，两者不互相冒充。
 
 ## 先看这两个（30 秒就有概念）
