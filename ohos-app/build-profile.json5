@@ -16,6 +16,11 @@
       "name": "entry",
       "srcPath": "./entry",
       "targets": [{ "name": "default", "applyToProducts": ["default"] }]
+    },
+    {
+      "name": "ohcobid-framework",
+      "srcPath": "./ohcobid-framework",
+      "targets": [{ "name": "default" }]
     }
   ]
 }

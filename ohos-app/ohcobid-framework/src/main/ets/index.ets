@@ -1,0 +1,10 @@
+/**
+ * OH-CoBid 协商框架 · HarmonyOS 侧传输层
+ *
+ * 这一层与业务无关：它只负责把协商报文从一个进程/一台设备送到另一个，
+ * 并把收到的帧原样交给调用方。上层（应用、实验、控制台）不需要知道底下走的是
+ * loopback 还是软总线。
+ *
+ * 出口只有四个类和一个函数，见下方 export。
+ */
+export { BridgeServer, DeviceRoster, FrameReader, SessionHub, encodeFrame } from './DSoftBusGateway';

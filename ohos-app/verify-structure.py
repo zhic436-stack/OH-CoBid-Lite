@@ -107,6 +107,24 @@ def main():
     for b in ("card(", "bars(", "loadOffline(", "loadOfflineData(", "refresh(", "runOnce("):
         chk("Index.ets 定义/使用 %s" % b, b in idx)
 
+    # ---- HAR 共享包检查（框架层交付物）----
+    har = os.path.join(APP, "ohcobid-framework")
+    chk("har_module_dir", os.path.isdir(har), "ohcobid-framework/ 目录存在")
+    chk("har_package_manifest", os.path.isfile(os.path.join(har, "oh-package.json5")), "oh-package.json5 存在")
+    chk("har_module_manifest", os.path.isfile(os.path.join(har, "src", "main", "module.json5")), "module.json5 存在")
+    chk("har_index_export", os.path.isfile(os.path.join(har, "src", "main", "ets", "index.ets")), "index.ets 存在")
+    chk("har_gateway_impl", os.path.isfile(os.path.join(har, "src", "main", "ets", "DSoftBusGateway.ets")), "网关实现在库内")
+    chk("har_docs", os.path.isfile(os.path.join(har, "README.md")), "库的使用说明存在")
+    bp = os.path.join(APP, "build-profile.json5")
+    chk("har_registered", os.path.isfile(bp) and "ohcobid-framework" in io.open(bp, encoding="utf-8").read(), "已在 build-profile 登记")
+    ix = os.path.join(har, "src", "main", "ets", "index.ets")
+    if os.path.isfile(ix):
+        s = io.open(ix, encoding="utf-8").read()
+        chk("har_exports_api", all(k in s for k in ("BridgeServer", "DeviceRoster", "FrameReader", "SessionHub", "encodeFrame")), "导出五个符号")
+    mj = os.path.join(har, "src", "main", "module.json5")
+    if os.path.isfile(mj):
+        chk("har_type", '"type": "har"' in io.open(mj, encoding="utf-8").read(), "模块类型为 har")
+
     dst = os.path.join(APP, "STRUCTURE-CHECK.json")
     io.open(dst, "w", encoding="utf-8", newline="\n").write(json.dumps(out, ensure_ascii=False, indent=2) + "\n")
     print("checks=%d failed=%d -> %s" % (len(out["checks"]), sum(1 for c in out["checks"] if not c["ok"]), dst))

@@ -32,14 +32,43 @@
 鸿蒙端不实现协商逻辑，只通过 HTTP 只读接口消费结果（`ohos-app/entry/src/main/ets/common/contract.ets` 里只声明只读端点）。
 换一个前端、换一类任务，协议层一行不改。
 
-## 三、我们没做的部分（不回避）
+## 三、这一层已经打包成可被别的应用引用的 HAR
+
+协议与传输这一层不是只躺在仓库里的示例代码，它被做成了 HarmonyOS 的共享包 `@ohcobid/framework`：
+
+```
+ohos-app/ohcobid-framework/
+├── oh-package.json5              # 包名 @ohcobid/framework，main 指向 index.ets
+├── src/main/module.json5         # type: har
+├── src/main/ets/DSoftBusGateway.ets   # 实现（409 行）
+└── src/main/ets/index.ets        # 出口：五个符号
+```
+
+出口只有五项：`encodeFrame`、`FrameReader`、`DeviceRoster`、`SessionHub`、`BridgeServer`。
+别的鸿蒙应用在 `oh-package.json5` 里写一行依赖就能用：
+
+```json5
+"dependencies": { "@ohcobid/framework": "file:../ohcobid-framework" }
+```
+
+**编译验证不依赖 DevEco**：用 OpenHarmony SDK 自带的 `es2abc` 把两个 `.ets` 编成 `.abc`，实测通过：
+
+```
+DSoftBusGateway.ets  →  DSoftBusGateway.abc  12,216 字节  exit=0
+index.ets            →  index.abc               564 字节  exit=0
+```
+
+结构检查里新增 9 项专门覆盖这个 HAR（目录、包描述、模块类型、出口符号、登记状态），
+`python ohos-app/verify-structure.py` 现在跑 **91 项 / 0 失败**。
+
+## 四、我们没做的部分（不回避）
 
 - **没写内核模块**：没有驱动、没有系统调用、没有内核补丁。
 - **没做真机迁移**：鸿蒙侧证据来自 HarmonyOS 7.0.0 模拟器（API 26）上的真编、真装、真运行，不是 OpenHarmony 真机。
 - **没上架应用市场**：这是赛道三的要求，不是赛道一的。
 - **双机软总线联调未完成**：代码与页面已就绪，缺第二台互信设备；当前证据是单机运行 + 桥接通道实测（4 条 / 808 字节 / 零丢包）。
 
-## 四、如果评委问「框架层凭什么算底层创新」
+## 五、如果评委问「框架层凭什么算底层创新」
 
 三条可当场验证的答复：
 
@@ -47,7 +76,7 @@
 2. **可离线验证**：协议层不碰网络，所以 离线单测（356 项，零凭据可跑）能覆盖全部判定逻辑，不依赖设备与环境。
 3. **可被复用**：这一层不假设任务类型、不假设模型供应商。`tasks/` 里 6 类任务与 6 个校验器是**配置**，不是硬编码。
 
-## 五、复跑方式
+## 六、复跑方式
 
 ```bash
 # 协议层离线全量测试
@@ -57,7 +86,7 @@ python -m pytest tests/ -q
 python -m pytest tests/test_transport.py tests/test_dsoftbus_transport.py -q
 
 # 鸿蒙侧三项检查
-python ohos-app/verify-structure.py     # 82 项
+python ohos-app/verify-structure.py     # 91 项
 python ohos-app/contract-test.py        # 15 项
 node ohos-app/logic-test.mjs            # 10 项
 ```

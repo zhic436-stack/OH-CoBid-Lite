@@ -14,7 +14,7 @@
 git clone <仓库地址> && cd OH-CoBid-Lite
 python -m pytest -q --ignore=tests/test_bridge_channel_evidence.py   --ignore=tests/test_robustness.py --ignore=tests/test_l4_gateway_relay.py   # 约 53 秒
 python tools/check_links.py                                                  # 期望：死链 0，结论 △ 通过
-python ohos-app/verify-structure.py                                          # 82 项
+python ohos-app/verify-structure.py                                          # 91 项
 python ohos-app/contract-test.py                                             # 15 项
 ```
 

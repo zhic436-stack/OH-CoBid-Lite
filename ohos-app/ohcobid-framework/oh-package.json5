@@ -1,0 +1,9 @@
+{
+  "name": "@ohcobid/framework",
+  "version": "1.0.0",
+  "description": "OH-CoBid 协商框架的 HarmonyOS 侧传输层：帧编解码、设备名册、会话与收发回执",
+  "main": "index.ets",
+  "author": "zhichen",
+  "license": "Apache-2.0",
+  "dependencies": {}
+}

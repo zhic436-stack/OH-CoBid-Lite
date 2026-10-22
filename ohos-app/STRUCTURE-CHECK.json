@@ -409,6 +409,51 @@
       "name": "Index.ets 定义/使用 runOnce(",
       "ok": true,
       "detail": ""
+    },
+    {
+      "name": "har_module_dir",
+      "ok": true,
+      "detail": "ohcobid-framework/ 目录存在"
+    },
+    {
+      "name": "har_package_manifest",
+      "ok": true,
+      "detail": "oh-package.json5 存在"
+    },
+    {
+      "name": "har_module_manifest",
+      "ok": true,
+      "detail": "module.json5 存在"
+    },
+    {
+      "name": "har_index_export",
+      "ok": true,
+      "detail": "index.ets 存在"
+    },
+    {
+      "name": "har_gateway_impl",
+      "ok": true,
+      "detail": "网关实现在库内"
+    },
+    {
+      "name": "har_docs",
+      "ok": true,
+      "detail": "库的使用说明存在"
+    },
+    {
+      "name": "har_registered",
+      "ok": true,
+      "detail": "已在 build-profile 登记"
+    },
+    {
+      "name": "har_exports_api",
+      "ok": true,
+      "detail": "导出五个符号"
+    },
+    {
+      "name": "har_type",
+      "ok": true,
+      "detail": "模块类型为 har"
     }
   ],
   "ok": true

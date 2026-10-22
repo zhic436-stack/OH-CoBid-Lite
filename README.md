@@ -27,7 +27,7 @@
 
 | 检查 | 命令 | 结果 |
 |---|---|---|
-| 工程完整性 | python ohos-app/verify-structure.py | 82 项，0 失败 |
+| 工程完整性 | python ohos-app/verify-structure.py | 91 项，0 失败 |
 | App 与主机接口契约 | python ohos-app/contract-test.py | 15 项，0 失败 |
 | App 逻辑层真执行 | node ohos-app/logic-test.mjs | 10 项，0 失败 |
 | 端侧真跑 | hdc install / aa start / snapshot_display | 装机成功、前台运行，截图见 docs/assets/emulator-ohcobid.jpg |
@@ -44,7 +44,7 @@
 2. **协商与校验逻辑零网络依赖**：`protocol/`、`evaluation/`、`tasks/`、`experiments/`、`agents/`、`baselines/`
    六个子包一行网络代码都没有（实测 0 处 import），可离线跑完全部判定与审计。
    网络只出现在两处，且都是可替换的边界：模型客户端（`llm/openai_compatible.py`，HTTP）与软总线传输（`transport/dsoftbus.py`，socket）。
-3. **可被别的应用复用**：鸿蒙端只通过 HTTP 只读接口消费结果（`ohos-app/` 82 项结构检查覆盖这条边界），
+3. **可被别的应用复用**：鸿蒙端只通过 HTTP 只读接口消费结果（`ohos-app/` 91 项结构检查覆盖这条边界），
    换一个前端或换一类任务，协议层不用动。
 
 换句话说，我们贡献的是**一层可以被别的鸿蒙应用直接拿去用的协作框架**，不是一个应用本身。
