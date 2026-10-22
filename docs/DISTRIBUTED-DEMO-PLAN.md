@@ -32,7 +32,7 @@
 
 | 检查 | 结果 |
 |---|---|
-| `python ohos-app/verify-structure.py` | **91 项 / 0 失败**（原 74 项，新增文件也被纳入检查） |
+| `python ohos-app/verify-structure.py` | **91 项 / 0 失败**（原 74 项，逐步增加到 91 项） |
 | `python ohos-app/contract-test.py` | **15 项 / 0 失败** |
 | `python tools/check_links.py` | 死链 **0**，结论 △ 通过 |
 
