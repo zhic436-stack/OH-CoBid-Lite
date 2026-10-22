@@ -58,8 +58,11 @@ DSoftBusGateway.ets  →  DSoftBusGateway.abc  12,216 字节  exit=0
 index.ets            →  index.abc               564 字节  exit=0
 ```
 
+本仓库的 `entry` 模块已经真的依赖它（`oh-package.json5` 里一行 file: 依赖，演示页直接 `import ... from '@ohcobid/framework'`），
+原先复制到 `entry/common/` 的那份副本已删除——这是「框架被别的模块用起来」的实证。
+
 结构检查里新增 9 项专门覆盖这个 HAR（目录、包描述、模块类型、出口符号、登记状态），
-`python ohos-app/verify-structure.py` 现在跑 **91 项 / 0 失败**。
+`python ohos-app/verify-structure.py` 现在跑 **87 项 / 0 失败**。
 
 ## 四、我们没做的部分（不回避）
 
@@ -86,7 +89,7 @@ python -m pytest tests/ -q
 python -m pytest tests/test_transport.py tests/test_dsoftbus_transport.py -q
 
 # 鸿蒙侧三项检查
-python ohos-app/verify-structure.py     # 91 项
+python ohos-app/verify-structure.py     # 87 项
 python ohos-app/contract-test.py        # 15 项
 node ohos-app/logic-test.mjs            # 10 项
 ```

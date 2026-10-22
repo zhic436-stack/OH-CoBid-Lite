@@ -27,7 +27,7 @@
 
 | 检查 | 命令 | 结果 |
 |---|---|---|
-| 工程完整性 | python ohos-app/verify-structure.py | 91 项，0 失败 |
+| 工程完整性 | python ohos-app/verify-structure.py | 87 项，0 失败 |
 | App 与主机接口契约 | python ohos-app/contract-test.py | 15 项，0 失败 |
 | App 逻辑层真执行 | node ohos-app/logic-test.mjs | 10 项，0 失败 |
 | 端侧真跑 | hdc install / aa start / snapshot_display | 装机成功、前台运行，截图见 docs/assets/emulator-ohcobid.jpg |

@@ -5,9 +5,9 @@
 // 需要现场演示时把本页加到路由即可（见 docs/DISTRIBUTED-DEMO-PLAN.md）。
 //
 // 依赖：DSoftBusGateway.ets 已复制到 common/ 下（原文件在 adapters/ohos/，
-// ArkTS 不能跨模块 import，所以必须放进 app 模块内）。
+// 通过 HAR 共享包引用，不再复制一份到本模块）。
 
-import { BridgeServer, SessionHub, encodeFrame } from '../common/DSoftBusGateway';
+import { BridgeServer, SessionHub, encodeFrame } from '@ohcobid/framework';
 
 interface DemoState {
   status: string;

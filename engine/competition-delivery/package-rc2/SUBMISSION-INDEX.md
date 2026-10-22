@@ -70,7 +70,7 @@
 | 证据 | 路径 | sha256[:16] |
 |---|---|---|
 | r191 运行结果 | `D:\CoBid-ProjectRuns\phase4b-r191\PHASE4B-R191-REAL-PROJECT-001\pipeline-result.json` | `0038c5e6446ba7e6` |
-| r191 项目产物 | `D:\CoBid-ProjectRuns\phase4b-r191\PHASE4B-R191-REAL-PROJECT-001\artifacts\project-result.json` | `422c8d82f6760f3a` |
+| r187 项目产物 | `D:\CoBid-ProjectRuns\phase4b-r191\PHASE4B-R191-REAL-PROJECT-001\artifacts\project-result.json` | `422c8d82f6760f3a` |
 | 闭包审计 24/24 日志 | `D:\CoBid-ProjectRuns\logs\_closure_r191_matched-window_1006-0542.log` | `d45688a01c980115` |
 | Phase 4B provenance | `D:\CoBid-Desk\results\phase4b-planner-dispatch-feedback-migration.json` | `a29cef4b6fbbde13` |
 | 引擎（plan planner/decomposer 契约） | `D:\CoBid-Desk\planner_dispatch.py` | `e45facfe4a2efc59` |

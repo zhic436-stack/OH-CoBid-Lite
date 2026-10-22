@@ -223,7 +223,7 @@
     {
       "name": "ArkTS 文件数 >= 3",
       "ok": true,
-      "detail": "7"
+      "detail": "6"
     },
     {
       "name": "括号配平 {}: entry/src/main/ets/common/contract.ets",
@@ -242,26 +242,6 @@
     },
     {
       "name": "import 只用 @ohos.* 或相对路径: entry/src/main/ets/common/contract.ets",
-      "ok": true,
-      "detail": "[]"
-    },
-    {
-      "name": "括号配平 {}: entry/src/main/ets/common/DSoftBusGateway.ets",
-      "ok": true,
-      "detail": "100/100"
-    },
-    {
-      "name": "括号配平 (): entry/src/main/ets/common/DSoftBusGateway.ets",
-      "ok": true,
-      "detail": "189/189"
-    },
-    {
-      "name": "括号配平 []: entry/src/main/ets/common/DSoftBusGateway.ets",
-      "ok": true,
-      "detail": "7/7"
-    },
-    {
-      "name": "import 只用 @ohos.* 或相对路径: entry/src/main/ets/common/DSoftBusGateway.ets",
       "ok": true,
       "detail": "[]"
     },
