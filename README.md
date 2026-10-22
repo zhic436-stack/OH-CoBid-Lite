@@ -420,7 +420,7 @@ datasets/             数据集
 
 ## 文档索引
 
-修订记录见 [`CHANGELOG.md`](CHANGELOG.md)。
+修订记录见 [`CHANGELOG.md`](CHANGELOG.md)。这里是精选入口；**完整文档索引（35 篇）见 [`docs/README.md`](docs/README.md)**。
 
 | 文档 | 看什么 |
 |---|---|

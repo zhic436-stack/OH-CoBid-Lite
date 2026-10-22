@@ -35,6 +35,13 @@
 - [Execution status](execution_status.md) — `execution_status.md`
 - [实验规范](experiment_spec.md) — `experiment_spec.md`
 
+## 提交与发布
+
+- [框架层说明](FRAMEWORK-LAYER.md) — `FRAMEWORK-LAYER.md`：为什么算框架层、HAR 交付物、我们没做什么
+- [提交界面填法](SUBMISSION-FORM.md) — `SUBMISSION-FORM.md`：项目地址、命题、应用名称、提交说明的逐项答案
+- [平台作品简介](SUBMISSION-INTRO-2000.md) — `SUBMISSION-INTRO-2000.md`：1500 字作品简介，可直接粘贴到提交表单
+- [仓库字段设置](ATOMGIT-REPO-SETTINGS.md) — `ATOMGIT-REPO-SETTINGS.md`：AtomGit 简介、标题、话题标签的粘贴稿
+
 ## 其他
 
 - [逐条回应评审意见（四点）](REVIEW-RESPONSE.md) — `REVIEW-RESPONSE.md`
