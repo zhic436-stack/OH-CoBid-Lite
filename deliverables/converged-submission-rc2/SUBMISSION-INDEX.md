@@ -110,7 +110,7 @@
 | 文件 | 内容 |
 |---|---|
 | `media/ohcobid-demo-60s.mp4` | **56 秒演示短片**（h264 / 1280×720）。七镜头：四数字封面 → 鸿蒙端真机截图 → 跨节点 808 字节 → 引擎 24/24 → 成本 1/8 → 机制归因 0.0000 vs 0.1333 → 尾卡。脚本 `tools/make_demo_video.py` 可重跑改数字 |
-| `media/OH-CoBid-Lite-deck.pptx` | **12 页 16:9 答辩 PPT**。每页一个硬数字 + 一条证据路径；脚本 `tools/make_deck.py` 可重跑 |
+| `media/OH-CoBid-deck.pptx` | **12 页 16:9 答辩 PPT**。每页一个硬数字 + 一条证据路径；脚本 `tools/make_deck.py` 可重跑 |
 | `media/device-offline-demo.png` | 鸿蒙端运行界面（离线演示，随包真实快照 + 六行真实对比条） |
 ## 作者与联系方式
 
