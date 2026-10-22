@@ -1,6 +1,6 @@
-![OH-CoBid-Lite](docs/assets/banner.png)
+![OH-CoBid](docs/assets/banner.png)
 
-# OH-CoBid-Lite
+# OH-CoBid
 
 **一次模型调用，加程序侧规则校验。**
 
@@ -56,7 +56,7 @@
 ## 先看这两个（30 秒就有概念）
 
 - **演示短片（45 秒）**：[`docs/assets/ohcobid-demo.mp4`](docs/assets/ohcobid-demo.mp4)，Manim 矢量动画，六幕依次是痛点、异议撞门、16 项硬点、真实数据与产业定位；脚本 [`tools/make_film_manim.py`](tools/make_film_manim.py)（Manim 矢量动画，可重渲）；旧版 PIL 生成器保留在 [`tools/make_demo_video.py`](tools/make_demo_video.py)
-- **答辩 PPT（14 页）**：[`docs/assets/OH-CoBid-Lite-deck.pptx`](docs/assets/OH-CoBid-Lite-deck.pptx)，每页一个硬数字 + 一条证据路径；脚本 [`tools/make_deck.py`](tools/make_deck.py)
+- **答辩 PPT（14 页）**：[`docs/assets/OH-CoBid-deck.pptx`](docs/assets/OH-CoBid-deck.pptx)，每页一个硬数字 + 一条证据路径；脚本 [`tools/make_deck.py`](tools/make_deck.py)
 
 ## 先说一个场景（30 秒）
 
@@ -99,7 +99,7 @@
 
 # 1) 只跑测试/演示（推荐，最轻）
 
-git clone <本仓库地址> && cd OH-CoBid-Lite
+git clone <本仓库地址> && cd OH-CoBid
 python -m pytest -q                # 全量：356 项，约 2 到 3 分钟（本机实测 153 秒；含真实桥接等待，正常）
 python -m pytest -q --ignore=tests/test_bridge_channel_evidence.py --ignore=tests/test_robustness.py --ignore=tests/test_l4_gateway_relay.py   # 快集：跳过需要真实等待的 3 个文件，本机实测 53 秒
 
@@ -162,7 +162,7 @@ python tools/dashboard_v2_server.py     # v2（展示层升级版）
 | G0 单 Agent | 0.933 | 0.067 | 1 | 129.1 |
 | G1 独立多 Agent | 0.927 | 0.073 | 3 | 522.5 |
 | G2 Debate（1 轮） | 1.000 | 0.000 | 6 | 1413.4 |
-| **G3 OH-CoBid-Lite** | **1.000** | **0.000** | **1** | **170.0** |
+| **G3 OH-CoBid** | **1.000** | **0.000** | **1** | **170.0** |
 
 > 主结果表（900 次运行、5 seed）出自 [`deliverables/作品简介.md`](deliverables/作品简介.md)。另有一套 180 次运行的管线复现数据，两者用途不同，出处见 [`docs/NUMBER-PROVENANCE.md`](docs/NUMBER-PROVENANCE.md)。
 
@@ -405,7 +405,7 @@ python ohos-app/contract-test.py      # App 与主机接口契约 15 项
 
 ## 项目结构
 
-OH-CoBid-Lite/
+OH-CoBid/
 src/ohcobid/          协商协议、VDR 异议生命周期、实验与传输实现
 tests/                仓库测试
 tools/                demo、只读控制台、证据校验器、L4 relay
