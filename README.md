@@ -23,6 +23,15 @@
 用可验证的异议把「错误能不能被发现」压到零。鸿蒙在其中的角色是**承载层**，具体做了三件事：
 原生 ArkTS 应用在 HarmonyOS 7.0.0 上真编装机运行、端侧访问留证、协议与传输解耦后的软总线网关（460 行）。
 
+鸿蒙侧的量化证据（每条都能一条命令复跑）：
+
+| 检查 | 命令 | 结果 |
+|---|---|---|
+| 工程完整性 | python ohos-app/verify-structure.py | 82 项，0 失败 |
+| App 与主机接口契约 | python ohos-app/contract-test.py | 15 项，0 失败 |
+| App 逻辑层真执行 | node ohos-app/logic-test.mjs | 10 项，0 失败 |
+| 端侧真跑 | hdc install / aa start / snapshot_display | 装机成功、前台运行，截图见 docs/assets/emulator-ohcobid.jpg |
+
 这条界线我们主动划清：**机制创新是本作品的主张对象，鸿蒙是它的运行与交互环境**，两者不互相冒充。
 
 ## 先看这两个（30 秒就有概念）
