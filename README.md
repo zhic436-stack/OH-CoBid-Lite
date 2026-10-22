@@ -15,6 +15,16 @@
 > cross-check 与 VDR 由规则校验器执行，不额外花模型调用，作用是把未被发现的错误压到 0，
 > 不是抬高成功率。单 Agent 与我们成功率相同，逐条对照见 [单 Agent 对照](docs/SINGLE-AGENT-VS-MULTI-AGENT.md)。
 
+## 参赛定位
+
+本作品参赛 **2026 开源鸿蒙大学生创新大赛 · 赛道一（系统与技术创新赛道）**。
+
+赛道一考的是「系统与技术创新」，所以我们把创新点压在**协商协议本身**：一次模型调用加程序侧规则校验，
+用可验证的异议把「错误能不能被发现」压到零。鸿蒙在其中的角色是**承载层**，具体做了三件事：
+原生 ArkTS 应用在 HarmonyOS 7.0.0 上真编装机运行、端侧访问留证、协议与传输解耦后的软总线网关（460 行）。
+
+这条界线我们主动划清：**机制创新是本作品的主张对象，鸿蒙是它的运行与交互环境**，两者不互相冒充。
+
 ## 先看这两个（30 秒就有概念）
 
 - **演示短片（45 秒）**：[`docs/assets/ohcobid-demo.mp4`](docs/assets/ohcobid-demo.mp4)，Manim 矢量动画，六幕依次是痛点、异议撞门、16 项硬点、真实数据与产业定位；脚本 [`tools/make_film_manim.py`](tools/make_film_manim.py)（Manim 矢量动画，可重渲）；旧版 PIL 生成器保留在 [`tools/make_demo_video.py`](tools/make_demo_video.py)
