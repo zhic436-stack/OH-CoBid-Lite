@@ -147,7 +147,7 @@ ERROR - UNKNOWN_ERROR, code: 100. Details: Illegal base64 character 20
 
 ⇒ 已排除证书链格式（纯 PEM、3 块、无含空格头部）；剩余怀疑在 `ohcobid.p7b` 或工具对 `-profileFile` 的解析。
 **该线终止**（属"构建链完整性"加分项，**不影响装机**：OpenHarmony 调试证书在华为商用鸿蒙上会被拒，
-且设备侧仍缺 HDB 基驱动）。脚本与全部中间产物已入库：`ohos-app/sign-offline.ps1`、`ohos-app/signature/`。
+且设备侧仍缺 HDB 基驱动）。脚本与全部中间产物已入库：`ohos-app/sign-offline.ps1`、`ohos-app/signature/（本地目录，不进仓库，见 ohos-app/SIGNATURE.md）`。
 
 **结论一句话**：本项目 HarmonyOS 侧已达到"**源码 → 编译成功 → 可解包 HAP → profile 已签**"，
 距"能安装"只差**华为签发的证书/profile** 与 **HDB 驱动**，两者都只能通过 DevEco（账号绑定）取得。

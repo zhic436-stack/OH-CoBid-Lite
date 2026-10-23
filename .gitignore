@@ -73,3 +73,5 @@ media/
 ohos-app/BUILD.log
 ohos-app/.hvigor/
 ohos-app/**/build/
+# 签名材料不随公开仓库分发（见 ohos-app/SIGNATURE.md）
+ohos-app/signature/
