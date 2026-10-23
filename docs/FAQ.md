@@ -5,6 +5,18 @@
 
 **Q：能装在华为鸿蒙或 OpenHarmony 真机上跑吗？**
 
+**能装，但跑的是 HarmonyOS 设备，不是 OpenHarmony 真机——这一点必须分清。**
+
+已经做到的：原生 ArkTS 应用（ArkUI + `@ohos.net.http`，无 WebView）在 **HarmonyOS 7.0.0（API 26）模拟器**上
+**真编 → 真装 → 前台运行**，`hdc install` 返回 `install bundle successfully`，`aa dump` 显示 `state #FOREGROUND`，
+截图见 `docs/assets/emulator-ohcobid.jpg`。
+
+没做到的：**没有在 OpenHarmony 真机（开发板或原生鸿蒙设备）上部署过**。
+原因是环境里只有 HarmonyOS 商用镜像，没有可用的 OpenHarmony 真机；QEMU + openEuler Embedded
+只用于验证软总线兼容栈（L3/L4），不能算真机证据。
+
+我们不做的事：**不把模拟器说成真机**，也不把 QEMU 兼容栈说成设备验证。
+
 **Q：为什么不再多跑几轮实验？**
 结论按任务聚合、配对 bootstrap + Bonferroni 校正；当前配置是单模型 + temperature = 0。当前测评集在单模型下已到天花板（单 Agent 93.3% → G2/G3 1.000），方法差异没有空间显现；要看出差异，需要更难的任务集与多模型家族，而不是重复跑同一批题。
 
