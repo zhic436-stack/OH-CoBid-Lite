@@ -35,6 +35,10 @@
 - [Execution status](execution_status.md) — `execution_status.md`
 - [实验规范](experiment_spec.md) — `experiment_spec.md`
 
+## 机制审计
+
+- [VDR 门控审计](VDR-GATE-AUDIT.md) — 异议状态机、G3/G4 两条锁定路径的区别、八类异常路径核对、不变量与测试覆盖
+
 ## 目标系统适配
 
 - [适配证据](ADAPTATION-EVIDENCE.md) — 实测系统版本/API/架构、OpenHarmony 6.0.0.1 未验证声明、三份分离的测试报告
