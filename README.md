@@ -196,6 +196,7 @@ python tools/dashboard_v2_server.py     # v2（展示层升级版）
 
 1. **成功率不是卖点**：全机制 0.40，与独立多 Agent 相同，与单 Agent 只差 0.05。
 2. **被拉开的是「错误有没有被发现」**：全机制三个种子都是 **0.0000**，单 Agent 一半以上的错误原本会直接进入执行。
+   ⚠️ **重要更正**：这里的 0.0000 是**恒等式**——交叉检查的 checker 与评分器调用的是**同一个** `run_validator`，所以「评分器判错」必然「checker 反对」。它说明的是**流程保证**（有错即 `lock_disputed`），**不是检测能力**。检测能力取决于校验器强度，见 [`docs/CORRECTION-UNDETECTED-RATE.md`](docs/CORRECTION-UNDETECTED-RATE.md) 与 A3 实验。
 3. **归因是干净的**：只关掉交叉检查，未被发现的错误率立刻回到 0.55~0.65，与单 Agent 同水平——
    这说明零漏检来自交叉检查这一项，不是评测集碰巧。
 

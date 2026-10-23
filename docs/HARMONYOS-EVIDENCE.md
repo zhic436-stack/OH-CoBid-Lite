@@ -10,7 +10,7 @@ python ohos-app/verify-structure.py    # 工程完整性：87 项
 python ohos-app/contract-test.py       # App 与主机的接口契约：15 项（含端点两态 + 审计落盘）
 ```
 
-当前结果：**70 / 70 通过**、**70 / 70 通过**。
+当前结果：**87 / 87 通过**、**87 / 87 通过**。
 
 ## 2. 工程实体（`ohos-app/`，Stage 模型）
 
