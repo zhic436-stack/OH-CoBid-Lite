@@ -35,6 +35,10 @@
 - [Execution status](execution_status.md) — `execution_status.md`
 - [实验规范](experiment_spec.md) — `experiment_spec.md`
 
+## 图解
+
+- [三张图](DIAGRAMS.md) — 总体架构、异议生命周期、实验数据流，每张都标注已实现/未做
+
 ## 创新点
 
 - [创新点：一个真实案例两分钟看懂](WHY-THIS-WORKS.md) — 同一题四个方法答案都错、决策不同；与投票/辩论/自我反思的区别
