@@ -190,7 +190,7 @@ python tools/dashboard_v2_server.py     # v2（展示层升级版）
 **三个 seed（1/2/3）都一致**：全机制的未被发现的错误率是 **0.0000 / 0.0000 / 0.0000**，
 单 Agent 是 **0.6000 / 0.6000 / 0.6000**；成本 170.2 vs 874.7 tokens。
 
-完整数据与局限见 [`results/hard-10-ANALYSIS.md`](results/hard-10-ANALYSIS.md) 与
+完整数据与实验规模见 [`results/hard-10-ANALYSIS.md`](results/hard-10-ANALYSIS.md) 与
 3-seed 复现表 [`results/hard-10-ANALYSIS-3SEED.md`](results/hard-10-ANALYSIS-3SEED.md)。
 
 ## 机制归因（四组消融，真实模型，2026-10-07 实测）
