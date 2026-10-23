@@ -76,6 +76,58 @@ def _as_float(value: Any) -> float | None:
     return None
 
 
+def _final_number(text: str) -> float | None:
+    """从自由文本中抽取「最终答案」的数字。
+
+    优先顺序：
+    1. 显式答案标记之后的数字（「答案：17」「答: 17」「= 17」「为 17」）；
+    2. 最后一行里的数字（模型常在末行单独给出结论）；
+    3. 全文最后一个数字（比"第一个数字"更接近最终答案）。
+
+    背景：早期实现取的是"第一个数字"，模型若写过程「先算 3x4=12，再加 5 得 17」，
+    会被误判成 3。这里改为优先取结论处的数字。
+    """
+    if not text:
+        return None
+    import re as _re
+
+    number = r"-?\d+(?:\.\d+)?"
+
+    # 1) 显式答案标记
+    for pattern in (
+        r"答案[是为:]?\s*(" + number + r")",
+        r"答[:：]?\s*(" + number + r")",
+        r"[=＝]\s*(" + number + r")\s*$",
+        r"为\s*(" + number + r")\s*[。.]?\s*$",
+        r"结果[是为:]?\s*(" + number + r")",
+    ):
+        found = _re.findall(pattern, text)
+        if found:
+            try:
+                return float(found[-1])
+            except ValueError:
+                pass
+
+    # 2) 最后一行
+    lines = [ln for ln in text.splitlines() if ln.strip()]
+    if lines:
+        found = _re.findall(number, lines[-1])
+        if found:
+            try:
+                return float(found[-1])
+            except ValueError:
+                pass
+
+    # 3) 全文最后一个数字
+    found = _re.findall(number, text)
+    if found:
+        try:
+            return float(found[-1])
+        except ValueError:
+            return None
+    return None
+
+
 def _first_number(text: str) -> float | None:
     """从自由文本中抽取第一个数字（支持负号与小数点）。"""
     buffer: list[str] = []
@@ -144,7 +196,7 @@ def numeric_exact(answer: Any, expected: Any, metadata: dict) -> CheckOutcome:
 
     value = _as_float(answer)
     if value is None and isinstance(answer, str):
-        value = _first_number(answer)
+        value = _final_number(answer)
     if value is None:
         return _schema_error("答案中未找到数字")
 
