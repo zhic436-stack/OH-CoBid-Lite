@@ -50,3 +50,15 @@ engine/EVIDENCE-RUNS/r191/
 ```
 
 **口径**：本目录的测试与实验是**引擎侧**的；仓库默认 `pytest` 只跑 `tests/`（离线集合）。两者不要混为一谈。
+
+## 大文件说明
+
+`engine/` 里有两个大文件，都是**审计原始数据**，不是可以随手删的构建产物：
+
+| 文件 | 大小 | 为什么留 |
+|---|---|---|
+| `competition-evidence-audit/phase1/evidence-digest-ledger.json` | 9.66MB | 每条证据的摘要台账，被审计文档逐条引用；删了引用就断 |
+| `competition-evidence-audit/phase1/evidence-inventory.json.gz` | 3.43MB | 证据库存快照（压缩）；用于复核台账是否覆盖完整 |
+
+如果只需要结论，不必读这两个文件——看 `evidence-audit` 目录下的 `*.md` 报告即可，报告里的数字都从这两个文件算出来。
+
