@@ -6,6 +6,7 @@
 
 ## 先读这两份（结论与复现）
 
+- [`hard-20-ANALYSIS-3SEED.md`](hard-20-ANALYSIS-3SEED.md) —— **20 题 × 3 seed × 300 次运行**，最新口径
 - [`ablation-3seed-ANALYSIS.md`](ablation-3seed-ANALYSIS.md)
 - [`hard-10-ANALYSIS-3SEED.md`](hard-10-ANALYSIS-3SEED.md)
 - [`hard-10-ANALYSIS.md`](hard-10-ANALYSIS.md)

@@ -1,5 +1,7 @@
 # 难题集（10 题）3 seed 复现结果
 
+> **已被 20 题版本取代**：见 [`hard-20-ANALYSIS-3SEED.md`](hard-20-ANALYSIS-3SEED.md)。本文保留作早期记录。
+
 数据：`results/hard-b{1,2,3}`（seed 1）、`-s2`（seed 2）、`-s3`（seed 3），共 6 个 e2e 汇总；真实模型、`--no-debate`。
 
 ## 未被发现的错误率
