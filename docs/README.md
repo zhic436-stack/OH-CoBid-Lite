@@ -35,6 +35,10 @@
 - [Execution status](execution_status.md) — `execution_status.md`
 - [实验规范](experiment_spec.md) — `experiment_spec.md`
 
+## 目标系统适配
+
+- [适配证据](ADAPTATION-EVIDENCE.md) — 实测系统版本/API/架构、OpenHarmony 6.0.0.1 未验证声明、三份分离的测试报告
+
 ## 性能与稳定性
 
 - [性能与稳定性](PERFORMANCE-STABILITY.md) — `PERFORMANCE-STABILITY.md`：协商耗时、通信开销、超时重试与故障注入
