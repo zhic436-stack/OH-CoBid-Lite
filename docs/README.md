@@ -35,6 +35,10 @@
 - [Execution status](execution_status.md) — `execution_status.md`
 - [实验规范](experiment_spec.md) — `experiment_spec.md`
 
+## 边界声明
+
+- [DSoftBus 兼容 ≠ 分布式协商](DISTRIBUTION-BOUNDARY.md) — 有唯一标识与来源，但没有完整性校验/去重/乱序/重连；成果限定为传输层验证
+
 ## 图解
 
 - [三张图](DIAGRAMS.md) — 总体架构、异议生命周期、实验数据流，每张都标注已实现/未做
