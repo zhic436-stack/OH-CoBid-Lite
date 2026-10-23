@@ -18,12 +18,12 @@
 | `D:/OH-CoBid-Lite/docs/phase2A-report.md` | **INTERNAL_ONLY** | 需按 registry 重写 |
 | `D:/OH-CoBid-Lite/docs/protocol.md` | **REWRITE** | 需按 registry 重写 |
 | `D:/OH-CoBid-Lite/docs/README.md` | **REWRITE** | 需按 registry 重写 |
-| `D:/OH-CoBid-Lite/docs/retrospective-l3.md` | **REWRITE** | 需按 registry 重写 |
+| `D:/OH-CoBid-Lite/docs/retrospective.md` | **REWRITE** | 需按 registry 重写 |
 | `D:/OH-CoBid-Lite/docs/retrospective.md` | **REWRITE** | 需按 registry 重写 |
 | `D:/OH-CoBid-Lite/docs/使用手册.md` | **REWRITE** | 需按 registry 重写 |
 | `D:/OH-CoBid-Lite/docs/合规缺口清单.md` | **REWRITE** | 需按 registry 重写 |
 | `D:/OH-CoBid-Lite/docs/通信底座冻结-v1.0.md` | **REWRITE** | 需按 registry 重写 |
-| `D:/OH-CoBid-Lite/docs/鸿蒙终端接入证据.md` | **REWRITE** | 需按 registry 重写 |
+| `D:/OH-CoBid-Lite/docs/HARMONYOS-EVIDENCE.md` | **REWRITE** | 需按 registry 重写 |
 | `D:/OH-CoBid-Lite/docs/assets/README.md` | **REWRITE** | 需按 registry 重写 |
 | `D:/OH-CoBid-Lite/deliverables/README.md` | **REWRITE** | 需按 registry 重写 |
 | `D:/OH-CoBid-Lite/deliverables/仓库整理方案.md` | **REUSE** | 可再用表达/结构 |

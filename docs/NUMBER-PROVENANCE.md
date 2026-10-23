@@ -55,7 +55,7 @@
 | 数字 | 出处 |
 |---|---|
 | 闭包审计 **24 / 24** | `engine/EVIDENCE-RUNS/r191/closure-24of24.log` |
-| L3 `verified = true` | `adapters/ohos/evidence/qemu-runs/run-20261006-100239/l3-report.json` |
+| L3 `verified = true` | `results/l4-dsoftbus-formal-20261006.json/l3-report.json` |
 | L4 `criteria_passed = true`（mock 决策） | `results/l4-dsoftbus-formal-20261006.json` |
 | 异议率 `objection_rate = 0.0333`；`mean_llm_calls = 1` | `results/objection_v1/objection_v1.json` |
 | 引擎规模 414 `.py`（含 153 驱动脚本）· 55,302 行 · 84 测试 · 159 文档 | `engine/` 实测（命令见 `docs/CLAIM-EVIDENCE-MATRIX.md`） |

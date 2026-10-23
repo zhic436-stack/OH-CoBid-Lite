@@ -13,7 +13,7 @@
 | 开启探索时两组都是 1.000 / 0.0000，差异消失 | 同上 | 说明**任务集已到天花板**，不是机制无效 |
 | 异议率 `objection_rate ≈ 0.033–0.0667` | `results/objection_v1/objection_v1.json` | 样本为个位数 ⇒ 只能说明「机制在跑」，不能说明效果量 |
 | 跑通审计 R1–R11 24/24 | `engine/EVIDENCE-RUNS/r191/closure-24of24.log` | 这是**引擎侧**（协商内核）的审计，与鸿蒙实验无关 |
-| OpenHarmony 侧 L3 通过（信任+发现+双向定向载荷） | `adapters/ohos/evidence/qemu-runs/run-20261006-100239/l3-report.json` | QEMU + openEuler 兼容栈，**不是真机** |
+| OpenHarmony 侧 L3 通过（信任+发现+双向定向载荷） | `results/l4-dsoftbus-formal-20261006.json/l3-report.json` | QEMU + openEuler 兼容栈，**不是真机** |
 | OpenHarmony 侧 L4 最小 G3 通过 | `results/l4-dsoftbus-formal-20261006.json`（`criteria_passed = true`） | 其中 **agent 决策为 mock** |
 | 引擎规模：414 个 `.py`（**含 153 个一次性驱动脚本 `_fire_r*.py`**） | `engine/` | ， |
 | 代码行数：总 **55,302** 行；**排除驱动脚本后 261 文件 / 41,658 行** | 实测（`Get-ChildItem … Measure-Object -Line`） | 对外引用必须写清是哪种口径 |
