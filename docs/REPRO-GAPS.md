@@ -39,11 +39,14 @@ G1_independent: mean_total_tokens = 18, mean_duration_ms = 0.107, mean_llm_calls
 
 **影响范围**：只有 L4 这个实验；900 次主实验与 hard-20 的 tokens（129~568）是真实模型数据。
 
-## 缺口三：如需 `git_dirty` 标记，需逐文件确认
+## 缺口三：`git_dirty = true`
 
-评审提到 `l4-dsoftbus-formal-20261006.json` 里有 `git_dirty: true`。
-我在该文件中**没有检出** `git_dirty` 字段（可能在别的文件或已被覆盖）。
-但无论是否存在，这条主张的**结论不变**：L4 是脚本替身 + 兼容栈验证，不是真机 + 真实模型。
+**核实结果**：`results/l4-dsoftbus-formal-20261006.json` 的 `reproducibility.git_dirty = True`。
+
+意思是：**跑这一轮的时候工作区有未提交改动**，所以文件记录的 `git_commit: e670326` 不能完整代表实际运行的代码。
+
+**我们不改这个字段**（改了就是伪造），只在本文登记：L4 那一轮的代码状态**不完全等于** `e670326`。
+配合缺口二（脚本替身），这一轮的证据强度进一步降低——它的结论只到「传输层在兼容栈上能跑通」。
 
 ## 我们补了什么、没补什么
 
