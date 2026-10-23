@@ -43,4 +43,4 @@ python -m ohcobid.experiments --real --env-file .env \
 
 - 本文给出 seed 1 的完整结果；三个种子的复现见 [`hard-10-ANALYSIS-3SEED.md`](hard-10-ANALYSIS-3SEED.md)；
 - 难度分三档：4 题全员通过、3 题全员失败、中间档 3 题 —— 正好覆盖「能区分方法」的那一段；
-- `numeric_exact` 会取答案里的第一个数字，模型若写过程会被误判 —— 因此数值题已改为 JSON 作答。
+- `numeric_exact` 曾取答案里的第一个数字，模型写过程时会被误判；**该缺陷已修复**（改为优先取显式答案标记与末行数字），并补了 7 项回归测试。数值题仍建议用 JSON 作答。
