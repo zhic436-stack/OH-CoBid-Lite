@@ -35,6 +35,10 @@
 - [Execution status](execution_status.md) — `execution_status.md`
 - [实验规范](experiment_spec.md) — `experiment_spec.md`
 
+## 创新点
+
+- [创新点：一个真实案例两分钟看懂](WHY-THIS-WORKS.md) — 同一题四个方法答案都错、决策不同；与投票/辩论/自我反思的区别
+
 ## 答辩
 
 - [三个必问风险的 30 秒答案](DEFENSE-30S.md) — 赛道错位 / 成功率等于单 Agent / 跨设备实证偏薄，每条含口述版、追问接法与证据位置
