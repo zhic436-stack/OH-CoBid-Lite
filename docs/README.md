@@ -35,6 +35,10 @@
 - [Execution status](execution_status.md) — `execution_status.md`
 - [实验规范](experiment_spec.md) — `experiment_spec.md`
 
+## 收益归因
+
+- [收益归因](ATTRIBUTION.md) — 五组对比、归因到交叉检查、代价几乎为零、三种子波动
+
 ## 机制审计
 
 - [VDR 门控审计](VDR-GATE-AUDIT.md) — 异议状态机、G3/G4 两条锁定路径的区别、八类异常路径核对、不变量与测试覆盖
