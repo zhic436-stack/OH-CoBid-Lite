@@ -2,6 +2,21 @@
 
 # OH-CoBid
 
+## 评审路线图（按这个顺序看，六步）
+
+> 本文很长（299 行），因为它同时要服务三种读者。**评委只需按下面六步走，每步都标了行号。**
+
+| 步 | 看什么 | 在哪 |
+|---|---|---|
+| **1** | **项目解决什么问题、创新在哪** | 本文 [`它解决什么痛`](#它解决什么痛)（113 行）+ [`创新点`](#创新点八项逐条挂证据)（267 行）|
+| **2** | **30 秒架构图** | [`docs/DIAGRAMS.md`](docs/DIAGRAMS.md) 图一 |
+| **3** | **最关键的实验结果** | 本文 [`战绩`](#战绩每个数都能可核验)（175 行）+ [`docs/ATTRIBUTION-SPLIT.md`](docs/ATTRIBUTION-SPLIT.md) |
+| **4** | **实际运行环境与适配边界** | [`docs/ADAPTATION-EVIDENCE.md`](docs/ADAPTATION-EVIDENCE.md) + 本文 [`边界与口径`](#边界与口径)（386 行）|
+| **5** | **一键复现** | [`REPRODUCE.md`](REPRODUCE.md)（三条命令，不需要 API 额度）|
+| **6** | **测试证据、已知限制、未做清单** | [`docs/CLAIM-EVIDENCE-MATRIX.md`](docs/CLAIM-EVIDENCE-MATRIX.md) + [`docs/REPRO-GAPS.md`](docs/REPRO-GAPS.md) |
+
+**其余章节是给开发者与维护者的**（安装、配置、项目结构、文档索引），评委可以跳过。
+
 ## 只想看主线的人，从这里开始（其余 47% 的文件是证据归档）
 
 | 想做的事 | 直接去哪 | 规模 |
