@@ -6,7 +6,7 @@
 ## 1. 30 秒复核（无需连接设备、不需要 DevEco）
 
 ```bash
-python ohos-app/verify-structure.py    # 工程完整性：70 项
+python ohos-app/verify-structure.py    # 工程完整性：87 项
 python ohos-app/contract-test.py       # App 与主机的接口契约：15 项（含端点两态 + 审计落盘）
 ```
 

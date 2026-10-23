@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""OH-CoBid-Lite 答辩 PPT v3 —— 发布会风（满版视觉 / 巨字号 / 一页一句话）。
+"""OH-CoBid 答辩 PPT v3 —— 发布会风（满版视觉 / 巨字号 / 一页一句话）。
 
 与 v2 的差别：
 - 不再有「证据：xxx.json」脚注（评委不看，也会把发布会的气口砍掉）；
@@ -15,7 +15,7 @@ from pptx.dml.color import RGBColor
 from pptx.enum.text import PP_ALIGN
 from pptx.enum.shapes import MSO_SHAPE
 
-ASSETS = r"D:\OH-CoBid-Lite\docs\assets"
+ASSETS = r"D:\OH-CoBid\docs\assets"
 BG_DIR = os.path.join(ASSETS, "_bg")
 OUT = os.path.join(ASSETS, "OH-CoBid-deck.pptx")
 SHOT = os.path.join(ASSETS, "device-offline-demo.png")
@@ -120,7 +120,7 @@ def pageno(s, n):
 # 01 封面
 s = S(BG_DARK)
 hair(s, Inches(0.85), Inches(1.62), Inches(1.4), CYAN, Pt(4))
-T(s, Inches(0.85), Inches(2.0), Inches(11.6), Inches(1.6), "OH-CoBid-Lite", size=92, color=WHITE, bold=True)
+T(s, Inches(0.85), Inches(2.0), Inches(11.6), Inches(1.6), "OH-CoBid", size=92, color=WHITE, bold=True)
 T(s, Inches(0.9), Inches(3.72), Inches(11.6), Inches(0.8), "让 AI 的每一次反对，都必须带上证据。", size=32, color=DIM)
 T(s, Inches(0.9), Inches(4.72), Inches(11.6), Inches(1.4),
   "早上出门前，五台设备要一起决定走哪条路。\n难点不是它们连不上，是意见不一致时谁说了算。", size=22, color=CYAN)
@@ -223,7 +223,7 @@ pageno(s, 10)
 # 11 对比表（三列，一眼看出差别）
 s = S(BG_MID)
 T(s, Inches(0.85), Inches(1.1), Inches(11.6), Inches(0.7), "三条路放在一起，差别在哪", size=30, color=WHITE, bold=True)
-cols = [(Inches(4.7), "单 Agent", DIM), (Inches(7.6), "普通多 Agent", DIM), (Inches(10.5), "OH-CoBid-Lite", CYAN)]
+cols = [(Inches(4.7), "单 Agent", DIM), (Inches(7.6), "普通多 Agent", DIM), (Inches(10.5), "OH-CoBid", CYAN)]
 for x, name, col in cols:
     T(s, x, Inches(2.15), Inches(2.6), Inches(0.5), name, size=19, color=col, bold=True)
 rows = [("成功率", "题集上限", "题集上限", "题集上限"),
@@ -258,7 +258,7 @@ s = S(BG_DARK)
 T(s, Inches(0.85), Inches(1.15), Inches(11.6), Inches(0.6), "它站在哪一层", size=24, color=CYAN)
 T(s, Inches(0.85), Inches(1.8), Inches(11.8), Inches(1.2), "不做模型，也不做设备。做中间那一层。", size=38, color=WHITE, bold=True)
 layers = [("应用与场景", "智能体产品 / 业务流程", RGBColor(0x2B, 0x44, 0x5A)),
-          ("协作与决策层", "OH-CoBid-Lite —— 谁有权决定可以执行", CYAN),
+          ("协作与决策层", "OH-CoBid —— 谁有权决定可以执行", CYAN),
           ("模型层", "任意模型家族（异构约束强制不同）", RGBColor(0x2B, 0x44, 0x5A)),
           ("设备与传输", "HarmonyOS · DSoftBus · 分布式设备", RGBColor(0x2B, 0x44, 0x5A))]
 for i, (name, note, col) in enumerate(layers):
@@ -275,7 +275,7 @@ pageno(s, 13)
 # 14 收尾
 s = S(BG_DARK)
 hair(s, Inches(0.85), Inches(1.95), Inches(1.4), CYAN, Pt(4))
-T(s, Inches(0.85), Inches(2.35), Inches(11.8), Inches(1.3), "OH-CoBid-Lite", size=76, color=WHITE, bold=True)
+T(s, Inches(0.85), Inches(2.35), Inches(11.8), Inches(1.3), "OH-CoBid", size=76, color=WHITE, bold=True)
 T(s, Inches(0.9), Inches(3.7), Inches(11.8), Inches(0.9), "把「谁有权决定可以执行」工程化。", size=30, color=CYAN)
 T(s, Inches(0.9), Inches(6.0), Inches(11.8), Inches(0.5), "稚辰.  ·  上海 · 本科在读", size=16, color=DIM)
 pageno(s, 14)

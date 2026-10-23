@@ -64,7 +64,7 @@
 
 **我们的动作**（全部可复跑）
 1. **完整原生工程** `ohos-app/`（Stage 模型：工程级/应用级/模块级配置 + `AppScope` + Ability + 页面 + 资源 + `ohosTest`）；
-2. **三项可复跑检查**：结构 **74/74**（`verify-structure.py`，含 ArkTS 静态检查）· 契约 **15/15**（`contract-test.py`）· 逻辑真执行 **10/10**（`node logic-test.mjs`，对随包真实快照）；
+2. **三项可复跑检查**：结构 **87/87**（`verify-structure.py`，含 ArkTS 静态检查）· 契约 **15/15**（`contract-test.py`）· 逻辑真执行 **10/10**（`node logic-test.mjs`，对随包真实快照）；
 3. **原生能力**（ArkUI + `@ohos.net.http`，校验器断言不含 `Web(`）：连接主机 · 刷新 · **访问留证** · **离线演示**（首屏大数字 + 真实对比条 127.0/536.3/1410.1 + 任务清单）· **发起协商**（受控端点：默认 403、需 `confirm=yes`、零注入面、写服务端审计 `logs/run-once-audit.jsonl`）；
 4. **一键脚本**：`demo-tablet.ps1`（取 IP + 放行防火墙 + 起控制台）· `build-install-all.ps1`（构建 → 找 HAP → sha256 → `hdc install` → `aa start`，支持 `-Wireless`）· `install-hap.ps1` · `preflight-hos.ps1`（一页环境自检）；
 5. **手工编译链推进到 2/4**（不依赖 DevEco）：`restool` 产出 **`resources.index`**；`es2abc` 产出 **`contract.abc` / `EntryAbility.abc`**（见 `ohos-app/MANUAL-BUILD-CHAIN.md`、`MANUAL-BUILD-PATH-ROLLUP.md`）；

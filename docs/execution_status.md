@@ -15,7 +15,7 @@ separates completed engineering work from unverified environment claims.
 | 2. L3 two-node DSoftBus | **PASSED — TRUST + DISCOVERY + DIRECTED CHAIN** | `qemu-runs/run-20260916-092052/l3-report.json` has `ok=true`: hichain trust, bidirectional `DEVICE_FOUND`, session open, and directed payload all come from one run | Re-establish trust after a reboot before L4 |
 | 3. Bridge and observability | **PASSED FOR L4 MOCK** | `qemu-runs/20260921-223749-l4/l4-verdict.json` is `ok=true`; the device bridge serialises concurrent callback writes before they enter the virtio stream | Keep the runtime artifact and its source/binary revision together |
 | 4. L4 minimal G3 | **PASSED — QEMU COMPATIBILITY STACK (MOCK DECISIONS)** | `results/l4-dsoftbus-mock-20260921-223749.json`: 18 runs, `transport=dsoftbus`, `criteria_passed=true`; relay records 76 cross-device sends and 76 receives with zero rejected sends and zero invalid runtime frames | Optional: run the separate real-model gate; do not overwrite this artifact |
-| 5. Submission package | **READY WITH VIDEO; FINAL REVIEW PENDING** | The committed 1280×720 / 189.4s video decodes fully; required docs and evidence checks pass | Run the clean-clone rehearsal after L4 evidence is committed |
+| 5. Submission package | **READY WITH VIDEO; FINAL REVIEW PENDING** | The committed 1280×720 / 45.9s video decodes fully; required docs and evidence checks pass | Run the clean-clone rehearsal after L4 evidence is committed |
 
 ## Current claim boundary
 

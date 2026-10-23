@@ -36,7 +36,7 @@
 - 图：`docs/assets/architecture.svg` 或闭包日志截图（日志是证据，不是 PPT 美化图）。
 
 ## P8 鸿蒙侧：原生终端 + 可复跑的检查
-- 工程 **74/74**（`python ohos-app/verify-structure.py`）· 契约 **15/15**（`contract-test.py`）· 逻辑 **10/10**（`node ohos-app/logic-test.mjs`）。
+- 工程 **87/87**（`python ohos-app/verify-structure.py`）· 契约 **15/15**（`contract-test.py`）· 逻辑 **10/10**（`node ohos-app/logic-test.mjs`）。
 - App 能力：连接 · 刷新 · **访问留证** · **离线演示** · **发起协商**（受控端点，默认关闭、零注入面、写服务端审计）。
 - 图：App 截图（装上鸿蒙后现场截）+ `docs/HARMONYOS-EVIDENCE.md`。
 

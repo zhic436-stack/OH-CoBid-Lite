@@ -7,12 +7,12 @@
 | **这个系统在解决什么问题？** | [`../README.md`](../README.md)（一句话 + 战绩 + 架构）· [`../ENGINE-OVERVIEW.md`](../ENGINE-OVERVIEW.md)（引擎一页） |
 | **架构长什么样？** | [`assets/architecture.png`](assets/architecture.png)（14 模块 / 56 功能点，PNG）· [`architecture.md`](architecture.md) |
 | **你们在鸿蒙上到底做了什么？** | [`HARMONYOS-EVIDENCE.md`](HARMONYOS-EVIDENCE.md)（工程 87 项 + 契约 15 项 + 逻辑 10 项 + 原生能力 + 到 HAP 的路） |
-| **App 用了鸿蒙分布式能力吗？** | [`DISTRIBUTED-DEMO-PLAN.md`](DISTRIBUTED-DEMO-PLAN.md)（软总线网关 409 行已在仓库；双机接线因只有一台设备未完成——如实说明与最短路径） |
+| **App 用了鸿蒙分布式能力吗？** | [`DISTRIBUTED-DEMO-PLAN.md`](DISTRIBUTED-DEMO-PLAN.md)（软总线网关 460 行已在仓库；双机接线因只有一台设备未完成——如实说明与最短路径） |
 | **怎么在鸿蒙上跑起来？** | [`DEVICE-DEMO-SCRIPT.md`](DEVICE-DEMO-SCRIPT.md)（5 步现场演示 + 追问应答 + 回退）· [`DEVICE-RUNBOOK.md`](DEVICE-RUNBOOK.md) |
 | **怎么构建 HAP？** | [`../ohos-app/README-BUILD.md`](../ohos-app/README-BUILD.md) · [`../ohos-app/BUILD-TOOLCHAIN.md`](../ohos-app/BUILD-TOOLCHAIN.md)（工具链实测：SDK 可公开下载、`hvigor` 属 DevEco） |
 | **你们的数字是哪来的？** | [`NUMBER-PROVENANCE.md`](NUMBER-PROVENANCE.md)（每个数字的出处 + 两套数据的角色） |
 | **实验数据全吗？有没有缺的？** | [`DATA-COVERAGE-AUDIT.md`](DATA-COVERAGE-AUDIT.md)（只有 seed 0、2×2 缺格、缺什么、怎么补） |
-| **换了难题，机制还成立吗？（最硬的差异点）** | [`../results/hard-10-ANALYSIS-3SEED.md`](../results/hard-10-ANALYSIS-3SEED.md)（10 道多步推理题 × 3 seed：**未被发现的错误率 单 Agent 0.6000 / 0.6000 / 0.6000 vs 全机制 0.0000 / 0.0000 / 0.0000**；成本 170.2 vs 874.7 tokens） |
+| **换了难题，机制还成立吗？（最硬的差异点）** | [`../results/hard-20-ANALYSIS-3SEED.md`](../results/hard-20-ANALYSIS-3SEED.md)（20 道多步推理题 × 3 seed：**未被发现的错误率 单 Agent 0.65 / 0.55 / 0.60 / 0.65 / 0.55 / 0.60 / 0.65 / 0.55 / 0.60 vs 全机制 0.0000 / 0.0000 / 0.0000**；成本 170.2 vs 874.7 tokens） |
 | **机制到底是哪一项在起作用？** | [`../results/ablation-2x2-seed0-analysis/2x2-COMPLETE.md`](../results/ablation-2x2-seed0-analysis/2x2-COMPLETE.md)（2×2 消融：**交叉检查**是有效机制） |
 | **哪句话能信、哪句只是设计意图？** | [`CLAIM-EVIDENCE-MATRIX.md`](CLAIM-EVIDENCE-MATRIX.md)（断言 → 证据 → 不证明什么） |
 | **答辩怎么讲？** | [`../deliverables/converged-submission-rc2/docs/RC3-PPT-SKELETON.md`](../deliverables/converged-submission-rc2/docs/RC3-PPT-SKELETON.md)（12 页骨架 + 每页不能说的地方）· [`RC3-EVIDENCE-DISCIPLINE.md`](../deliverables/converged-submission-rc2/docs/RC3-EVIDENCE-DISCIPLINE.md) |
@@ -40,6 +40,6 @@ node  ohos-app/logic-test.mjs           # App 逻辑层真执行（对随包真�
 
 1. 打开 [`../README.md`](../README.md) —— 先读开头「**先说要什么、不要什么**」（30 秒知道我们不吹什么）；
 2. 跳到 README 的「**难度提上来之后**」小节 —— 这是我们最硬的差异点；
-3. 点开 [`../results/hard-10-ANALYSIS-3SEED.md`](../results/hard-10-ANALYSIS-3SEED.md) —— 3 个 seed 的完整复现表；
+3. 点开 [`../results/hard-20-ANALYSIS-3SEED.md`](../results/hard-20-ANALYSIS-3SEED.md) —— 3 个 seed 的完整复现表；
 4. 想验真：`git clone` 后跑 `python -m pytest -q`（约 2–3 分钟全绿）与 `python tools/check_links.py`；
 5. 想看现场：`python tools/dashboard_v2_server.py`（只读 console，含「成本对比」页）。
