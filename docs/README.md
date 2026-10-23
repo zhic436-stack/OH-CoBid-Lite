@@ -35,6 +35,10 @@
 - [Execution status](execution_status.md) — `execution_status.md`
 - [实验规范](experiment_spec.md) — `experiment_spec.md`
 
+## 性能与稳定性
+
+- [性能与稳定性](PERFORMANCE-STABILITY.md) — `PERFORMANCE-STABILITY.md`：协商耗时、通信开销、超时重试与故障注入
+
 ## 提交与发布
 
 - [框架层说明](FRAMEWORK-LAYER.md) — `FRAMEWORK-LAYER.md`：为什么算框架层、HAR 交付物、我们没做什么
