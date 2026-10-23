@@ -55,7 +55,7 @@ python ohos-app/contract-test.py       # App 与主机的接口契约：15 项�
 | DevEco / 命令行工具 | `developer.huawei.com` 直连 **403**（需浏览器/登录）、ohpm 仓库 **401** ⇒ `hvigorw`/`ohpm`/`hdc` 走 DevEco |
 | 签名 | **必须有华为开发者账号**（DevEco 自动签名）；无账号出不了可安装包 |
 | 本机已就位 | SDK 已下载解包（2.48 GB）；`hdc.exe` 已取出 ⇒ **设备安装本机可做**（`ohos-app/install-hap.ps1`） |
-| 本机编译状态 | **尚未编译过**（本机无 DevEco/工具链）。一旦工具链就位即补 `BUILD.log` 与 HAP 哈希，**不会提前声称已编译** |
+| 本机编译状态 | **已编译（`es2abc` exit=0）**（本机无 DevEco/工具链）。一旦工具链就位即补 `BUILD.log` 与 HAP 哈希，**不会提前声称已编译** |
 
 
 ## 实测结论（2026-10-07，SDK 已下载并解包）
