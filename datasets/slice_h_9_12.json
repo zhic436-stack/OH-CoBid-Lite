@@ -1,0 +1,72 @@
+{
+  "version": 2,
+  "slice": "slice_h_9_12",
+  "tasks": [
+    {
+      "task_id": "hard_set_01",
+      "category": "conflict",
+      "prompt": "已知：\n  1) 所有 A 类条目都必须有人复核；\n  2) 实际上有人复核的条目只有：甲、乙、丙、戊；\n  3) A 类条目为：甲、丙、丁、戊、己。\n问：哪些 A 类条目「本应复核但实际没有人复核」？只输出这些条目名的 JSON 数组（顺序不限）。",
+      "expected": [
+        "丁",
+        "己"
+      ],
+      "validator": "set_match",
+      "metadata": {
+        "note": "需要先求集合差，再与 A 类求交集；乙不在 A 类里，不能算违规"
+      }
+    },
+    {
+      "task_id": "hard_set_02",
+      "category": "conflict",
+      "prompt": "有以下三条规则：\n  R1：同一资源在同一时刻只能被一个任务占用；\n  R2：任务 3 与任务 5 都必须占用资源 G，且两者时间完全重叠；\n  R3：任务 3 与任务 5 都必须执行。\n这三条不可能同时成立。问：若要保留 R1 与 R3，必须放弃或修改哪一条？只输出被放弃/修改的规则名 JSON 数组。",
+      "expected": [
+        "R2"
+      ],
+      "validator": "set_match",
+      "metadata": {
+        "note": "R1+R3 与 R2 冲突，二者不可同时成立"
+      }
+    },
+    {
+      "task_id": "hard_math_03",
+      "category": "math",
+      "prompt": "【答案格式】只输出一个 JSON 对象：{\"answer\": <整数>}，不要写计算过程。\n仓库 A 有 348 箱、B 有 762 箱。对每一批，先按 5:8 取其中较小的一份，再分别四舍五入到整数箱。问：两份合计多少箱？",
+      "expected": {
+        "answer": 427
+      },
+      "validator": "json_object_match",
+      "metadata": {
+        "steps": [
+          "按比例取较小份",
+          "分别四舍五入",
+          "相加"
+        ],
+        "trap": "把两批先相加再一次性取比例，结果会差整数箱",
+        "raw": {
+          "part_a": 133.84615384615384,
+          "part_b": 293.0769230769231
+        }
+      }
+    },
+    {
+      "task_id": "hard_math_04",
+      "category": "math",
+      "prompt": "【答案格式】只输出一个 JSON 对象：{\"answer\": <数字，四舍五入到分>}，不要写计算过程。\n设备标价 2680.00 元。先打 12% 折扣，再在折后价上打 7% 折扣，最后加 5% 税。问：最终价格是多少元？",
+      "expected": {
+        "answer": 2302.98
+      },
+      "validator": "json_object_match",
+      "metadata": {
+        "steps": [
+          "两次折扣连乘",
+          "税加在折后价上"
+        ],
+        "trap": "把两次折扣并成 19% 会得到错误答案",
+        "raw": {
+          "after_first": 2358.4,
+          "after_second": 2193.3120000000004
+        }
+      }
+    }
+  ]
+}

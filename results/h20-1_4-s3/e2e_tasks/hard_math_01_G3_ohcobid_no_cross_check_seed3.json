@@ -1,0 +1,79 @@
+{
+  "task_id": "hard_math_01",
+  "method": "G3_ohcobid_no_cross_check",
+  "seed": 3,
+  "input": {
+    "task_id": "hard_math_01",
+    "category": "math",
+    "prompt": "【答案格式】只输出一个 JSON 对象：{\"answer\": <整数>}，不要写计算过程。\n某仓库有两批货物，A 批 437 件、B 批 913 件。对每一批，先按 3:7 的比例算出其中的「合格候选」数量（合格候选 = 该批件数 × 3/(3+7)），再把两批的合格候选数各自四舍五入到整数后相加。问：两批合格候选数合计是多少？**只输出最终那个整数本身，不要写任何计算过程或中间数字**。"
+  },
+  "expected": {
+    "answer": 405
+  },
+  "result": {
+    "method": "G3_ohcobid_no_cross_check",
+    "task_id": "hard_math_01",
+    "answer_text": "{\"answer\":568}",
+    "selected_agent": "agent_A",
+    "decision": "lock",
+    "statuses": {},
+    "trace": [
+      "Bid agent_A = 0.9166",
+      "Bid agent_B = 0.5408",
+      "Bid agent_C = 0.7015",
+      "Score agent_A = 1.3628",
+      "Score agent_B = 0.7559",
+      "Score agent_C = 1.1613",
+      "Allocation -> agent_A",
+      "消融：跳过 Cross-check",
+      "Lock -> lock"
+    ],
+    "error": null
+  },
+  "messages": [
+    "Bid agent_A = 0.9166",
+    "Bid agent_B = 0.5408",
+    "Bid agent_C = 0.7015",
+    "Score agent_A = 1.3628",
+    "Score agent_B = 0.7559",
+    "Score agent_C = 1.1613",
+    "Allocation -> agent_A",
+    "消融：跳过 Cross-check",
+    "Lock -> lock"
+  ],
+  "metrics": {
+    "method": "G3_ohcobid_no_cross_check",
+    "task_id": "hard_math_01",
+    "category": "math",
+    "seed": 3,
+    "correct": false,
+    "error_kind": "F4_verifiable",
+    "quality_reason": "字段不匹配: ['answer']",
+    "error_detected": false,
+    "messages_sent": 3,
+    "messages_received": 6,
+    "bytes_sent": 668,
+    "bytes_received": 1474,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": 0.05516666957798103,
+    "llm_calls": 1,
+    "input_tokens": 184,
+    "output_tokens": 5,
+    "duration_ms": 4811.542699986603,
+    "selected_agent": "agent_A",
+    "decision": "lock",
+    "objection_count": 0,
+    "total_tokens": 189,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "18588eb",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

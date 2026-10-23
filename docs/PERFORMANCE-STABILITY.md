@@ -4,28 +4,31 @@
 
 ## 一、协商一次的耗时
 
-数据来源：`results/hard-b1/e2e.json` 的 `summary.*.mean_duration_ms`（每个值是该方法的**单任务平均耗时**，3 个任务）。
+数据来源：`results/h20-*`（20 道难题 × 3 个种子 × 5 种方法 = 300 次运行）的 `summary.*.mean_duration_ms`。
 
-| 方法 | 单任务平均耗时 | 相对 G3 |
+| 方法 | 单任务平均耗时 | 相对全机制 |
 |---|---|---|
-| `G0_single`（单 Agent） | 4,872 ms | 0.97 倍 |
-| `G1_independent`（3 个 Agent 各自跑，取多数） | **15,074 ms** | **3.01 倍** |
-| `G3_ohcobid_full`（全机制） | **5,006 ms** | 基线 |
+| `G0_single`（单 Agent） | 5,244 ms | 1.03 倍 |
+| `G1_independent`（3 个 Agent 各自跑） | **15,534 ms** | **3.06 倍** |
+| **`G3_ohcobid_full`（全机制）** | **5,083 ms** | 基线 |
+| `G3_ohcobid_no_cross_check` | 5,018 ms | 0.99 倍 |
 
-**读法**：全机制的耗时只比单 Agent 多 2.7%，但比「让三个 Agent 各自跑一遍」快 **约 3 倍**。
+**读法**：全机制的耗时只比单 Agent 多 3%，但比「让三个 Agent 各自跑一遍」快 **3.06 倍**。
 原因是全机制只调用一次模型（1.00 次），而 G1 要调三次（3.00 次）——延迟与调用次数同源。
 
-复跑：`python -c "import json;print(json.load(open('results/hard-b1/e2e.json'))['summary']['G3_ohcobid_full']['mean_duration_ms'])"`
+复跑：`python tools/merge_h20.py`
 
 ## 二、调用与 token
 
-同一份数据里：
+同一组 300 次运行：
 
 | 方法 | 平均模型调用 | 平均 tokens |
 |---|---|---|
-| `G0_single` | 1.00 | 156.0 |
-| `G1_independent` | 3.00 | 469.0 |
-| `G3_ohcobid_full` | **1.00** | **156.3** |
+| `G0_single` | 1.00 | 157.7 |
+| `G1_independent` | 3.00 | 567.6 |
+| **`G3_ohcobid_full`** | **1.00** | **157.8** |
+
+全机制的 tokens 与单 Agent 持平（157.8 对 157.7），独立多 Agent 要多花 **3.6 倍**。
 
 在 900 次主实验（30 个任务、5 个种子、6 种方法）上，同一组指标的对外数字是
 **调用 1.00 对 6.00、tokens 170.0 对 1413.4**（对照组为一轮 Debate）。

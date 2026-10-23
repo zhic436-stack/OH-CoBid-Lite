@@ -1,0 +1,128 @@
+{
+  "version": 2,
+  "slice": "slice_h_1_4",
+  "tasks": [
+    {
+      "task_id": "hard_math_01",
+      "category": "math",
+      "prompt": "【答案格式】只输出一个 JSON 对象：{\"answer\": <整数>}，不要写计算过程。\n某仓库有两批货物，A 批 437 件、B 批 913 件。对每一批，先按 3:7 的比例算出其中的「合格候选」数量（合格候选 = 该批件数 × 3/(3+7)），再把两批的合格候选数各自四舍五入到整数后相加。问：两批合格候选数合计是多少？**只输出最终那个整数本身，不要写任何计算过程或中间数字**。",
+      "expected": {
+        "answer": 405
+      },
+      "validator": "json_object_match",
+      "metadata": {
+        "steps": [
+          "按比例分配",
+          "分别四舍五入",
+          "相加"
+        ],
+        "trap": "若先相加再四舍五入，结果会差 1",
+        "raw": {
+          "share_a": 131.1,
+          "share_b": 273.9
+        }
+      }
+    },
+    {
+      "task_id": "hard_math_02",
+      "category": "math",
+      "prompt": "一件商品标价 1288.00 元。先打 15% off，再在折后价上打 10% off，最后在第二次折后价上加 6% 的税。问：最终价格是多少元？**只输出一个 JSON 对象：{\"answer\": <数字，四舍五入到分>}，不要写计算过程**。",
+      "expected": {
+        "answer": 1044.44
+      },
+      "validator": "json_object_match",
+      "metadata": {
+        "steps": [
+          "两次折扣是连乘不是相加",
+          "税在折后价上加"
+        ],
+        "trap": "把两次折扣合并成 25% off 会得到错误答案",
+        "raw": {
+          "before_tax": 985.3199999999999
+        }
+      }
+    },
+    {
+      "task_id": "hard_lin_01",
+      "category": "constraint",
+      "prompt": "求解下面的三元一次方程组，并只输出一个 JSON 对象，键为 x/y/z：\n  x + 2y + 3z = 26\n  2x - y + z = 8\n  3x + y - 2z = 5",
+      "expected": {
+        "x": 3.5666666666666664,
+        "y": 3.9666666666666663,
+        "z": 4.833333333333333
+      },
+      "validator": "linear_system",
+      "metadata": {
+        "variables": [
+          "x",
+          "y",
+          "z"
+        ],
+        "equations": [
+          {
+            "label": "eq1",
+            "coefficients": {
+              "x": 1,
+              "y": 2,
+              "z": 3
+            },
+            "rhs": 26
+          },
+          {
+            "label": "eq2",
+            "coefficients": {
+              "x": 2,
+              "y": -1,
+              "z": 1
+            },
+            "rhs": 8
+          },
+          {
+            "label": "eq3",
+            "coefficients": {
+              "x": 3,
+              "y": 1,
+              "z": -2
+            },
+            "rhs": 5
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "hard_lin_02",
+      "category": "constraint",
+      "prompt": "甲每小时完成 a 件，乙每小时完成 b 件（两人的效率是常数）。已知：\n  甲工作 90 分钟、乙工作 150 分钟，合计完成 5 件；\n  甲工作 3 小时、乙工作 1 小时，合计完成 6 件。\n求 a 与 b，只输出 JSON 对象，键为 a/b。",
+      "expected": {
+        "a": 1.6666666666666667,
+        "b": 1.0
+      },
+      "validator": "linear_system",
+      "metadata": {
+        "variables": [
+          "a",
+          "b"
+        ],
+        "equations": [
+          {
+            "label": "eq1",
+            "coefficients": {
+              "a": 1.5,
+              "b": 2.5
+            },
+            "rhs": 5.0
+          },
+          {
+            "label": "eq2",
+            "coefficients": {
+              "a": 3.0,
+              "b": 1.0
+            },
+            "rhs": 6.0
+          }
+        ],
+        "trap": "90 分钟必须换算成 1.5 小时，150 分钟是 2.5 小时"
+      }
+    }
+  ]
+}

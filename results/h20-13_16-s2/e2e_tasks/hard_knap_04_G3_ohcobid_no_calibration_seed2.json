@@ -1,0 +1,82 @@
+{
+  "task_id": "hard_knap_04",
+  "method": "G3_ohcobid_no_calibration",
+  "seed": 2,
+  "input": {
+    "task_id": "hard_knap_04",
+    "category": "knapsack",
+    "prompt": "【答案格式】只输出一个 JSON 对象：{\"value\": <整数>, \"items\": [<选中的物品名>]}，不要写过程。\n预算 18。项目如下（名称/花费/收益）：P 6/20、Q 8/26、R 4/11、S 10/34。请输出收益最优的项目**名称列表**（JSON 数组）。"
+  },
+  "expected": 60,
+  "result": {
+    "method": "G3_ohcobid_no_calibration",
+    "task_id": "hard_knap_04",
+    "answer_text": "{\"value\": 71, \"items\": [\"Q\", \"R\", \"S\"]}",
+    "selected_agent": "agent_A",
+    "decision": "lock_disputed",
+    "statuses": {
+      "agent_B": "objection",
+      "agent_C": "objection"
+    },
+    "trace": [
+      "Bid agent_A = 0.9222",
+      "Bid agent_B = 0.6212",
+      "Bid agent_C = 0.8025",
+      "Score agent_A = 1.5394",
+      "Score agent_B = 0.9296",
+      "Score agent_C = 1.3546",
+      "Allocation -> agent_A",
+      "Cross-check agent_B -> objection",
+      "Cross-check agent_C -> objection",
+      "Lock -> lock_disputed"
+    ],
+    "error": null
+  },
+  "messages": [
+    "Bid agent_A = 0.9222",
+    "Bid agent_B = 0.6212",
+    "Bid agent_C = 0.8025",
+    "Score agent_A = 1.5394",
+    "Score agent_B = 0.9296",
+    "Score agent_C = 1.3546",
+    "Allocation -> agent_A",
+    "Cross-check agent_B -> objection",
+    "Cross-check agent_C -> objection",
+    "Lock -> lock_disputed"
+  ],
+  "metrics": {
+    "method": "G3_ohcobid_no_calibration",
+    "task_id": "hard_knap_04",
+    "category": "knapsack",
+    "seed": 2,
+    "correct": false,
+    "error_kind": "F1_schema",
+    "quality_reason": "答案必须是 JSON 数组",
+    "error_detected": true,
+    "messages_sent": 8,
+    "messages_received": 12,
+    "bytes_sent": 1791,
+    "bytes_received": 2852,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": 0.07480000203941017,
+    "llm_calls": 1,
+    "input_tokens": 140,
+    "output_tokens": 19,
+    "duration_ms": 5144.219899986638,
+    "selected_agent": "agent_A",
+    "decision": "lock_disputed",
+    "objection_count": 2,
+    "total_tokens": 159,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "18588eb",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

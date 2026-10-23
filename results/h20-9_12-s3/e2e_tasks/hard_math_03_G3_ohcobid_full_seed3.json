@@ -1,0 +1,84 @@
+{
+  "task_id": "hard_math_03",
+  "method": "G3_ohcobid_full",
+  "seed": 3,
+  "input": {
+    "task_id": "hard_math_03",
+    "category": "math",
+    "prompt": "【答案格式】只输出一个 JSON 对象：{\"answer\": <整数>}，不要写计算过程。\n仓库 A 有 348 箱、B 有 762 箱。对每一批，先按 5:8 取其中较小的一份，再分别四舍五入到整数箱。问：两份合计多少箱？"
+  },
+  "expected": {
+    "answer": 427
+  },
+  "result": {
+    "method": "G3_ohcobid_full",
+    "task_id": "hard_math_03",
+    "answer_text": "{\"answer\": 429}",
+    "selected_agent": "agent_B",
+    "decision": "lock_disputed",
+    "statuses": {
+      "agent_A": "objection",
+      "agent_C": "objection"
+    },
+    "trace": [
+      "Bid agent_A = 1.0000",
+      "Bid agent_B = 0.6911",
+      "Bid agent_C = 0.6861",
+      "Score agent_A = 1.0794",
+      "Score agent_B = 1.1247",
+      "Score agent_C = 0.7528",
+      "Allocation -> agent_B",
+      "Cross-check agent_A -> objection",
+      "Cross-check agent_C -> objection",
+      "Lock -> lock_disputed"
+    ],
+    "error": null
+  },
+  "messages": [
+    "Bid agent_A = 1.0000",
+    "Bid agent_B = 0.6911",
+    "Bid agent_C = 0.6861",
+    "Score agent_A = 1.0794",
+    "Score agent_B = 1.1247",
+    "Score agent_C = 0.7528",
+    "Allocation -> agent_B",
+    "Cross-check agent_A -> objection",
+    "Cross-check agent_C -> objection",
+    "Lock -> lock_disputed"
+  ],
+  "metrics": {
+    "method": "G3_ohcobid_full",
+    "task_id": "hard_math_03",
+    "category": "math",
+    "seed": 3,
+    "correct": false,
+    "error_kind": "F4_verifiable",
+    "quality_reason": "字段不匹配: ['answer']",
+    "error_detected": true,
+    "messages_sent": 8,
+    "messages_received": 12,
+    "bytes_sent": 1760,
+    "bytes_received": 2782,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": 0.05408332799561322,
+    "llm_calls": 1,
+    "input_tokens": 130,
+    "output_tokens": 6,
+    "duration_ms": 4841.1910999857355,
+    "selected_agent": "agent_B",
+    "decision": "lock_disputed",
+    "objection_count": 2,
+    "total_tokens": 136,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "18588eb",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

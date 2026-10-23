@@ -1,0 +1,133 @@
+{
+  "version": 2,
+  "slice": "slice_h_5_8",
+  "tasks": [
+    {
+      "task_id": "hard_knap_01",
+      "category": "resource",
+      "prompt": "预算上限 50 单位。五个项目各自（名称, 收益, 成本）：(alpha, 60, 10)、(beta, 100, 20)、(gamma, 120, 30)、(delta, 80, 20)、(eps, 55, 10)。每个项目最多选一次，求总成本不超过预算时收益总和的最大值，并只输出达到该最大值的项目名 JSON 数组（顺序不限）。",
+      "expected": 240,
+      "validator": "knapsack_selection",
+      "metadata": {
+        "items": [
+          {
+            "name": "alpha",
+            "value": 60,
+            "size": 10
+          },
+          {
+            "name": "beta",
+            "value": 100,
+            "size": 20
+          },
+          {
+            "name": "gamma",
+            "value": 120,
+            "size": 30
+          },
+          {
+            "name": "delta",
+            "value": 80,
+            "size": 20
+          },
+          {
+            "name": "eps",
+            "value": 55,
+            "size": 10
+          }
+        ],
+        "capacity": 50,
+        "note": "陷阱：性价比最高的 alpha 未必在最优解里"
+      },
+      "_answer_for_check": [
+        "alpha",
+        "beta",
+        "delta"
+      ]
+    },
+    {
+      "task_id": "hard_knap_02",
+      "category": "resource",
+      "prompt": "容量上限 45。七件物品（名称, 价值, 重量）：(w1, 45, 12)、(w2, 70, 18)、(w3, 35, 9)、(w4, 90, 24)、(w5, 25, 6)、(w6, 60, 15)、(w7, 55, 14)。每件最多取一次，求不超容量时价值总和的最大值，并只输出取到的物品名 JSON 数组。",
+      "expected": 175,
+      "validator": "knapsack_selection",
+      "metadata": {
+        "items": [
+          {
+            "name": "w1",
+            "value": 45,
+            "size": 12
+          },
+          {
+            "name": "w2",
+            "value": 70,
+            "size": 18
+          },
+          {
+            "name": "w3",
+            "value": 35,
+            "size": 9
+          },
+          {
+            "name": "w4",
+            "value": 90,
+            "size": 24
+          },
+          {
+            "name": "w5",
+            "value": 25,
+            "size": 6
+          },
+          {
+            "name": "w6",
+            "value": 60,
+            "size": 15
+          },
+          {
+            "name": "w7",
+            "value": 55,
+            "size": 14
+          }
+        ],
+        "capacity": 45
+      },
+      "_answer_for_check": [
+        "w1",
+        "w2",
+        "w3",
+        "w5"
+      ]
+    },
+    {
+      "task_id": "hard_json_01",
+      "category": "extraction",
+      "prompt": "从下面的简报里抽取四个字段，只输出一个 JSON 对象，键为 east_revenue_yi / south_revenue_yi / rd_spend_yi / rd_headcount（金额单位统一为亿元）：\n\n2026 年第三季度经营简报：华东区营收 3.2 亿元，同比增长 18%；华南区营收 1.85 亿元，同比下降 4%。全公司研发投入 9 千万元，占营收 8%。员工总数 4,120 人，其中研发 1,236 人。注意：去年同期华东区为 2.7 亿元。",
+      "expected": {
+        "east_revenue_yi": 3.2,
+        "south_revenue_yi": 1.85,
+        "rd_spend_yi": 0.9,
+        "rd_headcount": 1236
+      },
+      "validator": "json_object_match",
+      "metadata": {
+        "trap": "研发投入写成 9 千万 = 0.9 亿；去年同期 2.7 亿是干扰项"
+      }
+    },
+    {
+      "task_id": "hard_json_02",
+      "category": "extraction",
+      "prompt": "根据下面的采购单计算并只输出 JSON 对象，键为 servers_total / switches_total / storage_total / discount_applied / grand_total（单位元，整数）：\n\n采购单：\n  服务器 A × 4 台，单价 12,800 元；\n  交换机 B × 2 台，单价 3,450 元；\n  存储 C × 1 套，单价 56,000 元。\n折扣：服务器与交换机合计满 50,000 元减 3,000 元；存储不参与折扣。",
+      "expected": {
+        "servers_total": 51200,
+        "switches_total": 6900,
+        "storage_total": 56000,
+        "discount_applied": 3000,
+        "grand_total": 111100
+      },
+      "validator": "json_object_match",
+      "metadata": {
+        "trap": "折扣门槛只算服务器+交换机，存储不参与"
+      }
+    }
+  ]
+}

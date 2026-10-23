@@ -1,0 +1,89 @@
+{
+  "task_id": "hard_set_04",
+  "method": "G3_ohcobid_no_calibration",
+  "seed": 2,
+  "input": {
+    "task_id": "hard_set_04",
+    "category": "set",
+    "prompt": "【答案格式】只输出一个 JSON 对象：{\"conflicts\": [[冲突的两个会议名]]}，不要写过程。\n日程：设计评审 09:30-10:30、开发同步 10:15-11:00、客户电话 11:30-12:00。找出所有时间重叠的会议对。"
+  },
+  "expected": {
+    "conflicts": [
+      [
+        "开发同步",
+        "设计评审"
+      ]
+    ]
+  },
+  "result": {
+    "method": "G3_ohcobid_no_calibration",
+    "task_id": "hard_set_04",
+    "answer_text": "{\"conflicts\": [[\"设计评审\", \"开发同步\"]]}",
+    "selected_agent": "agent_A",
+    "decision": "lock_disputed",
+    "statuses": {
+      "agent_B": "objection",
+      "agent_C": "objection"
+    },
+    "trace": [
+      "Bid agent_A = 1.0000",
+      "Bid agent_B = 0.5436",
+      "Bid agent_C = 0.7506",
+      "Score agent_A = 1.6762",
+      "Score agent_B = 0.7545",
+      "Score agent_C = 1.1573",
+      "Allocation -> agent_A",
+      "Cross-check agent_B -> objection",
+      "Cross-check agent_C -> objection",
+      "Lock -> lock_disputed"
+    ],
+    "error": null
+  },
+  "messages": [
+    "Bid agent_A = 1.0000",
+    "Bid agent_B = 0.5436",
+    "Bid agent_C = 0.7506",
+    "Score agent_A = 1.6762",
+    "Score agent_B = 0.7545",
+    "Score agent_C = 1.1573",
+    "Allocation -> agent_A",
+    "Cross-check agent_B -> objection",
+    "Cross-check agent_C -> objection",
+    "Lock -> lock_disputed"
+  ],
+  "metrics": {
+    "method": "G3_ohcobid_no_calibration",
+    "task_id": "hard_set_04",
+    "category": "set",
+    "seed": 2,
+    "correct": false,
+    "error_kind": "F4_verifiable",
+    "quality_reason": "字段不匹配: ['conflicts']",
+    "error_detected": true,
+    "messages_sent": 8,
+    "messages_received": 12,
+    "bytes_sent": 1795,
+    "bytes_received": 2849,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": 0.08243334499032547,
+    "llm_calls": 1,
+    "input_tokens": 126,
+    "output_tokens": 15,
+    "duration_ms": 4759.6413000137545,
+    "selected_agent": "agent_A",
+    "decision": "lock_disputed",
+    "objection_count": 2,
+    "total_tokens": 141,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "18588eb",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

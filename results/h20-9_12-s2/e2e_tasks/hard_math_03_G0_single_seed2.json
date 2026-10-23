@@ -1,0 +1,65 @@
+{
+  "task_id": "hard_math_03",
+  "method": "G0_single",
+  "seed": 2,
+  "input": {
+    "task_id": "hard_math_03",
+    "category": "math",
+    "prompt": "【答案格式】只输出一个 JSON 对象：{\"answer\": <整数>}，不要写计算过程。\n仓库 A 有 348 箱、B 有 762 箱。对每一批，先按 5:8 取其中较小的一份，再分别四舍五入到整数箱。问：两份合计多少箱？"
+  },
+  "expected": {
+    "answer": 427
+  },
+  "result": {
+    "method": "G0_single",
+    "task_id": "hard_math_03",
+    "answer_text": "{\"answer\": 407}",
+    "selected_agent": "agent_A",
+    "decision": null,
+    "statuses": {},
+    "trace": [
+      "agent_A（设备 device_agent_A）独立作答",
+      "LLM 调用耗时 5083.4 ms"
+    ],
+    "error": null
+  },
+  "messages": [
+    "agent_A（设备 device_agent_A）独立作答",
+    "LLM 调用耗时 5083.4 ms"
+  ],
+  "metrics": {
+    "method": "G0_single",
+    "task_id": "hard_math_03",
+    "category": "math",
+    "seed": 2,
+    "correct": false,
+    "error_kind": "F4_verifiable",
+    "quality_reason": "字段不匹配: ['answer']",
+    "error_detected": false,
+    "messages_sent": 0,
+    "messages_received": 0,
+    "bytes_sent": 0,
+    "bytes_received": 0,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": null,
+    "llm_calls": 1,
+    "input_tokens": 130,
+    "output_tokens": 6,
+    "duration_ms": 5083.409000013489,
+    "selected_agent": "agent_A",
+    "decision": null,
+    "objection_count": 0,
+    "total_tokens": 136,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "18588eb",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

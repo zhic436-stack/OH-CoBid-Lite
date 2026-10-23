@@ -1,0 +1,66 @@
+{
+  "task_id": "hard_json_04",
+  "method": "G0_single",
+  "seed": 1,
+  "input": {
+    "task_id": "hard_json_04",
+    "category": "extraction",
+    "prompt": "【答案格式】只输出一个 JSON 对象：{\"end_time\": \"<HH:MM>\", \"elapsed_minutes\": <整数>}，不要写过程。\n会议从 09:40 开始，持续 155 分钟。问：结束时刻与已过分钟数。"
+  },
+  "expected": {
+    "end_time": "12:15",
+    "elapsed_minutes": 155
+  },
+  "result": {
+    "method": "G0_single",
+    "task_id": "hard_json_04",
+    "answer_text": "{\"end_time\": \"12:15\", \"elapsed_minutes\": 155}",
+    "selected_agent": "agent_A",
+    "decision": null,
+    "statuses": {},
+    "trace": [
+      "agent_A（设备 device_agent_A）独立作答",
+      "LLM 调用耗时 6248.6 ms"
+    ],
+    "error": null
+  },
+  "messages": [
+    "agent_A（设备 device_agent_A）独立作答",
+    "LLM 调用耗时 6248.6 ms"
+  ],
+  "metrics": {
+    "method": "G0_single",
+    "task_id": "hard_json_04",
+    "category": "extraction",
+    "seed": 1,
+    "correct": true,
+    "error_kind": null,
+    "quality_reason": null,
+    "error_detected": null,
+    "messages_sent": 0,
+    "messages_received": 0,
+    "bytes_sent": 0,
+    "bytes_received": 0,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": null,
+    "llm_calls": 1,
+    "input_tokens": 117,
+    "output_tokens": 18,
+    "duration_ms": 6248.670699977083,
+    "selected_agent": "agent_A",
+    "decision": null,
+    "objection_count": 0,
+    "total_tokens": 135,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "18588eb",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

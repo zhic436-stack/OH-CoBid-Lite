@@ -1,0 +1,85 @@
+{
+  "task_id": "hard_set_01",
+  "method": "G3_ohcobid_no_calibration",
+  "seed": 2,
+  "input": {
+    "task_id": "hard_set_01",
+    "category": "conflict",
+    "prompt": "已知：\n  1) 所有 A 类条目都必须有人复核；\n  2) 实际上有人复核的条目只有：甲、乙、丙、戊；\n  3) A 类条目为：甲、丙、丁、戊、己。\n问：哪些 A 类条目「本应复核但实际没有人复核」？只输出这些条目名的 JSON 数组（顺序不限）。"
+  },
+  "expected": [
+    "丁",
+    "己"
+  ],
+  "result": {
+    "method": "G3_ohcobid_no_calibration",
+    "task_id": "hard_set_01",
+    "answer_text": "[\"丁\",\"己\"]",
+    "selected_agent": "agent_A",
+    "decision": "lock",
+    "statuses": {
+      "agent_B": "pass",
+      "agent_C": "pass"
+    },
+    "trace": [
+      "Bid agent_A = 0.9418",
+      "Bid agent_B = 0.5811",
+      "Bid agent_C = 0.7680",
+      "Score agent_A = 1.5502",
+      "Score agent_B = 0.9013",
+      "Score agent_C = 1.2265",
+      "Allocation -> agent_A",
+      "Cross-check agent_B -> pass",
+      "Cross-check agent_C -> pass",
+      "Lock -> lock"
+    ],
+    "error": null
+  },
+  "messages": [
+    "Bid agent_A = 0.9418",
+    "Bid agent_B = 0.5811",
+    "Bid agent_C = 0.7680",
+    "Score agent_A = 1.5502",
+    "Score agent_B = 0.9013",
+    "Score agent_C = 1.2265",
+    "Allocation -> agent_A",
+    "Cross-check agent_B -> pass",
+    "Cross-check agent_C -> pass",
+    "Lock -> lock"
+  ],
+  "metrics": {
+    "method": "G3_ohcobid_no_calibration",
+    "task_id": "hard_set_01",
+    "category": "conflict",
+    "seed": 2,
+    "correct": true,
+    "error_kind": null,
+    "quality_reason": null,
+    "error_detected": null,
+    "messages_sent": 4,
+    "messages_received": 8,
+    "bytes_sent": 839,
+    "bytes_received": 1862,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": 0.07845000072848052,
+    "llm_calls": 1,
+    "input_tokens": 139,
+    "output_tokens": 5,
+    "duration_ms": 5107.198999990942,
+    "selected_agent": "agent_A",
+    "decision": "lock",
+    "objection_count": 0,
+    "total_tokens": 144,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "18588eb",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}
