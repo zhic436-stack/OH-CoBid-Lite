@@ -35,6 +35,10 @@
 - [Execution status](execution_status.md) — `execution_status.md`
 - [实验规范](experiment_spec.md) — `experiment_spec.md`
 
+## 答辩
+
+- [三个必问风险的 30 秒答案](DEFENSE-30S.md) — 赛道错位 / 成功率等于单 Agent / 跨设备实证偏薄，每条含口述版、追问接法与证据位置
+
 ## 收益归因
 
 - [收益归因](ATTRIBUTION.md) — 五组对比、归因到交叉检查、代价几乎为零、三种子波动
