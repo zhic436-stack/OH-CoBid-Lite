@@ -200,6 +200,9 @@ python tools/dashboard_v2_server.py     # v2（展示层升级版）
 
 ## 机制归因（四组消融，真实模型，2026-10-07 实测）
 
+> 下表为 **seed 0** 的单 seed 结果；三个种子的一致复现见文末「样本」一行与
+> [`results/ablation-3seed-ANALYSIS.md`](results/ablation-3seed-ANALYSIS.md)。
+
 | 臂 | 任务成功率 | **未被发现的错误率** | 平均调用 | 平均 tokens |
 |---|---|---|---|---|
 | `G0_single`（单 Agent） | 0.8667 | **0.1333** | 1 | 109.0 |
