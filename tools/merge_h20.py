@@ -26,14 +26,8 @@ SEGMENTS = ["1_4", "5_8", "9_12", "13_16", "17_20"]
 
 
 def dirs_for_seed(seed: int) -> list[str]:
-    # 第 1 段（题 1-4）在 seed 1 上叫 h20-b1（试点遗留命名），其余一律 h20-<段>-s<seed>
-    out = []
-    for seg in SEGMENTS:
-        if seg == "1_4" and seed == 1:
-            out.append(os.path.join(RES, "h20-b1"))
-        else:
-            out.append(os.path.join(RES, "h20-%s-s%d" % (seg, seed)))
-    return out
+    # 统一命名：h20-<段>-s<seed>（早期试点目录 h20-b1 已改名为 h20-1_4-s1，内容等价）
+    return [os.path.join(RES, "h20-%s-s%d" % (seg, seed)) for seg in SEGMENTS]
 
 
 def load_summary(path: str) -> dict | None:

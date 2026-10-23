@@ -72,3 +72,25 @@ PYTHONPATH=src python -m ohcobid.experiments --real --env-file .env \
 # 合并三 seed
 python tools/merge_h20.py
 ```
+
+## 六、命名与等价性（可自查）
+
+15 个批次的目录名统一为 `results/h20-<题号段>-s<种子>`，覆盖 5 段 × 3 种子：
+
+| 题号段 | 文件 | seed 1 / 2 / 3 |
+|---|---|---|
+| 1-4 | `datasets/slice_h_1_4.json` | `h20-1_4-s1` / `-s2` / `-s3` |
+| 5-8 | `datasets/slice_h_5_8.json` | `h20-5_8-s1` / `-s2` / `-s3` |
+| 9-12 | `datasets/slice_h_9_12.json` | `h20-9_12-s1` / `-s2` / `-s3` |
+| 13-16 | `datasets/slice_h_13_16.json` | `h20-13_16-s1` / `-s2` / `-s3` |
+| 17-20 | `datasets/slice_h_17_20.json` | `h20-17_20-s1` / `-s2` / `-s3` |
+
+早期试点目录曾叫 `h20-b1`（内容即 slice_h_1_4 + seed 1）。为统一命名，已用 `git mv` 改名为 `h20-1_4-s1`，
+改名前后 `python tools/merge_h20.py` 的输出完全一致——这就是等价性的直接证据。
+
+自查命令：
+
+```bash
+python tools/merge_h20.py                                                    # 三 seed 合并
+python -c "import json;d=json.load(open('results/h20-1_4-s1/e2e.json'));print(d['task_count'], d['seeds'])"
+```
