@@ -52,7 +52,7 @@
 | `docs/PROJECT-DESCRIPTION-V1.md` / `docs/README-COMPETITION-V1.md` | 作品描述 / 仓库首页文案 |
 | `docs/PROJECT-STATUS-V1.md` / `PHASE2C-FINAL-REPORT.md` | 状态与阶段报告（**受 §5 追加件更新**） |
 | `submission/SUBMISSION-COPY-FINAL-CANDIDATE.md` | 各字数档提交文案 |
-| `submission/DEFENSE-CHEATSHEET.md` / `docs/DEFENSE-SCRIPT-V1.md` / `docs/JUDGE-QA-V1.md` | 答辩口径 / 脚本 / 追问库 |
+| `docs/DEFENSE-CLAIMS.md` | **答辩口径唯一入口**（速查见该文开头） |
 | `presentation/CoBid-Competition-Presentation-V1.pptx|html|md` + `presentation/rendered/` | 演示文稿与逐页渲染 |
 | `demo/`（`run_demo.py`、`RUN-COMMANDS.md`、自检 JSON、rehearsal 记录） | 三模式离线演示 |
 | `evidence-cards/` | 证据卡（主张 ↔ 证据 ↔ 不证明什么） |
@@ -109,8 +109,7 @@
 
 | 文件 | 内容 |
 |---|---|
-| `media/ohcobid-demo-60s.mp4` | **56 秒演示短片**（h264 / 1280×720）。七镜头：四数字封面 → 鸿蒙端真机截图 → 跨节点 808 字节 → 引擎 24/24 → 成本 1/8 → 机制归因 0.0000 vs 0.1333 → 尾卡。脚本 `tools/make_demo_video.py` 可重跑改数字 |
-| `media/OH-CoBid-deck.pptx` | **12 页 16:9 答辩 PPT**。每页一个硬数字 + 一条证据路径；脚本 `tools/make_deck.py` 可重跑 |
+| `docs/assets/OH-CoBid-deck.pptx`（canonical） | **14 页 16:9 答辩 PPT**。每页一个硬数字 + 一条证据路径；脚本 `tools/make_deck.py` 可重跑。本包内 `media/` 下若有不一致副本，以 docs/assets 这份为准 |
 | `media/device-offline-demo.png` | 鸿蒙端运行界面（离线演示，随包真实快照 + 六行真实对比条） |
 ## 作者与联系方式
 
