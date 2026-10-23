@@ -1,39 +1,62 @@
-# 断言–证据矩阵（对外口径的唯一依据）
+# 主张—证据索引
 
-规则：**每一条对外断言都要指到一个可打开的实测证据**；指不到的，必须写成「设计意图（未实测）」。
-评审只要点进 `results/` 就能核对，所以这里不留任何解释空间。
+> 每个对外结论都能定位到**具体文件、测试或运行记录**，而不是只写一句「已验证」。
+> 用法：评委问哪条，直接翻到那一行的「证据」列。
 
-| 对外断言 | 证据 | **不证明什么** |
+## 一、五条核心主张
+
+| # | 技术主张 | 证据 | 不证明什么 |
+|---|---|---|---|
+| 1 | **未解决的有效异议会阻断锁定** | `docs/VDR-GATE-AUDIT.md`（G3/G4 两条路径的区别）；`tests/test_vdr.py` 40 项 + `tests/test_vdr_isolation.py` 11 项，全过；状态白名单在 `src/ohcobid/protocol/vdr.py:71` | **G3 主实验方法本身不设 VDR 门控**（设计如此），只有 G4 强制 |
+| 2 | **交叉检查把未被发现的错误率从 0.60 压到 0.00** | `docs/ATTRIBUTION.md` 第一节表；原始数据 `results/h20-*/e2e.json`；复算 `tools/merge_h20.py`；机器可读 `results/h20-ATTRIBUTION.json` | 成功率**不变**（0.40，五个方法全一样）；不证明换模型成立 |
+| 3 | **鸿蒙端应用真编、真装、真运行** | `docs/ADAPTATION-EVIDENCE.md`；原始记录 `docs/evidence/emulator-run-20261021.txt`（API 26、`emulator 7.0.0.107`、`install bundle successfully`、`state #FOREGROUND`）；截图 `docs/assets/emulator-ohcobid.jpg` | **不是 OpenHarmony 6.0.0.1 真机**；架构是 x86_64 模拟器，非 arm64 真机 |
+| 4 | **通信层在兼容栈上跑通** | `results/l4-dsoftbus-formal-20261006.json`（4 条 / 808 字节 / `broadcast_drops = 0` / `criteria_passed = true`）；`adapters/ohos/evidence/qemu-runs/` 保留批次；证据登记 `adapters/ohos/evidence/citations.json`（6 条断言全核对通过） | **不是双机真机协商**；跨设备决策是 mock；900 次主实验全在 loopback |
+| 5 | **结果可复现** | 冻结配置 `src/ohcobid/experiments/configs/frozen_v1.json`；任务集 `datasets/tasks_hard_v2.json` + 5 个切片；运行脚本 `tools/merge_h20.py`；离线测试 363 项；`tools/check_links.py` 与 `tools/check_evidence_citations.py` 均通过 | 复现需要模型 API 额度；同一模型（`deepseek-chat`）之外未验证 |
+
+## 二、支撑性主张
+
+| 技术主张 | 证据 | 不证明什么 |
 |---|---|---|
-| 900 次真实模型主实验（30 任务 × 5 种子 × 6 方法） | `deliverables/作品简介.md`、`results/`、`docs/experiment_spec.md` | 不证明跨设备；运行在 loopback |
-| G3 与 G2 Debate 成功率同为 1.000，平均 tokens 170.0 对 1413.4 | 同上主结果表 | 单模型、`temperature = 0`，方差不体现 |
-| **G3 每次任务只调 1 次模型**（`mean_llm_calls = 1`） | `results/objection_v1/objection_v1.json` | **不能**据此说「多 Agent 协商」；G3 是**单次调用 + 程序侧质量门** |
-| cross-check / VDR 由**规则校验器**产生，不额外花模型调用 | 代码与 `mean_llm_calls ≈ 1` | 不能声称「多模型交叉验证提高了准确率」 |
-| 关闭探索时，cross-check 把**未被发现的错误率**从 0.0667 压到 0.0000 | 仓库内消融结果（`*_no_cross_check_*` 与 full 对照） | 样本量小（0.0667 × 30 ≈ **2 道题**），不作为统计显著效果主张 |
-| 开启探索时两组都是 1.000 / 0.0000，差异消失 | 同上 | 说明**任务集已到天花板**，不是机制无效 |
-| 异议率 `objection_rate ≈ 0.033–0.0667` | `results/objection_v1/objection_v1.json` | 样本为个位数 ⇒ 只能说明「机制在跑」，不能说明效果量 |
-| 跑通审计 R1–R11 24/24 | `engine/EVIDENCE-RUNS/r191/closure-24of24.log` | 这是**引擎侧**（协商内核）的审计，与鸿蒙实验无关 |
-| OpenHarmony 侧 L3 通过（信任+发现+双向定向载荷） | `results/l4-dsoftbus-formal-20261006.json/l3-report.json` | QEMU + openEuler 兼容栈，**不是真机** |
-| OpenHarmony 侧 L4 最小 G3 通过 | `results/l4-dsoftbus-formal-20261006.json`（`criteria_passed = true`） | 其中 **agent 决策为 mock** |
-| 引擎规模：414 个 `.py`（**含 153 个一次性驱动脚本 `_fire_r*.py`**） | `engine/` | ， |
-| 代码行数：总 **55,302** 行；**排除驱动脚本后 261 文件 / 41,658 行** | 实测（`Get-ChildItem … Measure-Object -Line`） | 对外引用必须写清是哪种口径 |
-| 测试文件：**84 个 `test_*.py`** | `engine/` 实测 | ， |
-| 缓存命中率 | 供应商在现有 15 次调用里 0 次返回 `cached_tokens` | **写 `unknown`**，不填 0、不编百分比 |
-| 「Critic 与 Planner 必须不同模型家族」「同轮互不可见」 | 代码：`engine/team_builder.py` | **设计意图**：实验指标里**没有** family 维度，尚未被数据验证 |
-| 「VDR 把『没人反对』和『已经解决』分开」 | 代码 + 状态机 | 设计意图；实验只观测到个位数异议 |
-| native OpenHarmony 端到端执行 | 无 | **未做**，任何材料不得暗示已完成 |
+| 框架层已可被第三方复用 | `ohos-app/ohcobid-framework/`（`ohos-app/ohcobid-framework/src/main/module.json5` 里 `"type": "har"`）；`ohos-app/entry/oh-package.json5` 真实依赖；`es2abc` 编译 exit=0（`docs/FRAMEWORK-LAYER.md`） | 没有打包成 `.har` 文件发到 ohpm；依赖方式是本地 `file:` |
+| 契约与逻辑检查全绿 | `python ohos-app/verify-structure.py` → 87/0；`ohos-app/contract-test.py` → 15/0；`ohos-app/logic-test.mjs` → 10/0 | 静态/契约检查不等于设备上逐项交互验证 |
+| 故障注入下 18 条异议全部检出 | `results/fault_injection_v1/verdict.json`（预注册判据 + 逐条记录） | 该实验的 ground truth 设计有已知争议（见 `docs/PERFORMANCE-STABILITY.md`） |
+| 性能：全机制比独立多 Agent 快 3.06 倍 | `docs/PERFORMANCE-STABILITY.md`；`results/h20-*/e2e.json` 的 `mean_duration_ms` | 延迟数据来自 loopback，不是真实网络 |
+| 成本：+0.1 tokens（+0.1%） | `docs/ATTRIBUTION.md` 第三节 | 只测了 `deepseek-chat` 一家 |
 
-## 附：产物可复算性（2026-10-07 实测，见 `docs/DATA-COVERAGE-AUDIT.md` 与 `results/ablation-2x2-seed0/`）
+## 三、每条主张的核验命令
 
-| 事实 | 证据 | 对外怎么用 |
-|---|---|---|
-| **成本侧（调用数 / tokens）可从仓库 per-task 复算，且与 `summary.json` 完全一致**：`G0` 1 次 / **127.0**，`G1` 3 次 / **536.27**，`G2` 6 次 / **1410.13** | `python tools/ablation_2x2.py --analyze-existing` → `results/ablation-2x2-seed0/analysis.json` | ✅ 可以直接主张"同成功率下调用数与 tokens 的差异" |
-| **per-task 产物里没有"成功/正确"字段**（探测 `passed / correct / is_correct / success / task_success / score` 六键，全为 None） | 同上 | ⚠️ 引用 0.9333 / 1.000 时必须注明"判定与聚合环节不在本仓库" |
-| **per-task 无 `family` 字段**（312/312 行缺失） | 同上 | ⚠️ 异构家族在补跑前只能写"设计意图" |
-| **2×2 消融已补齐（2026-10-07，真实模型，15 题 × seed0）**：`G3_full` 未发现错误 **0.0000**；关掉交叉检查回到 **0.1333**（＝单 Agent）；exploration / calibration 无差异；代价 +8.2 tokens、仍 1 次调用。边界：单 seed ⇒ 方向性证据。见 `results/ablation-2x2-seed0-analysis/2x2-COMPLETE.md` | 同上 + `docs/DATA-COVERAGE-AUDIT.md` | ⚠️ 不得写"2×2 交互效应已验证" |
-| 仓库内 per-task 仅覆盖 **seed 0**；900 次（5 seed）的 per-task **不在仓库** | 同上 | ⚠️ 主结果表按 `作品简介.md` 原文引用并注明这一点 |
+```bash
+# 主张 1：门控
+python -m pytest tests/test_vdr.py tests/test_vdr_isolation.py -q
 
-**补跑方案（把后三项一次补齐）**：`2 × 2 × 30 × seed0 = 120 次`，分析器与预登记已就位
-（`tools/ablation_2x2.py`，产物落 `results/ablation-2x2-seed0/`）。
+# 主张 2：归因
+python tools/merge_h20.py
+cat results/h20-ATTRIBUTION.json
 
-| **异议条数已实测（不是比例）**：`G3_full` 每格 **4 条**、检出错误 **2 个**；`G0`/`G1`/关交叉检查的 `G3` 均为 **0 条 0 检出** ⇒ 交叉检查是异议的来源。token 归因：`G3_full` 与 `G0` 输入 tokens **完全相同（102.3）**，+8.2 全在输出侧（6.7→14.9）。见 `results/ablation-2x2-seed0-analysis/objections-and-token-attribution.md` |
+# 主张 3：鸿蒙端
+python ohos-app/verify-structure.py        # 87/0
+python ohos-app/contract-test.py           # 15/0
+node ohos-app/logic-test.mjs               # 10/0
+cat docs/evidence/emulator-run-20261021.txt
+
+# 主张 4：通信
+python tools/check_evidence_citations.py   # evidence_citations_ok=True
+
+# 主张 5：可复现
+python -m pytest tests/ -q                 # 363 passed
+python tools/check_links.py                # 死链 0
+```
+
+## 四、明确不主张的事（一条都不写进材料）
+
+1. 我们没有在 **OpenHarmony 6.0.0.1 Release** 上部署过
+2. 我们没有在 **arm64 真机**上运行过
+3. 我们没有完成**双机软总线联调**
+4. 我们的机制**不提升成功率**
+5. 我们的跨设备决策是 **mock**
+6. 我们没有**内核模块或驱动**
+
+## 五、维护方式
+
+新增任何对外数字时，必须同时在本文对应行加上「证据文件路径」与「不证明什么」两列内容，
+否则 `tools/check_links.py` 的死链检查与人工评审都会拦下来。
