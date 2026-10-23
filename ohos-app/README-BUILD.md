@@ -64,7 +64,7 @@ hdc install entry/build/default/outputs/default/entry-default-signed.hap
 ## 当前状态（如实写）
 
 - 工程结构与编译必需文件**已齐备**（AppScope / module.json5 / oh-package.json5 / hvigorfile / hvigor-config / 图标）。
-- 本机**没有** HarmonyOS 工具链（无 `hvigorw`/`hdc`/`ohpm`，无 DevEco/SDK），因此**尚未编译过**：
+ - 本机**已就位**：SDK 已下载解包（2.48 GB）、`hdc.exe` 已取出；HAP 于 2026-10-21 装机成功。仍缺 DevEco / `hvigorw`，所以 HAP 走 `ohos-app/build-hap.ps1` 的手工链（详见 `docs/ADAPTATION-EVIDENCE.md`）。
   HAP 构建日志与产物哈希待你在装好 DevEco 后补（或允许我装命令行工具链后再补）。
 - 签名与设备安装必须用你的华为开发者账号完成；这是平台限制，不是工程缺失。
 
