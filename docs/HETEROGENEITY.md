@@ -11,8 +11,21 @@
 agent_A / agent_B / agent_C  ←  同一个 model（deepseek-chat）
 ```
 
-⇒ **这不是异构团队，是同一模型的多角色。** 我们在文档里从没说过是"异构模型"，但也没明确否认过——
-这是需要说清的边界。
+⇒ **这不是异构团队，是同一模型的多角色。**
+
+### 补一句：代码**支持**异构，只是我们没跑
+
+`build_real_agents` 有一个 `models` 参数（`factory.py:102`），可以给每个 Agent 配不同模型：
+
+```python
+build_real_agents(models={"agent_A": "deepseek-chat", "agent_B": "<另一家>", "agent_C": "<第三家>"})
+```
+
+代码注释里写得很清楚（`factory.py:111-113`）：
+
+> 给不同 Agent 配不同模型是打破「同模型在 temperature=0 下答案必然相同」的唯一办法。
+
+**所以能力是有的，缺的是实验。** 这是本文要说的边界。
 
 ## 二、已有数据里的间接证据：三个 Agent 犯完全相同的错
 
