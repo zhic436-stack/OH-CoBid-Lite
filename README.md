@@ -2,6 +2,22 @@
 
 # OH-CoBid
 
+## 只想看主线的人，从这里开始（其余 47% 的文件是证据归档）
+
+| 想做的事 | 直接去哪 | 规模 |
+|---|---|---|
+| 看机制怎么设计的 | **本文往下读**（首屏 3 段 + 创新点案例） | — |
+| 看一个真实案例 | [`docs/WHY-THIS-WORKS.md`](docs/WHY-THIS-WORKS.md) | 1 篇 |
+| 复现核心结论 | [`REPRODUCE.md`](REPRODUCE.md)（三条命令，不需要 API 额度） | 1 篇 |
+| 核验某个数字 | [`docs/CLAIM-EVIDENCE-MATRIX.md`](docs/CLAIM-EVIDENCE-MATRIX.md) | 十条主张 |
+| 看协议与机制代码 | [`src/ohcobid/`](src/ohcobid)（60 个文件，0.3 MB） | 协议的**全部**代码 |
+| 看鸿蒙端 | [`ohos-app/`](ohos-app)（52 个文件）+ [`docs/ADAPTATION-EVIDENCE.md`](docs/ADAPTATION-EVIDENCE.md) | — |
+| 看实验原始数据 | [`results/`](results)（1329 个文件，含每任务原始记录） | — |
+
+> **`engine/`（1826 个文件）不是主线**：它是协商内核的完整实现与历史证据归档，与本作品的核心实验是两套东西。
+> 它被保留是因为其中 153 个逐轮驱动脚本被流水线日志**逐条登记**，移动会断证据链。
+> 来源与读法见 [`docs/REPO-LAYOUT.md`](docs/REPO-LAYOUT.md)。
+
 **一次模型调用，加程序侧规则校验。**
 
 模型只负责给出结论与它引用的证据，质量门交给程序侧的规则校验器。同一份 900 次主实验数据里，
