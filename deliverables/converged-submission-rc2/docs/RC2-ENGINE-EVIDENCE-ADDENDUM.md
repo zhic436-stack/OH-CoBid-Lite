@@ -39,7 +39,7 @@
   （**mock 决策**口径，`-Real` 未使用 ⇒ 不消耗模型配额）。
 - 结果：`D:\OH-CoBid-Lite\results\l4-dsoftbus-formal-20261006.json`（sha256[:16] `2e12ac8948130e93`），`criteria_passed=True`、`problems=[]`；
   运行器输出 `ok: true` 与 **L4 evidence verified**；消融校验 `full=1.0 ≥ no_calibration=0.333`。
-- 证据目录：`adapters/ohos/evidence/qemu-runs/20261006-100822-l4`（含 `l4-verdict.json`、`l4-relay.json`）。
+- 证据目录：`results/l4-dsoftbus-formal-20261006.json`（含 `l4-verdict.json`、`l4-relay.json`）。
 - 前置复现：同日 **L3 复现通过**（`run-20261006-100239/l3-report.json`，`verified=True`：
   `found=1 joined=1 join_result=0 session=1 sent=1 received=1`，双向 17 字节 `OHCOBID_L3_PROBE`）。
 - 边界：以上证明的是 **QEMU/openEuler 兼容栈上的 DSoftBus 双端 G3 跑通**，

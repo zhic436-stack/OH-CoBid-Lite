@@ -50,7 +50,7 @@
 - **没有证明什么**：**不**推断为"整机不存在 kernel"；**不**意味着无法恢复（只是成本被判定为较高）。
 
 ## H7 — 证据纪律本身（工程可信度）
-- **Claim**：正式 L4 G3 **已于 2026-10-06 执行并 verified**（mock 决策，`criteria_passed=true`、`problems=[]`；证据 `adapters/ohos/evidence/qemu-runs/20261006-100822-l4`）；
+- **Claim**：正式 L4 G3 **已于 2026-10-06 执行并 verified**（mock 决策，`criteria_passed=true`、`problems=[]`；证据 `results/l4-dsoftbus-formal-20261006.json`）；
   我们拒绝用 host relay 替代正式环境，也拒绝把 validator 契约测试当作真实通信证据。
 - **Evidence**：机械 preflight 报告、fail-closed 判定、机械 validator 的契约测试（正例 + 4 负例）。
 - **证明了什么**：**在能拿到漂亮结果的位置，我们选择了不造假。**

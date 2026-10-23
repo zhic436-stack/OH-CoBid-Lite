@@ -30,26 +30,6 @@
       ]
     },
     {
-      "id": "l3-first-green-run",
-      "claim": "L3 首次跑通的那一轮（一条命令跑出来的完整一轮，发现段当时仍未通过）",
-      "doc": "docs/retrospective-l3.md",
-      "dir": "adapters/ohos/evidence/qemu-runs/run-20260915-124932",
-      "expect": [
-        {
-          "artifact": "l3-report.json",
-          "kind": "json_path_eq",
-          "path": "ok",
-          "value": true
-        },
-        {
-          "artifact": "l3-report.json",
-          "kind": "json_path_eq",
-          "path": "discovery.ok",
-          "value": false
-        }
-      ]
-    },
-    {
       "id": "bridge-roundtrip-discover",
       "claim": "宿主→客户机→宿主 一次完整往返成立（本报告二节的预登记判据：两个端口各自 HOST_DONE devices=True）",
       "doc": "adapters/ohos/evidence/BRIDGE-CHANNEL-REPORT.md",

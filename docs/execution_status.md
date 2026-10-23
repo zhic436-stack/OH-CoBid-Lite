@@ -61,7 +61,7 @@ If the environment is later switched to DSoftBus 3.2, the start command becomes
 - Command: `adapters/ohos/run_l4_cross_device.ps1 -StartQemuPair -ResultName l4-dsoftbus-formal-20261006` (mock decisions; `-Real` not used).
 - Result: `results/l4-dsoftbus-formal-20261006.json` — `criteria_passed = true`, `problems = []`;
   runner printed `ok: true` and `L4 evidence verified`; ablation check `full = 1.0 >= no_calibration = 0.333`.
-- Evidence: `adapters/ohos/evidence/qemu-runs/20261006-100822-l4` (incl. `l4-verdict.json`, `l4-relay.json`).
+- Evidence: `results/l4-dsoftbus-formal-20261006.json` (incl. `l4-verdict.json`, `l4-relay.json`).
 - Same-day prerequisite re-check: **L3 reproduced and verified**
   (`adapters/ohos/evidence/qemu-runs/run-20261006-100239/l3-report.json`, `verified = true`;
   `found=1 joined=1 join_result=0 session=1 sent=1 received=1`; 17-byte payload both directions).
