@@ -187,20 +187,18 @@ T(s, Inches(0.85), Inches(4.75), Inches(11.8), Inches(1.5),
   "三个 seed 上完全一样。\n我们把功劳收敛到唯一一项机制——交叉检查。", size=27, color=WHITE, sp=1.32)
 pageno(s, 7)
 
-# 07b 难题集（最硬的差异点）
+# 07b 难题集：六组对比（G2 补齐后）
 s = S(BG_DARK)
-T(s, Inches(0.85), Inches(1.15), Inches(11.6), Inches(0.6), "把题变难之后，机制才现原形", size=26, color=CYAN)
-T(s, Inches(0.85), Inches(1.95), Inches(5.6), Inches(1.9), "0.6000", size=104, color=RED, bold=True)
-T(s, Inches(0.85), Inches(3.55), Inches(5.6), Inches(0.5), "单 Agent 漏检率（3 seed 全是这个数）", size=17, color=DIM)
-T(s, Inches(6.9), Inches(1.95), Inches(5.6), Inches(1.9), "0.0000", size=104, color=CYAN, bold=True)
-T(s, Inches(6.9), Inches(3.55), Inches(5.6), Inches(0.5), "全机制漏检率（3 seed 全是这个数）", size=17, color=DIM)
+T(s, Inches(0.85), Inches(1.15), Inches(11.6), Inches(0.6), "六个方法·最难的那个是取舍", size=26, color=CYAN)
+T(s, Inches(0.85), Inches(1.95), Inches(5.6), Inches(1.9), "0.4833", size=104, color=RED, bold=True)
+T(s, Inches(0.85), Inches(3.55), Inches(5.6), Inches(0.5), "G2 一轮辩论成功率（六组最高）", size=17, color=DIM)
+T(s, Inches(6.9), Inches(1.95), Inches(5.6), Inches(1.9), "158", size=104, color=CYAN, bold=True)
+T(s, Inches(6.9), Inches(3.55), Inches(5.6), Inches(0.5), "G3 平均 tokens（G2 是 1901，贵 12 倍）", size=17, color=DIM)
 T(s, Inches(0.85), Inches(4.45), Inches(11.8), Inches(0.55),
-  "20 道多步推理题 × 3 seed 共 300 次 · 单 Agent 漏检 0.65 / 0.55 / 0.60", size=22, color=WHITE, bold=True)
+  "20 题 × 3 seed · G0/G1/G3 成功率都是 0.4000 · G2 0.4833 · G3 调用 1 次 / G2 6 次", size=22, color=WHITE, bold=True)
 T(s, Inches(0.85), Inches(5.15), Inches(11.8), Inches(1.5),
-  "简单题上成功率都到顶，看不出差别；换成需要推理链的题，\n"
-  "单 Agent 60% 的错误逃过检查，全机制一个都没放过 —— 成本还只有 1/5。", size=20, color=DIM, sp=1.35)
-pageno(s, 8)
-
+  "G2 更准（+8.3 个百分点），但贵 12 倍 tokens、6 倍调用、6 倍耗时。\n"
+  "G3 的成功率与单 Agent 持平——它的定位是「最便宜 + 错不上路」，不是「最准」。", size=20, color=DIM, sp=1.35)
 # 09 设备
 s = S(BG_DARK)
 T(s, Inches(0.85), Inches(1.1), Inches(11.6), Inches(0.7), "原生应用，真的跑在设备上", size=30, color=WHITE, bold=True)
