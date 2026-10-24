@@ -17,6 +17,11 @@
 
 | 技术主张 | 证据 | 不证明什么 |
 |---|---|---|
+| **异构 Agent 的认知差异是真实的** | 三家全同：异构 3 题 vs 同构 10 题；三家全不同：异构 9 题 vs 同构 4 题（`docs/HETEROGENEITY-RESULT.md`，n=20 单 seed） | 不依赖显著性，但 n=20 只能当方向 |
+| **异构提升正确率但不显著** | 0.40 → 0.60（+4 题），McNemar **p=0.2188** | **不显著**，不能当结论 |
+| **异构下「错不上路」有价差** | 执行且错误：G1 5/20=0.25 vs G3 0/20=0.00；G3 另有 8/20 被拦为 `lock_disputed` | n=20 单 seed；G3 的代价是 40% 无决策 |
+| **本机 LLM 可跨三家厂商** | `deepseek-chat`(官方) / `glm-5.3-flash` / `gpt-6-sol`(中转) 三者冒烟测试全通；按模型前缀分派凭据见 `openai_compatible.py` | 中转站的 `deepseek-v4.1-flash` 返回非 JSON，未启用 |
+
 | 框架层已可被第三方复用 | `ohos-app/ohcobid-framework/`（`ohos-app/ohcobid-framework/src/main/module.json5` 里 `"type": "har"`）；`ohos-app/entry/oh-package.json5` 真实依赖；`es2abc` 编译 exit=0（`docs/FRAMEWORK-LAYER.md`） | 没有打包成 `.har` 文件发到 ohpm；依赖方式是本地 `file:` |
 | 契约与逻辑检查全绿 | `python ohos-app/verify-structure.py` → 87/0；`ohos-app/contract-test.py` → 15/0；`ohos-app/logic-test.mjs` → 10/0 | 静态/契约检查不等于设备上逐项交互验证 |
 | 注入故障 **检出 18/18（100%）**；其中**检出并解决 1/3、未解决按设计阻断 1/3**。预注册边界：**「本实验只支持一句结论：有效反对可以阻止未经解决的问题进入 Lock；不得表述为 VDR 保证正确性」** | `results/fault_injection_v1/verdict.json`（预注册判据 + 逐条记录） | 该实验的 ground truth 设计有已知争议（见 `docs/PERFORMANCE-STABILITY.md`） |
