@@ -212,6 +212,14 @@ class TcpGatewayClient(DSoftBusGateway):
         self._devices_ready = threading.Event()
         self._reader: threading.Thread | None = None
         self._running = False
+        #: 断线自动重连（默认开）。设 False 则行为与改动前完全一致。
+        self.auto_reconnect = True
+        #: 重连尝试上限（0 = 无限）。
+        self.max_reconnects = 3
+        #: 每次重连前的等待（秒），按次数线性退避。
+        self.reconnect_backoff = 0.5
+        #: 累计重连成功次数，便于实验里观测链路抖动。
+        self.reconnect_count = 0
 
     # ------------------------------------------------------------------ 生命周期
     def connect(self) -> None:
@@ -230,6 +238,52 @@ class TcpGatewayClient(DSoftBusGateway):
         )
         self._reader.start()
         self._send({"kind": "hello", "node_id": self.node_id})
+
+    def _reconnect(self) -> bool:
+        """断线后重连并重发 hello。成功返回 True。
+
+        为什么需要它：网关进程重启、TCP 被中间设备掐断、或设备侧网关崩溃，
+        都会让 ``self._sock`` 上的读写同时失效。若不重连，此后**每一次**
+        ``send_message`` 都会返回 False，实验会把整段记成 F3 Execution Error ——
+        那看起来像「机制坏了」，实际只是「够不着网关」。
+        """
+        if not self.auto_reconnect:
+            return False
+        # 先把旧连接清干净（读线程可能还挂着）
+        self._running = False
+        old = self._sock
+        self._sock = None
+        if old is not None:
+            try:
+                old.shutdown(socket.SHUT_RDWR)
+            except OSError:
+                pass
+            try:
+                old.close()
+            except OSError:
+                pass
+        attempts = self.max_reconnects if self.max_reconnects > 0 else 10 ** 6
+        for i in range(attempts):
+            if i:
+                time.sleep(self.reconnect_backoff * i)
+            try:
+                sock = socket.create_connection((self.host, self.port), timeout=self.timeout)
+            except OSError:
+                continue
+            self._sock = sock
+            self._running = True
+            self._reader = threading.Thread(
+                target=self._read_loop, name=f"gw-{self.node_id}-r{self.reconnect_count + 1}",
+                daemon=True,
+            )
+            self._reader.start()
+            try:
+                self._send({"kind": "hello", "node_id": self.node_id})
+            except GatewayUnavailable:
+                continue
+            self.reconnect_count += 1
+            return True
+        return False
 
     def close(self) -> None:
         self._running = False
@@ -262,8 +316,29 @@ class TcpGatewayClient(DSoftBusGateway):
                 with self._lock:
                     ok = self._send_results.pop(expected, True)
                 return bool(ok)
-            # 网关没有回执时投递状态未知。L4 不能把未知写成成功；返回 False
-            # 让 Transport 立即记录 wire rejected，而不是伪造一次成功发送。
+            # 等不到回执 = 投递状态未知。**先怀疑链路已断**：TCP 的 sendall 只写进
+            # 本地发送缓冲，对端死掉时它不会报错，所以「写成功但无 ACK」是断线的
+            # 典型表现。重连一次再重发，仍无回执才判失败。
+            if self.auto_reconnect and self._reconnect():
+                retry_ev = threading.Event()
+                with self._lock:
+                    self._acks[expected] = retry_ev
+                try:
+                    self._send(
+                        {
+                            "kind": "send",
+                            "to": message.receiver,
+                            "message": message.to_dict(),
+                        }
+                    )
+                    if retry_ev.wait(self.timeout):
+                        with self._lock:
+                            ok = self._send_results.pop(expected, True)
+                        return bool(ok)
+                finally:
+                    with self._lock:
+                        self._acks.pop(expected, None)
+            # 网关没有回执、重连也失败：投递状态未知。不能把未知写成成功。
             return False
         finally:
             with self._lock:
@@ -291,10 +366,23 @@ class TcpGatewayClient(DSoftBusGateway):
     def _send(self, payload: dict) -> None:
         sock = self._sock
         if sock is None:
-            raise GatewayUnavailable("网关连接尚未建立")
+            # 没连接时先尝试接上（首次 connect 之外的重连路径）
+            if payload.get("kind") != "hello" and self._reconnect():
+                sock = self._sock
+            if sock is None:
+                raise GatewayUnavailable("网关连接尚未建立")
         try:
             sock.sendall(encode_frame(payload))
         except OSError as exc:
+            # 写失败 = 链路已断。重连一次再重发，仍失败才向上报。
+            if payload.get("kind") != "hello" and self._reconnect():
+                sock = self._sock
+                if sock is not None:
+                    try:
+                        sock.sendall(encode_frame(payload))
+                        return
+                    except OSError as exc2:
+                        raise GatewayUnavailable(f"重连后仍写入失败: {exc2}") from exc2
             raise GatewayUnavailable(f"写入网关失败: {exc}") from exc
 
     def _read_loop(self) -> None:
