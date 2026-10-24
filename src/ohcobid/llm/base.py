@@ -12,6 +12,7 @@
 from __future__ import annotations
 
 import abc
+import hashlib
 import time
 from dataclasses import dataclass
 
@@ -101,6 +102,7 @@ class LLMClient(abc.ABC):
             model=self.model,
             latency_ms=latency_ms,
             error=error,
+            prompt_sha256=_prompt_sha16(system, prompt),
         )
 
     @property
@@ -126,3 +128,20 @@ class LLMClient(abc.ABC):
         self._input_tokens = 0
         self._output_tokens = 0
         self._latencies_ms = []
+
+
+def _prompt_sha16(system: str | None, prompt: str) -> str:
+    """(system + prompt) 的 sha256 前 16 位——缓存命中率分析的观测键。
+
+    相同前缀的调用得到可比对的哈希；分析期可据此判断「同一条 prompt 的
+    重复调用」是否落在供应商缓存的 TTL 与作用域内。
+    空 prompt 且空 system 时返回空串（不伪造一个哈希）。
+    """
+    if not prompt and not system:
+        return ""
+    h = hashlib.sha256()
+    if system:
+        h.update(system.encode("utf-8"))
+        h.update(b"\x00")
+    h.update((prompt or "").encode("utf-8"))
+    return h.hexdigest()[:16]
