@@ -44,6 +44,10 @@ class LLMResponse:
     model: str
     latency_ms: float
     error: str | None = None
+    #: 本次请求的 (system + prompt) 的 sha256 前 16 位。
+    #: 用途：缓存命中率分析的观测点——相同前缀的调用应有相同前缀哈希。
+    #: 默认空串，保持向后兼容（老格式的结果文件解析不受影响）。
+    prompt_sha256: str = ""
 
     @property
     def ok(self) -> bool:
@@ -56,6 +60,7 @@ class LLMResponse:
             "model": self.model,
             "latency_ms": self.latency_ms,
             "error": self.error,
+            "prompt_sha256": self.prompt_sha256,
         }
 
 
