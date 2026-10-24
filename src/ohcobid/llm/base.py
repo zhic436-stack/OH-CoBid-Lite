@@ -12,7 +12,6 @@
 from __future__ import annotations
 
 import abc
-import hashlib
 import time
 from dataclasses import dataclass
 
@@ -102,7 +101,6 @@ class LLMClient(abc.ABC):
             model=self.model,
             latency_ms=latency_ms,
             error=error,
-            prompt_sha256=_prompt_sha16(system, prompt),
         )
 
     @property

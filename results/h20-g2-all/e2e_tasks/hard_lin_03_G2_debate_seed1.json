@@ -1,0 +1,73 @@
+{
+  "task_id": "hard_lin_03",
+  "method": "G2_debate",
+  "seed": 1,
+  "input": {
+    "task_id": "hard_lin_03",
+    "category": "linear",
+    "prompt": "【答案格式】只输出一个 JSON 对象：{\"x\": <数字>, \"y\": <数字>, \"z\": <数字>}，不要写过程。\n求解方程组：\n3x - y + 2z = 9\nx + 4y - 2z = 1\n2x + 3y + z = 14"
+  },
+  "expected": {
+    "x": 0.5200000000000005,
+    "y": 2.6399999999999997,
+    "z": 5.039999999999999
+  },
+  "result": {
+    "method": "G2_debate",
+    "task_id": "hard_lin_03",
+    "answer_text": "{\"x\": 2, \"y\": 1, \"z\": 2}",
+    "selected_agent": null,
+    "decision": null,
+    "statuses": {},
+    "trace": [
+      "agent_A 初始作答",
+      "agent_B 初始作答",
+      "agent_C 初始作答",
+      "第 1 轮讨论完成",
+      "最终汇总：多数投票（1 种不同答案）"
+    ],
+    "error": null
+  },
+  "messages": [
+    "agent_A 初始作答",
+    "agent_B 初始作答",
+    "agent_C 初始作答",
+    "第 1 轮讨论完成",
+    "最终汇总：多数投票（1 种不同答案）"
+  ],
+  "metrics": {
+    "method": "G2_debate",
+    "task_id": "hard_lin_03",
+    "category": "linear",
+    "seed": 1,
+    "correct": false,
+    "error_kind": "F4_verifiable",
+    "quality_reason": "约束不成立: eq2（左边 2.0，右边 1.0）",
+    "error_detected": false,
+    "messages_sent": 3,
+    "messages_received": 6,
+    "bytes_sent": 593,
+    "bytes_received": 1324,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": 0.02893332081536452,
+    "llm_calls": 6,
+    "input_tokens": 966,
+    "output_tokens": 108,
+    "duration_ms": 29347.05490001943,
+    "selected_agent": null,
+    "decision": null,
+    "objection_count": 0,
+    "total_tokens": 1074,
+    "actual_llm_calls": 6,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "52d8085",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}
