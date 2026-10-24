@@ -1,0 +1,33 @@
+# 模拟器安装与运行实测（20261024-231126）
+
+## HAP
+  路径: 存在 89.3KB
+  sha256: 7095d28b2c6ff6858c9135479db39d6cb321c39f0d9ed0ed701662a4802b1b56
+
+## 安装（hdc install -r）
+  [Info]App install path:D:\OH-CoBid-Lite\ohos-app\entry\build\default\outputs\default\entry-default-unsigned.hap msg:install bundle successfully. 
+AppMod finish
+
+## 启动（aa start）
+  error: failed to start ability.
+Error Code:10104001  Error Message:The specified ability does not exist
+Error cause: The specified Ability is not installed
+  Try the following:
+  > Check if the parameter abilityName of aa -a and the parameter bundleName of -b are correct
+  > Check if the application corresponding to the specified bundleName is installed
+  > For multi-HAP applications, it is necessary to confirm whether the HAP to which the ability belongs has been installed
+
+## 运行态（aa dump）
+  AbilityRecord ID #14   state #FOREGROUND   start time [29431]
+  app state #FOREGROUND
+  app state #FOREGROUND
+  app state #FOREGROUND
+  state #FOREGROUND
+  state #FOREGROUND
+
+## 当前前台 Ability
+  （未取到，见 aa dump）
+
+## 截图
+  snapshot: fileType:  process: display 0, file type: jpeg, width: 2880, height: 1920 fileType: jpeg snapshot: pixel format is: 3 snapshot: convert rgba8888 to rgb888 successfully.  success: snapshot display 0 , write to /data/local/tmp/s.jpeg as jpeg, width: 2880, height: 1920
+  本地: ✓ 163.9KB  D:\OH-CoBid-Lite\docs\evidence\emulator-screen-20261024-231126.jpeg

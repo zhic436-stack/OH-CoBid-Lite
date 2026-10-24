@@ -1,0 +1,29 @@
+# 模拟器安装与运行实测（20261024-231148）
+
+## 设备
+  targets: 127.0.0.1:5555
+  const.ohos.fullname: OpenHarmony-7.0.0.105
+  const.ohos.apiversion: 26
+  const.product.software.version: emulator 7.0.0.107(SP8DEVC00E16R1P1)
+  cpu.abilist: x86_64
+
+## HAP
+  size: 89.3 KB
+  sha256: 7095d28b2c6ff6858c9135479db39d6cb321c39f0d9ed0ed701662a4802b1b56
+
+## 安装
+  [Info]App install path:D:\OH-CoBid-Lite\ohos-app\entry\build\default\outputs\default\entry-default-unsigned.hap msg:install bundle successfully.  AppMod finish
+
+## 启动（正确的 ability 名）
+  start ability successfully.
+
+## 运行态
+  Mission ID #36  mission name #[#com.ohcobid.lite.terminal:entry:EntryAbility]  lockedState #0  mission affinity #[]
+  app name [com.ohcobid.lite.terminal]
+  main name [EntryAbility]
+  bundle name [com.ohcobid.lite.terminal]
+  state #FOREGROUND  start time [92128]
+  app state #FOREGROUND
+
+## 截图
+  ✓ 211.2 KB  D:\OH-CoBid-Lite\docs\evidence\emulator-screen-20261024-231148.jpeg

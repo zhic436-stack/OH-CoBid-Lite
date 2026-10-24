@@ -1,0 +1,28 @@
+# HarmonyOS 模拟器实测（20261024-231117）
+
+## 设备连接
+127.0.0.1:5555
+
+## 系统参数（hdc shell param get）
+  const.ohos.apiversion                  = 26
+  const.ohos.fullname                    = OpenHarmony-7.0.0.105
+  const.product.software.version         = emulator 7.0.0.107(SP8DEVC00E16R1P1)
+  const.product.name                     = emulator
+  const.product.model                    = emulator
+  const.product.brand                    = HUAWEI
+  const.product.cpu.abilist              = x86_64
+  const.product.cpu.abilist64            = Get parameter "const.product.cpu.abilist64" fail! errNum is:106!
+  const.build.characteristics            = default
+  const.product.hardwareversion          = emulator
+  const.ohos.version.security_patch      = 2026/07/01
+  const.build.date                       = Get parameter "const.build.date" fail! errNum is:106!
+
+## 设备信息（hdc shell 系统命令）
+  --- uname -a
+      Linux localhost 5.10.210 #1 SMP Sat Sep 12 12:29:57 CST 2026 x86_64 Toybox
+  --- cat /proc/version
+      /bin/sh: cat: /proc/version: Permission denied
+  --- getprop ro.build.version.release
+      /bin/sh: getprop: inaccessible or not found
+  --- getprop ro.product.cpu.abi
+      /bin/sh: getprop: inaccessible or not found
