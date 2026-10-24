@@ -195,7 +195,7 @@ T(s, Inches(0.85), Inches(3.55), Inches(5.6), Inches(0.5), "单 Agent 漏检率�
 T(s, Inches(6.9), Inches(1.95), Inches(5.6), Inches(1.9), "0.0000", size=104, color=CYAN, bold=True)
 T(s, Inches(6.9), Inches(3.55), Inches(5.6), Inches(0.5), "全机制漏检率（3 seed 全是这个数）", size=17, color=DIM)
 T(s, Inches(0.85), Inches(4.45), Inches(11.8), Inches(0.55),
-  "10 道多步推理题 · seed 1 / 2 / 3 三次跑，结果一字不差", size=22, color=WHITE, bold=True)
+  "20 道多步推理题 × 3 seed 共 300 次 · 单 Agent 漏检 0.65 / 0.55 / 0.60", size=22, color=WHITE, bold=True)
 T(s, Inches(0.85), Inches(5.15), Inches(11.8), Inches(1.5),
   "简单题上成功率都到顶，看不出差别；换成需要推理链的题，\n"
   "单 Agent 60% 的错误逃过检查，全机制一个都没放过 —— 成本还只有 1/5。", size=20, color=DIM, sp=1.35)
@@ -228,7 +228,7 @@ for x, name, col in cols:
     T(s, x, Inches(2.15), Inches(2.6), Inches(0.5), name, size=19, color=col, bold=True)
 rows = [("成功率", "题集上限", "题集上限", "题集上限"),
         ("未被发现的错误", "13.33%", "13.33%", "0.0000"),
-        ("平均 token", "108.6", "478.8", "111.3"),
+        ("平均 token", "109.0", "531.7", "117.2"),
         ("谁来宣布完成", "模型自己", "模型自己", "程序裁定")]
 for i, (k, a, b, c) in enumerate(rows):
     yy = Inches(2.85) + i * Inches(0.92)
