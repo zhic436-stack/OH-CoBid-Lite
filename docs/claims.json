@@ -1,0 +1,1254 @@
+{
+  "_note": "本文件由 tools/preflight.py --build 自动生成，请勿手改。",
+  "_rule": "手写事实源会与实验脱钩；自动生成才不可能脱钩。",
+  "claims": {
+    "h20g2seeds[0]": {
+      "value": 1.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2seeds[1]": {
+      "value": 2.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2seeds[2]": {
+      "value": 3.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2task_count": {
+      "value": 20.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2runs": {
+      "value": 60.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2summary.G2_debate.runs": {
+      "value": 60.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2summary.G2_debate.task_success_rate": {
+      "value": 0.483333,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2summary.G2_debate.error_rate": {
+      "value": 0.516667,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2summary.G2_debate.undetected_error_rate": {
+      "value": 0.516667,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2summary.G2_debate.mean_messages_sent": {
+      "value": 3.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2summary.G2_debate.mean_bytes_sent": {
+      "value": 1068.05,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2summary.G2_debate.mean_llm_calls": {
+      "value": 6.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2summary.G2_debate.mean_total_tokens": {
+      "value": 1901.333333,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2summary.G2_debate.mean_duration_ms": {
+      "value": 31603.491838,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2summary.G2_debate.mean_broadcast_drops": {
+      "value": 0.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2summary.G2_debate.objection_rate": {
+      "value": 0.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2calibration.agent_A.history_size": {
+      "value": 48.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2calibration.agent_A.success_rate": {
+      "value": 0.75,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2calibration.agent_A.mean_bid": {
+      "value": 0.949639,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2calibration.agent_B.history_size": {
+      "value": 1.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2calibration.agent_B.success_rate": {
+      "value": 1.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2calibration.agent_B.mean_bid": {
+      "value": 0.611437,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2calibration.agent_C.history_size": {
+      "value": 11.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2calibration.agent_C.success_rate": {
+      "value": 0.909091,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2calibration.agent_C.mean_bid": {
+      "value": 0.789021,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2network.latency_seconds": {
+      "value": 0.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2network.drop_probability": {
+      "value": 0.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[0].seed": {
+      "value": 1.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[0].messages_sent": {
+      "value": 3.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[0].messages_received": {
+      "value": 6.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[0].bytes_sent": {
+      "value": 557.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[0].bytes_received": {
+      "value": 1252.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[0].retries": {
+      "value": 0.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[0].transport_failures": {
+      "value": 0.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[0].broadcast_drops": {
+      "value": 0.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[0].mean_latency_ms": {
+      "value": 0.0252,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[0].llm_calls": {
+      "value": 6.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[0].input_tokens": {
+      "value": 1213.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[0].output_tokens": {
+      "value": 34.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[0].duration_ms": {
+      "value": 28667.5663,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[0].objection_count": {
+      "value": 0.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[0].total_tokens": {
+      "value": 1247.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[0].actual_llm_calls": {
+      "value": 6.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[1].seed": {
+      "value": 1.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[1].messages_sent": {
+      "value": 3.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[1].messages_received": {
+      "value": 6.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[1].bytes_sent": {
+      "value": 570.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[1].bytes_received": {
+      "value": 1278.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[1].retries": {
+      "value": 0.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[1].transport_failures": {
+      "value": 0.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[1].broadcast_drops": {
+      "value": 0.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[1].mean_latency_ms": {
+      "value": 0.036733,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[1].llm_calls": {
+      "value": 6.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[1].input_tokens": {
+      "value": 957.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[1].output_tokens": {
+      "value": 54.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[1].duration_ms": {
+      "value": 29335.3156,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[1].objection_count": {
+      "value": 0.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[1].total_tokens": {
+      "value": 1011.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[1].actual_llm_calls": {
+      "value": 6.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[2].seed": {
+      "value": 1.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[2].messages_sent": {
+      "value": 3.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[2].messages_received": {
+      "value": 6.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[2].bytes_sent": {
+      "value": 594.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[2].bytes_received": {
+      "value": 1326.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[2].retries": {
+      "value": 0.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[2].transport_failures": {
+      "value": 0.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[2].broadcast_drops": {
+      "value": 0.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[2].mean_latency_ms": {
+      "value": 0.025533,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[2].llm_calls": {
+      "value": 6.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[2].input_tokens": {
+      "value": 870.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[2].output_tokens": {
+      "value": 1197.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[2].duration_ms": {
+      "value": 33512.7887,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[2].objection_count": {
+      "value": 0.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[2].total_tokens": {
+      "value": 2067.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "h20g2metrics[2].actual_llm_calls": {
+      "value": 6.0,
+      "source": "results/h20-g2-all/e2e.json"
+    },
+    "heterohetero.selected.agent_A": {
+      "value": 11.0,
+      "source": "results/hetero-ANALYSIS.json"
+    },
+    "heterohetero.selected.agent_C": {
+      "value": 9.0,
+      "source": "results/hetero-ANALYSIS.json"
+    },
+    "heterohetero.ok": {
+      "value": 12.0,
+      "source": "results/hetero-ANALYSIS.json"
+    },
+    "heterohetero.n": {
+      "value": 20.0,
+      "source": "results/hetero-ANALYSIS.json"
+    },
+    "heterohetero.tokens": {
+      "value": 583.45,
+      "source": "results/hetero-ANALYSIS.json"
+    },
+    "heterohomo.selected.agent_A": {
+      "value": 15.0,
+      "source": "results/hetero-ANALYSIS.json"
+    },
+    "heterohomo.selected.agent_C": {
+      "value": 5.0,
+      "source": "results/hetero-ANALYSIS.json"
+    },
+    "heterohomo.ok": {
+      "value": 8.0,
+      "source": "results/hetero-ANALYSIS.json"
+    },
+    "heterohomo.n": {
+      "value": 20.0,
+      "source": "results/hetero-ANALYSIS.json"
+    },
+    "heterohomo.tokens": {
+      "value": 157.75,
+      "source": "results/hetero-ANALYSIS.json"
+    },
+    "faultregistered_criteria.c1_runs": {
+      "value": 9.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultregistered_criteria.c1_twin_runs": {
+      "value": 9.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultregistered_criteria.g4_runs_per_arm": {
+      "value": 3.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultarm_invariance_control.compared": {
+      "value": 9.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultarm_invariance_control.identical": {
+      "value": 9.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultarm_scores.G4_a.revisions_attempted": {
+      "value": 3.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultarm_scores.G4_a.validator_pass_rate": {
+      "value": 1.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultarm_scores.G4_a.ground_truth_correct_rate": {
+      "value": 0.333333,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultarm_scores.G4_a.validator_gap": {
+      "value": 0.666667,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultarm_scores.G4_b.revisions_attempted": {
+      "value": 3.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultarm_scores.G4_b.validator_pass_rate": {
+      "value": 1.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultarm_scores.G4_b.ground_truth_correct_rate": {
+      "value": 0.333333,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultarm_scores.G4_b.validator_gap": {
+      "value": 0.666667,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_c1.F1_schema.runs": {
+      "value": 3.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_c1.F1_schema.detected": {
+      "value": 6.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_c1.F1_schema.resolved": {
+      "value": 2.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_c1.F1_schema.unresolved": {
+      "value": 2.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_c1.F1_schema.attempts": {
+      "value": 3.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_c1.F1_schema.detected_and_resolved_rate": {
+      "value": 0.333333,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_c1.F1_schema.unresolved_blocking_rate": {
+      "value": 0.333333,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_c1.F2_empty.runs": {
+      "value": 3.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_c1.F2_empty.detected": {
+      "value": 6.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_c1.F2_empty.resolved": {
+      "value": 2.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_c1.F2_empty.unresolved": {
+      "value": 2.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_c1.F2_empty.attempts": {
+      "value": 3.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_c1.F2_empty.detected_and_resolved_rate": {
+      "value": 0.333333,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_c1.F2_empty.unresolved_blocking_rate": {
+      "value": 0.333333,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_c1.F4_verifiable.runs": {
+      "value": 3.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_c1.F4_verifiable.detected": {
+      "value": 6.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_c1.F4_verifiable.resolved": {
+      "value": 2.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_c1.F4_verifiable.unresolved": {
+      "value": 2.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_c1.F4_verifiable.attempts": {
+      "value": 3.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_c1.F4_verifiable.detected_and_resolved_rate": {
+      "value": 0.333333,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_c1.F4_verifiable.unresolved_blocking_rate": {
+      "value": 0.333333,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_g4a.F1_schema.runs": {
+      "value": 1.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_g4a.F1_schema.detected": {
+      "value": 2.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_g4a.F1_schema.resolved": {
+      "value": 2.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_g4a.F1_schema.unresolved": {
+      "value": 0.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_g4a.F1_schema.attempts": {
+      "value": 1.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_g4a.F1_schema.detected_and_resolved_rate": {
+      "value": 1.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_g4a.F1_schema.unresolved_blocking_rate": {
+      "value": 0.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_g4a.F2_empty.runs": {
+      "value": 1.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_g4a.F2_empty.detected": {
+      "value": 2.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_g4a.F2_empty.resolved": {
+      "value": 2.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_g4a.F2_empty.unresolved": {
+      "value": 0.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_g4a.F2_empty.attempts": {
+      "value": 1.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_g4a.F2_empty.detected_and_resolved_rate": {
+      "value": 1.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_g4a.F2_empty.unresolved_blocking_rate": {
+      "value": 0.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_g4a.F4_verifiable.runs": {
+      "value": 1.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_g4a.F4_verifiable.detected": {
+      "value": 2.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_g4a.F4_verifiable.resolved": {
+      "value": 2.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_g4a.F4_verifiable.unresolved": {
+      "value": 0.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_g4a.F4_verifiable.attempts": {
+      "value": 1.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_g4a.F4_verifiable.detected_and_resolved_rate": {
+      "value": 1.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_g4a.F4_verifiable.unresolved_blocking_rate": {
+      "value": 0.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_g4b.F1_schema.runs": {
+      "value": 1.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_g4b.F1_schema.detected": {
+      "value": 2.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_g4b.F1_schema.resolved": {
+      "value": 2.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_g4b.F1_schema.unresolved": {
+      "value": 0.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_g4b.F1_schema.attempts": {
+      "value": 1.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_g4b.F1_schema.detected_and_resolved_rate": {
+      "value": 1.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_g4b.F1_schema.unresolved_blocking_rate": {
+      "value": 0.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_g4b.F2_empty.runs": {
+      "value": 1.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_g4b.F2_empty.detected": {
+      "value": 2.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_g4b.F2_empty.resolved": {
+      "value": 2.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_g4b.F2_empty.unresolved": {
+      "value": 0.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_g4b.F2_empty.attempts": {
+      "value": 1.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_g4b.F2_empty.detected_and_resolved_rate": {
+      "value": 1.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_g4b.F2_empty.unresolved_blocking_rate": {
+      "value": 0.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_g4b.F4_verifiable.runs": {
+      "value": 1.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_g4b.F4_verifiable.detected": {
+      "value": 2.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_g4b.F4_verifiable.resolved": {
+      "value": 2.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_g4b.F4_verifiable.unresolved": {
+      "value": 0.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_g4b.F4_verifiable.attempts": {
+      "value": 1.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_g4b.F4_verifiable.detected_and_resolved_rate": {
+      "value": 1.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultaggregate_g4b.F4_verifiable.unresolved_blocking_rate": {
+      "value": 0.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultfailures[0].objections[0].severity": {
+      "value": 0.9,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultfailures[0].objections[1].severity": {
+      "value": 0.9,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultfailures[1].objections[0].severity": {
+      "value": 0.9,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultfailures[1].objections[1].severity": {
+      "value": 0.9,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultfailures[2].objections[0].severity": {
+      "value": 1.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultfailures[2].objections[1].severity": {
+      "value": 1.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultrows[0].objections[0].round": {
+      "value": 1.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultrows[0].objections[0].severity": {
+      "value": 0.9,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultrows[0].objections[1].round": {
+      "value": 1.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultrows[0].objections[1].severity": {
+      "value": 0.9,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultrows[0].severity[0]": {
+      "value": 0.9,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultrows[0].severity[1]": {
+      "value": 0.9,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultrows[0].detected": {
+      "value": 2.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultrows[0].resolved": {
+      "value": 2.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultrows[0].unresolved": {
+      "value": 0.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultrows[0].attempts": {
+      "value": 1.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultrows[0].rate": {
+      "value": 1.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultrows[1].objections[0].round": {
+      "value": 1.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultrows[1].objections[0].severity": {
+      "value": 0.9,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultrows[1].objections[1].round": {
+      "value": 2.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultrows[1].objections[1].severity": {
+      "value": 0.9,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultrows[1].severity[0]": {
+      "value": 0.9,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultrows[1].severity[1]": {
+      "value": 0.9,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultrows[1].detected": {
+      "value": 2.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultrows[1].resolved": {
+      "value": 0.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultrows[1].unresolved": {
+      "value": 1.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultrows[1].attempts": {
+      "value": 1.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultrows[1].rate": {
+      "value": 0.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultrows[2].objections[0].round": {
+      "value": 1.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultrows[2].objections[0].severity": {
+      "value": 0.9,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultrows[2].objections[1].round": {
+      "value": 2.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultrows[2].objections[1].severity": {
+      "value": 0.9,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultrows[2].severity[0]": {
+      "value": 0.9,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultrows[2].severity[1]": {
+      "value": 0.9,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultrows[2].detected": {
+      "value": 2.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultrows[2].resolved": {
+      "value": 0.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultrows[2].unresolved": {
+      "value": 1.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultrows[2].attempts": {
+      "value": 1.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "faultrows[2].rate": {
+      "value": 0.0,
+      "source": "results/fault_injection_v1/verdict.json"
+    },
+    "multiseedseeds[0]": {
+      "value": 0.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedseeds[1]": {
+      "value": 1.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedseeds[2]": {
+      "value": 2.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedtask_count": {
+      "value": 30.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedruns": {
+      "value": 360.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedsummary.G0_single.runs": {
+      "value": 90.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedsummary.G0_single.task_success_rate": {
+      "value": 0.466667,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedsummary.G0_single.error_rate": {
+      "value": 0.533333,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedsummary.G0_single.undetected_error_rate": {
+      "value": 0.533333,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedsummary.G0_single.mean_messages_sent": {
+      "value": 0.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedsummary.G0_single.mean_bytes_sent": {
+      "value": 0.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedsummary.G0_single.mean_llm_calls": {
+      "value": 1.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedsummary.G0_single.mean_total_tokens": {
+      "value": 28.866667,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedsummary.G0_single.mean_duration_ms": {
+      "value": 0.059879,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedsummary.G0_single.objection_rate": {
+      "value": 0.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedsummary.G1_independent.runs": {
+      "value": 90.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedsummary.G1_independent.task_success_rate": {
+      "value": 0.733333,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedsummary.G1_independent.error_rate": {
+      "value": 0.266667,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedsummary.G1_independent.undetected_error_rate": {
+      "value": 0.266667,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedsummary.G1_independent.mean_messages_sent": {
+      "value": 0.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedsummary.G1_independent.mean_bytes_sent": {
+      "value": 0.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedsummary.G1_independent.mean_llm_calls": {
+      "value": 3.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedsummary.G1_independent.mean_total_tokens": {
+      "value": 85.466667,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedsummary.G1_independent.mean_duration_ms": {
+      "value": 0.118094,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedsummary.G1_independent.objection_rate": {
+      "value": 0.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedsummary.G2_debate.runs": {
+      "value": 90.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedsummary.G2_debate.task_success_rate": {
+      "value": 0.733333,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedsummary.G2_debate.error_rate": {
+      "value": 0.266667,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedsummary.G2_debate.undetected_error_rate": {
+      "value": 0.266667,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedsummary.G2_debate.mean_messages_sent": {
+      "value": 6.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedsummary.G2_debate.mean_bytes_sent": {
+      "value": 1214.266667,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedsummary.G2_debate.mean_llm_calls": {
+      "value": 9.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedsummary.G2_debate.mean_total_tokens": {
+      "value": 425.2,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedsummary.G2_debate.mean_duration_ms": {
+      "value": 0.72869,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedsummary.G2_debate.objection_rate": {
+      "value": 0.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedsummary.G3_ohcobid_full.runs": {
+      "value": 90.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedsummary.G3_ohcobid_full.task_success_rate": {
+      "value": 0.633333,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedsummary.G3_ohcobid_full.error_rate": {
+      "value": 0.366667,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedsummary.G3_ohcobid_full.undetected_error_rate": {
+      "value": 0.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedsummary.G3_ohcobid_full.mean_messages_sent": {
+      "value": 5.466667,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedsummary.G3_ohcobid_full.mean_bytes_sent": {
+      "value": 1223.122222,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedsummary.G3_ohcobid_full.mean_llm_calls": {
+      "value": 1.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedsummary.G3_ohcobid_full.mean_total_tokens": {
+      "value": 28.588889,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedsummary.G3_ohcobid_full.mean_duration_ms": {
+      "value": 0.793171,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedsummary.G3_ohcobid_full.objection_rate": {
+      "value": 0.366667,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedcalibration.agent_A.history_size": {
+      "value": 20.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedcalibration.agent_A.success_rate": {
+      "value": 0.3,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedcalibration.agent_A.mean_bid": {
+      "value": 0.966734,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedcalibration.agent_B.history_size": {
+      "value": 4.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedcalibration.agent_B.success_rate": {
+      "value": 1.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedcalibration.agent_B.mean_bid": {
+      "value": 0.627576,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedcalibration.agent_C.history_size": {
+      "value": 36.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedcalibration.agent_C.success_rate": {
+      "value": 0.555556,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedcalibration.agent_C.mean_bid": {
+      "value": 0.76564,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedmetrics[0].seed": {
+      "value": 0.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedmetrics[0].messages_sent": {
+      "value": 0.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedmetrics[0].messages_received": {
+      "value": 0.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedmetrics[0].bytes_sent": {
+      "value": 0.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedmetrics[0].bytes_received": {
+      "value": 0.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedmetrics[0].retries": {
+      "value": 0.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedmetrics[0].transport_failures": {
+      "value": 0.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedmetrics[0].llm_calls": {
+      "value": 1.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedmetrics[0].input_tokens": {
+      "value": 5.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedmetrics[0].output_tokens": {
+      "value": 1.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedmetrics[0].duration_ms": {
+      "value": 0.0405,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedmetrics[0].objection_count": {
+      "value": 0.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedmetrics[0].total_tokens": {
+      "value": 6.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedmetrics[1].seed": {
+      "value": 0.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedmetrics[1].messages_sent": {
+      "value": 0.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedmetrics[1].messages_received": {
+      "value": 0.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedmetrics[1].bytes_sent": {
+      "value": 0.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedmetrics[1].bytes_received": {
+      "value": 0.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedmetrics[1].retries": {
+      "value": 0.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedmetrics[1].transport_failures": {
+      "value": 0.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedmetrics[1].llm_calls": {
+      "value": 1.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedmetrics[1].input_tokens": {
+      "value": 5.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedmetrics[1].output_tokens": {
+      "value": 1.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedmetrics[1].duration_ms": {
+      "value": 0.0676,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedmetrics[1].objection_count": {
+      "value": 0.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedmetrics[1].total_tokens": {
+      "value": 6.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedmetrics[2].seed": {
+      "value": 0.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedmetrics[2].messages_sent": {
+      "value": 0.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedmetrics[2].messages_received": {
+      "value": 0.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedmetrics[2].bytes_sent": {
+      "value": 0.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedmetrics[2].bytes_received": {
+      "value": 0.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedmetrics[2].retries": {
+      "value": 0.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedmetrics[2].transport_failures": {
+      "value": 0.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedmetrics[2].llm_calls": {
+      "value": 1.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedmetrics[2].input_tokens": {
+      "value": 5.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedmetrics[2].output_tokens": {
+      "value": 1.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedmetrics[2].duration_ms": {
+      "value": 0.0765,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedmetrics[2].objection_count": {
+      "value": 0.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "multiseedmetrics[2].total_tokens": {
+      "value": 6.0,
+      "source": "results/multiseed_r2.json"
+    },
+    "faultsweeprows[0].drop_probability": {
+      "value": 0.0,
+      "source": "results/transport_fault_sweep/sweep.json"
+    },
+    "faultsweeprows[0].latency_seconds": {
+      "value": 0.0,
+      "source": "results/transport_fault_sweep/sweep.json"
+    },
+    "faultsweeprows[0].recv_timeout": {
+      "value": 2.0,
+      "source": "results/transport_fault_sweep/sweep.json"
+    },
+    "faultsweeprows[1].drop_probability": {
+      "value": 0.0,
+      "source": "results/transport_fault_sweep/sweep.json"
+    },
+    "faultsweeprows[1].latency_seconds": {
+      "value": 0.5,
+      "source": "results/transport_fault_sweep/sweep.json"
+    },
+    "faultsweeprows[1].recv_timeout": {
+      "value": 2.0,
+      "source": "results/transport_fault_sweep/sweep.json"
+    },
+    "faultsweeprows[2].drop_probability": {
+      "value": 0.0,
+      "source": "results/transport_fault_sweep/sweep.json"
+    },
+    "faultsweeprows[2].latency_seconds": {
+      "value": 2.0,
+      "source": "results/transport_fault_sweep/sweep.json"
+    },
+    "faultsweeprows[2].recv_timeout": {
+      "value": 2.0,
+      "source": "results/transport_fault_sweep/sweep.json"
+    },
+    "thresholdpool_size": {
+      "value": 236.0,
+      "source": "results/vdr-threshold-sweep.json"
+    },
+    "thresholdsweep[0].threshold": {
+      "value": 0.1,
+      "source": "results/vdr-threshold-sweep.json"
+    },
+    "thresholdsweep[0].blocked": {
+      "value": 236.0,
+      "source": "results/vdr-threshold-sweep.json"
+    },
+    "thresholdsweep[0].rate": {
+      "value": 1.0,
+      "source": "results/vdr-threshold-sweep.json"
+    },
+    "thresholdsweep[1].threshold": {
+      "value": 0.2,
+      "source": "results/vdr-threshold-sweep.json"
+    },
+    "thresholdsweep[1].blocked": {
+      "value": 236.0,
+      "source": "results/vdr-threshold-sweep.json"
+    },
+    "thresholdsweep[1].rate": {
+      "value": 1.0,
+      "source": "results/vdr-threshold-sweep.json"
+    },
+    "thresholdsweep[2].threshold": {
+      "value": 0.3,
+      "source": "results/vdr-threshold-sweep.json"
+    },
+    "thresholdsweep[2].blocked": {
+      "value": 236.0,
+      "source": "results/vdr-threshold-sweep.json"
+    },
+    "thresholdsweep[2].rate": {
+      "value": 1.0,
+      "source": "results/vdr-threshold-sweep.json"
+    }
+  }
+}
