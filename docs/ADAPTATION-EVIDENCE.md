@@ -1,109 +1,151 @@
-# 目标系统适配证据
+# OpenHarmony 适配证据表
 
-> 本文回答一个问题：**这个项目到底在什么系统上跑过、什么系统上没跑过。**
-> 结论先给：已在 **HarmonyOS 模拟器（API 26）** 上完成真编、真装、真运行；**没有在 OpenHarmony 6.0.0.1 Release 真机上验证过**。
-> 我们不对后者做任何暗示。
+> 按评审要求整理成五列证据表。**每项都标了状态；没做的就是「未验证」，不用架构图代替运行证据。**
+> 最后更新：2026-10-24（含当日模拟器实测）
 
-## 一、实际运行的系统（实测记录，2026-10-21）
+## 〇、先说清两件不同的事（这是最容易混淆的地方）
+
+本项目有 **两条独立的运行环境**，不能混为一谈：
+
+| | **A. 模拟器环境**（跑 App） | **B. QEMU 兼容栈环境**（跑 DSoftBus 桥） |
+|---|---|---|
+| 系统 | **OpenHarmony 7.0.0.105**（API 26） | openEuler Embedded 22.03-LTS-SP4 + DSoftBus 兼容栈 |
+| 架构 | x86_64 | aarch64 |
+| 跑什么 | ArkTS 应用（`ohos-app/`） | C 语言软总线桥（`adapters/ohos/`） |
+| 证据 | 见第一、五节 | 见第二、三节 |
+| 两者关系 | **互不相干**——模拟器上的 App 走 HTTP，不走 DSoftBus | 同上 |
+
+**评审如果问「你的多 Agent 通信经过哪一层」，答案是**：
+**Agent 之间的消息全部在主机侧（loopback）；DSoftBus 只在 B 环境做过传输验证；App 与主机走 HTTP。**
+
+---
+
+## 一、技术能力 → 证据（五列主表）
+
+| # | 技术能力 | 必须留下的证据 | 我们的状态 | 证据在哪 |
+|---|---|---|---|---|
+| **1** | **QEMU / 模拟器运行环境** | 镜像版本、启动命令、运行日志 | ✅ **已完成**（模拟器）；⚠️ **QEMU 部分见第二行** | `docs/EMULATOR-RUN-RECORD.md`、`docs/evidence/emulator-verify-*.txt` |
+| **2** | **DSoftBus 通信桥** | API 调用、连接建立、数据收发记录 | ⚠️ **部分**：收发记录有，**API 调用清单未单独整理** | `adapters/ohos/`、`results/l4-dsoftbus-formal-20261006.json` |
+| **3** | **多 Agent 跨节点通信** | 节点标识、消息追踪 ID、收发日志 | ❌ **未验证**（跨节点）。**同机多 Agent 有**：`message_id`/`sender`/`receiver` 都在 | 同机：`src/ohcobid/transport/base.py:52,68`；跨节点：**无** |
+| **4** | **异常与恢复** | 断连、超时、重连及最终状态 | ⚠️ **部分**：超时有（`recv_timeout`），**重连与断连恢复未验证** | `docs/DISTRIBUTION-BOUNDARY.md` 第五节 |
+| **5** | **OpenHarmony 版本适配** | 对应版本、编译记录、兼容差异说明 | ✅ **已完成**（7.0.0.105）；❌ **6.0.0.1 未验证** | 本文第三、四节 |
+
+---
+
+## 二、第 1 行：运行环境（逐项）
+
+### 2.1 模拟器环境（A）
 
 | 项 | 值 | 来源 |
 |---|---|---|
-| 系统名称 | **HarmonyOS**（模拟器镜像） | `hdc shell param get` 系列 |
-| 系统版本 | **emulator 7.0.0.107 (SP8DEVC00E16R1P1)** | 设备参数 |
-| API 级别 | **26** | 设备参数 |
-| 机型标识 | `emulator` | 设备参数 |
-| 目标架构 | **x86_64**（模拟器镜像） | 镜像类型 |
-| 应用包名 | `com.ohcobid.lite.terminal` | `AppScope/app.json5` |
-| 安装结果 | `install bundle successfully` | `hdc install -r ...` |
-| 启动结果 | `start ability successfully` | `hdc shell aa start -a entry -b ...` |
-| 运行态 | `state #FOREGROUND #ACTIVE` | `aa dump` |
-| 界面截图 | `docs/assets/emulator-ohcobid.jpg`（1920×2880） | 随包 |
+| 系统全名 | **OpenHarmony-7.0.0.105** | `hdc shell param get const.ohos.fullname` |
+| API 级别 | **26** | `const.ohos.apiversion` |
+| 软件版本 | emulator 7.0.0.107(SP8DEVC00E16R1P1) | `const.product.software.version` |
+| 架构 | **x86_64** | `const.product.cpu.abilist` / `uname -a` |
+| 安全补丁 | 2026/07/01 | `const.ohos.version.security_patch` |
+| 内核 | Linux 5.10.210 x86_64 Toybox | `uname -a` |
+| 连接方式 | `hdc list targets` → `127.0.0.1:5555` | 实测 |
+| 启动命令 | `Emulator.exe -start "MatePad Pro 13"` | 实测，约 50 秒连上 |
 
-原始记录：[`docs/evidence/emulator-run-20261021.txt`](evidence/emulator-run-20261021.txt)
+原始日志：`docs/evidence/emulator-verify-20261024-231117.txt`（完整参数 dump）
 
-## 二、在这台设备上完成过的操作
+### 2.2 QEMU 环境（B）
 
-| 类别 | 完成情况 |
+| 项 | 值 | 来源 |
+|---|---|---|
+| 系统 | openEuler Embedded 22.03-LTS-SP4 | `src/ohcobid/experiments/configs/frozen_v1.json` 的 `claim_boundary` |
+| DSoftBus | 兼容栈 + LD_PRELOAD shim | 同上 |
+| 架构 | aarch64 | 同上 |
+| 启动命令 | ⚠️ **未单独整理成文** | 见 `adapters/ohos/` 下的脚本 |
+| 运行日志 | L3/L4 判定文件有 | `adapters/ohos/evidence/qemu-runs/`（保留批次） |
+
+**缺口**：QEMU 的「镜像版本 + 启动命令 + 运行日志」三件套**没有集中成一份文档**。这是第一行里唯一没做干净的部分。
+
+---
+
+## 三、第 5 行：OpenHarmony 版本适配（逐项）
+
+| 项 | 内容 |
 |---|---|
-| 真编 | ✅ HAP 从源码构建（未签名包被设备接受） |
-| 真装 | ✅ `install bundle successfully` |
-| 真启 | ✅ `aa start` 成功，Ability 处于前台 |
-| 核心交互 | ✅ 连接主机只读控制台、看 Transport / Agent 拓扑 / Consensus·Lock、拉服务端访问留证、离线演示、发起一次协商（需主机 `--allow-run`） |
-| 异常处理 | ⚠️ 部分：`uinput` 注入点击无界面变化（记录在案）；断网与主机不可达时的降级路径有实现，未在真机逐项留证 |
-| 日志留存 | ✅ 安装/启动/运行态输出与截图已入库 |
+| **实测系统版本** | OpenHarmony **7.0.0.105**（API 26） |
+| **编译记录** | HAP 89.3 KB，sha256 `7095d28b…1b56`；`es2abc` 把框架层两个 `.ets` 编成 `.abc`（exit=0） |
+| **包内声明的编译 SDK** | `compileSdkVersion=26.0.0.105`、`compileSdkType=HarmonyOS`（`bm dump -n` 读出） |
+| **安装结果** | `msg:install bundle successfully.  AppMod finish` |
+| **启动结果** | `start ability successfully.` |
+| **运行态** | `Mission ID #36  state #FOREGROUND  start time [92128]` |
+| **架构差异** | 包 `cpuAbi=x86_64`；**arm64 真机未验证** |
 
-## 三、与比赛要求的目标系统对照
+### 与比赛要求的兼容差异（必须讲清）
 
-比赛命题要求的目标是 **OpenHarmony 6.0.0.1 Release**。逐项对照：
+| 项 | 比赛要求 | 我们实测 | 差异性质 |
+|---|---|---|---|
+| 系统版本 | OpenHarmony **6.0.0.1 Release** | OpenHarmony **7.0.0.105** | **主版本不同**（6 → 7） |
+| API 级别 | 目标版本对应 | **26** | 未核对 6.0.0.1 的 API 集 |
+| 架构 | arm64 真机 | **x86_64 模拟器** | **架构不同** |
+| 设备类型 | 真机 | 模拟器镜像 | **非真机** |
 
-| 项 | 要求 | 我们的状态 |
+⇒ **结论：不能主张「已在 OpenHarmony 6.0.0.1 Release 上完成适配」。**
+⇒ **能主张**：同一份 ArkTS 源码在 OpenHarmony 7.0.0.105 / API 26（x86_64）上真编、真装、前台运行，且与主机 HTTP 通信打通。
+
+---
+
+## 四、第 3 行：跨节点通信到底走哪一层
+
+**这是评审第一个会问的问题，直接回答：**
+
+| 通信类型 | 实际经过的层 | 证据 |
 |---|---|---|
-| 系统 | OpenHarmony 6.0.0.1 Release | ❌ **未验证** —— 环境里没有该版本的可运行设备/镜像 |
-| API 兼容 | 目标版本 API 可用 | ❌ **未验证** —— 只在 API 26 上运行过 |
-| 依赖 | 目标版本依赖齐全 | ⚠️ 部分：应用只依赖 `@ohos.net.http`（API 12 起可用），理论上向后兼容，**但未实测** |
-| 架构 | arm64（真机） | ❌ **未验证** —— 模拟器是 x86_64 |
+| **900 次主实验里三个 Agent 互相发消息** | **loopback**（同进程同机） | `network.transport = "loopback"`（每个 `e2e.json` 里都有） |
+| **鸿蒙 App → 主机** | **HTTP**（`@ohos.net.http` → uvicorn/`dashboard_v2_server.py`） | 服务端 access-log 里 `libcurl-agent/1.0` |
+| **两个 QEMU 节点之间** | **DSoftBus 兼容栈** | `results/l4-dsoftbus-formal-20261006.json`（4 条 / 808 字节 / `broadcast_drops=0`） |
+| **鸿蒙 App → DSoftBus** | ❌ **没做**（App 只走 HTTP） | — |
 
-**结论**：本项目**不能主张「已在 OpenHarmony 6.0.0.1 上完成适配」**。
-能主张的是：**同一份 ArkTS 源码在 HarmonyOS API 26 上真编、真装、真运行通过**。
+**同机多 Agent 的消息标识是齐的**（`transport/base.py:52`）：
 
-## 四、三份测试报告（按要求分开）
-
-### 4.1 主机侧算法测试
-
-```
-python -m pytest tests/ -q            -> 363 passed
-python ohos-app/verify-structure.py   -> 87 项 / 0 失败（含鸿蒙工程结构）
-python ohos-app/contract-test.py      -> 15 项 / 0 失败（App 与主机接口契约）
-node ohos-app/logic-test.mjs          -> 10 项 / 0 失败（App 逻辑层）
-```
-
-覆盖：协议层判定、异议状态机、校验器、实验编排、传输层。
-**不覆盖**：真实设备交互（需设备在线）。
-
-### 4.2 鸿蒙端应用测试
-
-| 检查 | 命令 | 结果 |
-|---|---|---|
-| 工程完整性 | `python ohos-app/verify-structure.py` | 87 项，0 失败 |
-| 接口契约 | `python ohos-app/contract-test.py` | 15 项，0 失败 |
-| 逻辑层真执行 | `node ohos-app/logic-test.mjs` | 10 项，0 失败 |
-| 装机启动 | `hdc install` + `aa start` | 成功（见第一节） |
-
-### 4.3 跨节点通信测试
-
-| 项 | 结果 | 证据 |
-|---|---|---|
-| 桥接通道 | 4 条 / 808 字节 / 零丢包 | `results/l4-dsoftbus-formal-20261006.json` |
-| L3 双端 | 信任 + 发现 + 双向 17 字节 | `adapters/ohos/evidence/qemu-runs/` 中保留批次 |
-| 故障注入 | 三类故障 18 条异议全部检出 | `results/fault_injection_v1/verdict.json` |
-
-**边界**：以上是 **QEMU + openEuler Embedded 兼容栈**上的验证，**不是真机**。
-
-## 五、未验证清单（不美化）
-
-1. OpenHarmony 6.0.0.1 Release 上未部署、未运行
-2. arm64 真机未验证（模拟器为 x86_64）
-3. 目标版本 API 差异未逐项核对
-4. 双机软总线联调未完成（缺第二台互信设备）
-5. 断网 / 额度耗尽等异常在设备上的表现未逐项留证
-
-## 六、第三方如何复现本文结论
-
-```bash
-# 1) 需要：HarmonyOS 模拟器（API 26）已启动，hdc 可连
-hdc list targets                       # 应看到 127.0.0.1:5555
-
-# 2) 装未签名 HAP
-hdc install -r ohos-app/entry/build/default/outputs/default/entry-default-unsigned.hap
-
-# 3) 启动并确认前台
-hdc shell aa start -a entry -b com.ohcobid.lite.terminal
-hdc shell aa dump -a | grep -A2 ohcobid    # 应看到 state #FOREGROUND
-
-# 4) 三项静态/契约检查（无需设备）
-python ohos-app/verify-structure.py
-python ohos-app/contract-test.py
-node ohos-app/logic-test.mjs
+```python
+_REQUIRED_FIELDS = ("kind", "sender", "receiver", "task_id", "message_id", "payload")
+message_id: str = field(default_factory=lambda: uuid.uuid4().hex[:12])
 ```
 
-**复现出来的是「HarmonyOS API 26 上跑通」，不是「OpenHarmony 6.0.0.1 上跑通」** ——两者不能混为一谈。
+但**跨节点**的那一份，只有 4 条消息的收发记录，**没有节点状态机、没有重连、没有去重**（见 `docs/DISTRIBUTION-BOUNDARY.md`）。
+
+---
+
+## 五、第 4 行：异常与恢复（老实说，这块最弱）
+
+| 场景 | 状态 | 说明 |
+|---|---|---|
+| **超时** | ✅ 有实现 | `recv(timeout)` 返回 `None` → `CheckStatus.DISPUTED` + trace「未收到结果（F3）」 |
+| **断连** | ❌ **未验证** | 没有测试「一个节点中途挂掉，协商状态怎么变」 |
+| **重连** | ❌ **未实现** | 传输层没有重连状态机 |
+| **延迟响应** | ⚠️ 部分 | 有 `latency_seconds` 参数（`network` 字段），但没跑过延迟实验 |
+| **节点退出** | ❌ **未验证** | 同上 |
+| **验证器误判** | ✅ 有 | A3 实验：弱校验器放行 2/3 错误（`validator_strength_v1`） |
+| **多 Agent 同时出错** | ✅ 有 | 五种方法错误分布完全相同（30 个约束错 + 6 个格式错），说明同源错误确实同时发生 |
+| **信息不完备** | ⚠️ 部分 | `ill_posed` 任务集模拟了不完备输入 |
+
+⇒ **评审如果追问「断开通信/延迟/节点退出会怎样」，我们的诚实答案是：**
+**超时路径有实现并在代码里有明确状态迁移；断连、重连、节点退出没有测试，也没有重连状态机。这是未验证，不是已验证。**
+
+---
+
+## 六、这张表怎么用
+
+**评委问「适配是不是挂名」** → 翻第一、三节：有系统参数、有安装日志、有前台状态、有版本差异对照。
+**评委问「通信走哪一层」** → 翻第四节：四行表格，一目了然。
+**评委问「异常怎么办」** → 翻第五节：**三行是 ❌**，我们主动标出来。
+
+**我们宁可让这张表上有三个 ❌，也不愿意在答辩时被问倒。**
+
+## 七、原始文件索引
+
+| 文件 | 内容 |
+|---|---|
+| `docs/EMULATOR-RUN-RECORD.md` | 模拟器实测全过程（含三处已知缺陷） |
+| `docs/evidence/emulator-verify-20261024-231117.txt` | 系统参数全集 |
+| `docs/evidence/emulator-run-20261024-231148.txt` | 安装 / 启动 / aa dump |
+| `docs/evidence/emulator-screen-20261024-231148.jpeg` | App 界面实截 |
+| `results/l4-dsoftbus-formal-20261006.json` | 跨节点收发记录 |
+| `results/validator_strength_v1/verdict.json` | A3 验证器强度实验 |
+| `src/ohcobid/experiments/configs/frozen_v1.json` | QEMU 环境的边界声明 |
+| `docs/DISTRIBUTION-BOUNDARY.md` | 跨节点能力边界（五步补做顺序） |
