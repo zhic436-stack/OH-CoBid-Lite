@@ -1,0 +1,51 @@
+{
+  "note": "两节点 Agent 协商，经 DSoftBus 桥接协议（本地 TCP 网关）路由；非 DSoftBus、非真机",
+  "boundary": "协议层跨节点已验证；OpenHarmony 层跨设备 Agent 未做",
+  "port": 9601,
+  "steps": [
+    {
+      "step": "bid",
+      "from": "node_a",
+      "to": "node_b",
+      "ok": true,
+      "message_id": "efe62ac15607",
+      "payload": {
+        "agent": "agent_A",
+        "bid": 0.91,
+        "capability": 0.93
+      }
+    },
+    {
+      "step": "objection",
+      "from": "node_b",
+      "to": "node_a",
+      "ok": true,
+      "message_id": "152f20be1cc9",
+      "payload": {
+        "against": "efe62ac15607",
+        "reason": "报价与历史成功率不符",
+        "evidence": "history.success_rate=0.60 vs bid=0.91"
+      }
+    },
+    {
+      "step": "decide",
+      "decision": "lock_disputed"
+    }
+  ],
+  "routing_log": [
+    "[02:00:13] hello  node_id=node_a  在线=['node_a']",
+    "[02:00:13] hello  node_id=node_b  在线=['node_a', 'node_b']",
+    "[02:00:14] discover node_a 看到 2 台",
+    "[02:00:14] route  node_a -> node_b  type=None  ok=True",
+    "[02:00:14] route  node_b -> node_a  type=None  ok=True"
+  ],
+  "log": [
+    "02:00:13 网关 127.0.0.1:9601 就绪",
+    "02:00:14 node_a 发现的设备: ['node_a', 'node_b']",
+    "02:00:14 bid    node_a -> node_b  ok=True  id=efe62ac15607",
+    "02:00:14 bid    node_b 收到: kind=bid from=node_a task=demo_task payload={'agent': 'agent_A', 'bid': 0.91, 'capability': 0.93}",
+    "02:00:14 object  node_b -> node_a  ok=True  id=152f20be1cc9",
+    "02:00:14 object  node_a 收到: kind=objection against=efe62ac15607",
+    "02:00:14 decide  依据异议存在与否 -> lock_disputed"
+  ]
+}
