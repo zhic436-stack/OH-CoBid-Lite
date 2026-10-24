@@ -201,7 +201,8 @@ def build_from_env(
 
 #: 模型名前缀 -> (key 的环境变量名, base_url 的环境变量名)
 _PER_MODEL_ROUTES: tuple[tuple[str, str, str], ...] = (
-    ("deepseek-", "OHCOBID_KEY_DS", "OHCOBID_RELAY_BASE_URL"),
+    # 只放中转站上确实存在的模型前缀。
+    # deepseek-chat 走官方直连（历史实验全用它），不能因前缀被劫持到中转站。
     ("glm-", "OHCOBID_KEY_GLM", "OHCOBID_RELAY_BASE_URL"),
     ("gpt-", "OHCOBID_KEY_CODEX", "OHCOBID_RELAY_BASE_URL"),
 )
