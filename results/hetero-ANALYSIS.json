@@ -103,5 +103,21 @@
     "hard_math_02",
     "hard_math_03",
     "hard_math_04"
-  ]
+  ],
+  "fair_comparison": {
+    "note": "同一批 20 题；executed_wrong 是「进入执行且答案错误」的数量",
+    "G1_independent": {
+      "correct": "15/20",
+      "executed": "20/20",
+      "executed_wrong": "5/20",
+      "blocked": "0/20"
+    },
+    "G3_ohcobid_full": {
+      "correct": "12/20",
+      "executed": "12/20",
+      "executed_wrong": "0/20",
+      "blocked": "8/20"
+    },
+    "caveat": "n=20, single seed, directional only"
+  }
 }
