@@ -51,23 +51,17 @@ def main(argv=None) -> int:
 
     cli_mod.build_methods = _only_debate  # type: ignore[assignment]
 
-    rc = 0
-    for seed in SEEDS.split(","):
-        out = os.path.join(ROOT, "results", f"h20-g2-s{seed}")
-        if os.path.isdir(out) and os.path.isfile(os.path.join(out, "e2e.json")):
-            print(f"  [跳过] {os.path.relpath(out, ROOT)} 已存在")
-            continue
-        print(f"\n  === seed {seed} -> {os.path.relpath(out, ROOT)} ===")
-        argv_cli = [
-            "--real",
-            "--env-file", os.path.join(ROOT, ".env"),
-            "--tasks", os.path.join(ROOT, "datasets", "tasks_hard_v2.json"),
-            "--seeds", str(seed),
-            "--warmup-epochs", "2",
-            "--output-dir", out,
-        ]
-        rc = cli_mod.main(argv_cli)
-        print(f"  seed {seed} 退出码 = {rc}")
+    # 三个 seed 放在**一次调用**里跑：warmup 只做一遍（每个 seed 单独跑会把热身重复 3 遍）
+    out = os.path.join(ROOT, "results", "h20-g2-all")
+    argv_cli = [
+        "--real",
+        "--env-file", os.path.join(ROOT, ".env"),
+        "--tasks", os.path.join(ROOT, "datasets", "tasks_hard_v2.json"),
+        "--seeds", SEEDS,
+        "--output-dir", out,
+    ]
+    print(f"\n  === seeds {SEEDS} -> {os.path.relpath(out, ROOT)} ===")
+    rc = cli_mod.main(argv_cli)
 
     cli_mod.build_methods = _orig  # type: ignore[assignment]
     print("\n  全部完成。下一步：把 results/h20-g2-s* 并入 merge_h20.py。")
