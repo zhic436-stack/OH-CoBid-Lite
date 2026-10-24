@@ -19,7 +19,7 @@
 |---|---|---|
 | 框架层已可被第三方复用 | `ohos-app/ohcobid-framework/`（`ohos-app/ohcobid-framework/src/main/module.json5` 里 `"type": "har"`）；`ohos-app/entry/oh-package.json5` 真实依赖；`es2abc` 编译 exit=0（`docs/FRAMEWORK-LAYER.md`） | 没有打包成 `.har` 文件发到 ohpm；依赖方式是本地 `file:` |
 | 契约与逻辑检查全绿 | `python ohos-app/verify-structure.py` → 87/0；`ohos-app/contract-test.py` → 15/0；`ohos-app/logic-test.mjs` → 10/0 | 静态/契约检查不等于设备上逐项交互验证 |
-| 故障注入下 18 条异议全部检出 | `results/fault_injection_v1/verdict.json`（预注册判据 + 逐条记录） | 该实验的 ground truth 设计有已知争议（见 `docs/PERFORMANCE-STABILITY.md`） |
+| 注入故障 **检出 18/18（100%）**；其中**检出并解决 1/3、未解决按设计阻断 1/3**。预注册边界：**「本实验只支持一句结论：有效反对可以阻止未经解决的问题进入 Lock；不得表述为 VDR 保证正确性」** | `results/fault_injection_v1/verdict.json`（预注册判据 + 逐条记录） | 该实验的 ground truth 设计有已知争议（见 `docs/PERFORMANCE-STABILITY.md`） |
 | 性能：全机制比独立多 Agent 快 3.06 倍 | `docs/PERFORMANCE-STABILITY.md`；`results/h20-*/e2e.json` 的 `mean_duration_ms` | 延迟数据来自 loopback，不是真实网络 |
 | 成本：+0.1 tokens（+0.1%） | `docs/ATTRIBUTION.md` 第三节 | 只测了 `deepseek-chat` 一家 |
 
