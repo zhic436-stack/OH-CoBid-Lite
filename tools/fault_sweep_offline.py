@@ -48,9 +48,21 @@ def one_case(drop: float, latency: float, recv_timeout: float, seed: int = 7) ->
         task_id="fault-probe",
         payload={"answer": "42"},
     )
+    # 关键：LoopbackNetwork 的 latency_seconds 是「阻塞发送方」，不是「延迟投递」。
+    # 所以必须把 send 放到线程里，recv 的 timeout 才会真正生效。
+    import threading
+    holder = {}
+    def _do_send():
+        try:
+            holder["sent"] = transports["agent_A"].send(msg)
+        except Exception as exc:  # noqa: BLE001
+            holder["error"] = exc
+    th = threading.Thread(target=_do_send, daemon=True)
     try:
-        sent = transports["agent_A"].send(msg)
+        th.start()
         got = transports["agent_B"].recv(timeout=recv_timeout)
+        th.join(timeout=latency + 1.0)
+        sent = holder.get("sent")
     finally:
         for tp in transports.values():
             try: tp.stop()
@@ -63,7 +75,8 @@ def one_case(drop: float, latency: float, recv_timeout: float, seed: int = 7) ->
         "received": got is not None,
         # 协议层的记账口径：收不到 -> DISPUTED + F3
         "protocol_status": "DISPUTED(F3)" if got is None else "OK",
-        "silently_succeeded": bool(got is None and getattr(sent, "ok", True)),
+        # 注意：sent 可能因线程未结束而为 None，不能把 None 当作"发送成功"
+        "silently_succeeded": bool(got is None and sent is True),
     }
 
 

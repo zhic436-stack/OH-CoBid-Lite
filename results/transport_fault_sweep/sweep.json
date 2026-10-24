@@ -23,8 +23,8 @@
       "latency_seconds": 2.0,
       "recv_timeout": 2.0,
       "send_ok": true,
-      "received": true,
-      "protocol_status": "OK",
+      "received": false,
+      "protocol_status": "DISPUTED(F3)",
       "silently_succeeded": false
     },
     {
@@ -32,8 +32,8 @@
       "latency_seconds": 5.0,
       "recv_timeout": 2.0,
       "send_ok": true,
-      "received": true,
-      "protocol_status": "OK",
+      "received": false,
+      "protocol_status": "DISPUTED(F3)",
       "silently_succeeded": false
     },
     {
@@ -59,8 +59,8 @@
       "latency_seconds": 2.0,
       "recv_timeout": 2.0,
       "send_ok": true,
-      "received": true,
-      "protocol_status": "OK",
+      "received": false,
+      "protocol_status": "DISPUTED(F3)",
       "silently_succeeded": false
     },
     {
@@ -68,8 +68,8 @@
       "latency_seconds": 5.0,
       "recv_timeout": 2.0,
       "send_ok": true,
-      "received": true,
-      "protocol_status": "OK",
+      "received": false,
+      "protocol_status": "DISPUTED(F3)",
       "silently_succeeded": false
     },
     {
@@ -94,7 +94,7 @@
       "drop_probability": 0.3,
       "latency_seconds": 2.0,
       "recv_timeout": 2.0,
-      "send_ok": false,
+      "send_ok": true,
       "received": true,
       "protocol_status": "OK",
       "silently_succeeded": false
@@ -103,9 +103,9 @@
       "drop_probability": 0.3,
       "latency_seconds": 5.0,
       "recv_timeout": 2.0,
-      "send_ok": false,
-      "received": true,
-      "protocol_status": "OK",
+      "send_ok": true,
+      "received": false,
+      "protocol_status": "DISPUTED(F3)",
       "silently_succeeded": false
     },
     {
@@ -113,8 +113,8 @@
       "latency_seconds": 0.0,
       "recv_timeout": 2.0,
       "send_ok": false,
-      "received": true,
-      "protocol_status": "OK",
+      "received": false,
+      "protocol_status": "DISPUTED(F3)",
       "silently_succeeded": false
     },
     {
@@ -122,33 +122,33 @@
       "latency_seconds": 0.5,
       "recv_timeout": 2.0,
       "send_ok": false,
-      "received": true,
-      "protocol_status": "OK",
+      "received": false,
+      "protocol_status": "DISPUTED(F3)",
       "silently_succeeded": false
     },
     {
       "drop_probability": 0.5,
       "latency_seconds": 2.0,
       "recv_timeout": 2.0,
-      "send_ok": false,
-      "received": true,
-      "protocol_status": "OK",
+      "send_ok": true,
+      "received": false,
+      "protocol_status": "DISPUTED(F3)",
       "silently_succeeded": false
     },
     {
       "drop_probability": 0.5,
       "latency_seconds": 5.0,
       "recv_timeout": 2.0,
-      "send_ok": false,
-      "received": true,
-      "protocol_status": "OK",
+      "send_ok": true,
+      "received": false,
+      "protocol_status": "DISPUTED(F3)",
       "silently_succeeded": false
     },
     {
       "drop_probability": 1.0,
       "latency_seconds": 0.0,
       "recv_timeout": 2.0,
-      "send_ok": false,
+      "send_ok": true,
       "received": false,
       "protocol_status": "DISPUTED(F3)",
       "silently_succeeded": false

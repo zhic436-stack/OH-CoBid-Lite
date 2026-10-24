@@ -27,7 +27,7 @@
 | **1** | **QEMU / 模拟器运行环境** | 镜像版本、启动命令、运行日志 | ✅ **已完成**（模拟器）；⚠️ **QEMU 部分见第二行** | `docs/EMULATOR-RUN-RECORD.md`、`docs/evidence/emulator-verify-*.txt` |
 | **2** | **DSoftBus 通信桥** | API 调用、连接建立、数据收发记录 | ✅ **已完成**：本文 + `DSOFTBUS-API-USAGE.md`（10 个 API 带行号）| `adapters/ohos/`、`results/l4-dsoftbus-formal-20261006.json` |
 | **3** | **多 Agent 跨节点通信** | 节点标识、消息追踪 ID、收发日志 | ❌ **未验证**（跨节点）。**同机多 Agent 有**：`message_id`/`sender`/`receiver` 都在 | 同机：`src/ohcobid/transport/base.py:52,68`；跨节点：**无** |
-| **4** | **异常与恢复** | 断连、超时、重连及最终状态 | ⚠️ **部分**：超时有（`recv_timeout`），**重连与断连恢复未验证** | `docs/DISTRIBUTION-BOUNDARY.md` 第五节 |
+| **4** | **异常与恢复** | 断连、超时、重连及最终状态 | ⚠️ **部分**：离线故障扫描 20 格（丢包 0~1.0 × 延迟 0~5s）验证「失败不静默成功」；**重连未实现** | `docs/DISTRIBUTION-BOUNDARY.md` 第五节 |
 | **5** | **OpenHarmony 版本适配** | 对应版本、编译记录、兼容差异说明 | ✅ **已完成**（7.0.0.105）；❌ **6.0.0.1 未验证** | 本文第三、四节 |
 
 ---
@@ -120,6 +120,8 @@ message_id: str = field(default_factory=lambda: uuid.uuid4().hex[:12])
 | **重连** | ❌ **未实现** | 传输层没有重连状态机 |
 | **延迟响应** | ⚠️ 部分 | 有 `latency_seconds` 参数（`network` 字段），但没跑过延迟实验 |
 | **节点退出** | ❌ **未验证** | 同上 |
+| **断连（丢包 100%）** | ✅ **离线验证**：`drop=1.0` → `DISPUTED(F3)`，静默成功 **0 格**（`results/transport_fault_sweep/`）|
+| **延迟响应（>timeout）** | ✅ **离线验证**：`latency≥2s` 且 `timeout=2s` → `DISPUTED(F3)` |
 | **验证器误判** | ✅ 有 | A3 实验：弱校验器放行 2/3 错误（`validator_strength_v1`） |
 | **多 Agent 同时出错** | ✅ 有 | 五种方法错误分布完全相同（30 个约束错 + 6 个格式错），说明同源错误确实同时发生 |
 | **信息不完备** | ⚠️ 部分 | `ill_posed` 任务集模拟了不完备输入 |
