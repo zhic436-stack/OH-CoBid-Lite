@@ -56,8 +56,8 @@
 | 系统 | openEuler Embedded 22.03-LTS-SP4 | `src/ohcobid/experiments/configs/frozen_v1.json` 的 `claim_boundary` |
 | DSoftBus | 兼容栈 + LD_PRELOAD shim | 同上 |
 | 架构 | aarch64 | 同上 |
-| 启动命令 | ⚠️ **未单独整理成文** | 见 `adapters/ohos/` 下的脚本 |
-| 运行日志 | L3/L4 判定文件有 | `adapters/ohos/evidence/qemu-runs/`（保留批次） |
+| 启动命令 | ✅ **已整理** | `docs/QEMU-ENVIRONMENT.md`（三组 PowerShell 命令）|
+| 运行日志 | ✅ **串口 + stderr 日志 + 会话元信息** | `adapters/ohos/evidence/qemu-runs/`（保留批次） |
 
 **已补齐**：见 [`docs/QEMU-ENVIRONMENT.md`](QEMU-ENVIRONMENT.md)（镜像版本 + 三条启动命令 + 串口日志路径 + rootfs sha256）。
 
