@@ -178,18 +178,52 @@ def build_from_env(
     返回 ``None`` 而不是抛异常，是为了让调用方能干净地退回离线 mock：
     没有凭据时实验仍然必须能跑。
     """
-    api_key = resolve_api_key(env_file)
-    if not api_key:
-        return None
+    # 若给了 model，先看能不能按前缀分派到「某家厂商的专用 key」。
+    # 这条路径只在使用中转站 + 多厂商模型时生效；不开时行为与原来完全一致。
+    per_model = _dispatch_per_model(model, env_file) if model else None
+    if per_model:
+        api_key, base_url = per_model
+    else:
+        api_key = resolve_api_key(env_file)
+        if not api_key:
+            return None
+        base_url = get_setting(
+            "OHCOBID_LLM_BASE_URL", default=DEFAULT_BASE_URL, env_file=env_file
+        )
 
     return OpenAICompatibleLLM(
         api_key=api_key,
         model=model or get_setting("OHCOBID_LLM_MODEL", default=DEFAULT_MODEL, env_file=env_file),
-        base_url=get_setting(
-            "OHCOBID_LLM_BASE_URL", default=DEFAULT_BASE_URL, env_file=env_file
-        ),
+        base_url=base_url,
         **kwargs,
     )
+
+
+#: 模型名前缀 -> (key 的环境变量名, base_url 的环境变量名)
+_PER_MODEL_ROUTES: tuple[tuple[str, str, str], ...] = (
+    ("deepseek-", "OHCOBID_KEY_DS", "OHCOBID_RELAY_BASE_URL"),
+    ("glm-", "OHCOBID_KEY_GLM", "OHCOBID_RELAY_BASE_URL"),
+    ("gpt-", "OHCOBID_KEY_CODEX", "OHCOBID_RELAY_BASE_URL"),
+)
+
+
+def _dispatch_per_model(model: str, env_file: str | Path) -> tuple[str, str] | None:
+    """按模型前缀找专用凭据；找不到返回 None（回落到默认 key）。
+
+    这样同一个实验里可以让 agent_A 走 deepseek、agent_B 走 GLM、agent_C 走 GPT，
+    而不用改任何实验代码——只改 ``--agent-models`` 参数。
+    """
+    lowered = model.lower()
+    for prefix, key_env, url_env in _PER_MODEL_ROUTES:
+        if lowered.startswith(prefix):
+            key = get_setting(key_env, default="", env_file=env_file)
+            if not key:
+                return None
+            url = get_setting(url_env, default="", env_file=env_file) or get_setting(
+                "OHCOBID_LLM_BASE_URL", default=DEFAULT_BASE_URL, env_file=env_file
+            )
+            return key, url
+    return None
 
 
 def list_models(
