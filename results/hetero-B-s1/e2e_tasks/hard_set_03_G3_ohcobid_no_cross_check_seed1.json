@@ -1,0 +1,80 @@
+{
+  "task_id": "hard_set_03",
+  "method": "G3_ohcobid_no_cross_check",
+  "seed": 1,
+  "input": {
+    "task_id": "hard_set_03",
+    "category": "set",
+    "prompt": "A 组成员：刘敏、张伟、李娜、王强、陈静。\nB 组成员：周涛、李娜、赵磊、陈静。\n请输出一个 JSON 数组：两组成员**都有**的人名（按字典序），不要写过程。"
+  },
+  "expected": [
+    "李娜",
+    "陈静"
+  ],
+  "result": {
+    "method": "G3_ohcobid_no_cross_check",
+    "task_id": "hard_set_03",
+    "answer_text": " [\"李娜\",\"陈静\"]",
+    "selected_agent": "agent_C",
+    "decision": "lock",
+    "statuses": {},
+    "trace": [
+      "Bid agent_A = 0.9976",
+      "Bid agent_B = 0.5875",
+      "Bid agent_C = 0.7688",
+      "Score agent_A = 1.4308",
+      "Score agent_B = 0.8778",
+      "Score agent_C = 1.5065",
+      "Allocation -> agent_C",
+      "消融：跳过 Cross-check",
+      "Lock -> lock"
+    ],
+    "error": null
+  },
+  "messages": [
+    "Bid agent_A = 0.9976",
+    "Bid agent_B = 0.5875",
+    "Bid agent_C = 0.7688",
+    "Score agent_A = 1.4308",
+    "Score agent_B = 0.8778",
+    "Score agent_C = 1.5065",
+    "Allocation -> agent_C",
+    "消融：跳过 Cross-check",
+    "Lock -> lock"
+  ],
+  "metrics": {
+    "method": "G3_ohcobid_no_cross_check",
+    "task_id": "hard_set_03",
+    "category": "set",
+    "seed": 1,
+    "correct": true,
+    "error_kind": null,
+    "quality_reason": null,
+    "error_detected": null,
+    "messages_sent": 3,
+    "messages_received": 6,
+    "bytes_sent": 663,
+    "bytes_received": 1464,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": 0.02026666576663653,
+    "llm_calls": 1,
+    "input_tokens": 1079,
+    "output_tokens": 150,
+    "duration_ms": 6914.386100019328,
+    "selected_agent": "agent_C",
+    "decision": "lock",
+    "objection_count": 0,
+    "total_tokens": 1229,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "02e78c2",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

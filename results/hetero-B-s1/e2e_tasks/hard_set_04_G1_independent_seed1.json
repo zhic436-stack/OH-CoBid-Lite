@@ -1,0 +1,74 @@
+{
+  "task_id": "hard_set_04",
+  "method": "G1_independent",
+  "seed": 1,
+  "input": {
+    "task_id": "hard_set_04",
+    "category": "set",
+    "prompt": "【答案格式】只输出一个 JSON 对象：{\"conflicts\": [[冲突的两个会议名]]}，不要写过程。\n日程：设计评审 09:30-10:30、开发同步 10:15-11:00、客户电话 11:30-12:00。找出所有时间重叠的会议对。"
+  },
+  "expected": {
+    "conflicts": [
+      [
+        "开发同步",
+        "设计评审"
+      ]
+    ]
+  },
+  "result": {
+    "method": "G1_independent",
+    "task_id": "hard_set_04",
+    "answer_text": "{\"conflicts\": [[\"设计评审\", \"开发同步\"]]}",
+    "selected_agent": null,
+    "decision": null,
+    "statuses": {},
+    "trace": [
+      "agent_A（设备 device_agent_A）独立作答",
+      "agent_B（设备 device_agent_B）独立作答",
+      "agent_C（设备 device_agent_C）独立作答",
+      "汇总规则：多数投票，共 2 种不同答案"
+    ],
+    "error": null
+  },
+  "messages": [
+    "agent_A（设备 device_agent_A）独立作答",
+    "agent_B（设备 device_agent_B）独立作答",
+    "agent_C（设备 device_agent_C）独立作答",
+    "汇总规则：多数投票，共 2 种不同答案"
+  ],
+  "metrics": {
+    "method": "G1_independent",
+    "task_id": "hard_set_04",
+    "category": "set",
+    "seed": 1,
+    "correct": false,
+    "error_kind": "F4_verifiable",
+    "quality_reason": "字段不匹配: ['conflicts']",
+    "error_detected": false,
+    "messages_sent": 0,
+    "messages_received": 0,
+    "bytes_sent": 0,
+    "bytes_received": 0,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": null,
+    "llm_calls": 3,
+    "input_tokens": 1352,
+    "output_tokens": 178,
+    "duration_ms": 21017.139500007033,
+    "selected_agent": null,
+    "decision": null,
+    "objection_count": 0,
+    "total_tokens": 1530,
+    "actual_llm_calls": 3,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "02e78c2",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

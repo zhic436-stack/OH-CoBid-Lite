@@ -1,0 +1,107 @@
+{
+  "hetero": {
+    "correct": {
+      "hard_json_01": true,
+      "hard_json_02": true,
+      "hard_json_03": true,
+      "hard_json_04": true,
+      "hard_knap_01": true,
+      "hard_knap_02": false,
+      "hard_knap_03": false,
+      "hard_knap_04": false,
+      "hard_lin_01": false,
+      "hard_lin_02": false,
+      "hard_lin_03": true,
+      "hard_lin_04": false,
+      "hard_math_01": false,
+      "hard_math_02": true,
+      "hard_math_03": true,
+      "hard_math_04": true,
+      "hard_set_01": true,
+      "hard_set_02": true,
+      "hard_set_03": true,
+      "hard_set_04": false
+    },
+    "selected": {
+      "agent_A": 11,
+      "agent_C": 9
+    },
+    "ok": 12,
+    "n": 20,
+    "wrong": [
+      "hard_knap_02",
+      "hard_knap_03",
+      "hard_knap_04",
+      "hard_lin_01",
+      "hard_lin_02",
+      "hard_lin_04",
+      "hard_math_01",
+      "hard_set_04"
+    ],
+    "tokens": 583.45
+  },
+  "homo": {
+    "correct": {
+      "hard_knap_03": false,
+      "hard_knap_04": false,
+      "hard_lin_03": false,
+      "hard_lin_04": false,
+      "hard_json_03": true,
+      "hard_json_04": true,
+      "hard_set_03": true,
+      "hard_set_04": false,
+      "hard_lin_01": false,
+      "hard_lin_02": false,
+      "hard_math_01": true,
+      "hard_math_02": false,
+      "hard_json_01": true,
+      "hard_json_02": true,
+      "hard_knap_01": false,
+      "hard_knap_02": false,
+      "hard_math_03": false,
+      "hard_math_04": false,
+      "hard_set_01": true,
+      "hard_set_02": true
+    },
+    "selected": {
+      "agent_A": 15,
+      "agent_C": 5
+    },
+    "ok": 8,
+    "n": 20,
+    "wrong": [
+      "hard_knap_01",
+      "hard_knap_02",
+      "hard_knap_03",
+      "hard_knap_04",
+      "hard_lin_01",
+      "hard_lin_02",
+      "hard_lin_03",
+      "hard_lin_04",
+      "hard_math_02",
+      "hard_math_03",
+      "hard_math_04",
+      "hard_set_04"
+    ],
+    "tokens": 157.75
+  },
+  "common_wrong": [
+    "hard_knap_02",
+    "hard_knap_03",
+    "hard_knap_04",
+    "hard_lin_01",
+    "hard_lin_02",
+    "hard_lin_04",
+    "hard_set_04"
+  ],
+  "only_hetero_wrong": [
+    "hard_math_01"
+  ],
+  "only_homo_wrong": [
+    "hard_knap_01",
+    "hard_lin_03",
+    "hard_math_02",
+    "hard_math_03",
+    "hard_math_04"
+  ]
+}

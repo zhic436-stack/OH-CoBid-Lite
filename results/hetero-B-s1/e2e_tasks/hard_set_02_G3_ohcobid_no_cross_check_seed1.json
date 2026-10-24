@@ -1,0 +1,79 @@
+{
+  "task_id": "hard_set_02",
+  "method": "G3_ohcobid_no_cross_check",
+  "seed": 1,
+  "input": {
+    "task_id": "hard_set_02",
+    "category": "conflict",
+    "prompt": "有以下三条规则：\n  R1：同一资源在同一时刻只能被一个任务占用；\n  R2：任务 3 与任务 5 都必须占用资源 G，且两者时间完全重叠；\n  R3：任务 3 与任务 5 都必须执行。\n这三条不可能同时成立。问：若要保留 R1 与 R3，必须放弃或修改哪一条？只输出被放弃/修改的规则名 JSON 数组。"
+  },
+  "expected": [
+    "R2"
+  ],
+  "result": {
+    "method": "G3_ohcobid_no_cross_check",
+    "task_id": "hard_set_02",
+    "answer_text": "[\"R2\"]",
+    "selected_agent": "agent_A",
+    "decision": "lock",
+    "statuses": {},
+    "trace": [
+      "Bid agent_A = 0.9579",
+      "Bid agent_B = 0.6286",
+      "Bid agent_C = 0.6760",
+      "Score agent_A = 1.3803",
+      "Score agent_B = 0.9704",
+      "Score agent_C = 1.2682",
+      "Allocation -> agent_A",
+      "消融：跳过 Cross-check",
+      "Lock -> lock"
+    ],
+    "error": null
+  },
+  "messages": [
+    "Bid agent_A = 0.9579",
+    "Bid agent_B = 0.6286",
+    "Bid agent_C = 0.6760",
+    "Score agent_A = 1.3803",
+    "Score agent_B = 0.9704",
+    "Score agent_C = 1.2682",
+    "Allocation -> agent_A",
+    "消融：跳过 Cross-check",
+    "Lock -> lock"
+  ],
+  "metrics": {
+    "method": "G3_ohcobid_no_cross_check",
+    "task_id": "hard_set_02",
+    "category": "conflict",
+    "seed": 1,
+    "correct": true,
+    "error_kind": null,
+    "quality_reason": null,
+    "error_detected": null,
+    "messages_sent": 3,
+    "messages_received": 6,
+    "bytes_sent": 665,
+    "bytes_received": 1468,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": 0.02503334932650129,
+    "llm_calls": 1,
+    "input_tokens": 152,
+    "output_tokens": 4,
+    "duration_ms": 4799.563399981707,
+    "selected_agent": "agent_A",
+    "decision": "lock",
+    "objection_count": 0,
+    "total_tokens": 156,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "02e78c2",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

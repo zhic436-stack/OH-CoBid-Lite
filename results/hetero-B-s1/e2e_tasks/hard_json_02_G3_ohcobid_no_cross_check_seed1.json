@@ -1,0 +1,83 @@
+{
+  "task_id": "hard_json_02",
+  "method": "G3_ohcobid_no_cross_check",
+  "seed": 1,
+  "input": {
+    "task_id": "hard_json_02",
+    "category": "extraction",
+    "prompt": "根据下面的采购单计算并只输出 JSON 对象，键为 servers_total / switches_total / storage_total / discount_applied / grand_total（单位元，整数）：\n\n采购单：\n  服务器 A × 4 台，单价 12,800 元；\n  交换机 B × 2 台，单价 3,450 元；\n  存储 C × 1 套，单价 56,000 元。\n折扣：服务器与交换机合计满 50,000 元减 3,000 元；存储不参与折扣。"
+  },
+  "expected": {
+    "servers_total": 51200,
+    "switches_total": 6900,
+    "storage_total": 56000,
+    "discount_applied": 3000,
+    "grand_total": 111100
+  },
+  "result": {
+    "method": "G3_ohcobid_no_cross_check",
+    "task_id": "hard_json_02",
+    "answer_text": "{\"servers_total\":51200,\"switches_total\":6900,\"storage_total\":56000,\"discount_applied\":3000,\"grand_total\":111100}",
+    "selected_agent": "agent_A",
+    "decision": "lock",
+    "statuses": {},
+    "trace": [
+      "Bid agent_A = 0.9601",
+      "Bid agent_B = 0.6922",
+      "Bid agent_C = 0.7048",
+      "Score agent_A = 1.4034",
+      "Score agent_B = 1.1083",
+      "Score agent_C = 1.3195",
+      "Allocation -> agent_A",
+      "消融：跳过 Cross-check",
+      "Lock -> lock"
+    ],
+    "error": null
+  },
+  "messages": [
+    "Bid agent_A = 0.9601",
+    "Bid agent_B = 0.6922",
+    "Bid agent_C = 0.7048",
+    "Score agent_A = 1.4034",
+    "Score agent_B = 1.1083",
+    "Score agent_C = 1.3195",
+    "Allocation -> agent_A",
+    "消融：跳过 Cross-check",
+    "Lock -> lock"
+  ],
+  "metrics": {
+    "method": "G3_ohcobid_no_cross_check",
+    "task_id": "hard_json_02",
+    "category": "extraction",
+    "seed": 1,
+    "correct": true,
+    "error_kind": null,
+    "quality_reason": null,
+    "error_detected": null,
+    "messages_sent": 3,
+    "messages_received": 6,
+    "bytes_sent": 669,
+    "bytes_received": 1476,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": 0.02126665397857626,
+    "llm_calls": 1,
+    "input_tokens": 172,
+    "output_tokens": 35,
+    "duration_ms": 4734.711299999617,
+    "selected_agent": "agent_A",
+    "decision": "lock",
+    "objection_count": 0,
+    "total_tokens": 207,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "02e78c2",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

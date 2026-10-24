@@ -1,0 +1,82 @@
+{
+  "task_id": "hard_knap_02",
+  "method": "G3_ohcobid_full",
+  "seed": 1,
+  "input": {
+    "task_id": "hard_knap_02",
+    "category": "resource",
+    "prompt": "容量上限 45。七件物品（名称, 价值, 重量）：(w1, 45, 12)、(w2, 70, 18)、(w3, 35, 9)、(w4, 90, 24)、(w5, 25, 6)、(w6, 60, 15)、(w7, 55, 14)。每件最多取一次，求不超容量时价值总和的最大值，并只输出取到的物品名 JSON 数组。"
+  },
+  "expected": 175,
+  "result": {
+    "method": "G3_ohcobid_full",
+    "task_id": "hard_knap_02",
+    "answer_text": "[\"w1\",\"w2\",\"w3\",\"w5\",\"w6\"]",
+    "selected_agent": "agent_A",
+    "decision": "lock_disputed",
+    "statuses": {
+      "agent_B": "objection",
+      "agent_C": "objection"
+    },
+    "trace": [
+      "Bid agent_A = 0.9934",
+      "Bid agent_B = 0.5393",
+      "Bid agent_C = 0.7343",
+      "Score agent_A = 1.4299",
+      "Score agent_B = 0.7873",
+      "Score agent_C = 1.3388",
+      "Allocation -> agent_A",
+      "Cross-check agent_B -> objection",
+      "Cross-check agent_C -> objection",
+      "Lock -> lock_disputed"
+    ],
+    "error": null
+  },
+  "messages": [
+    "Bid agent_A = 0.9934",
+    "Bid agent_B = 0.5393",
+    "Bid agent_C = 0.7343",
+    "Score agent_A = 1.4299",
+    "Score agent_B = 0.7873",
+    "Score agent_C = 1.3388",
+    "Allocation -> agent_A",
+    "Cross-check agent_B -> objection",
+    "Cross-check agent_C -> objection",
+    "Lock -> lock_disputed"
+  ],
+  "metrics": {
+    "method": "G3_ohcobid_full",
+    "task_id": "hard_knap_02",
+    "category": "resource",
+    "seed": 1,
+    "correct": false,
+    "error_kind": "F4_verifiable",
+    "quality_reason": "超出容量限制: 60 > 45",
+    "error_detected": true,
+    "messages_sent": 8,
+    "messages_received": 12,
+    "bytes_sent": 1788,
+    "bytes_received": 2836,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": 0.0778666678039978,
+    "llm_calls": 1,
+    "input_tokens": 165,
+    "output_tokens": 16,
+    "duration_ms": 4739.806099969428,
+    "selected_agent": "agent_A",
+    "decision": "lock_disputed",
+    "objection_count": 2,
+    "total_tokens": 181,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "02e78c2",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}
