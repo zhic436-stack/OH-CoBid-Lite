@@ -514,6 +514,7 @@ datasets/             数据集
 python tools/check_submission.py            # 提交材料自检
 python tools/check_l4_evidence.py           # L4 证据自检
 python tools/check_evidence_citations.py    # 证据引用自检
+python tools/check_claim_consistency.py   # 对外表述一致性（0 处冲突）
 pwsh -File tools/run_artifact_checks.ps1        # 产物检查（含演示稿主张核验）
 ```
 

@@ -59,4 +59,4 @@ python tools/check_links.py                # 死链 0
 ## 五、维护方式
 
 新增任何对外数字时，必须同时在本文对应行加上「证据文件路径」与「不证明什么」两列内容，
-否则 `tools/check_links.py` 的死链检查与人工评审都会拦下来。
+否则三处会拦下来：`tools/check_links.py`（死链）、`tools/check_claim_consistency.py`（同一说法在不同文档里不一致）、以及人工评审。

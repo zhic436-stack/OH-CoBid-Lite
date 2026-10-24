@@ -24,6 +24,7 @@ pip install -e ".[dev]"
 python -m pytest tests/ -q          # 363 项，全过
 python tools/check_links.py         # 死链 0
 python tools/check_evidence_citations.py   # 证据引用 6/6
+python tools/check_claim_consistency.py    # 对外表述一致性（0 处冲突）
 ```
 
 这三条覆盖：协议判定、异议状态机、校验器、实验编排、传输层。
