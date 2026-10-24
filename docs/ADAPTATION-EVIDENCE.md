@@ -25,7 +25,7 @@
 | # | 技术能力 | 必须留下的证据 | 我们的状态 | 证据在哪 |
 |---|---|---|---|---|
 | **1** | **QEMU / 模拟器运行环境** | 镜像版本、启动命令、运行日志 | ✅ **已完成**（模拟器）；⚠️ **QEMU 部分见第二行** | `docs/EMULATOR-RUN-RECORD.md`、`docs/evidence/emulator-verify-*.txt` |
-| **2** | **DSoftBus 通信桥** | API 调用、连接建立、数据收发记录 | ⚠️ **部分**：收发记录有，**API 调用清单未单独整理** | `adapters/ohos/`、`results/l4-dsoftbus-formal-20261006.json` |
+| **2** | **DSoftBus 通信桥** | API 调用、连接建立、数据收发记录 | ✅ **已完成**：本文 + `DSOFTBUS-API-USAGE.md`（10 个 API 带行号）| `adapters/ohos/`、`results/l4-dsoftbus-formal-20261006.json` |
 | **3** | **多 Agent 跨节点通信** | 节点标识、消息追踪 ID、收发日志 | ❌ **未验证**（跨节点）。**同机多 Agent 有**：`message_id`/`sender`/`receiver` 都在 | 同机：`src/ohcobid/transport/base.py:52,68`；跨节点：**无** |
 | **4** | **异常与恢复** | 断连、超时、重连及最终状态 | ⚠️ **部分**：超时有（`recv_timeout`），**重连与断连恢复未验证** | `docs/DISTRIBUTION-BOUNDARY.md` 第五节 |
 | **5** | **OpenHarmony 版本适配** | 对应版本、编译记录、兼容差异说明 | ✅ **已完成**（7.0.0.105）；❌ **6.0.0.1 未验证** | 本文第三、四节 |
@@ -59,7 +59,7 @@
 | 启动命令 | ⚠️ **未单独整理成文** | 见 `adapters/ohos/` 下的脚本 |
 | 运行日志 | L3/L4 判定文件有 | `adapters/ohos/evidence/qemu-runs/`（保留批次） |
 
-**缺口**：QEMU 的「镜像版本 + 启动命令 + 运行日志」三件套**没有集中成一份文档**。这是第一行里唯一没做干净的部分。
+**已补齐**：见 [`docs/QEMU-ENVIRONMENT.md`](QEMU-ENVIRONMENT.md)（镜像版本 + 三条启动命令 + 串口日志路径 + rootfs sha256）。
 
 ---
 
