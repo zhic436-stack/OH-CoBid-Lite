@@ -1,0 +1,55 @@
+{
+  "pool_size": 236,
+  "sweep": [
+    {
+      "threshold": 0.1,
+      "blocked": 236,
+      "rate": 1.0
+    },
+    {
+      "threshold": 0.2,
+      "blocked": 236,
+      "rate": 1.0
+    },
+    {
+      "threshold": 0.3,
+      "blocked": 236,
+      "rate": 1.0
+    },
+    {
+      "threshold": 0.4,
+      "blocked": 236,
+      "rate": 1.0
+    },
+    {
+      "threshold": 0.5,
+      "blocked": 236,
+      "rate": 1.0
+    },
+    {
+      "threshold": 0.6,
+      "blocked": 236,
+      "rate": 1.0
+    },
+    {
+      "threshold": 0.7,
+      "blocked": 236,
+      "rate": 1.0
+    },
+    {
+      "threshold": 0.8,
+      "blocked": 236,
+      "rate": 1.0
+    },
+    {
+      "threshold": 0.9,
+      "blocked": 156,
+      "rate": 0.6610169491525424
+    },
+    {
+      "threshold": 0.95,
+      "blocked": 76,
+      "rate": 0.3220338983050847
+    }
+  ]
+}
