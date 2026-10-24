@@ -26,7 +26,8 @@
 |---|---|---|---|---|
 | **1** | **QEMU / 模拟器运行环境** | 镜像版本、启动命令、运行日志 | ✅ **已完成**（模拟器）；⚠️ **QEMU 部分见第二行** | `docs/EMULATOR-RUN-RECORD.md`、`docs/evidence/emulator-verify-*.txt` |
 | **2** | **DSoftBus 通信桥** | API 调用、连接建立、数据收发记录 | ✅ **已完成**：本文 + `DSOFTBUS-API-USAGE.md`（10 个 API 带行号）| `adapters/ohos/`、`results/l4-dsoftbus-formal-20261006.json` |
-| **3** | **多 Agent 跨节点通信** | 节点标识、消息追踪 ID、收发日志 | ✅ **已完成（单会话级）**：`CROSS-NODE-EVIDENCE.md`（两节点双向 17 字节、sessionId=1） | `docs/CROSS-NODE-EVIDENCE.md`、`run-20260916-092052/` 的 14 个日志文件 |
+| **3a** | **跨节点传输（桥级）** | 节点标识、消息追踪 ID、收发日志 | ✅ **已完成（单会话级）**：`CROSS-NODE-EVIDENCE.md`（两节点双向 17 字节、sessionId=1） | `docs/CROSS-NODE-EVIDENCE.md`、`run-20260916-092052/` 的 14 个日志文件 |
+| **3b** | **Agent 级跨节点通信** | Agent 在两节点上各自运行并互发消息 | ❌ **未做** —— 两个 QEMU 节点上**没有 Agent**；Agent 消息全程 loopback | 无 |
 | **4** | **异常与恢复** | 断连、超时、重连及最终状态 | ⚠️ **部分**：离线故障扫描 20 格（丢包 0~1.0 × 延迟 0~5s）验证「失败不静默成功」；**重连未实现** | `docs/DISTRIBUTION-BOUNDARY.md` 第五节 |
 | **5** | **OpenHarmony 版本适配** | 对应版本、编译记录、兼容差异说明 | ✅ **已完成**（7.0.0.105）；❌ **6.0.0.1 未验证** | 本文第三、四节 |
 
