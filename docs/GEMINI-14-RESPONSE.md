@@ -15,7 +15,7 @@
 | 4 | `DistributedDemo.ets` 构造参数错误、未接入路由 | **已修** |
 | 5 | 网关硬编码占位符与未核对接口 | **已修** |
 | 6 | Bid 阶段脱离任务语义 | **不修（会破坏冻结实验）** —— 见第三节 |
-| 7 | checker 与评分器同函数（恒等式） | **已全面标注口径** |
+| 7 | checker 与评分器同函数（恒等式） | **口径已全面标注 + 自证校验器已实现（未接入主实验）** |
 | 8 | 三套 VDR 状态机互不兼容 | **已核实 + 补齐测试** |
 | 9 | 异构与外部基准下不及多数投票 | **如实写入文档** |
 | 10 | 故障注入账本不闭合 | **已修** |
@@ -120,6 +120,35 @@ Bid 是**程序化自评**，不反映任务语义，这是刻意的成本取舍
 > 实验中是我们直接给了参考答案，**真实系统不会自带**。
 
 ⇒ **代价是适用范围，不是钱。** 这句话是那一节的原话。
+
+### 而且我们为这一点做了东西
+
+审查第 7 条的第二半是「依赖 `task.expected` 的在线 checker 在真实开放场景下无法工作」——
+这条比恒等式更致命（恒等式只影响一个指标的 credibility，这条影响机制能不能跑）。
+
+**`src/ohcobid/validation/self_proving.py` 就是为此写的**：对每一类任务，
+**只用任务自带的约束重新推导答案是否成立，全程不读 `task.expected`**。
+
+| 类别 | 自证依据 |
+|---|---|
+| `math` | `metadata.operands` + `operator` → **重算一遍**（不是查表）|
+| `constraint` | `metadata.equations` → 代入验算每条方程 |
+| `resource` | `metadata.capacity` + `items` → **DP 重算最优值**（不用 `best_selection`，那等于另一种查表）|
+| `extraction` | `metadata.source_text` → 检查每个值都出现在原文 |
+| `planning` | `metadata.dependencies` → 检查顺序满足全部依赖 |
+| `conflict` | `metadata.rules` → ⚠️ **只能查结构**，语义冲突判不了 |
+
+**「真的没读 `expected`」是机器验的**：`tests/test_self_proving.py::test_source_never_reads_expected`
+用 AST 扫源码，出现 `obj["expected"]` / `obj.get("expected")` / `obj.expected` 任一即失败
+（第一版用行匹配，被文档里「不读 `task.expected`」这句话误判了，改成 AST 才对）。
+
+**20 项测试全过**：6 类 × 30 题的正确答案无一条误杀；每类人工构造的错误答案全部被拒；
+乱码不崩、` ```json ` 围栏能解析、未知类别返回 `unprovable` 而不是静默通过。
+
+**但必须说清楚边界**：这套自证校验器**还没有替换主实验里的那个**。
+所以主实验表里的「0 漏检」**仍然是恒等式**（旧 checker 读 `expected`）。
+换过去要重跑 900 次才能说结论，那笔成本我们没付。
+**「能做的已经做了，但没接到跑分的那条路上」—— 这就是它现在的状态。**
 
 ### 8. 三套 VDR —— 已核实，并补齐了测试
 

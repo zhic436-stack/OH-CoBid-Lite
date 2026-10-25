@@ -17,6 +17,14 @@
 
 ## 未修
 
+> **一条容易被误会的：`src/ohcobid/validation/self_proving.py`**
+> 它是「不依赖 `task.expected` 的在线校验器」（gemini 第 7 条），**已经写好并测过 20 项**，
+> AST 扫过源码，确认它确实不读 `expected`。**但它没有接入主实验的判定路径** ——
+> 主实验表里的「0 漏检」仍然是旧 checker（读 `expected`）算出来的恒等式。
+> 换过去要重跑 900 次，那笔成本没付。**「做出来了但没接线」和「没做」是两回事，
+> 所以这里单独说明，不让它躲在「未修」两个字后面。**
+> 详见 `docs/SELF-PROVING-VALIDATOR.md`。
+
 | # | 项 | 发现来源 | 现状 | 卡在哪 |
 |---|---|---|---|---|
 | 1 | ~~**故障注入的账不闭合**：18 例检出、解决 1/3、阻断 1/3 = 12/18，剩 6 例去向未交代~~ | GLM 第 2 轮审计 | ✅ **已查清（2026-10-26）** | **不是记账遗漏，是一个口径 bug**：`unresolved_at_lock = len(pending)` 只数「锁定时仍在 pending 里」的异议，而「VALIDATED 后直接 ARCHIVED、从未 RESOLVED」的异议同样未解决却因为离开 pending 而被漏计。实测：`same_answer` 与 `new_wrong` 各有一条异议走 `VALIDATED→ARCHIVED`，每类漏 2 条 × 3 类 = **6 条**，正是那 6 例。**后果**：阻断率被低估成 2/6，真实 **4/6**（偏差对项目不利）。已加 `detected_not_resolved` 与 `detected_and_unresolved_rate_corrected`，恒等式 `resolved + not_resolved == detected` 闭合；旧字段不动 |
