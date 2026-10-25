@@ -1,0 +1,246 @@
+# -*- coding: utf-8 -*-
+"""不依赖 `task.expected` 的在线校验器（评审 Gemini 第 7 条）。
+
+## 为什么需要这个模块
+
+现有 Cross-check 的做法是：拿着 `task.expected`（**标准答案**）去调用
+`run_validator`，再和离线评分器用的是**同一个函数**。这带来两个问题：
+
+1. **方法论问题**：`validator` 与 `scorer` 同源 ⇒ 「未被发现的错误率 = 0」是恒等式；
+2. **架构问题**（更严重）：**真实运行时，系统不可能预先知道标准答案。**
+   一个依赖 `task.expected` 的在线 checker 在开放场景下根本跑不起来。
+
+## 这个模块做什么
+
+对每一类任务，用**任务自带的约束信息**（`metadata`）**重新推导**答案是否成立，
+**全程不读 `task.expected`**。
+
+| 类别 | 自证依据 | 判定方式 |
+|---|---|---|
+| `math` | `metadata.operands` + `operator` | **重算**（不是查表）|
+| `constraint` | `metadata.equations`（系数 + rhs）| **代入验算** |
+| `resource` | `metadata.capacity` + `items` | **检查总重 ≤ 容量**，再核对价值声明 |
+| `extraction` | `metadata.source_text` | **检查答案里的值出现在原文** |
+| `planning` | `metadata.dependencies` | **检查顺序满足全部依赖** |
+| `conflict` | `metadata.rules` | ⚠️ **只能做结构检查** —— 语义冲突需要理解，本模块**不假装能做** |
+
+## 它不能做什么（必须说清）
+
+- **`conflict` 类只能查结构**（是不是 2 个合法规则编号），**判断不了哪两条真的冲突**；
+- **`math` 的重算结果与 `expected` 相同**，但**过程不同**：一个查表，一个计算。
+  差别在于**开放场景下前者没有表**。
+- 它**不是**「比 `expected` 更准的校验器」，它是**在拿不到 `expected` 时唯一能用的那个**。
+
+用法：
+
+    from ohcobid.validation.self_proving import self_prove
+    ok, kind, reason = self_prove(task, answer_text)
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from typing import Any
+
+__all__ = ["self_prove", "SELF_PROVABLE", "NOT_SELF_PROVABLE"]
+
+#: 能自证的类别
+SELF_PROVABLE = ("math", "constraint", "resource", "extraction", "planning")
+#: 只能做结构检查的类别
+NOT_SELF_PROVABLE = ("conflict",)
+
+
+def _parse_json(text: str) -> Any:
+    """从模型输出里取出 JSON（容忍 ```json 围栏与前后废话）。"""
+    if not isinstance(text, str):
+        return text
+    s = text.strip()
+    m = re.search(r"```(?:json)?\s*(.*?)```", s, re.S)
+    if m:
+        s = m.group(1).strip()
+    try:
+        return json.loads(s)
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _numeric(text: str) -> float | None:
+    """从输出里取最后一个数字。"""
+    if not isinstance(text, str):
+        return None
+    nums = re.findall(r"-?\d+(?:\.\d+)?", text.replace(",", ""))
+    if not nums:
+        return None
+    try:
+        return float(nums[-1])
+    except ValueError:
+        return None
+
+
+# ------------------------------------------------------------------ 各类自证
+def _prove_math(task: dict, answer: str) -> tuple[bool, str]:
+    md = task.get("metadata") or {}
+    ops = md.get("operands")
+    op = md.get("operator")
+    if not ops or not op:
+        return False, "metadata 缺 operands/operator，无法重算"
+    got = _numeric(answer)
+    if got is None:
+        return False, "答案里没有数字"
+    a, b = ops[0], ops[1]
+    table = {"+": a + b, "-": a - b, "*": a * b, "/": (a / b if b else None)}
+    want = table.get(op)
+    if want is None:
+        return False, f"不支持的 operator: {op}"
+    return (abs(got - want) < 1e-9), f"重算 {a} {op} {b} = {want}，答案 {got}"
+
+
+def _prove_constraint(task: dict, answer: str) -> tuple[bool, str]:
+    md = task.get("metadata") or {}
+    eqs = md.get("equations") or []
+    data = _parse_json(answer)
+    if not isinstance(data, dict):
+        return False, "答案不是 JSON 对象"
+    for eq in eqs:
+        coeffs = eq.get("coefficients") or {}
+        rhs = eq.get("rhs")
+        try:
+            total = sum(float(coeffs[v]) * float(data[v]) for v in coeffs)
+        except (KeyError, TypeError, ValueError):
+            return False, f"答案缺变量或值非数值（方程 {eq.get('label')}）"
+        if abs(total - float(rhs)) > 1e-9:
+            return False, f"代入 {eq.get('label')} 得 {total}，应为 {rhs}"
+    return True, f"{len(eqs)} 条方程全部满足"
+
+
+def _best_knapsack(items: list[dict], cap: int) -> int:
+    """用 DP 自己算最优价值 —— **不查 `expected`，是重新推导**。"""
+    dp = [0] * (cap + 1)
+    for it in items:
+        size, value = int(it["size"]), int(it["value"])
+        for c in range(cap, size - 1, -1):
+            dp[c] = max(dp[c], dp[c - size] + value)
+    return dp[cap]
+
+
+def _prove_resource(task: dict, answer: str) -> tuple[bool, str]:
+    """两种形态都支持：
+
+    - 答案给出**物品名**：检查总重不超容量 + 声明的价值与所选一致；
+    - 答案只给**一个数字**：用 DP **重新算最优价值**再比 —— 这是真正的自证，
+      因为最优值是从 `items` + `capacity` 推出来的，不是从 `expected` 查出来的。
+    """
+    md = task.get("metadata") or {}
+    cap = md.get("capacity")
+    items_list = md.get("items") or []
+    items = {it["name"]: it for it in items_list}
+    picked = [n for n in items if re.search(rf"\b{re.escape(n)}\b", answer or "")]
+
+    if picked:
+        total_size = sum(items[n]["size"] for n in picked)
+        total_value = sum(items[n]["value"] for n in picked)
+        if cap is not None and total_size > cap:
+            return False, f"超出容量：{total_size} > {cap}"
+        got = _numeric(answer)
+        if got is not None and abs(got - total_value) > 1e-9:
+            return False, f"声明的价值 {got} 与所选物品之和 {total_value} 不符"
+        return True, f"所选 {picked} 总重 {total_size} ≤ {cap}，总价值 {total_value}"
+
+    # 只有数字：DP 重算最优
+    got = _numeric(answer)
+    if got is None:
+        return False, "答案里既没有物品名也没有数字"
+    if cap is None or not items_list:
+        return False, "metadata 缺 capacity/items，无法重算"
+    best = _best_knapsack(items_list, int(cap))
+    return (abs(got - best) < 1e-9), f"DP 重算最优价值 = {best}（容量 {cap}），答案 {got}"
+
+
+def _prove_extraction(task: dict, answer: str) -> tuple[bool, str]:
+    md = task.get("metadata") or {}
+    src = md.get("source_text") or ""
+    data = _parse_json(answer)
+    if not isinstance(data, dict):
+        return False, "答案不是 JSON 对象"
+    if not src:
+        return False, "metadata 缺 source_text，无法核对"
+    bad = []
+    for k, v in data.items():
+        vs = str(v)
+        if vs and vs not in src:
+            bad.append(f"{k}={vs}")
+    if bad:
+        return False, f"这些值在原文里找不到：{bad}"
+    return True, f"{len(data)} 个字段的值都在原文里出现"
+
+
+def _prove_planning(task: dict, answer: str) -> tuple[bool, str]:
+    md = task.get("metadata") or {}
+    tasks = md.get("tasks") or []
+    deps = md.get("dependencies") or []
+    data = _parse_json(answer)
+    if not isinstance(data, list):
+        return False, "答案不是 JSON 数组"
+    if sorted(data) != sorted(tasks):
+        return False, f"顺序里的任务集合与题目不符：{data} vs {tasks}"
+    pos = {t: i for i, t in enumerate(data)}
+    for before, after in deps:
+        if before not in pos or after not in pos:
+            return False, f"依赖里的任务不在顺序中：{before}→{after}"
+        if pos[before] >= pos[after]:
+            return False, f"依赖被违反：{before} 应在 {after} 之前"
+    return True, f"{len(deps)} 条依赖全部满足"
+
+
+def _prove_conflict(task: dict, answer: str) -> tuple[bool, str]:
+    md = task.get("metadata") or {}
+    rules = md.get("rules") or []
+    data = _parse_json(answer)
+    if not isinstance(data, list):
+        return False, "答案不是 JSON 数组"
+    ids = []
+    for x in data:
+        try:
+            ids.append(int(x))
+        except (TypeError, ValueError):
+            return False, f"元素不是规则编号：{x!r}"
+    if len(set(ids)) != 2:
+        return False, f"应给出 2 个不同的规则编号，实际 {ids}"
+    if any(not (1 <= i <= len(rules)) for i in ids):
+        return False, f"规则编号越界：{ids}（共 {len(rules)} 条）"
+    # 语义冲突判断不了 —— 这一点必须显式返回，不能假装通过
+    return True, (
+        f"结构合法（{ids}）；⚠️ 但**「这两条是否真的冲突」本模块判断不了** —— "
+        "它需要语义理解，只能由持有标准答案的离线评分器判"
+    )
+
+
+_PROVERS = {
+    "math": _prove_math,
+    "constraint": _prove_constraint,
+    "resource": _prove_resource,
+    "extraction": _prove_extraction,
+    "planning": _prove_planning,
+    "conflict": _prove_conflict,
+}
+
+
+def self_prove(task: dict, answer: str) -> tuple[bool, str, str]:
+    """**不读 `task.expected`**，只用任务自带约束判断答案是否成立。
+
+    :param task: 任务 spec（需要 `category` 与 `metadata`）
+    :param answer: 模型输出的原始文本
+    :return: ``(ok, kind, reason)``；``kind`` 是 ``"self_proved"`` /
+        ``"structure_only"`` / ``"unprovable"``
+    """
+    cat = str(task.get("category") or "")
+    fn = _PROVERS.get(cat)
+    if fn is None:
+        return False, "unprovable", f"未知类别 {cat!r}，没有自证规则"
+    try:
+        ok, reason = fn(task, answer or "")
+    except Exception as exc:  # noqa: BLE001 - 校验器自身坏了不该中断实验
+        return False, "unprovable", f"自证规则抛异常: {exc}"
+    kind = "structure_only" if cat in NOT_SELF_PROVABLE else "self_proved"
+    return ok, kind, reason
