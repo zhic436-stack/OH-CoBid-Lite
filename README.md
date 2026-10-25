@@ -29,7 +29,7 @@
 | **构建与安装** | [`ohos-app/README-BUILD.md`](ohos-app/README-BUILD.md) · 已验证：`install bundle successfully` → `state #FOREGROUND` |
 | **运行证据** | [`docs/EMULATOR-RUN-RECORD.md`](docs/EMULATOR-RUN-RECORD.md)（hdc 输出原文 + 截图 + 服务端日志）|
 | **系统层对接** | **两条**：①`distributedDeviceManager` 设备发现 API 真调用（`StartDeviceDiscover` 执行，**但双模拟器各自 NAT，`nStackX` 组播不通，`devices=` 恒为空**）；②**真实跨设备走 `net.socket` TCP 桥**（设备发起的 A→B 连接，见 3b 行）。**hichain 信任绑定 / DSoftBus 会话收发：API 已编译，未验证** —— [`docs/ADAPTATION-EVIDENCE.md`](docs/ADAPTATION-EVIDENCE.md) · [`docs/C14-C15-DUAL-EMULATOR-RESULT.md`](docs/C14-C15-DUAL-EMULATOR-RESULT.md) |
-| **鸿蒙含量** | [`docs/OHOS-SCOREBOARD.md`](docs/OHOS-SCOREBOARD.md) —— **5 个子系统家族 / 15 个 API / 23 处调用点**，分「声明·编译·运行」三档标注：**编译通过 23 处、运行验证 14 处 L3**；跨设备能力见该文「六点五」节 |
+| **鸿蒙含量** | [`docs/OHOS-SCOREBOARD.md`](docs/OHOS-SCOREBOARD.md) —— **9 个子系统家族 / 18 个 API**，分「声明·编译·运行」三档标注：**16 处 L3、2 处 L2、0 处未实现**；跨设备能力见该文「六点五」节 |
 | **架构图** | [`docs/ARCHITECTURE-TWO-DIAGRAMS.md`](docs/ARCHITECTURE-TWO-DIAGRAMS.md) —— **两张**：今天真实运行的（协商在主机、设备是终端）+ 目标形态（Agent 住设备、DSoftBus 互通，明标未实现）|
 | **现场取证** | [`docs/FORENSICS-PLAYBOOK.md`](docs/FORENSICS-PLAYBOOK.md) —— 三条命令 30 秒证明「App 真在设备上跑 + 请求真发了」（全是设备自己的 `hilog`/`aa dump`/`snapshot_display` 输出）|
 | **一键安装** | [`deliverables/OH-CoBid-Lite-terminal-unsigned.hap`](deliverables/OH-CoBid-Lite-terminal-unsigned.hap)（225.8 KB，sha256 `e8cdb13e…e2c8`）—— 直接 `hdc install`，步骤见 [`deliverables/HAP-INSTALL.md`](deliverables/HAP-INSTALL.md) |

@@ -209,10 +209,43 @@ if _score.is_file():
     _m2 = _re.search(r"(\d+) 处 L2", _head)
     _declared3 = int(_m3.group(1)) if _m3 else -1
     _declared2 = int(_m2.group(1)) if _m2 else -1
+    _actual_l3 = _l3
     check("计分板总览的 L3 数 == API 表实际行数",
           f"声明 {_declared3} / 实际 {_l3}", _declared3 == _l3)
     check("计分板总览的 L2 数 == API 表实际行数",
           f"声明 {_declared2} / 实际 {_l2}", _declared2 == _l2)
+
+    # **全文**都要一致，不只看顶部。
+    # 2026-10-26 又发现一处：`:145` 的「第 21 轮前定的目标」表里写着「14 处 L3」，
+    # 而顶部和 API 表都是 16。只查顶部是不够的 —— 同一个文件里可以有好几处汇总。
+    _stale_l3 = []
+    for _i, _ln in enumerate(_lines, 1):
+        if "API 表" in _ln or _ln.startswith("| 子系统"):
+            continue
+        for _mm in _re.finditer(r"(\d+)\s*处\s*L3", _ln):
+            _v = int(_mm.group(1))
+            if _v != _actual_l3:
+                _stale_l3.append(f":{_i} 写 {_v}")
+    # 子系统数与 API 行数也要核 —— README 首屏原写「5 个子系统 / 15 个 API」，
+    # 实际是 9 与 18；计分板「子系统数」那行也停在 5。
+    _real_subs = len({(m.group(1).strip()) for m in
+                      (_re.match(r"\|\s*\*\*([^*]+)\*\*", l2) for l2 in _lines[29:48]) if m})
+    _real_apis = sum(1 for l2 in _lines[29:48] if l2.startswith("| **"))
+    _readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    _sub_claim = _re.search(r"\*\*(\d+) 个子系统家族", _readme)
+    _api_claim = _re.search(r"\*\*(\d+) 个 API\*\*", _readme)
+    _bad_sub = []
+    if _sub_claim and int(_sub_claim.group(1)) != _real_subs:
+        _bad_sub.append(f"README 写 {_sub_claim.group(1)}")
+    if _api_claim and int(_api_claim.group(1)) != _real_apis:
+        _bad_sub.append(f"README 写 {_api_claim.group(1)} 个 API")
+    check("README 首屏的子系统/API 数与 API 表一致",
+          "；".join(_bad_sub) if _bad_sub else f"{_real_subs} 子系统 / {_real_apis} API",
+          not _bad_sub)
+
+    check("计分板**全文**的「N 处 L3」都与 API 表一致",
+          "；".join(_stale_l3) if _stale_l3 else f"共 {_actual_l3} 处，无冲突",
+          not _stale_l3)
 # ── 7. 其它汇总类声明与明细自洽 ────────────────────────────────
 #: 2026-10-30 那一轮的教训：计分板顶部写 15/1/0 而 API 表是 16/2/0。
 #: 汇总与明细都在同一个文件里，看起来自洽，只有真去数才发现不一致。

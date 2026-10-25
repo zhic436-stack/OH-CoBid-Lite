@@ -142,8 +142,8 @@ Namespace 'distributedDeviceManager' has no exported member 'DiscoverSuccessEven
 | 目标 | 当时 | 现在 |
 |---|---|---|
 | 编译通过 | 0 | ✅ **23 处** |
-| 分布式真运行 | L1 | ✅ **14 处 L3**（含 `distributedDeviceManager` / `net.socket` / `cryptoFramework`）|
-| 子系统数 | 3 | ✅ **5**（加了 DFX、安全）|
+| 分布式真运行 | L1 | ✅ **16 处 L3**（含 `distributedDeviceManager` / `net.socket` / `cryptoFramework`）|
+| 子系统数 | 3 | ✅ **9**（网络/分布式硬件/安全/应用框架/资源/路由/基础/UI/DFX）|
 | 权限 | 2 | ✅ **2**（`INTERNET` + `DISTRIBUTED_DATASYNC`）|
 
 **四项全部达成。** 但达成方式要说清：**跨设备走的是 TCP 桥，不是 DSoftBus。**
