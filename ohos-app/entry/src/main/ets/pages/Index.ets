@@ -9,6 +9,7 @@
  *   · 不声称 native OpenHarmony 端到端执行已验证。
  */
 import http from '@ohos.net.http';
+import router from '@ohos.router';
 import resourceManager from '@ohos.resourceManager';
 import common from '@ohos.app.ability.common';
 import util from '@ohos.util';
@@ -271,6 +272,13 @@ struct Index {
               this.loadOfflineData(ctx);
             })
             Button('访问留证').fontSize(14).margin({ left: 10 }).onClick(() => { this.loadAccess(); })
+            // 端侧分布式演示页：直接在设备上跑 @ohcobid/framework 的软总线网关收发帧。
+            // 该页已在 main_pages.json 注册；这里只做跳转入口。未在双机环境验证，页面内会明示。
+            Button('端侧分布式').fontSize(14).margin({ left: 10 }).onClick(() => {
+              router.pushUrl({ url: 'pages/DistributedDemo' }).catch((e: Error) => {
+                this.status = '跳转失败：' + e.message;
+              });
+            })
           }.margin({ top: 12 })
           this.card('服务端访问记录（取证）', this.accessText)
           if (this.costRows.length > 0) {

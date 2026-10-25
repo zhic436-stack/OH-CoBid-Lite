@@ -35,7 +35,8 @@ import { BusinessError } from '@kit.BasicServicesKit';
 import { util } from '@kit.ArkTS';
 
 const BRIDGE_PORT: number = 9527;
-const BUNDLE_NAME: string = 'com.example.ohcobid';
+// 与 AppScope/app.json5 的真实 bundleName 保持一致——包名不匹配会让跨设备拉起直接失败
+const BUNDLE_NAME: string = 'com.ohcobid.lite.terminal';
 /** 必须与 Python 侧 `MAX_FRAME_BYTES` 一致 */
 const MAX_FRAME_BYTES: number = 1 << 20;
 /** 会话名，用于 createAbilityConnectionSession */
@@ -379,7 +380,15 @@ class BridgeServer {
       this.clients.set(nodeId, client);
       // 【待核对】本机 deviceId 的取法（selfDeviceId）以 API 声明文件为准；
       //          这里用占位，上机时需替换为真实本机设备 id
-      this.agentDevice.set(nodeId, 'local-device-placeholder');
+      // 用真实本机 deviceId，而不是一个永远匹配不上对端的占位字符串。
+      // getLocalDeviceId 在部分权限下会抛，抛了就显式置空并留日志——
+      // **空值比假值好**：空值会让上层发现「没拿到」，假值会让会话查找静默失败。
+      try {
+        this.agentDevice.set(nodeId, this.manager!.getLocalDeviceId());
+      } catch (e) {
+        this.agentDevice.set(nodeId, '');
+        console.error('[gateway] 取本机 deviceId 失败: ' + (e as Error).message);
+      }
       return;
     }
 

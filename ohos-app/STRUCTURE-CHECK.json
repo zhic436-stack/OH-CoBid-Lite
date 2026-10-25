@@ -201,6 +201,11 @@
       "detail": ""
     },
     {
+      "name": "page 存在:pages/DistributedDemo",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "build-profile 有 products",
       "ok": true,
       "detail": ""
@@ -268,12 +273,12 @@
     {
       "name": "括号配平 {}: entry/src/main/ets/pages/DistributedDemo.ets",
       "ok": true,
-      "detail": "29/29"
+      "detail": "30/30"
     },
     {
       "name": "括号配平 (): entry/src/main/ets/pages/DistributedDemo.ets",
       "ok": true,
-      "detail": "62/62"
+      "detail": "67/67"
     },
     {
       "name": "括号配平 []: entry/src/main/ets/pages/DistributedDemo.ets",
@@ -288,12 +293,12 @@
     {
       "name": "括号配平 {}: entry/src/main/ets/pages/Index.ets",
       "ok": true,
-      "detail": "105/105"
+      "detail": "109/109"
     },
     {
       "name": "括号配平 (): entry/src/main/ets/pages/Index.ets",
       "ok": true,
-      "detail": "268/268"
+      "detail": "276/276"
     },
     {
       "name": "括号配平 []: entry/src/main/ets/pages/Index.ets",

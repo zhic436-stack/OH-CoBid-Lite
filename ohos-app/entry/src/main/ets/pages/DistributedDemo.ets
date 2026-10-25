@@ -34,7 +34,8 @@ struct DistributedDemo {
   // [1] 本机作为接收端：启动 BridgeServer，收帧后回执
   async startReceiver(): Promise<void> {
     try {
-      this.server = new BridgeServer();
+      // BridgeServer 的构造签名是 constructor(context: Context)，必须传上下文
+      this.server = new BridgeServer(getContext(this) as Context);
       await this.server.start();
       this.st.status = '接收端已启动（等待对端发帧）';
     } catch (e) {
@@ -51,7 +52,10 @@ struct DistributedDemo {
     }
     try {
       if (this.hub === null) {
-        this.hub = new SessionHub();
+        // SessionHub 的构造签名是 constructor(onPayload)，必须传回执回调
+        this.hub = new SessionHub((fromDeviceId: string, payload: Uint8Array): void => {
+          this.st.status = '收到来自 ' + fromDeviceId + ' 的 ' + payload.length.toString() + ' 字节';
+        });
       }
       const port = await this.hub.open(peer, getContext(this) as Context);
       const frame = encodeFrame({
