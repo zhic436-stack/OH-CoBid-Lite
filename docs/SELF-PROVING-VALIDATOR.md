@@ -32,7 +32,7 @@
 **DP 重算才是真自证**：最优值是从 `items` + `capacity` **推**出来的，
 换一个容量或换一组物品，它照样能算。这才是开放场景里能用的东西。
 
-## 三、怎么证明它真的没读 `expected`
+## 三、怎么核验它真的没读 `expected`
 
 `tests/test_self_proving.py::test_source_never_reads_expected` 用 **AST** 扫源码：
 
