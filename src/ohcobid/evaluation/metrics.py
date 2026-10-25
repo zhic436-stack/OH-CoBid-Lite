@@ -198,6 +198,18 @@ def summarize(metrics: Sequence[TaskMetrics]) -> dict[str, dict]:
         count = len(items)
         errors = [item for item in items if not item.correct]
         undetected = [item for item in errors if item.error_detected is False]
+        # 把「失败」拆成两类 —— 它们不是一件事：
+        #   execution_failure：**根本没跑成**（F3 执行失败 / F5 对端不可达）
+        #   answer_error    ：跑成了，但**答案错**
+        #
+        # 原来的 `error_rate` 把两者混在一起，所以在有执行失败时，
+        # 它既不等于「模型错误率」，也不提供 `1 - task_success_rate` 之外的任何信息
+        # （后者是恒等式）。拆开之后：
+        #     answer_error_rate + execution_failure_rate == error_rate   （可加）
+        # 且在没有执行失败的运行里 answer_error_rate == error_rate（向后兼容）。
+        _EXEC_KINDS = (FatalErrorKind.F3_EXECUTION, F5_UNREACHABLE)
+        exec_failures = [item for item in items if item.error_kind in _EXEC_KINDS]
+        answer_errors = [item for item in errors if item.error_kind not in _EXEC_KINDS]
         report[method] = {
             "runs": count,
             "task_success_rate": sum(1 for item in items if item.correct) / count,
@@ -225,6 +237,12 @@ def summarize(metrics: Sequence[TaskMetrics]) -> dict[str, dict]:
             #: 绝对数，便于核对上面两个比例的分母。
             "error_count": len(errors),
             "undetected_error_count": len(undetected),
+            #: **跑成了但答案错**的比例。与 `execution_failure_rate` 相加恰好等于 `error_rate`。
+            "answer_error_rate": len(answer_errors) / count,
+            #: **根本没跑成**（F3/F5）的比例。它是运行环境的健康度，不是模型能力。
+            "execution_failure_rate": len(exec_failures) / count,
+            "answer_error_count": len(answer_errors),
+            "execution_failure_count": len(exec_failures),
             "mean_messages_sent": mean(item.messages_sent for item in items),
             "mean_bytes_sent": mean(item.bytes_sent for item in items),
             "mean_llm_calls": mean(item.llm_calls for item in items),

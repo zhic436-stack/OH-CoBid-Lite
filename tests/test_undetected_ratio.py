@@ -63,3 +63,65 @@ class TestDenominators:
         items = [_m("X", False, False)] + [_m("X", False, True)] * 3
         s = summarize(items)["X"]
         assert s["undetected_error_ratio"] == 0.25
+
+# ---------------------------------------------------------------- 错误率的可加分解
+
+class TestErrorRateDecomposition:
+    """`error_rate` 把「答错」和「没跑成」混在一起 —— 拆开之后才看得清。"""
+
+    def _m(self, method: str, correct: bool, kind: str | None) -> TaskMetrics:
+        return TaskMetrics(
+            method=method, task_id="t", category="c", seed=0,
+            correct=correct, error_kind=kind,
+        )
+
+    def test_execution_failures_are_not_model_errors(self) -> None:
+        """10 次运行：5 对 / 3 答错 / 2 执行失败。
+
+        旧指标会说「错误率 0.5」，让人以为模型一半都错；
+        真实是「答错率 0.3 + 环境失败 0.2」。
+        """
+        from ohcobid.protocol.cross_check import FatalErrorKind
+        from ohcobid.protocol.unreachable import F5_UNREACHABLE
+
+        items = (
+            [self._m("X", True, None)] * 5
+            + [self._m("X", False, FatalErrorKind.F4_VERIFIABLE)] * 3
+            + [self._m("X", False, FatalErrorKind.F3_EXECUTION)] * 1
+            + [self._m("X", False, F5_UNREACHABLE)] * 1
+        )
+        s = summarize(items)["X"]
+        assert abs(s["task_success_rate"] - 0.5) < 1e-12
+        assert abs(s["error_rate"] - 0.5) < 1e-12
+        # 拆开后
+        assert abs(s["answer_error_rate"] - 0.3) < 1e-12
+        assert abs(s["execution_failure_rate"] - 0.2) < 1e-12
+        assert s["answer_error_count"] == 3
+        assert s["execution_failure_count"] == 2
+
+    def test_decomposition_is_additive(self) -> None:
+        """answer_error_rate + execution_failure_rate == error_rate —— 恒成立。"""
+        from ohcobid.protocol.cross_check import FatalErrorKind
+        from ohcobid.protocol.unreachable import F5_UNREACHABLE
+
+        for kinds in (
+            [None] * 3,
+            [FatalErrorKind.F4_VERIFIABLE] * 2 + [None],
+            [FatalErrorKind.F3_EXECUTION, F5_UNREACHABLE],
+        ):
+            items = [self._m("Y", k is None, k) for k in kinds]
+            s = summarize(items)["Y"]
+            assert abs(
+                s["answer_error_rate"] + s["execution_failure_rate"] - s["error_rate"]
+            ) < 1e-12
+
+    def test_no_execution_failures_means_backward_compatible(self) -> None:
+        """没有执行失败时 answer_error_rate 就等于旧 error_rate。"""
+        from ohcobid.protocol.cross_check import FatalErrorKind
+
+        items = [self._m("Z", True, None)] * 8 + [
+            self._m("Z", False, FatalErrorKind.F4_VERIFIABLE)
+        ] * 2
+        s = summarize(items)["Z"]
+        assert abs(s["answer_error_rate"] - s["error_rate"]) < 1e-12
+        assert s["execution_failure_rate"] == 0.0

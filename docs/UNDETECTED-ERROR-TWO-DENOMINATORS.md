@@ -89,3 +89,70 @@
 | `results/phase2A_baseline_v1/phase2A_baseline_v1.json` | 180 行原始 metrics（本表由它重算）|
 | `tests/test_undetected_ratio.py` | 4 个用例 |
 | `docs/CORRECTION-UNDETECTED-RATE.md` | 已有的 `0.0000` 撤回口径 |
+
+---
+
+## 七、补记（18:41）：顺手把 `error_rate` 拆开了
+
+### `error_rate` 原来的两个毛病
+
+```python
+"error_rate": mean(0.0 if item.correct else 1.0 for item in items)
+```
+
+**① 它是 `1 - task_success_rate` 的恒等式** —— 不提供任何独立信息。
+列两个指标，其实只有一个是新的。
+
+**② 它把两件不同的事混成一件**：
+
+| 失败类型 | 含义 | 是不是模型能力问题 |
+|---|---|---|
+| `F3_execution` | 跑是跑了，执行失败（LLM 报错 / validator 崩）| ❌ 不是 |
+| `F5_unreachable` | **根本没跑成**（对端不可达）| ❌ 不是 |
+| `F1/F2/F4` | 跑成了，但**答案错** | ✅ 是 |
+
+**都算进 `error_rate` 的后果**：一次网络故障会推高「模型错误率」。
+
+### 拆成两个可加的项
+
+```python
+"answer_error_rate": len(answer_errors) / count,        # 跑成了但答错
+"execution_failure_rate": len(exec_failures) / count,   # 根本没跑成
+"answer_error_count": ..., "execution_failure_count": ...,
+```
+
+**`answer_error_rate + execution_failure_rate == error_rate`**（恒成立，有测试钉住）。
+
+### 一个例子
+
+10 次运行：**5 对 / 3 答错 / 2 执行失败**
+
+| 指标 | 值 |
+|---|---|
+| `task_success_rate` | 0.5 |
+| `error_rate`（旧）| 0.5 ← **看起来模型一半都错** |
+| `answer_error_rate`（新）| **0.3** ← 真实答错率 |
+| `execution_failure_rate`（新）| **0.2** ← 环境健康度 |
+
+**旧的 0.5 会让人把「2 次没跑成」算成模型能力问题。**
+
+### 向后兼容已验证
+
+用 `phase2A_baseline_v1` 的 180 行重算：**所有方法的 `execution_failure_rate` 都是 0.0000**
+（因为那些实验里 F3/F5 从未触发），所以：
+
+```
+answer_error_rate == error_rate    （每个方法都对）
+```
+
+**已发表数字一个都没变。** 新增字段是纯增量。
+
+### 测试
+
+`tests/test_undetected_ratio.py` 新增 3 个用例：
+
+| 用例 | 钉住什么 |
+|---|---|
+| 5 对 / 3 错 / 2 执行失败 | `error_rate=0.5` 但 `answer_error_rate=0.3`、`execution_failure_rate=0.2` |
+| 三种分布 | 可加性恒成立 |
+| 无执行失败 | 向后兼容（`answer_error_rate == error_rate`）|
