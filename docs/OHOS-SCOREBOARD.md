@@ -123,6 +123,7 @@ Namespace 'distributedDeviceManager' has no exported member 'DiscoverSuccessEven
 | 子系统覆盖 | **5 个家族** | 通信 / 分布式硬件 / **安全** / 数据与资源 / 应用框架 / DFX |
 | API 家族 | **15 个** | 见第二节；每个 L3 都能指到具体日志行 |
 | 调用深度 | **L3 15 处 / L2 1 处 / 未实现 0 处** | L2 是 `window`（仅测试宿主）；`hiAppEvent` 2026-10-26 已上机跑通 |
+| **hypium 单测** | **16 / 16 Pass**（设备实测）| 2026-10-26 03:55 `aa test ... -m entry_test -s unittest OpenHarmonyTestRunner` → `Tests run: 16, Failure: 0, Error: 0, Pass: 16`，`ResultCode: 0`。覆盖 Bid 基元 / 离线快照解析 / VDR 状态机 12 条不变量。证据 `docs/evidence/hypium-16-tests-l3-20261026.txt`。**注意**：`hvigor test` 只编译不运行，执行证据要看 `aa test` |
 | 编译通过 | **23 处** | `BUILD SUCCESSFUL`，2026-10-25 |
 | 权限最小化 | **2 个**（`INTERNET` + `DISTRIBUTED_DATASYNC`）| 后者只在跨设备协商真的用上时才加 |
 | 分布式能力 | **设备发起的 A→B TCP 直连 + 跨设备 VDR 闭环（L3）** | **但传输层不是 DSoftBus** —— 见「六点五」的「没做到的」|

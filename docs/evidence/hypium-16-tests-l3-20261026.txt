@@ -1,0 +1,75 @@
+# A-1 hypium 设备实测：16 个用例全过（2026-10-26 03:55）
+
+## 环境
+设备: emulator
+OS: OpenHarmony-7.0.0.105 / API 26
+设备 ID: 127.0.0.1:5555
+
+## 命令
+```
+hdc install -r deliverables/OH-CoBid-Lite-terminal-unsigned.hap
+hdc install -r ohos-app/entry/build/default/outputs/ohosTest/entry-ohosTest-unsigned.hap
+hdc shell hilog -r          # 先清日志缓冲
+hdc shell "aa test -b com.ohcobid.lite.terminal -m entry_test -s unittest OpenHarmonyTestRunner -w 60"
+```
+
+## 结果（原文）
+```
+OHOS_REPORT_SUM: 4
+OHOS_REPORT_STATUS: class=OHCoBidTerminal
+OHOS_REPORT_STATUS: numtests=16
+OHOS_REPORT_RESULT: stream=Tests run: 16, Failure: 0, Error: 0, Pass: 16, Ignore: 0
+OHOS_REPORT_CODE: 0
+TestFinished-ResultCode: 0
+TestFinished-ResultMsg: your test finished!!!
+```
+
+## 16 个用例
+
+**`OHCoBidTerminal` 套件（4 个，来自 `ohosTest/ets/test/Ability.test.ets`）**
+
+| # | 用例 | 结果 |
+|---|---|---|
+| 1 | `base_joins_host_and_port` | Pass |
+| 2 | `base_trims_whitespace` | Pass |
+| 3 | `run_once_path_has_confirm` | Pass |
+| 4 | `offline_snapshot_parses` | Pass |
+
+**`VdrStateMachine` 套件（12 个，来自 `ohosTest/ets/test/Vdr.test.ets`）**
+
+| # | 用例 | 结果 |
+|---|---|---|
+| 5 | `i1_initial_status_is_open` | Pass |
+| 6 | `i2_open_cannot_jump_to_resolved` | Pass |
+| 7 | `i3_open_to_verifying_is_legal` | Pass |
+| 8 | `i4_verifying_to_validated_is_legal` | Pass |
+| 9 | `i5_verifying_to_rejected_is_legal` | Pass |
+| 10 | `i6_validated_to_resolved_and_archived` | Pass |
+| 11 | `i7_rejected_cannot_go_to_resolved` | Pass |
+| 12 | `i8_archived_cannot_reopen` | Pass |
+| 13 | `i9_same_status_is_idempotent` | Pass |
+| 14 | `i10_genuine_resolution_requires_reason` | Pass |
+| 15 | `i11_blocks_lock_requires_validated_and_threshold` | Pass |
+| 16 | `i12_payload_has_all_fields` | Pass |
+
+## 两次运行的区别（如实记）
+
+**第一次跑返回 `-2 / TestAbility onDestroy unexpectedly!`** —— 
+当时我在 `aa test` **之前**刚跑过 `hilog -r`，且是首装后的第一次启动。
+第二次（同样先 `hilog -r`）就通过了。所以那一次 `-2` 更可能是
+**首次冷启动超时**而不是代码问题 —— 但**我没有确证**，只记现象。
+
+## 两条路径的区别（这一点容易混）
+
+| 命令 | 跑什么 | 在哪跑 | 本轮结果 |
+|---|---|---|---|
+| `hvigor test` | `<模块>/src/test/List.test.ets` 的 unit test | **只编译，不运行** | 编译 BUILD SUCCESSFUL，产出 test HAP |
+| `aa test` | `ohosTest/ets/test/*.test.ets` 的 instrumented test | **设备上真跑** | **16 / 16 Pass** |
+
+**所以「hvigor test 成功」不等于「测试跑过」** —— 真正的执行证据是 `aa test` 这次的 16/16。
+
+## 边界
+
+- 这是 **L3（单机设备）**：16 个用例在真实模拟器上执行并通过。
+- 覆盖的是 **Bid 计算基元、离线快照解析、VDR 状态机 12 条不变量**。
+- **不覆盖**：跨设备传输、`BridgeServer` 的真实收发、UI 交互。

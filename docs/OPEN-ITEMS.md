@@ -39,6 +39,7 @@
 
 | # | 项 | 关闭方式 |
 |---|---|---|
+| **A-1** | **hypium 测试未在设备上跑过** | ✅ **2026-10-26 03:55 设备实测 16/16 Pass**：`aa test -b com.ohcobid.lite.terminal -m entry_test -s unittest OpenHarmonyTestRunner` → `Tests run: 16, Failure: 0, Error: 0, Pass: 16`，`ResultCode: 0`。覆盖 Bid 基元 / 离线快照解析 / VDR 状态机 12 条不变量。证据 `docs/evidence/hypium-16-tests-l3-20261026.txt`。**注意区分**：`hvigor test` 只编译不运行，真正的执行证据是这次 `aa test` |
 | A | README 开头卖恒等式（`0.0000 → 0.1333`、`把未被发现的错误压到 0`）| 改为「流程保证」表述，并链接到更正文档 |
 | A2 | **恒等式主张第四次复发**：`README:283`、`DEFENSE-CLAIMS:15/48`、`ATTRIBUTION:41`、`SINGLE-AGENT-VS-MULTI-AGENT`、`ENGINE-OVERVIEW`、`docs/README` | **做全仓句式扫描**，10+ 文件约 25 处统一改为「决策语义」表述；复核时活文档 `grep '有效机制是交叉检查\|归因到交叉检查'` **空输出** |
 | A3 | `INNOVATION-LAYER.md` 创新点 3 把没跑实验的 `protocol/vdr.py` 当「本项目」卖 | 补三套 VDR 对照表 + 明说「跑 900 次实验的是 `cobid_objection.py`」|
