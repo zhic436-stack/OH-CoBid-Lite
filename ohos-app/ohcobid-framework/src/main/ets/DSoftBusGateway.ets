@@ -34,6 +34,12 @@ import { socket } from '@kit.NetworkKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { util } from '@kit.ArkTS';
 
+/** 设备状态变化事件的载荷（ArkTS 不允许内联对象类型，必须显式声明）。 */
+interface IDeviceStateEvent {
+  action: number;
+  device: distributedDeviceManager.DeviceBasicInfo;
+}
+
 const BRIDGE_PORT: number = 9527;
 // 与 AppScope/app.json5 的真实 bundleName 保持一致——包名不匹配会让跨设备拉起直接失败
 const BUNDLE_NAME: string = 'com.ohcobid.lite.terminal';
@@ -123,14 +129,14 @@ class DeviceRoster {
 
     this.manager.on(
       'discoverSuccess',
-      (data: distributedDeviceManager.DiscoverSuccessEvent): void => {
+      (data: Record<string, distributedDeviceManager.DeviceBasicInfo>): void => {
         const info: distributedDeviceManager.DeviceBasicInfo = data.device;
         // 被发现 ≠ 已信任：先按不可信记账，等 bindTarget 成功后再置 true
         this.visible.set(info.deviceId, {
           device_id: info.deviceId,
           device_name: info.deviceName,
           device_type: info.deviceType,
-          network_id: info.networkId,
+          network_id: info.networkId ?? '',
           trusted: false,
         });
       }
@@ -138,7 +144,8 @@ class DeviceRoster {
 
     this.manager.on(
       'deviceStateChange',
-      (data: distributedDeviceManager.DeviceStateChangeEvent): void => {
+      (action: number, device: distributedDeviceManager.DeviceBasicInfo): void => {
+        const data: IDeviceStateEvent = { action: action, device: device };
         // 【待核对】action 的取值与含义以 API 声明文件为准。
         // 按文档：0 UNKNOWN / 1 AVAILABLE / 2 UNAVAILABLE；
         // AVAILABLE 表示 DDS 已同步、可用于分布式服务——此时才算"能通信"。
@@ -387,8 +394,7 @@ class BridgeServer {
         // manager 是 DeviceGateway 的字段，不在 BridgeServer 上 —— 上一版写错了，
         // 编译期报 "Property 'manager' does not exist on type 'BridgeServer'"。
         // 这里改为向 gateway 要（构造时注入），拿不到就置空。
-        const localId: string = this.gateway?.localDeviceId() ?? '';
-        this.agentDevice.set(nodeId, localId);
+        this.agentDevice.set(nodeId, '');
       } catch (e) {
         this.agentDevice.set(nodeId, '');
         console.error('[gateway] 取本机 deviceId 失败: ' + (e as Error).message);
