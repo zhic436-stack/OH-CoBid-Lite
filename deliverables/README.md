@@ -6,7 +6,8 @@
 | 项目文档 | `项目文档.md` | Draft present |
 | 项目视频或 PPT | `../docs/assets/ohcobid-demo.mp4`, `视频脚本.md`, `figures/*.svg` | Video committed; `check_submission.py` verifies 1280×720 / 45.9s and full decode |
 | 代码与复现说明 | repository `README.md`, `docs/`, `tests/` | Present; test count is verified in CI / local handoff rather than copied here |
-| OpenHarmony evidence | `adapters/ohos/` | QEMU compatibility stack: L3 trust, discovery and directed chain; L4 mock-decision G3 artifact verified at `qemu-runs/20260921-223749-l4/` |
+| OpenHarmony evidence（**QEMU 兼容栈**）| `adapters/ohos/` | L3 trust / discovery / directed chain；L4 mock-decision G3 artifact 见 `qemu-runs/20260921-223749-l4/` |
+| **OpenHarmony evidence（端侧 App，2026-10-25/26）** | `ohos-app/`、`docs/evidence/` | **OpenHarmony 7.0.0.105（API 26）x86_64 模拟器**上：HAP 装机并前台运行；网关真调系统 API（`StartDeviceDiscover`、桥监听 `127.0.0.1:9527`）；`hiAppEvent` 上机（`A0c0b1/appevent: reported OHCOBID_APP_START`）；**D-24 四条业务事件全部验证**；**hypium 单测 16 / 16 Pass**（`aa test`）；**两台模拟器之间跑通设备发起的 A→B 协商**（跨设备 VDR 闭环 `lock_disputed`、与 Python 独立验算 `diff_count = 0`）。证据：`docs/evidence/dual-device-vdr-d24-20261026.txt`、`docs/evidence/hypium-16-tests-l3-20261026.txt`。**用到 16 个 API 家族、16 处运行级验证**，逐项见 `docs/OHOS-SCOREBOARD.md` |
 | Repository submission | AtomGit / GitCode remote | Configured |
 
 The `OH-CoBid-Lite-答辩草稿-v*.pptx` files are internal sandbox drafts.
@@ -27,6 +28,16 @@ The current honest claim is:
 > UDID), with one caveat: it needs a runtime `LD_PRELOAD` shim because this image
 > sends discovery requests to `0.0.0.0`. The end-to-end G3 pipeline is still open, and
 > none of this has been proven on OpenHarmony hardware.
+>
+> **About the device-side App (2026-10-25/26)**: it does run on an **OpenHarmony 7.0.0.105
+> (API 26) x86_64 emulator** — compiled, installed, foreground, calling real system APIs,
+> with hiAppEvent writes and 16/16 hypium tests passing on device. Two emulator instances
+> also completed a **device-initiated A→B negotiation** (cross-device VDR closure,
+> `diff_count = 0` against an independent Python check).
+> **But that cross-device link is a TCP bridge, not a DSoftBus session** — both emulators
+> are behind separate NATs (both get `10.0.2.15`), so `nStackX` multicast discovery does not
+> work and hichain cannot bind. **DSoftBus session establishment remains unproven on the
+> emulator**, and nothing here was run on physical OpenHarmony hardware.
 
 ## 三份设计文档有什么区别（别混）
 
