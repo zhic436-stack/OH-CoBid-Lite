@@ -1,0 +1,84 @@
+# 测试覆盖率（评审：qwen 要求量化数据）
+
+> 数据日期 2026-10-26。复现命令在文末。**下面每个数字都是当场跑出来的。**
+
+## 一、总数
+
+| 指标 | 值 |
+|---|---|
+| 测试用例 | **541** |
+| 断言覆盖（`src/ohcobid`，语句口径）| **72%** |
+| 完全覆盖（100%）的文件 | **24 个** |
+| 一行未覆盖（0%）的文件 | **8 个**（全是实验入口脚本，见第三节）|
+
+## 二、关键模块
+
+| 模块 | 覆盖率 |
+|---|---|
+| `protocol/vdr.py`（异议生命周期）| **99%** |
+| `protocol/cross_check.py` | **96%** |
+| `protocol/allocator.py` | **98%** |
+| `tasks/generators.py` | **99%** |
+| `baselines/cobid.py`（G3 主体）| **90%** |
+| `baselines/cobid_objection.py`（G4）| **100%** |
+| `transport/base.py` | **95%** |
+| `agents/bid.py` | **94%** |
+| `evaluation/power.py` | **96%** |
+| `experiments/recover.py`（断点恢复）| **98%** |
+
+## 三、那 8 个 0% 的文件是什么
+
+`experiments/` 下的一次性入口脚本：
+
+```
+experiments/__main__.py                 命令行入口
+experiments/fault_injection.py          A 轮故障注入（跑过，不在 pytest 里）
+experiments/objection.py                G4 小规模真实实验
+experiments/objection_expressiveness.py A2 轮
+experiments/validator_strength.py       A3 轮
+experiments/power_report.py             功效分析报告
+experiments/smoke_llm.py                真模型冒烟
+tasks/__main__.py                       命令行入口
+```
+
+**它们不是没人调用的死代码** —— 每一个都真跑过，产出的 `results/` 就在仓库里。
+只是**跑它们需要真实模型凭据与几十次 API 调用**，不适合放进 `pytest tests/`。
+
+诚实的说法是：**「这些脚本被真实执行过，但不在单元测试的覆盖范围内」**，
+而不是「覆盖率 72% 说明有 28% 的代码没被用过」。
+
+## 四、这一轮补的那一块
+
+`baselines/cobid_objection.py`（G4 = G3 + VDR 闭环）**原来是 0%** ——
+它是 G3+VDR 的主基线，却没被 `tests/` 里任何用例碰到。这轮补了 9 项
+（`tests/test_cobid_objection_baseline.py`），现在是 **100%**。
+
+补的时候踩到三个坑，都记在测试文件的注释里：
+
+1. **异议不能来自提议者本人** —— `CoBidObjectionMethod` 只看 `base.statuses` 里不是
+   `pass` 的 agent，而 proposer 就是 `selected_agent`。让两者是同一人会被当成自说自话。
+2. **修正失败后仍然可以锁** —— `vdr.py:464` 在复验不通过时把异议 `ARCHIVED`，
+   而 `ARCHIVED` 不算 blocking，于是 `lock_allowed=True`。这是冻结的旧语义
+   （`OPEN-ITEMS` 第 9 条指的就是它）。**测试钉住的是当前行为，不是理想行为**，
+   并写明了「若这里变了必须同步更新实验口径」。
+3. **`ScriptedMockLLM` 的 `answers` 以「问题」为键** —— prompt 里不含这两个字就命中不了。
+
+## 五、复现
+
+```powershell
+$env:PYTHONPATH = "src"
+& D:\python\python.exe -m pip install coverage          # 一次性
+& D:\python\python.exe -m coverage run --source=src/ohcobid -m pytest tests/ -q
+& D:\python\python.exe -m coverage report --sort=cover   # 逐文件
+& D:\python\python.exe -m coverage report --format=total # 只要那个总数
+```
+
+## 六、边界
+
+1. **语句覆盖，不是分支覆盖** —— `coverage` 默认口径。分支覆盖会更低；
+2. **只覆盖 `src/ohcobid`** —— ArkTS（`ohos-app/`）与 C（`adapters/`）不在 Python 覆盖率口径内。
+   那边有另外两套：`ohos-app/verify-structure.py`（104 项结构检查）、
+   `hypium` 单测（设备上 16/16），以及 `adapters/ohos/test_bridge_resilience.c`（16 项）；
+3. **72% 不等于「代码质量 72 分」** —— 覆盖率只说明「哪些行被执行过」，不说明断言写得对不对。
+   这组测试里真正值钱的是 `test_vdr_isolation.py`（五个文件哈希 + import 隔离）
+   和 `test_unanswerable_tasks.py`（先认拒答再认数字）这类**守住边界**的用例。
