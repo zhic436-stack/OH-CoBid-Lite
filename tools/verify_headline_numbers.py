@@ -274,11 +274,22 @@ if _md.is_file() and _docx.is_file():
         from docx import Document as _Doc
         _doc_text = "\n".join(x.text for x in _Doc(str(_docx)).paragraphs)
         _md_text = _md.read_text(encoding="utf-8")
-        # md 里出现的关键数字，docx 也要有
-        _must = [s for s in ("0.65 / 0.55 / 0.60",) if s in _md_text]
-        _missing = [s for s in _must if s not in _doc_text]
-        check("docx 设计文档与 md 的关键数字一致",
-              "缺 " + str(_missing) if _missing else "一致", not _missing)
+        # **对称断言**：两边都必须有这个确定的数字。
+        #
+        # 第一版写的是「md 里有、docx 就必须有」——那是**能被改动自己关掉的护栏**：
+        # 把 md 里的 0.65 改成 0.77 之后，条件「md 里有 0.65」不成立，
+        # 检查就自动通过了。实测遇到过（exit=0 而错没被抓到）。
+        #
+        # 现在把期望值写死在这里，**两边都查**，谁也不许单独改。
+        _EXPECT = ("0.65 / 0.55 / 0.60",)
+        _problems = []
+        for s in _EXPECT:
+            if s not in _md_text:
+                _problems.append("md 缺 " + s)
+            if s not in _doc_text:
+                _problems.append("docx 缺 " + s)
+        check("md 与 docx 两份设计文档都含同一个关键数字",
+              "；".join(_problems) if _problems else "两边一致", not _problems)
         # 已确认过时的表述，docx 不许再有
         _stale = [s for s in ("0.6000/0.6000/0.6000", "460 行", "如实标注为未完成")
                   if s in _doc_text]
