@@ -196,7 +196,7 @@ extraction 查原文 / planning 查依赖），**全程不读 `task.expected`**�
 | # | GPT 说的 | 我们的状态 |
 |---|---|---|
 | 4 | 核心协商在主机侧，不在设备侧 | ✅ **已在 README 与 `INNOVATION-LAYER.md` 明说**：鸿蒙端是控制台 + 传输通道 |
-| 7 | 跨节点容错语义不完整 | ⚠️ **大部分**：丢包/延迟/重连/超时有测试；乱序与重复有测试；**状态不一致检测已进生产代码**（`src/ohcobid/protocol/divergence.py`，分歧 ⇒ `unverifiable`，14 项测试）；**仍然没有共识协议**（PGT：检出 ≠ 解决）；**异常恢复未做** —— 见 `tests/test_transport_faults.py` 与 `tests/test_divergence_detection.py` |
+| 7 | 跨节点容错语义不完整 | ✅ **四个子项都有对应实现/测试**（2026-10-26 复核）：①丢包/延迟/超时 → `tests/test_transport_faults.py`；②乱序与重复 → 同上（F5 重复、F6 乱序）；③**状态不一致检测**已进生产代码 `src/ohcobid/protocol/divergence.py`（分歧 ⇒ `unverifiable`，14 项测试）；④**异常恢复**分两层且都测了 —— **实验级**：`experiments/recover.py` + `tests/test_recover.py` 9 项（含「中断时最后一行是半截 JSON 要跳过」）；**协议级**：`tests/test_unreachable.py` 9 项（F5 无条件阻断、传输错误归 F5、LLM 错误不归 F5、低 domain_match 也阻断 —— 绕开严重度×可靠性×领域匹配的乘积）。**仍然没有的是共识协议**（检出 ≠ 解决），这一点登记在 `tests/test_divergence_detection.py::test_still_no_consensus_protocol` |
 | 9 | HAP 是 unsigned/debug | ✅ **明说**：`HAP-INSTALL.md` 写「适用于模拟器，真机需签名，真机部署未做」|
 | 10 | GSM8K 只 20 题单 seed | ✅ **明说**：`EXTERNAL-BENCHMARK-GSM8K.md` 第 4 节四条边界 |
 | 12 | 主要基于 deepseek-chat | ⚠️ **异构实验已做过**（deepseek + glm + gpt），见 `HETEROGENEITY-RESULT.md`；**但主实验仍是单模型** |
@@ -217,5 +217,6 @@ extraction 查原文 / planning 查依赖），**全程不读 `task.expected`**�
 | **主实验逐任务 trace 缺失** | 旧数据没存 `e2e_tasks/`；重跑 900 次要重花钱 |
 | **在线 checker 换 `self_proving` 需重跑** | 已做出替代品，但未替换主实验 |
 | **真实网络性能（时延/丢包/并发/长稳）** | 主实验 loopback；DSoftBus 只有桥级验证 |
+| **没有跨节点共识协议** | 不是疏漏，是设计边界：协商是一次性的（不重议、不加轮）。检出分歧（`divergence.py`）≠ 解决分歧；后者要 Paxos/Raft 级别的东西，那是另一个项目 |
 
 **以上 7 条全部登记在 [`OPEN-ITEMS.md`](OPEN-ITEMS.md)。**
