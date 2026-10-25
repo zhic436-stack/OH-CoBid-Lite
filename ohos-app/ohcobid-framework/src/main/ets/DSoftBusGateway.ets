@@ -40,6 +40,41 @@ interface IDeviceStateEvent {
   device: distributedDeviceManager.DeviceBasicInfo;
 }
 
+/**
+ * 桥接回包的统一类型。
+ *
+ * **为什么要有**：ArkTS 的 `arkts-no-untyped-obj-literals` 要求传给函数的对象字面量
+ * 必须对应**显式声明的 interface**，`Record<string, ESObject>` 这种工具类型不算。
+ * 原写法 `reply(client, { kind: 'devices', ... })` 在 hvigor 编译时直接报错
+ * （该文件此前从未被类型检查过）。
+ */
+/** 设备快照在帧里的形态（字段名与 Python 侧 devices 元素一致）。 */
+export interface DeviceBasicInfoLike {
+  device_id: string;
+  device_name: string;
+  device_type?: number;
+  network_id?: string;
+  trusted?: boolean;
+}
+
+/** 一条协商消息的载荷。 */
+export interface MessageBody {
+  message_id?: string;
+  sender?: string;
+  receiver?: string;
+  kind?: string;
+  payload?: string;
+}
+
+export interface ReplyFrame {
+  kind: string;
+  message_id?: string;
+  ok?: boolean;
+  from?: string;
+  devices?: DeviceBasicInfoLike[];
+  message?: MessageBody;
+}
+
 const BRIDGE_PORT: number = 9527;
 // 与 AppScope/app.json5 的真实 bundleName 保持一致——包名不匹配会让跨设备拉起直接失败
 const BUNDLE_NAME: string = 'com.ohcobid.lite.terminal';
@@ -58,7 +93,7 @@ const SESSION_NAME: string = 'ohcobid-coord';
  * 字节序写错的话，对端会把长度读成一个天文数字然后卡死——
  * 这是跨语言协议里最常见也最难查的一类错。
  */
-function encodeFrame(payload: Record<string, ESObject>): ArrayBuffer {
+function encodeFrame(payload: ReplyFrame): ArrayBuffer {
   // 【已修正】原写法 `new util.TextEncoder().encodeInto(str)` 参数是错的：
   //   ArkTS 的 encodeInto 需要 (input, dest) 两个参数；单参数编码应当用 encode()。
   const body: Uint8Array = new util.TextEncoder().encode(JSON.stringify(payload));
@@ -467,7 +502,7 @@ class BridgeServer {
     this.readers.delete(clientId);
   }
 
-  private reply(client: socket.TCPSocketConnection, payload: Record<string, ESObject>): void {
+  private reply(client: socket.TCPSocketConnection, payload: ReplyFrame): void {
     client.send({ data: encodeFrame(payload) }).catch((err: Error): void => {
       console.error(`回包失败: ${err.message}`);
     });
