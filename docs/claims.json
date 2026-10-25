@@ -802,6 +802,2254 @@
       "value": 0.0,
       "source": "results/fault_injection_v1/verdict.json"
     },
+    "main900seeds[0]": {
+      "value": 0.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900seeds[1]": {
+      "value": 1.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900seeds[2]": {
+      "value": 2.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900task_count": {
+      "value": 30.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900runs": {
+      "value": 900.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G0_single.runs": {
+      "value": 150.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G0_single.task_success_rate": {
+      "value": 0.933333,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G0_single.error_rate": {
+      "value": 0.066667,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G0_single.undetected_error_rate": {
+      "value": 0.066667,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G0_single.mean_messages_sent": {
+      "value": 0.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G0_single.mean_bytes_sent": {
+      "value": 0.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G0_single.mean_llm_calls": {
+      "value": 1.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G0_single.mean_total_tokens": {
+      "value": 129.246667,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G0_single.mean_duration_ms": {
+      "value": 1173.816383,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G0_single.mean_broadcast_drops": {
+      "value": 0.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G0_single.objection_rate": {
+      "value": 0.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G1_independent.runs": {
+      "value": 150.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G1_independent.task_success_rate": {
+      "value": 0.933333,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G1_independent.error_rate": {
+      "value": 0.066667,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G1_independent.undetected_error_rate": {
+      "value": 0.066667,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G1_independent.mean_messages_sent": {
+      "value": 0.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G1_independent.mean_bytes_sent": {
+      "value": 0.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G1_independent.mean_llm_calls": {
+      "value": 3.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G1_independent.mean_total_tokens": {
+      "value": 517.246667,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G1_independent.mean_duration_ms": {
+      "value": 3984.387783,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G1_independent.mean_broadcast_drops": {
+      "value": 0.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G1_independent.objection_rate": {
+      "value": 0.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G2_debate.runs": {
+      "value": 150.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G2_debate.task_success_rate": {
+      "value": 0.986667,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G2_debate.error_rate": {
+      "value": 0.013333,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G2_debate.undetected_error_rate": {
+      "value": 0.013333,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G2_debate.mean_messages_sent": {
+      "value": 3.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G2_debate.mean_bytes_sent": {
+      "value": 1015.753333,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G2_debate.mean_llm_calls": {
+      "value": 6.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G2_debate.mean_total_tokens": {
+      "value": 1403.573333,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G2_debate.mean_duration_ms": {
+      "value": 7836.158611,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G2_debate.mean_broadcast_drops": {
+      "value": 0.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G2_debate.objection_rate": {
+      "value": 0.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G3_ohcobid_full.runs": {
+      "value": 150.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G3_ohcobid_full.task_success_rate": {
+      "value": 0.933333,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G3_ohcobid_full.error_rate": {
+      "value": 0.066667,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G3_ohcobid_full.undetected_error_rate": {
+      "value": 0.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G3_ohcobid_full.mean_messages_sent": {
+      "value": 4.266667,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G3_ohcobid_full.mean_bytes_sent": {
+      "value": 926.226667,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G3_ohcobid_full.mean_llm_calls": {
+      "value": 1.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G3_ohcobid_full.mean_total_tokens": {
+      "value": 129.066667,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G3_ohcobid_full.mean_duration_ms": {
+      "value": 1153.013673,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G3_ohcobid_full.mean_broadcast_drops": {
+      "value": 0.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G3_ohcobid_full.objection_rate": {
+      "value": 0.066667,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G3_ohcobid_no_calibration.runs": {
+      "value": 150.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G3_ohcobid_no_calibration.task_success_rate": {
+      "value": 0.933333,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G3_ohcobid_no_calibration.error_rate": {
+      "value": 0.066667,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G3_ohcobid_no_calibration.undetected_error_rate": {
+      "value": 0.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G3_ohcobid_no_calibration.mean_messages_sent": {
+      "value": 4.266667,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G3_ohcobid_no_calibration.mean_bytes_sent": {
+      "value": 926.32,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G3_ohcobid_no_calibration.mean_llm_calls": {
+      "value": 1.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G3_ohcobid_no_calibration.mean_total_tokens": {
+      "value": 129.086667,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G3_ohcobid_no_calibration.mean_duration_ms": {
+      "value": 1148.443256,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G3_ohcobid_no_calibration.mean_broadcast_drops": {
+      "value": 0.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G3_ohcobid_no_calibration.objection_rate": {
+      "value": 0.066667,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G3_ohcobid_no_cross_check.runs": {
+      "value": 150.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G3_ohcobid_no_cross_check.task_success_rate": {
+      "value": 0.933333,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G3_ohcobid_no_cross_check.error_rate": {
+      "value": 0.066667,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G3_ohcobid_no_cross_check.undetected_error_rate": {
+      "value": 0.066667,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G3_ohcobid_no_cross_check.mean_messages_sent": {
+      "value": 3.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G3_ohcobid_no_cross_check.mean_bytes_sent": {
+      "value": 665.393333,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G3_ohcobid_no_cross_check.mean_llm_calls": {
+      "value": 1.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G3_ohcobid_no_cross_check.mean_total_tokens": {
+      "value": 129.426667,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G3_ohcobid_no_cross_check.mean_duration_ms": {
+      "value": 1164.685941,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G3_ohcobid_no_cross_check.mean_broadcast_drops": {
+      "value": 0.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900summary.G3_ohcobid_no_cross_check.objection_rate": {
+      "value": 0.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900calibration.agent_A.history_size": {
+      "value": 28.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900calibration.agent_A.success_rate": {
+      "value": 0.964286,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900calibration.agent_A.mean_bid": {
+      "value": 0.942901,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900calibration.agent_B.history_size": {
+      "value": 1.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900calibration.agent_B.success_rate": {
+      "value": 1.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900calibration.agent_B.mean_bid": {
+      "value": 0.611437,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900calibration.agent_C.history_size": {
+      "value": 1.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900calibration.agent_C.success_rate": {
+      "value": 1.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900calibration.agent_C.mean_bid": {
+      "value": 0.651503,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900network.latency_seconds": {
+      "value": 0.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900network.drop_probability": {
+      "value": 0.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900metrics[0].seed": {
+      "value": 0.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900metrics[0].messages_sent": {
+      "value": 0.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900metrics[0].messages_received": {
+      "value": 0.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900metrics[0].bytes_sent": {
+      "value": 0.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900metrics[0].bytes_received": {
+      "value": 0.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900metrics[0].retries": {
+      "value": 0.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900metrics[0].transport_failures": {
+      "value": 0.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900metrics[0].broadcast_drops": {
+      "value": 0.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900metrics[0].llm_calls": {
+      "value": 1.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900metrics[0].input_tokens": {
+      "value": 70.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900metrics[0].output_tokens": {
+      "value": 1.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900metrics[0].duration_ms": {
+      "value": 932.4464,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900metrics[0].objection_count": {
+      "value": 0.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900metrics[0].total_tokens": {
+      "value": 71.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900metrics[1].seed": {
+      "value": 0.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900metrics[1].messages_sent": {
+      "value": 0.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900metrics[1].messages_received": {
+      "value": 0.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900metrics[1].bytes_sent": {
+      "value": 0.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900metrics[1].bytes_received": {
+      "value": 0.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900metrics[1].retries": {
+      "value": 0.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900metrics[1].transport_failures": {
+      "value": 0.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900metrics[1].broadcast_drops": {
+      "value": 0.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900metrics[1].llm_calls": {
+      "value": 3.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900metrics[1].input_tokens": {
+      "value": 210.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900metrics[1].output_tokens": {
+      "value": 3.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900metrics[1].duration_ms": {
+      "value": 2807.2247,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900metrics[1].objection_count": {
+      "value": 0.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900metrics[1].total_tokens": {
+      "value": 213.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900metrics[2].seed": {
+      "value": 0.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900metrics[2].messages_sent": {
+      "value": 3.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900metrics[2].messages_received": {
+      "value": 6.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900metrics[2].bytes_sent": {
+      "value": 503.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900metrics[2].bytes_received": {
+      "value": 1144.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900metrics[2].retries": {
+      "value": 0.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900metrics[2].transport_failures": {
+      "value": 0.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900metrics[2].broadcast_drops": {
+      "value": 0.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900metrics[2].mean_latency_ms": {
+      "value": 0.029367,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900metrics[2].llm_calls": {
+      "value": 6.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900metrics[2].input_tokens": {
+      "value": 507.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900metrics[2].output_tokens": {
+      "value": 6.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900metrics[2].duration_ms": {
+      "value": 6446.1026,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900metrics[2].objection_count": {
+      "value": 0.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900metrics[2].total_tokens": {
+      "value": 513.0,
+      "source": "results/real_5seeds_main.json"
+    },
+    "main900xseeds[0]": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xseeds[1]": {
+      "value": 1.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xseeds[2]": {
+      "value": 2.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xtask_count": {
+      "value": 30.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xruns": {
+      "value": 900.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G0_single.runs": {
+      "value": 150.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G0_single.task_success_rate": {
+      "value": 0.933333,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G0_single.error_rate": {
+      "value": 0.066667,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G0_single.undetected_error_rate": {
+      "value": 0.066667,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G0_single.mean_messages_sent": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G0_single.mean_bytes_sent": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G0_single.mean_llm_calls": {
+      "value": 1.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G0_single.mean_total_tokens": {
+      "value": 129.126667,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G0_single.mean_duration_ms": {
+      "value": 1089.703859,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G0_single.mean_broadcast_drops": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G0_single.objection_rate": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G1_independent.runs": {
+      "value": 150.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G1_independent.task_success_rate": {
+      "value": 0.926667,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G1_independent.error_rate": {
+      "value": 0.073333,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G1_independent.undetected_error_rate": {
+      "value": 0.073333,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G1_independent.mean_messages_sent": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G1_independent.mean_bytes_sent": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G1_independent.mean_llm_calls": {
+      "value": 3.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G1_independent.mean_total_tokens": {
+      "value": 522.513333,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G1_independent.mean_duration_ms": {
+      "value": 3731.175803,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G1_independent.mean_broadcast_drops": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G1_independent.objection_rate": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G2_debate.runs": {
+      "value": 150.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G2_debate.task_success_rate": {
+      "value": 1.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G2_debate.error_rate": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G2_debate.undetected_error_rate": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G2_debate.mean_messages_sent": {
+      "value": 3.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G2_debate.mean_bytes_sent": {
+      "value": 1031.966667,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G2_debate.mean_llm_calls": {
+      "value": 6.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G2_debate.mean_total_tokens": {
+      "value": 1413.44,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G2_debate.mean_duration_ms": {
+      "value": 7274.079529,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G2_debate.mean_broadcast_drops": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G2_debate.objection_rate": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G3_ohcobid_full.runs": {
+      "value": 150.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G3_ohcobid_full.task_success_rate": {
+      "value": 1.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G3_ohcobid_full.error_rate": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G3_ohcobid_full.undetected_error_rate": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G3_ohcobid_full.mean_messages_sent": {
+      "value": 4.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G3_ohcobid_full.mean_bytes_sent": {
+      "value": 991.573333,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G3_ohcobid_full.mean_llm_calls": {
+      "value": 1.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G3_ohcobid_full.mean_total_tokens": {
+      "value": 169.96,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G3_ohcobid_full.mean_duration_ms": {
+      "value": 1231.220385,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G3_ohcobid_full.mean_broadcast_drops": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G3_ohcobid_full.objection_rate": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G3_ohcobid_no_calibration.runs": {
+      "value": 150.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G3_ohcobid_no_calibration.task_success_rate": {
+      "value": 0.933333,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G3_ohcobid_no_calibration.error_rate": {
+      "value": 0.066667,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G3_ohcobid_no_calibration.undetected_error_rate": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G3_ohcobid_no_calibration.mean_messages_sent": {
+      "value": 4.266667,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G3_ohcobid_no_calibration.mean_bytes_sent": {
+      "value": 929.846667,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G3_ohcobid_no_calibration.mean_llm_calls": {
+      "value": 1.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G3_ohcobid_no_calibration.mean_total_tokens": {
+      "value": 130.06,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G3_ohcobid_no_calibration.mean_duration_ms": {
+      "value": 1058.429036,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G3_ohcobid_no_calibration.mean_broadcast_drops": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G3_ohcobid_no_calibration.objection_rate": {
+      "value": 0.066667,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G3_ohcobid_no_cross_check.runs": {
+      "value": 150.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G3_ohcobid_no_cross_check.task_success_rate": {
+      "value": 1.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G3_ohcobid_no_cross_check.error_rate": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G3_ohcobid_no_cross_check.undetected_error_rate": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G3_ohcobid_no_cross_check.mean_messages_sent": {
+      "value": 3.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G3_ohcobid_no_cross_check.mean_bytes_sent": {
+      "value": 665.44,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G3_ohcobid_no_cross_check.mean_llm_calls": {
+      "value": 1.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G3_ohcobid_no_cross_check.mean_total_tokens": {
+      "value": 169.14,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G3_ohcobid_no_cross_check.mean_duration_ms": {
+      "value": 1203.583251,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G3_ohcobid_no_cross_check.mean_broadcast_drops": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xsummary.G3_ohcobid_no_cross_check.objection_rate": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xcalibration.agent_A.history_size": {
+      "value": 23.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xcalibration.agent_A.success_rate": {
+      "value": 0.956522,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xcalibration.agent_A.mean_bid": {
+      "value": 0.937186,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xcalibration.agent_B.history_size": {
+      "value": 2.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xcalibration.agent_B.success_rate": {
+      "value": 1.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xcalibration.agent_B.mean_bid": {
+      "value": 0.622216,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xcalibration.agent_C.history_size": {
+      "value": 5.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xcalibration.agent_C.success_rate": {
+      "value": 0.8,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xcalibration.agent_C.mean_bid": {
+      "value": 0.730286,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xnetwork.latency_seconds": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xnetwork.drop_probability": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xmetrics[0].seed": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xmetrics[0].messages_sent": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xmetrics[0].messages_received": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xmetrics[0].bytes_sent": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xmetrics[0].bytes_received": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xmetrics[0].retries": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xmetrics[0].transport_failures": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xmetrics[0].broadcast_drops": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xmetrics[0].llm_calls": {
+      "value": 1.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xmetrics[0].input_tokens": {
+      "value": 70.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xmetrics[0].output_tokens": {
+      "value": 1.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xmetrics[0].duration_ms": {
+      "value": 1970.0735,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xmetrics[0].objection_count": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xmetrics[0].total_tokens": {
+      "value": 71.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xmetrics[1].seed": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xmetrics[1].messages_sent": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xmetrics[1].messages_received": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xmetrics[1].bytes_sent": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xmetrics[1].bytes_received": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xmetrics[1].retries": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xmetrics[1].transport_failures": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xmetrics[1].broadcast_drops": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xmetrics[1].llm_calls": {
+      "value": 3.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xmetrics[1].input_tokens": {
+      "value": 210.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xmetrics[1].output_tokens": {
+      "value": 3.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xmetrics[1].duration_ms": {
+      "value": 3645.5828,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xmetrics[1].objection_count": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xmetrics[1].total_tokens": {
+      "value": 213.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xmetrics[2].seed": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xmetrics[2].messages_sent": {
+      "value": 3.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xmetrics[2].messages_received": {
+      "value": 6.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xmetrics[2].bytes_sent": {
+      "value": 502.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xmetrics[2].bytes_received": {
+      "value": 1142.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xmetrics[2].retries": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xmetrics[2].transport_failures": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xmetrics[2].broadcast_drops": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xmetrics[2].mean_latency_ms": {
+      "value": 0.0254,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xmetrics[2].llm_calls": {
+      "value": 6.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xmetrics[2].input_tokens": {
+      "value": 507.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xmetrics[2].output_tokens": {
+      "value": 6.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xmetrics[2].duration_ms": {
+      "value": 7958.679,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xmetrics[2].objection_count": {
+      "value": 0.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "main900xmetrics[2].total_tokens": {
+      "value": 513.0,
+      "source": "results/real_5seeds_explore.json"
+    },
+    "ablationseeds[0]": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationtask_count": {
+      "value": 3.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationruns": {
+      "value": 18.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G0_single.runs": {
+      "value": 3.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G0_single.task_success_rate": {
+      "value": 1.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G0_single.error_rate": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G0_single.undetected_error_rate": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G0_single.mean_messages_sent": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G0_single.mean_bytes_sent": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G0_single.mean_llm_calls": {
+      "value": 1.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G0_single.mean_total_tokens": {
+      "value": 71.333333,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G0_single.mean_duration_ms": {
+      "value": 4701.7692,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G0_single.mean_broadcast_drops": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G0_single.objection_rate": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G1_independent.runs": {
+      "value": 3.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G1_independent.task_success_rate": {
+      "value": 1.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G1_independent.error_rate": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G1_independent.undetected_error_rate": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G1_independent.mean_messages_sent": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G1_independent.mean_bytes_sent": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G1_independent.mean_llm_calls": {
+      "value": 3.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G1_independent.mean_total_tokens": {
+      "value": 214.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G1_independent.mean_duration_ms": {
+      "value": 14500.423433,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G1_independent.mean_broadcast_drops": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G1_independent.objection_rate": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G2_debate.runs": {
+      "value": 3.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G2_debate.task_success_rate": {
+      "value": 1.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G2_debate.error_rate": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G2_debate.undetected_error_rate": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G2_debate.mean_messages_sent": {
+      "value": 3.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G2_debate.mean_bytes_sent": {
+      "value": 502.333333,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G2_debate.mean_llm_calls": {
+      "value": 6.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G2_debate.mean_total_tokens": {
+      "value": 517.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G2_debate.mean_duration_ms": {
+      "value": 28984.982267,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G2_debate.mean_broadcast_drops": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G2_debate.objection_rate": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G3_ohcobid_full.runs": {
+      "value": 3.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G3_ohcobid_full.task_success_rate": {
+      "value": 1.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G3_ohcobid_full.error_rate": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G3_ohcobid_full.undetected_error_rate": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G3_ohcobid_full.mean_messages_sent": {
+      "value": 4.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G3_ohcobid_full.mean_bytes_sent": {
+      "value": 807.333333,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G3_ohcobid_full.mean_llm_calls": {
+      "value": 1.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G3_ohcobid_full.mean_total_tokens": {
+      "value": 71.333333,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G3_ohcobid_full.mean_duration_ms": {
+      "value": 5001.273033,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G3_ohcobid_full.mean_broadcast_drops": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G3_ohcobid_full.objection_rate": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G3_ohcobid_no_calibration.runs": {
+      "value": 3.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G3_ohcobid_no_calibration.task_success_rate": {
+      "value": 1.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G3_ohcobid_no_calibration.error_rate": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G3_ohcobid_no_calibration.undetected_error_rate": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G3_ohcobid_no_calibration.mean_messages_sent": {
+      "value": 4.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G3_ohcobid_no_calibration.mean_bytes_sent": {
+      "value": 808.333333,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G3_ohcobid_no_calibration.mean_llm_calls": {
+      "value": 1.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G3_ohcobid_no_calibration.mean_total_tokens": {
+      "value": 71.333333,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G3_ohcobid_no_calibration.mean_duration_ms": {
+      "value": 4741.6236,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G3_ohcobid_no_calibration.mean_broadcast_drops": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G3_ohcobid_no_calibration.objection_rate": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G3_ohcobid_no_cross_check.runs": {
+      "value": 3.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G3_ohcobid_no_cross_check.task_success_rate": {
+      "value": 1.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G3_ohcobid_no_cross_check.error_rate": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G3_ohcobid_no_cross_check.undetected_error_rate": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G3_ohcobid_no_cross_check.mean_messages_sent": {
+      "value": 3.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G3_ohcobid_no_cross_check.mean_bytes_sent": {
+      "value": 649.666667,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G3_ohcobid_no_cross_check.mean_llm_calls": {
+      "value": 1.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G3_ohcobid_no_cross_check.mean_total_tokens": {
+      "value": 71.333333,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G3_ohcobid_no_cross_check.mean_duration_ms": {
+      "value": 4939.419533,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G3_ohcobid_no_cross_check.mean_broadcast_drops": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationsummary.G3_ohcobid_no_cross_check.objection_rate": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationcalibration.agent_A.history_size": {
+      "value": 57.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationcalibration.agent_A.success_rate": {
+      "value": 0.947368,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationcalibration.agent_A.mean_bid": {
+      "value": 0.941571,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationcalibration.agent_B.history_size": {
+      "value": 1.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationcalibration.agent_B.success_rate": {
+      "value": 1.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationcalibration.agent_B.mean_bid": {
+      "value": 0.611437,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationcalibration.agent_C.history_size": {
+      "value": 2.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationcalibration.agent_C.success_rate": {
+      "value": 1.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationcalibration.agent_C.mean_bid": {
+      "value": 0.729228,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationnetwork.latency_seconds": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationnetwork.drop_probability": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationmetrics[0].seed": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationmetrics[0].messages_sent": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationmetrics[0].messages_received": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationmetrics[0].bytes_sent": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationmetrics[0].bytes_received": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationmetrics[0].retries": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationmetrics[0].transport_failures": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationmetrics[0].broadcast_drops": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationmetrics[0].llm_calls": {
+      "value": 1.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationmetrics[0].input_tokens": {
+      "value": 70.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationmetrics[0].output_tokens": {
+      "value": 1.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationmetrics[0].duration_ms": {
+      "value": 4669.6717,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationmetrics[0].objection_count": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationmetrics[0].total_tokens": {
+      "value": 71.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationmetrics[0].actual_llm_calls": {
+      "value": 1.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationmetrics[1].seed": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationmetrics[1].messages_sent": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationmetrics[1].messages_received": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationmetrics[1].bytes_sent": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationmetrics[1].bytes_received": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationmetrics[1].retries": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationmetrics[1].transport_failures": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationmetrics[1].broadcast_drops": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationmetrics[1].llm_calls": {
+      "value": 3.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationmetrics[1].input_tokens": {
+      "value": 210.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationmetrics[1].output_tokens": {
+      "value": 3.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationmetrics[1].duration_ms": {
+      "value": 14323.0696,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationmetrics[1].objection_count": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationmetrics[1].total_tokens": {
+      "value": 213.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationmetrics[1].actual_llm_calls": {
+      "value": 3.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationmetrics[2].seed": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationmetrics[2].messages_sent": {
+      "value": 3.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationmetrics[2].messages_received": {
+      "value": 6.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationmetrics[2].bytes_sent": {
+      "value": 501.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationmetrics[2].bytes_received": {
+      "value": 1140.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationmetrics[2].retries": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationmetrics[2].transport_failures": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationmetrics[2].broadcast_drops": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationmetrics[2].mean_latency_ms": {
+      "value": 0.027833,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationmetrics[2].llm_calls": {
+      "value": 6.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationmetrics[2].input_tokens": {
+      "value": 507.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationmetrics[2].output_tokens": {
+      "value": 6.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationmetrics[2].duration_ms": {
+      "value": 29362.8929,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationmetrics[2].objection_count": {
+      "value": 0.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationmetrics[2].total_tokens": {
+      "value": 513.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "ablationmetrics[2].actual_llm_calls": {
+      "value": 6.0,
+      "source": "results/ablation-2x2-seed0/e2e.json"
+    },
+    "trapsseeds[0]": {
+      "value": 1.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapstask_count": {
+      "value": 12.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsruns": {
+      "value": 36.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapssummary.G0_single.runs": {
+      "value": 12.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapssummary.G0_single.task_success_rate": {
+      "value": 0.75,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapssummary.G0_single.error_rate": {
+      "value": 0.25,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapssummary.G0_single.undetected_error_rate": {
+      "value": 0.25,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapssummary.G0_single.mean_messages_sent": {
+      "value": 0.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapssummary.G0_single.mean_bytes_sent": {
+      "value": 0.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapssummary.G0_single.mean_llm_calls": {
+      "value": 1.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapssummary.G0_single.mean_total_tokens": {
+      "value": 94.5,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapssummary.G0_single.mean_duration_ms": {
+      "value": 4736.063483,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapssummary.G0_single.mean_broadcast_drops": {
+      "value": 0.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapssummary.G0_single.objection_rate": {
+      "value": 0.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapssummary.G1_independent.runs": {
+      "value": 12.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapssummary.G1_independent.task_success_rate": {
+      "value": 0.75,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapssummary.G1_independent.error_rate": {
+      "value": 0.25,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapssummary.G1_independent.undetected_error_rate": {
+      "value": 0.25,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapssummary.G1_independent.mean_messages_sent": {
+      "value": 0.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapssummary.G1_independent.mean_bytes_sent": {
+      "value": 0.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapssummary.G1_independent.mean_llm_calls": {
+      "value": 3.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapssummary.G1_independent.mean_total_tokens": {
+      "value": 294.75,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapssummary.G1_independent.mean_duration_ms": {
+      "value": 14528.775308,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapssummary.G1_independent.mean_broadcast_drops": {
+      "value": 0.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapssummary.G1_independent.objection_rate": {
+      "value": 0.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapssummary.G3_ohcobid_full.runs": {
+      "value": 12.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapssummary.G3_ohcobid_full.task_success_rate": {
+      "value": 0.833333,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapssummary.G3_ohcobid_full.error_rate": {
+      "value": 0.166667,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapssummary.G3_ohcobid_full.undetected_error_rate": {
+      "value": 0.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapssummary.G3_ohcobid_full.mean_messages_sent": {
+      "value": 4.666667,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapssummary.G3_ohcobid_full.mean_bytes_sent": {
+      "value": 1015.25,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapssummary.G3_ohcobid_full.mean_llm_calls": {
+      "value": 1.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapssummary.G3_ohcobid_full.mean_total_tokens": {
+      "value": 94.5,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapssummary.G3_ohcobid_full.mean_duration_ms": {
+      "value": 4910.997208,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapssummary.G3_ohcobid_full.mean_broadcast_drops": {
+      "value": 0.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapssummary.G3_ohcobid_full.objection_rate": {
+      "value": 0.166667,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapscalibration.agent_A.history_size": {
+      "value": 49.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapscalibration.agent_A.success_rate": {
+      "value": 0.734694,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapscalibration.agent_A.mean_bid": {
+      "value": 0.947963,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapscalibration.agent_B.history_size": {
+      "value": 1.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapscalibration.agent_B.success_rate": {
+      "value": 1.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapscalibration.agent_B.mean_bid": {
+      "value": 0.611437,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapscalibration.agent_C.history_size": {
+      "value": 10.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapscalibration.agent_C.success_rate": {
+      "value": 0.9,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapscalibration.agent_C.mean_bid": {
+      "value": 0.799411,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsnetwork.latency_seconds": {
+      "value": 0.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsnetwork.drop_probability": {
+      "value": 0.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsmetrics[0].seed": {
+      "value": 1.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsmetrics[0].messages_sent": {
+      "value": 0.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsmetrics[0].messages_received": {
+      "value": 0.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsmetrics[0].bytes_sent": {
+      "value": 0.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsmetrics[0].bytes_received": {
+      "value": 0.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsmetrics[0].retries": {
+      "value": 0.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsmetrics[0].transport_failures": {
+      "value": 0.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsmetrics[0].broadcast_drops": {
+      "value": 0.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsmetrics[0].llm_calls": {
+      "value": 1.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsmetrics[0].input_tokens": {
+      "value": 97.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsmetrics[0].output_tokens": {
+      "value": 1.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsmetrics[0].duration_ms": {
+      "value": 4682.736,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsmetrics[0].objection_count": {
+      "value": 0.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsmetrics[0].total_tokens": {
+      "value": 98.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsmetrics[0].actual_llm_calls": {
+      "value": 1.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsmetrics[1].seed": {
+      "value": 1.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsmetrics[1].messages_sent": {
+      "value": 0.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsmetrics[1].messages_received": {
+      "value": 0.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsmetrics[1].bytes_sent": {
+      "value": 0.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsmetrics[1].bytes_received": {
+      "value": 0.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsmetrics[1].retries": {
+      "value": 0.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsmetrics[1].transport_failures": {
+      "value": 0.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsmetrics[1].broadcast_drops": {
+      "value": 0.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsmetrics[1].llm_calls": {
+      "value": 3.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsmetrics[1].input_tokens": {
+      "value": 291.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsmetrics[1].output_tokens": {
+      "value": 3.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsmetrics[1].duration_ms": {
+      "value": 14491.3539,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsmetrics[1].objection_count": {
+      "value": 0.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsmetrics[1].total_tokens": {
+      "value": 294.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsmetrics[1].actual_llm_calls": {
+      "value": 3.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsmetrics[2].seed": {
+      "value": 1.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsmetrics[2].messages_sent": {
+      "value": 4.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsmetrics[2].messages_received": {
+      "value": 8.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsmetrics[2].bytes_sent": {
+      "value": 853.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsmetrics[2].bytes_received": {
+      "value": 1890.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsmetrics[2].retries": {
+      "value": 0.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsmetrics[2].transport_failures": {
+      "value": 0.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsmetrics[2].broadcast_drops": {
+      "value": 0.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsmetrics[2].mean_latency_ms": {
+      "value": 0.02795,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsmetrics[2].llm_calls": {
+      "value": 1.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsmetrics[2].input_tokens": {
+      "value": 97.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsmetrics[2].output_tokens": {
+      "value": 1.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsmetrics[2].duration_ms": {
+      "value": 4935.3001,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsmetrics[2].objection_count": {
+      "value": 0.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsmetrics[2].total_tokens": {
+      "value": 98.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "trapsmetrics[2].actual_llm_calls": {
+      "value": 1.0,
+      "source": "results/traps-s1/e2e.json"
+    },
+    "gsm8kseeds[0]": {
+      "value": 1.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8ktask_count": {
+      "value": 20.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kruns": {
+      "value": 60.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8ksummary.G0_single.runs": {
+      "value": 20.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8ksummary.G0_single.task_success_rate": {
+      "value": 0.7,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8ksummary.G0_single.error_rate": {
+      "value": 0.3,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8ksummary.G0_single.undetected_error_rate": {
+      "value": 0.3,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8ksummary.G0_single.mean_messages_sent": {
+      "value": 0.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8ksummary.G0_single.mean_bytes_sent": {
+      "value": 0.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8ksummary.G0_single.mean_llm_calls": {
+      "value": 1.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8ksummary.G0_single.mean_total_tokens": {
+      "value": 126.85,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8ksummary.G0_single.mean_duration_ms": {
+      "value": 5017.7045,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8ksummary.G0_single.mean_broadcast_drops": {
+      "value": 0.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8ksummary.G0_single.objection_rate": {
+      "value": 0.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8ksummary.G1_independent.runs": {
+      "value": 20.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8ksummary.G1_independent.task_success_rate": {
+      "value": 0.8,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8ksummary.G1_independent.error_rate": {
+      "value": 0.2,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8ksummary.G1_independent.undetected_error_rate": {
+      "value": 0.2,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8ksummary.G1_independent.mean_messages_sent": {
+      "value": 0.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8ksummary.G1_independent.mean_bytes_sent": {
+      "value": 0.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8ksummary.G1_independent.mean_llm_calls": {
+      "value": 3.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8ksummary.G1_independent.mean_total_tokens": {
+      "value": 384.9,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8ksummary.G1_independent.mean_duration_ms": {
+      "value": 14979.7627,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8ksummary.G1_independent.mean_broadcast_drops": {
+      "value": 0.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8ksummary.G1_independent.objection_rate": {
+      "value": 0.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8ksummary.G3_ohcobid_full.runs": {
+      "value": 20.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8ksummary.G3_ohcobid_full.task_success_rate": {
+      "value": 0.75,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8ksummary.G3_ohcobid_full.error_rate": {
+      "value": 0.25,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8ksummary.G3_ohcobid_full.undetected_error_rate": {
+      "value": 0.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8ksummary.G3_ohcobid_full.mean_messages_sent": {
+      "value": 5.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8ksummary.G3_ohcobid_full.mean_bytes_sent": {
+      "value": 1036.65,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8ksummary.G3_ohcobid_full.mean_llm_calls": {
+      "value": 1.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8ksummary.G3_ohcobid_full.mean_total_tokens": {
+      "value": 126.85,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8ksummary.G3_ohcobid_full.mean_duration_ms": {
+      "value": 4943.701115,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8ksummary.G3_ohcobid_full.mean_broadcast_drops": {
+      "value": 0.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8ksummary.G3_ohcobid_full.objection_rate": {
+      "value": 0.25,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kcalibration.agent_A.history_size": {
+      "value": 51.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kcalibration.agent_A.success_rate": {
+      "value": 0.705882,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kcalibration.agent_A.mean_bid": {
+      "value": 0.948358,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kcalibration.agent_B.history_size": {
+      "value": 1.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kcalibration.agent_B.success_rate": {
+      "value": 1.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kcalibration.agent_B.mean_bid": {
+      "value": 0.611437,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kcalibration.agent_C.history_size": {
+      "value": 8.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kcalibration.agent_C.success_rate": {
+      "value": 0.75,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kcalibration.agent_C.mean_bid": {
+      "value": 0.791765,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8knetwork.latency_seconds": {
+      "value": 0.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8knetwork.drop_probability": {
+      "value": 0.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kmetrics[0].seed": {
+      "value": 1.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kmetrics[0].messages_sent": {
+      "value": 0.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kmetrics[0].messages_received": {
+      "value": 0.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kmetrics[0].bytes_sent": {
+      "value": 0.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kmetrics[0].bytes_received": {
+      "value": 0.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kmetrics[0].retries": {
+      "value": 0.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kmetrics[0].transport_failures": {
+      "value": 0.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kmetrics[0].broadcast_drops": {
+      "value": 0.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kmetrics[0].llm_calls": {
+      "value": 1.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kmetrics[0].input_tokens": {
+      "value": 131.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kmetrics[0].output_tokens": {
+      "value": 1.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kmetrics[0].duration_ms": {
+      "value": 4814.1055,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kmetrics[0].objection_count": {
+      "value": 0.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kmetrics[0].total_tokens": {
+      "value": 132.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kmetrics[0].actual_llm_calls": {
+      "value": 1.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kmetrics[1].seed": {
+      "value": 1.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kmetrics[1].messages_sent": {
+      "value": 0.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kmetrics[1].messages_received": {
+      "value": 0.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kmetrics[1].bytes_sent": {
+      "value": 0.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kmetrics[1].bytes_received": {
+      "value": 0.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kmetrics[1].retries": {
+      "value": 0.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kmetrics[1].transport_failures": {
+      "value": 0.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kmetrics[1].broadcast_drops": {
+      "value": 0.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kmetrics[1].llm_calls": {
+      "value": 3.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kmetrics[1].input_tokens": {
+      "value": 393.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kmetrics[1].output_tokens": {
+      "value": 3.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kmetrics[1].duration_ms": {
+      "value": 15242.984,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kmetrics[1].objection_count": {
+      "value": 0.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kmetrics[1].total_tokens": {
+      "value": 396.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kmetrics[1].actual_llm_calls": {
+      "value": 3.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kmetrics[2].seed": {
+      "value": 1.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kmetrics[2].messages_sent": {
+      "value": 4.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kmetrics[2].messages_received": {
+      "value": 8.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kmetrics[2].bytes_sent": {
+      "value": 812.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kmetrics[2].bytes_received": {
+      "value": 1808.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kmetrics[2].retries": {
+      "value": 0.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kmetrics[2].transport_failures": {
+      "value": 0.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kmetrics[2].broadcast_drops": {
+      "value": 0.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kmetrics[2].mean_latency_ms": {
+      "value": 0.027375,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kmetrics[2].llm_calls": {
+      "value": 1.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kmetrics[2].input_tokens": {
+      "value": 131.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kmetrics[2].output_tokens": {
+      "value": 1.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kmetrics[2].duration_ms": {
+      "value": 5077.1132,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kmetrics[2].objection_count": {
+      "value": 0.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kmetrics[2].total_tokens": {
+      "value": 132.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
+    "gsm8kmetrics[2].actual_llm_calls": {
+      "value": 1.0,
+      "source": "results/gsm8k-s1/e2e.json"
+    },
     "multiseedseeds[0]": {
       "value": 0.0,
       "source": "results/multiseed_r2.json"
