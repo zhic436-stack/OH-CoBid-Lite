@@ -19,6 +19,7 @@ interface DemoState {
   sent: number;
   recv: number;
   lastFrame: string;
+  devices: string;
 }
 
 @Entry
@@ -29,7 +30,8 @@ struct DistributedDemo {
     peer: '',
     sent: 0,
     recv: 0,
-    lastFrame: '—'
+    lastFrame: '—',
+    devices: '（未启动）'
   };
 
   private hub: SessionHub | null = null;
@@ -91,6 +93,8 @@ struct DistributedDemo {
       hiTraceMeter.finishTrace('stage.bridge', 1003);
       logI('demo', 'stage=bridge ms=' + (Date.now() - tBridge));
       logI('demo', 'BridgeServer started, waiting for peer frames');
+      this.st.devices = this.server.devicesSummary();
+      logI('demo', 'devices=' + this.st.devices);
     } catch (e) {
       this.st.status = '接收端启动失败：' + (e as Error).message;
       logE('demo', 'startReceiver failed: ' + (e as Error).message);

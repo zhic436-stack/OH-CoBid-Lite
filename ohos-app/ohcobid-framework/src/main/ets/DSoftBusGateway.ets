@@ -526,6 +526,25 @@ class BridgeServer {
     });
   }
 
+  /**
+   * 返回当前发现到的设备列表（供 UI 展示）。GLM C-13。
+   *
+   * 单机环境（无对端）返回空数组 —— **这是正确结果，不是失败**。
+   */
+  devicesSummary(): string {
+    const list: Array<DeviceSnapshot> = this.roster.snapshot();
+    if (list.length === 0) {
+      return '（当前未发现其他设备）';
+    }
+    let out: string = '';
+    for (let i = 0; i < list.length; i++) {
+      const d: DeviceSnapshot = list[i];
+      out += d.device_name + '[' + d.device_id.substring(0, 8) + ']'
+        + (d.trusted ? ' ✓' : '') + '  ';
+    }
+    return out;
+  }
+
   async stop(): Promise<void> {
     this.hub.closeAll();
     this.roster.release();
