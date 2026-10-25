@@ -59,6 +59,24 @@ class ObjectionStatus:
 
 #: F1–F4 的严重度规则表（规则判定，**不花模型调用**）。
 #: 执行类问题（F3）不是"答案错"，所以严重度低，不足以阻断 Lock。
+class ExitReason:
+    """异议「退出阻断状态」的五种原因（评审 09）。
+
+    这个类存在的理由：**「不再阻断」不等于「问题已解决」**。
+    归档（`ARCHIVED`）既可能是「证据被推翻」，也可能是「超预算放弃」，
+    还有可能是「人工接受风险」——三者的业务含义完全不同，审计记录必须分开。
+
+    `is_resolved` 仍然把 `ARCHIVED` 算作已解决（保持既有实验语义不变），
+    但新增的 `is_genuinely_resolved` 只认 `RESOLVED`，且要求 `exit_reason` 不为空。
+    """
+
+    RESOLVED = "resolved"                    # 原 Agent 修正且再验证通过
+    EVIDENCE_REJECTED = "evidence_rejected"  # 异议的证据不成立，被驳回
+    UNVERIFIABLE = "unverifiable"            # 无法验证（校验器自身坏了 / 证据过期）
+    BUDGET_EXHAUSTED = "budget_exhausted"    # 修正预算耗尽，放弃
+    RISK_ACCEPTED = "risk_accepted"          # 人工接受风险
+
+
 class IllegalTransition(RuntimeError):
     """非法的异议状态迁移——出现即意味着审计链断了，必须立刻炸出来。"""
 
@@ -114,12 +132,18 @@ class Objection:
     evidence_ref: str
     status: str = ObjectionStatus.OPEN
     history: list[str] = field(default_factory=list)
+    #: 退出阻断状态的原因（见 :class:`ExitReason`）。空串表示尚未退出。
+    exit_reason: str = ""
 
-    def transition(self, status: str) -> None:
+    def transition(self, status: str, *, exit_reason: str | None = None) -> None:
         """状态迁移并留痕（history 就是给评委看的生命周期证据）。
 
         只允许 `LEGAL_TRANSITIONS` 里的迁移；同状态重复调用是幂等空操作。
         非法迁移直接抛 `IllegalTransition`——**审计链断了要立刻可见**，不能悄悄改状态。
+
+        :param exit_reason: 迁移到终态（`RESOLVED` / `REJECTED` / `ARCHIVED`）时的原因，
+            取值见 :class:`ExitReason`。**进终态却不给原因**，`is_genuinely_resolved`
+            就会返回假 —— 这是刻意的：审计记录必须能说明「为什么退出阻断」。
         """
         if status == self.status:
             return
@@ -130,10 +154,23 @@ class Objection:
             )
         self.status = status
         self.history.append(status)
+        if exit_reason is not None:
+            self.exit_reason = exit_reason
 
     @property
     def is_resolved(self) -> bool:
+        """**保持原语义不变**：`RESOLVED` 与 `ARCHIVED` 都算「已解决」。
+
+        ⚠️ 这个定义被评审第 09 条质疑：`ARCHIVED` 可能只是「超预算放弃」。
+        为不改动既有实验的判定语义，保留它；需要严格语义请用
+        :attr:`is_genuinely_resolved`。
+        """
         return self.status in (ObjectionStatus.RESOLVED, ObjectionStatus.ARCHIVED)
+
+    @property
+    def is_genuinely_resolved(self) -> bool:
+        """**严格版**：只有 `RESOLVED` 且**写明了 exit_reason** 才算「真的解决了」。"""
+        return self.status == ObjectionStatus.RESOLVED and bool(self.exit_reason)
 
     def to_payload(self) -> dict[str, Any]:
         return {
