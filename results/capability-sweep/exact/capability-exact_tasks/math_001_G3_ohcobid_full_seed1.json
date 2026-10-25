@@ -1,0 +1,82 @@
+{
+  "task_id": "math_001",
+  "method": "G3_ohcobid_full",
+  "seed": 1,
+  "input": {
+    "task_id": "math_001",
+    "category": "math",
+    "prompt": "计算 22 + 89 的结果。只需输出数字。"
+  },
+  "expected": 111,
+  "result": {
+    "method": "G3_ohcobid_full",
+    "task_id": "math_001",
+    "answer_text": "111",
+    "selected_agent": "agent_B",
+    "decision": "lock",
+    "statuses": {
+      "agent_A": "pass",
+      "agent_C": "pass"
+    },
+    "trace": [
+      "Bid agent_A = 0.4667",
+      "Bid agent_B = 0.8536",
+      "Bid agent_C = 0.6773",
+      "Score agent_A = 0.6255",
+      "Score agent_B = 1.4195",
+      "Score agent_C = 1.0531",
+      "Allocation -> agent_B",
+      "Cross-check agent_A -> pass",
+      "Cross-check agent_C -> pass",
+      "Lock -> lock"
+    ],
+    "error": null
+  },
+  "messages": [
+    "Bid agent_A = 0.4667",
+    "Bid agent_B = 0.8536",
+    "Bid agent_C = 0.6773",
+    "Score agent_A = 0.6255",
+    "Score agent_B = 1.4195",
+    "Score agent_C = 1.0531",
+    "Allocation -> agent_B",
+    "Cross-check agent_A -> pass",
+    "Cross-check agent_C -> pass",
+    "Lock -> lock"
+  ],
+  "metrics": {
+    "method": "G3_ohcobid_full",
+    "task_id": "math_001",
+    "category": "math",
+    "seed": 1,
+    "correct": true,
+    "error_kind": null,
+    "quality_reason": null,
+    "error_detected": null,
+    "messages_sent": 4,
+    "messages_received": 8,
+    "bytes_sent": 814,
+    "bytes_received": 1812,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": 0.02784999378491193,
+    "llm_calls": 1,
+    "input_tokens": 5,
+    "output_tokens": 1,
+    "duration_ms": 1.5578999882563949,
+    "selected_agent": "agent_B",
+    "decision": "lock",
+    "objection_count": 0,
+    "total_tokens": 6,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "9ec3c27",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

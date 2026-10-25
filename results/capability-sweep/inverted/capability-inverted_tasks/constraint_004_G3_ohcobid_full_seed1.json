@@ -1,0 +1,85 @@
+{
+  "task_id": "constraint_004",
+  "method": "G3_ohcobid_full",
+  "seed": 1,
+  "input": {
+    "task_id": "constraint_004",
+    "category": "constraint",
+    "prompt": "已知约束：x + y = 9，x - y = 5。求同时满足这两条约束的 x 与 y。输出一个 JSON 对象，包含键 x 和 y，值为整数。"
+  },
+  "expected": {
+    "x": 7,
+    "y": 2
+  },
+  "result": {
+    "method": "G3_ohcobid_full",
+    "task_id": "constraint_004",
+    "answer_text": "{\"x\": \"__wrong__\", \"y\": 2}",
+    "selected_agent": "agent_A",
+    "decision": "lock_disputed",
+    "statuses": {
+      "agent_B": "objection",
+      "agent_C": "objection"
+    },
+    "trace": [
+      "Bid agent_A = 0.9585",
+      "Bid agent_B = 0.1230",
+      "Bid agent_C = 0.4414",
+      "Score agent_A = 1.6125",
+      "Score agent_B = -0.0328",
+      "Score agent_C = 0.5746",
+      "Allocation -> agent_A",
+      "Cross-check agent_B -> objection",
+      "Cross-check agent_C -> objection",
+      "Lock -> lock_disputed"
+    ],
+    "error": null
+  },
+  "messages": [
+    "Bid agent_A = 0.9585",
+    "Bid agent_B = 0.1230",
+    "Bid agent_C = 0.4414",
+    "Score agent_A = 1.6125",
+    "Score agent_B = -0.0328",
+    "Score agent_C = 0.5746",
+    "Allocation -> agent_A",
+    "Cross-check agent_B -> objection",
+    "Cross-check agent_C -> objection",
+    "Lock -> lock_disputed"
+  ],
+  "metrics": {
+    "method": "G3_ohcobid_full",
+    "task_id": "constraint_004",
+    "category": "constraint",
+    "seed": 1,
+    "correct": false,
+    "error_kind": "F1_schema",
+    "quality_reason": "变量 x 的值不是数字: '__wrong__'",
+    "error_detected": true,
+    "messages_sent": 8,
+    "messages_received": 12,
+    "bytes_sent": 1818,
+    "bytes_received": 2870,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": 0.03941666606503228,
+    "llm_calls": 1,
+    "input_tokens": 17,
+    "output_tokens": 6,
+    "duration_ms": 0.6454000249505043,
+    "selected_agent": "agent_A",
+    "decision": "lock_disputed",
+    "objection_count": 2,
+    "total_tokens": 23,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "9ec3c27",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

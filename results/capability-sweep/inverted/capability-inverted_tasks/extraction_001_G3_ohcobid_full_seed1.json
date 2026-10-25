@@ -1,0 +1,87 @@
+{
+  "task_id": "extraction_001",
+  "method": "G3_ohcobid_full",
+  "seed": 1,
+  "input": {
+    "task_id": "extraction_001",
+    "category": "extraction",
+    "prompt": "从下面的文本中抽取字段，输出一个 JSON 对象，包含键 order_id、customer、amount、date。文本：「订单号 SO48006，客户 王强，金额 9798 元，下单日期 2026-09-03。」"
+  },
+  "expected": {
+    "order_id": "SO48006",
+    "customer": "王强",
+    "amount": 9798,
+    "date": "2026-09-03"
+  },
+  "result": {
+    "method": "G3_ohcobid_full",
+    "task_id": "extraction_001",
+    "answer_text": "{\"order_id\": \"SO48006\", \"customer\": \"王强\", \"amount\": 9798, \"date\": \"2026-09-03\"}",
+    "selected_agent": "agent_A",
+    "decision": "lock",
+    "statuses": {
+      "agent_B": "pass",
+      "agent_C": "pass"
+    },
+    "trace": [
+      "Bid agent_A = 0.9977",
+      "Bid agent_B = 0.0544",
+      "Bid agent_C = 0.4210",
+      "Score agent_A = 1.6885",
+      "Score agent_B = -0.2174",
+      "Score agent_C = 0.5256",
+      "Allocation -> agent_A",
+      "Cross-check agent_B -> pass",
+      "Cross-check agent_C -> pass",
+      "Lock -> lock"
+    ],
+    "error": null
+  },
+  "messages": [
+    "Bid agent_A = 0.9977",
+    "Bid agent_B = 0.0544",
+    "Bid agent_C = 0.4210",
+    "Score agent_A = 1.6885",
+    "Score agent_B = -0.2174",
+    "Score agent_C = 0.5256",
+    "Allocation -> agent_A",
+    "Cross-check agent_B -> pass",
+    "Cross-check agent_C -> pass",
+    "Lock -> lock"
+  ],
+  "metrics": {
+    "method": "G3_ohcobid_full",
+    "task_id": "extraction_001",
+    "category": "extraction",
+    "seed": 1,
+    "correct": true,
+    "error_kind": null,
+    "quality_reason": null,
+    "error_detected": null,
+    "messages_sent": 4,
+    "messages_received": 8,
+    "bytes_sent": 932,
+    "bytes_received": 2048,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": 0.020225008483976126,
+    "llm_calls": 1,
+    "input_tokens": 27,
+    "output_tokens": 19,
+    "duration_ms": 0.4963999963365495,
+    "selected_agent": "agent_A",
+    "decision": "lock",
+    "objection_count": 0,
+    "total_tokens": 46,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "9ec3c27",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

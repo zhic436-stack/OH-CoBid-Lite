@@ -1,0 +1,85 @@
+{
+  "task_id": "conflict_005",
+  "method": "G3_ohcobid_full",
+  "seed": 1,
+  "input": {
+    "task_id": "conflict_005",
+    "category": "conflict",
+    "prompt": "下面 4 条规则中，有两条互相冲突。请找出它们，输出一个 JSON 数组，元素为规则编号。规则：1) 连接 Wi-Fi 时允许后台同步；2) 电池电量低于 20% 时进入省电模式；3) 收到高优先级通知时静音不提醒；4) 收到高优先级通知时响铃提醒"
+  },
+  "expected": [
+    3,
+    4
+  ],
+  "result": {
+    "method": "G3_ohcobid_full",
+    "task_id": "conflict_005",
+    "answer_text": "[3, 4, \"__wrong__\"]",
+    "selected_agent": "agent_B",
+    "decision": "lock_disputed",
+    "statuses": {
+      "agent_A": "objection",
+      "agent_C": "objection"
+    },
+    "trace": [
+      "Bid agent_A = 0.4520",
+      "Bid agent_B = 0.8674",
+      "Bid agent_C = 0.6818",
+      "Score agent_A = 0.6182",
+      "Score agent_B = 1.4214",
+      "Score agent_C = 1.0805",
+      "Allocation -> agent_B",
+      "Cross-check agent_A -> objection",
+      "Cross-check agent_C -> objection",
+      "Lock -> lock_disputed"
+    ],
+    "error": null
+  },
+  "messages": [
+    "Bid agent_A = 0.4520",
+    "Bid agent_B = 0.8674",
+    "Bid agent_C = 0.6818",
+    "Score agent_A = 0.6182",
+    "Score agent_B = 1.4214",
+    "Score agent_C = 1.0805",
+    "Allocation -> agent_B",
+    "Cross-check agent_A -> objection",
+    "Cross-check agent_C -> objection",
+    "Lock -> lock_disputed"
+  ],
+  "metrics": {
+    "method": "G3_ohcobid_full",
+    "task_id": "conflict_005",
+    "category": "conflict",
+    "seed": 1,
+    "correct": false,
+    "error_kind": "F4_verifiable",
+    "quality_reason": "集合不匹配: 期望 ['3', '4']，实际 ['3', '4', '__wrong__']",
+    "error_detected": true,
+    "messages_sent": 8,
+    "messages_received": 12,
+    "bytes_sent": 1853,
+    "bytes_received": 2886,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": 0.04450001870281994,
+    "llm_calls": 1,
+    "input_tokens": 31,
+    "output_tokens": 4,
+    "duration_ms": 0.7517000194638968,
+    "selected_agent": "agent_B",
+    "decision": "lock_disputed",
+    "objection_count": 2,
+    "total_tokens": 35,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "9ec3c27",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

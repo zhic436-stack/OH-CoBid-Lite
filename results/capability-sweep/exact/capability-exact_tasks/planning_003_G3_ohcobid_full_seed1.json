@@ -1,0 +1,88 @@
+{
+  "task_id": "planning_003",
+  "method": "G3_ohcobid_full",
+  "seed": 1,
+  "input": {
+    "task_id": "planning_003",
+    "category": "planning",
+    "prompt": "有 5 个任务：T4、T5、T2、T1、T3。依赖关系：T4 必须在 T2 之前；T4 必须在 T1 之前；T1 必须在 T3 之前。请给出一个满足全部依赖的执行顺序，输出 JSON 数组，元素为任务名。"
+  },
+  "expected": [
+    "T4",
+    "T5",
+    "T2",
+    "T1",
+    "T3"
+  ],
+  "result": {
+    "method": "G3_ohcobid_full",
+    "task_id": "planning_003",
+    "answer_text": "[\"T4\", \"T5\", \"T2\", \"T1\", \"T3\"]",
+    "selected_agent": "agent_B",
+    "decision": "lock",
+    "statuses": {
+      "agent_A": "pass",
+      "agent_C": "pass"
+    },
+    "trace": [
+      "Bid agent_A = 0.5817",
+      "Bid agent_B = 0.9478",
+      "Bid agent_C = 0.7568",
+      "Score agent_A = 0.8412",
+      "Score agent_B = 1.6393",
+      "Score agent_C = 1.2554",
+      "Allocation -> agent_B（探索配额）",
+      "Cross-check agent_A -> pass",
+      "Cross-check agent_C -> pass",
+      "Lock -> lock"
+    ],
+    "error": null
+  },
+  "messages": [
+    "Bid agent_A = 0.5817",
+    "Bid agent_B = 0.9478",
+    "Bid agent_C = 0.7568",
+    "Score agent_A = 0.8412",
+    "Score agent_B = 1.6393",
+    "Score agent_C = 1.2554",
+    "Allocation -> agent_B（探索配额）",
+    "Cross-check agent_A -> pass",
+    "Cross-check agent_C -> pass",
+    "Lock -> lock"
+  ],
+  "metrics": {
+    "method": "G3_ohcobid_full",
+    "task_id": "planning_003",
+    "category": "planning",
+    "seed": 1,
+    "correct": true,
+    "error_kind": null,
+    "quality_reason": null,
+    "error_detected": null,
+    "messages_sent": 4,
+    "messages_received": 8,
+    "bytes_sent": 864,
+    "bytes_received": 1912,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": 0.02172501990571618,
+    "llm_calls": 1,
+    "input_tokens": 25,
+    "output_tokens": 7,
+    "duration_ms": 0.5293999565765262,
+    "selected_agent": "agent_B",
+    "decision": "lock",
+    "objection_count": 0,
+    "total_tokens": 32,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "9ec3c27",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

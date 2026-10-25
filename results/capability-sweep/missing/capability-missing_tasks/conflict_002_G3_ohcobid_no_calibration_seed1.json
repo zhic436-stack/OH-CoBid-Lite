@@ -1,0 +1,85 @@
+{
+  "task_id": "conflict_002",
+  "method": "G3_ohcobid_no_calibration",
+  "seed": 1,
+  "input": {
+    "task_id": "conflict_002",
+    "category": "conflict",
+    "prompt": "下面 4 条规则中，有两条互相冲突。请找出它们，输出一个 JSON 数组，元素为规则编号。规则：1) 收到高优先级通知时响铃提醒；2) 连接 Wi-Fi 时允许后台同步；3) 电池电量低于 20% 时保持性能模式；4) 电池电量低于 20% 时进入省电模式"
+  },
+  "expected": [
+    3,
+    4
+  ],
+  "result": {
+    "method": "G3_ohcobid_no_calibration",
+    "task_id": "conflict_002",
+    "answer_text": "[3, 4, \"__wrong__\"]",
+    "selected_agent": "agent_C",
+    "decision": "lock_disputed",
+    "statuses": {
+      "agent_A": "objection",
+      "agent_B": "objection"
+    },
+    "trace": [
+      "Bid agent_A = 0.6035",
+      "Bid agent_B = 0.7196",
+      "Bid agent_C = 0.7570",
+      "Score agent_A = 0.8986",
+      "Score agent_B = 1.1054",
+      "Score agent_C = 1.2625",
+      "Allocation -> agent_C",
+      "Cross-check agent_A -> objection",
+      "Cross-check agent_B -> objection",
+      "Lock -> lock_disputed"
+    ],
+    "error": null
+  },
+  "messages": [
+    "Bid agent_A = 0.6035",
+    "Bid agent_B = 0.7196",
+    "Bid agent_C = 0.7570",
+    "Score agent_A = 0.8986",
+    "Score agent_B = 1.1054",
+    "Score agent_C = 1.2625",
+    "Allocation -> agent_C",
+    "Cross-check agent_A -> objection",
+    "Cross-check agent_B -> objection",
+    "Lock -> lock_disputed"
+  ],
+  "metrics": {
+    "method": "G3_ohcobid_no_calibration",
+    "task_id": "conflict_002",
+    "category": "conflict",
+    "seed": 1,
+    "correct": false,
+    "error_kind": "F4_verifiable",
+    "quality_reason": "集合不匹配: 期望 ['3', '4']，实际 ['3', '4', '__wrong__']",
+    "error_detected": true,
+    "messages_sent": 8,
+    "messages_received": 12,
+    "bytes_sent": 1853,
+    "bytes_received": 2886,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": 0.06651666869098942,
+    "llm_calls": 1,
+    "input_tokens": 32,
+    "output_tokens": 4,
+    "duration_ms": 0.9550999966450036,
+    "selected_agent": "agent_C",
+    "decision": "lock_disputed",
+    "objection_count": 2,
+    "total_tokens": 36,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "9ec3c27",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "true_skills": {
+    "agent_A": 0.5,
+    "agent_B": 0.9,
+    "agent_C": 0.7
+  },
+  "stale_true_skills": {
+    "agent_A": 0.5,
+    "agent_B": 0.3,
+    "agent_C": 0.7
+  },
+  "configs": {
+    "exact": {
+      "agent_A": 0.5,
+      "agent_B": 0.9,
+      "agent_C": 0.7
+    },
+    "missing": {
+      "agent_A": 0.7,
+      "agent_B": 0.7,
+      "agent_C": 0.7
+    },
+    "inverted": {
+      "agent_A": 0.9,
+      "agent_B": 0.1,
+      "agent_C": 0.5
+    },
+    "stale": {
+      "agent_A": 0.5,
+      "agent_B": 0.9,
+      "agent_C": 0.7
+    }
+  },
+  "results": {
+    "exact": {
+      "skills": {
+        "agent_A": 0.5,
+        "agent_B": 0.9,
+        "agent_C": 0.7
+      },
+      "capabilities": {
+        "agent_A": 0.5,
+        "agent_B": 0.9,
+        "agent_C": 0.7
+      },
+      "summary": {
+        "G3_ohcobid_full": {
+          "runs": 30,
+          "task_success_rate": 0.9,
+          "error_rate": 0.1,
+          "undetected_error_rate": 0.0,
+          "mean_messages_sent": 4.4,
+          "mean_bytes_sent": 957.3666666666667,
+          "mean_llm_calls": 1,
+          "mean_total_tokens": 27.966666666666665,
+          "mean_duration_ms": 0.8312133315484971,
+          "mean_broadcast_drops": 0,
+          "objection_rate": 0.1
+        },
+        "G3_ohcobid_no_calibration": {
+          "runs": 30,
+          "task_success_rate": 0.9333333333333333,
+          "error_rate": 0.06666666666666667,
+          "undetected_error_rate": 0.0,
+          "mean_messages_sent": 4.266666666666667,
+          "mean_bytes_sent": 920.6,
+          "mean_llm_calls": 1,
+          "mean_total_tokens": 27.866666666666667,
+          "mean_duration_ms": 0.5465933296363801,
+          "mean_broadcast_drops": 0,
+          "objection_rate": 0.06666666666666667
+        }
+      }
+    },
+    "missing": {
+      "skills": {
+        "agent_A": 0.5,
+        "agent_B": 0.9,
+        "agent_C": 0.7
+      },
+      "capabilities": {
+        "agent_A": 0.7,
+        "agent_B": 0.7,
+        "agent_C": 0.7
+      },
+      "summary": {
+        "G3_ohcobid_full": {
+          "runs": 30,
+          "task_success_rate": 0.5333333333333333,
+          "error_rate": 0.4666666666666667,
+          "undetected_error_rate": 0.0,
+          "mean_messages_sent": 5.866666666666666,
+          "mean_bytes_sent": 1321.4333333333334,
+          "mean_llm_calls": 1,
+          "mean_total_tokens": 28.666666666666668,
+          "mean_duration_ms": 0.576650002039969,
+          "mean_broadcast_drops": 0,
+          "objection_rate": 0.4666666666666667
+        },
+        "G3_ohcobid_no_calibration": {
+          "runs": 30,
+          "task_success_rate": 0.5,
+          "error_rate": 0.5,
+          "undetected_error_rate": 0.0,
+          "mean_messages_sent": 6,
+          "mean_bytes_sent": 1357.9666666666667,
+          "mean_llm_calls": 1,
+          "mean_total_tokens": 28.766666666666666,
+          "mean_duration_ms": 0.6166466608798752,
+          "mean_broadcast_drops": 0,
+          "objection_rate": 0.5
+        }
+      }
+    },
+    "inverted": {
+      "skills": {
+        "agent_A": 0.5,
+        "agent_B": 0.9,
+        "agent_C": 0.7
+      },
+      "capabilities": {
+        "agent_A": 0.9,
+        "agent_B": 0.1,
+        "agent_C": 0.5
+      },
+      "summary": {
+        "G3_ohcobid_full": {
+          "runs": 30,
+          "task_success_rate": 0.5,
+          "error_rate": 0.5,
+          "undetected_error_rate": 0.0,
+          "mean_messages_sent": 6,
+          "mean_bytes_sent": 1352.6666666666667,
+          "mean_llm_calls": 1,
+          "mean_total_tokens": 28.8,
+          "mean_duration_ms": 0.7463499981289109,
+          "mean_broadcast_drops": 0,
+          "objection_rate": 0.5
+        },
+        "G3_ohcobid_no_calibration": {
+          "runs": 30,
+          "task_success_rate": 0.4666666666666667,
+          "error_rate": 0.5333333333333333,
+          "undetected_error_rate": 0.0,
+          "mean_messages_sent": 6.133333333333334,
+          "mean_bytes_sent": 1378.7,
+          "mean_llm_calls": 1,
+          "mean_total_tokens": 28.866666666666667,
+          "mean_duration_ms": 0.5809466742600004,
+          "mean_broadcast_drops": 0,
+          "objection_rate": 0.5333333333333333
+        }
+      }
+    },
+    "stale": {
+      "skills": {
+        "agent_A": 0.5,
+        "agent_B": 0.3,
+        "agent_C": 0.7
+      },
+      "capabilities": {
+        "agent_A": 0.5,
+        "agent_B": 0.9,
+        "agent_C": 0.7
+      },
+      "summary": {
+        "G3_ohcobid_full": {
+          "runs": 30,
+          "task_success_rate": 0.3,
+          "error_rate": 0.7,
+          "undetected_error_rate": 0.0,
+          "mean_messages_sent": 6.8,
+          "mean_bytes_sent": 1549.3666666666666,
+          "mean_llm_calls": 1,
+          "mean_total_tokens": 29.266666666666666,
+          "mean_duration_ms": 0.6215633300598711,
+          "mean_broadcast_drops": 0,
+          "objection_rate": 0.7
+        },
+        "G3_ohcobid_no_calibration": {
+          "runs": 30,
+          "task_success_rate": 0.3,
+          "error_rate": 0.7,
+          "undetected_error_rate": 0.0,
+          "mean_messages_sent": 6.8,
+          "mean_bytes_sent": 1542.5,
+          "mean_llm_calls": 1,
+          "mean_total_tokens": 29.2,
+          "mean_duration_ms": 0.6640566629357636,
+          "mean_broadcast_drops": 0,
+          "objection_rate": 0.7
+        }
+      }
+    }
+  }
+}

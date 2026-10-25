@@ -1,0 +1,82 @@
+{
+  "task_id": "math_005",
+  "method": "G3_ohcobid_full",
+  "seed": 1,
+  "input": {
+    "task_id": "math_005",
+    "category": "math",
+    "prompt": "计算 79 + 98 的结果。只需输出数字。"
+  },
+  "expected": 177,
+  "result": {
+    "method": "G3_ohcobid_full",
+    "task_id": "math_005",
+    "answer_text": "178",
+    "selected_agent": "agent_A",
+    "decision": "lock_disputed",
+    "statuses": {
+      "agent_B": "objection",
+      "agent_C": "objection"
+    },
+    "trace": [
+      "Bid agent_A = 0.4149",
+      "Bid agent_B = 0.8375",
+      "Bid agent_C = 0.6015",
+      "Score agent_A = 0.4881",
+      "Score agent_B = 1.3990",
+      "Score agent_C = 0.9097",
+      "Allocation -> agent_A（探索配额）",
+      "Cross-check agent_B -> objection",
+      "Cross-check agent_C -> objection",
+      "Lock -> lock_disputed"
+    ],
+    "error": null
+  },
+  "messages": [
+    "Bid agent_A = 0.4149",
+    "Bid agent_B = 0.8375",
+    "Bid agent_C = 0.6015",
+    "Score agent_A = 0.4881",
+    "Score agent_B = 1.3990",
+    "Score agent_C = 0.9097",
+    "Allocation -> agent_A（探索配额）",
+    "Cross-check agent_B -> objection",
+    "Cross-check agent_C -> objection",
+    "Lock -> lock_disputed"
+  ],
+  "metrics": {
+    "method": "G3_ohcobid_full",
+    "task_id": "math_005",
+    "category": "math",
+    "seed": 1,
+    "correct": false,
+    "error_kind": "F4_verifiable",
+    "quality_reason": "期望 177.0，实际 178.0",
+    "error_detected": true,
+    "messages_sent": 8,
+    "messages_received": 12,
+    "bytes_sent": 1723,
+    "bytes_received": 2722,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": 0.06188333888227741,
+    "llm_calls": 1,
+    "input_tokens": 5,
+    "output_tokens": 1,
+    "duration_ms": 0.8411000017076731,
+    "selected_agent": "agent_A",
+    "decision": "lock_disputed",
+    "objection_count": 2,
+    "total_tokens": 6,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "9ec3c27",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}
