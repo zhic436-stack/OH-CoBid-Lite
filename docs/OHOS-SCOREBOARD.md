@@ -13,7 +13,7 @@
 | 实际调用的 API 家族 | **15 个**（`net.http`、`net.socket`、`distributedDeviceManager`、`abilityConnectionManager`、`cryptoFramework`、`ability.common`、`UIAbility`、`abilityAccessCtrl`、`resourceManager`、`router`、`util`、ArkUI、`window`、`hilog`、`hiTraceChain`、`hiTraceMeter`）|
 | API 调用点（含重复） | **23 处** |
 | **编译通过**的调用点 | **23 处**（2026-10-25 16:52 BUILD SUCCESSFUL）|
-| **运行验证**的调用点 | **15 处 L3**；1 处 L2（`window`，仅在测试宿主里）；**0 处未实现** |
+| **运行验证**的调用点 | **16 处 L3**；**2 处 L2**（`abilityConnectionManager`、`window`）；**0 处未实现** |
 | 声明的权限 | **2 个** |
 
 ---
@@ -30,7 +30,7 @@
 | **网络** | `@ohos.net.http` | 1 处 | **L3** | 连主机只读控制台；`NETSTACK: size:475`（`EMULATOR-RUN-RECORD.md`）|
 | **网络** | `@ohos.net.socket` | 2 处（server + **client**）| **L3** ✅ | 桥监听 `127.0.0.1:9527`（`netstat` 实录）；**设备发起的 A→B 连接**：`ping-peer OK dest=10.0.2.2:29532 peerBid=0.858105` |
 | **分布式硬件** | `@ohos.distributedDeviceManager` | 7 处 | **L3** | `StartDeviceDiscover` 真执行 + `devices=` 业务日志。**边界**：双模拟器各自 NAT（都是 `10.0.2.15`），`nStackX` 组播不通，`devices=` 恒为空 —— 见 `C14-C15-DUAL-EMULATOR-RESULT.md` |
-| **分布式硬件** | `abilityConnectionManager` | 1 处 | **L2** | 会话创建 API 已编译；**未验证**（需要互信对端，模拟器起不来）|
+| **分布式硬件** | `abilityConnectionManager` | 1 处 | **L2** | 会话创建 API 已编译（`BUILD SUCCESSFUL`）；**未验证** —— 它需要 hichain 互信对端，而双模拟器各自 NAT（都 `10.0.2.15`）、`nStackX` 组播发现不通，`devices=` 恒为空，所以根本走不到「建会话」这一步 |
 | **安全** | `@kit.CryptoArchitectureKit`（`cryptoFramework`）| 1 处 | **L3** ✅ | SHA-512 做 MT19937 种子；`mt19937 check: random=0.753466810348039` 与 Python 逐位一致 |
 | **应用框架** | `@ohos.app.ability.common` | 1 处 | **L3** | `Context` 注入 `BridgeServer` 构造 |
 | **应用框架** | `@ohos.app.ability.UIAbility` | 1 处 | **L3** | `EntryAbility` 正常运行（`state #FOREGROUND`）|
@@ -122,7 +122,7 @@ Namespace 'distributedDeviceManager' has no exported member 'DiscoverSuccessEven
 |---|---|---|
 | 子系统覆盖 | **5 个家族** | 通信 / 分布式硬件 / **安全** / 数据与资源 / 应用框架 / DFX |
 | API 家族 | **15 个** | 见第二节；每个 L3 都能指到具体日志行 |
-| 调用深度 | **L3 15 处 / L2 1 处 / 未实现 0 处** | L2 是 `window`（仅测试宿主）；`hiAppEvent` 2026-10-26 已上机跑通 |
+| 调用深度 | **L3 16 处 / L2 2 处 / 未实现 0 处** | L2 是 `abilityConnectionManager`（需要 hichain 互信对端，双模拟器 NAT 使 DSoftBus 发现不通）与 `window`（仅测试宿主）；`hiAppEvent` 2026-10-26 已上机跑通 |
 | **hypium 单测** | **16 / 16 Pass**（设备实测）| 2026-10-26 03:55 `aa test ... -m entry_test -s unittest OpenHarmonyTestRunner` → `Tests run: 16, Failure: 0, Error: 0, Pass: 16`，`ResultCode: 0`。覆盖 Bid 基元 / 离线快照解析 / VDR 状态机 12 条不变量。证据 `docs/evidence/hypium-16-tests-l3-20261026.txt`。**注意**：`hvigor test` 只编译不运行，执行证据要看 `aa test` |
 | 编译通过 | **23 处** | `BUILD SUCCESSFUL`，2026-10-25 |
 | 权限最小化 | **2 个**（`INTERNET` + `DISTRIBUTED_DATASYNC`）| 后者只在跨设备协商真的用上时才加 |

@@ -172,6 +172,47 @@ if hap.is_file():
           not stale,
           "；".join(stale[:3]))
 
+# ── 6. 计分板总览数字与 API 表逐行自洽 ──────────────────────────
+#: `docs/OHOS-SCOREBOARD.md` 顶部写了「N 处 L3 / M 处 L2 / K 处未实现」，
+#: 这些数字会和下面的 API 表逐行脱节（2026-10-26 就发现写成 15/1/0，
+#: 实际是 16/2/0 —— 因为 hiAppEvent 从 L2 升到 L3 时只改了大标题没改计数）。
+#: 这里直接数表，不信任手写的汇总。
+import re as _re
+
+_score = ROOT / "docs" / "OHOS-SCOREBOARD.md"
+if _score.is_file():
+    _lines = _score.read_text(encoding="utf-8").split("\n")
+    _l3 = _l2 = _none = 0
+    # API 表的数据行：以 "| **子系统**" 开头且在「子系统 | API | 调用点 | 深度 | 证据」表头之下
+    _in_api_table = False
+    for _l in _lines:
+        if _l.startswith("|") and "子系统" in _l and "API" in _l and "深度" in _l:
+            _in_api_table = True
+            continue
+        if _in_api_table:
+            if not _l.startswith("|"):
+                _in_api_table = False
+                continue
+            if _l.startswith("|---"):
+                continue
+            if not _l.startswith("| **"):
+                continue
+            if "L3" in _l:
+                _l3 += 1
+            elif "L2" in _l:
+                _l2 += 1
+            elif "❌" in _l or "未实现" in _l:
+                _none += 1
+    # 顶部总览：找「N 处 L3」
+    _head = "\n".join(_lines[:40])
+    _m3 = _re.search(r"\*\*(\d+) 处 L3\*\*", _head)
+    _m2 = _re.search(r"(\d+) 处 L2", _head)
+    _declared3 = int(_m3.group(1)) if _m3 else -1
+    _declared2 = int(_m2.group(1)) if _m2 else -1
+    check("计分板总览的 L3 数 == API 表实际行数",
+          f"声明 {_declared3} / 实际 {_l3}", _declared3 == _l3)
+    check("计分板总览的 L2 数 == API 表实际行数",
+          f"声明 {_declared2} / 实际 {_l2}", _declared2 == _l2)
 # ── 输出 ─────────────────────────────────────────────────────────
 w = max(len(c) for c, _, _, _ in rows) if rows else 10
 print("=" * (w + 44))
