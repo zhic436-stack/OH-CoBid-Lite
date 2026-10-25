@@ -1,0 +1,268 @@
+# 评审 10 条：逐条回应
+
+> 每条给三样东西：**结论 / 证据 / 还差什么**。
+> 「已做」的必须能在仓库里追到文件；「未做」的不含糊。
+
+---
+
+## 先说一条本项目的真实结构问题：**项目里有三套 VDR 实现**
+
+> **更正声明**：本文档初稿曾断言「README 描述的 VDR 状态机不存在」。
+> **那个判断是错的**，因为我只查了 `cobid_objection.py` 和 `vdc_lite.py`，
+> 漏了 `src/ohcobid/protocol/vdr.py`。核实后：**README 写的状态机确实存在于该文件**，
+> 且 `LEGAL_TRANSITIONS` 白名单与文档描述一致。此处保留更正记录。
+
+| 实现 | 状态 | severity | 谁在用 |
+|---|---|---|---|
+| `src/ohcobid/protocol/vdr.py` | `OPEN → VERIFYING → VALIDATED → RESOLVED → ARCHIVED`（含 `REJECTED`）| 未在本文核实 | **README 与 `DIAGRAMS.md` 描述的是这一套** |
+| `src/ohcobid/baselines/cobid_objection.py` | `VALIDATED / DISPUTED / RESOLVED / UNRESOLVED` | **数值** `0.8/0.9/1.0` | **900 次主实验跑的是这一套** |
+| `engine/vdc_lite.py` | `OPEN / VALIDATED / REJECTED / RESOLVED / CONFLICTED / UNRESOLVED` | **枚举** `blocking/major/minor` | engine 内核 |
+
+**真正的问题是**：**README 描述的那套（`protocol/vdr.py`）不是跑实验的那套
+（`cobid_objection.py`）**。评委会发现「图上的状态机」和「实验用的状态机」不是同一个文件。
+
+**这不影响实验结论的正确性**（`cobid_objection.py` 自己是一致的、有注释说明其 `lock_disputed` 语义更严格），
+但**必须说清楚哪套是哪个**，否则「图与代码对不上」会被当成造假。
+
+**处理**：本轮新增本文档说明三套的区别；`README:296/408` 已补一句指向 `cobid_objection.py`。
+
+---
+
+## 01 · 赛道一技术定位
+
+**结论**：**我们的创新不在 OpenHarmony 内核/驱动层，在「协作协议 + 异议门控」层。**
+这一点必须主动说清，而不是让评��自己猜。
+
+**证据**（可核实的 OpenHarmony 实际作用）：
+
+| OpenHarmony 在项目里承担什么 | 证据 |
+|---|---|
+| 提供设备发现与组网（hichain 信任 + CoAP） | QEMU 双节点 run：`docs/CROSS-NODE-EVIDENCE.md`（两节点 networkId、join 返回码、sessionId=1） |
+| 提供字节传输通道（DSoftBus session） | 同上：双向 **17 字节**，`SEND_OK` / `RECEIVED` 双端记录 |
+| 承载原生 ArkTS 应用 | 模拟器实测：`install bundle successfully`、`state #FOREGROUND`、两张界面截图（`docs/EMULATOR-RUN-RECORD.md`） |
+| 提供 ArkTS 侧网关（把桥接协议接到 DSoftBus） | `adapters/ohos/DSoftBusGateway.ets`（**仅编译，未运行**） |
+
+**与普通 Python 多 Agent 框架的实质区别**（这是评审真正要的）：
+
+1. **传输可替换且已验证**：协议层 `src/ohcobid/transport/base.py` 定义接口，
+   loopback / TCP 网关 / DSoftBus 三个后端，**协议代码一行不改**（`docs/FIVE-LAYER-STACK.md` 第 2 层）；
+2. **异议是协议对象，不是提示词**：`MessageKind.BID/OBJECTION` 在传输层是**一等消息**，
+   走的是与 Bid 同一套传输（`cobid.py:108` 起）；
+3. **锁定由程序判定，不由模型自觉**：`decision = base.decision if record.lock_allowed else "lock_disputed"`
+   （`cobid_objection.py:113`）——模型无法说服系统放行。
+
+**还差什么**：
+- ❌ **OpenHarmony 真机未部署**（没有设备）
+- ⚠️ **ArkTS 网关仅编译未运行**
+- ⚠️ **Agent 级跨节点用的是本地 TCP 网关，不是 DSoftBus**
+
+---
+
+## 02 · Bid 是否偷看答案
+
+**结论：没有。三条代码证据。**
+
+**证据**：
+
+1. **签名里没有答案**
+```python
+def propose_bid(self, task_id: str, *, seed: int = 0, task_prompt: str | None = None) -> Bid:
+    # :param task_prompt: 任务内容。**本实现并不使用它**
+    raw_bid = clip(self.capability + rng.uniform(-0.1, 0.1), 0.0, 1.0)
+```
+（`src/ohcobid/agents/agent.py:96-111`）
+
+2. **调用点传了任务，函数忽略它**（`src/ohcobid/baselines/cobid.py:100-102`）
+
+3. **capability 是硬编码常量，且与真实能力故意反相关**
+```python
+DEFAULT_CAPABILITIES = {"agent_A": 0.95, "agent_B": 0.6, "agent_C": 0.75}
+```
+mock 模式下真实 skill：`A=0.50, B=0.90, C=0.70`（`factory.py:12-16`）
+⇒ 初始排序 `A>C>B`，而真实最优是 `B` ⇒ **若程序偷看答案，它就该选 B**
+
+**还差什么**：
+- ❌ **capability 误差的影响未测** —— 那是 08 的活
+- ❌ 真实模型下 capability 与真实能力的关系未知（只测了 mock）
+
+---
+
+## 03 · 100% 成功率不能推导普遍可靠
+
+**结论：已有部分材料，但缺「更难 / 信息不完整 / 误导性证据」的任务。**
+
+**已有的**：
+- **按任务类别拆分**：`docs/PER-CATEGORY-BREAKDOWN.md`（6 类，5 类全 1.0000，差异全在 `resource`）
+- **逐题矩阵**：`docs/PER-TASK-MATRIX-AND-ABLATION.md`（`resource_002` / `resource_003` 在 **5 个 seed 上全错**）
+- **剔除重算**：剔除 `resource` 后 `correct` 差值**精确为 0**
+- **置信区间**：`correct` +0.0667 CI **[0.0000, 0.2000]**，不显著
+- **任务数 vs 运行数**：README 已写「900 次运行，有效样本 30」
+
+**还差什么**：
+- ❌ **更难的题**：`tasks_hard_v2.json` 20 题上成功率只有 0.40，但**不是 30 题主集**
+- ❌ **信息不完整的题**：没有
+- ❌ **误导性证据的题**：没有
+- ⚠️ 「任务级错误分布」只有矩阵，没有分布图
+
+---
+
+## 04 · 不同实验的指标必须分开
+
+**结论：已在 `docs/CLAIM-EVIDENCE-MATRIX.md` 与各实验文档里分开，但缺一张「实验清单」总表。**
+
+**已有的分离**（四个指标，四处不同含义）：
+
+| 指标 | 含义 | 不等于 |
+|---|---|---|
+| `validator_pass` | 校验器认为答案通过 | **≠ 答案正确** |
+| `ground_truth_correct` | 与 `task.expected` 一致 | 真值 |
+| `lock_disputed` | VDR 不允许锁定 | **≠ 已纠正** |
+| `task_success_rate` | `correct` 的比例 | 可靠性 |
+
+**实验清单**（每组独立的配置）：
+
+| 实验 | 任务集 | 方法 | 样本 | 数据 |
+|---|---|---|---|---|
+| 主实验 | `tasks_v1.json` 30 题 | 6 方法 × 5 seed | 900 次 | `results/multiseed_r2.json` |
+| 难题集 | `tasks_hard_v2.json` 20 题 | 6 方法 × 3 seed（G2 单独跑）| 360 次 | `results/h20-*` |
+| 阈值敏感性 | 同上 | 236 条异议 | — | `results/vdr-threshold-sweep.json` |
+| 故障注入 | 3 类故障 | 18 例 | 3 次 | `results/fault_injection_v1/verdict.json` |
+| 异构 | 难题集 20 题 | G0/G1/G3 | 1 seed | `results/hetero-B-s1` |
+
+**还差什么**：
+- ⚠️ 这张总表**之前没有**，本轮补上
+
+---
+
+## 05 · VDR 状态机审计
+
+**结论：不变量**存在**且写进了代码注释，但「归档不可重开」是**真缺口**。**
+
+**已实现的不变量**（`engine/vdc_lite.py:32-35`）：
+
+```python
+TERMINAL       = (OBJ_REJECTED, OBJ_RESOLVED, OBJ_UNRESOLVED)
+NEEDS_ATTENTION = (OBJ_OPEN, OBJ_VALIDATED, OBJ_CONFLICTED, OBJ_UNRESOLVED)
+```
+注释原文：「**这两个集合必须分开**，否则会把带未决异议的结果误判成 LOCK_RESOLVED」
+
+⇒ `UNRESOLVED` **同时属于两个集合**：**归档了但仍阻断** ✓
+
+**真缺口**（评审问对了）：
+- ❌ **没有 `REOPEN` 迁移** ⇒ 归档后出现新证据**会被忽略**
+- ❌ **未测**：验证超时、证据失效、异议降级、重复提交、恢复执行
+
+**还差什么**：需要新增 `REOPEN` 设计 + 6 类异常路径的测试。**这是设计缺陷，不是文档缺陷。**
+
+---
+
+## 06 · 异构模型完整结果
+
+**结论：已跑完并公开，数据在 `docs/HETEROGENEITY-RESULT.md`。**
+
+| 项 | 内容 |
+|---|---|
+| 模型 | `agent_A=deepseek-chat` / `agent_B=glm-5.3-flash` / `agent_C=gpt-6-sol` |
+| 任务集 | `tasks_hard_v2.json` 20 题，seed=1 |
+| 成功率 | 异构 **0.6000** vs 同构 **0.4000**（净 +4 题，McNemar **p=0.2188 不显著**）|
+| 漏检率 | G3 侧恒等式；**G1 执行且错误：异构 5/20 vs G3 0/20** |
+| 调用量 | G3 1 次/题；G1 3 次/题 |
+| 失败案例 | 共同盲区 7 题（`knap_02/03/04`、`lin_01/02/04`、`set_04`）；异构修回 5 题；弄错 1 题（`math_01`）|
+| **分歧度** | 三家全同：异构 **3 题** vs 同构 **10 题**；三家全不同：**9 vs 4** |
+
+**还差什么**：
+- ⚠️ 单 seed，n=20 ⇒ 只到方向性强度
+- ❌ **异构下 G1（0.75）反超 G3（0.60）** —— 已写进文档，但**没有改进方案**
+
+---
+
+## 07 · 外部验证基准
+
+**结论：❌ 未做。**
+
+**现状**：任务集、答案、评价器**全部自建**。
+
+**还差什么**：需要一批**事先冻结、由独立规则判分**的任务。
+最小可行方案：找 10–20 道**有确定数值答案**的公开题（如 GSM8K 子集），
+把它转成 `TaskSpec` 格式，用**现有 validator** 判分，**不参与任务集设计**。
+
+---
+
+## 08 · capability 误差实验
+
+**结论：❌ 未做。**
+
+**现状**：capability 是常量，**误差从未被注入过**。
+
+**还差什么**：四种配置对照（准确 / 部分缺失 / 错误标注 / 过时），
+报告「capability 误差 → 分配质量」的关系。
+
+**但有一个已知线索**：mock 模式下 capability 与真实 skill **故意反相关**
+（`A: 0.95↔0.50`、`B: 0.60↔0.90`），而**校准机制正是为此设计** ——
+`CalibratedBid = RawBid × (SuccessRate / MeanBid)`（`factory.py:18`）。
+**这个公式已经在跑，只是没做过受控的误差实验。**
+
+---
+
+## 09 · 归档 vs 已解决
+
+**结论：代码里**从来没混过**（`TERMINAL` 与 `NEEDS_ATTENTION` 是两个集合），**是 README 写错了**。**
+
+**真实的六个状态与语义**（`engine/vdc_lite.py`）：
+
+| 状态 | 业务含义 | 还阻断锁定吗 |
+|---|---|---|
+| `OPEN` | 刚提出，未验证 | **是** |
+| `VALIDATED` | 证据成立，反对有效 | **是** |
+| `CONFLICTED` | 两个判定者意见冲突 | **是** |
+| `RESOLVED` | 修订后解决 | 否 |
+| `REJECTED` | 证据不成立，异议被驳回 | 否 |
+| **`UNRESOLVED`** | **无法验证 / 超预算 / 未解决** | **是** ✓ |
+
+⇒ **`UNRESOLVED` 是终态但仍阻断** —— 这恰恰就是 09 要的「归档 ≠ 已解决」 ✓
+
+**还差什么**：
+- ❌ 五种退出原因（解决 / 证据被拒 / 无法验证 / 超预算 / 人工接受风险）**没有分别记录**
+  —— 目前只有状态名，没有 `exit_reason` 字段
+
+---
+
+## 10 · 跨设备故障测试
+
+**结论：已有故障扫描 + 断线重连，但**六项判据覆盖不全**。**
+
+**已有的**：
+
+| 故障 | 覆盖 | 证据 |
+|---|---|---|
+| 丢包 / 延迟 | ✅ 20 格扫描（drop 0–1.0 × latency 0–5s），**静默成功 0** | `results/transport_fault_sweep/sweep.json` |
+| 断线重连 | ✅ 自动重连 + 重发 hello，3 项 pytest | `tests/test_dsoftbus_reconnect.py` |
+| 节点超时 | ✅ `TransportTimeout` 有测试 | `src/ohcobid/transport/base.py` |
+| **重复消息** | ❌ **未测** | — |
+| **消息乱序** | ❌ **未测** | — |
+| **状态不一致** | ❌ **未测** | — |
+| **异常恢复** | ⚠️ 只测了重连，没测「重连后协商状态是否正确续上」 | — |
+
+**还差什么**：3 类故障（重复 / 乱序 / 状态不一致）+ 1 个恢复语义测试。
+
+---
+
+## 汇总
+
+| 条 | 能说什么 | 不能说什么 |
+|---|---|---|
+| 01 | 创新在协议与门控层；OpenHarmony 承担传输与设备发现 | 不能说内核/驱动创新 |
+| 02 | Bid 不偷看答案（三条代码证据）| 不能说「capability 误差无害」 |
+| 03 | 按类别拆分 + 逐题矩阵 + CI 已有 | 不能说「100% 可靠」 |
+| 04 | 四指标四分法 + 五组实验清单 | 不能说跨实验数字可比 |
+| 05 | 不变量存在 | **不能说完备** —— 无 REOPEN |
+| 06 | 异构完整数据已公开 | 不能说异构让 G3 更强 |
+| 07 | ❌ | **不能说有外部基准** |
+| 08 | 校准公式在跑 | **不能说做过误差实验** |
+| 09 | 代码语义正确 | **不能说 README 已正确**（本轮修）|
+| 10 | 丢包/延迟/重连/超时已测 | **不能说完备** —— 重复/乱序/不一致未测 |
+
+## 本轮改动
+
+1. 修正 `README.md:296`、`README.md:408-409`、`docs/DIAGRAMS.md:60` 的 VDR 状态机描述
+2. 新增本文档
