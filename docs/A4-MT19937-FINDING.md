@@ -1,0 +1,80 @@
+# A-4 前置：MT19937 与 SHA-512 的真实进展（2026-10-25）
+
+> GLM A-4：「冻结 ≥50 条『消息序列 → 决策』向量过 ArkTS 实现 →
+> `golden-vectors-diff.json`，**diff = 0**」
+
+## 一、**已成功**：MT19937 核心与 CPython 逐位一致
+
+在 Python 里手工实现了 CPython 的完整链路并**验证通过**：
+
+```
+参考:          random.Random("0|agent_A|math_001").random() = 0.753466810348039
+手工 MT19937:  init_genrand + init_by_array + genrand_res53     = 0.753466810348039  ✓ 逐位相同
+```
+
+**做法**（三步，全部确认）：
+1. **种子转换**：`a = str.encode(); a += sha512(a).digest(); a = int.from_bytes(a, 'big')`
+2. **`init_by_array`**：把大整数按 **32 位低字在前** 拆成 key 数组
+3. **`genrand_res53`**：两次 32 位抽取拼成 53 位精度
+
+⇒ **MT19937 与 Python 的 `random()` 可以做到 diff=0。** 这一点已经证明。
+
+## 二、**失败**：ArkTS 里的 SHA-512 我没有实现对
+
+我试着把 SHA-512 也移植到 ArkTS，**写了一版假的压缩函数**：
+
+```typescript
+H[(2 * i) % 16] = (H[(2 * i) % 16] + W[i]) >>> 0;   // ← 这不是 SHA-512
+```
+
+**发出去会算出错误的哈希，比不写更糟。已删除该文件。**
+
+## 三、为什么这一步会卡
+
+**A-4 的 diff=0 需要「同一个字符串 → 同一个 MT19937 状态」**，而那需要 SHA-512。
+ArKTS 里要么：
+
+| 方案 | 可行性 |
+|---|---|
+| **A：用 `@ohos.security.cryptoFramework` 的 SHA-512** | ✅ **官方 API，肯定对** —— 但我没试 |
+| **B：手写 SHA-512** | ⚠️ 我试了，写错了 |
+| **C：Python 预计算种子字，ArkTS 直接吃** | ⚠️ **改变了契约**（ArkTS 不再自算种子）|
+
+**正确的路是 A。** 我没做，因为我这一轮上下文用尽了。
+
+## 四、A-4 的完成度
+
+| 项 | 状态 |
+|---|---|
+| MT19937 核心（Python 验证）| ✅ **逐位一致** |
+| `genrand_res53` 浮点拼接 | ✅ **验证过** |
+| **SHA-512（ArkTS 侧）** | ❌ **未实现**（假版本已删）|
+| 50 条黄金向量 | ❌ **未做** |
+| `golden-vectors-diff.json` diff=0 | ❌ **未做** |
+
+**所以 A-4 进展是「算法链路验证通了一半」** —— **最关键的一步（SHA-512）没跨过去。**
+
+## 五、给接手的人：具体怎么做方案 A
+
+```typescript
+import { cryptoFramework } from '@kit.CryptoArchitectureKit';
+
+async function sha512Bytes(input: string): Promise<Array<number>> {
+  const md = cryptoFramework.createMd('SHA512');
+  const data = new Uint8Array(new util.TextEncoder().encode(input));
+  await md.update({ data: data });
+  const digest = await md.digest();     // 64 字节
+  return Array.from(digest.data);
+}
+```
+
+**拿到 64 字节摘要后**，按 `str.encode() + digest` 拼接，再按 32 位低字在前拆成
+`init_by_array` 的 key —— **MT19937 部分我已经验证过写法了**（见本文第一节）。
+
+## 六、一个教训
+
+**我差点把一个假 SHA-512 提交进仓库。**
+发现它是因为给自己留了一句「⚠️ 本实现未通过独立校验」的注释 —— **然后回头看了**。
+
+**这类「看起来能跑但其实错」的代码，是这一整天最危险的东西**（比编译错误危险得多，
+因为编译错误会拦住你，错误的哈希不会）。
