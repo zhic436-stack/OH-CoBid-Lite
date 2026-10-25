@@ -40,8 +40,8 @@
 |---|---|---|
 | 消息结构（唯一 ID / 来源 / 目标） | `transport/base.py:52,68` —— `_REQUIRED_FIELDS` 含 `message_id`/`sender`/`receiver` | ✅ |
 | ACK 与超时 | `base.py:305,317` —— `_acks[message.message_id]` | ✅ |
-| loopback 传输 | `transport/loopback.py`（70 行）| ✅ 900 次主实验用它 |
-| DSoftBus 传输 | `transport/dsoftbus.py`（327 行）| ⚠️ 只在兼容栈上验过 4 条 / 808 字节 |
+| loopback 传输 | `transport/loopback.py` | ✅ 900 次主实验用它 |
+| DSoftBus 传输 | `transport/dsoftbus.py` | ⚠️ 只在兼容栈上验过 4 条 / 808 字节 |
 | 去重 / 乱序 / 重连 | — | ❌ **未实现**（见 `DISTRIBUTION-BOUNDARY.md`）|
 
 **这一层最诚实的一句话**：**消息有唯一标识与来源，但没有完整性校验、没有去重、没有重连状态机。**

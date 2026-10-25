@@ -23,7 +23,7 @@
 
 1. **补上了真正的断点**：`DSoftBusGateway.ets` 原来在 `adapters/ohos/`，**在 App 模块之外** —— ArkTS 不能跨模块 import，这才是"就差接线"的字面意思。现已复制一份到
    `ohos-app/entry/src/main/ets/common/DSoftBusGateway.ets`（app 模块内，可 import）。
-2. **写好了演示页** `ohos-app/entry/src/main/ets/pages/DistributedDemo.ets`（113 行）：
+2. **写好了演示页** `ohos-app/entry/src/main/ets/pages/DistributedDemo.ets`：
    - 接收端：`new BridgeServer()` → `start()`，收帧后回执；
    - 发送端：`new SessionHub()` → `open(peerDeviceId, ctx)` → `encodeFrame({...})` → `send(peer, frame)`；
    - 页面自带状态（已发/已收帧数），并明确标注「未在双机环境验证」。
@@ -81,7 +81,7 @@
 ## 七、答辩时的口径（背这句）
 
 > 「鸿蒙的分布式能力只经 ArkTS 暴露、没有 Python 绑定。我们把**协议与传输解耦**：
-> 协议层在主机侧完整实现并跑完 900 次实验，传输层已经把软总线网关写完（460 行），
+> 协议层在主机侧完整实现并跑完 900 次实验，传输层已经把软总线网关写完，
 > 端到端的双机接线因为**手上只有一台设备**还没完成，这一项我们不主张已实现。」
 
 ⇒ 这条口径的好处：**主动说出没做完的部分**，比被问出来强；而且代码在仓库里，评委可以自己核验到「不是空口」。

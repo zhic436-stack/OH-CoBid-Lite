@@ -19,7 +19,7 @@
 
 **判据一：换传输不改协议。**
 
-`src/ohcobid/transport/` 有两个实现：`loopback.py`（73 行，同一进程内直接投递）与 `dsoftbus.py`（349 行，跨设备）。两者都实现 `base.py`（385 行）里的同一组接口。验收方式是：同一份实验代码，改一行 transport 选择，跑出的协议行为一致。
+`src/ohcobid/transport/` 有两个实现：`loopback.py`（同一进程内直接投递）与 `dsoftbus.py`（跨设备）。两者都实现 `base.py`（385 行）里的同一组接口。验收方式是：同一份实验代码，改一行 transport 选择，跑出的协议行为一致。
 
 **判据二：六个子包零网络依赖。**
 
@@ -40,7 +40,7 @@
 ohos-app/ohcobid-framework/
 ├── oh-package.json5              # 包名 @ohcobid/framework，main 指向 index.ets
 ├── src/main/module.json5         # type: har
-├── src/main/ets/DSoftBusGateway.ets   # 实现（460 行）
+├── src/main/ets/DSoftBusGateway.ets   # 实现（软总线网关）
 └── src/main/ets/index.ets        # 出口：五个符号
 ```
 

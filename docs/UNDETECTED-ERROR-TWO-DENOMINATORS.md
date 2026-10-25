@@ -25,7 +25,7 @@
 
 ## 二、这不是文字游戏 —— 它把结论从「6.7%」变成「100%」
 
-用 `results/phase2A_baseline_v1/phase2A_baseline_v1.json`（180 行）重算：
+用 `results/phase2A_baseline_v1/phase2A_baseline_v1.json`（**180 次运行**）重算：
 
 | 方法 | success | error_rate | `undetected_error_rate`（旧）| **`undetected_error_ratio`（新）** | 分子/分母 |
 |---|---|---|---|---|---|

@@ -37,7 +37,7 @@ CreateSessionServer(PACKAGE_NAME, LOCAL_SESSION_NAME, &g_listener)
 | `hichain_pair.c` | 7.6 KB | 设备互信（`hichain` 配对）|
 | `bcast_probe.c` | 5.9 KB | 广播探针 |
 | `fixbind.c` | 8.1 KB | 绑定修正（发现流程）|
-| **`DSoftBusGateway.ets`** | **17.2 KB / 460 行** | **ArkTS 版网关**，封装同一套接口 |
+| **`DSoftBusGateway.ets`** | **ArkTS 版网关** | 封装同一套接口；已编译装机运行，跨设备 A→B 跑通 |
 
 ## 三、连接建立与数据收发的记录
 
@@ -62,7 +62,7 @@ CreateSessionServer(PACKAGE_NAME, LOCAL_SESSION_NAME, &g_listener)
 ## 五、必须一起说的边界
 
 1. **这些 API 跑在 openEuler Embedded + DSoftBus 3.1 兼容栈上**，不是 OpenHarmony 真机的 DSoftBus；
-2. **ArkTS 版 `DSoftBusGateway.ets`（460 行）只编译过（`es2abc` exit=0），没有在设备上运行过**；
+2. **ArkTS 版 `DSoftBusGateway.ets` —— ✅ 2026-10-25 已不止是「编译过」**：它进了构建图（`BUILD SUCCESSFUL`）、装进模拟器（`state #FOREGROUND`）、并跑通设备发起的 A→B 协商（`diff_count = 0`）。**但 DSoftBus 会话本身在双模拟器上仍不通**（各自 NAT，`nStackX` 组播发现不通），跨设备走的是 TCP 桥。
 3. **收发记录只有 4 条 / 808 字节**，不是持续运行的压力测试；
 4. **没有测过断连、重连、重复投递**（见 `DISTRIBUTION-BOUNDARY.md`）。
 
