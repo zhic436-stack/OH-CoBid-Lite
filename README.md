@@ -110,7 +110,11 @@
 ## 先看这两个（30 秒就有概念）
 
 - **演示短片（45 秒）**：[`docs/assets/ohcobid-demo.mp4`](docs/assets/ohcobid-demo.mp4)，Manim 矢量动画，六幕依次是痛点、异议撞门、16 项硬点、真实数据与产业定位；脚本 [`tools/make_film_manim.py`](tools/make_film_manim.py)（Manim 矢量动画，可重渲）；旧版 PIL 生成器保留在 [`tools/make_demo_video.py`](tools/make_demo_video.py)
-- **答辩 PPT（14 页）**：[`docs/assets/OH-CoBid-deck.pptx`](docs/assets/OH-CoBid-deck.pptx)，每页一个硬数字 + 一条证据路径；脚本 [`tools/make_deck.py`](tools/make_deck.py)
+- **展示 PPT（17 页，正式版）**：
+  [`docs/assets/OH-CoBid-展示-图片版.pptx`](docs/assets/OH-CoBid-展示-图片版.pptx) —— 每页整张渲染图，现场演示用
+  [`docs/assets/OH-CoBid-展示-文字版.pptx`](docs/assets/OH-CoBid-展示-文字版.pptx) —— 同内容，文字可检索、可二次编辑
+  说明与「已知待修项」见 [`docs/assets/README.md`](docs/assets/README.md)
+- 早期自动生成的简版 deck（14 页，`tools/make_deck.py` 的输出）保留在 [`docs/assets/OH-CoBid-deck.pptx`](docs/assets/OH-CoBid-deck.pptx)，**仅作脚本示例，不是对外展示版**
 
 ## 先说一个场景（30 秒）
 
