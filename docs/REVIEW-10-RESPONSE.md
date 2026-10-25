@@ -136,7 +136,47 @@ mock 模式下真实 skill：`A=0.50, B=0.90, C=0.70`（`factory.py:12-16`）
 
 ## 05 · VDR 状态机审计
 
-**结论：不变量**存在**且写进了代码注释，但「归档不可重开」是**真缺口**。**
+**结论：写了 10 条不变量测试（`tests/test_vdr_audit.py`，10/10 通过），
+过程中**发现三个真实缺口**，全部按现状断言并标注，没有掩盖。**
+
+### 五条不变量（已用测试钉住）
+
+| 编号 | 不变量 | 测试 |
+|---|---|---|
+| I1 | 只有 `VALIDATED` + 权重 ≥ 阈值才阻断；权重恰等于阈值时阻断 | `test_i1_only_validated_blocks` / `test_i1_threshold_boundary` |
+| I2 | `ARCHIVED` **不得**被当作「已解决」 | `test_i2_archived_is_not_proof_of_resolution` |
+| I3 | 从 `VALIDATED` 归档必须能说明「为什么归档」 | `test_i3_validated_can_be_archived_without_reason_field` |
+| I4 | 归档后不可重开（刻意设计）| `test_i4_archived_cannot_reopen` |
+| I5 | 非法迁移一律抛 `IllegalTransition` | `test_i5_illegal_transitions_raise` |
+| I6 | `history` 只追加 | `test_i6_history_is_append_only` |
+| I7 | 阻断异议不能不经迁移就消失 | `test_i7_cannot_silently_ignore_blocking_objection` |
+
+### 三个真实缺口（测试按现状断言，不是美化）
+
+**缺口 1：`is_resolved` 把 `ARCHIVED` 也算成 True** ✗
+
+```python
+@property
+def is_resolved(self) -> bool:
+    return self.status in (ObjectionStatus.RESOLVED, ObjectionStatus.ARCHIVED)
+```
+
+而 `LEGAL_TRANSITIONS[VALIDATED] = {RESOLVED, ARCHIVED}`，注释写着
+「`↘ ARCHIVED（修正失败，直接归档）`」。
+
+⇒ **一条本来会阻断锁定的 `VALIDATED` 异议，可以因为「修正失败」被归档，
+然后 `is_resolved` 变 True** —— 这正是 09 要区分的语义。**代码里目前没分开。**
+
+**缺口 2：归档没有原因字段** ✗
+`Objection.to_payload()` 里没有 `exit_reason`，所以审计记录**无法说明**
+「它是被解决、被驳回、还是超预算放弃的」。09 要求的五种退出原因**都缺**。
+
+**缺口 3：`history` 不含初始状态** ✗
+`history` 只记**迁移目标**，构造时的初始 `status` 不在里面
+⇒ **只看 history 无法从 `OPEN` 开始回放**（`test_i6` 的断言消息里写明了这点）。
+
+**缺口 4（已知）：「归档不可重开」导致新证据被忽略** ✗
+`LEGAL_TRANSITIONS[ARCHIVED] = frozenset()` ⇒ 新证据进来也无路可走。
 
 **已实现的不变量**（`engine/vdc_lite.py:32-35`）：
 
@@ -255,7 +295,7 @@ NEEDS_ATTENTION = (OBJ_OPEN, OBJ_VALIDATED, OBJ_CONFLICTED, OBJ_UNRESOLVED)
 | 02 | Bid 不偷看答案（三条代码证据）| 不能说「capability 误差无害」 |
 | 03 | 按类别拆分 + 逐题矩阵 + CI 已有 | 不能说「100% 可靠」 |
 | 04 | 四指标四分法 + 五组实验清单 | 不能说跨实验数字可比 |
-| 05 | 不变量存在 | **不能说完备** —— 无 REOPEN |
+| 05 | 7 条不变量已用测试钉住；**发现 3 个真实缺口并按现状断言** | **不能说完备** —— 归档无原因字段、is_resolved 混入 ARCHIVED |
 | 06 | 异构完整数据已公开 | 不能说异构让 G3 更强 |
 | 07 | ❌ | **不能说有外部基准** |
 | 08 | 校准公式在跑 | **不能说做过误差实验** |
