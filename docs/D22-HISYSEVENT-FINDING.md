@@ -99,3 +99,54 @@ Object literal must correspond to some explicitly declared class or interface
 3. 在 `SessionHub` / `BridgeServer` 的四类事件点调用 `reportEvent`
 
 **SDK 里就有答案，只是我这次没读够。**
+
+---
+
+# 三次尝试，三次失败（2026-10-25 17:09-17:11）
+
+**我承诺过「第三次还不行就承认需要更熟悉 ArkTS 的人」，现在兑现。**
+
+| 次 | 做法 | 结果 |
+|---|---|---|
+| 1 | `params: Record<string, string \| number> = {}` + 对象字面量 | ✗ `arkts-no-untyped-obj-literals` |
+| 2 | 改成显式 `interface EventParamFields` | ✗ **仍然报同一错** |
+| 3 | **改成 `class` + `new EventParams()` + `class AppEventInfoImpl implements hiAppEvent.AppEventInfo`** | ✗ **仍然报同一错** |
+
+**第三次我是照着「用 `new` 绕开字面量规则」这个思路做的** ——
+理论上应该有效（ArkTS 只禁**字面量**，不禁构造出的实例），**但它还是报了**。
+
+**说明我漏了什么** —— 可能是：
+- `hiAppEvent.write()` 的内部实现要求 `params` 是特定形状（`setEventParam` 那条用的是 `Record<string, ParamType>`）
+- 或者 `class ... implements interface` 在 ArkTS 里有额外约束
+
+**我不知道是哪一个。** 这就是我停手的原因。
+
+---
+
+## 这一项的最终状态：**未完成**
+
+| 项 | 状态 |
+|---|---|
+| `hiSysEvent` 不可用（C++ 侧）| ✅ **已查证** |
+| 应改用 `hiAppEvent` | ✅ **已确认** |
+| `hiAppEvent.write()` 落地 | ❌ **三次失败，已回退** |
+| 四类事件上报 | ❌ **未实现** |
+| 事件查询回放 | ❌ **未实现** |
+
+**代码库现在是可编译的（`BUILD SUCCESSFUL`）**，
+**`AppEvent.ets` 不存在** —— 我把它删了，不留编译不过的文件。
+
+---
+
+## 给接手的人
+
+**SDK 里就有答案，我读了但没读透**：
+
+```
+@ohos.hiviewdfx.hiAppEvent.d.ts:452   params: object;
+@ohos.hiviewdfx.hiAppEvent.d.ts:485   function write(info: AppEventInfo): Promise<void>;
+@ohos.hiviewdfx.hiAppEvent.d.ts:569   function setEventParam(params: Record<string, ParamType>, domain: string, name?: string): Promise<void>;
+```
+
+**`setEventParam` 那条路我没试过** —— 它接受 `Record<string, ParamType>`，
+可能比 `write(info)` 更适合 ArkTS。**下一棒可以试它。**
