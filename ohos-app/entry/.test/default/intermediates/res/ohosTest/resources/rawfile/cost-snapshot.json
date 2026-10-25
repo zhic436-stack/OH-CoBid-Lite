@@ -1,0 +1,82 @@
+{
+  "methods": {
+    "G0_single": {
+      "runs": 30,
+      "task_success_rate": 0.9333333333333333,
+      "error_rate": 0.06666666666666667,
+      "undetected_error_rate": 0.06666666666666667,
+      "mean_messages_sent": 0,
+      "mean_bytes_sent": 0,
+      "mean_llm_calls": 1,
+      "mean_total_tokens": 127,
+      "mean_duration_ms": 924.6804566685265,
+      "mean_broadcast_drops": 0,
+      "objection_rate": 0.0
+    },
+    "G1_independent": {
+      "runs": 30,
+      "task_success_rate": 0.9333333333333333,
+      "error_rate": 0.06666666666666667,
+      "undetected_error_rate": 0.06666666666666667,
+      "mean_messages_sent": 0,
+      "mean_bytes_sent": 0,
+      "mean_llm_calls": 3,
+      "mean_total_tokens": 536.2666666666667,
+      "mean_duration_ms": 3771.94910000156,
+      "mean_broadcast_drops": 0,
+      "objection_rate": 0.0
+    },
+    "G2_debate": {
+      "runs": 30,
+      "task_success_rate": 0.9666666666666667,
+      "error_rate": 0.03333333333333333,
+      "undetected_error_rate": 0.03333333333333333,
+      "mean_messages_sent": 3,
+      "mean_bytes_sent": 1021.0666666666667,
+      "mean_llm_calls": 6,
+      "mean_total_tokens": 1410.1333333333334,
+      "mean_duration_ms": 6571.434616666132,
+      "mean_broadcast_drops": 0,
+      "objection_rate": 0.0
+    },
+    "G3_ohcobid_full": {
+      "runs": 30,
+      "task_success_rate": 0.9333333333333333,
+      "error_rate": 0.06666666666666667,
+      "undetected_error_rate": 0.0,
+      "mean_messages_sent": 4.266666666666667,
+      "mean_bytes_sent": 920.4666666666667,
+      "mean_llm_calls": 1,
+      "mean_total_tokens": 126.63333333333334,
+      "mean_duration_ms": 925.1033733346654,
+      "mean_broadcast_drops": 0,
+      "objection_rate": 0.06666666666666667
+    },
+    "G3_ohcobid_no_calibration": {
+      "runs": 30,
+      "task_success_rate": 0.9333333333333333,
+      "error_rate": 0.06666666666666667,
+      "undetected_error_rate": 0.0,
+      "mean_messages_sent": 4.266666666666667,
+      "mean_bytes_sent": 921.1666666666666,
+      "mean_llm_calls": 1,
+      "mean_total_tokens": 127,
+      "mean_duration_ms": 871.1499099988336,
+      "mean_broadcast_drops": 0,
+      "objection_rate": 0.06666666666666667
+    },
+    "G3_ohcobid_no_cross_check": {
+      "runs": 30,
+      "task_success_rate": 0.9333333333333333,
+      "error_rate": 0.06666666666666667,
+      "undetected_error_rate": 0.06666666666666667,
+      "mean_messages_sent": 3,
+      "mean_bytes_sent": 665.0666666666667,
+      "mean_llm_calls": 1,
+      "mean_total_tokens": 126.9,
+      "mean_duration_ms": 936.0207300002609,
+      "mean_broadcast_drops": 0,
+      "objection_rate": 0.0
+    }
+  }
+}

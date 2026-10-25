@@ -1,0 +1,14 @@
+string EntryAbility_desc 0x02000002
+string EntryAbility_label 0x02000003
+string TestAbility_desc 0x0200000a
+string TestAbility_label 0x0200000b
+string app_name 0x02000000
+string distributed_reason 0x02000004
+string module_desc 0x02000005
+string module_test_desc 0x0200000c
+color start_window_background 0x02000006
+media app_icon 0x02000001
+media icon 0x02000007
+media startIcon 0x02000008
+profile main_pages 0x02000009
+profile test_pages 0x0200000d

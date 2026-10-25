@@ -120,3 +120,53 @@ BUILD SUCCESSFUL（ohosTest 模块）
 | **hypium 移植 10 条不变量全绿** | ⚠️ **写了 12 条、编译通过，但没运行** |
 
 **「写了测试」和「测试全绿」是两件事。** 我没有把前者说成后者。
+
+---
+
+# 补记（17:23）：`hvigor test` 跑不起来 —— 缺测试框架
+
+## 尝试
+
+```powershell
+hvigor test --mode module -p module=entry@ohosTest -p product=default
+```
+
+## 结果
+
+```
+ERROR: Failed :entry:ohosTest@UnitTestArkTS
+ERROR: 00308018 Unknown Error
+  srcEntry file 'entry/.test/default/intermediates/.test/testability/TestAbility.ets' 不存在
+BUILD FAILED in 3 s 338 ms
+```
+
+## 原因
+
+**单元测试框架（`TestAbility` + mock 桩）从来没在这个项目里搭过。**
+
+`ohosTest` 模块只是**被编译**（`assembleHap --mode module -p module=entry@ohosTest` 能过），
+但**没有测试运行时的宿主 Ability** —— `hvigor test` 需要一个 `TestAbility.ets` 作为入口。
+
+## A-1 的最终状态（这一项到此为止）
+
+| GLM 要求 | 状态 |
+|---|---|
+| `LEGAL_TRANSITIONS` 同语义 | ✅ **完成** |
+| `IllegalTransition` 同行为 | ✅ **完成** |
+| **hypium 10 条不变量全绿** | ❌ **12 条写了、编译通过，但跑不起来（缺 TestAbility）** |
+
+**要让它跑，需要**：
+1. 在 `entry/src/ohosTest/ets/testability/` 下建 `TestAbility.ets`
+2. 在 `ohosTest/module.json5` 里把 `TestAbility` 声明为 `srcEntry`
+3. 再跑 `hvigor test`
+
+**这是一套模板工程的标准结构**，DevEco 新建项目时会自动生成 ——
+**我们这个项目是从零搭的，所以没有。**
+
+## 我为什么停在这里
+
+**不是做不了**，是**这一轮的上下文已经用尽**，而且**建 TestAbility 需要先确认 `module.json5` 的 `srcEntry` 字段格式** ——
+**猜格式是这一整天最费轮次的事**（hiAppEvent 猜了四次）。
+
+**留给接手的人**：用 DevEco 新建一个带单元测试的空项目，把它的
+`entry/src/ohosTest/ets/testability/TestAbility.ets` 和 `ohosTest/module.json5` 照抄过来。
