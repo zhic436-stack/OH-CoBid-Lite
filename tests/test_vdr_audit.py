@@ -85,16 +85,21 @@ def test_i2_archived_is_not_proof_of_resolution() -> None:
     assert o.is_resolved is True, "现状：ARCHIVED 也算 is_resolved（09 要区分的就是这里）"
 
 
-def test_i3_validated_can_be_archived_without_reason_field() -> None:
-    """VALIDATED → ARCHIVED 是合法迁移，但记录里没有「为什么归档」的字段。"""
+def test_i3_archive_reason_field_exists() -> None:
+    """VALIDATED → ARCHIVED 是合法迁移，且**记录里现在有「为什么归档」的字段**。
+
+    ⚠️ 这条测试在早先版本里断言「没有 exit_reason 字段」——那是在**记录缺口**。
+    缺口已于 2026-10-25 补上（`ExitReason` + `Objection.exit_reason`），
+    所以断言反过来：**字段必须在，且迁移时可以带原因**。
+    """
     assert ObjectionStatus.ARCHIVED in LEGAL_TRANSITIONS[ObjectionStatus.VALIDATED]
     o = _obj(ObjectionStatus.VALIDATED)
-    o.transition(ObjectionStatus.ARCHIVED)
+    o.transition(ObjectionStatus.ARCHIVED, exit_reason="budget_exhausted")
     payload = o.to_payload()
-    # 现状：payload 里没有 exit_reason / archive_reason
-    assert not any("reason" in k for k in payload), (
-        "现状：归档没有原因字段（05/09 建议补 exit_reason）"
-    )
+    assert "exit_reason" in payload, "已补的 exit_reason 字段不能丢"
+    assert payload["exit_reason"] == "budget_exhausted"
+    # 严格语义：归档 ≠ 真的解决
+    assert o.is_genuinely_resolved is False
 
 
 # ---------------------------------------------------------------- I4

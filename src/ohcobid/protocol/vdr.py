@@ -186,6 +186,7 @@ class Objection:
             "evidence_ref": self.evidence_ref,
             "status": self.status,
             "history": list(self.history),
+            "exit_reason": self.exit_reason,
         }
 
 

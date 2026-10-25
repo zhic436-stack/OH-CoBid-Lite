@@ -379,9 +379,27 @@ B 真实能力从 0.9 退到 0.3，自评还写 0.9 ⇒ 系统一直选错人。
 
 ⇒ **`UNRESOLVED` 是终态但仍阻断** —— 这恰恰就是 09 要的「归档 ≠ 已解决」 ✓
 
+**✅ 已补（2026-10-25）**：评审 09 要求的五种退出原因已全部落成代码。
+
+| 常量 | 含义 |
+|---|---|
+| `ExitReason.RESOLVED` | 原 Agent 修正且再验证通过 |
+| `ExitReason.EVIDENCE_REJECTED` | 异议的证据不成立，被驳回 |
+| `ExitReason.UNVERIFIABLE` | 无法验证（校验器自身坏了 / 证据过期）|
+| `ExitReason.BUDGET_EXHAUSTED` | 修正预算耗尽，放弃 |
+| `ExitReason.RISK_ACCEPTED` | 人工接受风险 |
+
+配套改动（`src/ohcobid/protocol/vdr.py`）：
+- `Objection.exit_reason` 字段 + `transition(..., exit_reason=...)` 可选参数；
+- `to_payload()` 输出 `exit_reason` —— **审计记录能说明「为什么退出阻断」**；
+- 新增 `is_genuinely_resolved`：**只认 `RESOLVED` 且写明原因**；
+- `is_resolved` **保持原语义不动**（避免变更既有实验判定）。
+
+7 项测试见 `tests/test_vdr_exit_reason.py`。
+
 **还差什么**：
-- ❌ 五种退出原因（解决 / 证据被拒 / 无法验证 / 超预算 / 人工接受风险）**没有分别记录**
-  —— 目前只有状态名，没有 `exit_reason` 字段
+- ⚠️ `cobid_objection.py`（跑 900 次实验的那套）**尚未接入 `exit_reason`** ——
+  它有自己的 `DISPUTED/UNRESOLVED` 词表，接入需要改实验代码并重跑，成本较高，**登记在 OPEN-ITEMS**。
 
 ---
 
@@ -442,7 +460,7 @@ B 真实能力从 0.9 退到 0.3，自评还写 0.9 ⇒ 系统一直选错人。
 | 06 | 异构完整数据已公开 | 不能说异构让 G3 更强 |
 | 07 | ❌ **脚本就绪，被网络阻塞** | **不能说有外部基准** |
 | 08 | ✅ **已做**（mock）：capability 错了成功率 0.90→0.50；校准只救 +0.033；stale 完全无效 | **不能说校准万能** —— 它修正不了过时 |
-| 09 | 代码语义正确 | **不能说 README 已正确**（本轮修）|
+| 09 | ✅ **五类 exit_reason 已落成代码** + `is_genuinely_resolved` 严格属性 | `cobid_objection.py` 尚未接入（登记）|
 | 10 | 7 类故障：5 类有测试；**状态不一致确认无共识、异常恢复未做** | **不能说完备** —— 无跨节点仲裁 |
 
 ## 本轮改动
