@@ -1,0 +1,9 @@
+﻿10-25 17:15:46.130 23007 23007 I A0c0b1/demo: [a92ab1c8c21fd71, 0, 0] hitrace begin, chainId=761859426077506929 spanId=0
+10-25 17:16:38.251 23007 23007 I A0c0b1/demo: permission request result: granted
+10-25 17:16:38.251 23007 23007 I A0c0b1/demo: stage=permission ms=52121 granted=1
+10-25 17:16:38.262 23007 23007 I A0c0b1/gateway: startDiscovering issued (discoverTargetType=1)
+10-25 17:16:38.382 23007 23007 I A0c0b1/demo: stage=bridge ms=131
+10-25 17:16:38.382 23007 23007 I A0c0b1/demo: BridgeServer started, waiting for peer frames
+10-25 17:16:38.382 23007 23007 I A0c0b1/demo: devices=（当前未发现其他设备）
+10-25 17:16:38.382 23007 23007 I A0c0b1/demo: stage=total ms=52252
+10-25 17:16:38.382 23007 23007 I A0c0b1/demo: hitrace end, chainId=761859426077506929
