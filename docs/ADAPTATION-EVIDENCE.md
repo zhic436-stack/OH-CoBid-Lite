@@ -22,14 +22,22 @@
 
 ## 一、技术能力 → 证据（五列主表）
 
-| # | 技术能力 | 必须留下的证据 | 我们的状态 | 证据在哪 |
-|---|---|---|---|---|
-| **1** | **QEMU / 模拟器运行环境** | 镜像版本、启动命令、运行日志 | ✅ **已完成**（模拟器）；⚠️ **QEMU 部分见第二行** | `docs/EMULATOR-RUN-RECORD.md`、`docs/evidence/emulator-verify-*.txt` |
-| **2** | **DSoftBus 通信桥** | API 调用、连接建立、数据收发记录 | ✅ **已完成**：本文 + `DSOFTBUS-API-USAGE.md`（10 个 API 带行号）| `adapters/ohos/`、`results/l4-dsoftbus-formal-20261006.json` |
-| **3a** | **跨节点传输（桥级）** | 节点标识、消息追踪 ID、收发日志 | ✅ **已完成（单会话级）**：`CROSS-NODE-EVIDENCE.md`（两节点双向 17 字节、sessionId=1） | `docs/CROSS-NODE-EVIDENCE.md`、`run-20260916-092052/` 的 14 个日志文件 |
-| **3b** | **Agent 级跨节点通信** | Agent 在两节点上各自运行并互发消息 | ⚠️ **协议层已通，DSoftBus 层未做**：`tools/local_dsoftbus_gateway.py` + `tools/two_node_agent_demo.py` 让两节点的 Bid 与 Objection 经桥接协议双向可达（异议正确指回原 bid、决策 `lock_disputed`）。**但传输段是本地 TCP 网关，不是 DSoftBus；两个 QEMU 节点上仍没有 Agent** | `results/two-node-agent/run.json` |
-| **4** | **异常与恢复** | 断连、超时、重连及最终状态 | ✅ **Python 侧已完成**：`TcpGatewayClient` 支持断线自动重连（重发 hello、重连计数、可关闭），3 项测试覆盖（`tests/test_dsoftbus_reconnect.py`）；链路故障扫描 20 格（丢包 0–1.0 × 延迟 0–5s）**静默成功 0**。⚠️ **C 桥侧未做**：`aarch64-linux-gnu-gcc` 与 `zig` 均不在 PATH，无法重新编译软总线桥 | `tests/test_dsoftbus_reconnect.py`、`results/transport_fault_sweep/sweep.json` |
-| **5** | **OpenHarmony 版本适配** | 对应版本、编译记录、兼容差异说明 | ✅ **已完成**（7.0.0.105）；❌ **6.0.0.1 未验证** | 本文第三、四节 |
+**验证深度三档**（评审要求区分「编译 / 运行 / 集成」）：
+
+- **L1 声明**：代码里写了，**从未被编译**
+- **L2 编译**：通过 hvigor 类型检查
+- **L3 运行**：在模拟器 / QEMU / 真机上实际执行过
+- **L4 集成**：与另一个真实组件端到端跑通
+
+| # | 技术能力 | 必须留下的证据 | 我们的状态 | **深度** | 证据在哪 |
+|---|---|---|---|---|---|
+| **1** | **QEMU / 模拟器运行环境** | 镜像版本、启动命令、运行日志 | ✅ **已完成**（模拟器）；⚠️ **QEMU 部分见第二行** | **L3** | `docs/EMULATOR-RUN-RECORD.md`、`docs/evidence/emulator-verify-*.txt` |
+| **2** | **DSoftBus 通信桥（C 语言）** | API 调用、连接建立、数据收发记录 | ✅ **已完成**：本文 + `DSOFTBUS-API-USAGE.md`（10 个 API 带行号）| **L4** | `adapters/ohos/`、`results/l4-dsoftbus-formal-20261006.json` |
+| **2b** | **ArkTS 软总线网关**（`DSoftBusGateway.ets`）| ArkTS 侧调用 deviceManager / session 的编译与运行记录 | ❌ **未编译、未上机**：`ohcobid-framework` 模块直到 2026-10-25 才第一次进入构建图，hvigor 立刻报出 **14 个类型错误**（其中 2 个是编造的类型名 `DeviceStateChangeEvent` / `DiscoverSuccessEvent`）| **L1** | `docs/evidence/ohos-build-20261025.log`、`docs/OHOS-SCOREBOARD.md` |
+| **3a** | **跨节点传输（桥级）** | 节点标识、消息追踪 ID、收发日志 | ✅ **已完成（单会话级）**：两节点双向 17 字节、sessionId=1 | **L4** | `docs/CROSS-NODE-EVIDENCE.md`、`run-20260916-092052/` 的 14 个日志文件 |
+| **3b** | **Agent 级跨节点通信** | Agent 在两节点上各自运行并互发消息 | ⚠️ **协议层已通（本地 TCP 网关），DSoftBus 层未做**：`tools/local_dsoftbus_gateway.py` + `tools/two_node_agent_demo.py` 让两节点的 Bid 与 Objection 经桥接协议双向可达（异议正确指回原 bid、决策 `lock_disputed`）。**但传输段是本地 TCP 网关，不是 DSoftBus；两个 QEMU 节点上仍没有 Agent** | **L2（协议层）/ 传输层未做** | `results/two-node-agent/run.json` |
+| **4** | **异常与恢复** | 断连、超时、重连及最终状态 | ✅ **Python 侧已完成**（**L3**）；⚠️ **C 桥侧未做**：`TcpGatewayClient` 支持断线自动重连（重发 hello、重连计数、可关闭），3 项测试覆盖（`tests/test_dsoftbus_reconnect.py`）；链路故障扫描 20 格（丢包 0–1.0 × 延迟 0–5s）**静默成功 0**。⚠️ **C 桥侧未做**：`aarch64-linux-gnu-gcc` 与 `zig` 均不在 PATH，无法重新编译软总线桥 | `tests/test_dsoftbus_reconnect.py`、`results/transport_fault_sweep/sweep.json` |
+| **5** | **OpenHarmony 版本适配** | 对应版本、编译记录、兼容差异说明 | ✅ **已完成**（7.0.0.105，**L3**）；❌ **6.0.0.1 未验证** | **L3 / 6.0 未验证** | 本文第三、四节 |
 
 ---
 
