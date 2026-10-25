@@ -8,6 +8,8 @@
 // 通过 HAR 共享包引用，不再复制一份到本模块）。
 
 import { BridgeServer, SessionHub, encodeFrame } from '@ohcobid/framework';
+import abilityAccessCtrl from '@ohos.abilityAccessCtrl';
+import common from '@ohos.app.ability.common';
 
 interface DemoState {
   status: string;
@@ -31,9 +33,40 @@ struct DistributedDemo {
   private hub: SessionHub | null = null;
   private server: BridgeServer | null = null;
 
+  /**
+   * 请求分布式数据同步权限（user_grant 类型，必须运行时弹窗）。
+   *
+   * **为什么需要**：2026-10-25 实测，`distributedDeviceManager.createDeviceManager()`
+   * 返回 `code:201 Permission verification failed`，hilog 显示 `PermissionLevel: 0`。
+   * 根因是 `ohos.permission.DISTRIBUTED_DATASYNC` 是 **user_grant** 权限 ——
+   * 只在 module.json5 里声明不够，必须在运行时让用户同意。
+   */
+  private async requestDistributedPermission(): Promise<boolean> {
+    try {
+      const atManager = abilityAccessCtrl.createAtManager();
+      const ctx = getContext(this) as common.UIAbilityContext;
+      const res = await atManager.requestPermissionsFromUser(
+        ctx, ['ohos.permission.DISTRIBUTED_DATASYNC']);
+      let allGranted: boolean = true;
+      for (let i = 0; i < res.authResults.length; i++) {
+        if (res.authResults[i] !== 0) { allGranted = false; }
+      }
+      return allGranted;
+    } catch (e) {
+      this.st.status = '权限请求异常：' + (e as Error).message;
+      return false;
+    }
+  }
+
   // [1] 本机作为接收端：启动 BridgeServer，收帧后回执
   async startReceiver(): Promise<void> {
     try {
+      // 先要权限 —— 没有它会直接 code:201
+      const granted: boolean = await this.requestDistributedPermission();
+      if (!granted) {
+        this.st.status = '权限未授予，无法启动接收端';
+        return;
+      }
       // BridgeServer 的构造签名是 constructor(context: Context)，必须传上下文
       this.server = new BridgeServer(getContext(this) as Context);
       await this.server.start();

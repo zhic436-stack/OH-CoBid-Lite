@@ -1,0 +1,20 @@
+﻿10-25 16:58:47.341  9897  9897 I C04111/DHDM: [dmkit][RegisterDevStatusCallback]:Start, pkgName: com.ohcobid.lite.terminal
+10-25 16:58:47.346   467   467 I C04110/DHDM: [dmsrv][RegisterCallBack]:start event 1 pkgName: com.ohcobid.lite.terminal.
+10-25 16:58:47.346   467   467 I C04110/DHDM: [dmsrv][GetTrustedDeviceList]:Begin for pkgName = com.ohcobid.lite.terminal.
+10-25 16:58:47.345   467   467 I C04110/DHDM: [dmsrv][GetTrustedDeviceList]:Success from cache deviceInfoList size is 0.
+10-25 16:58:47.347  9897  9897 I C04111/DHDM: [dmkit][RegisterDevStatusCallback]:Completed
+10-25 16:58:47.347  9897  9897 I C04110/DHDM: [dm_js][StartDeviceDiscover]:in
+10-25 16:58:47.347  9897  9897 E C04110/DHDM: [dm_js][JsObjectToString]:devicemanager napi js to str no property: CUSTOM_DATA
+10-25 16:58:47.347  9897  9897 E C04110/DHDM: [dm_js][JsObjectToString]:devicemanager napi js to str no property: DISC_CAPABILITY
+10-25 16:58:47.347  9897  9897 I C04111/DHDM: [dmkit][StartDiscovering]:Start, pkgName: com.ohcobid.lite.terminal
+10-25 16:58:47.354   467   467 I C04110/DHDM: [dmsrv][StartDiscovering]:Start for pkgName = com.ohcobid.lite.terminal#5742
+10-25 16:58:47.354   467   467 I C04110/DHDM: [dmsrv][StartDiscovering]:begin for pkgName = com.ohcobid.lite.terminal#5742.
+10-25 16:58:47.354   467   467 I C04110/DHDM: [dmsrv][ConfigDiscParam]:start
+10-25 16:58:47.354   467   467 I C04110/DHDM: [dmsrv][TransformToFilter]:empty
+10-25 16:58:47.365   467   467 I C04110/DHDM: [dmutils][DmTimer]:constructor
+10-25 16:58:47.365   467   467 I C04110/DHDM: [dmutils][StartTimer]:DmTimer StartTimer start name: com.ohcobid.lite.terminal#5742#100#537073262
+10-25 16:58:47.365   467   467 E C04110/DHDM: [dmjson][Parse]:strJson is empty
+10-25 16:58:47.366   467   467 I C04110/DHDM: [dmsrv][StartDiscoveringNoMetaType]:StartDiscovering for standard meta node process, pkgName = com.ohcobid.lite.terminal#5742#100#537073262, capability = osdCapability
+10-25 16:58:47.366   467   467 I C04110/DHDM: [dmsrv][RefreshSoftbusLNN]:RefreshSoftbusLNN begin, subscribeId: 6302.
+10-25 16:58:47.366   467   467 I C04110/DHDM: [dmsrv][RefreshSoftbusLNN]:RefreshSoftbusLNN begin, subscribeId: 6302, mode: 0xaa, medium: 0, capability:osdCapability, freq: 0.
+10-25 16:58:47.406  9897  9897 I C04111/DHDM: [dmkit][StartDiscovering]:Completed

@@ -93,3 +93,71 @@ C04110/DHDM: [dm_js][CreateErrorForCall]:code:201, message:Permission verificati
 | `docs/evidence/hilog-gateway-20261025.txt` | 原始 hilog（DHDM 全链路）|
 | `docs/evidence/uitest-gateway-permission-denied-20261025.json` | 页面布局（含错误文案）|
 | `docs/evidence/ohos-build-20261025.log` | 编译日志（0 error）|
+
+---
+
+# 补记（2026-10-25 16:58）：**加运行时权限后，网关真的起来了**
+
+## 做了什么
+
+在 `DistributedDemo.ets` 的 `startReceiver()` 里加 `abilityAccessCtrl.requestPermissionsFromUser()`
+请求 `ohos.permission.DISTRIBUTED_DATASYNC`。
+
+## 结果
+
+**① 系统弹出了权限窗**：
+```
+允许"OH-CoBid"发现和连接附近的设备？
+端侧分布式协商需要设备间数据同步权限
+   [不允许]  [允许]
+```
+
+**② 点「允许」后，页面状态变成**：
+```
+接收端已启动（等待对端发帧）
+```
+
+**③ hilog 完整成功链路**：
+```
+[dmsrv][CheckApiPermission]:The caller have permission to call     ← 权限通过
+[dm_js][JsOnFrench]:JsOn for bundleName com.ohcobid.lite.terminal
+[dm_js][On]:DmNativeEvent On in for event: deviceStateChange       ← 事件注册成功
+[dm_js][CreateDmCallback]:bundleName com.ohcobid.lite.terminal
+[dm_js][RegisterDevStatusCallback]:start for bundleName com.ohcobid
+[dm_js][StartDeviceDiscover]:in                                    ← 设备发现启动
+```
+
+## 这意味着什么
+
+| 项 | 状态 |
+|---|---|
+| `distributedDeviceManager.createDeviceManager()` | ✅ **成功** |
+| `deviceStateChange` 事件订阅 | ✅ **注册成功** |
+| `startDiscovering()` 设备发现 | ✅ **启动了** |
+| 权限流程 | ✅ **user_grant 弹窗 → 授权 → 权限生效** |
+| **`BridgeServer`（TCP 桥接服务端）** | ✅ **已启动**（页面显示「接收端已启动」）|
+
+**按 `ADAPTATION-EVIDENCE.md` 的四档：`distributedDeviceManager` 从 L1 直接升到 L3。**
+
+## 还没验证的
+
+- **找到并连上另一台设备**（需要第二台模拟器或真机）
+- **`session` 建立后的数据收发**
+- **TCP 桥接端口 9527 是否真的在监听**（`BridgeServer.start()` 返回成功，但没从外部验证端口）
+
+**但从「调 API 报 code:201」到「设备发现在跑」，这是实质性的跨越。**
+
+## 复算
+
+```powershell
+$hdc='D:\DevEco Studio\sdk\default\openharmony\toolchains\hdc.exe'
+& $hdc shell aa start -a EntryAbility -b com.ohcobid.lite.terminal
+Start-Sleep 4
+& $hdc shell "uitest uiInput click 1806 1356"   # 进端侧分布式页
+Start-Sleep 3
+& $hdc shell "uitest uiInput click 1275 395"    # 点启接收端
+Start-Sleep 3
+& $hdc shell "uitest uiInput click 1631 1098"   # 点「允许」（仅在弹窗出现时）
+Start-Sleep 4
+& $hdc shell "hilog -x" | Select-String 'DHDM'
+```

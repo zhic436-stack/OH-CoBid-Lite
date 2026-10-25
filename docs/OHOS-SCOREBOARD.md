@@ -13,7 +13,7 @@
 | 实际调用的 API 家族 | **6 个** |
 | API 调用点（含重复） | **23 处** |
 | **编译通过**的调用点 | **23 处**（2026-10-25 16:52 BUILD SUCCESSFUL）|
-| **运行验证**的调用点 | **2 处**（`net.http`、`resourceManager`）|
+| **运行验证**的调用点 | **3 处**（`net.http`、`resourceManager`、`distributedDeviceManager`）|
 | 声明的权限 | **2 个** |
 
 ---
@@ -28,7 +28,7 @@
 | 子系统 | API | 调用点 | 深度 | 证据 |
 |---|---|---|---|---|
 | **网络** | `@ohos.net.http` | 1 处 | **L3** | `EMULATOR-RUN-RECORD.md` 的 `NETSTACK: size:475` |
-| **分布式硬件** | `@ohos.distributedDeviceManager` | **7 处** | **L2** ✅（16:52 编过）| `DSoftBusGateway.ets` —— **hvigor 报 14 个类型错误**（含 2 个编造的类型名），见 `evidence/ohos-build-20261025.log` |
+| **分布式硬件** | `@ohos.distributedDeviceManager` | **7 处** | **L3** ✅✅（16:58 真跑通，`接收端已启动` + `StartDeviceDiscover`）| `DSoftBusGateway.ets` —— **hvigor 报 14 个类型错误**（含 2 个编造的类型名），见 `evidence/ohos-build-20261025.log` |
 | **应用框架** | `@ohos.app.ability.common` | 1 处 | L1 | `Index.ets` |
 | **资源** | `@ohos.resourceManager` | 4 处 | **L3** | 离线演示快照读取（`overview-snapshot.json`），模拟器实跑 |
 | **路由** | `@ohos.router` | 2 处 | **L2** ✅ | `Index.ets` → `DistributedDemo`（本轮新增，未编译）|
