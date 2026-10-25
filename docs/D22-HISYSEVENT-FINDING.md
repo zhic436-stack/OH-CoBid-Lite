@@ -237,3 +237,77 @@ hiAppEvent.setEventParam({
 
 **交给接手的人**：找一个 DevEco 自带的 `hiAppEvent` 示例工程，对照它的写法 ——
 这比继续猜 API 用法快得多。
+
+---
+
+# ✅ 突破（2026-10-26）：**编译通过了** —— 五次尝试
+
+## 真因：我看的是旧版 d.ts
+
+前四次我一直在 `@ohos.hiAppEvent.d.ts` 里找签名，看到的是：
+
+```typescript
+function write(eventName: string, eventType: EventType, keyValues: object): Promise<void>;
+```
+
+**于是以为要传三个参数。** 但那是**旧版**。
+
+**新版 `@ohos.hiviewdfx.hiAppEvent.d.ts:485`**：
+
+```typescript
+function write(info: AppEventInfo): Promise<void>;
+```
+
+`AppEventInfo` 在同文件 `:398`：
+
+```typescript
+interface AppEventInfo {
+    domain: string;
+    name: string;
+    eventType: EventType;   // FAULT=1 / STATISTIC=2 / SECURITY=3 / BEHAVIOR=4
+    params: object;         // ← 注意：object，不是某个具体接口
+}
+```
+
+## 第五次成功的关键：**一个字**
+
+| 次 | `params` 的声明 | 结果 |
+|---|---|---|
+| 3 | `implements AppEventInfo` + `params: EventParams` | ✗ |
+| 4 | 不 `implements`，`params: EventParams` | ✗ |
+| **5** | **`params: object`（与 SDK 逐字一致）** | ✅ **BUILD SUCCESSFUL** |
+
+**把 `params` 声明成具体类 `OhcobidEventParams` 与接口要求的 `object` 不符** ——
+ArkTS 把这种类型不匹配报成了 `arkts-no-untyped-obj-literals`，**那条错误信息误导了我四次**。
+
+## 现在的状态
+
+| 项 | 值 |
+|---|---|
+| 文件 | `ohos-app/ohcobid-framework/src/main/ets/AppEvent.ets` |
+| 编译 | ✅ **BUILD SUCCESSFUL** |
+| 深度 | **L2（编译通过）** |
+| **运行** | ❌ **未验证** —— 需要把 App 装到设备上看 hilog 有没有 `appevent reported` |
+
+**L2 ≠ L3。** 这一项从「❌ 未实现」变成「✅ 编译通过、待上机」，不是「完成」。
+
+## 代码要点
+
+```typescript
+export class OhcobidEventInfo {
+  domain: string = APP_EVENT_DOMAIN;
+  name: string = '';
+  eventType: hiAppEvent.EventType = hiAppEvent.EventType.BEHAVIOR;
+  params: object = new OhcobidEventParams();   // ← object，不是具体类
+}
+
+export function reportEvent(name: string, params: OhcobidEventParams): void {
+  const info = new OhcobidEventInfo();
+  info.name = name;
+  info.params = params;
+  hiAppEvent.write(info as hiAppEvent.AppEventInfo).then(...).catch(...);
+}
+```
+
+**全程不写对象字面量**，全部 `new` 出实例再赋值 ✓
+**失败不抛异常** —— 事件上报是旁路，不能影响主流程 ✓

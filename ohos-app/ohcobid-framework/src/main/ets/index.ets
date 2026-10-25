@@ -22,3 +22,6 @@ export { Mt19937 } from './Mt19937';
 
 // 端侧三 Agent 协商（B-7）
 export { negotiate, defaultAgents, LocalAgent, NegotiationOutcome } from './Negotiation';
+
+// 应用事件（D-22/D-24）
+export { reportEvent, OhcobidEvents, OhcobidEventParams, OhcobidEventInfo, APP_EVENT_DOMAIN } from './AppEvent';
