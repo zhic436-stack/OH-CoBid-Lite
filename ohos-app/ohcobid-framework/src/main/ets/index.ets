@@ -19,3 +19,6 @@ export { proposeBid, allocate, Bid, BidConfig, DeterministicRng, BID_JITTER, CON
 
 // MT19937（A-4 前置）
 export { Mt19937 } from './Mt19937';
+
+// 端侧三 Agent 协商（B-7）
+export { negotiate, defaultAgents, LocalAgent, NegotiationOutcome } from './Negotiation';

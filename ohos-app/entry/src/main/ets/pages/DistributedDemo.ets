@@ -7,7 +7,7 @@
 // 依赖：DSoftBusGateway.ets 已复制到 common/ 下（原文件在 adapters/ohos/，
 // 通过 HAR 共享包引用，不再复制一份到本模块）。
 
-import { BridgeServer, SessionHub, encodeFrame, logI, logE, Mt19937, proposeBid, BidConfig, Bid } from '@ohcobid/framework';
+import { BridgeServer, SessionHub, encodeFrame, logI, logE, Mt19937, proposeBid, BidConfig, Bid, negotiate, defaultAgents, LocalAgent, NegotiationOutcome } from '@ohcobid/framework';
 import abilityAccessCtrl from '@ohos.abilityAccessCtrl';
 import hiTraceChain from '@ohos.hiTraceChain';
 import hiTraceMeter from '@ohos.hiTraceMeter';
@@ -99,6 +99,17 @@ struct DistributedDemo {
       logI('demo', 'mt19937 check: random=' + mtChk.random().toString());
       const mtU = new Mt19937('0|agent_A|math_001');
       logI('demo', 'mt19937 check: uniform=' + mtU.uniform(-0.1, 0.1).toString());
+
+      // B-7：端侧三 Agent 拓扑演示（纯规则，零模型调用）。
+      // 三个 Agent 在同一台设备上，走 Bid → 分配 → 异议 → 锁定/拒绝 全链路。
+      const ags: Array<LocalAgent> = defaultAgents(0);
+      const quality: Array<number> = [0.55, 0.9, 0.7];   // 假设的答案质量（外部给，不是算出来的）
+      const outc: NegotiationOutcome = negotiate('math_001', 0, ags, quality);
+      logI('demo', 'negotiation winner=' + outc.winner
+        + ' bid=' + outc.winningBid.toString()
+        + ' objections=' + outc.objectionCount.toString()
+        + ' weight=' + outc.blockingWeight.toString()
+        + ' decision=' + outc.decision);
 
       // A-4 黄金向量：9 条 Bid（3 seeds × 3 agents）。
       // Python 侧参考值见 docs/A4-BID-VECTORS-REFERENCE.md。
