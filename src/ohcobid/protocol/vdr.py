@@ -143,6 +143,9 @@ class Objection:
     history: list[str] = field(default_factory=list)
     #: 退出阻断状态的原因（见 :class:`ExitReason`）。空串表示尚未退出。
     exit_reason: str = ""
+    #: 本异议**取代**了哪一条已归档的异议（见 :func:`reopen_as_new`）。
+    #: 空串表示它是独立产生的，不是任何归档的后继。
+    supersedes: str = ""
 
     def __post_init__(self) -> None:
         """把**初始状态**也写进 `history`。
@@ -211,6 +214,7 @@ class Objection:
             "status": self.status,
             "history": list(self.history),
             "exit_reason": self.exit_reason,
+            "supersedes": self.supersedes,
         }
 
 
@@ -476,4 +480,112 @@ def run_vdr(
         lock_allowed=not pending,
         unresolved_at_lock=len(pending),
         disputed=disputed,
+    )
+
+
+# ---------------------------------------------------------------- 归档后继（评审 06）
+#: 同一条异议最多被「以新异议形式重新提出」几次。
+#: 为什么要上限：归档如果可以被无限续命，恶意 Agent 只要不断补充新证据
+#: 就能把结论永远卡在 lock_disputed。**允许一次**是因为新的可验证证据
+#: 确实可能推翻旧的归档；**不允许无限次**是因为那不是新证据，是拖延。
+DEFAULT_MAX_SUPERSESSION_CHAIN = 1
+
+
+def supersession_depth(obj: Objection, by_id: dict[str, Objection]) -> int:
+    """沿 `supersedes` 链回溯，返回这条异议的**代次**。
+
+    - 不是任何归档的后继 ⇒ ``0``；
+    - 它取代的那条本身也是某条的后继 ⇒ ``1``；
+    - 依此类推。
+
+    链上出现环、或指向一个不存在的 ID ⇒ 抛 ``ValueError``。
+    这两种情况都说明审计链坏了，不能静悄悄地当成 0 代。
+    """
+    depth = 0
+    seen: set[str] = set()
+    cursor = obj.supersedes
+    while cursor:
+        if cursor in seen:
+            raise ValueError(f"supersedes 链出现环（异议 {obj.objection_id}）")
+        seen.add(cursor)
+        depth += 1
+        previous = by_id.get(cursor)
+        if previous is None:
+            raise ValueError(
+                f"supersedes 指向不存在的异议 {cursor!r}（异议 {obj.objection_id}）"
+            )
+        cursor = previous.supersedes
+    return depth
+
+
+def reopen_as_new(
+    archived: Objection,
+    *,
+    round: int,
+    claim: str,
+    evidence_ref: str,
+    by_id: dict[str, Objection],
+    verification_method: str | None = None,
+    max_chain: int = DEFAULT_MAX_SUPERSESSION_CHAIN,
+) -> Objection:
+    """把一条**已归档**的异议以**新异议**的形式重新提出（不改原异议的状态）。
+
+    为什么不是「复活」
+    ------------------
+    `ARCHIVED` 是终态，状态机里 `ARCHIVED: frozenset()` —— 没有出边。
+    直接开一条 `ARCHIVED → OPEN` 的边会让「归档」失去意义，
+    而且恶意 Agent 可以靠不断补证据无限续命，把结论永久卡在 `lock_disputed`。
+
+    所以：**原异议永远是 `ARCHIVED`，新异议是独立的一条**，
+    通过 :attr:`Objection.supersedes` 指回它。两者都在审计链上，谁也没被抹掉。
+
+    防滥用
+    ------
+    - 只接受 `archived.status == ARCHIVED` 的异议；
+    - 代次超过 `max_chain` 直接拒绝（默认 1 代）；
+    - 新异议的 `objection_id` 仍由内容哈希生成，**内容必须与旧的实质不同**，
+      否则会撞回同一个 ID —— 那时明确报错，而不是悄悄返回旧对象。
+
+    :returns: 一条新的 `OPEN` 异议，`supersedes` 指向 `archived.objection_id`。
+    :raises ValueError: 原异议未归档 / 代次超限 / 内容与已存在异议重复。
+    """
+    if archived.status != ObjectionStatus.ARCHIVED:
+        raise ValueError(
+            f"只能从已归档的异议派生新异议；{archived.objection_id} 现在是 {archived.status}"
+        )
+
+    if max_chain < 0:
+        raise ValueError("max_chain 不能为负")
+
+    # 先算「这条归档本身是第几代」，新的就是它 +1
+    parent_depth = supersession_depth(archived, by_id)
+    if parent_depth + 1 > max_chain:
+        raise ValueError(
+            f"重新提出的代次超限：{archived.objection_id} 已经是第 {parent_depth} 代，"
+            f"上限 {max_chain} 代。要再提一次不是新证据，是拖延。"
+        )
+
+    new_id = _objection_id(
+        archived.task_id, archived.source_agent, archived.target_agent,
+        archived.category, claim,
+    )
+    if new_id in by_id:
+        raise ValueError(
+            f"这条异议已经存在（{new_id}）—— 重新提出时必须带上**新的、实质不同的**理由，"
+            "否则就是重复提交"
+        )
+
+    return Objection(
+        objection_id=new_id,
+        task_id=archived.task_id,
+        source_agent=archived.source_agent,
+        target_agent=archived.target_agent,
+        round=round,
+        category=archived.category,
+        claim=claim,
+        severity=archived.severity,
+        verification_method=verification_method or archived.verification_method,
+        evidence_ref=evidence_ref,
+        status=ObjectionStatus.OPEN,
+        supersedes=archived.objection_id,
     )
