@@ -1,0 +1,35 @@
+{
+  "_note": "设备 5555 主动发起 TCP 连接，连到设备 5557 的桥，投递任务，拿回对端本地算出的 bid。主机只做端口转发。",
+  "initiator": {
+    "target": "127.0.0.1:5555",
+    "role": "A（发起方）"
+  },
+  "peer": {
+    "target": "127.0.0.1:5557",
+    "role": "B（被连方）"
+  },
+  "link": "A 主动 connect 10.0.2.2:29532 → hdc fport → B 的 127.0.0.1:9527",
+  "request": {
+    "kind": "ping_peer",
+    "task": "route-decision",
+    "seed": 5,
+    "agent": "agent_B"
+  },
+  "reply": {
+    "kind": "ping_peer_ok",
+    "ok": true,
+    "from": "agent_B",
+    "claim": "0.858105"
+  },
+  "python_verification": {
+    "uniform": -0.09189489498499198,
+    "bid": 0.858105,
+    "conf": 0.814403
+  },
+  "diff_count": 0,
+  "hilog": {
+    "A_5555": "ping-peer OK dest=10.0.2.2:29532 seed=5 peerBid=0.858105",
+    "B_5557": "cross-node deliver from=probe task=route-decision seed=5 agent=agent_B localBid=0.858105 conf=0.814403"
+  },
+  "conclusion": "设备发起的 A→B 连接成立；B 端本地算的 bid 与 Python 独立验算逐位一致"
+}

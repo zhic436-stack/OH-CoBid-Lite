@@ -499,6 +499,31 @@ class BridgeServer {
       return;
     }
 
+    if (kind === 'ping_peer') {
+      // 【设备发起的 A→B 连接】让本机主动连对端的桥，发 deliver，拿回对端算的 bid。
+      const pHost: string = String(frame.claim ?? '10.0.2.2');
+      const pPort: number = Number(frame.session_port ?? 0);
+      const pTask: string = String(frame.task ?? 'route-decision');
+      const pSeed: number = Number(frame.seed ?? 0);
+      const pAgent: string = String(frame.agent ?? 'agent_B');
+      try {
+        const peerBid: string = await this.probePeerAsync(pHost, pPort, pTask, pSeed, pAgent);
+        logI('bridge', 'ping-peer OK dest=' + pHost + ':' + pPort.toString()
+          + ' seed=' + pSeed.toString() + ' peerBid=' + peerBid);
+        const okReply: ReplyFrame = {
+          kind: 'ping_peer_ok', ok: peerBid.length > 0, from: pAgent, claim: peerBid, task: pTask
+        };
+        this.reply(client, okReply);
+      } catch (e) {
+        logI('bridge', 'ping-peer FAIL dest=' + pHost + ':' + pPort.toString()
+          + ' err=' + (e as Error).message);
+        const failReply: ReplyFrame = { kind: 'ping_peer_ok', ok: false, from: pAgent, task: pTask };
+        this.reply(client, failReply);
+      }
+      return;
+    }
+
+
     if (kind !== 'send') {
       return;
     }
@@ -561,6 +586,48 @@ class BridgeServer {
     });
     this.readers.delete(clientId);
   }
+
+  /**
+   * 主动连对端桥并发一个 deliver 帧，返回对端算出的 bid。
+   *
+   * **这是真正由设备发起的 A→B 连接**：不是主机来连设备，而是设备自己连出去。
+   * 目标通常是 `10.0.2.2:<host_port>`（QEMU 的宿主别名 + hdc fport 映射）。
+   */
+  private async probePeerAsync(
+    host: string, port: number, task: string, seed: number, agent: string
+  ): Promise<string> {
+    const tcp: socket.TCPSocket = socket.constructTCPSocketInstance();
+    let got: string = '';
+    const reader = new FrameReader();
+    tcp.on('message', (v: socket.SocketMessageInfo): void => {
+      try {
+        const frames: Array<Record<string, ESObject>> = reader.feed(new Uint8Array(v.message));
+        for (const f of frames) {
+          if (String(f.kind) === 'delivered_ok') {
+            got = String(f.claim ?? '');
+          }
+        }
+      } catch (e) {
+        logE('bridge', 'parsing peer reply failed: ' + (e as Error).message);
+      }
+    });
+    await tcp.bind({ address: '0.0.0.0', port: 0, family: 1 });
+    await tcp.connect({ address: { address: host, port: port, family: 1 }, timeout: 3000 });
+    const out: ReplyFrame = {
+      kind: 'deliver',
+      from: 'probe',
+      task: task,
+      seed: seed,
+      agent: agent
+    };
+    await tcp.send({ data: encodeFrame(out) });
+    await new Promise<void>((resolve: () => void): void => {
+      setTimeout((): void => { resolve(); }, 2500);
+    });
+    tcp.close();
+    return got;
+  }
+
 
   private reply(client: socket.TCPSocketConnection, payload: ReplyFrame): void {
     client.send({ data: encodeFrame(payload) }).catch((err: Error): void => {
