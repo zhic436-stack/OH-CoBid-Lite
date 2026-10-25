@@ -125,3 +125,64 @@ class TestErrorRateDecomposition:
         s = summarize(items)["Z"]
         assert abs(s["answer_error_rate"] - s["error_rate"]) < 1e-12
         assert s["execution_failure_rate"] == 0.0
+
+# ---------------------------------------------------------------- executed 口径
+
+class TestExecutedDenominator:
+    """`task_success_rate` 的分母是全部运行，执行失败会拉低它。
+
+    「在跑成了的那些里有多准」是另一个问题，需要另一个分母。
+    """
+
+    def _m(self, method: str, correct: bool, kind: str | None,
+           tokens: int = 100, calls: int = 1) -> TaskMetrics:
+        # TaskMetrics 没有 total_tokens 字段 —— 它是 input_tokens + output_tokens 的属性
+        return TaskMetrics(
+            method=method, task_id="t", category="c", seed=0,
+            correct=correct, error_kind=kind,
+            input_tokens=tokens // 2, output_tokens=tokens - tokens // 2,
+            llm_calls=calls,
+        )
+
+    def test_success_rate_drops_only_because_of_infra(self) -> None:
+        """10 次运行：5 对 / 3 答错 / 2 执行失败（失败的不花 token）。"""
+        from ohcobid.protocol.cross_check import FatalErrorKind
+        from ohcobid.protocol.unreachable import F5_UNREACHABLE
+
+        items = (
+            [self._m("X", True, None)] * 5
+            + [self._m("X", False, FatalErrorKind.F4_VERIFIABLE)] * 3
+            + [self._m("X", False, FatalErrorKind.F3_EXECUTION, tokens=0, calls=0)] * 1
+            + [self._m("X", False, F5_UNREACHABLE, tokens=0, calls=0)] * 1
+        )
+        s = summarize(items)["X"]
+
+        assert s["runs"] == 10
+        assert s["executed_runs"] == 8
+        # 全量口径：被基础设施拉低
+        assert abs(s["task_success_rate"] - 0.5) < 1e-12
+        # 只算跑成的：真实准确率
+        assert abs(s["task_success_rate_executed"] - 5 / 8) < 1e-12
+        # token 也一样：失败样本的 0 会稀释全量均值
+        assert abs(s["mean_total_tokens"] - 80.0) < 1e-9        # 800 / 10
+        assert abs(s["mean_total_tokens_executed"] - 100.0) < 1e-9  # 800 / 8
+        assert abs(s["mean_llm_calls_executed"] - 1.0) < 1e-12
+
+    def test_all_executed_means_identical(self) -> None:
+        """没有执行失败时，executed 口径等于全量口径（向后兼容）。"""
+        items = [self._m("Y", True, None)] * 7 + [self._m("Y", False, "F4_verifiable")] * 3
+        s = summarize(items)["Y"]
+        assert s["executed_runs"] == s["runs"] == 10
+        assert s["task_success_rate_executed"] == s["task_success_rate"]
+        assert s["mean_total_tokens_executed"] == s["mean_total_tokens"]
+
+    def test_all_failed_gives_none_not_crash(self) -> None:
+        """全部执行失败时 executed 口径返回 None，而不是除零崩溃。"""
+        from ohcobid.protocol.unreachable import F5_UNREACHABLE
+
+        items = [self._m("Z", False, F5_UNREACHABLE, tokens=0, calls=0)] * 4
+        s = summarize(items)["Z"]
+        assert s["executed_runs"] == 0
+        assert s["task_success_rate_executed"] is None
+        assert s["mean_total_tokens_executed"] is None
+        assert s["mean_llm_calls_executed"] is None

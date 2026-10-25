@@ -156,3 +156,68 @@ answer_error_rate == error_rate    （每个方法都对）
 | 5 对 / 3 错 / 2 执行失败 | `error_rate=0.5` 但 `answer_error_rate=0.3`、`execution_failure_rate=0.2` |
 | 三种分布 | 可加性恒成立 |
 | 无执行失败 | 向后兼容（`answer_error_rate == error_rate`）|
+
+---
+
+## 八、补记（18:45）：同样的分母问题，在**最显眼的指标**上也有
+
+### `task_success_rate` 的分母是「全部运行」
+
+```python
+"task_success_rate": sum(1 for item in items if item.correct) / count
+```
+
+**`count` 包含执行失败的运行。** 后果：
+
+> 一次网络故障让 5 次跑不成，成功率从 0.93 掉到 0.80 ——
+> **看起来像方法变差了，其实只是环境没起来。**
+
+**这与上一节 `error_rate` 的问题是同一个**：把「基础设施」和「方法能力」混在一个数里。
+
+### 补一组「只算跑成了的」口径
+
+| 新字段 | 分母 | 回答什么问题 |
+|---|---|---|
+| `executed_runs` | — | 真的跑成了几次 |
+| `task_success_rate_executed` | **executed_runs** | **在跑成了的那些里，方法有多准** |
+| `mean_llm_calls_executed` | executed_runs | 有效样本的平均调用数 |
+| `mean_total_tokens_executed` | executed_runs | **有效样本的平均 token** |
+| `mean_duration_ms_executed` | executed_runs | 有效样本的平均耗时 |
+
+### token 那个尤其容易错
+
+失败样本通常 `total_tokens = 0`。如果全量均值把 0 也算进去：
+
+| 10 次运行 | 全量均值 | executed 均值 |
+|---|---|---|
+| 8 次各 100 token + 2 次 0 token | **80** | **100** |
+
+**「平均 80 token」会让方法看起来更便宜，但那是失败样本没花 token 造成的假象。**
+用 `mean_total_tokens_executed` 才是「真跑一次要多少」。
+
+### 向后兼容已验证
+
+用 `phase2A_baseline_v1` 的 180 行重算：
+
+```
+方法                        runs  exec    succ  succ_exec      tok  tok_exec
+G0_single                     30    30  0.9333     0.9333    127.0     127.0
+G1_independent                30    30  0.9333     0.9333    536.3     536.3
+G2_debate                     30    30  0.9667     0.9667   1410.1    1410.1
+G3_ohcobid_full               30    30  0.9333     0.9333    126.6     126.6
+G3_ohcobid_no_calibration     30    30  0.9333     0.9333    127.0     127.0
+G3_ohcobid_no_cross_check     30    30  0.9333     0.9333    126.9     126.9
+```
+
+**`runs == executed_runs`，所有新字段与旧字段完全相等** —— 因为这些实验里没有执行失败。
+**已发表数字一个都没变。**
+
+### 测试
+
+`tests/test_undetected_ratio.py` 新增 3 个用例：
+
+| 用例 | 钉住什么 |
+|---|---|
+| 5 对 / 3 错 / 2 执行失败 | `succ=0.5` 但 `succ_executed=5/8`；`tok=80` 但 `tok_executed=100` |
+| 全部跑成 | 两套口径完全相等（向后兼容）|
+| **全部执行失败** | 返回 `None`，**不除零崩溃** |

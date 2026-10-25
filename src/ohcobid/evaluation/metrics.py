@@ -243,6 +243,39 @@ def summarize(metrics: Sequence[TaskMetrics]) -> dict[str, dict]:
             "execution_failure_rate": len(exec_failures) / count,
             "answer_error_count": len(answer_errors),
             "execution_failure_count": len(exec_failures),
+            # ---- 只看「真的跑成了」的样本 ----
+            #
+            # 为什么还要这一组：`task_success_rate` 的分母是**全部运行**，
+            # 所以一次网络故障让 5 次跑不成，成功率就会从 0.93 掉到 0.80 ——
+            # **看起来像方法变差了，其实只是环境没起来**。
+            #
+            # 下面这组把分母换成「执行成功的运行数」，回答的是另一个问题：
+            # **「在跑成了的那些里，方法有多准」**。
+            #
+            # 没有执行失败时（本项目已发表的全部实验都是这种情况），
+            # 它们等于对应的全量指标 —— 纯增量，不改任何已有数字。
+            "executed_runs": count - len(exec_failures),
+            "task_success_rate_executed": (
+                sum(1 for item in items if item.correct)
+                / (count - len(exec_failures))
+                if count - len(exec_failures) > 0
+                else None
+            ),
+            "mean_llm_calls_executed": (
+                mean(item.llm_calls for item in items if item.error_kind not in _EXEC_KINDS)
+                if (count - len(exec_failures)) > 0
+                else None
+            ),
+            "mean_total_tokens_executed": (
+                mean(item.total_tokens for item in items if item.error_kind not in _EXEC_KINDS)
+                if (count - len(exec_failures)) > 0
+                else None
+            ),
+            "mean_duration_ms_executed": (
+                mean(item.duration_ms for item in items if item.error_kind not in _EXEC_KINDS)
+                if (count - len(exec_failures)) > 0
+                else None
+            ),
             "mean_messages_sent": mean(item.messages_sent for item in items),
             "mean_bytes_sent": mean(item.bytes_sent for item in items),
             "mean_llm_calls": mean(item.llm_calls for item in items),
