@@ -23,6 +23,7 @@
 | **构建与安装** | [`ohos-app/README-BUILD.md`](ohos-app/README-BUILD.md) · 已验证：`install bundle successfully` → `state #FOREGROUND` |
 | **运行证据** | [`docs/EMULATOR-RUN-RECORD.md`](docs/EMULATOR-RUN-RECORD.md)（hdc 输出原文 + 截图 + 服务端日志）|
 | **系统层对接** | 分布式软总线（DSoftBus）：设备发现 / hichain 信任 / 会话收发 —— [`docs/CROSS-NODE-EVIDENCE.md`](docs/CROSS-NODE-EVIDENCE.md) |
+| **一键安装** | [`deliverables/OH-CoBid-Lite-terminal-unsigned.hap`](deliverables/OH-CoBid-Lite-terminal-unsigned.hap)（89.3 KB，sha256 `7095d28b…1b56`）—— 直接 `hdc install`，步骤见 [`deliverables/HAP-INSTALL.md`](deliverables/HAP-INSTALL.md) |
 
 
 **这个应用的创新不在内核或驱动层，在「协作协议 + 异议门控」层** ——
