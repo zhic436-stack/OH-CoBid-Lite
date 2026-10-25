@@ -24,6 +24,14 @@
       }
     ],
     "requestPermissions": [
+    {
+      "name": "ohos.permission.DISTRIBUTED_DATASYNC",
+      "reason": "$string:distributed_reason",
+      "usedScene": {
+        "abilities": ["EntryAbility"],
+        "when": "inuse"
+      }
+    },
       { "name": "ohos.permission.INTERNET" },
       { "name": "ohos.permission.GET_NETWORK_INFO" }
     ]

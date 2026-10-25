@@ -1,0 +1,12 @@
+﻿10-25 16:57:19.302   467   467 I C04110/DHDM: [dmsrv][RegisterDeviceManagerListener]:pkgName: ohos.security.securityguard
+10-25 16:57:19.302   467   467 I C04110/DHDM: [dmsrv][RegisterDeviceManagerListener]:Register device manager listener for package name: ohos.security.securityguard
+10-25 16:57:19.302   467   467 I C04110/DHDM: [dmsrv][RegisterDeviceManagerListener]:Listener already exists
+10-25 16:57:19.302   467   467 I C04110/DHDM: [dmsrv][RegisterDeviceManagerListener]:Add death recipient.
+10-25 16:57:19.302   467   467 I C04110/DHDM: [dmsrv][RegisterDeviceManagerListener]:Checking the number of listeners.
+10-25 16:57:19.302   467   467 I C04110/DHDM: [dmsrv][RegisterDeviceManagerListener]:Add system sa.
+10-25 16:57:19.302   467   467 I C04110/DHDM: [dmsrv][CheckSystemSA]:Get token type flag.
+10-25 16:57:19.302   467   467 I C04110/DHDM: [dmsrv][RegisterDeviceManagerListener]:Register listener complete.
+10-25 16:57:19.302   644   757 I C04111/DHDM: [dmkit][Init]:completed, pkgName: ohos.security.securityguard
+10-25 16:57:19.306   644   757 I C04111/DHDM: [dmkit][InitDeviceManager]:Success
+10-25 16:57:19.306   467   467 E C04110/DHDM: [dmsrv][VerifyAccessTokenByPermissionName]:DM service access is denied, please apply for corresponding permissions
+10-25 16:57:19.306   467   467 E C04110/DHDM: [dmsrv][GetLocalDeviceInfo]:The caller does not have permission to call GetLocalDeviceInfo.
