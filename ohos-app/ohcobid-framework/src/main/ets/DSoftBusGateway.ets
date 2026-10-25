@@ -30,6 +30,7 @@
  */
 
 import { abilityConnectionManager, distributedDeviceManager } from '@kit.DistributedServiceKit';
+import { logE, logI } from './Log';
 import { socket } from '@kit.NetworkKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { util } from '@kit.ArkTS';
@@ -333,7 +334,7 @@ class SessionHub {
       return true;
     } catch (err) {
       const e: BusinessError = err as BusinessError;
-      console.error(`sendData 失败 device=${deviceId} code=${e.code}`);
+      logE('gateway', `sendData 失败 device=${deviceId} code=${e.code}`);
       return false;
     }
   }
@@ -349,7 +350,7 @@ class SessionHub {
       try {
         abilityConnectionManager.disconnect(sessionId);
       } catch (err) {
-        console.error(`disconnect 失败 device=${deviceId}`);
+        logE('gateway', `disconnect 失败 device=${deviceId}`);
       }
     });
     this.sessions.clear();
@@ -406,13 +407,13 @@ class BridgeServer {
           frames = reader.feed(new Uint8Array(value.message));
         } catch (err) {
           // 分帧失败说明流已错位，继续读只会雪上加霜
-          console.error(`分帧失败，断开该连接: ${(err as Error).message}`);
+          logE('gateway', `分帧失败，断开该连接: ${(err as Error).message}`);
           client.close();
           return;
         }
         for (const frame of frames) {
           this.handleFrame(client, frame).catch((err: Error): void => {
-            console.error(`处理帧失败: ${err.message}`);
+            logE('gateway', `处理帧失败: ${err.message}`);
           });
         }
       });
@@ -445,7 +446,7 @@ class BridgeServer {
         this.agentDevice.set(nodeId, '');
       } catch (e) {
         this.agentDevice.set(nodeId, '');
-        console.error('[gateway] 取本机 deviceId 失败: ' + (e as Error).message);
+        logE('gateway', '[gateway] 取本机 deviceId 失败: ' + (e as Error).message);
       }
       return;
     }
@@ -485,7 +486,7 @@ class BridgeServer {
     try {
       frames = activeReader.feed(payload);
     } catch (err) {
-      console.error(`设备 ${fromDeviceId} 数据分帧失败: ${(err as Error).message}`);
+      logE('gateway', `设备 ${fromDeviceId} 数据分帧失败: ${(err as Error).message}`);
       return;
     }
 
@@ -515,7 +516,7 @@ class BridgeServer {
 
   private reply(client: socket.TCPSocketConnection, payload: ReplyFrame): void {
     client.send({ data: encodeFrame(payload) }).catch((err: Error): void => {
-      console.error(`回包失败: ${err.message}`);
+      logE('gateway', `回包失败: ${err.message}`);
     });
   }
 

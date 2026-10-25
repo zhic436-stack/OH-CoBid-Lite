@@ -8,3 +8,5 @@
  * 出口只有四个类和一个函数，见下方 export。
  */
 export { BridgeServer, DeviceRoster, FrameReader, SessionHub, encodeFrame } from './DSoftBusGateway';
+// 统一日志（D-20）
+export { logE, logI, logW, LOG_DOMAIN } from './Log';
