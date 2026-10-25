@@ -1,0 +1,120 @@
+{
+  "_note": "A-4 黄金向量的 diff 结果。设备侧值是 hilog 实录，Python 侧是 random.Random 算出。",
+  "_scope": "9 条 Bid 向量（3 seeds × 3 agents, task=math_001）",
+  "device": [
+    {
+      "seed": 0,
+      "agent": "agent_A",
+      "bid": 1,
+      "conf": 1
+    },
+    {
+      "seed": 0,
+      "agent": "agent_B",
+      "bid": 0.679074,
+      "conf": 0.71265
+    },
+    {
+      "seed": 0,
+      "agent": "agent_C",
+      "bid": 0.7869,
+      "conf": 0.769907
+    },
+    {
+      "seed": 1,
+      "agent": "agent_A",
+      "bid": 0.91672,
+      "conf": 0.908736
+    },
+    {
+      "seed": 1,
+      "agent": "agent_B",
+      "bid": 0.553579,
+      "conf": 0.565947
+    },
+    {
+      "seed": 1,
+      "agent": "agent_C",
+      "bid": 0.727288,
+      "conf": 0.725857
+    },
+    {
+      "seed": 2,
+      "agent": "agent_A",
+      "bid": 1,
+      "conf": 0.987698
+    },
+    {
+      "seed": 2,
+      "agent": "agent_B",
+      "bid": 0.610629,
+      "conf": 0.656691
+    },
+    {
+      "seed": 2,
+      "agent": "agent_C",
+      "bid": 0.816509,
+      "conf": 0.845358
+    }
+  ],
+  "python": [
+    {
+      "seed": 0,
+      "agent": "agent_A",
+      "bid": 1.0,
+      "conf": 1.0
+    },
+    {
+      "seed": 0,
+      "agent": "agent_B",
+      "bid": 0.679074,
+      "conf": 0.71265
+    },
+    {
+      "seed": 0,
+      "agent": "agent_C",
+      "bid": 0.7869,
+      "conf": 0.769907
+    },
+    {
+      "seed": 1,
+      "agent": "agent_A",
+      "bid": 0.91672,
+      "conf": 0.908736
+    },
+    {
+      "seed": 1,
+      "agent": "agent_B",
+      "bid": 0.553579,
+      "conf": 0.565947
+    },
+    {
+      "seed": 1,
+      "agent": "agent_C",
+      "bid": 0.727288,
+      "conf": 0.725857
+    },
+    {
+      "seed": 2,
+      "agent": "agent_A",
+      "bid": 1.0,
+      "conf": 0.987698
+    },
+    {
+      "seed": 2,
+      "agent": "agent_B",
+      "bid": 0.610629,
+      "conf": 0.656691
+    },
+    {
+      "seed": 2,
+      "agent": "agent_C",
+      "bid": 0.816509,
+      "conf": 0.845358
+    }
+  ],
+  "count": 9,
+  "diff_count": 0,
+  "diffs": [],
+  "conclusion": "diff = 0"
+}

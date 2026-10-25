@@ -7,7 +7,7 @@
 // 依赖：DSoftBusGateway.ets 已复制到 common/ 下（原文件在 adapters/ohos/，
 // 通过 HAR 共享包引用，不再复制一份到本模块）。
 
-import { BridgeServer, SessionHub, encodeFrame, logI, logE, Mt19937 } from '@ohcobid/framework';
+import { BridgeServer, SessionHub, encodeFrame, logI, logE, Mt19937, proposeBid, BidConfig, Bid } from '@ohcobid/framework';
 import abilityAccessCtrl from '@ohos.abilityAccessCtrl';
 import hiTraceChain from '@ohos.hiTraceChain';
 import hiTraceMeter from '@ohos.hiTraceMeter';
@@ -99,6 +99,23 @@ struct DistributedDemo {
       logI('demo', 'mt19937 check: random=' + mtChk.random().toString());
       const mtU = new Mt19937('0|agent_A|math_001');
       logI('demo', 'mt19937 check: uniform=' + mtU.uniform(-0.1, 0.1).toString());
+
+      // A-4 黄金向量：9 条 Bid（3 seeds × 3 agents）。
+      // Python 侧参考值见 docs/A4-BID-VECTORS-REFERENCE.md。
+      const CAPS: Array<string> = ['agent_A', 'agent_B', 'agent_C'];
+      const CAPV: Array<number> = [0.95, 0.6, 0.75];
+      for (let si = 0; si < 3; si++) {
+        for (let ai = 0; ai < 3; ai++) {
+          const cfg = new BidConfig();
+          cfg.agentId = CAPS[ai];
+          cfg.deviceId = 'dev-' + si;
+          cfg.capability = CAPV[ai];
+          cfg.baseCost = 100;
+          const b: Bid = proposeBid('math_001', si, cfg);
+          logI('demo', 'bid vector seed=' + si + ' agent=' + CAPS[ai]
+            + ' bid=' + b.bid.toString() + ' conf=' + b.confidence.toString());
+        }
+      }
       this.st.devices = this.server.devicesSummary();
       logI('demo', 'devices=' + this.st.devices);
     } catch (e) {

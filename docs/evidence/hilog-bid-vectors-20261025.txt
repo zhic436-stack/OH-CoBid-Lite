@@ -1,0 +1,14 @@
+﻿10-25 17:42:40.356  9258  9258 I A0c0b1/demo: mt19937 check: random=0.753466810348039
+10-25 17:42:40.357  9258  9258 I A0c0b1/demo: mt19937 check: uniform=0.05069336206960781
+10-25 17:42:40.357  9258  9258 I A0c0b1/demo: bid vector seed=0 agent=agent_A bid=1 conf=1
+10-25 17:42:40.357  9258  9258 I A0c0b1/demo: bid vector seed=0 agent=agent_B bid=0.679074 conf=0.71265
+10-25 17:42:40.358  9258  9258 I A0c0b1/demo: bid vector seed=0 agent=agent_C bid=0.7869 conf=0.769907
+10-25 17:42:40.358  9258  9258 I A0c0b1/demo: bid vector seed=1 agent=agent_A bid=0.91672 conf=0.908736
+10-25 17:42:40.359  9258  9258 I A0c0b1/demo: bid vector seed=1 agent=agent_B bid=0.553579 conf=0.565947
+10-25 17:42:40.359  9258  9258 I A0c0b1/demo: bid vector seed=1 agent=agent_C bid=0.727288 conf=0.725857
+10-25 17:42:40.359  9258  9258 I A0c0b1/demo: bid vector seed=2 agent=agent_A bid=1 conf=0.987698
+10-25 17:42:40.360  9258  9258 I A0c0b1/demo: bid vector seed=2 agent=agent_B bid=0.610629 conf=0.656691
+10-25 17:42:40.360  9258  9258 I A0c0b1/demo: bid vector seed=2 agent=agent_C bid=0.816509 conf=0.845358
+10-25 17:42:40.360  9258  9258 I A0c0b1/demo: devices=（当前未发现其他设备）
+10-25 17:42:40.360  9258  9258 I A0c0b1/demo: stage=total ms=3768
+10-25 17:42:40.360  9258  9258 I A0c0b1/demo: hitrace end, chainId=761859427766176628
