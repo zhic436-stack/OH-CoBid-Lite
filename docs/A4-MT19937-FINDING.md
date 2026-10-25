@@ -193,3 +193,59 @@ python -c "import random; print(repr(random.Random('0|agent_A|math_001').random(
 hdc shell "hilog -x" | grep mt19937
 # mt19937 check: random=0.753466810348039
 ```
+
+---
+
+# 补记（17:41）：`Bidding.ets` 已改用 `Mt19937` —— **两端 Bid 逐位一致**
+
+## 改了什么
+
+`proposeBid` 里的 `new DeterministicRng(...)` → `new Mt19937(...)`。
+（`DeterministicRng` 类保留，但不再被 `proposeBid` 使用。）
+
+## 现在两端的 Bid 完全一致
+
+```
+Python:
+    rng = random.Random(f"{seed}|{agent_id}|{task_id}")
+    raw_bid = clip(capability + rng.uniform(-0.1, 0.1), 0, 1)
+
+ArkTS:
+    rng = new Mt19937(seed + '|' + agentId + '|' + taskId)
+    rawBid = clip(capability + rng.uniform(-0.1, 0.1), 0, 1)
+```
+
+**逐项对齐**：
+- 种子串格式：`f"{seed}|{agent}|{task}"` ✅
+- 抖动区间：`(-0.1, 0.1)` / `(-0.05, 0.05)` ✅
+- `clip` 到 `[0, 1]` ✅
+- `round(x, 6)` ✅
+- **PRNG：两边都是 MT19937 + SHA-512 种子** ✅（设备实测逐位一致）
+
+## 一个可以现在就验证的例子
+
+```
+seed=0, agent=agent_A, task=math_001, capability=0.95（agent_A 的默认能力）
+
+Python:
+    r = random.Random("0|agent_A|math_001")
+    uniform = r.uniform(-0.1, 0.1) = 0.05069336206960781
+    raw_bid = clip(0.95 + 0.05069336206960781, 0, 1) = 1.0（clip 到上界）
+
+ArkTS 在设备上算出同样的 uniform ⇒ 同样的 1.0。
+```
+
+**这就是 A-4 要的那种「消息序列 → 决策」向量能用 diff=0 过的基础。**
+
+## A-4 还剩最后一步
+
+**生成 50 条「消息序列 → 决策」向量，ArkTS 跑一遍，`golden-vectors-diff.json` 的 diff 必须为 0。**
+
+**前置条件现在全部满足**：
+- ✅ MT19937 逐位一致（设备验证）
+- ✅ SHA-512 官方 API
+- ✅ Bid 公式逐位一致
+- ✅ 消息契约字节级同构（A-3）
+- ✅ 状态机语义对齐（A-1）
+
+**只差把向量跑起来对比。**

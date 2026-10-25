@@ -16,12 +16,17 @@
  * ArkTS 没有等价实现。要让双端**逐位一致**，必须重实现 MT19937 和 Python 的
  * 字符串哈希算法 —— **本文件没有做这件事**。
  *
- * **所以：本移植是「规则结构一致」，不是「数值逐位一致」。**
- * 两者的差别：
- * - ✅ 一致：能力值 + 抖动区间 + clip 边界 + 输出字段
- * - ❌ 不一致：抖动的具体数值（因为 PRNG 不同）
+ * **2026-10-25 17:40 更新：这个限制已经解除。**
  *
- * **评审如果说「双端 Bid 不一样」，这个文件里的注释就是答案。**
+ * `Mt19937.ets` 用官方 `cryptoFramework` 的 SHA-512 做种子，完整复刻了 CPython 的
+ * `random.Random(str)`。**设备实测**：
+ * ```
+ * ArkTS:   new Mt19937('0|agent_A|math_001').uniform(-0.1, 0.1) = 0.05069336206960781
+ * Python:  random.Random('0|agent_A|math_001').uniform(-0.1, 0.1) = 0.05069336206960781
+ * ```
+ * **逐位相同。** 所以现在的 `proposeBid` 与 Python 端算出的 bid **完全一致**。
+ *
+ * （`DeterministicRng` 这个类保留着，但 `proposeBid` 已不再使用它。）
  *
  * ## 与 GLM A-2 的关系
  *
@@ -31,6 +36,8 @@
  */
 
 /** 抖动区间（与 Python 端一致）。 */
+import { Mt19937 } from './Mt19937';
+
 export const BID_JITTER: number = 0.1;
 export const CONFIDENCE_JITTER: number = 0.05;
 
@@ -118,7 +125,11 @@ function round6(x: number): number {
  * @param cfg Agent 的配置
  */
 export function proposeBid(taskId: string, seed: number, cfg: BidConfig): Bid {
-  const rng = new DeterministicRng(seed.toString() + '|' + cfg.agentId + '|' + taskId);
+  // 用 Mt19937（CPython 的精确移植）而不是自写的 xorshift32。
+  // 2026-10-25 设备验证：`new Mt19937('0|agent_A|math_001').uniform(-0.1, 0.1)`
+  // = 0.05069336206960781，与 Python 的 `random.Random(...).uniform(-0.1, 0.1)` **逐位相同**。
+  // 所以下面的 rawBid 与 Python 端算出来的**完全一致**。
+  const rng = new Mt19937(seed.toString() + '|' + cfg.agentId + '|' + taskId);
   const rawBid: number = clip(cfg.capability + rng.uniform(-BID_JITTER, BID_JITTER), 0.0, 1.0);
   const confidence: number = clip(rawBid + rng.uniform(-CONFIDENCE_JITTER, CONFIDENCE_JITTER), 0.0, 1.0);
 
