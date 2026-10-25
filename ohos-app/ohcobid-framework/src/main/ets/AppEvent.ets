@@ -39,6 +39,8 @@ export const APP_EVENT_DOMAIN: string = 'OHCOBID';
  * 「对端联系不上」在业务上属于 **DISCONNECT**，不另设 TIMEOUT。
  */
 export class OhcobidEvents {
+  /** 网关启动、发现已发出（App 起来时的第一件事） */
+  static readonly APP_START: string = 'OHCOBID_APP_START';
   /** 对端不可达（探测重试耗尽） */
   static readonly DISCONNECT: string = 'OHCOBID_DISCONNECT';
   /** 产生了一条 VALIDATED 的异议 */

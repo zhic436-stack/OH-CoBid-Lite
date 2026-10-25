@@ -374,3 +374,54 @@ if (decision === 'unverifiable') {
 | 其中 `lock_disputed` | 再加一条 `OHCOBID_LOCK_DISPUTED` |
 
 **三个常量、三处调用、零死代码。**
+
+---
+
+# ✅✅ L3（2026-10-26 03:22）—— **真的跑起来了**
+
+## 实测输出（设备上原文，未编辑）
+
+```
+03:22:45.069  10874  10874  I A0c0b1/gateway:   startDiscovering issued (discoverTargetType=1)
+03:22:45.295  10874  10874  I A0c0b1/appevent:  reported OHCOBID_APP_START
+03:22:45.296  10874  10874  I A0c0b1/ability:   bridge auto-start OK
+```
+
+`reported OHCOBID_APP_START` 这行在 `AppEvent.ets` 的
+`hiAppEvent.write(...).then(...)` 里 —— **能打出来就说明 Promise 真的 resolve 了**，
+失败会走 `catch` 打 `report ... failed`。
+
+完整证据（含环境、HAP 哈希、可复跑命令）：
+`docs/evidence/hilog-appevent-l3-20261026.txt`
+截图：`docs/assets/emulator-appevent-l3-20261026.jpeg`
+
+## 但先解决了一个更基本的问题：**网关原来根本不会自动启动**
+
+第一次验证时抓不到任何 `C0B1` 日志。查下来不是 hiAppEvent 的问题，而是：
+
+**`BridgeServer.start()` 只在 `pages/DistributedDemo` 的 `aboutToAppear` 里调用**
+（`DistributedDemo.ets:90`）。App 起来停在 `pages/Index` 时，**网关根本没启动** ——
+没有 `startDiscovering`、没有桥监听、当然也不会有任何业务日志。
+
+**这本身是产品问题**：网关是常驻后台服务，不该藏在某个页面后面。
+
+改法：`EntryAbility.onWindowStageCreate` 里自动起（失败只记日志、不阻塞 UI）。
+改完之后 `startDiscovering` 与 hiAppEvent 都在 App 启动时触发，单机即可验证。
+
+## 顺带验证到的
+
+| 项 | 结果 |
+|---|---|
+| HAP 装机 | ✅ `install bundle successfully` |
+| App 启动 | ✅ `start ability successfully`，进程 `com.ohcobid.lite.terminal` 在 |
+| **hilog 业务域** | ✅ `A0c0b1/*` 真的能 grep 到（`gateway` / `appevent` / `ability` 三个 tag）|
+| **hiAppEvent 写入** | ✅ `reported OHCOBID_APP_START` |
+| **桥端口监听** | ✅ 设备上 `tcp 0 0 127.0.0.1:9527 LISTEN`；`hdc fport` + TCP 连接**真的连上了** |
+| UI 渲染 | ✅ 截图见 `docs/assets/emulator-appevent-l3-20261026.jpeg`（24/24 · 900 · 1 对 6 · 170.0 对 1413.4 四张卡片都在）|
+
+## 边界（必须一起说）
+
+- **仍是单机 L3，不是 L4**：`OHCOBID_DISCONNECT` / `OHCOBID_OBJECTION` /
+  `OHCOBID_LOCK_DISPUTED` 三条在 `negotiate_peer` 里，**需要第二台设备才触发**，本次未验证。
+- **只验证到 `write()` 的 Promise resolve** —— 无法从这个日志判断系统侧是否真的持久化了事件。
+- 本次只起了一台模拟器（内存 4.46 GB 可用）；双设备验证需要更多内存。

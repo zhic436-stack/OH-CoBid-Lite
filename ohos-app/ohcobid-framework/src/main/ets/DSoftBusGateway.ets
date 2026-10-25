@@ -229,6 +229,16 @@ class DeviceRoster {
     //   这正是「本机 `devices=` 恒为空」无法只靠读代码判断的原因。
     this.manager.startDiscovering({ discoverTargetType: 1 });
     logI('gateway', 'startDiscovering issued (discoverTargetType=1)');
+    // D-22/D-24：向 hiAppEvent 上报一条「App 已启动」事件。
+    // 放在这里是因为它是网关初始化的真实节点 —— 单机也能触发，
+    // 所以 hiAppEvent 的写入路径可以在一台设备上验证（不需要对端）。
+    // reportEvent 内部 catch，上报失败不影响网关启动。
+    const startParams = new OhcobidEventParams();
+    startParams.message_id = 'start-' + Date.now().toString();
+    startParams.device_id = '';
+    startParams.reason = 'gateway-started';
+    startParams.elapsed_ms = 0;
+    reportEvent(OhcobidEvents.APP_START, startParams);
   }
 
   stopDiscovering(): void {

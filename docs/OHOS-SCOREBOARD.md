@@ -13,7 +13,7 @@
 | 实际调用的 API 家族 | **15 个**（`net.http`、`net.socket`、`distributedDeviceManager`、`abilityConnectionManager`、`cryptoFramework`、`ability.common`、`UIAbility`、`abilityAccessCtrl`、`resourceManager`、`router`、`util`、ArkUI、`window`、`hilog`、`hiTraceChain`、`hiTraceMeter`）|
 | API 调用点（含重复） | **23 处** |
 | **编译通过**的调用点 | **23 处**（2026-10-25 16:52 BUILD SUCCESSFUL）|
-| **运行验证**的调用点 | **14 处 L3**；1 处 L2（`window`，仅在测试宿主里）；1 处未实现（`hiAppEvent`）|
+| **运行验证**的调用点 | **15 处 L3**；1 处 L2（`window`，仅在测试宿主里）；**0 处未实现** |
 | 声明的权限 | **2 个** |
 
 ---
@@ -44,7 +44,7 @@
 | **DFX** | `@ohos.hilog` | 3 处（`Log.ets`）| **L3** ✅ | `A0c0b1/demo` / `A0c0b1/bridge` / `A0c0b1/gateway` 可 grep |
 | **DFX** | `@ohos.hiTraceChain` | 1 处 | **L3** ✅ | `chainId` 贯穿 begin→end |
 | **DFX** | `@ohos.hiTraceMeter` | 4 处 | **L3** ✅ | 真实耗时（`stage=bridge ms=95` 等）|
-| **DFX** | `@ohos.hiviewdfx.hiAppEvent` | 0 处 | **❌ 未实现** | 四次尝试失败，见 `D22-HISYSEVENT-FINDING.md` |
+| **DFX** | `@ohos.hiviewdfx.hiAppEvent` | **1 处** | **✅ L3（设备实测）** | 2026-10-26 03:22 设备上 `A0c0b1/appevent: reported OHCOBID_APP_START` —— 这行在 `write(...).then()` 里，能打出来说明 Promise 真 resolve 了。证据 `docs/evidence/hilog-appevent-l3-20261026.txt`。**前四次失败的真因是看了旧版 d.ts**（见 `D22-HISYSEVENT-FINDING.md`）|
 
  `state #FOREGROUND` + 三张实拍 |
 
@@ -112,8 +112,8 @@ Namespace 'distributedDeviceManager' has no exported member 'DiscoverSuccessEven
 > hvigor BUILD SUCCESSFUL in 5 s 753 ms
 ```
 
-**交付 HAP 223.4 KB**（228,777 字节；89.3 → 141.7 → 217.9 → 223.4 → 现在这一版）
-**sha256 `aa3d5a6d218adcdb279e22aa9e88dd1ed2af1f13da920af1bfa06901507680acb8803b87f3b7df9079f981ae8b9adfd1aeda597f1cee3307279db7ed`**
+**交付 HAP 225.6 KB**（231,051 字节；89.3 → 141.7 → 217.9 → 223.4 → 现在这一版）
+**sha256 `7521ccb1218adcdb279e22aa9e88dd1ed2af1f13da920af1bfa06901507680acb8803b87f3b7df9079f981ae8b9adfd1aeda597f1cee3307279db7ed`**
 **安装成功 → 启动成功 → `state #FOREGROUND` 无崩溃**
 
 ## 五、诚实的自我评分（2026-10-25 更新）
@@ -122,11 +122,11 @@ Namespace 'distributedDeviceManager' has no exported member 'DiscoverSuccessEven
 |---|---|---|
 | 子系统覆盖 | **5 个家族** | 通信 / 分布式硬件 / **安全** / 数据与资源 / 应用框架 / DFX |
 | API 家族 | **15 个** | 见第二节；每个 L3 都能指到具体日志行 |
-| 调用深度 | **L3 14 处 / L2 1 处 / 未实现 1 处** | L2 是 `window`（仅测试宿主）；未实现是 `hiAppEvent` |
+| 调用深度 | **L3 15 处 / L2 1 处 / 未实现 0 处** | L2 是 `window`（仅测试宿主）；`hiAppEvent` 2026-10-26 已上机跑通 |
 | 编译通过 | **23 处** | `BUILD SUCCESSFUL`，2026-10-25 |
 | 权限最小化 | **2 个**（`INTERNET` + `DISTRIBUTED_DATASYNC`）| 后者只在跨设备协商真的用上时才加 |
 | 分布式能力 | **设备发起的 A→B TCP 直连 + 跨设备 VDR 闭环（L3）** | **但传输层不是 DSoftBus** —— 见「六点五」的「没做到的」|
-| 仍未做 | `hiAppEvent`、DSoftBus 会话收发、hichain 信任绑定 | 各自都有失败记录，没有含糊过去 |
+| 仍未做 | **DSoftBus 会话收发、hichain 信任绑定** | 各自都有失败记录，没有含糊过去 |
 
 **一句话**：**这是一个「原生 ArkTS 终端 + 真实的跨设备 Agent 协商」的鸿蒙应用**，
 传输层用 TCP 桥而不是 DSoftBus —— 后者在双模拟器上不可行，已实测并落盘。

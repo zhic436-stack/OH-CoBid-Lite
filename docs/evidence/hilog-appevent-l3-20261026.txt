@@ -1,0 +1,38 @@
+# D-22 hiAppEvent L3 实测证据（2026-10-26）
+
+## 环境
+设备: emulator
+OS:   OpenHarmony-7.0.0.105
+API:  26
+软件版本: emulator 7.0.0.107(SP8DEVC00E16R1P1)
+
+## HAP
+大小: 231051 字节
+sha256: 7521ccb1e95ee87634a2041ffb00011fcdaa4f01c93f0f016435b9e42a03e1b2
+
+## 操作
+hdc install -r entry-default-unsigned.hap
+hdc shell aa force-stop com.ohcobid.lite.terminal
+hdc shell aa start -a EntryAbility -b com.ohcobid.lite.terminal
+hdc shell "hilog -x | grep -i C0B1 | head -25"
+
+## 实测输出（原文照抄）
+```
+10-26 03:22:45.069 10874 10874 I A0c0b1/gateway: startDiscovering issued (discoverTargetType=1)
+10-26 03:22:45.295 10874 10874 I A0c0b1/appevent: reported OHCOBID_APP_START
+10-26 03:22:45.296 10874 10874 I A0c0b1/ability: bridge auto-start OK
+```
+
+## 怎么读这三行
+
+- `gateway: startDiscovering issued` —— 网关在 **App 启动时自动起**（2026-10-26 之前只在 DistributedDemo 页面起，单机启动 App 时网关根本不跑）
+- **`appevent: reported OHCOBID_APP_START`** —— 这行在 `AppEvent.ets` 的 `hiAppEvent.write(...).then()` 里，
+  **能打出来就说明 Promise 真的 resolve 了**，即写入系统成功。失败会走 `catch` 打 `report ... failed`。
+- `ability: bridge auto-start OK` —— 网关启动完成
+
+## 边界（这一点必须一起说）
+
+- 这是 **L3（单机运行）**：App 真装、真跑、hiAppEvent 真写入。
+- **不是 L4**：`OHCOBID_DISCONNECT` / `OHCOBID_OBJECTION` / `OHCOBID_LOCK_DISPUTED` 三条事件
+  在 `negotiate_peer` 里，**需要第二台设备才会触发**，本次未验证到。
+- 无法从这个日志判断「系统侧是否真的持久化了事件」—— 只验证到 `write()` 的 Promise resolve。
