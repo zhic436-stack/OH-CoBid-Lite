@@ -182,7 +182,20 @@ extraction 查原文 / planning 查依赖），**全程不读 `task.expected`**�
 - 在 `deliverables/HAP-INSTALL.md` 里**安装前就告诉评委**这个缺陷；
 - `hilog` 原文、`uitest` 坐标、三张实拍全部入库。
 
-**还差什么**：**修它需要 hvigor 重编 ArkTS，本机没有。**
+**还差什么（2026-10-26 更新）**：~~修它需要 hvigor 重编 ArkTS，本机没有~~
+—— **本机现在有 hvigor 了**，所以当天亲自复现了一次。
+
+复现结果：**没有得出结论**。能确认的是「主机服务可达（`/api/overview` 200，469 字节）时，
+App 一个 HTTP 请求都没发出（`hilog | grep -c NETSTACK` = 0）」；
+但**不能确认这是 App 的问题** —— 因为 `uinput` 连「跳到另一个页面」的按钮都点不动，
+说明我的点击方法本身不可靠。
+
+源码复核是干净的（`get()` 设了 `expectDataType: STRING`、`refresh()` 的解析与字段映射都对、
+「连接」按钮有 `.height(40)`），而且**重建 HAP 的字节数与仓库里那份完全相同（231,219）**
+⇒ 不存在「HAP 过期」这个可能。
+
+**所以在拿到可信的点击之前不改代码。** 完整记录（含三条可复用的 hdc 操作细节）：
+[`UI-REFRESH-REPRO-20261026.md`](UI-REFRESH-REPRO-20261026.md)。
 
 ### 11. 结果可复核性不足
 
