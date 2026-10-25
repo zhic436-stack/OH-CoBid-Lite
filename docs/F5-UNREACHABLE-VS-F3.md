@@ -125,7 +125,7 @@ pytest tests/test_vdr_isolation.py -v
 「不要求共识，只要求关键有效反对被验证并闭环解决」。
 **如果「没问到」可以冒充「没有反对」，这个主张就不成立。**
 
-现在：**「没问到」→ F5 → 必然阻断 → 不会被误认为「没有反对」。**
+现在：**「没问到」→ F5 → 无条件阻断 → 不会被误认为「没有反对」。**
 
 ## 七、证据
 
@@ -134,3 +134,71 @@ pytest tests/test_vdr_isolation.py -v
 | `src/ohcobid/protocol/unreachable.py` | F5 定义 + 分类器（新文件）|
 | `tests/test_unreachable.py` | 14 个用例 |
 | `docs/DISCONNECT-RECONNECT-VERIFIED.md` | ArkTS 侧同一个 bug 的实测与修复 |
+
+---
+
+## 八、补记（18:35）：堵上接线缺口 —— 现在它真的挡得住
+
+**第一版只加了严重度 1.0，但那个 1.0 用不上。**
+
+`run_vdr` 内部的循环是：
+
+```python
+for checker in checkers:
+    outcome = evaluate_answer(answer, validator)   # ← 只跑 validator
+    result = cross_check(checker, proposer, outcome)
+```
+
+**`evaluate_answer` 不接收执行错误** ⇒ 「对端联系不上」这件事
+**根本进不了这个循环** ⇒ F5 的严重度永远用不上。
+
+### 补了两处
+
+**① `run_vdr(..., execution_error=None)`** —— 循环前注入一条 F5 异议：
+
+```python
+if execution_error is not None and is_unreachable_error(execution_error):
+    f5 = Objection(
+        category=F5_UNREACHABLE,
+        severity=severity_of(F5_UNREACHABLE),   # 1.0
+        verification_method="rule:unreachable",
+        ...
+    )
+    f5.transition(VERIFYING); f5.transition(VALIDATED)
+    objections[f5_oid] = f5
+```
+
+**② `is_blocking` 对 F5 绕开加权**：
+
+```python
+if objection.category == F5_UNREACHABLE:
+    return True          # 基础设施故障不因 domain_match < 1 而减轻
+return effective_weight(...) >= threshold
+```
+
+**为什么必须绕开**：`effective_weight = severity × reliability × domain_match`。
+如果调用方传 `domain_match=0.1`，`1.0 × 1.0 × 0.1 = 0.1 < 0.6` ⇒ **F5 照样不阻断** ✗
+但「对端联系不上」跟「对方懂不懂这个领域」毫无关系，**加权在这里是语义错误**。
+
+### 验证（`tests/test_unreachable.py` 新增 4 个端到端用例）
+
+| 用例 | 断言 |
+|---|---|
+| 正常运行 | 没有阻断性异议 |
+| 超时（TransportTimeout） | 产生 F5 异议，且 `is_blocking` 为 True |
+| **`domain_match=0.1` + 不可达** | **仍为 True**（绕开加权生效）|
+| LLM 500 错误 | **不**产生 F5 异议 |
+
+```
+pytest tests/test_unreachable.py -q  →  18 passed
+pytest tests/ -q                     →  全部通过
+preflight --strict                   →  新增 0，通过
+```
+
+### 这一层修正的实际意义
+
+**原来 VDR 声称「阻断 Lock」的唯一门槛是 `is_blocking`**，
+但它依赖的 `severity` 来自 `severity_of(kind)`，而 kind 只能从 validator 的执行路径来。
+**「对端不可达」不在那条路径上** —— 所以即使把严重度调成 1.0，也不会有任何异议产生。
+
+**现在它是真的接上了**：`execution_error` 进 `run_vdr` → F5 异议 → 无条件阻断。

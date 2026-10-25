@@ -37,7 +37,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from .cross_check import CheckStatus, CheckOutcome, FatalErrorKind, cross_check, evaluate_answer
-from .unreachable import F5_UNREACHABLE
+from .unreachable import F5_UNREACHABLE, is_unreachable_error
 
 #: 阻断阈值：有效反对的权重达到它才允许阻断 Lock。
 BLOCKING_THRESHOLD = 0.6
@@ -219,9 +219,17 @@ def is_blocking(
     reliability: float = 1.0,
     domain_match: float = 1.0,
 ) -> bool:
-    """只有「已验证 + 权重够高」的异议才阻断 Lock。"""
+    """只有「已验证 + 权重够高」的异议才阻断 Lock。
+
+    **例外（F5 不可达）**：`severity × reliability × domain_match` 的加权对
+    「对端根本联系不上」是**语义错误** —— 那不是「对方懂不懂这个领域」的问题，
+    而是「我们有没有问到对方」。所以 F5 **绕开加权，无条件阻断**。
+    """
     if objection.status != ObjectionStatus.VALIDATED:
         return False
+    if objection.category == F5_UNREACHABLE:
+        # 基础设施故障不因 domain_match < 1 而减轻
+        return True
     return effective_weight(objection, reliability, domain_match) >= threshold
 
 
@@ -313,6 +321,7 @@ def run_vdr(
     resolution_budget: int = RESOLUTION_BUDGET,
     reliability: float = 1.0,
     domain_match: float = 1.0,
+    execution_error: str | None = None,
 ) -> VDRRecord:
     """跑一次「可验证分歧闭环」。
 
@@ -336,6 +345,31 @@ def run_vdr(
     rounds = 0
     attempts = 0
     disputed = 0
+
+    # ---- 0) 对端不可达 → 先注入一条 F5 阻断性异议 ----
+    # 为什么必须在这里：`evaluate_answer` 只跑 validator，**不接收执行错误**，
+    # 所以「对端联系不上」这件事根本进不了下面的 checkers 循环。
+    # 不显式注入，F5 的严重度就永远用不上，网络故障会被静默当成「没有异议」。
+    if execution_error is not None and is_unreachable_error(execution_error):
+        f5_oid = _objection_id(
+            task_id, "transport", proposer, F5_UNREACHABLE, execution_error
+        )
+        f5 = Objection(
+            objection_id=f5_oid,
+            task_id=task_id,
+            source_agent="transport",
+            target_agent=proposer,
+            round=1,
+            category=F5_UNREACHABLE,
+            claim=execution_error,
+            severity=severity_of(F5_UNREACHABLE),
+            verification_method="rule:unreachable",
+            evidence_ref=execution_error,
+        )
+        f5.history.append(ObjectionStatus.OPEN)
+        f5.transition(ObjectionStatus.VERIFYING)
+        f5.transition(ObjectionStatus.VALIDATED)
+        objections[f5_oid] = f5
 
     while rounds < max_rounds:
         rounds += 1
