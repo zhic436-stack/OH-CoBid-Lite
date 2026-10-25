@@ -206,6 +206,7 @@ class DeviceRoster {
     }
     // 【待核对】discoverParam / filterOptions 的字段名与取值范围以 API 声明文件为准
     this.manager.startDiscovering({ discoverTargetType: 1 });
+    logI('gateway', 'startDiscovering issued (discoverTargetType=1)');
   }
 
   stopDiscovering(): void {

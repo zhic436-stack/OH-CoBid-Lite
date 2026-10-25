@@ -7,7 +7,7 @@
 // 依赖：DSoftBusGateway.ets 已复制到 common/ 下（原文件在 adapters/ohos/，
 // 通过 HAR 共享包引用，不再复制一份到本模块）。
 
-import { BridgeServer, SessionHub, encodeFrame } from '@ohcobid/framework';
+import { BridgeServer, SessionHub, encodeFrame, logI } from '@ohcobid/framework';
 import abilityAccessCtrl from '@ohos.abilityAccessCtrl';
 import common from '@ohos.app.ability.common';
 
@@ -51,6 +51,7 @@ struct DistributedDemo {
       for (let i = 0; i < res.authResults.length; i++) {
         if (res.authResults[i] !== 0) { allGranted = false; }
       }
+      logI('demo', 'permission request result: ' + (allGranted ? 'granted' : 'denied'));
       return allGranted;
     } catch (e) {
       this.st.status = '权限请求异常：' + (e as Error).message;
@@ -71,6 +72,7 @@ struct DistributedDemo {
       this.server = new BridgeServer(getContext(this) as Context);
       await this.server.start();
       this.st.status = '接收端已启动（等待对端发帧）';
+      logI('demo', 'BridgeServer started, waiting for peer frames');
     } catch (e) {
       this.st.status = '接收端启动失败：' + (e as Error).message;
     }
