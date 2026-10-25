@@ -53,7 +53,7 @@ DSoftBus 侧的硬约束（已在调研中确认）也会被记录在这层，�
 src/ohcobid/
 ├── transport/     通信原语：Message、Transport 抽象、loopback / dsoftbus 后端
 ├── agents/        Agent 实体（绑定 device_id）、Bid、CalibrationProfile、LLMBidAgent
-├── protocol/      Allocation（含探索配额）、Cross-check（含 F1–F4 分类）、Lock
+├── protocol/      Allocation（含探索配额）、Cross-check（含 F1–F5 分类）、Lock
 ├── tasks/         6 类可验证任务模板、validator 注册表、数据集构建
 ├── llm/           LLMClient 抽象、离线确定性 mock、OpenAI 兼容客户端
 ├── baselines/     G0 / G1 / G2 / G3 与消融变体

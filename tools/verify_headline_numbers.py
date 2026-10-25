@@ -344,6 +344,36 @@ if _deliv.is_dir():
             _bad.append(_f.name)
     check("交付文档提 undetected 时必须带恒等式警告",
           ("；".join(_bad) if _bad else "0 处缺警告"), not _bad)
+# ── 10. F1–F5 的严重度：协议文档必须与代码一致 ──────────────────
+#: 2026-10-26 发现：`docs/protocol.md`（协议规格书）与 `deliverables/项目文档.md`
+#: 都还停在 **F1–F4**，而代码里 F5（对端不可达）早就加了、严重度 1.0、无条件阻断。
+#: F5 是「假共识」那次修复的核心，缺了它整段的推理就断了。
+#: 这里把「五类的严重度」和代码钉在一起，谁改都要两边一起改。
+_vdr = ROOT / "src" / "ohcobid" / "protocol" / "vdr.py"
+_proto = ROOT / "docs" / "protocol.md"
+if _vdr.is_file() and _proto.is_file():
+    _vdr_txt = _vdr.read_text(encoding="utf-8")
+    # 从 SEVERITY_BY_KIND 里取：F2_EMPTY: 1.0 这种
+    _code_sev = dict(_re.findall(r"FatalErrorKind\.(F\d_\w+):\s*([0-9.]+)", _vdr_txt))
+    _code_sev["F5"] = "1.0" if "F5_UNREACHABLE: 1.0" in _vdr_txt else "?"
+    _proto_txt = _proto.read_text(encoding="utf-8")
+    # 文档表格里的：| F1 | ... | 0.9 |
+    _doc_sev = {}
+    for _m in _re.finditer(r"^\|\s*\**?(F\d)\**?\s*\|[^|]*\|[^|]*\|\s*\**([0-9.]+)", _proto_txt, _re.M):
+        _doc_sev[_m.group(1)] = _m.group(2)
+    _map = {"F1": "F1_SCHEMA", "F2": "F2_EMPTY", "F3": "F3_EXECUTION", "F4": "F4_VERIFIABLE"}
+    _problems = []
+    if "F5" not in _proto_txt:
+        _problems.append("protocol.md 里没有 F5")
+    for _short, _code_name in _map.items():
+        _c = _code_sev.get(_code_name)
+        _d = _doc_sev.get(_short)
+        if _c and _d and _c != _d:
+            _problems.append(f"{_short}: 代码 {_c} / 文档 {_d}")
+    if _code_sev.get("F5") == "1.0" and _doc_sev.get("F5") not in (None, "1.0"):
+        _problems.append(f"F5: 代码 1.0 / 文档 {_doc_sev.get('F5')}")
+    check("协议文档里 F1–F5 的严重度与 vdr.py 一致",
+          "；".join(_problems) if _problems else "五类一致", not _problems)
 # ── 输出 ─────────────────────────────────────────────────────────
 w = max(len(c) for c, _, _, _ in rows) if rows else 10
 print("=" * (w + 44))
