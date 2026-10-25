@@ -156,6 +156,14 @@ class FrameReader {
 /** 对应 Python 侧 `DeviceInfo`。`trusted` 是「看得见」与「能通信」的分界。 */
 
 class DeviceRoster {
+  /** 设备列表变化时的回调（C-13 实时刷新）。 */
+  private deviceChangeCb: (() => void) | null = null;
+
+  /** 注册设备变化回调。 */
+  setOnDeviceChange(cb: () => void): void {
+    this.deviceChangeCb = cb;
+  }
+
   private manager: distributedDeviceManager.DeviceManager | null = null;
   private visible: Map<string, DeviceSnapshot> = new Map();
 
@@ -195,6 +203,8 @@ class DeviceRoster {
             trusted: data.action === 1,
           });
         }
+        // C-13：设备上下线时通知 UI
+        if (this.deviceChangeCb !== null) { this.deviceChangeCb(); }
       }
     );
   }
@@ -543,6 +553,11 @@ class BridgeServer {
         + (d.trusted ? ' ✓' : '') + '  ';
     }
     return out;
+  }
+
+  /** 转发设备变化回调给 roster（C-13）。 */
+  setOnDeviceChange(cb: () => void): void {
+    this.roster.setOnDeviceChange(cb);
   }
 
   async stop(): Promise<void> {

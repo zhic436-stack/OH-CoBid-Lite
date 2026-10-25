@@ -128,6 +128,9 @@ struct DistributedDemo {
         }
       }
       this.st.devices = this.server.devicesSummary();
+      this.server.setOnDeviceChange((): void => {
+        if (this.server !== null) { this.st.devices = this.server.devicesSummary(); }
+      });
       logI('demo', 'devices=' + this.st.devices);
     } catch (e) {
       this.st.status = '接收端启动失败：' + (e as Error).message;

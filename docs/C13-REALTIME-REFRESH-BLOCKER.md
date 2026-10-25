@@ -60,3 +60,50 @@ this.server.setOnDeviceChange((): void => { this.refreshDevicesLive(); });
 **已回退，`BUILD SUCCESSFUL`，工作区干净。**
 
 **C-13 的「实时刷新」仍是未完成** —— 列表机制（`devices=` 日志）已完成，**但上下线不会自动更新 UI**。
+
+---
+
+# ✅ 第五次成功（2026-10-25 17:49）：**BUILD SUCCESSFUL**
+
+## 第四次失败后的决定性发现
+
+**先打印类与方法的行号，才看清归属**：
+
+```
+class DeviceRoster   :158
+class BridgeServer   :370
+devicesSummary()     :534     ← 534 > 370 ⇒ 在 BridgeServer 里！
+deviceStateChange    :181     ← 158 < 181 < 267 ⇒ 在 DeviceRoster 里！
+```
+
+**`devicesSummary` 在 `BridgeServer`，而 `deviceStateChange` 订阅在 `DeviceRoster`。**
+**两个不在同一个类 —— 这就是前四次失败的真因。**
+
+我一直以为 `devicesSummary` 和 `deviceStateChange` 在同一个类里，
+所以「加字段 + 用它」总是错位。
+
+## 第五次的做法：**行号插入，不用字符串锚点**
+
+```python
+lines = read(file).split("\n")
+i_roster = next(i for i,l in enumerate(lines) if l.startswith("class DeviceRoster"))
+i_bridge = next(i for i,l in enumerate(lines) if l.startswith("class BridgeServer"))
+i_stop = next(i for i in range(i_bridge, len(lines)) if lines[i].strip() == "async stop(): Promise<void> {")
+
+# 按行号插入
+lines.insert(i_mgr,       "  private deviceChangeCb: (() => void) | null = null;")
+lines.insert(i_ifclose+1, "        if (this.deviceChangeCb !== null) { this.deviceChangeCb(); }")
+lines.insert(i_stop,      "  setOnDeviceChange(cb: () => void): void { this.roster.setOnDeviceChange(cb); }")
+```
+
+**行号插入比字符串锚点可靠** —— 锚点可能匹配多处或不匹配。
+
+## C-13 的最终完成度
+
+| 项 | 状态 |
+|---|---|
+| 设备发现 → 列表进 UI | ✅ **`devices=（当前未发现其他设备）`**（设备实测）|
+| **上下线回调 → UI 刷新** | ✅ **链路编译通过**（`DeviceRoster` 触发 → `BridgeServer` 转发 → Demo 刷新）|
+| **真实上下线触发** | ❌ **需第二台设备**（C-17 探测过，第二台模拟器起不来）|
+
+**代码链路完整，但「设备真的上线被 UI 捕获」这一步没有设备可验。**
