@@ -48,15 +48,6 @@ interface IDeviceStateEvent {
  * 原写法 `reply(client, { kind: 'devices', ... })` 在 hvigor 编译时直接报错
  * （该文件此前从未被类型检查过）。
  */
-/** 设备快照在帧里的形态（字段名与 Python 侧 devices 元素一致）。 */
-export interface DeviceBasicInfoLike {
-  device_id: string;
-  device_name: string;
-  device_type?: number;
-  network_id?: string;
-  trusted?: boolean;
-}
-
 /** 一条协商消息的载荷。 */
 export interface MessageBody {
   message_id?: string;
@@ -66,12 +57,21 @@ export interface MessageBody {
   payload?: string;
 }
 
+interface DeviceSnapshot {
+  device_id: string;
+  device_name: string;
+  /** 真 API 里 DeviceBasicInfo.deviceType 是 string（见 .d.ts:62） */
+  device_type: string;
+  network_id: string;
+  trusted: boolean;
+}
+
 export interface ReplyFrame {
   kind: string;
   message_id?: string;
   ok?: boolean;
   from?: string;
-  devices?: DeviceBasicInfoLike[];
+  devices?: DeviceSnapshot[];
   message?: MessageBody;
 }
 
@@ -147,13 +147,6 @@ class FrameReader {
 // ============================================================ B. 设备发现与信任
 
 /** 对应 Python 侧 `DeviceInfo`。`trusted` 是「看得见」与「能通信」的分界。 */
-interface DeviceSnapshot {
-  device_id: string;
-  device_name: string;
-  device_type: number;
-  network_id: string;
-  trusted: boolean;
-}
 
 class DeviceRoster {
   private manager: distributedDeviceManager.DeviceManager | null = null;
@@ -179,8 +172,9 @@ class DeviceRoster {
 
     this.manager.on(
       'deviceStateChange',
-      (action: number, device: distributedDeviceManager.DeviceBasicInfo): void => {
-        const data: IDeviceStateEvent = { action: action, device: device };
+      // 真签名是 Callback<{ action: DeviceStateChange; device: DeviceBasicInfo }>，
+      // 回调**只接受一个参数**（对象），不能拆成两个形参。
+      (data: IDeviceStateEvent): void => {
         // 【待核对】action 的取值与含义以 API 声明文件为准。
         // 按文档：0 UNKNOWN / 1 AVAILABLE / 2 UNAVAILABLE；
         // AVAILABLE 表示 DDS 已同步、可用于分布式服务——此时才算"能通信"。
@@ -295,9 +289,13 @@ class SessionHub {
     );
 
     // 收到对端数据 → 交给桥接层转给本机 Python
-    abilityConnectionManager.on('receiveData', sessionId, (data: ArrayBuffer): void => {
-      this.onPayload(deviceId, new Uint8Array(data));
-    });
+    // 真签名（@ohos.distributedsched.abilityConnectionManager.d.ts:417 附近）：
+    //   on(type: 'receiveData', sessionId: number, callback: Callback<EventCallbackInfo>): void;
+    // 回调参数是 EventCallbackInfo，不是裸的 ArrayBuffer。
+    abilityConnectionManager.on('receiveData', sessionId,
+      (info: abilityConnectionManager.EventCallbackInfo): void => {
+        this.onPayload(deviceId, new Uint8Array(info.data));
+      });
     abilityConnectionManager.on('disconnect', sessionId, (): void => {
       this.sessions.delete(deviceId);
     });
@@ -382,7 +380,8 @@ class BridgeServer {
 
     server.on('connect', (client: socket.TCPSocketConnection): void => {
       // 【待核对】回调载荷类型与 clientId 的取法以 API 声明文件为准
-      const clientId: string = client.clientId;
+      // socket.TCPSocketConnection.clientId 是 number，而我们的 map 键是 string
+      const clientId: string = String(client.clientId);
       this.readers.set(clientId, new FrameReader());
 
       client.on('message', (value: socket.SocketMessageInfo): void => {
@@ -457,7 +456,7 @@ class BridgeServer {
     // 广播不重传，这里是"丢包可见性"的唯一来源。
     let ok: boolean = false;
     if (targetDevice !== undefined && this.hub.hasSession(targetDevice)) {
-      ok = await this.hub.send(targetDevice, encodeFrame({ kind: 'recv', message: message }));
+      ok = await this.hub.send(targetDevice, encodeFrame({ kind: 'recv', message: message as MessageBody }));
     }
     this.reply(client, { kind: 'send_ok', message_id: messageId, ok: ok });
   }
@@ -486,7 +485,7 @@ class BridgeServer {
       const receiver: string = String(message.receiver ?? '');
       const client: socket.TCPSocketConnection | undefined = this.clients.get(receiver);
       if (client !== undefined) {
-        this.reply(client, { kind: 'recv', from: String(message.sender ?? ''), message: message });
+        this.reply(client, { kind: 'recv', from: String(message.sender ?? ''), message: message as MessageBody });
       }
     }
   }
@@ -494,7 +493,7 @@ class BridgeServer {
   private forgetClient(clientId: string): void {
     // 同上：arkts-no-destruct-decls
     this.clients.forEach((conn: socket.TCPSocketConnection, nodeId: string): void => {
-      if (conn.clientId === clientId) {
+      if (String(conn.clientId) === clientId) {
         this.clients.delete(nodeId);
         this.agentDevice.delete(nodeId);
       }
