@@ -447,7 +447,7 @@ class BridgeServer {
       return;
     }
 
-    const message: Record<string, ESObject> = frame.message as Record<string, ESObject>;
+    const message: MessageBody = frame.message as MessageBody;
     const messageId: string = String(message.message_id ?? '');
     const targetAgent: string = String(frame.to ?? '');
     const targetDevice: string | undefined = this.agentDevice.get(targetAgent);
@@ -481,7 +481,7 @@ class BridgeServer {
       if (String(frame.kind) !== 'recv') {
         continue;
       }
-      const message: Record<string, ESObject> = frame.message as Record<string, ESObject>;
+      const message: MessageBody = frame.message as MessageBody;
       const receiver: string = String(message.receiver ?? '');
       const client: socket.TCPSocketConnection | undefined = this.clients.get(receiver);
       if (client !== undefined) {
