@@ -560,13 +560,32 @@ class BridgeServer {
       const myBid: Bid = proposeBid(nTask, nSeed, myCfg);
 
       // 2. 对端 Bid（设备发起的连接）
+      // 【重连】对端不可达时重试 3 次（间隔 800ms），全部失败才判 unverifiable。
       let peerBidValue: number = -1;
-      try {
-        const s: string = await this.probePeerAsync(nHost, nPort, nTask, nSeed, peerAgent);
-        peerBidValue = Number(s);
-        logI('bridge', 'negotiate probe peer=' + peerAgent + ' peerBid=' + s);
-      } catch (e) {
-        logI('bridge', 'negotiate probe FAIL err=' + (e as Error).message);
+      let lastErr: string = '';
+      for (let attempt = 1; attempt <= 3; attempt++) {
+        try {
+          const s: string = await this.probePeerAsync(nHost, nPort, nTask, nSeed, peerAgent);
+          const parsed: number = Number(s);
+          if (parsed >= 0) {
+            peerBidValue = parsed;
+            logI('bridge', 'negotiate probe OK attempt=' + attempt.toString()
+              + ' peer=' + peerAgent + ' peerBid=' + s);
+            break;
+          }
+          lastErr = 'empty-or-sentinel(' + s + ')';
+        } catch (e) {
+          lastErr = (e as Error).message;
+        }
+        logI('bridge', 'negotiate probe retry attempt=' + attempt.toString() + ' err=' + lastErr);
+        if (attempt < 3) {
+          await new Promise<void>((resolve: () => void): void => {
+            setTimeout((): void => { resolve(); }, 800);
+          });
+        }
+      }
+      if (peerBidValue < 0) {
+        logI('bridge', 'negotiate probe GAVE UP after 3 attempts, lastErr=' + lastErr);
       }
 
       // 3. allocate
@@ -595,7 +614,15 @@ class BridgeServer {
 
       // 5. 判定
       const blocked: boolean = obj.blocksLock();
-      const decision: string = blocked ? 'lock_disputed' : 'lock';
+      // 【关键】对端不可达时**不能**判 lock。
+      // 「没收到反对」有两种原因：①对端真的没意见 ②对端根本联系不上。
+      // 这两者在业务上完全不同，必须分开。②记为 unverifiable。
+      let decision: string = '';
+      if (peerBidValue < 0) {
+        decision = 'unverifiable';
+      } else {
+        decision = blocked ? 'lock_disputed' : 'lock';
+      }
       logI('bridge', 'negotiate result winner=' + winner.agent_id
         + ' myBid=' + myBid.bid.toString() + ' peerBid=' + pBid.bid.toString()
         + ' severity=' + sev.toString() + ' weight=' + (blocked ? sev.toString() : '0')
@@ -717,7 +744,11 @@ class BridgeServer {
       setTimeout((): void => { resolve(); }, 2500);
     });
     tcp.close();
-    return got;
+    // 【关键】收不到帧必须返回哨兵 `-1`，不能返回空字符串。
+    // 2026-10-25 踩过：空串经 Number('') 会变成 0，看起来像一个合法的 bid=0，
+    // 于是「对端不可达」被误判成「对端出价 0」→ 本机赢 → 无异议 → 判 lock。
+    // 这是网络故障下的**假共识**，必须立刻堵死。
+    return got.length > 0 ? got : '-1';
   }
 
 

@@ -127,10 +127,10 @@ message_id: str = field(default_factory=lambda: uuid.uuid4().hex[:12])
 | 场景 | 状态 | 说明 |
 |---|---|---|
 | **超时** | ✅ 有实现 | `recv(timeout)` 返回 `None` → `CheckStatus.DISPUTED` + trace「未收到结果（F3）」 |
-| **断连** | ❌ **未验证** | 没有测试「一个节点中途挂掉，协商状态怎么变」 |
-| **重连** | ❌ **未实现** | 传输层没有重连状态机 |
+| **断连** | ✅ **2026-10-25 真实设备实测**：`force-stop` 对端 → A 的重试 3 次全失败 → 回 `ok:false` + `decision=unverifiable`（**不再误判 lock**）| `results/disconnect-reconnect.json`、`docs/evidence/hilog-disconnect-reconnect-20261025.txt` |
+| **重连** | ✅ **已实现并实测**：探测失败重试 3 次（间隔 800ms）；对端恢复后 **同一个 A 进程**（pid 32324）从 `unverifiable` 恢复成 `lock_disputed` | 同上 |
 | **延迟响应** | ⚠️ 部分 | 有 `latency_seconds` 参数（`network` 字段），但没跑过延迟实验 |
-| **节点退出** | ❌ **未验证** | 同上 |
+| **节点退出** | ✅ **已实测**：`aa force-stop` 后对端桥随进程消失（`netstat` 无 9527）；A 侧降级为 `unverifiable` | 同上 |
 | **断连（丢包 100%）** | ✅ **离线验证**：`drop=1.0` → `DISPUTED(F3)`，静默成功 **0 格**（`results/transport_fault_sweep/`）|
 | **延迟响应（>timeout）** | ✅ **离线验证**：`latency≥2s` 且 `timeout=2s` → `DISPUTED(F3)` |
 | **验证器误判** | ✅ 有 | A3 实验：弱校验器放行 2/3 错误（`validator_strength_v1`） |

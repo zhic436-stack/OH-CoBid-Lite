@@ -50,6 +50,7 @@ SOURCES: dict[str, str] = {
     "xnodep2p": "results/device-initiated-p2p.json",
     "xnodep2p2": "results/cross-node-agent-result.json",
     "xdevvdr": "results/cross-device-vdr.json",
+    "discon": "results/disconnect-reconnect.json",
 }
 
 #: 强主张词：出现在文档里必须带出处

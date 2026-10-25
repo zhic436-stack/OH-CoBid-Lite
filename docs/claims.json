@@ -3729,6 +3729,30 @@
     "xdevvdrwinner_quality_assumption": {
       "value": 0.2,
       "source": "results/cross-device-vdr.json"
+    },
+    "disconcase_disconnect.elapsed_s": {
+      "value": 9.5,
+      "source": "results/disconnect-reconnect.json"
+    },
+    "disconcase_reconnect.elapsed_s": {
+      "value": 2.9,
+      "source": "results/disconnect-reconnect.json"
+    },
+    "disconpython_expected_reconnect.bidA": {
+      "value": 0.85129,
+      "source": "results/disconnect-reconnect.json"
+    },
+    "disconpython_expected_reconnect.bidB": {
+      "value": 1.0,
+      "source": "results/disconnect-reconnect.json"
+    },
+    "disconpython_expected_reconnect.severity": {
+      "value": 0.65129,
+      "source": "results/disconnect-reconnect.json"
+    },
+    "discondiff_count": {
+      "value": 0.0,
+      "source": "results/disconnect-reconnect.json"
     }
   }
 }

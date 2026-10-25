@@ -1,0 +1,29 @@
+﻿
+[127.0.0.1:5555] 10-25 18:14:26.417 32324 32324 I A0c0b1/demo: bid vector seed=1 agent=agent_C bid=0.727288 conf=0.725857
+[127.0.0.1:5555] 10-25 18:14:26.417 32324 32324 I A0c0b1/demo: bid vector seed=2 agent=agent_A bid=1 conf=0.987698
+[127.0.0.1:5555] 10-25 18:14:26.417 32324 32324 I A0c0b1/demo: bid vector seed=2 agent=agent_B bid=0.610629 conf=0.656691
+[127.0.0.1:5555] 10-25 18:14:26.417 32324 32324 I A0c0b1/demo: bid vector seed=2 agent=agent_C bid=0.816509 conf=0.845358
+[127.0.0.1:5555] 10-25 18:14:26.418 32324 32324 I A0c0b1/demo: devices=（当前未发现其他设备）
+[127.0.0.1:5555] 10-25 18:14:26.418 32324 32324 I A0c0b1/demo: stage=total ms=56
+[127.0.0.1:5555] 10-25 18:14:26.418 32324 32324 I A0c0b1/demo: hitrace end, chainId=761859429768725849
+[127.0.0.1:5555] 10-25 18:14:40.954 32324 32324 I A0c0b1/bridge: negotiate probe retry attempt=1 err=empty-or-sentinel(-1)
+[127.0.0.1:5555] 10-25 18:14:44.303 32324 32324 I A0c0b1/bridge: negotiate probe retry attempt=2 err=empty-or-sentinel(-1)
+[127.0.0.1:5555] 10-25 18:14:47.642 32324 32324 I A0c0b1/bridge: negotiate probe retry attempt=3 err=empty-or-sentinel(-1)
+[127.0.0.1:5555] 10-25 18:14:47.642 32324 32324 I A0c0b1/bridge: negotiate probe GAVE UP after 3 attempts, lastErr=empty-or-sentinel(-1)
+[127.0.0.1:5555] 10-25 18:14:47.642 32324 32324 I A0c0b1/bridge: negotiate result winner=agent_A myBid=0.85129 peerBid=-1 severity=0 weight=0 decision=unverifiable
+[127.0.0.1:5555] 10-25 18:15:24.516 32324 32324 I A0c0b1/bridge: negotiate probe OK attempt=1 peer=agent_B peerBid=1
+[127.0.0.1:5555] 10-25 18:15:24.516 32324 32324 I A0c0b1/bridge: negotiate result winner=agent_B myBid=0.85129 peerBid=1 severity=0.6512899999999999 weight=0.6512899999999999 decision=lock_disputed
+[127.0.0.1:5557] 10-25 18:15:09.419 19491 19491 I A0c0b1/demo: negotiation winner=agent_A bid=1 objections=2 weight=0 decision=lock
+[127.0.0.1:5557] 10-25 18:15:09.420 19491 19491 I A0c0b1/demo: bid vector seed=0 agent=agent_A bid=1 conf=1
+[127.0.0.1:5557] 10-25 18:15:09.420 19491 19491 I A0c0b1/demo: bid vector seed=0 agent=agent_B bid=0.679074 conf=0.71265
+[127.0.0.1:5557] 10-25 18:15:09.421 19491 19491 I A0c0b1/demo: bid vector seed=0 agent=agent_C bid=0.7869 conf=0.769907
+[127.0.0.1:5557] 10-25 18:15:09.421 19491 19491 I A0c0b1/demo: bid vector seed=1 agent=agent_A bid=0.91672 conf=0.908736
+[127.0.0.1:5557] 10-25 18:15:09.421 19491 19491 I A0c0b1/demo: bid vector seed=1 agent=agent_B bid=0.553579 conf=0.565947
+[127.0.0.1:5557] 10-25 18:15:09.422 19491 19491 I A0c0b1/demo: bid vector seed=1 agent=agent_C bid=0.727288 conf=0.725857
+[127.0.0.1:5557] 10-25 18:15:09.422 19491 19491 I A0c0b1/demo: bid vector seed=2 agent=agent_A bid=1 conf=0.987698
+[127.0.0.1:5557] 10-25 18:15:09.422 19491 19491 I A0c0b1/demo: bid vector seed=2 agent=agent_B bid=0.610629 conf=0.656691
+[127.0.0.1:5557] 10-25 18:15:09.423 19491 19491 I A0c0b1/demo: bid vector seed=2 agent=agent_C bid=0.816509 conf=0.845358
+[127.0.0.1:5557] 10-25 18:15:09.423 19491 19491 I A0c0b1/demo: devices=（当前未发现其他设备）
+[127.0.0.1:5557] 10-25 18:15:09.423 19491 19491 I A0c0b1/demo: stage=total ms=28
+[127.0.0.1:5557] 10-25 18:15:09.423 19491 19491 I A0c0b1/demo: hitrace end, chainId=761859429813847785
+[127.0.0.1:5557] 10-25 18:15:21.272 19491 19491 I A0c0b1/bridge: cross-node deliver from=probe task=route-decision seed=31 agent=agent_B localBid=1 conf=1

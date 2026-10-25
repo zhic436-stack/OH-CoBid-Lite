@@ -1,0 +1,54 @@
+{
+  "_note": "跨设备协商的断连/重连实测：先杀掉对端进程，再恢复，观察 A 的判定是否变化。",
+  "case_disconnect": {
+    "peer_state": "已 force-stop（桥随进程退出）",
+    "device_reply": {
+      "kind": "negotiate_ok",
+      "ok": false,
+      "evidence": "unverifiable",
+      "claim": "0.85129"
+    },
+    "hiLog": [
+      "negotiate probe retry attempt=1 err=empty-or-sentinel(-1)",
+      "negotiate probe retry attempt=2 err=empty-or-sentinel(-1)",
+      "negotiate probe retry attempt=3 err=empty-or-sentinel(-1)",
+      "negotiate probe GAVE UP after 3 attempts",
+      "negotiate result winner=agent_A myBid=0.85129 peerBid=-1 decision=unverifiable"
+    ],
+    "elapsed_s": 9.5
+  },
+  "case_reconnect": {
+    "peer_state": "重新启动并启接收端",
+    "device_reply": {
+      "kind": "negotiate_ok",
+      "ok": true,
+      "from": "agent_B",
+      "claim": "1",
+      "evidence": "lock_disputed",
+      "vdr": "0.6512899999999999"
+    },
+    "hiLog": [
+      "negotiate probe OK attempt=1 peer=agent_B peerBid=1",
+      "negotiate result winner=agent_B myBid=0.85129 peerBid=1 severity=0.65129 decision=lock_disputed"
+    ],
+    "elapsed_s": 2.9
+  },
+  "python_expected_reconnect": {
+    "bidA": 0.85129,
+    "bidB": 1.0,
+    "winner": "agent_B",
+    "severity": 0.65129,
+    "decision": "lock_disputed"
+  },
+  "diff_count": 0,
+  "bug_found_and_fixed": {
+    "symptom": "对端挂掉时 A 返回 ok=true / decision=lock（假共识）",
+    "root_cause": "probePeerAsync 收不到帧返回空字符串，Number('') = 0 被当成合法的 peerBid=0",
+    "fix": [
+      "收不到帧返回哨兵 -1",
+      "探测重试 3 次（800ms 间隔）",
+      "全部失败 → decision=unverifiable，绝不 lock"
+    ]
+  },
+  "conclusion": "断连判 unverifiable、重连后成功且与 Python 验算一致；同一 A 进程从 unverifiable 恢复到 lock_disputed"
+}
