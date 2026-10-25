@@ -34,6 +34,7 @@ import { logE, logI } from './Log';
 import { socket } from '@kit.NetworkKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { util } from '@kit.ArkTS';
+import { proposeBid, BidConfig, Bid } from './Bidding';
 
 /** 设备状态变化事件的载荷（ArkTS 不允许内联对象类型，必须显式声明）。 */
 interface IDeviceStateEvent {
@@ -80,6 +81,10 @@ export interface ReplyFrame {
   claim?: string;
   evidence?: string;
   session_port?: number;
+  /** deliver 帧专用：任务种子 */
+  seed?: number;
+  /** deliver 帧专用：本机用哪个 agent 身份计算 */
+  agent?: string;
 }
 
 const BRIDGE_PORT: number = 9527;
@@ -464,6 +469,33 @@ class BridgeServer {
 
     if (kind === 'discover') {
       this.reply(client, { kind: 'devices', devices: this.roster.snapshot() });
+      return;
+    }
+    if (kind === 'deliver') {
+      // 【跨节点 Agent 投递】真实设备收到「来自对端节点」的任务，
+      // 用自己的本地 Agent 算一次 Bid 再回给对端。
+      // 用的是 A-2 的 proposeBid + A-4 的 Mt19937，数值与 Python 端逐位一致。
+      const dTask: string = String(frame.task ?? 'math_001');
+      const dSeed: number = Number(frame.seed ?? 0);
+      const dFrom: string = String(frame.from ?? 'unknown');
+      const dAgent: string = String(frame.agent ?? 'agent_A');
+      const dCfg = new BidConfig();
+      dCfg.agentId = dAgent;
+      dCfg.deviceId = dFrom;
+      dCfg.capability = 0.95;
+      dCfg.baseCost = 100;
+      const dBid: Bid = proposeBid(dTask, dSeed, dCfg);
+      logI('bridge', 'cross-node deliver from=' + dFrom + ' task=' + dTask
+        + ' seed=' + dSeed.toString() + ' agent=' + dAgent
+        + ' localBid=' + dBid.bid.toString() + ' conf=' + dBid.confidence.toString());
+      const dReply: ReplyFrame = {
+        kind: 'delivered_ok',
+        from: dAgent,
+        task: dTask,
+        claim: dBid.bid.toString(),
+        evidence: dBid.confidence.toString()
+      };
+      this.reply(client, dReply);
       return;
     }
 

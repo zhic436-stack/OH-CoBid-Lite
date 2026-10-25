@@ -1,0 +1,32 @@
+{
+  "_note": "两台真实模拟器上各自运行 App，通过 hdc fport + 主机 TCP 中继互相投递 Agent 级任务，各自用本地 MT19937 算 Bid。",
+  "transport": "hdc fport (host relay) — 不是 DSoftBus，因为两台模拟器各自 NAT 无法组播发现",
+  "devices": [
+    {
+      "target": "127.0.0.1:5555",
+      "host_port": 19531,
+      "device_port": 9527,
+      "agent": "agent_A",
+      "seed": 0,
+      "device_bid": 1.0,
+      "device_conf": 0.982691,
+      "python_bid": 1.0,
+      "python_conf": 0.9826907536798161,
+      "match": true
+    },
+    {
+      "target": "127.0.0.1:5557",
+      "host_port": 29532,
+      "device_port": 9527,
+      "agent": "agent_C",
+      "seed": 1,
+      "device_bid": 0.999559,
+      "device_conf": 1.0,
+      "python_bid": 0.9995591933201111,
+      "python_conf": 1.0,
+      "match": true
+    }
+  ],
+  "diff_count": 0,
+  "conclusion": "两台真实设备各自算出的 bid/conf 与 Python 独立验算逐位一致（diff=0）"
+}

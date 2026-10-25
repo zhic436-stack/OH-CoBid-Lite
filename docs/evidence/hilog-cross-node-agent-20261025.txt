@@ -1,0 +1,21 @@
+﻿
+[127.0.0.1:5555] 10-25 18:01:17.974 22688 22688 I A0c0b1/demo: bid vector seed=1 agent=agent_A bid=0.91672 conf=0.908736
+[127.0.0.1:5555] 10-25 18:01:17.974 22688 22688 I A0c0b1/demo: bid vector seed=1 agent=agent_B bid=0.553579 conf=0.565947
+[127.0.0.1:5555] 10-25 18:01:17.974 22688 22688 I A0c0b1/demo: bid vector seed=1 agent=agent_C bid=0.727288 conf=0.725857
+[127.0.0.1:5555] 10-25 18:01:17.975 22688 22688 I A0c0b1/demo: bid vector seed=2 agent=agent_A bid=1 conf=0.987698
+[127.0.0.1:5555] 10-25 18:01:17.975 22688 22688 I A0c0b1/demo: bid vector seed=2 agent=agent_B bid=0.610629 conf=0.656691
+[127.0.0.1:5555] 10-25 18:01:17.976 22688 22688 I A0c0b1/demo: bid vector seed=2 agent=agent_C bid=0.816509 conf=0.845358
+[127.0.0.1:5555] 10-25 18:01:17.976 22688 22688 I A0c0b1/demo: devices=（当前未发现其他设备）
+[127.0.0.1:5555] 10-25 18:01:17.976 22688 22688 I A0c0b1/demo: stage=total ms=44
+[127.0.0.1:5555] 10-25 18:01:17.976 22688 22688 I A0c0b1/demo: hitrace end, chainId=761859428941969957
+[127.0.0.1:5555] 10-25 18:01:42.860 22688 22688 I A0c0b1/bridge: cross-node deliver from=peer-device task=route-decision seed=0 agent=agent_A localBid=1 conf=0.982691
+[127.0.0.1:5557] 10-25 18:01:17.456  9323  9323 I A0c0b1/demo: bid vector seed=1 agent=agent_A bid=0.91672 conf=0.908736
+[127.0.0.1:5557] 10-25 18:01:17.457  9323  9323 I A0c0b1/demo: bid vector seed=1 agent=agent_B bid=0.553579 conf=0.565947
+[127.0.0.1:5557] 10-25 18:01:17.457  9323  9323 I A0c0b1/demo: bid vector seed=1 agent=agent_C bid=0.727288 conf=0.725857
+[127.0.0.1:5557] 10-25 18:01:17.457  9323  9323 I A0c0b1/demo: bid vector seed=2 agent=agent_A bid=1 conf=0.987698
+[127.0.0.1:5557] 10-25 18:01:17.457  9323  9323 I A0c0b1/demo: bid vector seed=2 agent=agent_B bid=0.610629 conf=0.656691
+[127.0.0.1:5557] 10-25 18:01:17.458  9323  9323 I A0c0b1/demo: bid vector seed=2 agent=agent_C bid=0.816509 conf=0.845358
+[127.0.0.1:5557] 10-25 18:01:17.458  9323  9323 I A0c0b1/demo: devices=（当前未发现其他设备）
+[127.0.0.1:5557] 10-25 18:01:17.458  9323  9323 I A0c0b1/demo: stage=total ms=39
+[127.0.0.1:5557] 10-25 18:01:17.458  9323  9323 I A0c0b1/demo: hitrace end, chainId=761859428941457319
+[127.0.0.1:5557] 10-25 18:01:42.452  9323  9323 I A0c0b1/bridge: cross-node deliver from=peer-device task=route-decision seed=1 agent=agent_C localBid=0.999559 conf=1
