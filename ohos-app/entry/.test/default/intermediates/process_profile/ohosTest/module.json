@@ -21,24 +21,10 @@
 		"debug": true
 	},
 	"module": {
-		"description": "$string:module_test_desc",
-		"mainElement": "TestAbility",
-		"pages": "$profile:test_pages",
-		"abilities": [
-			{
-				"name": "TestAbility",
-				"srcEntry": "./ets/testability/TestAbility.ets",
-				"description": "$string:TestAbility_desc",
-				"label": "$string:TestAbility_label",
-				"exported": true
-			},
-			{
-				"name": "TestAbility",
-				"srcEntrance": "../../.test/testability/TestAbility.ets"
-			}
-		],
 		"name": "entry_test",
 		"type": "feature",
+		"description": "$string:module_test_desc",
+		"mainElement": "TestAbility",
 		"deviceTypes": [
 			"tablet",
 			"phone",
@@ -46,6 +32,31 @@
 		],
 		"deliveryWithInstall": true,
 		"installationFree": false,
+		"pages": "$profile:test_pages",
+		"abilities": [
+			{
+				"name": "TestAbility",
+				"srcEntry": "./ets/testability/TestAbility.ets",
+				"description": "$string:TestAbility_desc",
+				"icon": "$media:icon",
+				"label": "$string:TestAbility_label",
+				"exported": true,
+				"startWindowIcon": "$media:icon",
+				"startWindowBackground": "$color:start_window_background"
+			},
+			{
+				"name": "TestAbility",
+				"srcEntrance": "../../.test/testability/TestAbility.ets",
+				"startWindowIcon": "$media:icon",
+				"startWindowBackground": "$color:start_window_background"
+			},
+			{
+				"name": "TestAbility",
+				"srcEntrance": "../../.test/testability/TestAbility.ets",
+				"startWindowIcon": "$media:icon",
+				"startWindowBackground": "$color:start_window_background"
+			}
+		],
 		"packageName": "entry",
 		"virtualMachine": "ark12.0.2.0",
 		"compileMode": "esmodule",

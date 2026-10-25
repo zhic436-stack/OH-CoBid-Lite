@@ -23,26 +23,43 @@
 		"labelId":	33554432
 	},
 	"module":	{
+		"name":	"entry_test",
+		"type":	"feature",
 		"description":	"$string:module_test_desc",
 		"mainElement":	"TestAbility",
+		"deviceTypes":	["tablet", "phone", "2in1"],
+		"deliveryWithInstall":	true,
+		"installationFree":	false,
 		"pages":	"$profile:test_pages",
 		"abilities":	[{
 				"name":	"TestAbility",
 				"srcEntry":	"./ets/testability/TestAbility.ets",
 				"description":	"$string:TestAbility_desc",
+				"icon":	"$media:icon",
 				"label":	"$string:TestAbility_label",
 				"exported":	true,
+				"startWindowIcon":	"$media:icon",
+				"startWindowBackground":	"$color:start_window_background",
 				"descriptionId":	33554442,
-				"labelId":	33554443
+				"iconId":	33554439,
+				"labelId":	33554443,
+				"startWindowIconId":	33554439,
+				"startWindowBackgroundId":	33554438
 			}, {
 				"name":	"TestAbility",
-				"srcEntrance":	"../../.test/testability/TestAbility.ets"
+				"srcEntrance":	"../../.test/testability/TestAbility.ets",
+				"startWindowIcon":	"$media:icon",
+				"startWindowBackground":	"$color:start_window_background",
+				"startWindowIconId":	33554439,
+				"startWindowBackgroundId":	33554438
+			}, {
+				"name":	"TestAbility",
+				"srcEntrance":	"../../.test/testability/TestAbility.ets",
+				"startWindowIcon":	"$media:icon",
+				"startWindowBackground":	"$color:start_window_background",
+				"startWindowIconId":	33554439,
+				"startWindowBackgroundId":	33554438
 			}],
-		"name":	"entry_test",
-		"type":	"feature",
-		"deviceTypes":	["tablet", "phone", "2in1"],
-		"deliveryWithInstall":	true,
-		"installationFree":	false,
 		"packageName":	"entry",
 		"virtualMachine":	"ark12.0.2.0",
 		"compileMode":	"esmodule",
