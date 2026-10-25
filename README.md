@@ -115,7 +115,7 @@
 
 赛道一考的是「系统与技术创新」，所以我们把创新点压在**协商协议本身**：一次模型调用加程序侧规则校验，
 用可验证的异议把「错误能不能被发现」压到零。鸿蒙在其中的角色是**承载层**，具体做了三件事：
-原生 ArkTS 应用在 HarmonyOS 7.0.0 上真编装机运行、端侧访问留证、协议与传输解耦后的软总线网关（`DSoftBusGateway.ets`；框架目录 7 个文件）。
+原生 ArkTS 应用在 OpenHarmony 7.0.0.105 上真编装机运行、端侧访问留证、协议与传输解耦后的软总线网关（`DSoftBusGateway.ets`；框架目录 7 个文件）。
 
 鸿蒙侧的量化证据（每条都能一条命令复跑）：
 
@@ -181,7 +181,7 @@
 **我们明确不主张的**：
 - **L4 跨设备决策是 mock**，900 次主实验全部跑在 loopback 上；跨设备能力由**已冻结的桥**（`bridge-channel-v1.0-verified` / `cb285c3`，4 条 / 808 字节 / 零丢包）单独主张，两者不混说。
 - **鸿蒙端不是协商主体**，协商与决策在主机侧 Python 跑；鸿蒙端是**交互控制台与分布式传输通道**。原因是 OpenHarmony 的分布式能力只经 ArkTS 暴露、没有 Python 绑定，所以**协议-传输解耦是我们刻意的架构决策**，不是没做完。
-- **未在 OpenHarmony 真机部署**；鸿蒙侧证据是 **HarmonyOS 7.0.0 模拟器（API 26）上真编、真装、真运行**的原生 ArkTS 应用，截图见 [`docs/assets/emulator-ohcobid.jpg`](docs/assets/emulator-ohcobid.jpg)。
+- **未在 OpenHarmony 真机部署**；鸿蒙侧证据是 **OpenHarmony 7.0.0.105 模拟器（API 26）上真编、真装、真运行**的原生 ArkTS 应用，截图见 [`docs/assets/emulator-ohcobid.jpg`](docs/assets/emulator-ohcobid.jpg)。
 
 完整口径表见文末[「边界与口径」](#边界与口径)。
 
@@ -256,7 +256,7 @@ python tools/dashboard_v2_server.py     # v2（展示层升级版）
 | **1 对 6** | 同样的成功率，G3 一个任务调一次模型，一轮 Debate 调六次 | 同上主结果表 |
 | **170.0 对 1413.4** | 平均 tokens，G3 约为 G2 Debate 的 **1/8** | 同上主结果表 |
 | **0.9333 提升到 1.0000** | 冷启动死锁修复前后：修复前 30 个任务、2 个种子共 60 次任务全被同一个 Agent 抢走，修完参与分布正常 | 同上 |
-| **鸿蒙端已实际运行** | **原生 ArkTS 应用**（ArkUI + `@ohos.net.http`，无 WebView）**依次真编、装机、前台运行**在 **HarmonyOS 7.0.0(26.0.0) 鸿蒙镜像**（`hdc list targets` = `127.0.0.1:5555`；`aa dump` = `state #FOREGROUND`）。功能：连接主机只读控制台、看 Transport / Agent 拓扑 / Consensus·Lock、一键拉**服务端访问留证**、**离线演示**（随包真实快照 + 六行真实对比条）、**发起一次协商**（需主机 `--allow-run`，二次确认，主机侧留审计）。工程自检：结构 **87** · 契约 **15** · 逻辑 **10** 全绿；`canonical pytest -q` **709 passed** | [`DEVICE-RUN-EVIDENCE.md`](deliverables/converged-submission-rc2/DEVICE-RUN-EVIDENCE.md) · [`evidence/harmonyos-offline-demo.png`](deliverables/converged-submission-rc2/evidence/harmonyos-offline-demo.png) · [`evidence/`](deliverables/converged-submission-rc2/evidence) |
+| **鸿蒙端已实际运行** | **原生 ArkTS 应用**（ArkUI + `@ohos.net.http`，无 WebView）**依次真编、装机、前台运行**在 **OpenHarmony 7.0.0.105(26.0.0) 鸿蒙镜像**（`hdc list targets` = `127.0.0.1:5555`；`aa dump` = `state #FOREGROUND`）。功能：连接主机只读控制台、看 Transport / Agent 拓扑 / Consensus·Lock、一键拉**服务端访问留证**、**离线演示**（随包真实快照 + 六行真实对比条）、**发起一次协商**（需主机 `--allow-run`，二次确认，主机侧留审计）。工程自检：结构 **87** · 契约 **15** · 逻辑 **10** 全绿；`canonical pytest -q` **709 passed** | [`DEVICE-RUN-EVIDENCE.md`](deliverables/converged-submission-rc2/DEVICE-RUN-EVIDENCE.md) · [`evidence/harmonyos-offline-demo.png`](deliverables/converged-submission-rc2/evidence/harmonyos-offline-demo.png) · [`evidence/`](deliverables/converged-submission-rc2/evidence) |
 | **跨节点传输层已验证** | 冻结的桥 `bridge-channel-v1.0-verified` / `cb285c3` + DSoftBus 正式 run：`G3_ohcobid_full` **实发 4 条 / 808 字节，`broadcast_drops = 0`**，`criteria_passed = true`；L3 双端另有 hichain 信任 + CoAP 发现 + 双向 17 字节定向载荷 | [`results/l4-dsoftbus-formal-20261006.json`](results/l4-dsoftbus-formal-20261006.json) · [`adapters/ohos/evidence/qemu-runs/`](adapters/ohos/evidence/qemu-runs) |
 
 主结果表（仓库内文档原文，不是转述）：
@@ -546,7 +546,7 @@ Apache-2.0。
 
 ## 在 HarmonyOS 设备上运行（原生 App）
 
-![在 HarmonyOS 7.0.0 设备上运行的界面](docs/assets/device-offline-demo.png)
+![在 OpenHarmony 7.0.0.105 设备上运行的界面](docs/assets/device-offline-demo.png)
 
 运行证据（真编 / 装机 / 前台运行 / 离线演示截图 / 服务端访问记录）见 [deliverables/converged-submission-rc2/DEVICE-RUN-EVIDENCE.md](deliverables/converged-submission-rc2/DEVICE-RUN-EVIDENCE.md)。
 

@@ -374,6 +374,28 @@ if _vdr.is_file() and _proto.is_file():
         _problems.append(f"F5: 代码 1.0 / 文档 {_doc_sev.get('F5')}")
     check("协议文档里 F1–F5 的严重度与 vdr.py 一致",
           "；".join(_problems) if _problems else "五类一致", not _problems)
+# ── 11. 平台名称：模拟器是 OpenHarmony，不是 HarmonyOS ───────────
+#: 2026-10-26 发现：全仓 18 处写成「HarmonyOS 7.0.0」，而模拟器自报
+#: `const.ohos.fullname = OpenHarmony-7.0.0.105`。
+#: 更矛盾的是那些句子自己还写着「不是 OpenHarmony 真机」——
+#: 说明作者以为模拟器是 HarmonyOS、真机才是 OpenHarmony。
+#: 实际上 OpenHarmony 是开源项目、HarmonyOS 是商业发行版；
+#: 我们跑的是 OpenHarmony 模拟器。**这是「开源鸿蒙」赛道，名称必须准。**
+#: 已归档的 deliverable 快照不改（那是当时的记录）。
+_ARCHIVE_RE = _re.compile(r"deliverables/converged-submission-rc2/")
+_bad = []
+for _md in ROOT.rglob("*.md"):
+    _rel = _md.relative_to(ROOT).as_posix()
+    if _rel.startswith(("engine/", "results/", ".git/")) or _ARCHIVE_RE.match(_rel):
+        continue
+    try:
+        _txt = _md.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
+        continue
+    if _re.search(r"HarmonyOS\s*7(\.0\.0)?", _txt):
+        _bad.append(_rel)
+check("平台名称：非归档文档里不写 HarmonyOS 7",
+      "；".join(_bad[:3]) if _bad else "0 处", not _bad)
 # ── 输出 ─────────────────────────────────────────────────────────
 w = max(len(c) for c, _, _, _ in rows) if rows else 10
 print("=" * (w + 44))

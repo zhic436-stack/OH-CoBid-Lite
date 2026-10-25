@@ -88,7 +88,7 @@
 
 ## 八、模拟器实测记录（2026-10-21 03:16）
 
-之前的阻塞条件「`hdc` 不可用、无设备」**已解除**：本机装有 DevEco Studio（含 HarmonyOS 7.0.0 / API 26 模拟器镜像），已实测跑通：
+之前的阻塞条件「`hdc` 不可用、无设备」**已解除**：本机装有 DevEco Studio（含 OpenHarmony 7.0.0.105 / API 26 模拟器镜像），已实测跑通：
 
 ```
 # 启动模拟器（注意：不要传 -instancePath，工具自己会拼实例名）
@@ -112,7 +112,7 @@ hdc file recv /data/local/tmp/ohcobid.jpeg docs/assets/emulator-ohcobid.jpg
 
 **截图**：[`assets/emulator-ohcobid.jpg`](assets/emulator-ohcobid.jpg) —— 首屏可看到四张硬数字卡片（24/24 · 900 · 1 对 6 · 170.0 对 1413.4）与「刷新 / 发起协商 / 离线演示 / 访问留证」四个操作。
 
-⇒ 现在可以主张的事实：**App 在 HarmonyOS 7.0.0 模拟器（API 26.0.0，x86_64，平板镜像）上真编、真装、真运行**。
+⇒ 现在可以主张的事实：**App 在 OpenHarmony 7.0.0.105 模拟器（API 26.0.0，x86_64，平板镜像）上真编、真装、真运行**。
 
 **运行态证据**（`docs/evidence/emulator-run-20261021.txt`）：
 

@@ -14,7 +14,7 @@
 
 **能装，但跑的是 HarmonyOS 设备，不是 OpenHarmony 真机——这一点必须分清。**
 
-已经做到的：原生 ArkTS 应用（ArkUI + `@ohos.net.http`，无 WebView）在 **HarmonyOS 7.0.0（API 26）模拟器**上
+已经做到的：原生 ArkTS 应用（ArkUI + `@ohos.net.http`，无 WebView）在 **OpenHarmony 7.0.0.105（API 26）模拟器**上
 **真编 → 真装 → 前台运行**，`hdc install` 返回 `install bundle successfully`，`aa dump` 显示 `state #FOREGROUND`，
 截图见 `docs/assets/emulator-ohcobid.jpg`。
 

@@ -62,7 +62,7 @@
 | # | 步骤 | 跑在哪里 | 证据 |
 |---|---|---|---|
 | C1 | App 真编 | 宿主机（DevEco hvigor） | `hvigor BUILD SUCCESSFUL`（全量 36 s 29 ms / 增量 1 s 306 ms） |
-| C2 | 装机 | 鸿蒙设备（HarmonyOS 7.0.0 鸿蒙镜像） | `hdc install -r … → msg:install bundle successfully.` |
+| C2 | 装机 | 鸿蒙设备（OpenHarmony 7.0.0.105 镜像） | `hdc install -r … → msg:install bundle successfully.` |
 | C3 | 启动/前台 | 同上 | `aa dump -l → com.ohcobid.lite.terminal:entry:EntryAbility · state #FOREGROUND` |
 | C4 | 界面渲染（离线演示） | 同上 | `deliverables/converged-submission-rc2/evidence/harmonyos-offline-demo.png` |
 | C5 | **用户点按 → 请求到达主机控制台** | 设备 → QEMU NAT（`10.0.2.2`）→ 宿主机 | 控制台 stdout：`[access] 127.0.0.1 /api/overview`、`/api/access-log` |
