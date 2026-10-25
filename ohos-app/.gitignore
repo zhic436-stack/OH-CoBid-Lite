@@ -7,3 +7,5 @@ build/
 .clang-tidy
 local.properties
 *.hap
+# hypium 单测的构建产物（.test/ 下全是编译缓存与报告，不入库）
+.test/
