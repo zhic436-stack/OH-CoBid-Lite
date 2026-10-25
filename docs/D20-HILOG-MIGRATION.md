@@ -97,11 +97,23 @@ hdc shell "hilog -x" | grep A0c0b1/gateway  # 只看网关
 |---|---|
 | HiLog 全面替换 console | ✅ **8 处 → 0**（`console.*` 在 app/framework 里已清零）|
 | **domain/标签规划成文** | ✅ **本文** —— domain `0xC0B1`，tag 目前用 `demo` / `gateway` / `ability` |
-| **message_id 可通过 hilog 命令检索** | ⚠️ **部分** —— domain/tag 可检索 ✅，**但还没把 `message_id` 打进日志**（网关的帧里有 `message_id`，但没在 `logI` 里输出）|
+| **message_id 可通过 hilog 命令检索** | ✅ **已补（17:06）**：网关收发帧时输出 `logI('gateway', 'send message_id=... ok=... target=...')` 与 `logI('gateway', 'recv message_id=... from=... to=...')`。⚠️ **但单机环境无对端，这两条日志尚未被真实消息流触发** —— 代码在、编译过，**未被验证** |
 
-**所以这一项是「8 成完成」，不是「全完成」。**
-**差的那 2 成**：在网关收发帧的地方加 `logI('gateway', 'send message_id=' + id)`，
-让每条协商消息都能用 `grep message_id` 追踪。
+**17:06 补记**：那 2 成已补上（代码层面）。
+
+```typescript
+// 发送成功后
+logI('gateway', 'send message_id=' + messageId + ' ok=' + (ok ? 'true' : 'false')
+  + ' target=' + String(frame.to ?? '?'));
+// 收到帧时
+logI('gateway', 'recv message_id=' + String(message.message_id ?? '?')
+  + ' from=' + String(message.sender ?? '?') + ' to=' + String(message.receiver ?? '?'));
+```
+
+**但必须说清**：单机环境**没有对端**，这两条日志**尚未被真实消息流触发**。
+**代码在、编译过、未被验证** —— 这跟「已验证」是两件事。
+
+要真正验证，需要**两台设备**（C-17 探测过，第二台模拟器起不来）。
 
 ---
 

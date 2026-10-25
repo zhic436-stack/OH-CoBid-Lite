@@ -472,6 +472,8 @@ class BridgeServer {
     if (targetDevice !== undefined && this.hub.hasSession(targetDevice)) {
       ok = await this.hub.send(targetDevice, encodeFrame({ kind: 'recv', message: message as MessageBody }));
     }
+    logI('gateway', 'send message_id=' + messageId + ' ok=' + (ok ? 'true' : 'false')
+      + ' target=' + String(frame.to ?? '?'));
     this.reply(client, { kind: 'send_ok', message_id: messageId, ok: ok });
   }
 
@@ -499,6 +501,9 @@ class BridgeServer {
       const receiver: string = String(message.receiver ?? '');
       const client: socket.TCPSocketConnection | undefined = this.clients.get(receiver);
       if (client !== undefined) {
+        logI('gateway', 'recv message_id=' + String(message.message_id ?? '?')
+          + ' from=' + String(message.sender ?? '?')
+          + ' to=' + String(message.receiver ?? '?'));
         this.reply(client, { kind: 'recv', from: String(message.sender ?? ''), message: message as MessageBody });
       }
     }
