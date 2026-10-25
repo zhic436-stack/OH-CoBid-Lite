@@ -103,7 +103,7 @@ $ hdc shell param get const.ohos.apiversion
 **① 是我们一直在说的「OpenHarmony 7.0.0.105 / API 26」；
 ② 是 DevEco 模拟器自己的产品版本号，它与 OS 版本不是同一个东西。**
 
-### 两台设备的 build ID 不同 —— 这证明它们是两个独立实例
+### 两台设备的 build ID 不同 —— 这说明它们是两个独立实例
 
 ```
 5555: emulator 7.0.0.107(SP8DEVC00E16R1P1)
