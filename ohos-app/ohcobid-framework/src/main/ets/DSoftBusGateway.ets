@@ -73,6 +73,12 @@ export interface ReplyFrame {
   from?: string;
   devices?: DeviceSnapshot[];
   message?: MessageBody;
+  // 协商消息里会用到的业务字段（端侧演示页会传它们）
+  vdr?: string;
+  task?: string;
+  claim?: string;
+  evidence?: string;
+  session_port?: number;
 }
 
 const BRIDGE_PORT: number = 9527;
@@ -292,9 +298,15 @@ class SessionHub {
     // 真签名（@ohos.distributedsched.abilityConnectionManager.d.ts:417 附近）：
     //   on(type: 'receiveData', sessionId: number, callback: Callback<EventCallbackInfo>): void;
     // 回调参数是 EventCallbackInfo，不是裸的 ArrayBuffer。
+    // 真签名（.d.ts:446）：on(type: 'receiveData', sessionId: number, callback: Callback<EventCallbackInfo>)
+    // **关键**：EventCallbackInfo.data 是可选字段（.d.ts:263 `data?: ArrayBuffer`），
+    // 所以不能直接 new Uint8Array(info.data) —— 必须先判空。
     abilityConnectionManager.on('receiveData', sessionId,
       (info: abilityConnectionManager.EventCallbackInfo): void => {
-        this.onPayload(deviceId, new Uint8Array(info.data));
+        const payload: ArrayBuffer | undefined = info.data;
+        if (payload !== undefined) {
+          this.onPayload(deviceId, new Uint8Array(payload));
+        }
       });
     abilityConnectionManager.on('disconnect', sessionId, (): void => {
       this.sessions.delete(deviceId);

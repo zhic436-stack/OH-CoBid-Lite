@@ -58,14 +58,16 @@ struct DistributedDemo {
         });
       }
       const port = await this.hub.open(peer, getContext(this) as Context);
+      // encodeFrame 的参数类型是 ReplyFrame，必须有 kind 字段
       const frame = encodeFrame({
-        'vdr': 'bid',
-        'task': 'route-decision',
-        'from': 'device-A',
-        'claim': 'highway-fastest',
-        'evidence': 'realtime-speed',
-        'session_port': port
-      } as Record<string, ESObject>);
+        kind: 'recv',
+        vdr: 'bid',
+        task: 'route-decision',
+        from: 'device-A',
+        claim: 'highway-fastest',
+        evidence: 'realtime-speed',
+        session_port: port
+      });
       const ok = await this.hub.send(peer, frame);
       this.st.sent = this.st.sent + 1;
       this.st.status = ok ? ('已发送第 ' + this.st.sent + ' 帧给 ' + peer) : '发送失败';
