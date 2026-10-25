@@ -107,3 +107,39 @@ lines.insert(i_stop,      "  setOnDeviceChange(cb: () => void): void { this.rost
 | **真实上下线触发** | ❌ **需第二台设备**（C-17 探测过，第二台模拟器起不来）|
 
 **代码链路完整，但「设备真的上线被 UI 捕获」这一步没有设备可验。**
+
+---
+
+# ✅ 设备侧验证（2026-10-25 17:50）：**稳定运行，无崩溃**
+
+## 实测输出
+
+```
+安装 OK
+state #FOREGROUND
+
+A0c0b1/demo: bid vector seed=2 agent=agent_C bid=0.816509 conf=0.845358
+A0c0b1/demo: devices=（当前未发现其他设备）
+A0c0b1/demo: stage=total ms=4197
+A0c0b1/demo: hitrace end, chainId=761859428263485402
+
+崩溃检查（ForceExit / JSERROR / TypeError）：无输出
+```
+
+**`setOnDeviceChange` 链路注册后，既有功能全部正常** ——
+9 条 bid 向量、devices 列表、耗时统计、trace chainId 都对。
+
+## C-13 的最终完成度
+
+| 项 | 状态 |
+|---|---|
+| 设备发现 → 列表进 UI | ✅ **设备实测**（`devices=（当前未发现其他设备）`）|
+| **上下线回调链路** | ✅ **编译通过 + 设备上注册无崩溃** |
+| **真实上下线触发 UI** | ❌ **需第二台设备**（C-17 探测：第二台模拟器起不来）|
+
+**代码链路完整且稳定。缺的只是「另一台设备上线」这个外部条件。**
+
+## 证据文件
+
+- `docs/evidence/hilog-c13-realtime-verified-20261025.txt`
+- `docs/evidence/hilog-c13-devices-20261025.txt`（列表机制首次验证）
