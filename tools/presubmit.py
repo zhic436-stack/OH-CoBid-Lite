@@ -1,0 +1,98 @@
+# -*- coding: utf-8 -*-
+"""推送前的完整闸门：preflight + 死链 + 表述一致性 + **全量测试**。
+
+## 为什么需要它（而不是把它塞进 pre-commit）
+
+`.git/hooks/pre-commit` 只跑三样快检查（约 5 秒），**故意不跑测试** ——
+全量测试要 160+ 秒，放进每次提交会让所有人开始用 `git commit --no-verify`，
+那比没有 hook 更糟。
+
+**代价是**：2026-10-25 有一次提交带着一个失败测试进了主干
+（`tests/test_l4_gateway_relay.py` 的偶发端口撞号），
+因为 pre-commit 看不见测试。
+
+**所以拆成两道闸**：
+
+| 闸 | 何时 | 跑什么 | 耗时 |
+|---|---|---|---|
+| `pre-commit` | 每次提交 | preflight / 死链 / 表述一致性 | ~5 s |
+| **`presubmit.py`** | **推送前** | 上面三样 **+ 全量测试** | ~170 s |
+
+## 用法
+
+```bash
+python tools/presubmit.py          # 全跑
+python tools/presubmit.py --fast   # 跳过测试（等同 pre-commit 那三道）
+```
+
+退出码 0 = 全绿，可以推。非 0 = 有红，**不要推**。
+
+## 它不会替你推送
+
+这个脚本**只检查，不 push** —— 推不推是人的决定。
+"""
+
+from __future__ import annotations
+
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+CHECKS = [
+    ("preflight --strict", [sys.executable, "tools/preflight.py", "--strict"]),
+    ("死链", [sys.executable, "tools/check_links.py"]),
+    ("表述一致性", [sys.executable, "tools/check_claim_consistency.py"]),
+]
+TESTS = ("全量测试", [sys.executable, "-m", "pytest", "tests/", "-q"])
+
+
+def run(name: str, cmd: list[str]) -> tuple[bool, float]:
+    started = time.perf_counter()
+    print(f"  [{name}] ...", end="", flush=True)
+    proc = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True,
+                          encoding="utf-8", errors="replace")
+    elapsed = time.perf_counter() - started
+    ok = proc.returncode == 0
+    print(f" {'OK' if ok else 'FAIL'} ({elapsed:.1f}s)")
+    if not ok:
+        tail = (proc.stdout or "") + (proc.stderr or "")
+        lines = [ln for ln in tail.splitlines() if ln.strip()][-15:]
+        for ln in lines:
+            print("      " + ln)
+    return ok, elapsed
+
+
+def main(argv: list[str]) -> int:
+    fast = "--fast" in argv
+    print("=" * 70)
+    print("推送前闸门" + ("（--fast：跳过测试）" if fast else ""))
+    print("=" * 70)
+
+    results: list[tuple[str, bool]] = []
+    total = 0.0
+    for name, cmd in CHECKS:
+        ok, sec = run(name, cmd)
+        results.append((name, ok))
+        total += sec
+
+    if not fast:
+        ok, sec = run(*TESTS)
+        results.append((TESTS[0], ok))
+        total += sec
+
+    print("-" * 70)
+    bad = [n for n, ok in results if not ok]
+    if bad:
+        print(f"[结论] ✗ {len(bad)} 项未过：" + "、".join(bad))
+        print("       **不要推送。**")
+        return 1
+    print(f"[结论] ✓ 全部通过（{len(results)} 项，共 {total:.1f}s）")
+    print("       现在可以推：git push origin HEAD:main")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

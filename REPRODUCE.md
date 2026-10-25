@@ -29,6 +29,10 @@ python tools/check_claim_consistency.py    # 对外表述一致性（0 处冲突
 
 这四条覆盖：协议判定、异议状态机、校验器、实验编排、传输层、文档一致性。
 
+> **一条命令跑完上面全部（外加全量测试）**：`python tools/presubmit.py`。
+> 耗时约 165 秒，比逐条敲省事；退出码 0 才是全绿。
+> 提交前有 `git` hook 跑其中三样快检查（见 `docs/PRE-COMMIT-HOOK.md`），但**测试不在 hook 里**，所以推送前请跑这个。
+
 ## 三、重算「收益归因」那张表（不需要 API 额度）
 
 ```bash
