@@ -150,3 +150,62 @@ Object literal must correspond to some explicitly declared class or interface
 
 **`setEventParam` 那条路我没试过** —— 它接受 `Record<string, ParamType>`，
 可能比 `write(info)` 更适合 ArkTS。**下一棒可以试它。**
+
+---
+
+# 补记（17:12）：`ParamType` 是原始类型联合 —— 最后一条线索
+
+第三次失败后我又读了一遍 d.ts，发现一个之前没注意的定义：
+
+```typescript
+// @ohos.hiviewdfx.hiAppEvent.d.ts:530
+type ParamType = number | string | boolean | Array<string>;
+```
+
+**这意味着 `params` 不是「任意对象」，而是「一串原始类型的键值对」。**
+
+对比三条 API：
+
+| API | 签名 | params 类型 |
+|---|---|---|
+| `write(info)` | `write(info: AppEventInfo)` | `params: object`（**宽**）|
+| `setEventParam` | `setEventParam(params: Record<string, ParamType>, domain, name?)` | **`Record<string, ParamType>`**（**精确**）|
+| `setEventConfig` | `setEventConfig(name, config: Record<string, ParamType>)` | 同上 |
+
+**我三次尝试都用的是 `write(info)`**，它的 `params: object` 太宽 ——
+**很可能 ArkTS 编译器在「宽类型 + 对象字面量」这个组合上判了 `arkts-no-untyped-obj-literals`**，
+而我用 `class` + `new` 也没绕过去（可能因为 `implements` 的接口里 `params: object` 本身就要求字面量形状）。
+
+**我没试过的是 `setEventParam(params: Record<string, ParamType>, domain, name)`** ——
+它接受**精确的 `Record<string, ParamType>`**，配 `ParamType` 的原始类型联合，
+**很可能能直接传一个 `Record` 字面量**（因为 `Record<K, 原始类型>` 在 ArkTS 里通常被特殊处理）。
+
+## 给接手的人：具体怎么试
+
+```typescript
+import hiAppEvent from '@ohos.hiviewdfx.hiAppEvent';
+
+// 注意：这里传的是「扁平原始类型」，不是嵌套对象
+hiAppEvent.setEventParam({
+  message_id: 'abc123',     // string
+  elapsed_ms: 3898,         // number
+  ok: true                  // boolean
+}, 'OHCOBID', 'OHCOBID_TIMEOUT')
+  .then(() => { /* ... */ })
+  .catch((e: Error) => { /* ... */ });
+```
+
+**但 `setEventParam` 的语义是「设置事件的公共参数」，不是「上报一条事件」** ——
+**它可能需要配合 `write()` 使用**。**这一层我没查清。**
+
+---
+
+## 这一项的最终结论
+
+**`hiAppEvent` 的 ArkTS 用法我没有一次写对。** 三次尝试、三种思路、同一个错误。
+
+**留给接手的人两条路**：
+1. **`setEventParam`**（`Record<string, ParamType>`，可能最顺）
+2. **找一个 DevEco 自带的 `hiAppEvent` 示例工程**对照写法
+
+**我停在这里，因为再试就是第四次重复同一个猜测。**
