@@ -39,23 +39,29 @@ fail() {
   exit 1
 }
 
-echo "[pre-commit] 1/3 preflight --strict"
+echo "[pre-commit] 1/4 preflight --strict"
 if ! "$PY" tools/preflight.py --strict >/dev/null 2>&1; then
   echo "[pre-commit] ── 完整输出末 20 行 ──" >&2
   "$PY" tools/preflight.py --strict 2>&1 | show_last >&2
   fail "preflight 有新增红灯"
 fi
 
-echo "[pre-commit] 2/3 死链"
+echo "[pre-commit] 2/4 死链"
 if ! "$PY" tools/check_links.py >/dev/null 2>&1; then
   "$PY" tools/check_links.py 2>&1 | show_last >&2
   fail "有死链"
 fi
 
-echo "[pre-commit] 3/3 表述一致性"
+echo "[pre-commit] 3/4 表述一致性"
 if ! "$PY" tools/check_claim_consistency.py >/dev/null 2>&1; then
   "$PY" tools/check_claim_consistency.py 2>&1 | show_last >&2
   fail "表述不一致"
 fi
 
-echo "[pre-commit] ✓ 三道闸全过（Python: $PY）"
+echo "[pre-commit] 4/4 头条数字"
+if ! "$PY" tools/verify_headline_numbers.py >/dev/null 2>&1; then
+  "$PY" tools/verify_headline_numbers.py 2>&1 | show_last >&2
+  fail "首屏头条数字与数据对不上"
+fi
+
+echo "[pre-commit] ✓ 四道闸全过（Python: $PY）"
