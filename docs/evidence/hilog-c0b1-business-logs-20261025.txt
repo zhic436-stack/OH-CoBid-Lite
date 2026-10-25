@@ -1,0 +1,3 @@
+﻿10-25 17:05:29.777 14948 14948 I A0c0b1/demo: permission request result: granted
+10-25 17:05:29.793 14948 14948 I A0c0b1/gateway: startDiscovering issued (discoverTargetType=1)
+10-25 17:05:30.037 14948 14948 I A0c0b1/demo: BridgeServer started, waiting for peer frames
