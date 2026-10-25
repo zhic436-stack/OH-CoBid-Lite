@@ -1,0 +1,61 @@
+{
+  "note": "陷阱题集（03）：12 题三类各 4，真模型，seed=1",
+  "methods": {
+    "G0_single": {
+      "correct": 9,
+      "total": 12
+    },
+    "G1_independent": {
+      "correct": 9,
+      "total": 12
+    },
+    "G3_ohcobid_full": {
+      "correct": 10,
+      "total": 12
+    }
+  },
+  "by_trap": {
+    "trap_incomplete": {
+      "G0_single": {
+        "correct": 4,
+        "total": 4
+      },
+      "G1_independent": {
+        "correct": 4,
+        "total": 4
+      },
+      "G3_ohcobid_full": {
+        "correct": 4,
+        "total": 4
+      }
+    },
+    "trap_misleading": {
+      "G0_single": {
+        "correct": 3,
+        "total": 4
+      },
+      "G1_independent": {
+        "correct": 3,
+        "total": 4
+      },
+      "G3_ohcobid_full": {
+        "correct": 3,
+        "total": 4
+      }
+    },
+    "trap_multiconstraint": {
+      "G0_single": {
+        "correct": 2,
+        "total": 4
+      },
+      "G1_independent": {
+        "correct": 2,
+        "total": 4
+      },
+      "G3_ohcobid_full": {
+        "correct": 3,
+        "total": 4
+      }
+    }
+  }
+}
