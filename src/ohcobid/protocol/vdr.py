@@ -144,6 +144,21 @@ class Objection:
     #: 退出阻断状态的原因（见 :class:`ExitReason`）。空串表示尚未退出。
     exit_reason: str = ""
 
+    def __post_init__(self) -> None:
+        """把**初始状态**也写进 `history`。
+
+        为什么：`status` 默认 `OPEN`，而 `history` 默认空 —— 于是
+        「构造出来的那一刻」在审计链里是**看不见的**。
+        之前靠两处手工补丁（`run_vdr` 里 `obj.history.append(OPEN)`）兜住，
+        但只要有人从别的路径构造异议（比如测试、或将来的新入口），
+        历史就会从中间开始。**审计链不能依赖调用者记得补第一格。**
+
+        改在构造函数里种下第一格之后，那两处补丁也一并删掉 ——
+        否则会变成两条 `OPEN`（重复）。
+        """
+        if not self.history:
+            self.history.append(self.status)
+
     def transition(self, status: str, *, exit_reason: str | None = None) -> None:
         """状态迁移并留痕（history 就是给评委看的生命周期证据）。
 
@@ -366,7 +381,6 @@ def run_vdr(
             verification_method="rule:unreachable",
             evidence_ref=execution_error,
         )
-        f5.history.append(ObjectionStatus.OPEN)
         f5.transition(ObjectionStatus.VERIFYING)
         f5.transition(ObjectionStatus.VALIDATED)
         objections[f5_oid] = f5
@@ -401,7 +415,6 @@ def run_vdr(
                 verification_method="rule:validator",
                 evidence_ref=result.evidence or "unknown",
             )
-            obj.history.append(ObjectionStatus.OPEN)
             obj.transition(ObjectionStatus.VERIFYING)
             # 验证依据：异议由 validator 直接产出，因此成立即 VALIDATED。
             obj.transition(ObjectionStatus.VALIDATED)

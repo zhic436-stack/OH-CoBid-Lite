@@ -21,9 +21,9 @@
 |---|---|---|---|---|
 | 1 | ~~**故障注入的账不闭合**：18 例检出、解决 1/3、阻断 1/3 = 12/18，剩 6 例去向未交代~~ | GLM 第 2 轮审计 | ✅ **已查清（2026-10-26）** | **不是记账遗漏，是一个口径 bug**：`unresolved_at_lock = len(pending)` 只数「锁定时仍在 pending 里」的异议，而「VALIDATED 后直接 ARCHIVED、从未 RESOLVED」的异议同样未解决却因为离开 pending 而被漏计。实测：`same_answer` 与 `new_wrong` 各有一条异议走 `VALIDATED→ARCHIVED`，每类漏 2 条 × 3 类 = **6 条**，正是那 6 例。**后果**：阻断率被低估成 2/6，真实 **4/6**（偏差对项目不利）。已加 `detected_not_resolved` 与 `detected_and_unresolved_rate_corrected`，恒等式 `resolved + not_resolved == detected` 闭合；旧字段不动 |
 | 2 | **三套 VDR 图与代码的对应关系**：README 描述 `protocol/vdr.py`，跑实验的是 `baselines/cobid_objection.py` | 本轮自查 | README 已补说明，**但不变量测试只覆盖 `vdr.py`** | `cobid_objection.py` 缺同等的不变量测试 |
-| 3 | **`is_resolved` 把 `ARCHIVED` 算成已解决** | 05 审计 | 已用测试记录现状（`test_i2`），**未改代码** | 改它会变更已有实验的判定语义，需重跑 900 次 |
-| 4 | **归档无 `exit_reason` 字段** | 05 / 09 | 未修 | 同上，改语义需重跑 |
-| 5 | **`history` 不含初始状态** | 05 审计 | 已记录（`test_i6`）| 低风险，可随时补 |
+| 3 | **`is_resolved` 把 `ARCHIVED` 算成已解决** | 05 审计 | ⚠️ **保留原语义 + 提供严格版（已确认）** | `vdr.py:170-177` 保留 `is_resolved` 原语义（`RESOLVED` 与 `ARCHIVED` 都算），**文档里明说了这一点**；同时提供 `is_genuinely_resolved`（只有 `RESOLVED` **且写明 `exit_reason`** 才算）。改原语义会变更已有实验判定、需重跑 900 次，所以采用「保留 + 严格版并存」 |
+| 4 | ~~**归档无 `exit_reason` 字段**~~ | 05 / 09 | ✅ **字段已存在且会被设置** | `vdr.py:145` `exit_reason: str = ""`；`transition(..., exit_reason=...)` 会写入（`:166-167`）；`is_genuinely_resolved` 用它区分「真解决」与「超预算归档」。**未改任何已发表数字** |
+| 5 | ~~**`history` 不含初始状态**~~ | 05 审计 | ✅ **已修（2026-10-26）** | 根因：`status` 默认 `OPEN` 而 `history` 默认空 ⇒ 构造那一刻在审计链里看不见；`run_vdr` 里有两处手工 `history.append(OPEN)` 的补丁，只覆盖了那两条构造路径。**修法**：`Objection.__post_init__` 把初始 `status` 种进 `history`，并删掉那两处补丁（否则会重复两条 OPEN）。`test_i6` 随之从「按现状断言缺口」改成「断言修好后的行为」，断言强度未降（仍查只追加，且多查了起点）。实测：`['OPEN']` → `['OPEN','VERIFYING','VALIDATED','RESOLVED']`，显式传 `history` 时不会重复种 |
 | 6 | **归档不可重开 ⇒ 新证据被忽略** | 05 | 未修 | 需要 `REOPEN` 设计 + 防滥用（否则恶意 Agent 可以无限续命）|
 | 7 | ~~preflight 默认不阻断~~ | GLM 审计 | ✅ **已修（2026-10-25）**：加了基线机制（`--baseline` / `--strict` / `--all`），268 条已知红灯进基线，`--strict` **只对新增红灯返回非零**；已验证「注入一句坏句子 → 新增 1 → 退出码 1」| — |
 | 8a | **校准有三个互不打招呼的口径**（08 的 −3.3/+3.3/0、RC2 的「无差异」、主实验的 1.0000）| 已加对照表（见下节），但**还没有一句话把它们统一起来** |

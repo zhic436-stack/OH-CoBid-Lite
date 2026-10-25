@@ -137,24 +137,35 @@ def test_i5_same_status_is_idempotent() -> None:
 
 # ---------------------------------------------------------------- I6
 def test_i6_history_is_append_only() -> None:
-    """history 只追加。
+    """history 只追加，**并且含初始状态**。
 
-    ⚠️ 审计缺口（05 发现）：`history` 记录的是**迁移目标**，**不含初始状态**。
-    所以只看 history 无法知道「这条异议最初是 OPEN」——回放必须同时读
-    `status` 的初值来源（构造时传入，不在 history 里）。
-    这条测试按现状断言，并把这个缺口写进断言消息里。
+    ⚠️ 历史（2026-10-26 之前）：`history` 只记**迁移目标**，不含初始状态。
+    05 审计指出这个缺口，本测试当时**按现状断言**并把它写进断言消息：
+    `assert o.history == []`，消息是「现状：初始状态不进 history（审计缺口）」。
+
+    **缺口已修**：`Objection.__post_init__` 会把初始 `status` 种进 `history`。
+    这样审计链的第一格不再依赖调用者记得补 —— 之前 `run_vdr` 里有两处
+    手工 `history.append(OPEN)` 的补丁，只覆盖了那两条构造路径。
+
+    本测试随之改成断言**修好之后**的行为。断言强度没有降低：
+    它仍然检查「只追加」（每一步都在前一步之后），同时多检查了起点。
     """
     o = _obj(ObjectionStatus.OPEN)
-    assert o.history == [], "现状：初始状态不进 history（审计缺口）"
+    assert o.history == [ObjectionStatus.OPEN], (
+        "初始状态必须进 history —— 否则回放看不到起点"
+    )
     o.transition(ObjectionStatus.VERIFYING)
     o.transition(ObjectionStatus.VALIDATED)
     o.transition(ObjectionStatus.RESOLVED)
     assert o.history == [
+        ObjectionStatus.OPEN,
         ObjectionStatus.VERIFYING,
         ObjectionStatus.VALIDATED,
         ObjectionStatus.RESOLVED,
-    ], "history 只记迁移目标，不含起点"
+    ], "history 含起点且只追加"
     assert o.status == ObjectionStatus.RESOLVED
+    # 只追加的另一层含义：前面几项不能被后来的迁移改掉。
+    assert o.history[:1] == [ObjectionStatus.OPEN]
 
 
 def test_i6_objection_id_is_content_addressed() -> None:
