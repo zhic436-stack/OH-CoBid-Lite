@@ -425,3 +425,44 @@ if (decision === 'unverifiable') {
   `OHCOBID_LOCK_DISPUTED` 三条在 `negotiate_peer` 里，**需要第二台设备才触发**，本次未验证。
 - **只验证到 `write()` 的 Promise resolve** —— 无法从这个日志判断系统侧是否真的持久化了事件。
 - 本次只起了一台模拟器（内存 4.46 GB 可用）；双设备验证需要更多内存。
+
+---
+
+# ✅✅✅ D-24 四条事件全部验证（2026-10-26 03:31-03:32，双设备）
+
+## 实测原文
+
+```
+03:31:43.527  A0c0b1/appevent: reported OHCOBID_OBJECTION
+03:31:43.531  A0c0b1/appevent: reported OHCOBID_LOCK_DISPUTED
+03:32:08.778  A0c0b1/bridge:   negotiate probe GAVE UP after 3 attempts
+03:32:08.778  A0c0b1/bridge:   negotiate result ... peerBid=-1 ... decision=unverifiable
+03:32:08.807  A0c0b1/appevent: reported OHCOBID_DISCONNECT
+```
+
+## 四条事件，一条不缺
+
+| 事件 | 触发条件 | 验证方式 | 结果 |
+|---|---|---|---|
+| `OHCOBID_APP_START` | 网关启动 | 两台设备各启动一次 | ✅ 都验到 |
+| `OHCOBID_OBJECTION` | 异议被创建 | 对端可达，正常协商 | ✅ |
+| `OHCOBID_LOCK_DISPUTED` | 判定 lock_disputed | severity 0.7347 > 阈值 | ✅ |
+| `OHCOBID_DISCONNECT` | 对端探测重试耗尽 | `session_port: 1`（没人监听）| ✅ |
+
+## 顺带验证了「假共识防线」
+
+对端不可达时：
+
+```
+negotiate probe retry attempt=1 err=Operation in progress
+negotiate probe retry attempt=2 err=Operation in progress
+negotiate probe retry attempt=3 err=Operation in progress
+negotiate probe GAVE UP after 3 attempts
+negotiate result ... peerBid=-1 ... decision=unverifiable
+```
+
+**`peerBid = -1` 是哨兵值，不是 0** —— 所以不会像 2026-10-25 修的那个 bug 一样
+把「收不到帧」当成「对端出价 0，我赢了」⇒ **不再伪造一致同意** ✓
+回帧 `ok: false, evidence: "unverifiable"` ✓
+
+完整证据：`docs/evidence/dual-device-vdr-d24-20261026.txt`

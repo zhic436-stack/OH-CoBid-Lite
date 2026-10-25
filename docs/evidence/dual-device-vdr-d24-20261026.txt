@@ -1,0 +1,80 @@
+# 双设备跨设备 VDR 闭环 + D-24 四条事件实测（2026-10-26 03:31-03:32）
+
+## 环境
+A 设备: emulator @5555
+B 设备: emulator @5557
+OS: OpenHarmony-7.0.0.105 / API 26
+
+## 拓扑（这是关键：两台在各自独立 NAT 里，都是 10.0.2.15）
+
+```
+A(5555) --connect--> 10.0.2.2:29527 --(QEMU NAT)--> 宿主 127.0.0.1:29527
+                                                     |
+                                      hdc -t 5557 fport tcp:29527 tcp:9527
+                                                     v
+                                              B(5557):9527 桥
+```
+
+**传输层是 hdc fport + TCP，不是 DSoftBus。** 双模拟器都拿到 `10.0.2.15`，
+nStackX 组播发现不通，DSoftBus 会话建立不起来 —— 这一点必须一起说。
+
+## 帧协议
+
+4 字节**大端**长度前缀 + JSON body（`DSoftBusGateway.ets` 的 `encodeFrame` / `FrameReader`）。
+第一次我按「换行分隔 JSON」发，设备回 `帧长度非法: 2065853289`（= ASCII `{"ki`），已改正。
+
+## 场景一：对端可达 → lock_disputed（跨设备 VDR 闭环）
+
+发送：`{kind:negotiate_peer, claim:10.0.2.2, session_port:29527, task:route-decision, seed:7, agent:agent_A, vdr:agent_B}`
+
+收到回帧：`{kind:negotiate_ok, ok:true, from:agent_A, claim:"0.977282", evidence:"lock_disputed", seed:7, vdr:"0.7347379999999999"}`
+
+A 的日志（原文）：
+```
+10-26 03:31:43.447 12227 12227 I A0c0b1/bridge: negotiate probe OK attempt=1 peer=agent_B peerBid=0.934738
+10-26 03:31:43.447 12227 12227 I A0c0b1/bridge: negotiate result winner=agent_A myBid=0.977282 peerBid=0.934738 severity=0.7347379999999999 weight=0.7347379999999999 decision=lock_disputed
+10-26 03:31:43.527 12227 12227 I A0c0b1/appevent: reported OHCOBID_OBJECTION
+10-26 03:31:43.531 12227 12227 I A0c0b1/appevent: reported OHCOBID_LOCK_DISPUTED
+10-26 03:32:01.046 12227 12227 I A0c0b1/bridge: negotiate probe retry attempt=1 err=Operation in progress
+10-26 03:32:04.858 12227 12227 I A0c0b1/bridge: negotiate probe retry attempt=2 err=Operation in progress
+10-26 03:32:08.778 12227 12227 I A0c0b1/bridge: negotiate probe retry attempt=3 err=Operation in progress
+10-26 03:32:08.778 12227 12227 I A0c0b1/bridge: negotiate probe GAVE UP after 3 attempts, lastErr=Operation in progress
+```
+
+## 场景二：对端不可达 → unverifiable（假共识防线的现场验证）
+
+同样的帧，只把 `session_port` 改成 `1`（没人监听）：
+
+收到回帧：`{kind:negotiate_ok, ok:false, evidence:"unverifiable", vdr:"0"}`
+
+A 的日志（原文）：
+```
+10-26 03:31:43.447 12227 12227 I A0c0b1/bridge: negotiate probe OK attempt=1 peer=agent_B peerBid=0.934738
+10-26 03:31:43.447 12227 12227 I A0c0b1/bridge: negotiate result winner=agent_A myBid=0.977282 peerBid=0.934738 severity=0.7347379999999999 weight=0.7347379999999999 decision=lock_disputed
+10-26 03:31:43.527 12227 12227 I A0c0b1/appevent: reported OHCOBID_OBJECTION
+10-26 03:31:43.531 12227 12227 I A0c0b1/appevent: reported OHCOBID_LOCK_DISPUTED
+10-26 03:32:01.046 12227 12227 I A0c0b1/bridge: negotiate probe retry attempt=1 err=Operation in progress
+10-26 03:32:04.858 12227 12227 I A0c0b1/bridge: negotiate probe retry attempt=2 err=Operation in progress
+10-26 03:32:08.778 12227 12227 I A0c0b1/bridge: negotiate probe retry attempt=3 err=Operation in progress
+10-26 03:32:08.778 12227 12227 I A0c0b1/bridge: negotiate probe GAVE UP after 3 attempts, lastErr=Operation in progress
+10-26 03:32:08.778 12227 12227 I A0c0b1/bridge: negotiate result winner=agent_A myBid=0.977282 peerBid=-1 severity=0 weight=0 decision=unverifiable
+10-26 03:32:08.807 12227 12227 I A0c0b1/appevent: reported OHCOBID_DISCONNECT
+```
+
+## D-24 四条事件（全）
+
+
+| 事件 | 何时触发 | 本次是否验证 |
+|---|---|---|
+| `OHCOBID_APP_START` | 网关启动 | ✅ 两台设备都验到 |
+| `OHCOBID_OBJECTION` | 异议被创建 | ✅ A 上验到 |
+| `OHCOBID_LOCK_DISPUTED` | 判定 lock_disputed | ✅ A 上验到 |
+| `OHCOBID_DISCONNECT` | 对端探测重试耗尽 | ✅ A 上验到 |
+
+## 边界（必须一起说）
+
+- **传输是 TCP 桥，不是 DSoftBus**：双模拟器各自 NAT，`nStackX` 组播发现不通。
+- **同一台主机上的两个模拟器实例**，不是跨机器。
+- **只验证到 `hiAppEvent.write()` 的 Promise resolve**，无法判断系统侧是否持久化了事件。
+- A 的 Bid 0.977282 与 B 的 0.934738 都是**设备本地 MT19937 算出来的**，
+  本次没有用 Python 独立复算这两个值（之前 `device-initiated-p2p.json` 做过 `diff_count = 0`）。

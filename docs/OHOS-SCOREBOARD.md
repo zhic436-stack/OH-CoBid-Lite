@@ -44,7 +44,7 @@
 | **DFX** | `@ohos.hilog` | 3 处（`Log.ets`）| **L3** ✅ | `A0c0b1/demo` / `A0c0b1/bridge` / `A0c0b1/gateway` 可 grep |
 | **DFX** | `@ohos.hiTraceChain` | 1 处 | **L3** ✅ | `chainId` 贯穿 begin→end |
 | **DFX** | `@ohos.hiTraceMeter` | 4 处 | **L3** ✅ | 真实耗时（`stage=bridge ms=95` 等）|
-| **DFX** | `@ohos.hiviewdfx.hiAppEvent` | **1 处** | **✅ L3（设备实测）** | 2026-10-26 03:22 设备上 `A0c0b1/appevent: reported OHCOBID_APP_START` —— 这行在 `write(...).then()` 里，能打出来说明 Promise 真 resolve 了。证据 `docs/evidence/hilog-appevent-l3-20261026.txt`。**前四次失败的真因是看了旧版 d.ts**（见 `D22-HISYSEVENT-FINDING.md`）|
+| **DFX** | `@ohos.hiviewdfx.hiAppEvent` | **1 处** | **✅ L3（设备实测）** | 2026-10-26 03:22 设备上 `A0c0b1/appevent: reported OHCOBID_APP_START` —— 这行在 `write(...).then()` 里，能打出来说明 Promise 真 resolve 了。**D-24 四条事件全部在设备上验到**（2026-10-26 03:31-03:32 双设备）：`APP_START` / `OBJECTION` / `LOCK_DISPUTED` / `DISCONNECT`。证据 `docs/evidence/hilog-appevent-l3-20261026.txt` 与 `docs/evidence/dual-device-vdr-d24-20261026.txt`。**前四次失败的真因是看了旧版 d.ts**（见 `D22-HISYSEVENT-FINDING.md`）|
 
  `state #FOREGROUND` + 三张实拍 |
 
