@@ -2,6 +2,31 @@
 
 # OH-CoBid
 
+> **这是一个鸿蒙应用。** 原生 ArkTS + ArkUI，真编译、真安装、真在前台运行
+> （`install bundle successfully` → `state #FOREGROUND`，hdc 输出原文见
+> [`docs/EMULATOR-RUN-RECORD.md`](docs/EMULATOR-RUN-RECORD.md)）。
+
+⚠️ **我们手上只有「连接前」状态的截图**：模拟器里的实拍见
+[`docs/evidence/emulator-connected-231339.jpeg`](docs/evidence/emulator-connected-231339.jpeg)，
+顶部四项是离线统计，下方面板显示「未连接」——**那是 UI 状态更新的已知 bug（已登记未修）**，
+不是没跑起来。**我们不放这张图当门面，因为容易被误读成「没跑通」。**
+
+| | |
+|---|---|
+| **应用代码** | [`ohos-app/`](ohos-app) —— 原生 ArkTS，无 WebView，`@ohos.net.http` 直连 |
+| **运行环境** | OpenHarmony **7.0.0.105** / API 26 / x86_64（模拟器，**真机未部署**）|
+| **构建与安装** | [`ohos-app/README-BUILD.md`](ohos-app/README-BUILD.md) · 已验证：`install bundle successfully` → `state #FOREGROUND` |
+| **运行证据** | [`docs/EMULATOR-RUN-RECORD.md`](docs/EMULATOR-RUN-RECORD.md)（hdc 输出原文 + 截图 + 服务端日志）|
+| **系统层对接** | 分布式软总线（DSoftBus）：设备发现 / hichain 信任 / 会话收发 —— [`docs/CROSS-NODE-EVIDENCE.md`](docs/CROSS-NODE-EVIDENCE.md) |
+
+**边界先说在前面**：协商在主机侧运行，鸿蒙端是**交互控制台 + 分布式传输通道**；
+**未在 OpenHarmony 真机部署**。适配能力的五格证据见 [`docs/ADAPTATION-EVIDENCE.md`](docs/ADAPTATION-EVIDENCE.md)。
+
+**这个应用的创新不在内核或驱动层，在「协作协议 + 异议门控」层** ——
+完整回答见 [`docs/INNOVATION-LAYER.md`](docs/INNOVATION-LAYER.md)（先列不在哪一层，再列在哪一层）。
+
+---
+
 ## 评审路线图（按这个顺序看，六步）
 
 > 本文很长（299 行），因为它同时要服务三种读者。**评委只需按下面六步走，每步都标了行号。**
