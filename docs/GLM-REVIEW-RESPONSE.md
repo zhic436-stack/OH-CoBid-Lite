@@ -101,10 +101,16 @@ error_detected = None if outcome.ok else objections > 0
 
 ### 3.2 有一句全局声明吗？
 
-**原来没有，现在有。** 已加入 `docs/CLAIM-EVIDENCE-MATRIX.md` 的「口径声明」：
+**原来没有，现在有。** 在 [`CLAIM-EVIDENCE-MATRIX.md`](CLAIM-EVIDENCE-MATRIX.md) 的「**零、口径声明**」一节（共 6 条）：
 
 > **`correct` / `success_rate` = 答案与 `expected`（真值）比较的结果，不循环。**
 > **`undetected_error_rate` = 评分器判错时 checker 是否反对，因两者同函数而恒为 0，不构成检测能力证据。**
+
+> ⚠️ **如实更正**：这段在写下的当时（2026-10-24）**其实并没有真的加入那个文件** ——
+> `CLAIM-EVIDENCE-MATRIX.md` 里原本没有这一节，是 2026-10-25 才补上的。
+> 「声称做了但没做」比「没做」更糟，所以这里留一条记录。
+> 现在那一节已扩成 6 条，还包括：两个分母不同的「未检出」口径、「零错误 ≠ 零漏检」、
+> `error_rate` 的可加分解、以及「对端不可达必须阻断（F5）」。
 
 ### 3.3 真值口径下 G3 vs G0 的端到端对比
 
