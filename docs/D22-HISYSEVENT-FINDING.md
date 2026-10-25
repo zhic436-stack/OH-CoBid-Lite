@@ -311,3 +311,38 @@ export function reportEvent(name: string, params: OhcobidEventParams): void {
 
 **全程不写对象字面量**，全部 `new` 出实例再赋值 ✓
 **失败不抛异常** —— 事件上报是旁路，不能影响主流程 ✓
+
+## 补记（2026-10-26 02:12）：接进真实代码路径，不再是死代码
+
+**光编译通过还不够** —— 一个从来没人调用的模块和不存在没区别。
+
+已接到 `DSoftBusGateway.ets` 的 `negotiate_peer` 判定处：
+
+```typescript
+const evParams = new OhcobidEventParams();
+evParams.message_id = 'neg-' + nSeed.toString();
+evParams.device_id = peerAgent;
+evParams.reason = decision;
+evParams.elapsed_ms = Date.now() - tNeg;     // 真实耗时，不是占位 0
+
+if (decision === 'unverifiable') {
+  reportEvent(OhcobidEvents.TIMEOUT, evParams);        // 对端不可达
+} else if (decision === 'lock_disputed') {
+  reportEvent(OhcobidEvents.LOCK_DISPUTED, evParams);  // 有阻断级异议
+}
+```
+
+**只报两种有业务含义的事件**（`unverifiable` / `lock_disputed`）；
+`lock` 是正常路径，每次都报只会制造噪声。
+
+**`reportEvent` 内部 catch**，上报失败不影响协商主流程。
+
+### 状态更新
+
+| 项 | 之前 | 现在 |
+|---|---|---|
+| 编译 | ✅ | ✅ |
+| **被调用** | ❌ 死代码 | ✅ **接在 negotiate 判定路径上** |
+| 运行 | ❌ | ❌ **仍未上机**（需要设备看 hilog 有没有 `appevent reported`）|
+
+**仍然是 L2 —— 「编译通过且被调用」不等于「运行过」。**

@@ -36,6 +36,8 @@ import { BusinessError } from '@kit.BasicServicesKit';
 import { util } from '@kit.ArkTS';
 import { proposeBid, allocate, BidConfig, Bid } from './Bidding';
 import { VdrObjection, ObjectionStatus, BLOCKING_THRESHOLD } from './VdrStateMachine';
+// D-22/D-24：应用事件上报（编译通过，未上机验证）
+import { reportEvent, OhcobidEvents, OhcobidEventParams } from './AppEvent';
 
 /** 设备状态变化事件的载荷（ArkTS 不允许内联对象类型，必须显式声明）。 */
 interface IDeviceStateEvent {
@@ -538,6 +540,7 @@ class BridgeServer {
 
 
     if (kind === 'negotiate_peer') {
+      const tNeg: number = Date.now();   // D-24：用于 elapsed_ms
       // 【跨设备 VDR 闭环】本机作为节点 A：
       //   1. 本地算自己的 Bid（A-2 + A-4）
       //   2. 主动连对端 B，拿回 B 算的 Bid（设备发起的 P2P）
@@ -627,6 +630,22 @@ class BridgeServer {
         + ' myBid=' + myBid.bid.toString() + ' peerBid=' + pBid.bid.toString()
         + ' severity=' + sev.toString() + ' weight=' + (blocked ? sev.toString() : '0')
         + ' decision=' + decision);
+
+      // D-24：把决策上报为应用事件。只报两种「有业务含义」的：
+      //   unverifiable  —— 对端不可达，我们不知道它有没有异议
+      //   lock_disputed —— 有阻断级异议
+      // lock 是正常路径，不必每次都报（避免噪声）。
+      // reportEvent 内部 catch，失败不影响协商主流程。
+      const evParams = new OhcobidEventParams();
+      evParams.message_id = 'neg-' + nSeed.toString();
+      evParams.device_id = peerAgent;
+      evParams.reason = decision;
+      evParams.elapsed_ms = Date.now() - tNeg;
+      if (decision === 'unverifiable') {
+        reportEvent(OhcobidEvents.TIMEOUT, evParams);
+      } else if (decision === 'lock_disputed') {
+        reportEvent(OhcobidEvents.LOCK_DISPUTED, evParams);
+      }
 
       const nReply: ReplyFrame = {
         kind: 'negotiate_ok',
