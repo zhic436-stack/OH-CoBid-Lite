@@ -13,7 +13,7 @@
 | 实际调用的 API 家族 | **9 个** |
 | API 调用点（含重复） | **23 处** |
 | **编译通过**的调用点 | **23 处**（2026-10-25 16:52 BUILD SUCCESSFUL）|
-| **运行验证**的调用点 | **6 处**（`net.http`、`resourceManager`、`distributedDeviceManager`、`hilog`、`hiTraceChain`、`hiTraceMeter`）|
+| **运行验证**的调用点 | **7 处**（`net.http`、`net.socket`（TCP server + **client**）、`resourceManager`、`distributedDeviceManager`、`hilog`、`hiTraceChain`、`hiTraceMeter`）|
 | 声明的权限 | **2 个** |
 
 ---
@@ -133,6 +133,45 @@ Namespace 'distributedDeviceManager' has no exported member 'DiscoverSuccessEven
 | 权限 | 2 | **3–4**（加 `DISTRIBUTED_DATASYNC`）|
 
 **这些是 GLM 63 条里 A/C/D/E/F 组的目标，不是今天能完成的。**
+
+---
+
+---
+
+## 六点五、跨设备能力（2026-10-25 新增，三件事都跑通了）
+
+**这一节是 61–63 轮做出来的，全部有设备实录。**
+
+| 事 | 状态 | 证据 |
+|---|---|---|
+| **第二台模拟器能起** | ✅ `Mate X7`（`Mate 90 Pro` 起不来，换实例可以）| `hdc list targets` → 5555 + 5557 |
+| **两台 App 都能装、能跑、能授权** | ✅ | `install bundle successfully` ×2 |
+| **设备发起的 A→B 连接** | ✅ A 用 `socket.constructTCPSocketInstance()` 主动 connect `10.0.2.2:<hdc fport>` → B 的 9527 桥 | `results/device-initiated-p2p.json` |
+| **B 端本地算 Bid 并回传** | ✅ B 用 `proposeBid`（MT19937）算，与 Python 独立验算逐位一致 | 同上，`diff_count=0` |
+| **跨设备 VDR 闭环** | ✅ Bid → `allocate` → 输家提异议 → `lock_disputed` | `results/cross-device-vdr.json`，`diff_count=0` |
+| **两端 hilog 互相印证** | ✅ `[5555] negotiate result ...` / `[5557] cross-node deliver ...` | `docs/evidence/hilog-cross-device-vdr-20261025.txt` |
+
+### **没做到的（写清楚）**
+
+| 事 | 为什么 |
+|---|---|
+| **DSoftBus 跨设备** | ❌ 双模拟器各自 NAT（IP 都是 `10.0.2.15`），`nStackX` 组播发现不通，`devices=` 恒为空 |
+| **跨两台物理主机** | ❌ 两台模拟器在同一台主机上 |
+
+**所以「鸿蒙 App → 鸿蒙 App」这一格从 ❌ 变成了 ✅（走 TCP 桥，不是 DSoftBus）。
+「鸿蒙 App → DSoftBus」这一格仍是 ❌。**
+
+### 一个顺手修的 bug（值得记）
+
+加完 `negotiate_peer` 后**两台设备的桥都起不来了**：`startReceiver failed: Failed to execute the function.`
+
+**根因**：`BridgeServer.start()` 里 `roster.startDiscovering()` 抛错（App 强制停止后 DHDM 残留会话），
+**把 TCP 桥的启动一起带崩了**。
+
+**修法**：`roster.init()` / `roster.startDiscovering()` 各自 try/catch —— **发现失败不该让桥起不来**。
+桥（TCP）与发现（DHDM）是两条独立通道。
+
+**这个 bug 之前一直潜伏**，只是没在「强制停止后立刻重启」的路径上暴露过。
 
 ---
 
