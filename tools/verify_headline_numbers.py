@@ -423,6 +423,39 @@ for _md in ROOT.rglob("*.md"):
             _bad2.append(_rel)
 check("全仓提 undetected 时必须带口径说明",
       ("；".join(_bad2[:3]) if _bad2 else "0 处"), not _bad2)
+# ── 13. 提交材料检查报告里的检查项数字必须与实跑一致 ─────────────
+#: 2026-10-26 发现：`deliverables/提交材料检查报告.md` 还写着
+#: 「结构检查 87 项」「离线单测 363 项」，而实际是 104 与 506。
+#: 这份报告列出了「检查器实跑结果」的原始输出，评委照着跑就会发现数字对不上。
+#: 这里直接跑 verify-structure 与 pytest --collect-only，把数字和报告对齐。
+import subprocess as _sp
+import sys as _sys
+
+_report = ROOT / "deliverables" / "提交材料检查报告.md"
+_ver = ROOT / "ohos-app" / "verify-structure.py"
+if _report.is_file() and _ver.is_file():
+    _rtxt = _report.read_text(encoding="utf-8")
+    # 结构检查数
+    _p = _sp.run([_sys.executable, str(_ver)], cwd=ROOT, capture_output=True, text=True,
+                 encoding="utf-8", errors="replace")
+    _m = _re.search(r"checks=(\d+) failed=(\d+)", _p.stdout or "")
+    _struct = int(_m.group(1)) if _m else -1
+    _declared = "104" if "checks=104 failed=0" in _rtxt else (
+        "87" if "checks=87 failed=0" in _rtxt else "?")
+    check("检查报告里的结构检查数 == 实跑",
+          f"报告 {_declared} / 实跑 {_struct}", _declared == str(_struct))
+    # 测试数
+    _q = _sp.run([_sys.executable, "-m", "pytest", "tests/", "--collect-only", "-q"],
+                 cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    _tot = 0
+    for _ln in (_q.stdout or "").splitlines():
+        _mm = _re.match(r"tests/.+\.py:\s*(\d+)$", _ln.strip())
+        if _mm:
+            _tot += int(_mm.group(1))
+    _declared_t = "506" if "506 passed" in _rtxt else (
+        "363" if "363 passed" in _rtxt else "?")
+    check("检查报告里的测试数 == 实际收集数",
+          f"报告 {_declared_t} / 实收集 {_tot}", _declared_t == str(_tot))
 # ── 输出 ─────────────────────────────────────────────────────────
 w = max(len(c) for c, _, _, _ in rows) if rows else 10
 print("=" * (w + 44))
