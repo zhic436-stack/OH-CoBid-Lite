@@ -42,7 +42,10 @@ hdc shell aa dump -a
 -> state #FOREGROUND  start time [92128]
 ```
 
-HAP：89.3 KB，sha256 `7095d28b2c6ff6858c9135479db39d6cb321c39f0d9ed0ed701662a4802b1b56`
+HAP：**217.9 KB**（223,120 字节），sha256 `932ba8685a44c6a11155863f66d9501217c4aa0a65ce24996a535ed13424985f`
+> 本节记录的是 **2026-10-24 23:11** 那次运行，当时包是 89.3 KB。
+> **交付包已更新到 2026-10-25 构建的 217.9 KB 版**（含 VDR 状态机 / MT19937 / 跨设备协商 / F5），
+> 见 `docs/DELIVERABLE-HAP-SYNCED.md`。HAP 的当前 sha256 以它为准。
 包信息（`bm dump -n`）：`cpuAbi=x86_64`、`compileSdkVersion=26.0.0.105`、`compileSdkType=HarmonyOS`、`appProvisionType=debug`
 
 ## 四、App 与主机通信（端到端）

@@ -18,7 +18,7 @@
 │   ┌──────────────────────────────────────────┐                  │
 │   │  OH-CoBid-Lite 交互终端（ArkTS + ArkUI）  │                  │
 │   │  entrance: EntryAbility                   │                  │
-│   │  pages: Index.ets / DistributedDemo.ets   │  ← L1，未编译    │
+│   │  pages: Index.ets / DistributedDemo.ets   │ ← L3，已跑通     │
 │   │                                            │                  │
 │   │  ① 顶部四数字（离线统计，随包快照）        │                  │
 │   │  ② 四个数据面板 ← 需要 HTTP 响应            │                  │

@@ -1,3 +1,14 @@
+# ⚠️ 归档说明
+
+**这个目录是 10 月 8 日的 rc2 归档提交，不是当前交付物。**
+里面的 HAP 是 89.3 KB 的旧包。
+
+**当前交付包**：[`../OH-CoBid-Lite-terminal-unsigned.hap`](../OH-CoBid-Lite-terminal-unsigned.hap)（217.9 KB，sha256 `932ba8685a44c6a11155863f66d9501217c4aa0a65ce24996a535ed13424985f`），说明见 [`../HAP-INSTALL.md`](../HAP-INSTALL.md)。
+
+> 这是 rc2 归档，保留下来是为了可追溯，不要拿它当当前状态。
+
+---
+
 # 鸿蒙设备运行证据（鸿蒙设备）
 
 **设备身份**：HarmonyOS 7.0.0 设备 · **HarmonyOS 7.0.0(26.0.0)** x86_64 · 经 `hdc` 连接（`127.0.0.1:5555`）。

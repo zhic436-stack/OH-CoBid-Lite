@@ -147,7 +147,7 @@ sha256sum deliverables/OH-CoBid-Lite-terminal-unsigned.hap
 ### 真实输出
 
 ```
-7095d28b2c6ff6858c9135479db39d6cb321c39f0d9ed0ed701662a4802b1b56
+932ba8685a44c6a11155863f66d9501217c4aa0a65ce24996a535ed13424985f
 ```
 
 ### 现场怎么说
@@ -196,8 +196,8 @@ hdc shell "hilog -x" | grep -E "NETSTACK|ACE|ArkTS" | head -20
 
 | 想取证 | 为什么做不到 |
 |---|---|
-| **DSoftBus 跨设备收发** | ArkTS 网关**未编译**（14 个类型错误），只有 C 桥在 QEMU 上验过 |
-| **分布式设备发现** | 同上，`deviceManager` 代码是 L1 状态 |
+| **DSoftBus 跨设备收发** | 网关**已编译并上机**（2026-10-25），`StartDeviceDiscover` 真执行；**但双模拟器各自 NAT，本机发现不到对端** —— `devices=` 恒为空，见 `C14-C15-DUAL-EMULATOR-RESULT.md` |
+| **分布式设备发现** | `deviceManager` 已是 **L3**（API 真调用 + `devices=` 业务日志），**但「发现到对端」做不到**（NAT 边界）|
 | **arm64 真机** | 只有 x86_64 模拟器，无真机 |
 | **OpenHarmony 6.0.0.1** | 只有 7.0.0.105 镜像 |
 
