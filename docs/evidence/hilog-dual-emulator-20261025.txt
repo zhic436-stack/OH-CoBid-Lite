@@ -1,0 +1,21 @@
+﻿
+[127.0.0.1:5555] 10-25 17:56:24.833   467   467 I C04110/DHDM: [dmsrv][RegisterDeviceManagerListener]:Listener already exists
+[127.0.0.1:5555] 10-25 17:56:24.833   467   467 I C04110/DHDM: [dmsrv][RegisterDeviceManagerListener]:Add death recipient.
+[127.0.0.1:5555] 10-25 17:56:24.833   467   467 I C04110/DHDM: [dmsrv][RegisterDeviceManagerListener]:Checking the number of listeners.
+[127.0.0.1:5555] 10-25 17:56:24.833   467   467 I C04110/DHDM: [dmsrv][RegisterDeviceManagerListener]:Add system sa.
+[127.0.0.1:5555] 10-25 17:56:24.833   467   467 I C04110/DHDM: [dmsrv][CheckSystemSA]:Get token type flag.
+[127.0.0.1:5555] 10-25 17:56:24.833   467   467 I C04110/DHDM: [dmsrv][RegisterDeviceManagerListener]:Register listener complete.
+[127.0.0.1:5555] 10-25 17:56:24.832   644   757 I C04111/DHDM: [dmkit][Init]:completed, pkgName: ohos.security.securityguard
+[127.0.0.1:5555] 10-25 17:56:24.835   644   757 I C04111/DHDM: [dmkit][InitDeviceManager]:Success
+[127.0.0.1:5555] 10-25 17:56:24.835   467   467 E C04110/DHDM: [dmsrv][VerifyAccessTokenByPermissionName]:DM service access is denied, please apply for corresponding permissions
+[127.0.0.1:5555] 10-25 17:56:24.835   467   467 E C04110/DHDM: [dmsrv][GetLocalDeviceInfo]:The caller does not have permission to call GetLocalDeviceInfo.
+[127.0.0.1:5557] 10-25 17:56:20.870   472   538 I C04110/DHDM: [dmsrv][RegisterDeviceManagerListener]:Add system sa.
+[127.0.0.1:5557] 10-25 17:56:20.870   472   538 I C04110/DHDM: [dmsrv][CheckSystemSA]:Get token type flag.
+[127.0.0.1:5557] 10-25 17:56:20.870   472   538 I C04110/DHDM: [dmsrv][RegisterDeviceManagerListener]:Register listener complete.
+[127.0.0.1:5557] 10-25 17:56:20.870   624   696 I C04111/DHDM: [dmkit][Init]:completed, pkgName: ohos.security.securityguard
+[127.0.0.1:5557] 10-25 17:56:20.870   472   538 E C04110/DHDM: [dmsrv][VerifyAccessTokenByPermissionName]:DM service access is denied, please apply for corresponding permissions
+[127.0.0.1:5557] 10-25 17:56:20.870   472   538 E C04110/DHDM: [dmsrv][GetAnonyLocalUdid]:The caller does not have permission to call GetAnonyLocalUdid.
+[127.0.0.1:5557] 10-25 17:56:20.870   624   696 E C04111/DHDM: [dmkit][GetAnonyLocalUdid]:Failed with ret 96929750
+[127.0.0.1:5557] 10-25 17:56:20.872   624   696 I C04111/DHDM: [dmkit][InitDeviceManager]:Success
+[127.0.0.1:5557] 10-25 17:56:20.872   472   538 E C04110/DHDM: [dmsrv][VerifyAccessTokenByPermissionName]:DM service access is denied, please apply for corresponding permissions
+[127.0.0.1:5557] 10-25 17:56:20.872   472   538 E C04110/DHDM: [dmsrv][GetLocalDeviceInfo]:The caller does not have permission to call GetLocalDeviceInfo.
