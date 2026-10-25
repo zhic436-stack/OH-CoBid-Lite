@@ -24,6 +24,7 @@
 | **运行证据** | [`docs/EMULATOR-RUN-RECORD.md`](docs/EMULATOR-RUN-RECORD.md)（hdc 输出原文 + 截图 + 服务端日志）|
 | **系统层对接** | 分布式软总线（DSoftBus）：设备发现 / hichain 信任 / 会话收发 —— [`docs/CROSS-NODE-EVIDENCE.md`](docs/CROSS-NODE-EVIDENCE.md) |
 | **鸿蒙含量** | [`docs/OHOS-SCOREBOARD.md`](docs/OHOS-SCOREBOARD.md) —— 3 个子系统家族 / 6 个 API / 23 处调用点，**分「声明·编译·运行」三档标注**（当前编译通过 = 0，如实写） |
+| **现场取证** | [`docs/FORENSICS-PLAYBOOK.md`](docs/FORENSICS-PLAYBOOK.md) —— 三条命令 30 秒证明「App 真在设备上跑 + 请求真发了」（全是设备自己的 `hilog`/`aa dump`/`snapshot_display` 输出）|
 | **一键安装** | [`deliverables/OH-CoBid-Lite-terminal-unsigned.hap`](deliverables/OH-CoBid-Lite-terminal-unsigned.hap)（89.3 KB，sha256 `7095d28b…1b56`）—— 直接 `hdc install`，步骤见 [`deliverables/HAP-INSTALL.md`](deliverables/HAP-INSTALL.md) |
 
 
