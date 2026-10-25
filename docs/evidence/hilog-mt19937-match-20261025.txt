@@ -1,0 +1,11 @@
+﻿10-25 17:40:08.972  7233  7233 I A0c0b1/demo: [a92ab1ce78ed722, 0, 0] hitrace begin, chainId=761859427611367202 spanId=0
+10-25 17:40:12.606  7233  7233 I A0c0b1/demo: permission request result: granted
+10-25 17:40:12.606  7233  7233 I A0c0b1/demo: stage=permission ms=3634 granted=1
+10-25 17:40:12.618  7233  7233 I A0c0b1/gateway: startDiscovering issued (discoverTargetType=1)
+10-25 17:40:12.726  7233  7233 I A0c0b1/demo: stage=bridge ms=120
+10-25 17:40:12.726  7233  7233 I A0c0b1/demo: BridgeServer started, waiting for peer frames
+10-25 17:40:12.732  7233  7233 I A0c0b1/demo: mt19937 check: random=0.753466810348039
+10-25 17:40:12.733  7233  7233 I A0c0b1/demo: mt19937 check: uniform=0.05069336206960781
+10-25 17:40:12.733  7233  7233 I A0c0b1/demo: devices=（当前未发现其他设备）
+10-25 17:40:12.733  7233  7233 I A0c0b1/demo: stage=total ms=3761
+10-25 17:40:12.733  7233  7233 I A0c0b1/demo: hitrace end, chainId=761859427611367202

@@ -7,7 +7,7 @@
 // 依赖：DSoftBusGateway.ets 已复制到 common/ 下（原文件在 adapters/ohos/，
 // 通过 HAR 共享包引用，不再复制一份到本模块）。
 
-import { BridgeServer, SessionHub, encodeFrame, logI, logE } from '@ohcobid/framework';
+import { BridgeServer, SessionHub, encodeFrame, logI, logE, Mt19937 } from '@ohcobid/framework';
 import abilityAccessCtrl from '@ohos.abilityAccessCtrl';
 import hiTraceChain from '@ohos.hiTraceChain';
 import hiTraceMeter from '@ohos.hiTraceMeter';
@@ -93,6 +93,12 @@ struct DistributedDemo {
       hiTraceMeter.finishTrace('stage.bridge', 1003);
       logI('demo', 'stage=bridge ms=' + (Date.now() - tBridge));
       logI('demo', 'BridgeServer started, waiting for peer frames');
+      // A-4 决定性验证：ArkTS 的 MT19937 必须与 Python 逐位一致。
+      // Python: random.Random('0|agent_A|math_001').random() == 0.753466810348039
+      const mtChk = new Mt19937('0|agent_A|math_001');
+      logI('demo', 'mt19937 check: random=' + mtChk.random().toString());
+      const mtU = new Mt19937('0|agent_A|math_001');
+      logI('demo', 'mt19937 check: uniform=' + mtU.uniform(-0.1, 0.1).toString());
       this.st.devices = this.server.devicesSummary();
       logI('demo', 'devices=' + this.st.devices);
     } catch (e) {

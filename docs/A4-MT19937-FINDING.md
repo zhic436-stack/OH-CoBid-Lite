@@ -129,3 +129,67 @@ function sha512Bytes(input: string): Array<number> {
 2. **50 条黄金向量**：用 Python 生成向量，ArkTS 读同一份 JSON 跑一遍，输出 diff
 
 **第 1 步只需要一台设备（有），不需要第二台。下一轮可以做。**
+
+---
+
+# ✅ 决定性验证通过（2026-10-25 17:40）：**设备上的 ArkTS MT19937 与 Python 逐位一致**
+
+## 设备上的真实日志
+
+```
+10-25 17:40:12.732  A0c0b1/demo: mt19937 check: random=0.753466810348039
+10-25 17:40:12.733  A0c0b1/demo: mt19937 check: uniform=0.05069336206960781
+```
+
+## Python 的参考值
+
+```
+random.Random('0|agent_A|math_001').random()            = 0.753466810348039
+random.Random('0|agent_A|math_001').uniform(-0.1, 0.1)  = 0.05069336206960781
+```
+
+## 三个数字，两两完全相同
+
+| 值 | ArkTS（设备）| Python | 一致 |
+|---|---|---|---|
+| `random()` | `0.753466810348039` | `0.753466810348039` | ✅ **逐位相同** |
+| `uniform(-0.1, 0.1)` | `0.05069336206960781` | `0.05069336206960781` | ✅ **逐位相同** |
+
+## 这意味着什么
+
+**A-2 里那句「数值不逐位一致」现在可以撤销了。**
+
+Bid 的公式是：
+```
+raw_bid = clip(capability + uniform(-0.1, 0.1), 0, 1)
+```
+
+**`uniform` 两端的输出逐位相同 ⇒ `raw_bid` 也逐位相同 ⇒ `bid` 也逐位相同。**
+
+⇒ **只要把 `Bidding.ets` 的 `DeterministicRng` 换成 `Mt19937`，两端 Bid 就完全一致。**
+
+**这是 A-4（黄金向量 diff=0）最难的那一步，已经跨过去了。**
+
+## A-4 还差什么
+
+| 项 | 状态 |
+|---|---|
+| MT19937 逐位一致 | ✅ **设备验证通过** |
+| SHA-512 | ✅ 官方 API |
+| **把 `Bidding.ets` 改用 `Mt19937`** | ❌ **未做**（下一轮，很小的改动）|
+| 50 条黄金向量 | ❌ 未做 |
+| `golden-vectors-diff.json` | ❌ 未做 |
+
+**从「不可能」变成「差两步」了。**
+
+## 复算
+
+```bash
+# Python 侧
+python -c "import random; print(repr(random.Random('0|agent_A|math_001').random()))"
+# 0.753466810348039
+
+# 设备侧（需先点「启接收端」）
+hdc shell "hilog -x" | grep mt19937
+# mt19937 check: random=0.753466810348039
+```
