@@ -1,0 +1,82 @@
+{
+  "task_id": "gsm8k_06",
+  "method": "G3_ohcobid_full",
+  "seed": 1,
+  "input": {
+    "task_id": "gsm8k_06",
+    "category": "external_gsm8k",
+    "prompt": "Kylar went to the store to buy glasses for his new apartment. One glass costs $5, but every second glass costs only 60% of the price. Kylar wants to buy 16 glasses. How much does he need to pay for them?\n\n只输出最终数字，不要写推理过程。"
+  },
+  "expected": 64,
+  "result": {
+    "method": "G3_ohcobid_full",
+    "task_id": "gsm8k_06",
+    "answer_text": "64",
+    "selected_agent": "agent_A",
+    "decision": "lock",
+    "statuses": {
+      "agent_B": "pass",
+      "agent_C": "pass"
+    },
+    "trace": [
+      "Bid agent_A = 1.0000",
+      "Bid agent_B = 0.5801",
+      "Bid agent_C = 0.7353",
+      "Score agent_A = 1.3966",
+      "Score agent_B = 0.8490",
+      "Score agent_C = 1.1138",
+      "Allocation -> agent_A",
+      "Cross-check agent_B -> pass",
+      "Cross-check agent_C -> pass",
+      "Lock -> lock"
+    ],
+    "error": null
+  },
+  "messages": [
+    "Bid agent_A = 1.0000",
+    "Bid agent_B = 0.5801",
+    "Bid agent_C = 0.7353",
+    "Score agent_A = 1.3966",
+    "Score agent_B = 0.8490",
+    "Score agent_C = 1.1138",
+    "Allocation -> agent_A",
+    "Cross-check agent_B -> pass",
+    "Cross-check agent_C -> pass",
+    "Lock -> lock"
+  ],
+  "metrics": {
+    "method": "G3_ohcobid_full",
+    "task_id": "gsm8k_06",
+    "category": "external_gsm8k",
+    "seed": 1,
+    "correct": true,
+    "error_kind": null,
+    "quality_reason": null,
+    "error_detected": null,
+    "messages_sent": 4,
+    "messages_received": 8,
+    "bytes_sent": 809,
+    "bytes_received": 1802,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": 0.02527500328142196,
+    "llm_calls": 1,
+    "input_tokens": 121,
+    "output_tokens": 1,
+    "duration_ms": 5052.808600012213,
+    "selected_agent": "agent_A",
+    "decision": "lock",
+    "objection_count": 0,
+    "total_tokens": 122,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "162a031",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "task_id": "gsm8k_10",
+  "method": "G1_independent",
+  "seed": 1,
+  "input": {
+    "task_id": "gsm8k_10",
+    "category": "external_gsm8k",
+    "prompt": "Eliza's rate per hour for the first 40 hours she works each week is $10. She also receives an overtime pay of 1.2 times her regular hourly rate. If Eliza worked for 45 hours this week, how much are her earnings for this week?\n\n只输出最终数字，不要写推理过程。"
+  },
+  "expected": 460,
+  "result": {
+    "method": "G1_independent",
+    "task_id": "gsm8k_10",
+    "answer_text": "460",
+    "selected_agent": null,
+    "decision": null,
+    "statuses": {},
+    "trace": [
+      "agent_A（设备 device_agent_A）独立作答",
+      "agent_B（设备 device_agent_B）独立作答",
+      "agent_C（设备 device_agent_C）独立作答",
+      "汇总规则：多数投票，共 2 种不同答案"
+    ],
+    "error": null
+  },
+  "messages": [
+    "agent_A（设备 device_agent_A）独立作答",
+    "agent_B（设备 device_agent_B）独立作答",
+    "agent_C（设备 device_agent_C）独立作答",
+    "汇总规则：多数投票，共 2 种不同答案"
+  ],
+  "metrics": {
+    "method": "G1_independent",
+    "task_id": "gsm8k_10",
+    "category": "external_gsm8k",
+    "seed": 1,
+    "correct": true,
+    "error_kind": null,
+    "quality_reason": null,
+    "error_detected": null,
+    "messages_sent": 0,
+    "messages_received": 0,
+    "bytes_sent": 0,
+    "bytes_received": 0,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": null,
+    "llm_calls": 3,
+    "input_tokens": 369,
+    "output_tokens": 3,
+    "duration_ms": 14889.651500037871,
+    "selected_agent": null,
+    "decision": null,
+    "objection_count": 0,
+    "total_tokens": 372,
+    "actual_llm_calls": 3,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "162a031",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

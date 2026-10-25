@@ -1,0 +1,63 @@
+{
+  "task_id": "gsm8k_12",
+  "method": "G0_single",
+  "seed": 1,
+  "input": {
+    "task_id": "gsm8k_12",
+    "category": "external_gsm8k",
+    "prompt": "Toula went to the bakery and bought various types of pastries. She bought 3 dozen donuts which cost $68 per dozen, 2 dozen mini cupcakes which cost $80 per dozen, and 6 dozen mini cheesecakes for $55 per dozen. How much was the total cost?\n\n只输出最终数字，不要写推理过程。"
+  },
+  "expected": 694,
+  "result": {
+    "method": "G0_single",
+    "task_id": "gsm8k_12",
+    "answer_text": "594",
+    "selected_agent": "agent_A",
+    "decision": null,
+    "statuses": {},
+    "trace": [
+      "agent_A（设备 device_agent_A）独立作答",
+      "LLM 调用耗时 5191.8 ms"
+    ],
+    "error": null
+  },
+  "messages": [
+    "agent_A（设备 device_agent_A）独立作答",
+    "LLM 调用耗时 5191.8 ms"
+  ],
+  "metrics": {
+    "method": "G0_single",
+    "task_id": "gsm8k_12",
+    "category": "external_gsm8k",
+    "seed": 1,
+    "correct": false,
+    "error_kind": "F4_verifiable",
+    "quality_reason": "期望 694.0，实际 594.0",
+    "error_detected": false,
+    "messages_sent": 0,
+    "messages_received": 0,
+    "bytes_sent": 0,
+    "bytes_received": 0,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": null,
+    "llm_calls": 1,
+    "input_tokens": 129,
+    "output_tokens": 1,
+    "duration_ms": 5191.793900041375,
+    "selected_agent": "agent_A",
+    "decision": null,
+    "objection_count": 0,
+    "total_tokens": 130,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "162a031",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

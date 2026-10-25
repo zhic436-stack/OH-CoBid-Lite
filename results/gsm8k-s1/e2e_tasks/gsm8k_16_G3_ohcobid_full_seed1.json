@@ -1,0 +1,82 @@
+{
+  "task_id": "gsm8k_16",
+  "method": "G3_ohcobid_full",
+  "seed": 1,
+  "input": {
+    "task_id": "gsm8k_16",
+    "category": "external_gsm8k",
+    "prompt": "A merchant wants to make a choice of purchase between 2 purchase plans: jewelry worth $5,000 or electronic gadgets worth $8,000. His financial advisor speculates that the jewelry market will go up 2.5% while the electronic gadgets market will rise 1.2% within the same month. If the merchant is looking to maximize profit at the end of this month by making a choice, how much profit would this be?\n\n只输出最终数字，不要写推理过程。"
+  },
+  "expected": 125,
+  "result": {
+    "method": "G3_ohcobid_full",
+    "task_id": "gsm8k_16",
+    "answer_text": "125",
+    "selected_agent": "agent_A",
+    "decision": "lock",
+    "statuses": {
+      "agent_B": "pass",
+      "agent_C": "pass"
+    },
+    "trace": [
+      "Bid agent_A = 1.0000",
+      "Bid agent_B = 0.5918",
+      "Bid agent_C = 0.8110",
+      "Score agent_A = 1.4303",
+      "Score agent_B = 0.8564",
+      "Score agent_C = 1.2882",
+      "Allocation -> agent_A",
+      "Cross-check agent_B -> pass",
+      "Cross-check agent_C -> pass",
+      "Lock -> lock"
+    ],
+    "error": null
+  },
+  "messages": [
+    "Bid agent_A = 1.0000",
+    "Bid agent_B = 0.5918",
+    "Bid agent_C = 0.8110",
+    "Score agent_A = 1.4303",
+    "Score agent_B = 0.8564",
+    "Score agent_C = 1.2882",
+    "Allocation -> agent_A",
+    "Cross-check agent_B -> pass",
+    "Cross-check agent_C -> pass",
+    "Lock -> lock"
+  ],
+  "metrics": {
+    "method": "G3_ohcobid_full",
+    "task_id": "gsm8k_16",
+    "category": "external_gsm8k",
+    "seed": 1,
+    "correct": true,
+    "error_kind": null,
+    "quality_reason": null,
+    "error_detected": null,
+    "messages_sent": 4,
+    "messages_received": 8,
+    "bytes_sent": 809,
+    "bytes_received": 1802,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": 0.02632499672472477,
+    "llm_calls": 1,
+    "input_tokens": 157,
+    "output_tokens": 1,
+    "duration_ms": 5010.50520001445,
+    "selected_agent": "agent_A",
+    "decision": "lock",
+    "objection_count": 0,
+    "total_tokens": 158,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "162a031",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

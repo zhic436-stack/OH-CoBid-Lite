@@ -1,0 +1,82 @@
+{
+  "task_id": "gsm8k_15",
+  "method": "G3_ohcobid_full",
+  "seed": 1,
+  "input": {
+    "task_id": "gsm8k_15",
+    "category": "external_gsm8k",
+    "prompt": "In a dance class of 20 students, 20% enrolled in contemporary dance, 25% of the remaining enrolled in jazz dance, and the rest enrolled in hip-hop dance. What percentage of the entire students enrolled in hip-hop dance?\n\n只输出最终数字，不要写推理过程。"
+  },
+  "expected": 60,
+  "result": {
+    "method": "G3_ohcobid_full",
+    "task_id": "gsm8k_15",
+    "answer_text": "60",
+    "selected_agent": "agent_A",
+    "decision": "lock",
+    "statuses": {
+      "agent_B": "pass",
+      "agent_C": "pass"
+    },
+    "trace": [
+      "Bid agent_A = 1.0000",
+      "Bid agent_B = 0.5873",
+      "Bid agent_C = 0.8039",
+      "Score agent_A = 1.4443",
+      "Score agent_B = 0.8611",
+      "Score agent_C = 1.2914",
+      "Allocation -> agent_A",
+      "Cross-check agent_B -> pass",
+      "Cross-check agent_C -> pass",
+      "Lock -> lock"
+    ],
+    "error": null
+  },
+  "messages": [
+    "Bid agent_A = 1.0000",
+    "Bid agent_B = 0.5873",
+    "Bid agent_C = 0.8039",
+    "Score agent_A = 1.4443",
+    "Score agent_B = 0.8611",
+    "Score agent_C = 1.2914",
+    "Allocation -> agent_A",
+    "Cross-check agent_B -> pass",
+    "Cross-check agent_C -> pass",
+    "Lock -> lock"
+  ],
+  "metrics": {
+    "method": "G3_ohcobid_full",
+    "task_id": "gsm8k_15",
+    "category": "external_gsm8k",
+    "seed": 1,
+    "correct": true,
+    "error_kind": null,
+    "quality_reason": null,
+    "error_detected": null,
+    "messages_sent": 4,
+    "messages_received": 8,
+    "bytes_sent": 801,
+    "bytes_received": 1786,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": 0.026400011847727,
+    "llm_calls": 1,
+    "input_tokens": 116,
+    "output_tokens": 1,
+    "duration_ms": 4866.167599975597,
+    "selected_agent": "agent_A",
+    "decision": "lock",
+    "objection_count": 0,
+    "total_tokens": 117,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "162a031",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "task_id": "gsm8k_18",
+  "method": "G0_single",
+  "seed": 1,
+  "input": {
+    "task_id": "gsm8k_18",
+    "category": "external_gsm8k",
+    "prompt": "Jill gets paid $20 per hour to teach and $30 to be a cheerleading coach. If she works 50 weeks a year, 35 hours a week as a teacher and 15 hours a week as a coach, what's her annual salary?\n\n只输出最终数字，不要写推理过程。"
+  },
+  "expected": 57500,
+  "result": {
+    "method": "G0_single",
+    "task_id": "gsm8k_18",
+    "answer_text": "57500",
+    "selected_agent": "agent_A",
+    "decision": null,
+    "statuses": {},
+    "trace": [
+      "agent_A（设备 device_agent_A）独立作答",
+      "LLM 调用耗时 5094.6 ms"
+    ],
+    "error": null
+  },
+  "messages": [
+    "agent_A（设备 device_agent_A）独立作答",
+    "LLM 调用耗时 5094.6 ms"
+  ],
+  "metrics": {
+    "method": "G0_single",
+    "task_id": "gsm8k_18",
+    "category": "external_gsm8k",
+    "seed": 1,
+    "correct": true,
+    "error_kind": null,
+    "quality_reason": null,
+    "error_detected": null,
+    "messages_sent": 0,
+    "messages_received": 0,
+    "bytes_sent": 0,
+    "bytes_received": 0,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": null,
+    "llm_calls": 1,
+    "input_tokens": 120,
+    "output_tokens": 2,
+    "duration_ms": 5094.610299973283,
+    "selected_agent": "agent_A",
+    "decision": null,
+    "objection_count": 0,
+    "total_tokens": 122,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "162a031",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

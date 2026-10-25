@@ -1,0 +1,63 @@
+{
+  "task_id": "gsm8k_11",
+  "method": "G0_single",
+  "seed": 1,
+  "input": {
+    "task_id": "gsm8k_11",
+    "category": "external_gsm8k",
+    "prompt": "A new program had 60 downloads in the first month. The number of downloads in the second month was three times as many as the downloads in the first month, but then reduced by 30% in the third month. How many downloads did the program have total over the three months?\n\n只输出最终数字，不要写推理过程。"
+  },
+  "expected": 366,
+  "result": {
+    "method": "G0_single",
+    "task_id": "gsm8k_11",
+    "answer_text": "294",
+    "selected_agent": "agent_A",
+    "decision": null,
+    "statuses": {},
+    "trace": [
+      "agent_A（设备 device_agent_A）独立作答",
+      "LLM 调用耗时 4999.6 ms"
+    ],
+    "error": null
+  },
+  "messages": [
+    "agent_A（设备 device_agent_A）独立作答",
+    "LLM 调用耗时 4999.6 ms"
+  ],
+  "metrics": {
+    "method": "G0_single",
+    "task_id": "gsm8k_11",
+    "category": "external_gsm8k",
+    "seed": 1,
+    "correct": false,
+    "error_kind": "F4_verifiable",
+    "quality_reason": "期望 366.0，实际 294.0",
+    "error_detected": false,
+    "messages_sent": 0,
+    "messages_received": 0,
+    "bytes_sent": 0,
+    "bytes_received": 0,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": null,
+    "llm_calls": 1,
+    "input_tokens": 125,
+    "output_tokens": 1,
+    "duration_ms": 4999.6874000062235,
+    "selected_agent": "agent_A",
+    "decision": null,
+    "objection_count": 0,
+    "total_tokens": 126,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "162a031",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

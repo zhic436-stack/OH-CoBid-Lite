@@ -1,0 +1,82 @@
+{
+  "task_id": "gsm8k_10",
+  "method": "G3_ohcobid_full",
+  "seed": 1,
+  "input": {
+    "task_id": "gsm8k_10",
+    "category": "external_gsm8k",
+    "prompt": "Eliza's rate per hour for the first 40 hours she works each week is $10. She also receives an overtime pay of 1.2 times her regular hourly rate. If Eliza worked for 45 hours this week, how much are her earnings for this week?\n\n只输出最终数字，不要写推理过程。"
+  },
+  "expected": 460,
+  "result": {
+    "method": "G3_ohcobid_full",
+    "task_id": "gsm8k_10",
+    "answer_text": "460",
+    "selected_agent": "agent_A",
+    "decision": "lock",
+    "statuses": {
+      "agent_B": "pass",
+      "agent_C": "pass"
+    },
+    "trace": [
+      "Bid agent_A = 0.9245",
+      "Bid agent_B = 0.6896",
+      "Bid agent_C = 0.7465",
+      "Score agent_A = 1.2843",
+      "Score agent_B = 1.0500",
+      "Score agent_C = 1.1933",
+      "Allocation -> agent_A",
+      "Cross-check agent_B -> pass",
+      "Cross-check agent_C -> pass",
+      "Lock -> lock"
+    ],
+    "error": null
+  },
+  "messages": [
+    "Bid agent_A = 0.9245",
+    "Bid agent_B = 0.6896",
+    "Bid agent_C = 0.7465",
+    "Score agent_A = 1.2843",
+    "Score agent_B = 1.0500",
+    "Score agent_C = 1.1933",
+    "Allocation -> agent_A",
+    "Cross-check agent_B -> pass",
+    "Cross-check agent_C -> pass",
+    "Lock -> lock"
+  ],
+  "metrics": {
+    "method": "G3_ohcobid_full",
+    "task_id": "gsm8k_10",
+    "category": "external_gsm8k",
+    "seed": 1,
+    "correct": true,
+    "error_kind": null,
+    "quality_reason": null,
+    "error_detected": null,
+    "messages_sent": 4,
+    "messages_received": 8,
+    "bytes_sent": 809,
+    "bytes_received": 1802,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": 0.026400011847727,
+    "llm_calls": 1,
+    "input_tokens": 123,
+    "output_tokens": 1,
+    "duration_ms": 5046.519699972123,
+    "selected_agent": "agent_A",
+    "decision": "lock",
+    "objection_count": 0,
+    "total_tokens": 124,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "162a031",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

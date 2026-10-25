@@ -1,0 +1,82 @@
+{
+  "task_id": "gsm8k_07",
+  "method": "G3_ohcobid_full",
+  "seed": 1,
+  "input": {
+    "task_id": "gsm8k_07",
+    "category": "external_gsm8k",
+    "prompt": "Toulouse has twice as many sheep as Charleston. Charleston has 4 times as many sheep as Seattle. How many sheep do Toulouse, Charleston, and Seattle have together if Seattle has 20 sheep?\n\n只输出最终数字，不要写推理过程。"
+  },
+  "expected": 260,
+  "result": {
+    "method": "G3_ohcobid_full",
+    "task_id": "gsm8k_07",
+    "answer_text": "260",
+    "selected_agent": "agent_A",
+    "decision": "lock",
+    "statuses": {
+      "agent_B": "pass",
+      "agent_C": "pass"
+    },
+    "trace": [
+      "Bid agent_A = 1.0000",
+      "Bid agent_B = 0.6689",
+      "Bid agent_C = 0.7518",
+      "Score agent_A = 1.4099",
+      "Score agent_B = 1.0293",
+      "Score agent_C = 1.1279",
+      "Allocation -> agent_A",
+      "Cross-check agent_B -> pass",
+      "Cross-check agent_C -> pass",
+      "Lock -> lock"
+    ],
+    "error": null
+  },
+  "messages": [
+    "Bid agent_A = 1.0000",
+    "Bid agent_B = 0.6689",
+    "Bid agent_C = 0.7518",
+    "Score agent_A = 1.4099",
+    "Score agent_B = 1.0293",
+    "Score agent_C = 1.1279",
+    "Allocation -> agent_A",
+    "Cross-check agent_B -> pass",
+    "Cross-check agent_C -> pass",
+    "Lock -> lock"
+  ],
+  "metrics": {
+    "method": "G3_ohcobid_full",
+    "task_id": "gsm8k_07",
+    "category": "external_gsm8k",
+    "seed": 1,
+    "correct": true,
+    "error_kind": null,
+    "quality_reason": null,
+    "error_detected": null,
+    "messages_sent": 4,
+    "messages_received": 8,
+    "bytes_sent": 810,
+    "bytes_received": 1804,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": 0.02959997800644487,
+    "llm_calls": 1,
+    "input_tokens": 108,
+    "output_tokens": 1,
+    "duration_ms": 4775.363399996422,
+    "selected_agent": "agent_A",
+    "decision": "lock",
+    "objection_count": 0,
+    "total_tokens": 109,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "162a031",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

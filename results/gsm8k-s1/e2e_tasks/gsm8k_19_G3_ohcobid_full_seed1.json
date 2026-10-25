@@ -1,0 +1,82 @@
+{
+  "task_id": "gsm8k_19",
+  "method": "G3_ohcobid_full",
+  "seed": 1,
+  "input": {
+    "task_id": "gsm8k_19",
+    "category": "external_gsm8k",
+    "prompt": "Claire makes a 3 egg omelet every morning for breakfast.  How many dozens of eggs will she eat in 4 weeks?\n\n只输出最终数字，不要写推理过程。"
+  },
+  "expected": 7,
+  "result": {
+    "method": "G3_ohcobid_full",
+    "task_id": "gsm8k_19",
+    "answer_text": "84",
+    "selected_agent": "agent_A",
+    "decision": "lock_disputed",
+    "statuses": {
+      "agent_B": "objection",
+      "agent_C": "objection"
+    },
+    "trace": [
+      "Bid agent_A = 0.8730",
+      "Bid agent_B = 0.6452",
+      "Bid agent_C = 0.6505",
+      "Score agent_A = 1.1736",
+      "Score agent_B = 0.9664",
+      "Score agent_C = 1.0079",
+      "Allocation -> agent_A",
+      "Cross-check agent_B -> objection",
+      "Cross-check agent_C -> objection",
+      "Lock -> lock_disputed"
+    ],
+    "error": null
+  },
+  "messages": [
+    "Bid agent_A = 0.8730",
+    "Bid agent_B = 0.6452",
+    "Bid agent_C = 0.6505",
+    "Score agent_A = 1.1736",
+    "Score agent_B = 0.9664",
+    "Score agent_C = 1.0079",
+    "Allocation -> agent_A",
+    "Cross-check agent_B -> objection",
+    "Cross-check agent_C -> objection",
+    "Lock -> lock_disputed"
+  ],
+  "metrics": {
+    "method": "G3_ohcobid_full",
+    "task_id": "gsm8k_19",
+    "category": "external_gsm8k",
+    "seed": 1,
+    "correct": false,
+    "error_kind": "F4_verifiable",
+    "quality_reason": "期望 7.0，实际 84.0",
+    "error_detected": true,
+    "messages_sent": 8,
+    "messages_received": 12,
+    "bytes_sent": 1711,
+    "bytes_received": 2705,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": 0.06288331739294033,
+    "llm_calls": 1,
+    "input_tokens": 95,
+    "output_tokens": 1,
+    "duration_ms": 4997.808100015391,
+    "selected_agent": "agent_A",
+    "decision": "lock_disputed",
+    "objection_count": 2,
+    "total_tokens": 96,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "162a031",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

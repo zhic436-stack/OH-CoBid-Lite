@@ -1,0 +1,82 @@
+{
+  "task_id": "gsm8k_01",
+  "method": "G3_ohcobid_full",
+  "seed": 1,
+  "input": {
+    "task_id": "gsm8k_01",
+    "category": "external_gsm8k",
+    "prompt": "Janet’s ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for her friends every day with four. She sells the remainder at the farmers' market daily for $2 per fresh duck egg. How much in dollars does she make every day at the farmers' market?\n\n只输出最终数字，不要写推理过程。"
+  },
+  "expected": 18,
+  "result": {
+    "method": "G3_ohcobid_full",
+    "task_id": "gsm8k_01",
+    "answer_text": "18",
+    "selected_agent": "agent_C",
+    "decision": "lock",
+    "statuses": {
+      "agent_A": "pass",
+      "agent_B": "pass"
+    },
+    "trace": [
+      "Bid agent_A = 0.8957",
+      "Bid agent_B = 0.5273",
+      "Bid agent_C = 0.8236",
+      "Score agent_A = 1.2788",
+      "Score agent_B = 0.7697",
+      "Score agent_C = 1.3305",
+      "Allocation -> agent_C",
+      "Cross-check agent_A -> pass",
+      "Cross-check agent_B -> pass",
+      "Lock -> lock"
+    ],
+    "error": null
+  },
+  "messages": [
+    "Bid agent_A = 0.8957",
+    "Bid agent_B = 0.5273",
+    "Bid agent_C = 0.8236",
+    "Score agent_A = 1.2788",
+    "Score agent_B = 0.7697",
+    "Score agent_C = 1.3305",
+    "Allocation -> agent_C",
+    "Cross-check agent_A -> pass",
+    "Cross-check agent_B -> pass",
+    "Lock -> lock"
+  ],
+  "metrics": {
+    "method": "G3_ohcobid_full",
+    "task_id": "gsm8k_01",
+    "category": "external_gsm8k",
+    "seed": 1,
+    "correct": true,
+    "error_kind": null,
+    "quality_reason": null,
+    "error_detected": null,
+    "messages_sent": 4,
+    "messages_received": 8,
+    "bytes_sent": 812,
+    "bytes_received": 1808,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": 0.027375004719942808,
+    "llm_calls": 1,
+    "input_tokens": 131,
+    "output_tokens": 1,
+    "duration_ms": 5077.113199979067,
+    "selected_agent": "agent_C",
+    "decision": "lock",
+    "objection_count": 0,
+    "total_tokens": 132,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "162a031",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}
