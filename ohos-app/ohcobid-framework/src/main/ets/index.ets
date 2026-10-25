@@ -16,3 +16,6 @@ export { ObjectionStatus, ExitReason, IllegalTransition, VdrObjection, VdrObject
 
 // Bid / Calibration（A-2）
 export { proposeBid, allocate, Bid, BidConfig, DeterministicRng, BID_JITTER, CONFIDENCE_JITTER } from './Bidding';
+
+// MT19937（A-4 前置）
+export { Mt19937 } from './Mt19937';

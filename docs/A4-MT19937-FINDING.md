@@ -78,3 +78,54 @@ async function sha512Bytes(input: string): Promise<Array<number>> {
 
 **这类「看起来能跑但其实错」的代码，是这一整天最危险的东西**（比编译错误危险得多，
 因为编译错误会拦住你，错误的哈希不会）。
+
+---
+
+# 补记（17:38）：ArkTS 版 MT19937 已落地，**BUILD SUCCESSFUL**
+
+## 改了什么
+
+**删掉手写的假 SHA-512，改用官方 API。**
+
+`ohos-app/ohcobid-framework/src/main/ets/Mt19937.ets`：
+
+```typescript
+import { cryptoFramework } from '@kit.CryptoArchitectureKit';
+
+function sha512Bytes(input: string): Array<number> {
+  const md: cryptoFramework.Md = cryptoFramework.createMd('SHA512');
+  const data: Uint8Array = new util.TextEncoder().encode(input);
+  md.updateSync({ data: data } as cryptoFramework.DataBlob);
+  const digest: cryptoFramework.DataBlob = md.digestSync();
+  // ... 转成 Array<number>
+}
+```
+
+**`updateSync` / `digestSync` 是同步的** —— 所以 `proposeBid` 不需要改成 async。
+（确认自 `.d.ts:2111` 与 `:2085`。）
+
+## 链路
+
+| 步 | 实现 |
+|---|---|
+| 1. 种子转换 | `utf8Bytes(str) + sha512Bytes(str)` → 按 32 位低字在前拆 |
+| 2. `init_by_array` | `initGenrand(19650218)` + key 混合（`Math.imul` 保持 32 位）|
+| 3. `genrand_res53` | `(a * 67108864 + b) / 9007199254740992` |
+
+## 现在的状态
+
+| 项 | 状态 |
+|---|---|
+| MT19937 核心（Python 验证）| ✅ 逐位一致（`0.753466810348039`）|
+| MT19937（ArkTS）| ✅ **BUILD SUCCESSFUL** |
+| SHA-512（ArkTS）| ✅ **官方 API** |
+| **两端逐位一致的验证** | ❌ **未做** —— 需要设备跑 ArkTS 版对比 |
+| 50 条黄金向量 | ❌ 未做 |
+
+## 下一步（A-4 真正完成还差两步）
+
+1. **设备侧验证**：在 `DistributedDemo` 里算一次 `new Mt19937("0|agent_A|math_001").random()`，
+   打日志，与 Python 的 `0.753466810348039` 对比 —— **这是决定性的那一步**
+2. **50 条黄金向量**：用 Python 生成向量，ArkTS 读同一份 JSON 跑一遍，输出 diff
+
+**第 1 步只需要一台设备（有），不需要第二台。下一轮可以做。**
