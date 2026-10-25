@@ -213,6 +213,53 @@ if _score.is_file():
           f"声明 {_declared3} / 实际 {_l3}", _declared3 == _l3)
     check("计分板总览的 L2 数 == API 表实际行数",
           f"声明 {_declared2} / 实际 {_l2}", _declared2 == _l2)
+# ── 7. 其它汇总类声明与明细自洽 ────────────────────────────────
+#: 2026-10-30 那一轮的教训：计分板顶部写 15/1/0 而 API 表是 16/2/0。
+#: 汇总与明细都在同一个文件里，看起来自洽，只有真去数才发现不一致。
+#: 下面把另外四处「共 N 项 / 共 N 个文件 / 共 N 条」也钉住。
+_cne = ROOT / "docs" / "CROSS-NODE-EVIDENCE.md"
+_qemu = ROOT / "adapters" / "ohos" / "evidence" / "qemu-runs" / "run-20260916-092052"
+if _cne.is_file() and _qemu.is_dir():
+    _m = _re.search(r"\*\*共 (\d+) 个文件，全部在仓库里。?\*\*", _cne.read_text(encoding="utf-8"))
+    _declared = int(_m.group(1)) if _m else -1
+    _actual = len([f for f in _qemu.iterdir() if f.is_file()])
+    check("CROSS-NODE-EVIDENCE 的「共 N 个文件」== 目录实际文件数",
+          f"声明 {_declared} / 实际 {_actual}", _declared == _actual)
+
+_grm = ROOT / "docs" / "GLM-REVIEW-RESPONSE.md"
+_cem = ROOT / "docs" / "CLAIM-EVIDENCE-MATRIX.md"
+if _grm.is_file() and _cem.is_file():
+    _g = _re.search(r"口径声明[^（]*（共 (\d+) 条）", _grm.read_text(encoding="utf-8"))
+    _declared = int(_g.group(1)) if _g else -1
+    _cem_txt = _cem.read_text(encoding="utf-8")
+    _sec = _re.search(r"## 零、口径声明.*?(?=\n## )", _cem_txt, _re.S)
+    _actual = len(_re.findall(r"^### \d+\.", _sec.group(0), _re.M)) if _sec else 0
+    check("GLM 回应说口径声明「共 N 条」== 实际小节数",
+          f"声明 {_declared} / 实际 {_actual}", _declared == _actual)
+
+_oi = ROOT / "docs" / "OPEN-ITEMS.md"
+_readme_txt = (ROOT / "README.md").read_text(encoding="utf-8")
+if _oi.is_file():
+    _r = _re.search(r"OPEN-ITEMS\.md\)（\*\*(\d+) 条\*\*", _readme_txt)
+    _declared = int(_r.group(1)) if _r else -1
+    _oi_txt = _oi.read_text(encoding="utf-8")
+    _blk = _re.search(r"## 未修(.*?)(?=\n## )", _oi_txt, _re.S)
+    # 只数主编号（8a 是 8 的子项，不另计）
+    _ids = _re.findall(r"^\| (\d+) \|", _blk.group(1), _re.M) if _blk else []
+    _actual = len(set(_ids))
+    check("README 说 OPEN-ITEMS「N 条」== 未修表的主编号数",
+          f"声明 {_declared} / 实际 {_actual}", _declared == _actual)
+
+_abl = [d for d in (ROOT / "results").glob("ablation-2x2-seed?-exp*") if d.is_dir()]
+if _abl:
+    _per = []
+    for _d in _abl:
+        _n = sum(len([f for f in _sub.iterdir() if f.is_file()]) for _sub in _d.iterdir() if _sub.is_dir())
+        _per.append(_n)
+    _total = sum(_per)
+    check("README 说 ablation「6 目录 × 75 = 450」",
+          f"{len(_abl)} 目录，合计 {_total} 个 per-task 文件",
+          len(_abl) == 6 and all(p == 75 for p in _per) and _total == 450)
 # ── 输出 ─────────────────────────────────────────────────────────
 w = max(len(c) for c, _, _, _ in rows) if rows else 10
 print("=" * (w + 44))
