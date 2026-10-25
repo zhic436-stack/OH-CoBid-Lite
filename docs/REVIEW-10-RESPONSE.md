@@ -269,7 +269,32 @@ NEEDS_ATTENTION = (OBJ_OPEN, OBJ_VALIDATED, OBJ_CONFLICTED, OBJ_UNRESOLVED)
 
 ## 10 · 跨设备故障测试
 
-**结论：已有故障扫描 + 断线重连，但**六项判据覆盖不全**。**
+**结论：7 类故障里 5 类有测试，2 类确认是缺口（不是没测，是**没有对应机制**）。**
+
+### 覆盖矩阵
+
+| 故障 | 状态 | 测试 / 证据 |
+|---|---|---|
+| 丢包 / 延迟 | ✅ | `results/transport_fault_sweep/sweep.json`：20 格扫描，**静默成功 0** |
+| 断线重连 | ✅ | `tests/test_dsoftbus_reconnect.py`：3 项，重连 + 重发 hello + 可关闭 |
+| 节点超时 | ✅ | `TransportTimeout`（`src/ohcobid/transport/base.py`）|
+| **重复消息** | ✅ | `test_f5_duplicate_delivery_reaches_receiver_twice`：**传输层不去重，投递两次到两次** |
+| **消息乱序** | ✅ | `test_f6_reordered_delivery_preserves_message_ids`：每条消息自带 `message_id` 与 `payload`，不因顺序丢失 |
+| **状态不一致** | ⚠️ **可发现但未自动检测** | `test_f7_conflicting_lock_decisions_are_detectable`：两份日志在手可比对；`test_f7_no_consensus_protocol_in_codebase`：**确认仓库里没有 consensus/paxos/raft/quorum/2PC** |
+| **异常恢复（协商状态续上）** | ❌ **未做** | 只测了链路重连，没测「重连后协商进度是否一致」|
+
+### 两个诚实结论
+
+**1. 重复消息：传输层刻意不去重，去重在协议层。**
+`test_f5` 证明同一条消息会到两次。这不是 bug —— 传输层是字节通道，去重属于业务语义。
+协议层的手段是内容哈希的 `objection_id`（`test_i6_objection_id_is_content_addressed`）。
+
+**2. 状态不一致：系统不做跨节点共识。**
+`test_f7_no_consensus_protocol_in_codebase` **断言仓库里没有任何共识实现** ——
+这条测试通过，就等于**承认了「两端决策分歧不会被自动发现」**这个事实。
+
+⇒ **这条必须主动说**：我们不是分布式共识系统，是「各自判定 + 审计可对照」的系统。
+评审若问「A 认为锁定、B 认为有异议，听谁的」，答案是：**没有仲裁，靠审计日志事后比对**。
 
 **已有的**：
 
@@ -300,7 +325,7 @@ NEEDS_ATTENTION = (OBJ_OPEN, OBJ_VALIDATED, OBJ_CONFLICTED, OBJ_UNRESOLVED)
 | 07 | ❌ | **不能说有外部基准** |
 | 08 | 校准公式在跑 | **不能说做过误差实验** |
 | 09 | 代码语义正确 | **不能说 README 已正确**（本轮修）|
-| 10 | 丢包/延迟/重连/超时已测 | **不能说完备** —— 重复/乱序/不一致未测 |
+| 10 | 7 类故障：5 类有测试；**状态不一致确认无共识、异常恢复未做** | **不能说完备** —— 无跨节点仲裁 |
 
 ## 本轮改动
 
