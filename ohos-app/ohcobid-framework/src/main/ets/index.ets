@@ -10,3 +10,6 @@
 export { BridgeServer, DeviceRoster, FrameReader, SessionHub, encodeFrame } from './DSoftBusGateway';
 // 统一日志（D-20）
 export { logE, logI, logW, LOG_DOMAIN } from './Log';
+
+// VDR 状态机（A-1）
+export { ObjectionStatus, ExitReason, IllegalTransition, VdrObjection, VdrObjectionPayload, BLOCKING_THRESHOLD, MAX_ROUNDS, RESOLUTION_BUDGET } from './VdrStateMachine';
