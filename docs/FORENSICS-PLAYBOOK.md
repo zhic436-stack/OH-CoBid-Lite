@@ -160,7 +160,7 @@ sha256sum deliverables/OH-CoBid-Lite-terminal-unsigned.hap
 
 ## 六、三条命令的速查卡（打印出来贴桌上）
 
-| 想证明什么 | 一条命令 | 看什么 |
+| 想取证什么 | 一条命令 | 看什么 |
 |---|---|---|
 | **App 在前台** | `hdc shell "aa dump -a"` | `state #FOREGROUND` |
 | **请求真发了** | `hdc shell "hilog -x" \| grep NETSTACK` | `size:475` |
@@ -194,7 +194,7 @@ hdc shell "hilog -x" | grep -E "NETSTACK|ACE|ArkTS" | head -20
 
 ## 八、做不到的取证（必须提前说，不能被抓）
 
-| 想证明 | 为什么做不到 |
+| 想取证 | 为什么做不到 |
 |---|---|
 | **DSoftBus 跨设备收发** | ArkTS 网关**未编译**（14 个类型错误），只有 C 桥在 QEMU 上验过 |
 | **分布式设备发现** | 同上，`deviceManager` 代码是 L1 状态 |
