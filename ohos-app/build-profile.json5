@@ -18,7 +18,7 @@
       "targets": [{ "name": "default", "applyToProducts": ["default"] }]
     },
     {
-      "name": "ohcobid-framework",
+      "name": "ohcobid_framework",
       "srcPath": "./ohcobid-framework",
       "targets": [{ "name": "default" }]
     }

@@ -384,7 +384,11 @@ class BridgeServer {
       // getLocalDeviceId 在部分权限下会抛，抛了就显式置空并留日志——
       // **空值比假值好**：空值会让上层发现「没拿到」，假值会让会话查找静默失败。
       try {
-        this.agentDevice.set(nodeId, this.manager!.getLocalDeviceId());
+        // manager 是 DeviceGateway 的字段，不在 BridgeServer 上 —— 上一版写错了，
+        // 编译期报 "Property 'manager' does not exist on type 'BridgeServer'"。
+        // 这里改为向 gateway 要（构造时注入），拿不到就置空。
+        const localId: string = this.gateway?.localDeviceId() ?? '';
+        this.agentDevice.set(nodeId, localId);
       } catch (e) {
         this.agentDevice.set(nodeId, '');
         console.error('[gateway] 取本机 deviceId 失败: ' + (e as Error).message);
