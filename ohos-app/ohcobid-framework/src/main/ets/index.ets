@@ -13,3 +13,6 @@ export { logE, logI, logW, LOG_DOMAIN } from './Log';
 
 // VDR 状态机（A-1）
 export { ObjectionStatus, ExitReason, IllegalTransition, VdrObjection, VdrObjectionPayload, BLOCKING_THRESHOLD, MAX_ROUNDS, RESOLUTION_BUDGET } from './VdrStateMachine';
+
+// Bid / Calibration（A-2）
+export { proposeBid, allocate, Bid, BidConfig, DeterministicRng, BID_JITTER, CONFIDENCE_JITTER } from './Bidding';
