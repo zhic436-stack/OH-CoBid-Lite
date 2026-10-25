@@ -3497,6 +3497,238 @@
     "thresholdsweep[2].rate": {
       "value": 1.0,
       "source": "results/vdr-threshold-sweep.json"
+    },
+    "goldenvecdevice[0].seed": {
+      "value": 0.0,
+      "source": "results/golden-vectors-diff.json"
+    },
+    "goldenvecdevice[0].bid": {
+      "value": 1.0,
+      "source": "results/golden-vectors-diff.json"
+    },
+    "goldenvecdevice[0].conf": {
+      "value": 1.0,
+      "source": "results/golden-vectors-diff.json"
+    },
+    "goldenvecdevice[1].seed": {
+      "value": 0.0,
+      "source": "results/golden-vectors-diff.json"
+    },
+    "goldenvecdevice[1].bid": {
+      "value": 0.679074,
+      "source": "results/golden-vectors-diff.json"
+    },
+    "goldenvecdevice[1].conf": {
+      "value": 0.71265,
+      "source": "results/golden-vectors-diff.json"
+    },
+    "goldenvecdevice[2].seed": {
+      "value": 0.0,
+      "source": "results/golden-vectors-diff.json"
+    },
+    "goldenvecdevice[2].bid": {
+      "value": 0.7869,
+      "source": "results/golden-vectors-diff.json"
+    },
+    "goldenvecdevice[2].conf": {
+      "value": 0.769907,
+      "source": "results/golden-vectors-diff.json"
+    },
+    "goldenvecpython[0].seed": {
+      "value": 0.0,
+      "source": "results/golden-vectors-diff.json"
+    },
+    "goldenvecpython[0].bid": {
+      "value": 1.0,
+      "source": "results/golden-vectors-diff.json"
+    },
+    "goldenvecpython[0].conf": {
+      "value": 1.0,
+      "source": "results/golden-vectors-diff.json"
+    },
+    "goldenvecpython[1].seed": {
+      "value": 0.0,
+      "source": "results/golden-vectors-diff.json"
+    },
+    "goldenvecpython[1].bid": {
+      "value": 0.679074,
+      "source": "results/golden-vectors-diff.json"
+    },
+    "goldenvecpython[1].conf": {
+      "value": 0.71265,
+      "source": "results/golden-vectors-diff.json"
+    },
+    "goldenvecpython[2].seed": {
+      "value": 0.0,
+      "source": "results/golden-vectors-diff.json"
+    },
+    "goldenvecpython[2].bid": {
+      "value": 0.7869,
+      "source": "results/golden-vectors-diff.json"
+    },
+    "goldenvecpython[2].conf": {
+      "value": 0.769907,
+      "source": "results/golden-vectors-diff.json"
+    },
+    "goldenveccount": {
+      "value": 9.0,
+      "source": "results/golden-vectors-diff.json"
+    },
+    "goldenvecdiff_count": {
+      "value": 0.0,
+      "source": "results/golden-vectors-diff.json"
+    },
+    "xnodep2prequest.seed": {
+      "value": 5.0,
+      "source": "results/device-initiated-p2p.json"
+    },
+    "xnodep2ppython_verification.uniform": {
+      "value": -0.091895,
+      "source": "results/device-initiated-p2p.json"
+    },
+    "xnodep2ppython_verification.bid": {
+      "value": 0.858105,
+      "source": "results/device-initiated-p2p.json"
+    },
+    "xnodep2ppython_verification.conf": {
+      "value": 0.814403,
+      "source": "results/device-initiated-p2p.json"
+    },
+    "xnodep2pdiff_count": {
+      "value": 0.0,
+      "source": "results/device-initiated-p2p.json"
+    },
+    "xnodep2p2devices[0].host_port": {
+      "value": 19531.0,
+      "source": "results/cross-node-agent-result.json"
+    },
+    "xnodep2p2devices[0].device_port": {
+      "value": 9527.0,
+      "source": "results/cross-node-agent-result.json"
+    },
+    "xnodep2p2devices[0].seed": {
+      "value": 0.0,
+      "source": "results/cross-node-agent-result.json"
+    },
+    "xnodep2p2devices[0].device_bid": {
+      "value": 1.0,
+      "source": "results/cross-node-agent-result.json"
+    },
+    "xnodep2p2devices[0].device_conf": {
+      "value": 0.982691,
+      "source": "results/cross-node-agent-result.json"
+    },
+    "xnodep2p2devices[0].python_bid": {
+      "value": 1.0,
+      "source": "results/cross-node-agent-result.json"
+    },
+    "xnodep2p2devices[0].python_conf": {
+      "value": 0.982691,
+      "source": "results/cross-node-agent-result.json"
+    },
+    "xnodep2p2devices[1].host_port": {
+      "value": 29532.0,
+      "source": "results/cross-node-agent-result.json"
+    },
+    "xnodep2p2devices[1].device_port": {
+      "value": 9527.0,
+      "source": "results/cross-node-agent-result.json"
+    },
+    "xnodep2p2devices[1].seed": {
+      "value": 1.0,
+      "source": "results/cross-node-agent-result.json"
+    },
+    "xnodep2p2devices[1].device_bid": {
+      "value": 0.999559,
+      "source": "results/cross-node-agent-result.json"
+    },
+    "xnodep2p2devices[1].device_conf": {
+      "value": 1.0,
+      "source": "results/cross-node-agent-result.json"
+    },
+    "xnodep2p2devices[1].python_bid": {
+      "value": 0.999559,
+      "source": "results/cross-node-agent-result.json"
+    },
+    "xnodep2p2devices[1].python_conf": {
+      "value": 1.0,
+      "source": "results/cross-node-agent-result.json"
+    },
+    "xnodep2p2diff_count": {
+      "value": 0.0,
+      "source": "results/cross-node-agent-result.json"
+    },
+    "xdevvdrcases[0].seed": {
+      "value": 7.0,
+      "source": "results/cross-device-vdr.json"
+    },
+    "xdevvdrcases[0].my_bid": {
+      "value": 0.977282,
+      "source": "results/cross-device-vdr.json"
+    },
+    "xdevvdrcases[0].peer_bid": {
+      "value": 0.934738,
+      "source": "results/cross-device-vdr.json"
+    },
+    "xdevvdrcases[0].severity": {
+      "value": 0.734738,
+      "source": "results/cross-device-vdr.json"
+    },
+    "xdevvdrcases[1].seed": {
+      "value": 11.0,
+      "source": "results/cross-device-vdr.json"
+    },
+    "xdevvdrcases[1].my_bid": {
+      "value": 1.0,
+      "source": "results/cross-device-vdr.json"
+    },
+    "xdevvdrcases[1].peer_bid": {
+      "value": 0.896309,
+      "source": "results/cross-device-vdr.json"
+    },
+    "xdevvdrcases[1].severity": {
+      "value": 0.696309,
+      "source": "results/cross-device-vdr.json"
+    },
+    "xdevvdrpython_expected[0].seed": {
+      "value": 7.0,
+      "source": "results/cross-device-vdr.json"
+    },
+    "xdevvdrpython_expected[0].bidA": {
+      "value": 0.977282,
+      "source": "results/cross-device-vdr.json"
+    },
+    "xdevvdrpython_expected[0].bidB": {
+      "value": 0.934738,
+      "source": "results/cross-device-vdr.json"
+    },
+    "xdevvdrpython_expected[0].severity": {
+      "value": 0.734738,
+      "source": "results/cross-device-vdr.json"
+    },
+    "xdevvdrpython_expected[1].seed": {
+      "value": 11.0,
+      "source": "results/cross-device-vdr.json"
+    },
+    "xdevvdrpython_expected[1].bidA": {
+      "value": 1.0,
+      "source": "results/cross-device-vdr.json"
+    },
+    "xdevvdrpython_expected[1].bidB": {
+      "value": 0.896309,
+      "source": "results/cross-device-vdr.json"
+    },
+    "xdevvdrpython_expected[1].severity": {
+      "value": 0.696309,
+      "source": "results/cross-device-vdr.json"
+    },
+    "xdevvdrdiff_count": {
+      "value": 0.0,
+      "source": "results/cross-device-vdr.json"
+    },
+    "xdevvdrwinner_quality_assumption": {
+      "value": 0.2,
+      "source": "results/cross-device-vdr.json"
     }
   }
 }

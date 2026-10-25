@@ -45,6 +45,11 @@ SOURCES: dict[str, str] = {
     "multiseed": "results/multiseed_r2.json",
     "faultsweep": "results/transport_fault_sweep/sweep.json",
     "threshold": "results/vdr-threshold-sweep.json",
+    # 2026-10-25 新增：跨设备与黄金向量
+    "goldenvec": "results/golden-vectors-diff.json",
+    "xnodep2p": "results/device-initiated-p2p.json",
+    "xnodep2p2": "results/cross-node-agent-result.json",
+    "xdevvdr": "results/cross-device-vdr.json",
 }
 
 #: 强主张词：出现在文档里必须带出处

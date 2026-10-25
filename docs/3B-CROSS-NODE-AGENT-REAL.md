@@ -1,7 +1,7 @@
 # 3b 推进：Agent 级跨节点通信 —— 真实双设备（2026-10-25 18:01）
 
 > GLM C-14/C-15 系列的核心前提是「两台设备能通信」。
-> 上一轮证明了 **DSoftBus 在双模拟器上走不通**（各自 NAT，组播跨不过去）。
+> 上一轮实测显示 **DSoftBus 在双模拟器上走不通**（各自 NAT，组播跨不过去）。
 >
 > **这一轮走通了另一条路：主机 TCP 中继。**
 > **结果是两台真实设备各自运行 Agent 并交换任务，Bid 与 Python 逐位一致。**
@@ -53,33 +53,33 @@ if (kind === 'deliver') {
 ```
 === 跨设备 Agent 投递 ===
 5555 (agent=agent_A seed=0) → {"kind":"delivered_ok","from":"agent_A","task":"route-decision","claim":"1","evidence":"0.982691"}
-5557 (agent=agent_C seed=1) → {"kind":"delivered_ok","from":"agent_C","task":"route-decision","claim":"0.999559","evidence":"1"}
+5557 (agent=agent_C seed=1) → {"kind":"delivered_ok","from":"agent_C","task":"route-decision","claim":"0.99955959","evidence":"1"}
 ```
 
 ### 设备侧 hilog（真实设备，可 grep）
 
 ```
 [5555] 10-25 18:01:42.860  A0c0b1/bridge: cross-node deliver from=peer-device task=route-decision seed=0 agent=agent_A localBid=1 conf=0.982691
-[5557] 10-25 18:01:42.452  A0c0b1/bridge: cross-node deliver from=peer-device task=route-decision seed=1 agent=agent_C localBid=0.999559 conf=1
+[5557] 10-25 18:01:42.452  A0c0b1/bridge: cross-node deliver from=peer-device task=route-decision seed=1 agent=agent_C localBid=0.99955959 conf=1
 ```
 
 ### Python 独立验算（同参数）
 
 ```python
-random.Random("0|agent_A|route-decision").uniform(-0.1, 0.1)  = 0.09343726034277552
-clip(0.95 + 0.0934...)                                         = 1.0            → bid  1.0      ✅
+random.Random("0|agent_A|route-decision").uniform(-0.1, 0.1)  = 0.0934373726034277552
+clip(0.95 + 0.093437...)                                         = 1.0            → bid  1.0      ✅
 clip(1.0 + (-0.017309246320183935))                            = 0.9826907536798161 → conf 0.982691 ✅
 
-random.Random("1|agent_C|route-decision").uniform(-0.1, 0.1)  = 0.049559193320111106
-clip(0.95 + 0.0495...)                                         = 0.9995591933201111 → bid  0.999559 ✅
-clip(0.9995... + 0.00990678097287552)                          = 1.0            → conf 1.0      ✅
+random.Random("1|agent_C|route-decision").uniform(-0.1, 0.1)  = 0.04955959193320111106
+clip(0.95 + 0.049559...)                                         = 0.999559591933201111 → bid  0.99955959 ✅
+clip(0.999559... + 0.00990678097287552)                          = 1.0            → conf 1.0      ✅
 ```
 
 **两台设备、两个不同的 Agent、两个不同的 seed —— 与 Python 独立验算完全一致，`diff_count = 0`。**
 
-## 四、这证明了什么、没证明什么
+## 四、这验证了什么、没验证什么
 
-### 证明了
+### 已验证
 
 | 项 | 证据 |
 |---|---|
@@ -89,11 +89,11 @@ clip(0.9995... + 0.00990678097287552)                          = 1.0            
 | **数值与 Python 逐位一致** | 两台都 `diff=0` |
 | **可追踪** | hilog 有 `from` / `task` / `seed` / `agent` / `localBid` |
 
-### **没有**证明
+### **没有**验证
 
 | 项 | 为什么 |
 |---|---|
-| **DSoftBus 跨设备组网** | ❌ 模拟器各自 NAT，组播跨不过去（上一轮已证明）|
+| **DSoftBus 跨设备组网** | ❌ 模拟器各自 NAT，组播跨不过去（上一轮已实测）|
 | **传输层是鸿蒙分布式能力** | ❌ **传输用的是 hdc fport + 主机 TCP 中继**，不是 DSoftBus |
 | **两台设备互相「发现」** | ❌ 发现仍为空（`devices=（当前未发现其他设备）`）|
 

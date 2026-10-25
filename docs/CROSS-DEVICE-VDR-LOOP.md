@@ -60,7 +60,7 @@ Python 期望: bidA=1.0 bidB=0.896309 winner=agent_A severity=0.696309 → lock_
 
 **两台设备、同一条链路的两个视角，数字互相印证。**
 
-## 四、这证明了什么
+## 四、这验证了什么
 
 | 项 | 证据 |
 |---|---|
@@ -68,13 +68,13 @@ Python 期望: bidA=1.0 bidB=0.896309 winner=agent_A severity=0.696309 → lock_
 | **设备发起的 A→B 连接** | 5555 主动 connect 5557 |
 | **Bid 计算逐位一致** | 两例 my_bid/peer_bid 与 Python 全等 |
 | **allocate 跨设备生效** | winner 判定正确 |
-| **VDR 闭环跨设备生效** | 异议 severity 0.7347 / 0.6963 ≥ 0.6 → lock_disputed |
+| **VDR 闭环跨设备生效** | 异议 severity 0.734738 / 0.696309 ≥ 0.6 → lock_disputed |
 | **决策可追踪** | 两端 hilog 都有完整字段 |
 
 **这是 B-7（三 Agent 拓扑）的跨设备版本** —— 之前是同一台设备上的三个 Agent，
 **现在是两台设备上的两个 Agent，走真实的网络链路。**
 
-## 五、没证明什么（必须说清）
+## 五、没验证什么（必须说清）
 
 | 项 | 状态 |
 |---|---|

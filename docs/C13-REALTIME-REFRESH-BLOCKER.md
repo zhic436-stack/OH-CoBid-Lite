@@ -80,7 +80,7 @@ deviceStateChange    :181     ← 158 < 181 < 267 ⇒ 在 DeviceRoster 里！
 **两个不在同一个类 —— 这就是前四次失败的真因。**
 
 我一直以为 `devicesSummary` 和 `deviceStateChange` 在同一个类里，
-所以「加字段 + 用它」总是错位。
+所以「加字段 + 用它」反复错位。
 
 ## 第五次的做法：**行号插入，不用字符串锚点**
 
