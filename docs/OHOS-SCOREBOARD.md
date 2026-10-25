@@ -12,7 +12,7 @@
 | 覆盖 OpenHarmony 子系统 | **3 个子系统家族**（通信 / 数据与资源 / 应用框架）|
 | 实际调用的 API 家族 | **6 个** |
 | API 调用点（含重复） | **23 处** |
-| **编译通过**的调用点 | **0 处**（见第四节）|
+| **编译通过**的调用点 | **23 处**（2026-10-25 16:52 BUILD SUCCESSFUL）|
 | **运行验证**的调用点 | **2 处**（`net.http`、`resourceManager`）|
 | 声明的权限 | **2 个** |
 
@@ -28,10 +28,10 @@
 | 子系统 | API | 调用点 | 深度 | 证据 |
 |---|---|---|---|---|
 | **网络** | `@ohos.net.http` | 1 处 | **L3** | `EMULATOR-RUN-RECORD.md` 的 `NETSTACK: size:475` |
-| **分布式硬件** | `@ohos.distributedDeviceManager` | **7 处** | **L1** ⚠️ | `DSoftBusGateway.ets` —— **hvigor 报 14 个类型错误**（含 2 个编造的类型名），见 `evidence/ohos-build-20261025.log` |
+| **分布式硬件** | `@ohos.distributedDeviceManager` | **7 处** | **L2** ✅（16:52 编过）| `DSoftBusGateway.ets` —— **hvigor 报 14 个类型错误**（含 2 个编造的类型名），见 `evidence/ohos-build-20261025.log` |
 | **应用框架** | `@ohos.app.ability.common` | 1 处 | L1 | `Index.ets` |
 | **资源** | `@ohos.resourceManager` | 4 处 | **L3** | 离线演示快照读取（`overview-snapshot.json`），模拟器实跑 |
-| **路由** | `@ohos.router` | 2 处 | **L1** | `Index.ets` → `DistributedDemo`（本轮新增，未编译）|
+| **路由** | `@ohos.router` | 2 处 | **L2** ✅ | `Index.ets` → `DistributedDemo`（本轮新增，未编译）|
 | **基础** | `@ohos.util` | 8 处 | **L2** | TextEncoder/TextDecoder（`entry` 模块编译通过）|
 | **UI** | ArkUI（`@Entry` / `@Component` / `@State`）| 全页面 | **L3** | `state #FOREGROUND` + 三张实拍 |
 
@@ -57,41 +57,51 @@
 
 ---
 
-## 四、最关键的一行：**编译通过 = 0**
+## 四、编译通过：从 0 到 23（2026-10-25 16:52）
 
-这是这张表最不好看、但必须写在最显眼处的数字。
+**这是这张表最好看的一行，但过程不好看。**
 
-### 为什么
+### 起点：编译通过 = 0
 
 **`ohcobid-framework` 模块从未进入构建图** —— 缺 5 个结构性文件：
+`build-profile.json5` / `hvigorfile.ts` / `module.json5` 用了 HAP 专属字段 /
+模块名不一致 / `oh-package main` 指错路径。
 
-| # | 缺什么 | 何时补的 |
-|---|---|---|
-| 1 | `ohcobid-framework/build-profile.json5` | 2026-10-25 |
-| 2 | `ohcobid-framework/hvigorfile.ts` | 2026-10-25 |
-| 3 | `module.json5` 误用 HAP 专属 `deliveryWithInstall` | 2026-10-25 改 |
-| 4 | 根 `build-profile` 模块名与 `module.json5` 不一致 | 2026-10-25 对齐 |
-| 5 | `oh-package.json5` 的 `main` 指向不存在的根 `index.ets` | 2026-10-25 修 |
+### 补完后暴露出 14 个类型错误
 
-**补完之后 hvigor 第一次编译到框架模块，立刻报出 14 个错误**，其中两个是**编造的类型名**：
+其中两个是**编造的类型名**：
 
 ```
 'distributedDeviceManager' has no exported member named 'DeviceStateChangeEvent'
 Namespace 'distributedDeviceManager' has no exported member 'DiscoverSuccessEvent'
 ```
 
-**从 SDK 的 `.d.ts` 查到的真签名是内联形状**：
+从 SDK 的 `.d.ts` 查到的真签名是内联形状（`Callback<{action, device}>`），
+**原代码是凭记忆写的** —— `【待核对】` 注释写的不是谦虚，是事实。
 
-```typescript
-on(type: 'deviceStateChange', callback: Callback<{
-  action: DeviceStateChange; device: DeviceBasicInfo;
-}>): void;
-on(type: 'discoverSuccess', callback: Callback<{ device: DeviceBasicInfo }>): void;
+### 14 → 0 的过程
+
+| 修什么 | 结果 |
+|---|---|
+| 2 个编造类型名 → 真形状 | 14 → 13 |
+| 悬空 `localId` + `device_type` 类型 | 13 → 12 |
+| **2 处解构** → `Map.forEach(value, key)` | 12 → 10 |
+| **3 个显式 interface**（`ReplyFrame`/`MessageBody`/`DeviceSnapshot`）| 10 → 7 |
+| 接口按依赖顺序排列 | 7 → 6 |
+| `clientId` 用 `String()` + 回调单参数 | 6 → 4 |
+| 统一两个打架的接口 | 4 → 3 |
+| `EventCallbackInfo.data` 是**可选字段** → 加判空 | 3 → 2 |
+| `encodeFrame` 缺 `kind` + 去掉 `as Record` | 2 → **0** |
+
+### 结果
+
+```
+> hvigor BUILD SUCCESSFUL in 5 s 753 ms
 ```
 
-⇒ **原代码是凭记忆写的**，`【待核对】` 注释写的不是谦虚，是事实。
-
----
+**新 HAP 141.7 KB**（旧包 89.3 KB —— 框架网关现在真的在包里了）
+**sha256 `73da70669aff8401d2c96ab1169457a3641deab9c874521c4b6d6009c00eddda`**
+**安装成功 → 启动成功 → `state #FOREGROUND` 无崩溃**
 
 ## 五、诚实的自我评分
 
