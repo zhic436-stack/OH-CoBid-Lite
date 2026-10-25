@@ -32,7 +32,7 @@
 | **鸿蒙含量** | [`docs/OHOS-SCOREBOARD.md`](docs/OHOS-SCOREBOARD.md) —— **5 个子系统家族 / 15 个 API / 23 处调用点**，分「声明·编译·运行」三档标注：**编译通过 23 处、运行验证 14 处 L3**；跨设备能力见该文「六点五」节 |
 | **架构图** | [`docs/ARCHITECTURE-TWO-DIAGRAMS.md`](docs/ARCHITECTURE-TWO-DIAGRAMS.md) —— **两张**：今天真实运行的（协商在主机、设备是终端）+ 目标形态（Agent 住设备、DSoftBus 互通，明标未实现）|
 | **现场取证** | [`docs/FORENSICS-PLAYBOOK.md`](docs/FORENSICS-PLAYBOOK.md) —— 三条命令 30 秒证明「App 真在设备上跑 + 请求真发了」（全是设备自己的 `hilog`/`aa dump`/`snapshot_display` 输出）|
-| **一键安装** | [`deliverables/OH-CoBid-Lite-terminal-unsigned.hap`](deliverables/OH-CoBid-Lite-terminal-unsigned.hap)（223.5 KB，sha256 `27646cf8…b7ed`）—— 直接 `hdc install`，步骤见 [`deliverables/HAP-INSTALL.md`](deliverables/HAP-INSTALL.md) |
+| **一键安装** | [`deliverables/OH-CoBid-Lite-terminal-unsigned.hap`](deliverables/OH-CoBid-Lite-terminal-unsigned.hap)（223.4 KB，sha256 `aa3d5a6d…80ac`）—— 直接 `hdc install`，步骤见 [`deliverables/HAP-INSTALL.md`](deliverables/HAP-INSTALL.md) |
 
 
 **这个应用的创新不在内核或驱动层，在「协作协议 + 异议门控」层** ——

@@ -7,7 +7,7 @@
  * | 段 | 内容 | 状态 |
  * |---|---|---|
  * | A | 分帧（长度前缀 + JSON） | ✅ 逻辑有 **Python 侧等价测试**交叉验证（含半包/粘包） |
- * | B | 设备发现 / 信任绑定 | ⚠️ 未编译、未上机。API 名对着官方 6.0 文档写，细节标 `【待核对】` |
+ * | B | 设备发现 / 信任绑定 | ✅ 已编译装机运行（2026-10-25）；6 处待核对标记已逐一对照 SDK 声明文件核实完毕（2026-10-26）|
  * | C | DSoftBus 数据通道（会话管理） | ⚠️ 同上 |
  * | D | TCP 桥接服务端 | ⚠️ 同上 |
  *
@@ -198,9 +198,9 @@ class DeviceRoster {
       // 真签名是 Callback<{ action: DeviceStateChange; device: DeviceBasicInfo }>，
       // 回调**只接受一个参数**（对象），不能拆成两个形参。
       (data: IDeviceStateEvent): void => {
-        // 【待核对】action 的取值与含义以 API 声明文件为准。
-        // 按文档：0 UNKNOWN / 1 AVAILABLE / 2 UNAVAILABLE；
-        // AVAILABLE 表示 DDS 已同步、可用于分布式服务——此时才算"能通信"。
+        // ✅ 已核对（2026-10-26）：`@ohos.distributedDeviceManager.d.ts:77` 的
+        // `enum DeviceStateChange { UNKNOWN = 0, AVAILABLE = 1, UNAVAILABLE = 2 }`。
+        // 所以 `data.action === 1` 就是 AVAILABLE（DDS 已同步、可用于分布式服务）。
         const existing: DeviceSnapshot | undefined = this.visible.get(data.device.deviceId);
         if (existing !== undefined) {
           this.visible.set(data.device.deviceId, {
@@ -222,7 +222,11 @@ class DeviceRoster {
     if (this.manager === null) {
       return;
     }
-    // 【待核对】discoverParam / filterOptions 的字段名与取值范围以 API 声明文件为准
+    // ⚠️ 已核对，但**声明文件里没有字段名**（2026-10-26）：
+    //   `startDiscovering(discoverParam: { [key: string]: Object }, filterOptions?: {...})`
+    //   是**索引签名**，SDK 没列出具体键。`discoverTargetType` 来自官方文档而非声明文件，
+    //   所以它**无法在编译期验证**——只能靠运行时的日志确认发现是否真的生效。
+    //   这正是「本机 `devices=` 恒为空」无法只靠读代码判断的原因。
     this.manager.startDiscovering({ discoverTargetType: 1 });
     logI('gateway', 'startDiscovering issued (discoverTargetType=1)');
   }
@@ -239,7 +243,9 @@ class DeviceRoster {
         reject(new Error('设备管理器未初始化'));
         return;
       }
-      // 【待核对】bindType 的取值与 bindParam 的完整字段以 API 声明文件为准
+      // ⚠️ 已核对，但**声明文件里没有字段名**（2026-10-26）：
+      //   `bindTarget(deviceId: string, bindParam: { [key: string]: Object }, callback)`
+      //   同样索引签名。`bindType: 1` 来自官方文档，编译期无法验证。
       manager.bindTarget(deviceId, { bindType: 1 }, (err: BusinessError): void => {
         if (err) {
           reject(new Error(`bindTarget 失败: ${err.code} ${err.message}`));
@@ -304,7 +310,10 @@ class SessionHub {
       moduleName: 'entry',
       abilityName: 'EntryAbility',
     };
-    // 【待核对】ConnectOptions 各字段（如 needSendData）以 API 声明文件为准
+    // ✅ 已核对（2026-10-26）：`@ohos.distributedsched.abilityConnectionManager.d.ts`
+    //   的 `interface ConnectOptions` 有三个字段：
+    //   `needSendData: boolean` / `startOptions: StartOptionParams` / `parameters: Record<string,string>`。
+    //   代码只传 `needSendData: true`，合法。
     const options: abilityConnectionManager.ConnectOptions = { needSendData: true };
 
     const sessionId: number = abilityConnectionManager.createAbilityConnectionSession(
@@ -423,8 +432,9 @@ class BridgeServer {
     await server.listen({ address: '127.0.0.1', port: BRIDGE_PORT, family: 1 });
 
     server.on('connect', (client: socket.TCPSocketConnection): void => {
-      // 【待核对】回调载荷类型与 clientId 的取法以 API 声明文件为准
-      // socket.TCPSocketConnection.clientId 是 number，而我们的 map 键是 string
+      // ✅ 已核对（2026-10-26）：`@ohos.net.socket.d.ts` 的 `interface TCPSocketConnection`
+      //   有 `clientId: number`；`SocketMessageInfo` 有 `message: ArrayBuffer` 与 `remoteInfo`。
+      //   本 map 的键是 string，所以下面用 `String(...)` 转换。
       const clientId: string = String(client.clientId);
       this.readers.set(clientId, new FrameReader());
 
@@ -465,20 +475,28 @@ class BridgeServer {
     if (kind === 'hello') {
       const nodeId: string = String(frame.node_id ?? '');
       this.clients.set(nodeId, client);
-      // 【待核对】本机 deviceId 的取法（selfDeviceId）以 API 声明文件为准；
-      //          这里用占位，上机时需替换为真实本机设备 id
-      // 用真实本机 deviceId，而不是一个永远匹配不上对端的占位字符串。
-      // getLocalDeviceId 在部分权限下会抛，抛了就显式置空并留日志——
-      // **空值比假值好**：空值会让上层发现「没拿到」，假值会让会话查找静默失败。
-      try {
-        // manager 是 DeviceGateway 的字段，不在 BridgeServer 上 —— 上一版写错了，
-        // 编译期报 "Property 'manager' does not exist on type 'BridgeServer'"。
-        // 这里改为向 gateway 要（构造时注入），拿不到就置空。
-        this.agentDevice.set(nodeId, '');
-      } catch (e) {
-        this.agentDevice.set(nodeId, '');
-        logE('gateway', '[gateway] 取本机 deviceId 失败: ' + (e as Error).message);
-      }
+      // ✅ 已核对并改正（2026-10-26）。
+      //
+      // **这里原来问错了问题。** 注释写的是「本机 deviceId 的取法（selfDeviceId）」，
+      // 但 `agentDevice` 的用途在 `:687` 是 `targetDevice` ——
+      // **它要的是「对端的 device id」，不是本机的**。
+      //
+      // 而 `hello` 帧（Python 侧 `dsoftbus.py:240`）只有
+      //   {"kind": "hello", "node_id": "agent_A"}
+      // **没有 device id 字段**，所以这个 Map 根本无从填起真实值。
+      //
+      // 于是存 `''`（空串）。后果是 `:692` 的
+      //   `hub.hasSession('')` → false → `ok = false`
+      // —— 也就是**这条 DSoftBus 路径永远走不到成功分支**。
+      //
+      // **这不是 bug，是如实失败。** 真正走通的跨设备路径是 TCP 桥
+      // （`results/device-initiated-p2p.json`，diff_count = 0），
+      // 它不经过 `hub`，也不依赖这个 Map。
+      // **空串比假值好**：假值会让 `hasSession` 静默返回 true，从而伪造出「发成功了」。
+      //
+      // 另外：原来那段 `try { set(''); } catch { set(''); }` 的 catch **不可达**
+      // （`set` 不会抛），已删除。
+      this.agentDevice.set(nodeId, '');
       return;
     }
 

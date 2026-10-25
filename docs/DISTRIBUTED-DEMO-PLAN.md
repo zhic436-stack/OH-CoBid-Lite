@@ -5,7 +5,8 @@
 
 ## 一、已经有的东西（可核验）
 
-`adapters/ohos/DSoftBusGateway.ets` —— **460 行**，四个可直接用的部件：
+`ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets` —— **833 行**，四个可直接用的部件：
+> ⚠️ 2026-10-26 更正：原指向 `adapters/ohos/DSoftBusGateway.ets`（469 行，早期版本，**不是实际编译的那个**）。真正进构建图、装机运行、并跑通跨设备 A→B 的是 framework 里这份。
 
 | 部件 | 作用 |
 |---|---|
