@@ -4,6 +4,9 @@
       "runs": 20,
       "success_rate": 0.35,
       "undetected_error_rate": 0.65,
+      "undetected_error_ratio": 1.0,
+      "error_count": 13.0,
+      "undetected_error_count": 13.0,
       "tokens": 157.7,
       "llm_calls": 1.0,
       "duration_ms": 5337.0
@@ -12,6 +15,9 @@
       "runs": 20,
       "success_rate": 0.4,
       "undetected_error_rate": 0.6,
+      "undetected_error_ratio": 1.0,
+      "error_count": 12.0,
+      "undetected_error_count": 12.0,
       "tokens": 596.1,
       "llm_calls": 3.0,
       "duration_ms": 15638.0
@@ -20,6 +26,9 @@
       "runs": 20,
       "success_rate": 0.4,
       "undetected_error_rate": 0.0,
+      "undetected_error_ratio": 0.0,
+      "error_count": 12.0,
+      "undetected_error_count": 0.0,
       "tokens": 157.8,
       "llm_calls": 1.0,
       "duration_ms": 5031.0
@@ -28,6 +37,9 @@
       "runs": 20,
       "success_rate": 0.4,
       "undetected_error_rate": 0.0,
+      "undetected_error_ratio": 0.0,
+      "error_count": 12.0,
+      "undetected_error_count": 0.0,
       "tokens": 157.7,
       "llm_calls": 1.0,
       "duration_ms": 5009.0
@@ -36,6 +48,9 @@
       "runs": 20,
       "success_rate": 0.4,
       "undetected_error_rate": 0.6,
+      "undetected_error_ratio": 1.0,
+      "error_count": 12.0,
+      "undetected_error_count": 12.0,
       "tokens": 158.1,
       "llm_calls": 1.0,
       "duration_ms": 4914.0
@@ -46,6 +61,9 @@
       "runs": 20,
       "success_rate": 0.45,
       "undetected_error_rate": 0.55,
+      "undetected_error_ratio": 1.0,
+      "error_count": 11.0,
+      "undetected_error_count": 11.0,
       "tokens": 157.6,
       "llm_calls": 1.0,
       "duration_ms": 5170.0
@@ -54,6 +72,9 @@
       "runs": 20,
       "success_rate": 0.4,
       "undetected_error_rate": 0.6,
+      "undetected_error_ratio": 1.0,
+      "error_count": 12.0,
+      "undetected_error_count": 12.0,
       "tokens": 508.1,
       "llm_calls": 3.0,
       "duration_ms": 15591.0
@@ -62,6 +83,9 @@
       "runs": 20,
       "success_rate": 0.4,
       "undetected_error_rate": 0.0,
+      "undetected_error_ratio": 0.0,
+      "error_count": 12.0,
+      "undetected_error_count": 0.0,
       "tokens": 158.1,
       "llm_calls": 1.0,
       "duration_ms": 5212.0
@@ -70,6 +94,9 @@
       "runs": 20,
       "success_rate": 0.4,
       "undetected_error_rate": 0.0,
+      "undetected_error_ratio": 0.0,
+      "error_count": 12.0,
+      "undetected_error_count": 0.0,
       "tokens": 158.1,
       "llm_calls": 1.0,
       "duration_ms": 5161.0
@@ -78,6 +105,9 @@
       "runs": 20,
       "success_rate": 0.45,
       "undetected_error_rate": 0.55,
+      "undetected_error_ratio": 1.0,
+      "error_count": 11.0,
+      "undetected_error_count": 11.0,
       "tokens": 157.6,
       "llm_calls": 1.0,
       "duration_ms": 5211.0
@@ -88,6 +118,9 @@
       "runs": 20,
       "success_rate": 0.4,
       "undetected_error_rate": 0.6,
+      "undetected_error_ratio": 1.0,
+      "error_count": 12.0,
+      "undetected_error_count": 12.0,
       "tokens": 157.8,
       "llm_calls": 1.0,
       "duration_ms": 5224.0
@@ -96,6 +129,9 @@
       "runs": 20,
       "success_rate": 0.4,
       "undetected_error_rate": 0.6,
+      "undetected_error_ratio": 1.0,
+      "error_count": 12.0,
+      "undetected_error_count": 12.0,
       "tokens": 598.6,
       "llm_calls": 3.0,
       "duration_ms": 15374.0
@@ -104,6 +140,9 @@
       "runs": 20,
       "success_rate": 0.4,
       "undetected_error_rate": 0.0,
+      "undetected_error_ratio": 0.0,
+      "error_count": 12.0,
+      "undetected_error_count": 0.0,
       "tokens": 157.6,
       "llm_calls": 1.0,
       "duration_ms": 5005.0
@@ -112,6 +151,9 @@
       "runs": 20,
       "success_rate": 0.4,
       "undetected_error_rate": 0.0,
+      "undetected_error_ratio": 0.0,
+      "error_count": 12.0,
+      "undetected_error_count": 0.0,
       "tokens": 157.7,
       "llm_calls": 1.0,
       "duration_ms": 4956.0
@@ -120,6 +162,9 @@
       "runs": 20,
       "success_rate": 0.35,
       "undetected_error_rate": 0.65,
+      "undetected_error_ratio": 1.0,
+      "error_count": 13.0,
+      "undetected_error_count": 13.0,
       "tokens": 157.6,
       "llm_calls": 1.0,
       "duration_ms": 4928.0

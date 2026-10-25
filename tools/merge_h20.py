@@ -67,10 +67,21 @@ def merge(seed: int) -> dict[str, dict[str, float]]:
     for m in METHODS:
         a = agg[m]
         n = a["runs"] or 1
+        # a["ue"] 与 a["ok"] 都是**计数**（rate × n 累加而来），不是比例 ——
+        # 所以可以直接用它俩算「错误中未检出的比例」这个正确口径。
+        err_cnt = a["runs"] - a["ok"]          # 错误数
+        und_cnt = a["ue"]                       # 未检出错误数
         out[m] = {
             "runs": a["runs"],
             "success_rate": round(a["ok"] / n, 4),
+            #: 未检出错误占**全部运行**的比例（历史口径，冻结产物用它）
             "undetected_error_rate": round(a["ue"] / n, 4),
+            #: 未检出错误占**错误数**的比例（与字段名相符，见 docs/UNDETECTED-ERROR-TWO-DENOMINATORS.md）
+            "undetected_error_ratio": (
+                round(und_cnt / err_cnt, 4) if err_cnt > 0 else None
+            ),
+            "error_count": round(err_cnt, 0),
+            "undetected_error_count": round(und_cnt, 0),
             "tokens": round(a["tok"] / n, 1),
             "llm_calls": round(a["call"] / n, 2),
             "duration_ms": round(a["dur"] / n, 0),
@@ -94,7 +105,12 @@ def main() -> int:
         cal = sum(r["llm_calls"] for r in row) / 3
         dur = sum(r["duration_ms"] for r in row) / 3
         consistent = "是" if len({round(r["undetected_error_rate"], 4) for r in row}) == 1 else "否"
-        print(f"{m:30} 成功率 {ok:26} 未发现 {ue:26} 一致={consistent}")
+        rats = " / ".join(
+            ("None" if r["undetected_error_ratio"] is None else f"{r['undetected_error_ratio']:.4f}")
+            for r in row
+        )
+        print(f"{m:30} 成功率 {ok:26} 未发现(全量分母) {ue:26} 一致={consistent}")
+        print(f"{'':30} 未检出/错误数 {rats}")
         print(f"{'':30} tokens={tok:.1f} calls={cal:.2f} duration={dur:.0f}ms runs/seed={row[0]['runs']}")
 
     out = os.path.join(RES, "h20-AGGREGATE.json")
