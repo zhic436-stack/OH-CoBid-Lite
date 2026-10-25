@@ -1,0 +1,61 @@
+#!/bin/sh
+# 提交前必过的三道闸。任何一道红，提交直接失败。
+#
+# 为什么要有这个：仓库有 preflight / 死链 / 表述一致性三套检查，
+# 但「记得跑」不是机制 —— 2026-10-25 这一周有多次「先提交、后发现红灯」。
+#
+# 安装：sh tools/git-hooks/install.sh
+# 跳过（慎用）：git commit --no-verify
+
+set -u
+
+# ── 找一个**真的能跑**的 Python 3 ─────────────────────────────
+# 不能只靠 `command -v python`：Windows 上它会命中 Microsoft Store 的
+# 占位程序（跑起来只打印 "Python was not found"），那样 hook 会静默失效。
+PY=""
+for c in "${DSH_PY:-}" "D:/python/python.exe" python3 python; do
+  [ -z "$c" ] && continue
+  if "$c" -c "import sys; sys.exit(0 if sys.version_info[0]==3 else 1)" >/dev/null 2>&1; then
+    PY="$c"; break
+  fi
+done
+
+if [ -z "$PY" ]; then
+  echo "[pre-commit] ✗ 找不到可用的 Python 3。" >&2
+  echo "           设 DSH_PY 指向它，或手动跑 tools/preflight.py --strict。" >&2
+  echo "           要强行提交：git commit --no-verify" >&2
+  exit 1
+fi
+
+# ── 输出截断（不依赖 tail，裸 sh 里可能没有）──────────────────
+show_last() {
+  "$PY" -c "import sys;d=sys.stdin.read().splitlines();print('\n'.join(d[-20:]))"
+}
+
+fail() {
+  echo "[pre-commit] ✗ $1" >&2
+  echo "" >&2
+  echo "  修完再提交；确实要跳过：git commit --no-verify" >&2
+  exit 1
+}
+
+echo "[pre-commit] 1/3 preflight --strict"
+if ! "$PY" tools/preflight.py --strict >/dev/null 2>&1; then
+  echo "[pre-commit] ── 完整输出末 20 行 ──" >&2
+  "$PY" tools/preflight.py --strict 2>&1 | show_last >&2
+  fail "preflight 有新增红灯"
+fi
+
+echo "[pre-commit] 2/3 死链"
+if ! "$PY" tools/check_links.py >/dev/null 2>&1; then
+  "$PY" tools/check_links.py 2>&1 | show_last >&2
+  fail "有死链"
+fi
+
+echo "[pre-commit] 3/3 表述一致性"
+if ! "$PY" tools/check_claim_consistency.py >/dev/null 2>&1; then
+  "$PY" tools/check_claim_consistency.py 2>&1 | show_last >&2
+  fail "表述不一致"
+fi
+
+echo "[pre-commit] ✓ 三道闸全过（Python: $PY）"
