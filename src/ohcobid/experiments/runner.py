@@ -37,7 +37,7 @@ from typing import Mapping, Sequence
 
 from ..agents.agent import Agent
 from ..baselines.base import BaseMethod, MethodResult, MethodResult
-from ..evaluation.metrics import TaskMetrics, collect_metrics, judge, summarize
+from ..evaluation.metrics import TaskMetrics, collect_metrics, judge, summarize, is_unreachable_error
 from ..evaluation.trace import TraceWriter
 from ..protocol.cross_check import FatalErrorKind
 from ..tasks.schemas import TaskSpec
@@ -336,7 +336,13 @@ def _run_once(
         for transport in transports.values():
             transport.stop()
 
-    outcome = judge(task, result.answer_text, execution_error=result.error)
+    # 传输层不可达 → F5（必须阻断），其余执行失败 → F3（不阻断）。
+    outcome = judge(
+        task,
+        result.answer_text,
+        execution_error=result.error,
+        unreachable=is_unreachable_error(result.error),
+    )
 
     if observe and result.selected_agent is not None:
         selected = next(

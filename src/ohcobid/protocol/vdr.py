@@ -37,6 +37,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from .cross_check import CheckStatus, CheckOutcome, FatalErrorKind, cross_check, evaluate_answer
+from .unreachable import F5_UNREACHABLE
 
 #: 阻断阈值：有效反对的权重达到它才允许阻断 Lock。
 BLOCKING_THRESHOLD = 0.6
@@ -58,7 +59,12 @@ class ObjectionStatus:
 
 
 #: F1–F4 的严重度规则表（规则判定，**不花模型调用**）。
-#: 执行类问题（F3）不是"答案错"，所以严重度低，不足以阻断 Lock。
+#: F3（对端在但执行失败）不是"答案错"，严重度低、不足以阻断 Lock —— 这合理，
+#: 因为我们知道它没答案。
+#:
+#: **但 F5（对端完全联系不上）必须阻断。** 两者不是一个「严重程度」问题，
+#: 而是**信息完整性**问题：F5 时我们根本不知道自己错过了什么异议。
+#: 2026-10-25 修正：F3 的定义里原本含「通信失败」，那是 F5 的语义，被错并进来了。
 class ExitReason:
     """异议「退出阻断状态」的五种原因（评审 09）。
 
@@ -101,6 +107,9 @@ SEVERITY_BY_KIND: dict[str, float] = {
     FatalErrorKind.F1_SCHEMA: 0.9,
     FatalErrorKind.F4_VERIFIABLE: 0.8,
     FatalErrorKind.F3_EXECUTION: 0.3,
+    #: 对端不可达 —— 与 F2（空回答）同级。
+    #: 区别不是「严重程度」，是「信息完整性」：F5 时我们根本不知道自己错过了什么异议。
+    F5_UNREACHABLE: 1.0,
 }
 DEFAULT_SEVERITY = 0.5
 

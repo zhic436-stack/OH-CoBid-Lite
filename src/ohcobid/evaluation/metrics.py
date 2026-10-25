@@ -26,6 +26,7 @@ from typing import Iterable, Sequence
 from ..baselines.base import MethodResult
 from ..llm.base import LLMClient
 from ..protocol.cross_check import CheckOutcome, CheckStatus, FatalErrorKind
+from ..protocol.unreachable import F5_UNREACHABLE, is_unreachable_error
 from ..tasks.schemas import TaskSpec
 from ..tasks.validators import run_validator
 from ..transport.base import Transport, TransportStats
@@ -92,16 +93,29 @@ class TaskMetrics:
         return cls(**{key: value for key, value in data.items() if key in known})
 
 
-def judge(task: TaskSpec, answer_text: str, *, execution_error: str | None = None) -> CheckOutcome:
+def judge(
+    task: TaskSpec,
+    answer_text: str,
+    *,
+    execution_error: str | None = None,
+    unreachable: bool = False,
+) -> CheckOutcome:
     """判定一次执行的正确性。
 
-    执行层面的失败（LLM 报错、通信失败）优先归为 F3 Execution Error，
-    不再交给 validator——此时答案文本本来就不具备可比性。
+    执行层面的失败优先归为 F3 Execution Error；**若失败原因是传输层不可达，
+    则归为 F5 Unreachable（严重度 1.0，必须阻断 Lock）**，不再交给 validator
+    ——此时答案文本本来就不具备可比性，而且我们不知道对端有没有异议。
+
+    :param unreachable: 由 ``is_unreachable_error(result.error)`` 得到。
+        显式传入而不是在函数内再判一次，是为了让调用方必须想过这个问题。
     """
     if execution_error is not None:
+        kind = (
+            F5_UNREACHABLE if unreachable else FatalErrorKind.F3_EXECUTION
+        )
         return CheckOutcome(
             ok=False,
-            kind=FatalErrorKind.F3_EXECUTION,
+            kind=kind,
             reason=execution_error,
             verifiable=False,
         )
