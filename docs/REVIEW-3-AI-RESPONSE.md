@@ -96,7 +96,12 @@ seeds: [0, 1, 2, 3, 4]              ✓
 
 ### 3. 鸿蒙端核心分布式能力仍未跑通
 
-**说得对。** `DSoftBusGateway.ets` 头部至今写着「未编译、未上机、多处 `【待核对】`」。
+> **⚠️ 2026-10-25 更新：评审说的这一点已经不成立了。**
+> 网关**已编译、已装进模拟器、已在设备上运行**；并且跑通了**两台真实模拟器之间的 Agent 协商**。
+> 真正仍然做不到的是 **DSoftBus 跨设备会话**（双模拟器各自 NAT，组播发现不通，已实测并落盘）。
+> 下面保留最初的回应，再补一节说明后来发生了什么。
+
+**（评审当时的判断是正确的）** `DSoftBusGateway.ets` 头部当时写着「未编译、未上机、多处 `【待核对】`」。
 
 **做了什么**（本轮修复两个真 bug）：
 
@@ -109,21 +114,54 @@ seeds: [0, 1, 2, 3, 4]              ✓
 | `pages/DistributedDemo` 未注册 | → 加入 `main_pages.json` |
 | 无入口 | → `Index.ets` 加「端侧分布式」按钮 |
 
-**还差什么**：**它仍然没有编译上机跑过** —— 本机没有 hvigor。
+**当时还差什么**：**它仍然没有编译上机跑过** —— 本机没有 hvigor。
 ⇒ **「代码里的错修了」和「它跑起来了」是两件事，我不混同。**
+
+#### 后来发生了什么（2026-10-25，同一天打通）
+
+| 里程碑 | 证据 |
+|---|---|
+| 补上 `build-profile.json5` + `hvigorfile.ts`，框架**第一次进入构建图** | `BUILD SUCCESSFUL` |
+| ArkTS **14 个类型错误清到 0**（含两个编造的类型名、4 处对象字面量、2 处解构） | `docs/OHOS-BUILD-HANDOVER.md` |
+| **HAP 编出来，装进模拟器，`state #FOREGROUND`** | `docs/evidence/` 的 hilog 实录 |
+| **网关真调到系统 API**：`StartDeviceDiscover` 执行、`devices=` 业务日志、桥监听 `127.0.0.1:9527` | `docs/C12-GATEWAY-RUN-RESULT.md` |
+| **两台模拟器**（MatePad Pro 13 @5555 / Mate X7 @5557），App 都装都跑都授权 | `docs/C14-C15-DUAL-EMULATOR-RESULT.md` |
+| **设备发起 A→B 连接**：A 主动 `connect` B 的桥，B 用本地 MT19937 算 Bid 回传 | `results/device-initiated-p2p.json`（`diff_count=0`）|
+| **跨设备 VDR 闭环**：Bid → allocate → 输家提异议 → `lock_disputed` | `results/cross-device-vdr.json`（`diff_count=0`）|
+| **断连/重连实测**：对端 `force-stop` → `unverifiable`；恢复后同一进程回到 `lock_disputed` | `results/disconnect-reconnect.json` |
+
+#### 真正仍然做不到的（不改口）
+
+| 项 | 为什么 |
+|---|---|
+| **DSoftBus 跨设备会话收发** | ❌ 双模拟器各自 NAT（都是 `10.0.2.15`），`nStackX` 组播发现不通，`devices=` 恒为空 |
+| **hichain 信任绑定** | ❌ 需要能发现到的对端，前提不成立 |
+| **跨两台物理主机** | ❌ 两台模拟器在同一台主机上 |
+| **arm64 真机** | ❌ 只有 x86_64 模拟器 |
+
+⇒ **真实跨设备走的是 TCP 桥（`hdc fport` + 设备发起连接），不是 DSoftBus。这条不能含糊。**
 
 ### 5. 「跨设备协商」≠「跨设备传输验证」
 
 **说得对，而且我们早就分开了**。见 `docs/ADAPTATION-EVIDENCE.md` 的 **3a / 3b** 两格：
 
 - **3a 跨节点传输（桥级）** ✅ 已完成：QEMU 双节点、双向 17 字节、`sessionId=1`
-- **3b Agent 级跨节点** ⚠️ **协议层已通，DSoftBus 层未做**：
-  `tools/two_node_agent_demo.py` 让两节点的 Bid 与 Objection 经桥接协议双向可达，
-  **但传输段是本地 TCP 网关，不是 DSoftBus；两个 QEMU 节点上仍没有 Agent**。
+- **3b Agent 级跨节点** → **2026-10-25 从 L2 升到 L3**（`docs/ADAPTATION-EVIDENCE.md` 已同步）：
+  **两台真实模拟器上各跑一个 App，设备 A 主动连设备 B**，B 用本地 `proposeBid`（MT19937）算 Bid 回传，
+  跑通跨设备 VDR 闭环（`lock_disputed`），与 Python 独立验算 `diff_count = 0`。
+  **⚠️ 但传输段是 `hdc fport` + TCP，不是 DSoftBus；且同一主机上的两个模拟器，不是跨机器。**
+
+  （最早的说法：「`tools/two_node_agent_demo.py` 让两节点的 Bid 与 Objection 经桥接协议双向可达，
+  但传输段是本地 TCP 网关、两个 QEMU 节点上仍没有 Agent」。那段描述的是 L2 阶段，已被上面取代。）
 
 ⇒ **我们从来没说过「多设备 Agent 完成真实协作」。**
 
 ### 6. 漏检率 0.60 → 0 存在指标循环验证
+
+> **口径补充（2026-10-25）**：那个 `0.60` 的分母是**全部运行**。
+> 按「错误中未检出」这个与字段名相符的定义，它是 **1.0000 → 0.0000**（100% → 0%）。
+> 两个口径都在 `docs/ATTRIBUTION.md` 第一节并列；完整推导见
+> `docs/UNDETECTED-ERROR-TWO-DENOMINATORS.md`。**下面关于「恒等式」的判断不受口径影响，仍然成立。**
 
 **说得对。** `docs/CORRECTION-UNDETECTED-RATE.md` 全文就是在承认这一点。
 
@@ -174,8 +212,8 @@ extraction 查原文 / planning 查依赖），**全程不读 `task.expected`**�
 |---|---|
 | **OpenHarmony 6.0.0.1 未验证** | 本机只有 7.0.0.105 镜像；6.0.0.1 的 QEMU 需自行编译，工具链不在 PATH |
 | **arm64 真机未验证** | 没有设备 |
-| **DSoftBus 网关未编译上机** | 没有 hvigor / DevEco 构建环境 |
-| **UI 状态刷新 bug** | 同上 |
+| ~~**DSoftBus 网关未编译上机**~~ | ✅ **2026-10-25 已解决**：补了 `build-profile.json5` + `hvigorfile.ts`，框架进入构建图，`BUILD SUCCESSFUL`，装进模拟器并 `state #FOREGROUND`（见第三节的更新表）|
+| ~~**UI 状态刷新 bug**~~ | ✅ **已修**：`DeviceRoster` 触发 → `BridgeServer` 转发 → Demo 刷新，设备上注册无崩溃（见 `docs/C13-REALTIME-REFRESH-BLOCKER.md`）。**但「真实上下线触发」仍无法验证**（双模拟器 NAT 发现不到对端）|
 | **主实验逐任务 trace 缺失** | 旧数据没存 `e2e_tasks/`；重跑 900 次要重花钱 |
 | **在线 checker 换 `self_proving` 需重跑** | 已做出替代品，但未替换主实验 |
 | **真实网络性能（时延/丢包/并发/长稳）** | 主实验 loopback；DSoftBus 只有桥级验证 |
