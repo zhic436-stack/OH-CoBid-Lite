@@ -279,6 +279,7 @@ python tools/dashboard_v2_server.py     # v2（展示层升级版）
 
 | 臂 | 任务成功率 | **未被发现的错误率** | 平均调用 | 平均 tokens |
 |---|---|---|---|---|
+| *（下表：`results/real_5seeds_explore.json`，exploration = 开；不开探索的同一批见文末说明）* | | | | |
 | `G0_single`（单 Agent） | 0.8667 | **0.1333** | 1 | 109.0 |
 | `G1_independent`（独立多 Agent） | 0.8667 | 0.1333 | 3 | 531.7 |
 | **`G3_full`（全机制）** | 0.8667 | **0.0000** | 1 | **117.2** |
@@ -288,6 +289,10 @@ python tools/dashboard_v2_server.py     # v2（展示层升级版）
 **结论（3 seed 复现）：交叉检查的作用是「让错的被拦下」，不是「让漏检率下降」。** 关掉它，错误不再被拦成 `lock_disputed`、会直接进入执行；开着时被拦成 `lock_disputed`。⚠️ **「未被发现的错误率」在本项目里是恒等式**（checker 与评分器同函数），`0.1333 → 0.0000` **不能归因给交叉检查的检测能力**。
 `exploration`（探索）与历史校准在本子集上**无差异**。代价 **+8.2 tokens（约 +7.5%）**、调用仍为 **1 次**
 （对比 `G1`：1 次对 3 次、117.2 对 531.7 tokens，约 1/4.5）。
+
+> ⚠️ **同一批 900 次有两个版本**：上表来自 `real_5seeds_explore`（exploration 开，G3 = 1.0000）；
+> 不开探索的 `real_5seeds_main` 里 **G3 = 0.9333，与单 Agent 完全相同**，且 `no_cross_check` 也是 1.0000。
+> 两者差别全部来自 exploration 开关 —— 见 [`docs/MAIN-EXPERIMENT-TWO-RUNS.md`](docs/MAIN-EXPERIMENT-TWO-RUNS.md)。
 
 样本：15 题，**3 个 seed（0、1、2）**，参数 `--no-debate`、真实模型，结论在 3 个 seed 上一致复现；
 成功率都是 0.8667（题集到顶了），所以要看的是漏掉的错误，不是成功率。
