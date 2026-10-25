@@ -91,6 +91,11 @@ python tools\ablation_2x2.py --analyze-existing
 
 两个开关都跑完了，四格产物全部入库（各 75 个 per-task + e2e.json）：
 
+> **「未发现」这个数的分母是「全部运行」，不是「错误数」。**
+> 15 题里 2 题错（成功率 0.8667 ⇒ 13.33% 错），
+> `0.1333` = 2/15；**换成「错误中未检出」是 2/2 = 1.0000**。
+> 两个口径的完整说明见 [`UNDETECTED-ERROR-TWO-DENOMINATORS.md`](UNDETECTED-ERROR-TWO-DENOMINATORS.md)。
+
 | 臂 | exploration=ON | exploration=OFF |
 |---|---|---|
 | `G0_single` | 0.8667 / 未发现 0.1333 / 1 次 / 109.0 tk | 0.8667 / 0.1333 / 1 / 108.8 |
@@ -99,6 +104,18 @@ python tools\ablation_2x2.py --analyze-existing
 | `G3_no_calibration` | 0.8667 / 0.0000 / 1 / 117.3 | 0.8667 / 0.0000 / 1 / 117.5 |
 
 ⇒ **有效机制＝交叉检查**（关掉即回到单 Agent 水平）；exploration 与 calibration 在本子集上无差异。
+
+> **换成「错误中未检出」口径再看一遍**（15 题里 2 题错）：
+>
+> | 臂 | 未发现/全部运行 | **未发现/错误数** |
+> |---|---|---|
+> | `G0_single` | 0.1333 | **1.0000**（2/2 全漏）|
+> | `G3_full` | 0.0000 | **0.0000**（0/2 全检出）|
+> | `G3_no_cross_check` | 0.1333 | **1.0000**（2/2 全漏）|
+> | `G3_no_calibration` | 0.0000 | **0.0000**（0/2 全检出）|
+>
+> **两个口径的结论方向一致**（交叉检查是唯一有效的开关），
+> 但「100% 全漏 vs 100% 全检出」比「13.33% vs 0%」更能说明差距。
 完整报告：[`../results/ablation-2x2-seed0-analysis/2x2-COMPLETE.md`](../results/ablation-2x2-seed0-analysis/2x2-COMPLETE.md)。
 边界：单 seed、15 题、`--no-debate` ⇒ 方向性证据，非显著性检验。
 
