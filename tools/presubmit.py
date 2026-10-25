@@ -45,6 +45,7 @@ CHECKS = [
     ("preflight --strict", [sys.executable, "tools/preflight.py", "--strict"]),
     ("死链", [sys.executable, "tools/check_links.py"]),
     ("表述一致性", [sys.executable, "tools/check_claim_consistency.py"]),
+    ("头条数字", [sys.executable, "tools/verify_headline_numbers.py"]),
 ]
 TESTS = ("全量测试", [sys.executable, "-m", "pytest", "tests/", "-q"])
 

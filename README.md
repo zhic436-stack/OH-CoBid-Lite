@@ -621,6 +621,7 @@ python tools/check_submission.py            # 提交材料自检
 python tools/check_l4_evidence.py           # L4 证据自检
 python tools/check_evidence_citations.py    # 证据引用自检
 python tools/check_claim_consistency.py   # 对外表述一致性（0 处冲突）
+python tools/verify_headline_numbers.py    # 首屏 12 个数字逐条从原始文件重算
 pwsh -File tools/run_artifact_checks.ps1        # 产物检查（含演示稿主张核验）
 ```
 

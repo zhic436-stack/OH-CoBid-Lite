@@ -1,0 +1,150 @@
+# -*- coding: utf-8 -*-
+"""一条命令核验 README 首屏与主结果表里的每一个头条数字。
+
+## 为什么需要它
+
+2026-10-25~26 这两轮，我在 README 里发现**两个没有出处的数字**：
+
+- `11 / 20` —— 全仓找不到支持 11 的数据（真实 10.3）
+- `47% 的文件是证据归档` —— 按任何口径都算不出来（真实 87.7%）
+
+**两个都在最显眼的位置，而且都比真实数字好看。**
+`tools/preflight.py` 的 G1 只校验 `0.xxxx` 形式的数字，**分式与百分数它抓不到**。
+
+这个脚本把「头条数字」逐条从原始文件重新算一遍，人不用记公式。
+
+## 用法
+
+```bash
+python tools/verify_headline_numbers.py
+```
+
+输出一张 `声明 / 复算 / 结论` 表；有任何不一致，退出码为 1。
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src"))
+
+from ohcobid.evaluation.metrics import TaskMetrics, summarize  # noqa: E402
+
+OK, BAD = "✓", "✗"
+rows: list[tuple[str, str, str, str]] = []
+
+
+def check(claim: str, recomputed: str, ok: bool, note: str = "") -> None:
+    rows.append((claim, recomputed, OK if ok else BAD, note))
+
+
+def load(rel: str):
+    p = ROOT / rel
+    return json.loads(p.read_text(encoding="utf-8")) if p.is_file() else None
+
+
+# ── 1. 900 次主实验：调用次数与 tokens（源 B = explore）──────────────
+explore = load("results/real_5seeds_explore.json")
+main = load("results/real_5seeds_main.json")
+if explore:
+    s = explore["summary"]
+    check("G3 平均调用 1 次", f"{s['G3_ohcobid_full']['mean_llm_calls']:.2f}",
+          abs(s["G3_ohcobid_full"]["mean_llm_calls"] - 1.0) < 1e-9)
+    check("G2 平均调用 6 次", f"{s['G2_debate']['mean_llm_calls']:.2f}",
+          abs(s["G2_debate"]["mean_llm_calls"] - 6.0) < 1e-9)
+    t3 = s["G3_ohcobid_full"]["mean_total_tokens"]
+    t2 = s["G2_debate"]["mean_total_tokens"]
+    check("G3 tokens 170.0（源 B）", f"{t3:.1f}", abs(t3 - 170.0) < 0.05)
+    check("Debate tokens 1413.4（源 B）", f"{t2:.1f}", abs(t2 - 1413.4) < 0.05)
+    check("G3 约为 Debate 的 1/8", f"1/{t2/t3:.1f}", round(t2 / t3, 0) == 8)
+
+# ── 2. 900 次主实验：被标记的比例 ────────────────────────────────
+if main:
+    s = main["summary"]
+    def marked(m: str) -> tuple[int, int]:
+        v = s[m]
+        n = v["runs"]
+        wrong = round((1 - v["task_success_rate"]) * n)
+        undet = round(v["undetected_error_rate"] * n)
+        return wrong - undet, wrong      # 被标记 = 错误 - 未被检出
+    mk, wr = marked("G3_ohcobid_full")
+    check("G3 错误答案被标记 10 / 10", f"{mk} / {wr}", (mk, wr) == (10, 10))
+    mk0, wr0 = marked("G0_single")
+    check("G0 错误答案被标记 0 / 10", f"{mk0} / {wr0}", (mk0, wr0) == (0, 10))
+    mk2, wr2 = marked("G2_debate")
+    check("G2 错误答案被标记 0 / 2", f"{mk2} / {wr2}", (mk2, wr2) == (0, 2))
+
+# ── 3. 难题集：0 / 20 与约 10 / 20 ───────────────────────────────
+g3_entered: list[int] = []
+for seed in ("s1", "s2", "s3"):
+    totals = {"runs": 0, "wrong": 0, "undet": 0}
+    for seg in ("1_4", "5_8", "9_12", "13_16", "17_20"):
+        j = load(f"results/h20-{seg}-{seed}/e2e.json")
+        if not j:
+            continue
+        fresh = summarize([TaskMetrics.from_dict(r) for r in (j.get("metrics") or [])])
+        v = fresh.get("G3_ohcobid_full")
+        if not v:
+            continue
+        n = v["runs"]
+        totals["runs"] += n
+        totals["wrong"] += round((1 - v["task_success_rate"]) * n)
+        totals["undet"] += round(v["undetected_error_rate"] * n)
+    if totals["runs"]:
+        g3_entered.append(totals["undet"])
+if g3_entered:
+    check("G3 错答进入执行 0 / 20（三 seed 各 20 题）",
+          " / ".join(str(x) for x in g3_entered) + "（每个 seed 20 题）",
+          all(x == 0 for x in g3_entered))
+
+g2 = load("results/h20-g2-all/e2e.json")
+if g2:
+    s2 = (g2.get("summary") or {}).get("G2_debate", {})
+    if s2:
+        n = s2["runs"]
+        wrong = round((1 - s2["task_success_rate"]) * n)
+        per20 = wrong / n * 20
+        check("Debate 错答进入执行 约 10 / 20",
+              f"{per20:.1f} / 20（{n} 次里错 {wrong}）", abs(per20 - 10.3) < 0.2)
+
+# ── 4. 文件构成：约 88% 是证据归档 ───────────────────────────────
+import subprocess
+try:
+    tracked = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True,
+                             text=True, encoding="utf-8").stdout.splitlines()
+    if tracked:
+        prefixes = ("engine/", "results/", "docs/evidence/", "adapters/ohos/evidence/")
+        ev = sum(1 for f in tracked if f.startswith(prefixes))
+        pct = 100 * ev / len(tracked)
+        check("约 88% 的跟踪文件是证据归档",
+              f"{ev}/{len(tracked)} = {pct:.1f}%", 85.0 <= pct <= 90.0)
+except (OSError, FileNotFoundError):
+    pass
+
+# ── 5. 交付 HAP 的大小与哈希 ──────────────────────────────────────
+hap = ROOT / "deliverables" / "OH-CoBid-Lite-terminal-unsigned.hap"
+if hap.is_file():
+    raw = hap.read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    short = digest[:8] + "…" + digest[-4:]
+    check("交付 HAP 的 sha256 与 README 一致",
+          f"{len(raw):,} 字节 / {short}", short in readme or digest in readme)
+
+# ── 输出 ─────────────────────────────────────────────────────────
+w = max(len(c) for c, _, _, _ in rows) if rows else 10
+print("=" * (w + 44))
+print(f"{'声明':<{w}}  {'复算':>20}  结论")
+print("=" * (w + 44))
+for claim, val, mark, note in rows:
+    print(f"{claim:<{w}}  {val:>20}  {mark} {note}")
+print("=" * (w + 44))
+bad = [r for r in rows if r[2] == BAD]
+if bad:
+    print(f"[结论] ✗ {len(bad)} 条对不上 —— 改文档或改数据，不能放着")
+    sys.exit(1)
+print(f"[结论] ✓ {len(rows)} 条全部对得上（每条都从原始文件重算）")
