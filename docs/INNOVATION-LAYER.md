@@ -116,7 +116,7 @@ src/ohcobid/transport/
 | 设备发现与信任 | hichain 配对 + CoAP 发现 | QEMU 双节点：两节点 `networkId`、`join` 返回码 | ✅ 已验证 |
 | 字节传输 | DSoftBus session | 双向 **17 字节**，`sessionId=1`，双端 `SEND_OK`/`RECEIVED` | ✅ 已验证 |
 | 原生应用运行 | ArkTS runtime + ArkUI | 模拟器实测：`install bundle successfully`、`state #FOREGROUND`、两张界面截图 | ✅ 已验证 |
-| ArkTS 侧网关 | DSoftBus 的 ArkTS API | `ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets`（833 行）| ✅ **已编译装机运行**；跨设备 A→B 协商跑通（`diff_count=0`）。**但 DSoftBus 会话本身在双模拟器上不通**（NAT），真实的跨设备走 TCP 桥 |
+| ArkTS 侧网关 | DSoftBus 的 ArkTS API | `ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets`| ✅ **已编译装机运行**；跨设备 A→B 协商跑通（`diff_count=0`）。**但 DSoftBus 会话本身在双模拟器上不通**（NAT），真实的跨设备走 TCP 桥 |
 | **真机** | — | — | ❌ **未部署** |
 
 ⇒ **OpenHarmony 在我们的链路里承受「传输 + 设备身份」两件事**，

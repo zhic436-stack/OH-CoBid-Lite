@@ -25,7 +25,7 @@
 | 原生 ArkTS 应用 | `ohos-app/entry/src/main/ets/pages/Index.ets` | ✅ 模拟器上真装真跑 |
 | 系统 API 调用 | `import http from '@ohos.net.http'`（`Index.ets:11`）| ✅ 服务端日志有 `libcurl-agent/1.0` |
 | 框架层 HAR 共享包 | `ohos-app/ohcobid-framework/`（`module.json5` 声明 `"type": "har"`）| ✅ `entry` 真实依赖 |
-| 软总线网关（ArkTS） | `ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets`（**833 行**）| ✅ **已编译装机运行，跨设备 A→B 跑通**（`diff_count=0`）| 未在设备运行** |
+| 软总线网关（ArkTS） | `ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets`| ✅ **已编译装机运行，跨设备 A→B 跑通**（`diff_count=0`）| 未在设备运行** |
 | 运行环境证据 | `docs/EMULATOR-RUN-RECORD.md` | ✅ OpenHarmony-7.0.0.105 / API 26 / x86_64 |
 
 **这一层调用过的系统 API（可审计）**：

@@ -45,7 +45,7 @@
 | 提供设备发现与组网（hichain 信任 + CoAP） | QEMU 双节点 run：`docs/CROSS-NODE-EVIDENCE.md`（两节点 networkId、join 返回码、sessionId=1） |
 | 提供字节传输通道（DSoftBus session） | 同上：双向 **17 字节**，`SEND_OK` / `RECEIVED` 双端记录 |
 | 承载原生 ArkTS 应用 | 模拟器实测：`install bundle successfully`、`state #FOREGROUND`、两张界面截图（`docs/EMULATOR-RUN-RECORD.md`） |
-| 提供 ArkTS 侧网关（把桥接协议接到 DSoftBus） | `ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets`（833 行）—— **2026-10-25 已从「仅编译」升到「编译 + 装机 + 运行」**，且跨设备 A→B 协商跑通（`lock_disputed`，`diff_count=0`）；**DSoftBus 会话本身仍未通**（双模拟器 NAT） |
+| 提供 ArkTS 侧网关（把桥接协议接到 DSoftBus） | `ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets`—— **2026-10-25 已从「仅编译」升到「编译 + 装机 + 运行」**，且跨设备 A→B 协商跑通（`lock_disputed`，`diff_count=0`）；**DSoftBus 会话本身仍未通**（双模拟器 NAT） |
 
 **与普通 Python 多 Agent 框架的实质区别**（这是评审真正要的）：
 
