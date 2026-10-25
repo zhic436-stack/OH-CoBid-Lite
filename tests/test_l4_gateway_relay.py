@@ -23,11 +23,28 @@ sys.modules[SPEC.name] = relay_module
 SPEC.loader.exec_module(relay_module)
 
 
+#: 本进程内已经发出去过的端口。
+#:
+#: 为什么需要：`bind(("127.0.0.1", 0))` 拿到的端口在 `close()` 之后立刻被系统回收，
+#: **下一次调用完全可能拿到同一个端口**。这个测试模块里一个用例就调 6 次
+#: （`:100-101` 两次设备端口、`:170-174` 两个 Agent 端口、`:193-194` 又是网关端口），
+#: 一旦撞号，被测进程 bind 就会失败 —— 表现为**偶发的** `test_relay_routes_...` 失败。
+#: 2026-10-25 在 477 项全量跑里复现过一次，单独跑却通过，就是这个原因。
+_USED_PORTS: set[int] = set()
+
+
 def _free_port() -> int:
-    sock = socket.socket()
-    sock.bind(("127.0.0.1", 0))
-    port = sock.getsockname()[1]
-    sock.close()
+    for _ in range(200):
+        sock = socket.socket()
+        try:
+            sock.bind(("127.0.0.1", 0))
+            port = sock.getsockname()[1]
+        finally:
+            sock.close()
+        if port not in _USED_PORTS:
+            _USED_PORTS.add(port)
+            return port
+    raise RuntimeError("连续 200 次都没拿到未使用过的端口")
     return port
 
 
