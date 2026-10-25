@@ -1,0 +1,91 @@
+# 未检出错误的两个分母（2026-10-25 审计）
+
+## 一、问题：字段名与实现的分母不一致
+
+`metrics.summarize` 里原本只有：
+
+```python
+"undetected_error_rate": mean(1.0 if item.error_detected is False else 0.0 for item in items)
+```
+
+**分母是「全部运行数」。** 而字段名（以及 Grading / 自查类论文的惯例）说的是
+「**错误中**未被检出的比例」——**分母应该是错误数**。
+
+| 字段 | 分母 | 含义 |
+|---|---|---|
+| `undetected_error_rate` | 全部运行数 | 未检出错误占**全部运行**的比例 |
+| `undetected_error_ratio`（新）| **错误数** | **错误中**未检出的比例 |
+
+**在错误率低的时候两者差别很大。** 100 次运行、5 次错、其中 1 次没检出：
+
+- `rate` = 1/100 = **0.01**
+- `ratio` = 1/5 = **0.20**
+
+**差 20 倍。**
+
+## 二、这不是文字游戏 —— 它把结论从「6.7%」变成「100%」
+
+用 `results/phase2A_baseline_v1/phase2A_baseline_v1.json`（180 行）重算：
+
+| 方法 | success | error_rate | `undetected_error_rate`（旧）| **`undetected_error_ratio`（新）** | 分子/分母 |
+|---|---|---|---|---|---|
+| G0_single | 0.9333 | 0.0667 | 0.0667 | **1.0000** | 2/2 |
+| G1_independent | 0.9333 | 0.0667 | 0.0667 | **1.0000** | 2/2 |
+| G2_debate | 0.9667 | 0.033333 | 0.033333 | **1.0000** | 1/1 |
+| **G3_ohcobid_full** | 0.9333 | 0.0667 | 0.0000 | **0.0000** | 0/2 |
+| G3_ohcobid_no_calibration | 0.9333 | 0.0667 | 0.0000 | **0.0000** | 0/2 |
+| **G3_ohcobid_no_cross_check** | 0.9333 | 0.0667 | 0.0667 | **1.0000** | 2/2 |
+
+### 这张表真正说了什么
+
+**旧的 `0.0667` 会被读成「6.7% 的错误没检出」，实际是「100% 的错误没检出」。**
+
+- **G0 / G1 / G2：一次都没检出**（各自出错 100% 漏过）
+- **G3：全部检出**（2 个错抓 2 个）
+- **G3 去掉 cross-check：退回全漏**（2 个错漏 2 个）
+
+**消融对照因此变得非常干净**：`cross_check` 是检出能力的唯一来源 ——
+去掉它，未检出率从 `0/2` 立刻退到 `2/2`。
+**去掉 calibration 不影响检出**（仍是 `0/2`），说明校准管的是另一件事。
+
+## 三、为什么没有改旧字段
+
+`results/phase2A_baseline_v1/summary.json` 的 `undetected_error_rate`
+被 `tests/test_vdr_isolation.py` 的 **L3 护栏**钉住（那是「G3 基线未变」的论证之一）。
+
+**改它会破坏冻结产物的一致性**，所以：
+
+- **旧字段的值一个都没动** ✓
+- **新增** `undetected_error_ratio` / `error_count` / `undetected_error_count` ✓
+- 四个新字段是**纯增量**，L3 护栏继续通过 ✓
+
+## 四、没有错误时返回 `None`，不是 `0.0`
+
+```python
+"undetected_error_ratio": (len(undetected) / len(errors) if errors else None)
+```
+
+**「0 个错误里有 0 个未检出」不是一个比例。** 报成 `0.0` 会让人误以为「检出力完美」。
+
+**这与 `docs/CORRECTION-UNDETECTED-RATE.md` 里那条撤回口径一致**：
+`0.0000` 在某些上下文里是**恒等式**（检测器与评分器同函数），不是「发现」。
+
+## 五、测试
+
+`tests/test_undetected_ratio.py`（4 个用例）：
+
+| 用例 | 钉住什么 |
+|---|---|
+| 错 2 次全没检出 | `ratio == 1.0`，而旧 `rate == 2/10` |
+| 错 2 次全检出 | `ratio == 0.0` |
+| 没有错误 | `ratio is None`（不是 0.0），旧 `rate == 0.0` |
+| 错 4 次漏 1 次 | `ratio == 0.25` |
+
+## 六、证据
+
+| 文件 | 内容 |
+|---|---|
+| `src/ohcobid/evaluation/metrics.py` | 新增三个字段 + 长注释说明分母差异 |
+| `results/phase2A_baseline_v1/phase2A_baseline_v1.json` | 180 行原始 metrics（本表由它重算）|
+| `tests/test_undetected_ratio.py` | 4 个用例 |
+| `docs/CORRECTION-UNDETECTED-RATE.md` | 已有的 `0.0000` 撤回口径 |

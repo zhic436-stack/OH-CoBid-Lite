@@ -196,14 +196,35 @@ def summarize(metrics: Sequence[TaskMetrics]) -> dict[str, dict]:
     report: dict[str, dict] = {}
     for method, items in sorted(grouped.items()):
         count = len(items)
+        errors = [item for item in items if not item.correct]
+        undetected = [item for item in errors if item.error_detected is False]
         report[method] = {
             "runs": count,
             "task_success_rate": sum(1 for item in items if item.correct) / count,
             "error_rate": mean(0.0 if item.correct else 1.0 for item in items),
-            # 修正后 H4 的度量：错误中"没有被发现"的比例（越低越好）
+            # ⚠️ 下面这个字段的名字与实现**不一致**，2026-10-25 审出来了：
+            #
+            #   `undetected_error_rate` 的分母是「**全部运行数**」，
+            #   所以它算的是「未检出错误占全部运行的比例」；
+            #   而字段名（以及 Grading 论文里的惯例）说的是「**错误中**未被检出的比例」。
+            #
+            # 两者的差别在错误率低时**很大**：100 次运行 5 次错、1 次没检出时，
+            # 名字语义是 1/5 = 0.20，实现语义是 1/100 = 0.01。
+            #
+            # 已冻结果（`phase2A_baseline_v1/summary.json`）里这个字段被 L3 护栏钉住，
+            # **所以这里不改它的值**，而是新增下面那个名字语义正确的字段。
             "undetected_error_rate": mean(
                 1.0 if item.error_detected is False else 0.0 for item in items
             ),
+            #: **未检出错误 / 总错误数** —— 与字段名相符的定义（越低越好）。
+            #: 没有错误时返回 `None`（而不是 0.0）——「0 个错误里有 0 个未检出」
+            #: 不是一个比例，把它报成 0.0 会让人误以为「检出力完美」。
+            "undetected_error_ratio": (
+                len(undetected) / len(errors) if errors else None
+            ),
+            #: 绝对数，便于核对上面两个比例的分母。
+            "error_count": len(errors),
+            "undetected_error_count": len(undetected),
             "mean_messages_sent": mean(item.messages_sent for item in items),
             "mean_bytes_sent": mean(item.bytes_sent for item in items),
             "mean_llm_calls": mean(item.llm_calls for item in items),
