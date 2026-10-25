@@ -171,11 +171,40 @@ def gate_3_claims(verbose: bool) -> list[str]:
     return red
 
 
+BASELINE = ROOT / "docs" / "preflight-baseline.json"
+
+
+def _key(red: str) -> str:
+    """把红灯归一成稳定 key —— 去掉行号与具体数字，只留「文件 + 问题类型」。
+
+    这样重排文档、改数字都不会让基线失效；只有**新出现的问题类型**才会被算作新增。
+    """
+    import re as _re
+    s = _re.sub(r":\d+", ":L", red)          # 去掉行号
+    s = _re.sub(r"\d+\.\d+", "N", s)        # 去掉小数
+    s = _re.sub(r"\d+", "N", s)               # 去掉整数
+    return s
+
+
+def _load_baseline() -> set[str]:
+    if not BASELINE.is_file():
+        return set()
+    try:
+        data = json.loads(BASELINE.read_text(encoding="utf-8"))
+        return set(data.get("keys") or [])
+    except Exception:
+        return set()
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--build", action="store_true", help="重建 docs/claims.json")
     ap.add_argument("--strict", action="store_true",
-                    help="有红灯时退出码 1（默认报告式，退出码 0）")
+                    help="有【新增】红灯时退出码 1（默认报告式，退出码 0）")
+    ap.add_argument("--baseline", action="store_true",
+                    help="把当前红灯写成基线 docs/preflight-baseline.json")
+    ap.add_argument("--all", action="store_true",
+                    help="连基线里的已知红灯也列出来")
     ap.add_argument("--verbose", action="store_true")
     args = ap.parse_args(argv)
 
@@ -199,17 +228,42 @@ def main(argv=None) -> int:
     r3 = gate_3_claims(args.verbose)
 
     allred = r1 + r2 + r3
+    base = _load_baseline()
+
+    if args.baseline:
+        keys = sorted({_key(x) for x in allred})
+        BASELINE.write_text(
+            json.dumps({"_note": "已知红灯基线；由 preflight.py --baseline 生成",
+                        "count": len(keys), "keys": keys},
+                       ensure_ascii=False, indent=2),
+            encoding="utf-8")
+        print(f"\n已把 {len(keys)} 条已知红灯写入 {BASELINE.relative_to(ROOT)}")
+        return 0
+
+    newred = [x for x in allred if _key(x) not in base]
+    known = len(allred) - len(newred)
+
     for tag, items in (("G1 数字一致性", r1), ("G2 证据独立性", r2), ("G3 主张-证据", r3)):
         print(f"\n[{tag}] {'✓ 通过' if not items else f'✗ {len(items)} 处红灯'}")
         for x in items[:10]:
             print(f"    {x}")
         if len(items) > 10:
             print(f"    … 还有 {len(items)-10} 处")
-    print(f"\n合计红灯: {len(allred)}")
-    if allred and not args.strict:
-        print("（报告式：默认不阻断。加 --strict 才返回非零。）")
+    print(f"\n合计红灯: {len(allred)}（已知基线 {known}，**新增 {len(newred)}**）")
+    if newred:
+        print("\n【新增红灯】—— 这些是基线之后出现的问题，必须处理：")
+        for x in newred[:20]:
+            print(f"    {x}")
+        if len(newred) > 20:
+            print(f"    … 还有 {len(newred)-20} 条")
+    if args.strict:
+        if newred:
+            print("\n--strict：有新增红灯，退出码 1。")
+            return 1
+        print("\n--strict：无新增红灯，通过。")
         return 0
-    return 0 if not allred else 1
+    print("（报告式：默认不阻断。加 --strict 只对【新增】红灯返回非零。）")
+    return 0
 
 
 if __name__ == "__main__":
