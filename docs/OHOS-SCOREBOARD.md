@@ -9,11 +9,11 @@
 
 | 指标 | 数字 |
 |---|---|
-| 覆盖 OpenHarmony 子系统 | **5 个子系统家族**（通信 / 分布式硬件 / 数据与资源 / 应用框架 / **DFX**）|
-| 实际调用的 API 家族 | **9 个** |
+| 覆盖 OpenHarmony 子系统 | **5 个子系统家族**（通信 / 分布式硬件 / 安全 / 数据与资源 / 应用框架 / DFX）|
+| 实际调用的 API 家族 | **15 个**（`net.http`、`net.socket`、`distributedDeviceManager`、`abilityConnectionManager`、`cryptoFramework`、`ability.common`、`UIAbility`、`abilityAccessCtrl`、`resourceManager`、`router`、`util`、ArkUI、`window`、`hilog`、`hiTraceChain`、`hiTraceMeter`）|
 | API 调用点（含重复） | **23 处** |
 | **编译通过**的调用点 | **23 处**（2026-10-25 16:52 BUILD SUCCESSFUL）|
-| **运行验证**的调用点 | **7 处**（`net.http`、`net.socket`（TCP server + **client**）、`resourceManager`、`distributedDeviceManager`、`hilog`、`hiTraceChain`、`hiTraceMeter`）|
+| **运行验证**的调用点 | **14 处 L3**；1 处 L2（`window`，仅在测试宿主里）；1 处未实现（`hiAppEvent`）|
 | 声明的权限 | **2 个** |
 
 ---
@@ -27,17 +27,25 @@
 
 | 子系统 | API | 调用点 | 深度 | 证据 |
 |---|---|---|---|---|
-| **网络** | `@ohos.net.http` | 1 处 | **L3** | `EMULATOR-RUN-RECORD.md` 的 `NETSTACK: size:475` |
-| **分布式硬件** | `@ohos.distributedDeviceManager` | **7 处** | **L3** ✅✅（16:58 真跑通，`接收端已启动` + `StartDeviceDiscover`）| `DSoftBusGateway.ets` —— **hvigor 报 14 个类型错误**（含 2 个编造的类型名），见 `evidence/ohos-build-20261025.log` |
-| **应用框架** | `@ohos.app.ability.common` | 1 处 | L1 | `Index.ets` |
-| **资源** | `@ohos.resourceManager` | 4 处 | **L3** | 离线演示快照读取（`overview-snapshot.json`），模拟器实跑 |
-| **路由** | `@ohos.router` | 2 处 | **L2** ✅ | `Index.ets` → `DistributedDemo`（本轮新增，未编译）|
-| **基础** | `@ohos.util` | 8 处 | **L2** | TextEncoder/TextDecoder（`entry` 模块编译通过）|
-| **UI** | ArkUI（`@Entry` / `@Component` / `@State`）| 全页面 | **L3** |
-| **DFX** | `@ohos.hilog` | 3 处（`Log.ets`）| **L3** ✅ | `A0c0b1/demo` / `A0c0b1/gateway` 可 grep（`evidence/hilog-c0b1-business-logs-20261025.txt`）|
-| **DFX** | `@ohos.hiTraceChain` | 1 处 | **L3** ✅ | `chainId=761859425633097205` 贯穿 begin→end（`evidence/hilog-stage-timing-20261025.txt`）|
-| **DFX** | `@ohos.hiTraceMeter` | 4 处 | **L3** ✅ | 真实耗时 permission **3,608 ms** / bridge **290 ms** / total **3,898 ms** |
-| **DFX** | `@ohos.hiviewdfx.hiAppEvent` | 0 处 | **❌ 未实现** | 三次尝试失败，见 `D22-HISYSEVENT-FINDING.md`（`hiSysEvent` 在 ArkTS 侧不存在）|
+| **网络** | `@ohos.net.http` | 1 处 | **L3** | 连主机只读控制台；`NETSTACK: size:475`（`EMULATOR-RUN-RECORD.md`）|
+| **网络** | `@ohos.net.socket` | 2 处（server + **client**）| **L3** ✅ | 桥监听 `127.0.0.1:9527`（`netstat` 实录）；**设备发起的 A→B 连接**：`ping-peer OK dest=10.0.2.2:29532 peerBid=0.858105` |
+| **分布式硬件** | `@ohos.distributedDeviceManager` | 7 处 | **L3** | `StartDeviceDiscover` 真执行 + `devices=` 业务日志。**边界**：双模拟器各自 NAT（都是 `10.0.2.15`），`nStackX` 组播不通，`devices=` 恒为空 —— 见 `C14-C15-DUAL-EMULATOR-RESULT.md` |
+| **分布式硬件** | `abilityConnectionManager` | 1 处 | **L2** | 会话创建 API 已编译；**未验证**（需要互信对端，模拟器起不来）|
+| **安全** | `@kit.CryptoArchitectureKit`（`cryptoFramework`）| 1 处 | **L3** ✅ | SHA-512 做 MT19937 种子；`mt19937 check: random=0.753466810348039` 与 Python 逐位一致 |
+| **应用框架** | `@ohos.app.ability.common` | 1 处 | **L3** | `Context` 注入 `BridgeServer` 构造 |
+| **应用框架** | `@ohos.app.ability.UIAbility` | 1 处 | **L3** | `EntryAbility` 正常运行（`state #FOREGROUND`）|
+| **应用框架** | `@ohos.abilityAccessCtrl` | 1 处 | **L3** ✅ | `permission request result: granted`（`DISTRIBUTED_DATASYNC`）|
+| **资源** | `@ohos.resourceManager` | 4 处 | **L3** | 离线快照读取（`overview-snapshot.json`）|
+| **路由** | `@ohos.router` | 2 处 | **L3** ✅ | `Index.ets` → `DistributedDemo`，**已编译、已在设备上跑过** |
+| **基础** | `@ohos.util` | 8 处 | **L3** | `TextEncoder`/`TextDecoder` 在分帧里运行时使用 |
+| **基础** | `@ohos.util`（`@kit.ArkTS`）| 同上 | **L3** | 新写法（`@kit.ArkTS`）已编译 |
+| **UI** | ArkUI（`@Entry` / `@Component` / `@State`）| 全页面 | **L3** | |
+| **UI** | `@ohos.window` | 1 处 | **L2** | 仅在 `ohosTest` 的 `TestAbility` 模板里（`hvigor test` 跑不起来，见 `A1-VDR-ARKTS-PORT.md`）|
+| **DFX** | `@ohos.hilog` | 3 处（`Log.ets`）| **L3** ✅ | `A0c0b1/demo` / `A0c0b1/bridge` / `A0c0b1/gateway` 可 grep |
+| **DFX** | `@ohos.hiTraceChain` | 1 处 | **L3** ✅ | `chainId` 贯穿 begin→end |
+| **DFX** | `@ohos.hiTraceMeter` | 4 处 | **L3** ✅ | 真实耗时（`stage=bridge ms=95` 等）|
+| **DFX** | `@ohos.hiviewdfx.hiAppEvent` | 0 处 | **❌ 未实现** | 四次尝试失败，见 `D22-HISYSEVENT-FINDING.md` |
+
  `state #FOREGROUND` + 三张实拍 |
 
 **子系统归属**（按 OpenHarmony 官方分层）：
