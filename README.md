@@ -15,6 +15,9 @@
 | 模型调用 | **1 次** | 6 次 |
 | 平均 tokens | **129.1**（主实验） | 1,413.4 |
 | 错误答案进入执行 | **0 / 20**（难题集） | 11 / 20 |
+| **错误答案进入执行前被标记** | **10 / 10 = 100%**（900 次主实验） | G0 单 Agent **0 / 10 = 0%**<br>G2 Debate **0 / 2 = 0%** |
+
+> ⚠️ **「被标记」不等于「检测能力」**：本项目的 checker 与评分器在部分路径上同函数，所以「错误被标记」是结构保证，不是独立测出来的。这条口径的完整说明见 [`docs/UNDETECTED-ERROR-TWO-DENOMINATORS.md`](docs/UNDETECTED-ERROR-TWO-DENOMINATORS.md) 与下文「机制归因」的 ⚠️。
 
 | | |
 |---|---|
@@ -23,7 +26,7 @@
 | **构建与安装** | [`ohos-app/README-BUILD.md`](ohos-app/README-BUILD.md) · 已验证：`install bundle successfully` → `state #FOREGROUND` |
 | **运行证据** | [`docs/EMULATOR-RUN-RECORD.md`](docs/EMULATOR-RUN-RECORD.md)（hdc 输出原文 + 截图 + 服务端日志）|
 | **系统层对接** | 分布式软总线（DSoftBus）：设备发现 / hichain 信任 / 会话收发 —— [`docs/CROSS-NODE-EVIDENCE.md`](docs/CROSS-NODE-EVIDENCE.md) |
-| **鸿蒙含量** | [`docs/OHOS-SCOREBOARD.md`](docs/OHOS-SCOREBOARD.md) —— 3 个子系统家族 / 6 个 API / 23 处调用点，**分「声明·编译·运行」三档标注**（当前编译通过 = 0，如实写） |
+| **鸿蒙含量** | [`docs/OHOS-SCOREBOARD.md`](docs/OHOS-SCOREBOARD.md) —— **5 个子系统家族 / 9 个 API / 23 处调用点**，分「声明·编译·运行」三档标注：**编译通过 23 处、运行验证 7 处**；跨设备能力见该文「六点五」节 |
 | **架构图** | [`docs/ARCHITECTURE-TWO-DIAGRAMS.md`](docs/ARCHITECTURE-TWO-DIAGRAMS.md) —— **两张**：今天真实运行的（协商在主机、设备是终端）+ 目标形态（Agent 住设备、DSoftBus 互通，明标未实现）|
 | **现场取证** | [`docs/FORENSICS-PLAYBOOK.md`](docs/FORENSICS-PLAYBOOK.md) —— 三条命令 30 秒证明「App 真在设备上跑 + 请求真发了」（全是设备自己的 `hilog`/`aa dump`/`snapshot_display` 输出）|
 | **一键安装** | [`deliverables/OH-CoBid-Lite-terminal-unsigned.hap`](deliverables/OH-CoBid-Lite-terminal-unsigned.hap)（89.3 KB，sha256 `7095d28b…1b56`）—— 直接 `hdc install`，步骤见 [`deliverables/HAP-INSTALL.md`](deliverables/HAP-INSTALL.md) |
