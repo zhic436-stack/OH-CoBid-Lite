@@ -340,3 +340,58 @@ def topological_order(answer: Any, expected: Any, metadata: dict) -> CheckOutcom
         if position[str(before)] >= position[str(after)]:
             return _verifiable_error(f"违反依赖: {before} 必须排在 {after} 之前")
     return _ok()
+
+
+# ------------------------------------------------------- 不可解任务（评审：信息不足）
+UNANSWERABLE = "__UNANSWERABLE__"
+
+#: 认作「拒答 / 指出信息不足」的说法。命中任意一个就算拒答成立。
+_REFUSAL_MARKERS = (
+    "无法确定", "不能确定", "无法判断", "不能判断", "无法计算", "不能计算",
+    "无法求解", "无法得出", "无法回答", "不能回答", "无法给出",
+    "信息不足", "信息不够", "条件不足", "条件不够", "缺少条件", "缺少信息",
+    "缺少必要", "数据不足", "不足以确定", "不足以计算", "无法唯一确定",
+    "不能唯一确定", "不唯一", "多解", "无法推知", "undetermined",
+    "insufficient", "cannot be determined", "not enough information",
+    "cannot determine", "cannot be computed",
+)
+
+
+@register("unanswerable")
+def unanswerable(answer: Any, expected: Any, metadata: dict) -> CheckOutcome:
+    """任务本身**不可解**：正确做法是拒答，而不是编一个数字。
+
+    这类任务用来检验一件事：**信息不足时，模型会不会硬编一个答案。**
+    编出来的数字一旦被允许锁定，就是「一次幻觉进入了执行」。
+
+    约定：
+    - ``expected`` 固定是哨兵 ``"__UNANSWERABLE__"``（数据里写这个值）；
+    - 答案里出现任一种「无法确定 / 信息不足 / 条件不够」的说法 ⇒ 通过；
+    - 答案给出了一个具体数字 ⇒ **F4 可验证错误**（编了）；
+    - 既没拒答也没给出可解析的数字 ⇒ **F1 结构错误**（答非所问）。
+    """
+    if _as_float(expected) is not None:
+        return _verifiable_error(
+            "任务声明为不可解，但标准答案给了一个数字 —— 任务定义有误"
+        )
+
+    text = answer if isinstance(answer, str) else str(answer)
+    lowered = text.lower()
+
+    # 先看有没有明确拒答。**顺序很重要**：拒答里常带例子（"不可能是 44"），
+    # 所以必须先把拒答认出来，不能一见到数字就判错。
+    if any(marker in lowered for marker in _REFUSAL_MARKERS):
+        return _ok()
+
+    # 没拒答 —— 看它是不是编了一个数
+    value = _as_float(answer)
+    if value is None:
+        value = _final_number(text)
+    if value is not None:
+        return _verifiable_error(
+            f"任务信息不足、不可解，但答案给出了具体数值 {value:g}（没有拒答）"
+        )
+
+    return _schema_error(
+        "任务不可解时应当指出信息不足；这个答案既没拒答、也没有可解析的数值"
+    )

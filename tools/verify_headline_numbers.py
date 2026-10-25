@@ -440,10 +440,13 @@ if _report.is_file() and _ver.is_file():
                  encoding="utf-8", errors="replace")
     _m = _re.search(r"checks=(\d+) failed=(\d+)", _p.stdout or "")
     _struct = int(_m.group(1)) if _m else -1
-    _declared = "104" if "checks=104 failed=0" in _rtxt else (
-        "87" if "checks=87 failed=0" in _rtxt else "?")
+    # 同样从文本解析，不写死允许值（理由见下面测试数那条的注释）
+    _ms = _re.search(r"checks=(\d+) failed=(\d+)", _rtxt)
+    _declared = _ms.group(1) if _ms else "?"
+    _declared_failed = _ms.group(2) if _ms else "?"
     check("检查报告里的结构检查数 == 实跑",
-          f"报告 {_declared} / 实跑 {_struct}", _declared == str(_struct))
+          f"报告 checks={_declared} failed={_declared_failed} / 实跑 checks={_struct}",
+          _declared == str(_struct) and _declared_failed == "0")
     # 测试数
     _q = _sp.run([_sys.executable, "-m", "pytest", "tests/", "--collect-only", "-q"],
                  cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
@@ -452,8 +455,12 @@ if _report.is_file() and _ver.is_file():
         _mm = _re.match(r"tests/.+\.py:\s*(\d+)$", _ln.strip())
         if _mm:
             _tot += int(_mm.group(1))
-    _declared_t = "506" if "506 passed" in _rtxt else (
-        "363" if "363 passed" in _rtxt else "?")
+    # **从文本里解析，不写死**。
+    # 第一版写的是「506 或 363，否则 '?'」——把允许值写死在检查里，
+    # 于是我把测试数改成 521 之后，检查立刻变成「报告 ? / 实收集 521」并误报红。
+    # 那和「改一个词就能关掉护栏」是同一类毛病：检查里不该出现它要检查的那个值。
+    _mt = _re.search(r"(\d+)\s*passed", _rtxt)
+    _declared_t = _mt.group(1) if _mt else "?"
     check("检查报告里的测试数 == 实际收集数",
           f"报告 {_declared_t} / 实收集 {_tot}", _declared_t == str(_tot))
 # ── 输出 ─────────────────────────────────────────────────────────

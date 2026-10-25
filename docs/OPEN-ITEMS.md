@@ -33,7 +33,7 @@
 | 11 | **Agent 级跨节点是本地 TCP 网关，不是 DSoftBus** | 本轮 | **2026-10-25 进展**：3b 已升到 **L3** —— 两台真实模拟器各跑一个 App，A 主动连 B，B 本地算 Bid，VDR 闭环 `lock_disputed`，`diff_count=0`。**但传输层仍然是 TCP 桥，不是 DSoftBus**（DSoftBus 在双模拟器上因 NAT 不可行）| 真做需两台 OpenHarmony 真机（工具链已不在 PATH）|
 | 12 | **C 桥断线重连未做** | 第 4 件 | Python 侧已做，C 桥侧未做 | `aarch64-linux-gnu-gcc` 与 `zig` 均不在 PATH |
 | 13 | ~~**外部基准缺失**~~（评审 07）| 评审 | ✅ **已做（2026-10 上旬）** | GSM8K test 前 20 题（**未筛选**、按原顺序），答案取自数据集的 `#### N`，判分 `numeric_exact`；数据集 sha256 已钉住。真模型 deepseek-chat、seed=1：**G0 0.7000 / G1 0.8000 / G3 0.7500**。三条结论写在 `docs/EXTERNAL-BENCHMARK-GSM8K.md`：①GSM8K 确实比自建集难（0.70/0.75 vs 0.9333）②**投票比 G3 准 1 题，但贵 3 倍**③G3 的 5 个错答全部 `lock_disputed`（**恒等式，不是检测能力**）。**边界**：n=20、单 seed，只到方向性强度；且只覆盖 6 类任务里的 1 类 |
-| 14 | **更难 / 信息不完整 / 误导性证据的任务缺失**（评审 03）| 评审 | 未做 | 需要新任务集 |
+| 14 | **更难 / 信息不完整 / 误导性证据的任务缺失**（评审 03）| 评审 | **一半已做、一半刚补** | **① 陷阱题集已完成并跑过真模型**：`datasets/tasks_traps.json` 12 题（信息不完整但可倒推 4 / 误导性证据 4 / 多约束 4），deepseek-chat seed=1：**G0 0.75 / G1 0.75 / G3 0.8333**，G3 唯一高出的地方在「多约束」（3/4 vs 2/4），n=12 单 seed 只能当方向。详见 `docs/REVIEW-10-RESPONSE.md` 第 104 行起。**② 真·不可解题集刚补（2026-10-26）**：`datasets/tasks_unanswerable.json` 8 题，`expected` 为哨兵 `__UNANSWERABLE__`，新加 `unanswerable` validator —— 拒答判过、**硬编数字判 F4 可验证错误**、答非所问判 F1。**但这一组还没跑真模型**（跑 mock 没意义：mock 不会编造），所以没有任何成功率数字。设计与规则见 `docs/UNANSWERABLE-TASKSET.md`，边界守 `tests/test_unanswerable_tasks.py` |
 
 ## 本轮已关闭
 
