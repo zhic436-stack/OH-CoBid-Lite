@@ -6,21 +6,15 @@
 > （`install bundle successfully` → `state #FOREGROUND`，hdc 输出原文见
 > [`docs/EMULATOR-RUN-RECORD.md`](docs/EMULATOR-RUN-RECORD.md)）。
 
-⚠️ **界面「状态」显示「未连接」，但请求其实成功了。** 这不是辩解，有日志：
 
-```
-10-25 13:00:31.769  NETSTACK: [http_exec.cpp:882]
-  taskid=-2147483644, size:475, dns:0.053, connect:1.384, tls:0.000
-```
+> **一句话**：模型只给结论与证据，判定交给程序侧规则校验器。
+> 一次协商 **1 次模型调用**、**129 tokens**、**错误答案不进入执行**。
 
-**`size:475`** —— 而 `/api/overview` 的响应是 **469 字节**。App 不仅发出了请求，还收到了响应。
-`uitest dumpLayout` 也确认「连接」按钮存在且 `enabled: true`（`origBounds [2727,388][2848,468]`），
-点击返回 `No Error`。
-
-⇒ **这是 ArkUI 侧状态没跟着响应刷新的 bug，不是网络失败。**
-修它需要 **DevEco Studio / hvigor** 重新编译 ArkTS，**本机不可用**，所以**登记为已知缺陷**，
-不做假装修好。完整证据：[`docs/EMULATOR-RUN-RECORD.md`](docs/EMULATOR-RUN-RECORD.md)
-（含 `hilog` 原文、`uitest` 坐标、三张实拍）。
+| 一个任务 | 我们 | 一轮 Debate |
+|---|---|---|
+| 模型调用 | **1 次** | 6 次 |
+| 平均 tokens | **129.1**（主实验） | 1,413.4 |
+| 错误答案进入执行 | **0 / 20**（难题集） | 11 / 20 |
 
 | | |
 |---|---|
@@ -30,8 +24,6 @@
 | **运行证据** | [`docs/EMULATOR-RUN-RECORD.md`](docs/EMULATOR-RUN-RECORD.md)（hdc 输出原文 + 截图 + 服务端日志）|
 | **系统层对接** | 分布式软总线（DSoftBus）：设备发现 / hichain 信任 / 会话收发 —— [`docs/CROSS-NODE-EVIDENCE.md`](docs/CROSS-NODE-EVIDENCE.md) |
 
-**边界先说在前面**：协商在主机侧运行，鸿蒙端是**交互控制台 + 分布式传输通道**；
-**未在 OpenHarmony 真机部署**。适配能力的五格证据见 [`docs/ADAPTATION-EVIDENCE.md`](docs/ADAPTATION-EVIDENCE.md)。
 
 **这个应用的创新不在内核或驱动层，在「协作协议 + 异议门控」层** ——
 完整回答见 [`docs/INNOVATION-LAYER.md`](docs/INNOVATION-LAYER.md)（先列不在哪一层，再列在哪一层）。
@@ -658,3 +650,43 @@ python -m pytest -q --ignore=tests/test_bridge_channel_evidence.py --ignore=test
 
 历史证据里出现的 `709 passed` 是**引擎那一轮** `canonical pytest -q` 的记录，**口径包含 `engine/` 侧测试**，
 不是"任何人 clone 下来跑默认 pytest 就能复现 709"。我们选择把这条写清楚，而不是拿它当免检徽章。
+
+---
+
+# 边界与已知限制（**从这里开始都是「不能主张什么」**）
+
+> 上面是能力；这一节是**边界**。放在文末不是藏，是因为它要在你了解能力之后才有意义。
+
+## 鸿蒙端
+
+**鸿蒙端定位**：协商在主机侧运行，鸿蒙端是**交互控制台 + 分布式传输通道**；**未在 OpenHarmony 真机部署**。适配能力的五格证据见 [`docs/ADAPTATION-EVIDENCE.md`](docs/ADAPTATION-EVIDENCE.md)。
+
+
+**界面「状态」显示「未连接」，但请求其实成功了。** 这不是辩解，有日志：
+
+```
+10-25 13:00:31.769  NETSTACK: [http_exec.cpp:882]
+  taskid=-2147483644, size:475, dns:0.053, connect:1.384, tls:0.000
+```
+
+**`size:475`** —— 而 `/api/overview` 的响应是 **469 字节**。App 不仅发出了请求，还收到了响应。
+`uitest dumpLayout` 也确认「连接」按钮存在且 `enabled: true`，点击返回 `No Error`。
+
+⇒ **这是 ArkUI 侧状态没跟着响应刷新的 bug，不是网络失败。**
+修它需要 **DevEco Studio / hvigor** 重新编译 ArkTS，**本机不可用**，所以**登记为已知缺陷**。
+完整证据：[`docs/EMULATOR-RUN-RECORD.md`](docs/EMULATOR-RUN-RECORD.md)。
+
+## 不能主张的事
+
+| 不能主张 | 为什么 |
+|---|---|
+| 「未被发现的错误率 0.0000 是实验发现」| **恒等式**：checker 与评分器同函数、同 `task.expected` |
+| 「交叉检查提升了成功率」| 关掉它成功率不变（主实验里 `no_cross_check` 也是 0.9333）|
+| 「G3 准确率最高」| 异构实验与 GSM8K 上，**多数投票都更准** |
+| 「多 Agent 跨节点已验证」| 只有**桥级传输层**；Agent 级跨节点用的是本地 TCP 网关 |
+| 「在 OpenHarmony 真机部署过」| **未部署**；只有模拟器 |
+| 「外部基准上验证了机制优势」| GSM8K n=20 单 seed，只覆盖**数学类** |
+
+## 已知未做
+
+完整清单在 [`docs/OPEN-ITEMS.md`](docs/OPEN-ITEMS.md)（**14 条**，含「谁发现、现状、卡在哪」）。
