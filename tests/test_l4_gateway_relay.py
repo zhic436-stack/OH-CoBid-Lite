@@ -30,21 +30,40 @@ SPEC.loader.exec_module(relay_module)
 #: （`:100-101` 两次设备端口、`:170-174` 两个 Agent 端口、`:193-194` 又是网关端口），
 #: 一旦撞号，被测进程 bind 就会失败 —— 表现为**偶发的** `test_relay_routes_...` 失败。
 #: 2026-10-25 在 477 项全量跑里复现过一次，单独跑却通过，就是这个原因。
+#: 本模块已经发出去过的端口。
 _USED_PORTS: set[int] = set()
+
+#: 端口从这里往上找。
+#:
+#: **为什么不用 `bind(("127.0.0.1", 0))`**：那样拿到的是**操作系统的临时端口**
+#: （Windows 上是 49152–65535）。同一个 pytest 进程里其它测试模块
+#: （`test_transport_faults` 等）也在用同样的手法拿端口，
+#: **于是两个模块可能拿到同一个号** —— 表现为「单独跑必过、全量跑偶发失败」。
+#:
+#: 2026-10-26 之前只做了**模块内**去重（`_USED_PORTS`），修不掉跨模块撞号；
+#: 这次改成从一个固定高位段顺序取，完全避开 OS 临时端口范围。
+_PORT_CURSOR: list[int] = [20000]
 
 
 def _free_port() -> int:
-    for _ in range(200):
+    """取一个**可绑定**且本进程未用过的端口（从 20000 往上）。"""
+    while _PORT_CURSOR[0] < 49000:
+        port: int = _PORT_CURSOR[0]
+        _PORT_CURSOR[0] += 1
+        if port in _USED_PORTS:
+            continue
         sock = socket.socket()
         try:
-            sock.bind(("127.0.0.1", 0))
-            port = sock.getsockname()[1]
+            sock.bind(("127.0.0.1", port))
+            ok = True
+        except OSError:
+            ok = False        # 被别的进程占着，跳到下一个
         finally:
             sock.close()
-        if port not in _USED_PORTS:
+        if ok:
             _USED_PORTS.add(port)
             return port
-    raise RuntimeError("连续 200 次都没拿到未使用过的端口")
+    raise RuntimeError("20000–49000 范围内找不到可绑定的端口")
     return port
 
 
