@@ -253,12 +253,12 @@
     {
       "name": "括号配平 {}: entry/src/main/ets/entryability/EntryAbility.ets",
       "ok": true,
-      "detail": "6/6"
+      "detail": "9/9"
     },
     {
       "name": "括号配平 (): entry/src/main/ets/entryability/EntryAbility.ets",
       "ok": true,
-      "detail": "6/6"
+      "detail": "17/17"
     },
     {
       "name": "括号配平 []: entry/src/main/ets/entryability/EntryAbility.ets",
