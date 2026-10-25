@@ -1,0 +1,73 @@
+{
+  "task_id": "planning_005",
+  "method": "G1_independent",
+  "seed": 0,
+  "input": {
+    "task_id": "planning_005",
+    "category": "planning",
+    "prompt": "有 5 个任务：T1、T4、T2、T5、T3。依赖关系：T2 必须在 T5 之前；T2 必须在 T3 之前。请给出一个满足全部依赖的执行顺序，输出 JSON 数组，元素为任务名。"
+  },
+  "expected": [
+    "T1",
+    "T4",
+    "T2",
+    "T5",
+    "T3"
+  ],
+  "result": {
+    "method": "G1_independent",
+    "task_id": "planning_005",
+    "answer_text": "[\"T1\",\"T4\",\"T2\",\"T5\",\"T3\"]",
+    "selected_agent": null,
+    "decision": null,
+    "statuses": {},
+    "trace": [
+      "agent_A（设备 device_agent_A）独立作答",
+      "agent_B（设备 device_agent_B）独立作答",
+      "agent_C（设备 device_agent_C）独立作答",
+      "汇总规则：多数投票，共 3 种不同答案"
+    ],
+    "error": null
+  },
+  "messages": [
+    "agent_A（设备 device_agent_A）独立作答",
+    "agent_B（设备 device_agent_B）独立作答",
+    "agent_C（设备 device_agent_C）独立作答",
+    "汇总规则：多数投票，共 3 种不同答案"
+  ],
+  "metrics": {
+    "method": "G1_independent",
+    "task_id": "planning_005",
+    "category": "planning",
+    "seed": 0,
+    "correct": true,
+    "error_kind": null,
+    "quality_reason": null,
+    "error_detected": null,
+    "messages_sent": 0,
+    "messages_received": 0,
+    "bytes_sent": 0,
+    "bytes_received": 0,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": null,
+    "llm_calls": 3,
+    "input_tokens": 357,
+    "output_tokens": 60,
+    "duration_ms": 15200.128399999812,
+    "selected_agent": null,
+    "decision": null,
+    "objection_count": 0,
+    "total_tokens": 417,
+    "actual_llm_calls": 3,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "cd7207f",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}
