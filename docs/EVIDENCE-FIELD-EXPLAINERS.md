@@ -1,6 +1,6 @@
 # 证据字段解释：r191 的三个可疑字段（评委追问预案）
 
-> 目的：把 `r191` 记录里三个容易被误读的字段讲清楚**它们是什么、怎么产生的、能证明什么、不能证明什么**。
+> 目的：把 `r191` 记录里三个容易被误读的字段讲清楚**它们是什么、怎么产生的、能证明什么、不能核验什么**。
 > 全部结论来自**现有记录与代码**（无需重跑），引用位置可逐条复核。
 
 ---
@@ -34,8 +34,8 @@ rec("reviewer/cost audit（reviewer≤4/任务、VDC 调用有记录）",
 
 ⇒ **判定用的是 `calls`（reviewer ≤ 4/任务）**；`_calls`（即该字段）**只被打印**，没有参与 PASS/FAIL。
 
-### 能证明 / 不能证明
-- ✅ 能证明的是：**VDC 阶段确实观察到了**（`vdc_stage_observed=true`），并留下**可校验的产物指纹**，
+### 能证明 / 不能核验
+- ✅ 能核验的是：**VDC 阶段确实观察到了**（`vdc_stage_observed=true`），并留下**可校验的产物指纹**，
   `vdc_result_path`（`...\vdc\run\20261006-043700-3101cb2d\result.json`）、
   `vdc_result_digest = 1290b6569bfed1943fc803cc708d521f8408ed93db6f15265ae915bd503605ef`、
   `vdc_lock_state = LOCK_RESOLVED`、`vdc_execution_allowed = true`、`planner_received_vdc_output = true`。
@@ -94,7 +94,7 @@ def digest_tree(root):
 | 运行自写记录（1 个） | `results/phase3a-engineering-closure/planner-raw-persistence-proof.json` | 运行过程落盘的记录 |
 | 生成物（4 个） | `.pytest_cache/v/cache/*`（2）、`src/__pycache__/*.pyc`、`tests/__pycache__/*.pyc`（2） | 跑测试/导入模块必然生成或重写 |
 
-### 能证明 / 不能证明（以此 patch 为准）
+### 能证明 / 不能核验（以此 patch 为准）
 - ✅ 正确表述：**“隔离执行 + 未回写源项目（`AUTO_APPLY_TO_SOURCE=false`）：没有既有源码被修改；但运行在源项目树内创建了 3 个交付物文件（`pyproject.toml`/`src/cli.py`/`tests/test_cli.py`），并产生测试缓存与字节码，故整树摘要必然变化、`source_untouched=false`。”**
 - ✅ 另可与闭包审计的独立结论并列引用：`[PASS] isolated source：源树无 run 交付物 → D:\CoBid-Desk 无 cli 交付物`（审计检查的是**交付物未落回源树**，与上面的“创建了源文件”并不矛盾，前者检查的是 run 交付物的复制回写）。
 - 🔧 若要把它变成**可用的正面证据**，需要：摘要算法排除生成物（`__pycache__`/`*.pyc`/备份），并只对**受版本控制/与交付相关的文件集**做前后比对。

@@ -60,7 +60,7 @@ C04110/DHDM: [dm_js][CreateErrorForCall]:code:201, message:Permission verificati
 
 ---
 
-## 四、这一步证明了什么（比「跑通」更有信息量）
+## 四、这一步核验了什么（比「跑通」更有信息量）
 
 | 之前的状态 | 现在的状态 |
 |---|---|
