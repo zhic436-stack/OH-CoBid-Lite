@@ -65,7 +65,7 @@ powershell -ExecutionPolicy Bypass -File ohos-app\demo-tablet.ps1
 | 这是鸿蒙原生应用吗？ | 是。原生 ArkTS（ArkUI + `@ohos.net.http`），不含 Web 组件，`python ohos-app/verify-structure.py` 会断言这一点。 |
 | Agent 跑在鸿蒙上吗？ | **分两层说**：①**Bid 计算已经跑在设备上**（`proposeBid` + MT19937，设备 hilog 有 `bid vector seed=... bid=...` 与 `mt19937 check: random=0.753466810348039`，与 Python 逐位一致）；②**LLM 执行不在设备上** —— 模型调用仍在主机侧。所以不能说「Agent 完全在设备上」，也不能说「Agent 完全不在设备上」。见 `docs/3B-DEVICE-INITIATED-P2P.md` 与 `docs/OHOS-SCOREBOARD.md` 的「六点五」节。 |
 | 能在 OpenHarmony 真机上跑吗？ | 未验证。项目的通信验证跑在 QEMU + openEuler Embedded 的 DSoftBus 兼容栈上。 |
-| 为什么 900 次实验里看不出方法差异？ | 因为任务集在单模型下已到天花板（单 Agent 93.3% → G2/G3 1.000）；差异要看**未被发现的错误率**（cross-check 把它从 0.0667 压到 0）。 |
+| 为什么 900 次实验里看不出方法差异？ | 因为**本任务集**在单模型下已到天花板（单 Agent 93.3% → G2/G3 1.000）；差异要看**未被发现的错误率**（cross-check 把它从 0.0667 压到 0）。 |
 | token 省了多少？ | 同样 1.000 成功率，G3 平均 170.0 tokens，G2 Debate 1413.4，约 1/8。不给百分比。 |
 
 ## 失败回退（按顺序试）
