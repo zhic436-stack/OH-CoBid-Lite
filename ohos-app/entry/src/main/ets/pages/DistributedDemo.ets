@@ -7,8 +7,9 @@
 // 依赖：DSoftBusGateway.ets 已复制到 common/ 下（原文件在 adapters/ohos/，
 // 通过 HAR 共享包引用，不再复制一份到本模块）。
 
-import { BridgeServer, SessionHub, encodeFrame, logI } from '@ohcobid/framework';
+import { BridgeServer, SessionHub, encodeFrame, logI, logE } from '@ohcobid/framework';
 import abilityAccessCtrl from '@ohos.abilityAccessCtrl';
+import hiTraceChain from '@ohos.hiTraceChain';
 import common from '@ohos.app.ability.common';
 
 interface DemoState {
@@ -61,6 +62,11 @@ struct DistributedDemo {
 
   // [1] 本机作为接收端：启动 BridgeServer，收帧后回执
   async startReceiver(): Promise<void> {
+    // D-21：用 HiTraceChain 给「一次协商」打贯穿标记。
+    // 后面所有 hiTraceMeter / hiAppEvent 的调用都会自动继承这个 traceId，
+    // 用 `hitrace` 抓取时能把「权限 → 发现 → 桥启动 → 收发」串成一条链。
+    const traceId = hiTraceChain.begin('ohcobid.startReceiver');
+    logI('demo', 'hitrace begin, chainId=' + traceId.chainId + ' spanId=' + traceId.spanId);
     try {
       // 先要权限 —— 没有它会直接 code:201
       const granted: boolean = await this.requestDistributedPermission();
@@ -75,6 +81,10 @@ struct DistributedDemo {
       logI('demo', 'BridgeServer started, waiting for peer frames');
     } catch (e) {
       this.st.status = '接收端启动失败：' + (e as Error).message;
+      logE('demo', 'startReceiver failed: ' + (e as Error).message);
+    } finally {
+      logI('demo', 'hitrace end, chainId=' + traceId.chainId);
+      hiTraceChain.end(traceId);
     }
   }
 
