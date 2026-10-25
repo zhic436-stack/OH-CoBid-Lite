@@ -281,20 +281,46 @@ if _md.is_file() and _docx.is_file():
         # 检查就自动通过了。实测遇到过（exit=0 而错没被抓到）。
         #
         # 现在把期望值写死在这里，**两边都查**，谁也不许单独改。
-        _EXPECT = ("0.65 / 0.55 / 0.60",)
+        # **对称断言**：两边都必须有下列内容。
+        # 第一版写的是「md 里有、docx 就必须有」——那是能被改动自己关掉的护栏：
+        # 把 md 里的字符串改掉之后条件不成立，检查自动通过（实测遇到过）。
+        # 现在期望值写死在这里，**两边都查**，谁也不许单独改。
+        _EXPECT = (
+            "0.65 / 0.55 / 0.60",
+            "跨设备传输走 TCP 桥而非 DSoftBus",          # L4 mock 那句已改
+            "「错误进入执行」压到 0",                     # 不能再说「未被发现的错误压到 0」
+            "ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets",  # 真实路径
+            "20 题多步推理难题集 hard-20",                 # 不再是 10 题
+            "已在两台模拟器上跑通设备发起的 A→B 协商",      # 双机已验证
+        )
         _problems = []
         for s in _EXPECT:
             if s not in _md_text:
-                _problems.append("md 缺 " + s)
+                _problems.append("md 缺 " + s[:24])
             if s not in _doc_text:
-                _problems.append("docx 缺 " + s)
-        check("md 与 docx 两份设计文档都含同一个关键数字",
+                _problems.append("docx 缺 " + s[:24])
+        check("md 与 docx 两份设计文档都含同一组关键内容",
               "；".join(_problems) if _problems else "两边一致", not _problems)
-        # 已确认过时的表述，docx 不许再有
-        _stale = [s for s in ("0.6000/0.6000/0.6000", "460 行", "如实标注为未完成")
-                  if s in _doc_text]
-        check("docx 设计文档里不含已确认过时的表述",
-              "含 " + "、".join(_stale) if _stale else "0 处", not _stale)
+        # 已确认过时的表述，**两份都不许有**
+        _BAD = (
+            "L4 决策为 mock",
+            "把「未被发现的错误」压到 0",
+            "（鸿蒙适配层与 QEMU 证据、DSoftBusGateway.ets）",
+            "+ 10 题多步推理难题集）",
+            "双机联调需两台互信设备，尚未完成",
+            "难题集 3 seed 复现：results/hard-10-ANALYSIS-3SEED.md",
+            "0.6000/0.6000/0.6000",
+            "460 行",
+            "如实标注为未完成",
+        )
+        _stale = []
+        for s in _BAD:
+            if s in _md_text:
+                _stale.append("md: " + s[:22])
+            if s in _doc_text:
+                _stale.append("docx: " + s[:22])
+        check("md 与 docx 两份设计文档都不含已确认过时的表述",
+              "；".join(_stale) if _stale else "0 处", not _stale)
     except ImportError:
         pass  # 没装 python-docx 就跳过（不阻塞）
 # ── 输出 ─────────────────────────────────────────────────────────
