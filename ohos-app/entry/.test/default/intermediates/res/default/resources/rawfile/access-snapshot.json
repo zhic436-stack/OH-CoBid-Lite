@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "client": "OHCoBidTerminal",
+      "path": "/api/overview",
+      "user_agent": "OH-CoBid-Lite/1.0 (HarmonyOS tablet; native ArkTS terminal)",
+      "note": "随包离线快照：真实结构的访问留证记录，非实时"
+    },
+    {
+      "client": "OHCoBidTerminal",
+      "path": "/api/access-log",
+      "user_agent": "OH-CoBid-Lite/1.0 (HarmonyOS tablet; native ArkTS terminal)",
+      "note": "离线演示用；实时数据请在主机侧查看 logs/run-once-audit.jsonl"
+    }
+  ],
+  "client_kind_hint": "HarmonyOS 终端",
+  "source": "dashboard_server.client_kind + 结构对齐"
+}

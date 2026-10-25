@@ -1,0 +1,1915 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <!-- Import style -->
+  <link rel="stylesheet" href="..\..\..\..\index.css" />
+  <link rel="stylesheet" href="..\..\..\..\prettify.css" />
+  <!-- Import Vue 3 -->
+  <script src="..\..\..\..\vue.global.prod.js"></script>
+  <!-- Import component library -->
+  <script src="..\..\..\..\index.full.min.js"></script>
+  <script src="..\..\..\..\prettify.js"></script>
+  <meta charset="UTF-8">
+  <title>Coverage</title>
+</head>
+
+<body>
+  <div id="app" class="common-layout">
+    <el-container>
+      <el-header>
+        <el-row :gutter="10">
+          <el-col :span="5">
+            <el-space :size="size" spacer="">
+              <div><el-text class="mx-1 ">
+                  <el-link type="primary" :href="relativeHome">
+                    <h2>&lt;</h2>
+                  </el-link>
+                </el-text></div>
+              <div><el-text class="mx-1 "><h2>{{title}}</h2></el-text></div>
+              <div><el-text class="mx-1 "
+                  type="info"></el-text></div>
+            </el-space>
+          </el-col>
+          <el-col :span="3">
+            <el-space :size="size" spacer="">
+              <div><el-text class="mx-1 ">
+                  <h2>{{file.summary.functions.pct}}%</h2>
+                </el-text></div>
+              <div><el-text class="mx-1 ">Functions</el-text></div>
+              <div><el-text class="mx-1 "
+                  type="info">{{file.summary.functions.covered}}/{{file.summary.functions.total}}</el-text></div>
+            </el-space>
+          </el-col>
+          <el-col :span="3">
+            <el-space :size="size" spacer="">
+              <div><el-text class="mx-1 ">
+                  <h2>{{file.summary.branches.pct}}%</h2>
+                </el-text></div>
+              <div><el-text class="mx-1 ">Branches</el-text></div>
+              <div><el-text class="mx-1 "
+                  type="info">{{file.summary.branches.covered}}/{{file.summary.branches.total}}</el-text></div>
+            </el-space>
+          </el-col>
+          <el-col :span="3">
+            <el-space :size="size" spacer="">
+              <div><el-text class="mx-1 ">
+                  <h2>{{file.summary.lines.pct}}%</h2>
+                </el-text></div>
+              <div><el-text class="mx-1 ">Lines</el-text></div>
+              <div><el-text class="mx-1 "
+                  type="info">{{file.summary.lines.covered}}/{{file.summary.lines.total}}</el-text></div>
+            </el-space>
+          </el-col>
+        </el-row>
+        <el-divider />
+      </el-header>
+      <el-main>
+        <el-row>
+        </el-row>
+        <pre>
+          <table class="coverage">
+            <tr>
+              <td class="line-count quiet">
+                <pre class="prettyprint lang-js">
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+                </pre>
+        </td>
+        <td class="text">
+          <pre class="prettyprint linenums lang-js">
+/** 
+ * OH-CoBid Lite · OpenHarmony 侧 DSoftBus 网关 
+ * ========================================== 
+ * 
+ * ## 验证状态（先说清楚，别被代码的完整度骗了） 
+ * 
+ * | 段 | 内容 | 状态 | 
+ * |---|---|---| 
+ * | A | 分帧（长度前缀 + JSON） | ✅ 逻辑有 **Python 侧等价测试**交叉验证（含半包/粘包） | 
+ * | B | 设备发现 / 信任绑定 | ✅ 已编译装机运行（2026-10-25）；6 处待核对标记已逐一对照 SDK 声明文件核实完毕（2026-10-26）| 
+ * | C | DSoftBus 数据通道（会话管理） | ⚠️ 同上 | 
+ * | D | TCP 桥接服务端 | ⚠️ 同上 | 
+ * 
+ * **本文件不构成&quot;已在 OpenHarmony 上验证通过&quot;的任何证据。** 
+ * 上机步骤与预期结果见同目录 `verification-checklist.md`。 
+ * 
+ * ## 职责 
+ * 
+ * 每台设备跑一个网关。它把 `src/ohcobid/transport/dsoftbus.py` 定义的桥接协议 
+ * （4 字节大端长度前缀 + 6 种 kind，见 `README.md` 第二节）在 
+ * **本机 Python 进程** 与 **DSoftBus 跨设备通道** 之间做双向转换： 
+ * 
+ *     Python(本机) ──TCP──▶ 网关 ──DSoftBus──▶ 对端设备网关 ──TCP──▶ Python(对端) 
+ * 
+ * ## 关键设计：为什么&quot;转发&quot;必须真的过 DSoftBus 
+ * 
+ * 早先的骨架版本把 `send` 直接在本进程内投给另一个 `client`。那等于**没有跨设备**—— 
+ * 所有 Agent 会退化成同一台机器上的进程内通信，而&quot;跨设备通信开销&quot;正是本项目的 
+ * 核心测量对象。所以消息必须经 `abilityConnectionManager.sendData` 真发出去。 
+ */ 
+ 
+import { abilityConnectionManager, distributedDeviceManager } from &#39;@kit.DistributedServiceKit&#39;; 
+import { logE, logI } from &#39;./Log&#39;; 
+import { socket } from &#39;@kit.NetworkKit&#39;; 
+import { BusinessError } from &#39;@kit.BasicServicesKit&#39;; 
+import { util } from &#39;@kit.ArkTS&#39;; 
+import { proposeBid, allocate, BidConfig, Bid } from &#39;./Bidding&#39;; 
+import { VdrObjection, ObjectionStatus, BLOCKING_THRESHOLD } from &#39;./VdrStateMachine&#39;; 
+// D-22/D-24：应用事件上报（编译通过，未上机验证） 
+import { reportEvent, OhcobidEvents, OhcobidEventParams } from &#39;./AppEvent&#39;; 
+ 
+/** 设备状态变化事件的载荷（ArkTS 不允许内联对象类型，必须显式声明）。 */ 
+interface IDeviceStateEvent { 
+  action: number; 
+  device: distributedDeviceManager.DeviceBasicInfo; 
+} 
+ 
+/** 
+ * 桥接回包的统一类型。 
+ * 
+ * **为什么要有**：ArkTS 的 `arkts-no-untyped-obj-literals` 要求传给函数的对象字面量 
+ * 必须对应**显式声明的 interface**，`Record&lt;string, ESObject&gt;` 这种工具类型不算。 
+ * 原写法 `reply(client, { kind: &#39;devices&#39;, ... })` 在 hvigor 编译时直接报错 
+ * （该文件此前从未被类型检查过）。 
+ */ 
+/** 一条协商消息的载荷。 */ 
+export interface MessageBody { 
+  message_id?: string; 
+  sender?: string; 
+  receiver?: string; 
+  kind?: string; 
+  payload?: string; 
+} 
+ 
+interface DeviceSnapshot { 
+  device_id: string; 
+  device_name: string; 
+  /** 真 API 里 DeviceBasicInfo.deviceType 是 string（见 .d.ts:62） */ 
+  device_type: string; 
+  network_id: string; 
+  trusted: boolean; 
+} 
+ 
+export interface ReplyFrame { 
+  kind: string; 
+  message_id?: string; 
+  ok?: boolean; 
+  from?: string; 
+  devices?: DeviceSnapshot[]; 
+  message?: MessageBody; 
+  // 协商消息里会用到的业务字段（端侧演示页会传它们） 
+  vdr?: string; 
+  task?: string; 
+  claim?: string; 
+  evidence?: string; 
+  session_port?: number; 
+  /** deliver 帧专用：任务种子 */ 
+  seed?: number; 
+  /** deliver 帧专用：本机用哪个 agent 身份计算 */ 
+  agent?: string; 
+} 
+ 
+const BRIDGE_PORT: number = 9527; 
+// 与 AppScope/app.json5 的真实 bundleName 保持一致——包名不匹配会让跨设备拉起直接失败 
+const BUNDLE_NAME: string = &#39;com.ohcobid.lite.terminal&#39;; 
+/** 必须与 Python 侧 `MAX_FRAME_BYTES` 一致 */ 
+const MAX_FRAME_BYTES: number = 1 &lt;&lt; 20; 
+/** 会话名，用于 createAbilityConnectionSession */ 
+const SESSION_NAME: string = &#39;ohcobid-coord&#39;; 
+ 
+// ============================================================ A. 分帧 
+// 本段是纯算法，与 DSoftBus 无关，因此**可以在没有设备的情况下被验证**。 
+// `tests/test_dsoftbus_framing.py` 用等价的 Python 实现交叉验证同一套规格。 
+ 
+/** 
+ * 编码为 `[4 字节大端长度][UTF-8 JSON]`。 
+ * 
+ * 字节序写错的话，对端会把长度读成一个天文数字然后卡死—— 
+ * 这是跨语言协议里最常见也最难查的一类错。 
+ */ 
+function encodeFrame(payload: ReplyFrame): ArrayBuffer { 
+  // 【已修正】原写法 `new util.TextEncoder().encodeInto(str)` 参数是错的： 
+  //   ArkTS 的 encodeInto 需要 (input, dest) 两个参数；单参数编码应当用 encode()。 
+  const body: Uint8Array = new util.TextEncoder().encode(JSON.stringify(payload)); 
+  const frame: ArrayBuffer = new ArrayBuffer(4 + body.length); 
+  const view: DataView = new DataView(frame); 
+  view.setUint32(0, body.length, false); // false = 大端 
+  new Uint8Array(frame, 4).set(body); 
+  return frame; 
+} 
+ 
+/** 
+ * 从字节流里切出完整帧，未完成的部分留在 `carry` 里等下次。 
+ * 
+ * TCP 不保证&quot;一次发送 = 一次接收&quot;，也不保证&quot;一帧只到达一次&quot;。 
+ * 少了这个残留缓冲，长消息必然被截断，而故障表现是**偶发解析失败**，极难定位。 
+ */ 
+class FrameReader { 
+  private carry: Uint8Array = new Uint8Array(0); 
+ 
+  feed(chunk: Uint8Array): Array&lt;Record&lt;string, ESObject&gt;&gt; { 
+    // 把上次残留与新数据拼起来 
+    const merged: Uint8Array = new Uint8Array(this.carry.length + chunk.length); 
+    merged.set(this.carry); 
+    merged.set(chunk, this.carry.length); 
+ 
+    const frames: Array&lt;Record&lt;string, ESObject&gt;&gt; = []; 
+    let offset: number = 0; 
+    while (merged.length - offset &gt;= 4) { 
+      const view: DataView = new DataView( 
+        merged.buffer, 
+        merged.byteOffset + offset, 
+        merged.length - offset 
+      ); 
+      const length: number = view.getUint32(0, false); 
+      if (length &gt; MAX_FRAME_BYTES) { 
+        throw new Error(`帧长度非法: ${length}`); 
+      } 
+      if (merged.length - offset - 4 &lt; length) { 
+        break; // 半包：等后续数据 
+      } 
+      const body: Uint8Array = merged.subarray(offset + 4, offset + 4 + length); 
+      frames.push(JSON.parse(new util.TextDecoder().decode(body)) as Record&lt;string, ESObject&gt;); 
+      offset += 4 + length; 
+    } 
+    // 只保留未消费的部分。注意必须 copy：subarray 是视图，原 buffer 仍被引用。 
+    this.carry = merged.slice(offset); 
+    return frames; 
+  } 
+} 
+ 
+// ============================================================ B. 设备发现与信任 
+ 
+/** 对应 Python 侧 `DeviceInfo`。`trusted` 是「看得见」与「能通信」的分界。 */ 
+ 
+class DeviceRoster { 
+  /** 设备列表变化时的回调（C-13 实时刷新）。 */ 
+  private deviceChangeCb: (() =&gt; void) | null = null; 
+ 
+  /** 注册设备变化回调。 */ 
+  setOnDeviceChange(cb: () =&gt; void): void { 
+    this.deviceChangeCb = cb; 
+  } 
+ 
+  private manager: distributedDeviceManager.DeviceManager | null = null; 
+  private visible: Map&lt;string, DeviceSnapshot&gt; = new Map(); 
+ 
+  init(): void { 
+    this.manager = distributedDeviceManager.createDeviceManager(BUNDLE_NAME); 
+ 
+    this.manager.on( 
+      &#39;discoverSuccess&#39;, 
+      (data: Record&lt;string, distributedDeviceManager.DeviceBasicInfo&gt;): void =&gt; { 
+        const info: distributedDeviceManager.DeviceBasicInfo = data.device; 
+        // 被发现 ≠ 已信任：先按不可信记账，等 bindTarget 成功后再置 true 
+        this.visible.set(info.deviceId, { 
+          device_id: info.deviceId, 
+          device_name: info.deviceName, 
+          device_type: info.deviceType, 
+          network_id: info.networkId ?? &#39;&#39;, 
+          trusted: false, 
+        }); 
+      } 
+    ); 
+ 
+    this.manager.on( 
+      &#39;deviceStateChange&#39;, 
+      // 真签名是 Callback&lt;{ action: DeviceStateChange; device: DeviceBasicInfo }&gt;， 
+      // 回调**只接受一个参数**（对象），不能拆成两个形参。 
+      (data: IDeviceStateEvent): void =&gt; { 
+        // ✅ 已核对（2026-10-26）：`@ohos.distributedDeviceManager.d.ts:77` 的 
+        // `enum DeviceStateChange { UNKNOWN = 0, AVAILABLE = 1, UNAVAILABLE = 2 }`。 
+        // 所以 `data.action === 1` 就是 AVAILABLE（DDS 已同步、可用于分布式服务）。 
+        const existing: DeviceSnapshot | undefined = this.visible.get(data.device.deviceId); 
+        if (existing !== undefined) { 
+          this.visible.set(data.device.deviceId, { 
+            device_id: existing.device_id, 
+            device_name: existing.device_name, 
+            device_type: existing.device_type, 
+            network_id: existing.network_id, 
+            trusted: data.action === 1, 
+          }); 
+        } 
+        // C-13：设备上下线时通知 UI 
+        if (this.deviceChangeCb !== null) { this.deviceChangeCb(); } 
+      } 
+    ); 
+  } 
+ 
+  /** 启动发现。单次持续 2 分钟、上限 99 台，所以返回的是**快照**而非实时视图。 */ 
+  startDiscovering(): void { 
+    if (this.manager === null) { 
+      return; 
+    } 
+    // ⚠️ 已核对，但**声明文件里没有字段名**（2026-10-26）： 
+    //   `startDiscovering(discoverParam: { [key: string]: Object }, filterOptions?: {...})` 
+    //   是**索引签名**，SDK 没列出具体键。`discoverTargetType` 来自官方文档而非声明文件， 
+    //   所以它**无法在编译期验证**——只能靠运行时的日志确认发现是否真的生效。 
+    //   这正是「本机 `devices=` 恒为空」无法只靠读代码判断的原因。 
+    this.manager.startDiscovering({ discoverTargetType: 1 }); 
+    logI(&#39;gateway&#39;, &#39;startDiscovering issued (discoverTargetType=1)&#39;); 
+    // D-22/D-24：向 hiAppEvent 上报一条「App 已启动」事件。 
+    // 放在这里是因为它是网关初始化的真实节点 —— 单机也能触发， 
+    // 所以 hiAppEvent 的写入路径可以在一台设备上验证（不需要对端）。 
+    // reportEvent 内部 catch，上报失败不影响网关启动。 
+    const startParams = new OhcobidEventParams(); 
+    startParams.message_id = &#39;start-&#39; + Date.now().toString(); 
+    startParams.device_id = &#39;&#39;; 
+    startParams.reason = &#39;gateway-started&#39;; 
+    startParams.elapsed_ms = 0; 
+    reportEvent(OhcobidEvents.APP_START, startParams); 
+  } 
+ 
+  stopDiscovering(): void { 
+    this.manager?.stopDiscovering(); 
+  } 
+ 
+  /** 信任绑定。**必须成功才可能真正发消息**；会弹系统 UI 让用户确认 PIN。 */ 
+  bind(deviceId: string): Promise&lt;void&gt; { 
+    return new Promise&lt;void&gt;((resolve: () =&gt; void, reject: (e: Error) =&gt; void): void =&gt; { 
+      const manager: distributedDeviceManager.DeviceManager | null = this.manager; 
+      if (manager === null) { 
+        reject(new Error(&#39;设备管理器未初始化&#39;)); 
+        return; 
+      } 
+      // ⚠️ 已核对，但**声明文件里没有字段名**（2026-10-26）： 
+      //   `bindTarget(deviceId: string, bindParam: { [key: string]: Object }, callback)` 
+      //   同样索引签名。`bindType: 1` 来自官方文档，编译期无法验证。 
+      manager.bindTarget(deviceId, { bindType: 1 }, (err: BusinessError): void =&gt; { 
+        if (err) { 
+          reject(new Error(`bindTarget 失败: ${err.code} ${err.message}`)); 
+          return; 
+        } 
+        const existing: DeviceSnapshot | undefined = this.visible.get(deviceId); 
+        if (existing !== undefined) { 
+          this.visible.set(deviceId, { 
+            device_id: existing.device_id, 
+            device_name: existing.device_name, 
+            device_type: existing.device_type, 
+            network_id: existing.network_id, 
+            trusted: true, 
+          }); 
+        } 
+        resolve(); 
+      }); 
+    }); 
+  } 
+ 
+  snapshot(): Array&lt;DeviceSnapshot&gt; { 
+    return Array.from(this.visible.values()); 
+  } 
+ 
+  isTrusted(deviceId: string): boolean { 
+    const item: DeviceSnapshot | undefined = this.visible.get(deviceId); 
+    return item !== undefined &amp;&amp; item.trusted; 
+  } 
+ 
+  release(): void { 
+    this.manager?.off(&#39;discoverSuccess&#39;); 
+    this.manager?.off(&#39;deviceStateChange&#39;); 
+  } 
+} 
+ 
+// ============================================================ C. DSoftBus 数据通道 
+ 
+/** 
+ * 跨设备数据通道：为每个已信任的对端维护一条 `abilityConnectionManager` 会话。 
+ * 
+ * 这是把&quot;进程内转发&quot;换成&quot;真的过软总线&quot;的地方，也是骨架版本缺失的那一段。 
+ */ 
+class SessionHub { 
+  private sessions: Map&lt;string, number&gt; = new Map(); 
+  /** deviceId -&gt; 该设备的 agent 节点名（由 Python 侧 hello 时登记） */ 
+  private onPayload: (fromDeviceId: string, payload: Uint8Array) =&gt; void; 
+ 
+  constructor(onPayload: (fromDeviceId: string, payload: Uint8Array) =&gt; void) { 
+    this.onPayload = onPayload; 
+  } 
+ 
+  /** 建立到某设备的会话。对端必须已 bind 成功。 */ 
+  async open(deviceId: string, context: Context): Promise&lt;number&gt; { 
+    const existing: number | undefined = this.sessions.get(deviceId); 
+    if (existing !== undefined) { 
+      return existing; 
+    } 
+ 
+    const peer: abilityConnectionManager.PeerInfo = { 
+      deviceId: deviceId, 
+      bundleName: BUNDLE_NAME, 
+      moduleName: &#39;entry&#39;, 
+      abilityName: &#39;EntryAbility&#39;, 
+    }; 
+    // ✅ 已核对（2026-10-26）：`@ohos.distributedsched.abilityConnectionManager.d.ts` 
+    //   的 `interface ConnectOptions` 有三个字段： 
+    //   `needSendData: boolean` / `startOptions: StartOptionParams` / `parameters: Record&lt;string,string&gt;`。 
+    //   代码只传 `needSendData: true`，合法。 
+    const options: abilityConnectionManager.ConnectOptions = { needSendData: true }; 
+ 
+    const sessionId: number = abilityConnectionManager.createAbilityConnectionSession( 
+      SESSION_NAME, 
+      context, 
+      peer, 
+      options 
+    ); 
+ 
+    // 收到对端数据 → 交给桥接层转给本机 Python 
+    // 真签名（@ohos.distributedsched.abilityConnectionManager.d.ts:417 附近）： 
+    //   on(type: &#39;receiveData&#39;, sessionId: number, callback: Callback&lt;EventCallbackInfo&gt;): void; 
+    // 回调参数是 EventCallbackInfo，不是裸的 ArrayBuffer。 
+    // 真签名（.d.ts:446）：on(type: &#39;receiveData&#39;, sessionId: number, callback: Callback&lt;EventCallbackInfo&gt;) 
+    // **关键**：EventCallbackInfo.data 是可选字段（.d.ts:263 `data?: ArrayBuffer`）， 
+    // 所以不能直接 new Uint8Array(info.data) —— 必须先判空。 
+    abilityConnectionManager.on(&#39;receiveData&#39;, sessionId, 
+      (info: abilityConnectionManager.EventCallbackInfo): void =&gt; { 
+        const payload: ArrayBuffer | undefined = info.data; 
+        if (payload !== undefined) { 
+          this.onPayload(deviceId, new Uint8Array(payload)); 
+        } 
+      }); 
+    abilityConnectionManager.on(&#39;disconnect&#39;, sessionId, (): void =&gt; { 
+      this.sessions.delete(deviceId); 
+    }); 
+ 
+    await abilityConnectionManager.connect(sessionId); 
+    this.sessions.set(deviceId, sessionId); 
+    return sessionId; 
+  } 
+ 
+  /** 
+   * 把一帧发到对端设备。返回 ``false`` 表示**确定失败**（无会话 / 已断开）。 
+   * 
+   * 这个返回值不能省：Python 侧靠它统计 `broadcast_drops`。 
+   * 永远回 ``true`` 会让链路劣化在实验指标里**完全不可见**。 
+   */ 
+  async send(deviceId: string, frame: ArrayBuffer): Promise&lt;boolean&gt; { 
+    const sessionId: number | undefined = this.sessions.get(deviceId); 
+    if (sessionId === undefined) { 
+      return false; 
+    } 
+    try { 
+      await abilityConnectionManager.sendData(sessionId, frame); 
+      return true; 
+    } catch (err) { 
+      const e: BusinessError = err as BusinessError; 
+      logE(&#39;gateway&#39;, `sendData 失败 device=${deviceId} code=${e.code}`); 
+      return false; 
+    } 
+  } 
+ 
+  hasSession(deviceId: string): boolean { 
+    return this.sessions.has(deviceId); 
+  } 
+ 
+  closeAll(): void { 
+    // ArkTS 的 arkts-no-destruct-decls 不允许 `for (const [k, v] of map)`。 
+    // Map.forEach 的回调参数顺序是 (value, key)。 
+    this.sessions.forEach((sessionId: number, deviceId: string): void =&gt; { 
+      try { 
+        abilityConnectionManager.disconnect(sessionId); 
+      } catch (err) { 
+        logE(&#39;gateway&#39;, `disconnect 失败 device=${deviceId}`); 
+      } 
+    }); 
+    this.sessions.clear(); 
+  } 
+} 
+ 
+// ============================================================ D. 桥接服务端 
+ 
+/** 
+ * 面向本机 Python 进程的 TCP 网关。 
+ * 
+ * 两个方向： 
+ *   - **入**：Python 发来的 `send` → 查路由 → 经 `SessionHub` 发到目标设备； 
+ *   - **出**：`SessionHub` 收到对端数据 → 解帧 → 投给登记过的本机 Python 连接。 
+ */ 
+class BridgeServer { 
+  private roster: DeviceRoster = new DeviceRoster(); 
+  /** agent 节点名 -&gt; 本机 TCP 连接（Python 侧 hello 时登记） */ 
+  private clients: Map&lt;string, socket.TCPSocketConnection&gt; = new Map(); 
+  private readers: Map&lt;string, FrameReader&gt; = new Map(); 
+  /** 设备 id -&gt; 运行在它上面的 agent 节点名（用于把 agent 路由到设备） */ 
+  private agentDevice: Map&lt;string, string&gt; = new Map(); 
+  private hub: SessionHub; 
+  private context: Context; 
+ 
+  constructor(context: Context) { 
+    this.context = context; 
+    this.hub = new SessionHub((fromDeviceId: string, payload: Uint8Array): void =&gt; { 
+      this.onInboundFromDevice(fromDeviceId, payload); 
+    }); 
+  } 
+ 
+  async start(): Promise&lt;void&gt; { 
+    // 【健壮性】设备发现失败**不应该**让整个桥起不来。 
+    // 2026-10-25 踩过：DHDM 的 startDiscovering 在 App 被强制停止后可能残留会话， 
+    // 再调会抛 &quot;Failed to execute the function.&quot;，把 TCP 桥的启动一起带崩。 
+    // 桥（TCP）与发现（DHDM）是两条独立的通道，必须解耦。 
+    try { 
+      this.roster.init(); 
+    } catch (e) { 
+      logE(&#39;gateway&#39;, &#39;roster.init failed (继续启动桥): &#39; + (e as Error).message); 
+    } 
+    try { 
+      this.roster.startDiscovering(); 
+    } catch (e) { 
+      logE(&#39;gateway&#39;, &#39;startDiscovering failed (继续启动桥): &#39; + (e as Error).message); 
+    } 
+ 
+    const server: socket.TCPSocketServer = socket.constructTCPSocketServerInstance(); 
+    // 只监听回环：Python 侧就在本机，不对外暴露这个控制面 
+    await server.listen({ address: &#39;127.0.0.1&#39;, port: BRIDGE_PORT, family: 1 }); 
+ 
+    server.on(&#39;connect&#39;, (client: socket.TCPSocketConnection): void =&gt; { 
+      // ✅ 已核对（2026-10-26）：`@ohos.net.socket.d.ts` 的 `interface TCPSocketConnection` 
+      //   有 `clientId: number`；`SocketMessageInfo` 有 `message: ArrayBuffer` 与 `remoteInfo`。 
+      //   本 map 的键是 string，所以下面用 `String(...)` 转换。 
+      const clientId: string = String(client.clientId); 
+      this.readers.set(clientId, new FrameReader()); 
+ 
+      client.on(&#39;message&#39;, (value: socket.SocketMessageInfo): void =&gt; { 
+        const reader: FrameReader | undefined = this.readers.get(clientId); 
+        if (reader === undefined) { 
+          return; 
+        } 
+        let frames: Array&lt;Record&lt;string, ESObject&gt;&gt; = []; 
+        try { 
+          frames = reader.feed(new Uint8Array(value.message)); 
+        } catch (err) { 
+          // 分帧失败说明流已错位，继续读只会雪上加霜 
+          logE(&#39;gateway&#39;, `分帧失败，断开该连接: ${(err as Error).message}`); 
+          client.close(); 
+          return; 
+        } 
+        for (const frame of frames) { 
+          this.handleFrame(client, frame).catch((err: Error): void =&gt; { 
+            logE(&#39;gateway&#39;, `处理帧失败: ${err.message}`); 
+          }); 
+        } 
+      }); 
+ 
+      client.on(&#39;close&#39;, (): void =&gt; { 
+        this.forgetClient(clientId); 
+      }); 
+    }); 
+  } 
+ 
+  /** 处理来自本机 Python 的一帧。 */ 
+  private async handleFrame( 
+    client: socket.TCPSocketConnection, 
+    frame: Record&lt;string, ESObject&gt; 
+  ): Promise&lt;void&gt; { 
+    const kind: string = String(frame.kind ?? &#39;&#39;); 
+ 
+    if (kind === &#39;hello&#39;) { 
+      const nodeId: string = String(frame.node_id ?? &#39;&#39;); 
+      this.clients.set(nodeId, client); 
+      // ✅ 已核对并改正（2026-10-26）。 
+      // 
+      // **这里原来问错了问题。** 注释写的是「本机 deviceId 的取法（selfDeviceId）」， 
+      // 但 `agentDevice` 的用途在 `:687` 是 `targetDevice` —— 
+      // **它要的是「对端的 device id」，不是本机的**。 
+      // 
+      // 而 `hello` 帧（Python 侧 `dsoftbus.py:240`）只有 
+      //   {&quot;kind&quot;: &quot;hello&quot;, &quot;node_id&quot;: &quot;agent_A&quot;} 
+      // **没有 device id 字段**，所以这个 Map 根本无从填起真实值。 
+      // 
+      // 于是存 `&#39;&#39;`（空串）。后果是 `:692` 的 
+      //   `hub.hasSession(&#39;&#39;)` → false → `ok = false` 
+      // —— 也就是**这条 DSoftBus 路径永远走不到成功分支**。 
+      // 
+      // **这不是 bug，是如实失败。** 真正走通的跨设备路径是 TCP 桥 
+      // （`results/device-initiated-p2p.json`，diff_count = 0）， 
+      // 它不经过 `hub`，也不依赖这个 Map。 
+      // **空串比假值好**：假值会让 `hasSession` 静默返回 true，从而伪造出「发成功了」。 
+      // 
+      // 另外：原来那段 `try { set(&#39;&#39;); } catch { set(&#39;&#39;); }` 的 catch **不可达** 
+      // （`set` 不会抛），已删除。 
+      this.agentDevice.set(nodeId, &#39;&#39;); 
+      return; 
+    } 
+ 
+    if (kind === &#39;discover&#39;) { 
+      this.reply(client, { kind: &#39;devices&#39;, devices: this.roster.snapshot() }); 
+      return; 
+    } 
+    if (kind === &#39;deliver&#39;) { 
+      // 【跨节点 Agent 投递】真实设备收到「来自对端节点」的任务， 
+      // 用自己的本地 Agent 算一次 Bid 再回给对端。 
+      // 用的是 A-2 的 proposeBid + A-4 的 Mt19937，数值与 Python 端逐位一致。 
+      const dTask: string = String(frame.task ?? &#39;math_001&#39;); 
+      const dSeed: number = Number(frame.seed ?? 0); 
+      const dFrom: string = String(frame.from ?? &#39;unknown&#39;); 
+      const dAgent: string = String(frame.agent ?? &#39;agent_A&#39;); 
+      const dCfg = new BidConfig(); 
+      dCfg.agentId = dAgent; 
+      dCfg.deviceId = dFrom; 
+      dCfg.capability = 0.95; 
+      dCfg.baseCost = 100; 
+      const dBid: Bid = proposeBid(dTask, dSeed, dCfg); 
+      logI(&#39;bridge&#39;, &#39;cross-node deliver from=&#39; + dFrom + &#39; task=&#39; + dTask 
+        + &#39; seed=&#39; + dSeed.toString() + &#39; agent=&#39; + dAgent 
+        + &#39; localBid=&#39; + dBid.bid.toString() + &#39; conf=&#39; + dBid.confidence.toString()); 
+      const dReply: ReplyFrame = { 
+        kind: &#39;delivered_ok&#39;, 
+        from: dAgent, 
+        task: dTask, 
+        claim: dBid.bid.toString(), 
+        evidence: dBid.confidence.toString() 
+      }; 
+      this.reply(client, dReply); 
+      return; 
+    } 
+ 
+    if (kind === &#39;ping_peer&#39;) { 
+      // 【设备发起的 A→B 连接】让本机主动连对端的桥，发 deliver，拿回对端算的 bid。 
+      const pHost: string = String(frame.claim ?? &#39;10.0.2.2&#39;); 
+      const pPort: number = Number(frame.session_port ?? 0); 
+      const pTask: string = String(frame.task ?? &#39;route-decision&#39;); 
+      const pSeed: number = Number(frame.seed ?? 0); 
+      const pAgent: string = String(frame.agent ?? &#39;agent_B&#39;); 
+      try { 
+        const peerBid: string = await this.probePeerAsync(pHost, pPort, pTask, pSeed, pAgent); 
+        logI(&#39;bridge&#39;, &#39;ping-peer OK dest=&#39; + pHost + &#39;:&#39; + pPort.toString() 
+          + &#39; seed=&#39; + pSeed.toString() + &#39; peerBid=&#39; + peerBid); 
+        const okReply: ReplyFrame = { 
+          kind: &#39;ping_peer_ok&#39;, ok: peerBid.length &gt; 0, from: pAgent, claim: peerBid, task: pTask 
+        }; 
+        this.reply(client, okReply); 
+      } catch (e) { 
+        logI(&#39;bridge&#39;, &#39;ping-peer FAIL dest=&#39; + pHost + &#39;:&#39; + pPort.toString() 
+          + &#39; err=&#39; + (e as Error).message); 
+        const failReply: ReplyFrame = { kind: &#39;ping_peer_ok&#39;, ok: false, from: pAgent, task: pTask }; 
+        this.reply(client, failReply); 
+      } 
+      return; 
+    } 
+ 
+ 
+    if (kind === &#39;negotiate_peer&#39;) { 
+      const tNeg: number = Date.now();   // D-24：用于 elapsed_ms 
+      // 【跨设备 VDR 闭环】本机作为节点 A： 
+      //   1. 本地算自己的 Bid（A-2 + A-4） 
+      //   2. 主动连对端 B，拿回 B 算的 Bid（设备发起的 P2P） 
+      //   3. allocate 选赢家（A-2） 
+      //   4. 输家按 VDR 状态机提异议（A-1） 
+      //   5. 判定 lock / lock_disputed 
+      const nHost: string = String(frame.claim ?? &#39;10.0.2.2&#39;); 
+      const nPort: number = Number(frame.session_port ?? 0); 
+      const nTask: string = String(frame.task ?? &#39;route-decision&#39;); 
+      const nSeed: number = Number(frame.seed ?? 0); 
+      const myAgent: string = String(frame.agent ?? &#39;agent_A&#39;); 
+      const peerAgent: string = String(frame.vdr ?? &#39;agent_B&#39;); 
+ 
+      // 1. 本地 Bid 
+      const myCfg = new BidConfig(); 
+      myCfg.agentId = myAgent; 
+      myCfg.deviceId = &#39;self&#39;; 
+      myCfg.capability = 0.95; 
+      myCfg.baseCost = 100; 
+      const myBid: Bid = proposeBid(nTask, nSeed, myCfg); 
+ 
+      // 2. 对端 Bid（设备发起的连接） 
+      // 【重连】对端不可达时重试 3 次（间隔 800ms），全部失败才判 unverifiable。 
+      let peerBidValue: number = -1; 
+      let lastErr: string = &#39;&#39;; 
+      for (let attempt = 1; attempt &lt;= 3; attempt++) { 
+        try { 
+          const s: string = await this.probePeerAsync(nHost, nPort, nTask, nSeed, peerAgent); 
+          const parsed: number = Number(s); 
+          if (parsed &gt;= 0) { 
+            peerBidValue = parsed; 
+            logI(&#39;bridge&#39;, &#39;negotiate probe OK attempt=&#39; + attempt.toString() 
+              + &#39; peer=&#39; + peerAgent + &#39; peerBid=&#39; + s); 
+            break; 
+          } 
+          lastErr = &#39;empty-or-sentinel(&#39; + s + &#39;)&#39;; 
+        } catch (e) { 
+          lastErr = (e as Error).message; 
+        } 
+        logI(&#39;bridge&#39;, &#39;negotiate probe retry attempt=&#39; + attempt.toString() + &#39; err=&#39; + lastErr); 
+        if (attempt &lt; 3) { 
+          await new Promise&lt;void&gt;((resolve: () =&gt; void): void =&gt; { 
+            setTimeout((): void =&gt; { resolve(); }, 800); 
+          }); 
+        } 
+      } 
+      if (peerBidValue &lt; 0) { 
+        logI(&#39;bridge&#39;, &#39;negotiate probe GAVE UP after 3 attempts, lastErr=&#39; + lastErr); 
+      } 
+ 
+      // 3. allocate 
+      const pBid = new Bid(); 
+      pBid.agent_id = peerAgent; 
+      pBid.bid = peerBidValue; 
+      pBid.confidence = 0.0; 
+      pBid.estimated_cost = 100; 
+      const wPick: Bid | null = allocate([myBid, pBid]); 
+      const winner: Bid = (wPick === null) ? myBid : wPick; 
+      const loser: Bid = (winner.agent_id === myBid.agent_id) ? pBid : myBid; 
+ 
+      // 4. VDR 异议（假设赢家答案质量 0.2 —— 这是外部给的，端侧不算答案质量） 
+      const WINNER_QUALITY: number = 0.2; 
+      const obj = new VdrObjection(); 
+      obj.objectionId = &#39;obj-x-&#39; + nSeed.toString(); 
+      obj.taskId = nTask; 
+      obj.sourceAgent = loser.agent_id; 
+      obj.targetAgent = winner.agent_id; 
+      let sev: number = loser.bid - WINNER_QUALITY; 
+      if (sev &lt; 0) { sev = 0; } 
+      if (sev &gt; 1) { sev = 1; } 
+      obj.severity = sev; 
+      obj.transition(ObjectionStatus.VERIFYING); 
+      obj.transition(ObjectionStatus.VALIDATED); 
+ 
+      // 5. 判定 
+      const blocked: boolean = obj.blocksLock(); 
+      // 【关键】对端不可达时**不能**判 lock。 
+      // 「没收到反对」有两种原因：①对端真的没意见 ②对端根本联系不上。 
+      // 这两者在业务上完全不同，必须分开。②记为 unverifiable。 
+      let decision: string = &#39;&#39;; 
+      if (peerBidValue &lt; 0) { 
+        decision = &#39;unverifiable&#39;; 
+      } else { 
+        decision = blocked ? &#39;lock_disputed&#39; : &#39;lock&#39;; 
+      } 
+      logI(&#39;bridge&#39;, &#39;negotiate result winner=&#39; + winner.agent_id 
+        + &#39; myBid=&#39; + myBid.bid.toString() + &#39; peerBid=&#39; + pBid.bid.toString() 
+        + &#39; severity=&#39; + sev.toString() + &#39; weight=&#39; + (blocked ? sev.toString() : &#39;0&#39;) 
+        + &#39; decision=&#39; + decision); 
+ 
+      // D-24：把决策上报为应用事件。只报两种「有业务含义」的： 
+      //   unverifiable  —— 对端不可达，我们不知道它有没有异议 
+      //   lock_disputed —— 有阻断级异议 
+      // lock 是正常路径，不必每次都报（避免噪声）。 
+      // reportEvent 内部 catch，失败不影响协商主流程。 
+      const evParams = new OhcobidEventParams(); 
+      evParams.message_id = &#39;neg-&#39; + nSeed.toString(); 
+      evParams.device_id = peerAgent; 
+      evParams.reason = decision; 
+      evParams.elapsed_ms = Date.now() - tNeg; 
+      if (decision === &#39;unverifiable&#39;) { 
+        // 对端探测重试耗尽 —— 业务上是「断连」，不是「超时」 
+        reportEvent(OhcobidEvents.DISCONNECT, evParams); 
+      } else { 
+        // 异议一定会被创建（成交或阻断都有），这里报 OBJECTION 
+        reportEvent(OhcobidEvents.OBJECTION, evParams); 
+        if (decision === &#39;lock_disputed&#39;) { 
+          reportEvent(OhcobidEvents.LOCK_DISPUTED, evParams); 
+        } 
+      } 
+ 
+      const nReply: ReplyFrame = { 
+        kind: &#39;negotiate_ok&#39;, 
+        ok: peerBidValue &gt;= 0, 
+        from: winner.agent_id, 
+        claim: winner.bid.toString(), 
+        evidence: decision, 
+        task: nTask, 
+        seed: nSeed, 
+        vdr: sev.toString() 
+      }; 
+      this.reply(client, nReply); 
+      return; 
+    } 
+ 
+ 
+    if (kind !== &#39;send&#39;) { 
+      return; 
+    } 
+ 
+    const message: MessageBody = frame.message as MessageBody; 
+    const messageId: string = String(message.message_id ?? &#39;&#39;); 
+    const targetAgent: string = String(frame.to ?? &#39;&#39;); 
+    const targetDevice: string | undefined = this.agentDevice.get(targetAgent); 
+ 
+    // 目标设备未知、或与对端还没建立起会话 → 如实回 false。 
+    // 广播不重传，这里是&quot;丢包可见性&quot;的唯一来源。 
+    let ok: boolean = false; 
+    if (targetDevice !== undefined &amp;&amp; this.hub.hasSession(targetDevice)) { 
+      ok = await this.hub.send(targetDevice, encodeFrame({ kind: &#39;recv&#39;, message: message as MessageBody })); 
+    } 
+    logI(&#39;gateway&#39;, &#39;send message_id=&#39; + messageId + &#39; ok=&#39; + (ok ? &#39;true&#39; : &#39;false&#39;) 
+      + &#39; target=&#39; + String(frame.to ?? &#39;?&#39;)); 
+    this.reply(client, { kind: &#39;send_ok&#39;, message_id: messageId, ok: ok }); 
+  } 
+ 
+  /** 处理来自对端设备（经 DSoftBus）的数据：解帧后投给本机对应 Python 连接。 */ 
+  private onInboundFromDevice(fromDeviceId: string, payload: Uint8Array): void { 
+    const reader: FrameReader | undefined = this.readers.get(`dev:${fromDeviceId}`); 
+    const activeReader: FrameReader = reader ?? new FrameReader(); 
+    if (reader === undefined) { 
+      this.readers.set(`dev:${fromDeviceId}`, activeReader); 
+    } 
+ 
+    let frames: Array&lt;Record&lt;string, ESObject&gt;&gt; = []; 
+    try { 
+      frames = activeReader.feed(payload); 
+    } catch (err) { 
+      logE(&#39;gateway&#39;, `设备 ${fromDeviceId} 数据分帧失败: ${(err as Error).message}`); 
+      return; 
+    } 
+ 
+    for (const frame of frames) { 
+      if (String(frame.kind) !== &#39;recv&#39;) { 
+        continue; 
+      } 
+      const message: MessageBody = frame.message as MessageBody; 
+      const receiver: string = String(message.receiver ?? &#39;&#39;); 
+      const client: socket.TCPSocketConnection | undefined = this.clients.get(receiver); 
+      if (client !== undefined) { 
+        logI(&#39;gateway&#39;, &#39;recv message_id=&#39; + String(message.message_id ?? &#39;?&#39;) 
+          + &#39; from=&#39; + String(message.sender ?? &#39;?&#39;) 
+          + &#39; to=&#39; + String(message.receiver ?? &#39;?&#39;)); 
+        this.reply(client, { kind: &#39;recv&#39;, from: String(message.sender ?? &#39;&#39;), message: message as MessageBody }); 
+      } 
+    } 
+  } 
+ 
+  private forgetClient(clientId: string): void { 
+    // 同上：arkts-no-destruct-decls 
+    this.clients.forEach((conn: socket.TCPSocketConnection, nodeId: string): void =&gt; { 
+      if (String(conn.clientId) === clientId) { 
+        this.clients.delete(nodeId); 
+        this.agentDevice.delete(nodeId); 
+      } 
+    }); 
+    this.readers.delete(clientId); 
+  } 
+ 
+  /** 
+   * 主动连对端桥并发一个 deliver 帧，返回对端算出的 bid。 
+   * 
+   * **这是真正由设备发起的 A→B 连接**：不是主机来连设备，而是设备自己连出去。 
+   * 目标通常是 `10.0.2.2:&lt;host_port&gt;`（QEMU 的宿主别名 + hdc fport 映射）。 
+   */ 
+  private async probePeerAsync( 
+    host: string, port: number, task: string, seed: number, agent: string 
+  ): Promise&lt;string&gt; { 
+    const tcp: socket.TCPSocket = socket.constructTCPSocketInstance(); 
+    let got: string = &#39;&#39;; 
+    const reader = new FrameReader(); 
+    tcp.on(&#39;message&#39;, (v: socket.SocketMessageInfo): void =&gt; { 
+      try { 
+        const frames: Array&lt;Record&lt;string, ESObject&gt;&gt; = reader.feed(new Uint8Array(v.message)); 
+        for (const f of frames) { 
+          if (String(f.kind) === &#39;delivered_ok&#39;) { 
+            got = String(f.claim ?? &#39;&#39;); 
+          } 
+        } 
+      } catch (e) { 
+        logE(&#39;bridge&#39;, &#39;parsing peer reply failed: &#39; + (e as Error).message); 
+      } 
+    }); 
+    await tcp.bind({ address: &#39;0.0.0.0&#39;, port: 0, family: 1 }); 
+    await tcp.connect({ address: { address: host, port: port, family: 1 }, timeout: 3000 }); 
+    const out: ReplyFrame = { 
+      kind: &#39;deliver&#39;, 
+      from: &#39;probe&#39;, 
+      task: task, 
+      seed: seed, 
+      agent: agent 
+    }; 
+    await tcp.send({ data: encodeFrame(out) }); 
+    await new Promise&lt;void&gt;((resolve: () =&gt; void): void =&gt; { 
+      setTimeout((): void =&gt; { resolve(); }, 2500); 
+    }); 
+    tcp.close(); 
+    // 【关键】收不到帧必须返回哨兵 `-1`，不能返回空字符串。 
+    // 2026-10-25 踩过：空串经 Number(&#39;&#39;) 会变成 0，看起来像一个合法的 bid=0， 
+    // 于是「对端不可达」被误判成「对端出价 0」→ 本机赢 → 无异议 → 判 lock。 
+    // 这是网络故障下的**假共识**，必须立刻堵死。 
+    return got.length &gt; 0 ? got : &#39;-1&#39;; 
+  } 
+ 
+ 
+  private reply(client: socket.TCPSocketConnection, payload: ReplyFrame): void { 
+    client.send({ data: encodeFrame(payload) }).catch((err: Error): void =&gt; { 
+      logE(&#39;gateway&#39;, `回包失败: ${err.message}`); 
+    }); 
+  } 
+ 
+  /** 
+   * 返回当前发现到的设备列表（供 UI 展示）。GLM C-13。 
+   * 
+   * 单机环境（无对端）返回空数组 —— **这是正确结果，不是失败**。 
+   */ 
+  devicesSummary(): string { 
+    const list: Array&lt;DeviceSnapshot&gt; = this.roster.snapshot(); 
+    if (list.length === 0) { 
+      return &#39;（当前未发现其他设备）&#39;; 
+    } 
+    let out: string = &#39;&#39;; 
+    for (let i = 0; i &lt; list.length; i++) { 
+      const d: DeviceSnapshot = list[i]; 
+      out += d.device_name + &#39;[&#39; + d.device_id.substring(0, 8) + &#39;]&#39; 
+        + (d.trusted ? &#39; ✓&#39; : &#39;&#39;) + &#39;  &#39;; 
+    } 
+    return out; 
+  } 
+ 
+  /** 转发设备变化回调给 roster（C-13）。 */ 
+  setOnDeviceChange(cb: () =&gt; void): void { 
+    this.roster.setOnDeviceChange(cb); 
+  } 
+ 
+  async stop(): Promise&lt;void&gt; { 
+    this.hub.closeAll(); 
+    this.roster.release(); 
+  } 
+} 
+ 
+export { BridgeServer, DeviceRoster, FrameReader, SessionHub, encodeFrame }; 
+
+              </pre>
+        </td>
+        </tr>
+        </table>
+        </pre>
+      </el-main>
+      <el-footer align="middle" class="footer">
+        Code coverage generated by <el-link href="https://github.com/SMAT-Lab/bjc" type="primary"
+          target="_blank">bjc</el-link> at {{date}}
+      </el-footer>
+    </el-container>
+  </div>
+</body>
+
+<script>
+  const App = {
+    data() {
+      return {"date":"Mon Oct 26 2026 03:50:15 GMT+0800 (中国标准时间)","file":{"version":"bjc v1.0.0","versionCode":10000,"path":"D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets","hash":"fff7c93ba171fa1a189e4f5ba0bfaaf85145919e656f72a831f8c79acadcffc0","lineCnt":844,"count":0,"projectPath":"D:/OH-CoBid-Lite/ohos-app","projectPathHash":"abc3e1700e88ece1f74c43b47d284bd3f5ff2bc17747e00ac8eaa361c0768f54","functions":[{"name":"encodeFrame","count":0,"regions":[{"startLoc":{"line":111,"col":1},"endLoc":{"line":120,"col":2},"count":0,"ignored":0},{"startLoc":{"line":114,"col":3},"endLoc":{"line":120,"col":2},"count":0,"ignored":0}],"branches":[],"ignored":0,"index":0},{"name":"feed","count":0,"regions":[{"startLoc":{"line":131,"col":3},"endLoc":{"line":159,"col":4},"count":0,"ignored":0},{"startLoc":{"line":139,"col":5},"endLoc":{"line":155,"col":6},"count":0,"ignored":0},{"startLoc":{"line":152,"col":7},"endLoc":{"line":155,"col":6},"count":0,"ignored":0},{"startLoc":{"line":146,"col":37},"endLoc":{"line":148,"col":8},"count":0,"ignored":0},{"startLoc":{"line":149,"col":48},"endLoc":{"line":151,"col":8},"count":0,"ignored":0},{"startLoc":{"line":157,"col":5},"endLoc":{"line":159,"col":4},"count":0,"ignored":0}],"branches":[{"startLoc":{"line":146,"col":11},"endLoc":{"line":146,"col":35},"trueCount":0,"falseCount":0,"group":[],"ignored":0},{"startLoc":{"line":149,"col":11},"endLoc":{"line":149,"col":46},"trueCount":0,"falseCount":0,"group":[],"ignored":0}],"ignored":0,"index":1},{"name":"anonymous_0","count":0,"regions":[{"startLoc":{"line":168,"col":28},"endLoc":{"line":168,"col":38},"count":0,"ignored":0}],"branches":[],"ignored":0,"index":2},{"name":"DeviceRoster.setOnDeviceChange","count":0,"regions":[{"startLoc":{"line":171,"col":3},"endLoc":{"line":173,"col":4},"count":0,"ignored":0},{"startLoc":{"line":172,"col":5},"endLoc":{"line":173,"col":4},"count":0,"ignored":0}],"branches":[],"ignored":0,"index":3},{"name":"anonymous_1","count":0,"regions":[{"startLoc":{"line":171,"col":25},"endLoc":{"line":171,"col":35},"count":0,"ignored":0}],"branches":[],"ignored":0,"index":4},{"name":"DeviceRoster.init","count":0,"regions":[{"startLoc":{"line":178,"col":3},"endLoc":{"line":218,"col":4},"count":0,"ignored":0},{"startLoc":{"line":179,"col":5},"endLoc":{"line":218,"col":4},"count":0,"ignored":0},{"startLoc":{"line":186,"col":9},"endLoc":{"line":193,"col":8},"count":0,"ignored":0}],"branches":[],"ignored":0,"index":5},{"name":"anonymous_2","count":0,"regions":[{"startLoc":{"line":183,"col":7},"endLoc":{"line":193,"col":8},"count":0,"ignored":0}],"branches":[],"ignored":0,"index":6},{"name":"anonymous_3","count":0,"regions":[{"startLoc":{"line":200,"col":7},"endLoc":{"line":216,"col":8},"count":0,"ignored":0},{"startLoc":{"line":205,"col":37},"endLoc":{"line":213,"col":10},"count":0,"ignored":0},{"startLoc":{"line":215,"col":43},"endLoc":{"line":215,"col":69},"count":0,"ignored":0}],"branches":[{"startLoc":{"line":205,"col":13},"endLoc":{"line":205,"col":35},"trueCount":0,"falseCount":0,"group":[],"ignored":0},{"startLoc":{"line":215,"col":13},"endLoc":{"line":215,"col":41},"trueCount":0,"falseCount":0,"group":[],"ignored":0}],"ignored":0,"index":7},{"name":"DeviceRoster.startDiscovering","count":0,"regions":[{"startLoc":{"line":221,"col":3},"endLoc":{"line":242,"col":4},"count":0,"ignored":0},{"startLoc":{"line":230,"col":5},"endLoc":{"line":242,"col":4},"count":0,"ignored":0},{"startLoc":{"line":222,"col":32},"endLoc":{"line":224,"col":6},"count":0,"ignored":0}],"branches":[{"startLoc":{"line":222,"col":9},"endLoc":{"line":222,"col":30},"trueCount":0,"falseCount":0,"group":[],"ignored":0}],"ignored":0,"index":8},{"name":"DeviceRoster.stopDiscovering","count":0,"regions":[{"startLoc":{"line":244,"col":3},"endLoc":{"line":246,"col":4},"count":0,"ignored":0},{"startLoc":{"line":245,"col":5},"endLoc":{"line":246,"col":4},"count":0,"ignored":0}],"branches":[],"ignored":0,"index":9},{"name":"DeviceRoster.bind","count":0,"regions":[{"startLoc":{"line":249,"col":3},"endLoc":{"line":277,"col":4},"count":0,"ignored":0},{"startLoc":{"line":250,"col":5},"endLoc":{"line":277,"col":4},"count":0,"ignored":0},{"startLoc":{"line":259,"col":7},"endLoc":{"line":276,"col":6},"count":0,"ignored":0},{"startLoc":{"line":254,"col":9},"endLoc":{"line":255,"col":8},"count":0,"ignored":0},{"startLoc":{"line":274,"col":9},"endLoc":{"line":275,"col":8},"count":0,"ignored":0},{"startLoc":{"line":262,"col":11},"endLoc":{"line":263,"col":10},"count":0,"ignored":0}],"branches":[],"ignored":0,"index":10},{"name":"anonymous_4","count":0,"regions":[{"startLoc":{"line":250,"col":30},"endLoc":{"line":276,"col":6},"count":0,"ignored":0},{"startLoc":{"line":252,"col":29},"endLoc":{"line":255,"col":8},"count":0,"ignored":0}],"branches":[{"startLoc":{"line":252,"col":11},"endLoc":{"line":252,"col":27},"trueCount":0,"falseCount":0,"group":[],"ignored":0}],"ignored":0,"index":11},{"name":"anonymous_5","count":0,"regions":[{"startLoc":{"line":250,"col":40},"endLoc":{"line":250,"col":50},"count":0,"ignored":0}],"branches":[],"ignored":0,"index":12},{"name":"anonymous_6","count":0,"regions":[{"startLoc":{"line":250,"col":60},"endLoc":{"line":250,"col":78},"count":0,"ignored":0}],"branches":[],"ignored":0,"index":13},{"name":"anonymous_7","count":0,"regions":[{"startLoc":{"line":259,"col":53},"endLoc":{"line":275,"col":8},"count":0,"ignored":0},{"startLoc":{"line":265,"col":37},"endLoc":{"line":273,"col":10},"count":0,"ignored":0},{"startLoc":{"line":260,"col":18},"endLoc":{"line":263,"col":10},"count":0,"ignored":0}],"branches":[{"startLoc":{"line":260,"col":13},"endLoc":{"line":260,"col":16},"trueCount":0,"falseCount":0,"group":[],"ignored":0},{"startLoc":{"line":265,"col":13},"endLoc":{"line":265,"col":35},"trueCount":0,"falseCount":0,"group":[],"ignored":0}],"ignored":0,"index":14},{"name":"DeviceRoster.snapshot","count":0,"regions":[{"startLoc":{"line":279,"col":3},"endLoc":{"line":281,"col":4},"count":0,"ignored":0},{"startLoc":{"line":280,"col":5},"endLoc":{"line":281,"col":4},"count":0,"ignored":0}],"branches":[],"ignored":0,"index":15},{"name":"DeviceRoster.isTrusted","count":0,"regions":[{"startLoc":{"line":283,"col":3},"endLoc":{"line":286,"col":4},"count":0,"ignored":0},{"startLoc":{"line":284,"col":5},"endLoc":{"line":286,"col":4},"count":0,"ignored":0}],"branches":[],"ignored":0,"index":16},{"name":"DeviceRoster.release","count":0,"regions":[{"startLoc":{"line":288,"col":3},"endLoc":{"line":291,"col":4},"count":0,"ignored":0},{"startLoc":{"line":289,"col":5},"endLoc":{"line":291,"col":4},"count":0,"ignored":0}],"branches":[],"ignored":0,"index":17},{"name":"anonymous_8","count":0,"regions":[{"startLoc":{"line":304,"col":22},"endLoc":{"line":304,"col":73},"count":0,"ignored":0}],"branches":[],"ignored":0,"index":18},{"name":"SessionHub.constructor","count":0,"regions":[{"startLoc":{"line":306,"col":3},"endLoc":{"line":308,"col":4},"count":0,"ignored":0},{"startLoc":{"line":307,"col":5},"endLoc":{"line":308,"col":4},"count":0,"ignored":0}],"branches":[],"ignored":0,"index":19},{"name":"anonymous_9","count":0,"regions":[{"startLoc":{"line":306,"col":26},"endLoc":{"line":306,"col":77},"count":0,"ignored":0}],"branches":[],"ignored":0,"index":20},{"name":"SessionHub.open","count":0,"regions":[{"startLoc":{"line":311,"col":3},"endLoc":{"line":357,"col":4},"count":0,"ignored":0},{"startLoc":{"line":317,"col":5},"endLoc":{"line":357,"col":4},"count":0,"ignored":0},{"startLoc":{"line":313,"col":33},"endLoc":{"line":315,"col":6},"count":0,"ignored":0}],"branches":[{"startLoc":{"line":313,"col":9},"endLoc":{"line":313,"col":31},"trueCount":0,"falseCount":0,"group":[],"ignored":0}],"ignored":0,"index":21},{"name":"anonymous_10","count":0,"regions":[{"startLoc":{"line":344,"col":7},"endLoc":{"line":349,"col":8},"count":0,"ignored":0},{"startLoc":{"line":346,"col":36},"endLoc":{"line":348,"col":10},"count":0,"ignored":0}],"branches":[{"startLoc":{"line":346,"col":13},"endLoc":{"line":346,"col":34},"trueCount":0,"falseCount":0,"group":[],"ignored":0}],"ignored":0,"index":22},{"name":"anonymous_11","count":0,"regions":[{"startLoc":{"line":350,"col":58},"endLoc":{"line":352,"col":6},"count":0,"ignored":0},{"startLoc":{"line":351,"col":7},"endLoc":{"line":352,"col":6},"count":0,"ignored":0}],"branches":[],"ignored":0,"index":23},{"name":"SessionHub.send","count":0,"regions":[{"startLoc":{"line":365,"col":3},"endLoc":{"line":378,"col":4},"count":0,"ignored":0},{"startLoc":{"line":373,"col":7},"endLoc":{"line":377,"col":6},"count":0,"ignored":0},{"startLoc":{"line":370,"col":9},"endLoc":{"line":373,"col":6},"count":0,"ignored":0},{"startLoc":{"line":367,"col":34},"endLoc":{"line":369,"col":6},"count":0,"ignored":0}],"branches":[{"startLoc":{"line":367,"col":9},"endLoc":{"line":367,"col":32},"trueCount":0,"falseCount":0,"group":[],"ignored":0}],"ignored":0,"index":24},{"name":"SessionHub.hasSession","count":0,"regions":[{"startLoc":{"line":380,"col":3},"endLoc":{"line":382,"col":4},"count":0,"ignored":0},{"startLoc":{"line":381,"col":5},"endLoc":{"line":382,"col":4},"count":0,"ignored":0}],"branches":[],"ignored":0,"index":25},{"name":"SessionHub.closeAll","count":0,"regions":[{"startLoc":{"line":384,"col":3},"endLoc":{"line":395,"col":4},"count":0,"ignored":0},{"startLoc":{"line":387,"col":5},"endLoc":{"line":395,"col":4},"count":0,"ignored":0}],"branches":[],"ignored":0,"index":26},{"name":"anonymous_12","count":0,"regions":[{"startLoc":{"line":387,"col":27},"endLoc":{"line":393,"col":6},"count":0,"ignored":0},{"startLoc":{"line":388,"col":11},"endLoc":{"line":390,"col":8},"count":0,"ignored":0},{"startLoc":{"line":390,"col":9},"endLoc":{"line":392,"col":8},"count":0,"ignored":0}],"branches":[],"ignored":0,"index":27},{"name":"BridgeServer.constructor","count":0,"regions":[{"startLoc":{"line":417,"col":3},"endLoc":{"line":422,"col":4},"count":0,"ignored":0},{"startLoc":{"line":418,"col":5},"endLoc":{"line":422,"col":4},"count":0,"ignored":0}],"branches":[],"ignored":0,"index":28},{"name":"anonymous_13","count":0,"regions":[{"startLoc":{"line":419,"col":31},"endLoc":{"line":421,"col":6},"count":0,"ignored":0},{"startLoc":{"line":420,"col":7},"endLoc":{"line":421,"col":6},"count":0,"ignored":0}],"branches":[],"ignored":0,"index":29},{"name":"start","count":0,"regions":[{"startLoc":{"line":424,"col":3},"endLoc":{"line":476,"col":4},"count":0,"ignored":0},{"startLoc":{"line":440,"col":5},"endLoc":{"line":476,"col":4},"count":0,"ignored":0},{"startLoc":{"line":449,"col":7},"endLoc":{"line":475,"col":6},"count":0,"ignored":0},{"startLoc":{"line":429,"col":9},"endLoc":{"line":431,"col":6},"count":0,"ignored":0},{"startLoc":{"line":431,"col":7},"endLoc":{"line":433,"col":6},"count":0,"ignored":0},{"startLoc":{"line":434,"col":9},"endLoc":{"line":436,"col":6},"count":0,"ignored":0},{"startLoc":{"line":436,"col":7},"endLoc":{"line":438,"col":6},"count":0,"ignored":0},{"startLoc":{"line":462,"col":11},"endLoc":{"line":464,"col":10},"count":0,"ignored":0}],"branches":[],"ignored":0,"index":30},{"name":"anonymous_14","count":0,"regions":[{"startLoc":{"line":444,"col":26},"endLoc":{"line":475,"col":6},"count":0,"ignored":0}],"branches":[],"ignored":0,"index":31},{"name":"anonymous_15","count":0,"regions":[{"startLoc":{"line":451,"col":28},"endLoc":{"line":470,"col":8},"count":0,"ignored":0},{"startLoc":{"line":459,"col":11},"endLoc":{"line":464,"col":10},"count":0,"ignored":0},{"startLoc":{"line":465,"col":9},"endLoc":{"line":469,"col":10},"count":0,"ignored":0},{"startLoc":{"line":453,"col":35},"endLoc":{"line":455,"col":10},"count":0,"ignored":0},{"startLoc":{"line":457,"col":13},"endLoc":{"line":459,"col":10},"count":0,"ignored":0}],"branches":[{"startLoc":{"line":453,"col":13},"endLoc":{"line":453,"col":33},"trueCount":0,"falseCount":0,"group":[],"ignored":0}],"ignored":0,"index":32},{"name":"anonymous_16","count":0,"regions":[{"startLoc":{"line":466,"col":49},"endLoc":{"line":468,"col":12},"count":0,"ignored":0},{"startLoc":{"line":467,"col":13},"endLoc":{"line":468,"col":12},"count":0,"ignored":0}],"branches":[],"ignored":0,"index":33},{"name":"anonymous_17","count":0,"regions":[{"startLoc":{"line":472,"col":26},"endLoc":{"line":474,"col":8},"count":0,"ignored":0},{"startLoc":{"line":473,"col":9},"endLoc":{"line":474,"col":8},"count":0,"ignored":0}],"branches":[],"ignored":0,"index":34},{"name":"handleFrame","count":0,"regions":[{"startLoc":{"line":479,"col":3},"endLoc":{"line":716,"col":4},"count":0,"ignored":0},{"startLoc":{"line":570,"col":36},"endLoc":{"line":695,"col":6},"count":0,"ignored":0},{"startLoc":{"line":485,"col":27},"endLoc":{"line":511,"col":6},"count":0,"ignored":0},{"startLoc":{"line":517,"col":29},"endLoc":{"line":543,"col":6},"count":0,"ignored":0},{"startLoc":{"line":545,"col":31},"endLoc":{"line":567,"col":6},"count":0,"ignored":0},{"startLoc":{"line":597,"col":7},"endLoc":{"line":617,"col":8},"count":0,"ignored":0},{"startLoc":{"line":683,"col":7},"endLoc":{"line":695,"col":6},"count":0,"ignored":0},{"startLoc":{"line":598,"col":13},"endLoc":{"line":608,"col":10},"count":0,"ignored":0},{"startLoc":{"line":552,"col":11},"endLoc":{"line":560,"col":8},"count":0,"ignored":0},{"startLoc":{"line":675,"col":14},"endLoc":{"line":681,"col":8},"count":0,"ignored":0},{"startLoc":{"line":560,"col":9},"endLoc":{"line":565,"col":8},"count":0,"ignored":0},{"startLoc":{"line":601,"col":28},"endLoc":{"line":606,"col":12},"count":0,"ignored":0},{"startLoc":{"line":612,"col":26},"endLoc":{"line":616,"col":10},"count":0,"ignored":0},{"startLoc":{"line":513,"col":30},"endLoc":{"line":516,"col":6},"count":0,"ignored":0},{"startLoc":{"line":672,"col":40},"endLoc":{"line":675,"col":8},"count":0,"ignored":0},{"startLoc":{"line":713,"col":5},"endLoc":{"line":716,"col":4},"count":0,"ignored":0},{"startLoc":{"line":608,"col":11},"endLoc":{"line":610,"col":10},"count":0,"ignored":0},{"startLoc":{"line":618,"col":29},"endLoc":{"line":620,"col":8},"count":0,"ignored":0},{"startLoc":{"line":652,"col":29},"endLoc":{"line":654,"col":8},"count":0,"ignored":0},{"startLoc":{"line":654,"col":14},"endLoc":{"line":656,"col":8},"count":0,"ignored":0},{"startLoc":{"line":678,"col":43},"endLoc":{"line":680,"col":10},"count":0,"ignored":0},{"startLoc":{"line":698,"col":26},"endLoc":{"line":700,"col":6},"count":0,"ignored":0},{"startLoc":{"line":710,"col":74},"endLoc":{"line":712,"col":6},"count":0,"ignored":0},{"startLoc":{"line":566,"col":7},"endLoc":{"line":567,"col":6},"count":0,"ignored":0},{"startLoc":{"line":607,"col":11},"endLoc":{"line":608,"col":10},"count":0,"ignored":0},{"startLoc":{"line":640,"col":20},"endLoc":{"line":640,"col":32},"count":0,"ignored":0},{"startLoc":{"line":641,"col":20},"endLoc":{"line":641,"col":32},"count":0,"ignored":0}],"branches":[{"startLoc":{"line":485,"col":9},"endLoc":{"line":485,"col":25},"trueCount":0,"falseCount":0,"group":[],"ignored":0},{"startLoc":{"line":513,"col":9},"endLoc":{"line":513,"col":28},"trueCount":0,"falseCount":0,"group":[],"ignored":0},{"startLoc":{"line":517,"col":9},"endLoc":{"line":517,"col":27},"trueCount":0,"falseCount":0,"group":[],"ignored":0},{"startLoc":{"line":545,"col":9},"endLoc":{"line":545,"col":29},"trueCount":0,"falseCount":0,"group":[],"ignored":0},{"startLoc":{"line":570,"col":9},"endLoc":{"line":570,"col":34},"trueCount":0,"falseCount":0,"group":[],"ignored":0},{"startLoc":{"line":601,"col":15},"endLoc":{"line":601,"col":26},"trueCount":0,"falseCount":0,"group":[],"ignored":0},{"startLoc":{"line":612,"col":13},"endLoc":{"line":612,"col":24},"trueCount":0,"falseCount":0,"group":[],"ignored":0},{"startLoc":{"line":618,"col":11},"endLoc":{"line":618,"col":27},"trueCount":0,"falseCount":0,"group":[],"ignored":0},{"startLoc":{"line":629,"col":27},"endLoc":{"line":629,"col":59},"trueCount":0,"falseCount":0,"group":[],"ignored":0},{"startLoc":{"line":630,"col":26},"endLoc":{"line":630,"col":77},"trueCount":0,"falseCount":0,"group":[],"ignored":0},{"startLoc":{"line":640,"col":11},"endLoc":{"line":640,"col":18},"trueCount":0,"falseCount":0,"group":[],"ignored":0},{"startLoc":{"line":641,"col":11},"endLoc":{"line":641,"col":18},"trueCount":0,"falseCount":0,"group":[],"ignored":0},{"startLoc":{"line":652,"col":11},"endLoc":{"line":652,"col":27},"trueCount":0,"falseCount":0,"group":[],"ignored":0},{"startLoc":{"line":655,"col":20},"endLoc":{"line":655,"col":54},"trueCount":0,"falseCount":0,"group":[],"ignored":0},{"startLoc":{"line":659,"col":57},"endLoc":{"line":659,"col":87},"trueCount":0,"falseCount":0,"group":[],"ignored":0},{"startLoc":{"line":672,"col":11},"endLoc":{"line":672,"col":38},"trueCount":0,"falseCount":0,"group":[],"ignored":0},{"startLoc":{"line":678,"col":13},"endLoc":{"line":678,"col":41},"trueCount":0,"falseCount":0,"group":[],"ignored":0},{"startLoc":{"line":698,"col":9},"endLoc":{"line":698,"col":24},"trueCount":0,"falseCount":0,"group":[],"ignored":0},{"startLoc":{"line":710,"col":9},"endLoc":{"line":710,"col":72},"trueCount":0,"falseCount":0,"group":[],"ignored":0},{"startLoc":{"line":713,"col":64},"endLoc":{"line":713,"col":85},"trueCount":0,"falseCount":0,"group":[],"ignored":0}],"ignored":0,"index":35},{"name":"anonymous_18","count":0,"regions":[{"startLoc":{"line":613,"col":35},"endLoc":{"line":615,"col":12},"count":0,"ignored":0},{"startLoc":{"line":614,"col":13},"endLoc":{"line":615,"col":12},"count":0,"ignored":0}],"branches":[],"ignored":0,"index":36},{"name":"anonymous_19","count":0,"regions":[{"startLoc":{"line":613,"col":45},"endLoc":{"line":613,"col":55},"count":0,"ignored":0}],"branches":[],"ignored":0,"index":37},{"name":"anonymous_20","count":0,"regions":[{"startLoc":{"line":614,"col":24},"endLoc":{"line":614,"col":50},"count":0,"ignored":0},{"startLoc":{"line":614,"col":38},"endLoc":{"line":614,"col":50},"count":0,"ignored":0}],"branches":[],"ignored":0,"index":38},{"name":"onInboundFromDevice","count":0,"regions":[{"startLoc":{"line":719,"col":3},"endLoc":{"line":748,"col":4},"count":0,"ignored":0},{"startLoc":{"line":734,"col":5},"endLoc":{"line":747,"col":6},"count":0,"ignored":0},{"startLoc":{"line":741,"col":33},"endLoc":{"line":746,"col":8},"count":0,"ignored":0},{"startLoc":{"line":729,"col":7},"endLoc":{"line":732,"col":6},"count":0,"ignored":0},{"startLoc":{"line":722,"col":31},"endLoc":{"line":724,"col":6},"count":0,"ignored":0},{"startLoc":{"line":727,"col":9},"endLoc":{"line":729,"col":6},"count":0,"ignored":0},{"startLoc":{"line":735,"col":42},"endLoc":{"line":737,"col":8},"count":0,"ignored":0}],"branches":[{"startLoc":{"line":722,"col":9},"endLoc":{"line":722,"col":29},"trueCount":0,"falseCount":0,"group":[],"ignored":0},{"startLoc":{"line":735,"col":11},"endLoc":{"line":735,"col":40},"trueCount":0,"falseCount":0,"group":[],"ignored":0},{"startLoc":{"line":741,"col":11},"endLoc":{"line":741,"col":31},"trueCount":0,"falseCount":0,"group":[],"ignored":0}],"ignored":0,"index":39},{"name":"BridgeServer.forgetClient","count":0,"regions":[{"startLoc":{"line":750,"col":3},"endLoc":{"line":759,"col":4},"count":0,"ignored":0},{"startLoc":{"line":752,"col":5},"endLoc":{"line":759,"col":4},"count":0,"ignored":0},{"startLoc":{"line":755,"col":9},"endLoc":{"line":756,"col":8},"count":0,"ignored":0}],"branches":[],"ignored":0,"index":40},{"name":"anonymous_21","count":0,"regions":[{"startLoc":{"line":752,"col":26},"endLoc":{"line":757,"col":6},"count":0,"ignored":0},{"startLoc":{"line":753,"col":47},"endLoc":{"line":756,"col":8},"count":0,"ignored":0}],"branches":[{"startLoc":{"line":753,"col":11},"endLoc":{"line":753,"col":45},"trueCount":0,"falseCount":0,"group":[],"ignored":0}],"ignored":0,"index":41},{"name":"probePeerAsync","count":0,"regions":[{"startLoc":{"line":767,"col":3},"endLoc":{"line":804,"col":4},"count":0,"ignored":0},{"startLoc":{"line":770,"col":5},"endLoc":{"line":804,"col":4},"count":0,"ignored":0}],"branches":[{"startLoc":{"line":803,"col":12},"endLoc":{"line":803,"col":39},"trueCount":0,"falseCount":0,"group":[],"ignored":0}],"ignored":0,"index":42},{"name":"anonymous_22","count":0,"regions":[{"startLoc":{"line":773,"col":23},"endLoc":{"line":784,"col":6},"count":0,"ignored":0},{"startLoc":{"line":774,"col":11},"endLoc":{"line":781,"col":8},"count":0,"ignored":0},{"startLoc":{"line":776,"col":9},"endLoc":{"line":780,"col":10},"count":0,"ignored":0},{"startLoc":{"line":781,"col":9},"endLoc":{"line":783,"col":8},"count":0,"ignored":0},{"startLoc":{"line":777,"col":50},"endLoc":{"line":779,"col":12},"count":0,"ignored":0}],"branches":[{"startLoc":{"line":777,"col":15},"endLoc":{"line":777,"col":48},"trueCount":0,"falseCount":0,"group":[],"ignored":0}],"ignored":0,"index":43},{"name":"anonymous_23","count":0,"regions":[{"startLoc":{"line":795,"col":29},"endLoc":{"line":797,"col":6},"count":0,"ignored":0},{"startLoc":{"line":796,"col":7},"endLoc":{"line":797,"col":6},"count":0,"ignored":0}],"branches":[],"ignored":0,"index":44},{"name":"anonymous_24","count":0,"regions":[{"startLoc":{"line":795,"col":39},"endLoc":{"line":795,"col":49},"count":0,"ignored":0}],"branches":[],"ignored":0,"index":45},{"name":"anonymous_25","count":0,"regions":[{"startLoc":{"line":796,"col":18},"endLoc":{"line":796,"col":44},"count":0,"ignored":0},{"startLoc":{"line":796,"col":32},"endLoc":{"line":796,"col":44},"count":0,"ignored":0}],"branches":[],"ignored":0,"index":46},{"name":"BridgeServer.reply","count":0,"regions":[{"startLoc":{"line":807,"col":3},"endLoc":{"line":811,"col":4},"count":0,"ignored":0},{"startLoc":{"line":808,"col":5},"endLoc":{"line":811,"col":4},"count":0,"ignored":0}],"branches":[],"ignored":0,"index":47},{"name":"anonymous_26","count":0,"regions":[{"startLoc":{"line":808,"col":55},"endLoc":{"line":810,"col":6},"count":0,"ignored":0},{"startLoc":{"line":809,"col":7},"endLoc":{"line":810,"col":6},"count":0,"ignored":0}],"branches":[],"ignored":0,"index":48},{"name":"BridgeServer.devicesSummary","count":0,"regions":[{"startLoc":{"line":818,"col":3},"endLoc":{"line":830,"col":4},"count":0,"ignored":0},{"startLoc":{"line":824,"col":5},"endLoc":{"line":828,"col":6},"count":0,"ignored":0},{"startLoc":{"line":820,"col":28},"endLoc":{"line":822,"col":6},"count":0,"ignored":0},{"startLoc":{"line":829,"col":5},"endLoc":{"line":830,"col":4},"count":0,"ignored":0}],"branches":[{"startLoc":{"line":820,"col":9},"endLoc":{"line":820,"col":26},"trueCount":0,"falseCount":0,"group":[],"ignored":0},{"startLoc":{"line":827,"col":12},"endLoc":{"line":827,"col":33},"trueCount":0,"falseCount":0,"group":[],"ignored":0}],"ignored":0,"index":49},{"name":"BridgeServer.setOnDeviceChange","count":0,"regions":[{"startLoc":{"line":833,"col":3},"endLoc":{"line":835,"col":4},"count":0,"ignored":0},{"startLoc":{"line":834,"col":5},"endLoc":{"line":835,"col":4},"count":0,"ignored":0}],"branches":[],"ignored":0,"index":50},{"name":"anonymous_27","count":0,"regions":[{"startLoc":{"line":833,"col":25},"endLoc":{"line":833,"col":35},"count":0,"ignored":0}],"branches":[],"ignored":0,"index":51},{"name":"BridgeServer.stop","count":0,"regions":[{"startLoc":{"line":837,"col":3},"endLoc":{"line":840,"col":4},"count":0,"ignored":0},{"startLoc":{"line":838,"col":5},"endLoc":{"line":840,"col":4},"count":0,"ignored":0}],"branches":[],"ignored":0,"index":52}],"exeLine":{"0":32,"1":33,"2":34,"3":35,"4":36,"5":37,"6":38,"7":40,"8":43,"9":44,"10":45,"11":57,"12":58,"13":59,"14":60,"15":61,"16":62,"17":65,"18":66,"19":67,"20":69,"21":70,"22":71,"23":74,"24":75,"25":76,"26":77,"27":78,"28":79,"29":80,"30":82,"31":83,"32":84,"33":85,"34":86,"35":88,"36":90,"37":93,"38":95,"39":97,"40":99,"41":111,"42":114,"43":115,"44":116,"45":117,"46":118,"47":119,"48":128,"49":129,"50":131,"51":133,"52":134,"53":135,"54":137,"55":138,"56":139,"57":140,"58":141,"59":142,"60":143,"61":145,"62":146,"63":147,"64":149,"65":150,"66":152,"67":153,"68":154,"69":157,"70":158,"71":166,"72":168,"73":171,"74":172,"75":175,"76":176,"77":178,"78":179,"79":181,"80":182,"81":183,"82":184,"83":186,"84":187,"85":188,"86":189,"87":190,"88":191,"89":196,"90":197,"91":200,"92":204,"93":205,"94":206,"95":207,"96":208,"97":209,"98":210,"99":211,"100":215,"101":221,"102":222,"103":223,"104":230,"105":231,"106":236,"107":237,"108":238,"109":239,"110":240,"111":241,"112":244,"113":245,"114":249,"115":250,"116":251,"117":252,"118":253,"119":254,"120":259,"121":260,"122":261,"123":262,"124":264,"125":265,"126":266,"127":267,"128":268,"129":269,"130":270,"131":271,"132":274,"133":279,"134":280,"135":283,"136":284,"137":285,"138":288,"139":289,"140":290,"141":301,"142":302,"143":304,"144":306,"145":307,"146":311,"147":312,"148":313,"149":314,"150":317,"151":318,"152":319,"153":320,"154":321,"155":327,"156":329,"157":330,"158":331,"159":332,"160":333,"161":343,"162":344,"163":345,"164":346,"165":347,"166":350,"167":351,"168":354,"169":355,"170":356,"171":365,"172":366,"173":367,"174":368,"175":370,"176":371,"177":372,"178":373,"179":374,"180":375,"181":376,"182":380,"183":381,"184":384,"185":387,"186":388,"187":389,"188":390,"189":391,"190":394,"191":407,"192":408,"193":410,"194":411,"195":413,"196":414,"197":415,"198":417,"199":418,"200":419,"201":420,"202":424,"203":429,"204":430,"205":431,"206":432,"207":434,"208":435,"209":436,"210":437,"211":440,"212":442,"213":444,"214":448,"215":449,"216":451,"217":452,"218":453,"219":454,"220":456,"221":457,"222":458,"223":459,"224":461,"225":462,"226":463,"227":465,"228":466,"229":467,"230":472,"231":473,"232":479,"233":480,"234":481,"235":482,"236":483,"237":485,"238":486,"239":487,"240":509,"241":510,"242":513,"243":514,"244":515,"245":517,"246":521,"247":522,"248":523,"249":524,"250":525,"251":526,"252":527,"253":528,"254":529,"255":530,"256":531,"257":532,"258":533,"259":534,"260":535,"261":536,"262":537,"263":538,"264":539,"265":541,"266":542,"267":545,"268":547,"269":548,"270":549,"271":550,"272":551,"273":552,"274":553,"275":554,"276":555,"277":556,"278":557,"279":559,"280":560,"281":561,"282":562,"283":563,"284":564,"285":566,"286":570,"287":571,"288":578,"289":579,"290":580,"291":581,"292":582,"293":583,"294":586,"295":587,"296":588,"297":589,"298":590,"299":591,"300":595,"301":596,"302":597,"303":598,"304":599,"305":600,"306":601,"307":602,"308":603,"309":604,"310":605,"311":607,"312":608,"313":609,"314":611,"315":612,"316":613,"317":614,"318":618,"319":619,"320":623,"321":624,"322":625,"323":626,"324":627,"325":628,"326":629,"327":630,"328":633,"329":634,"330":635,"331":636,"332":637,"333":638,"334":639,"335":640,"336":641,"337":642,"338":643,"339":644,"340":647,"341":651,"342":652,"343":653,"344":654,"345":655,"346":657,"347":658,"348":659,"349":660,"350":667,"351":668,"352":669,"353":670,"354":671,"355":672,"356":674,"357":675,"358":677,"359":678,"360":679,"361":683,"362":684,"363":685,"364":686,"365":687,"366":688,"367":689,"368":690,"369":691,"370":693,"371":694,"372":698,"373":699,"374":702,"375":703,"376":704,"377":705,"378":709,"379":710,"380":711,"381":713,"382":714,"383":715,"384":719,"385":720,"386":721,"387":722,"388":723,"389":726,"390":727,"391":728,"392":729,"393":730,"394":731,"395":734,"396":735,"397":736,"398":738,"399":739,"400":740,"401":741,"402":742,"403":743,"404":744,"405":745,"406":750,"407":752,"408":753,"409":754,"410":755,"411":758,"412":767,"413":768,"414":769,"415":770,"416":771,"417":772,"418":773,"419":774,"420":775,"421":776,"422":777,"423":778,"424":781,"425":782,"426":785,"427":786,"428":787,"429":788,"430":789,"431":790,"432":791,"433":792,"434":794,"435":795,"436":796,"437":798,"438":803,"439":807,"440":808,"441":809,"442":818,"443":819,"444":820,"445":821,"446":823,"447":824,"448":825,"449":826,"450":827,"451":829,"452":833,"453":834,"454":837,"455":838,"456":839,"457":843},"summary":{"lines":{"total":402,"covered":0,"pct":0,"executedLineCount":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,-1,0,0,0,0,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,0,0,0,-1,0,0,0,0,0,0,0,-1,0,0,0,-1,0,0,-1,0,0,0,-1,-1,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,-1,0,0,-1,-1,-1,-1,-1,0,0,-1,0,0,0,0,-1,0,0,0,0,0,0,-1,-1,-1,-1,0,0,-1,-1,0,-1,-1,-1,0,0,0,0,0,0,0,0,-1,-1,-1,0,-1,-1,-1,-1,-1,0,0,0,-1,-1,-1,-1,-1,-1,0,0,-1,-1,-1,-1,0,0,0,0,0,0,-1,-1,0,0,-1,-1,-1,0,0,0,0,0,0,-1,-1,-1,-1,0,0,0,0,-1,0,0,0,0,0,0,0,0,-1,-1,0,-1,-1,-1,-1,0,0,-1,-1,0,0,0,-1,-1,0,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,-1,0,0,-1,-1,-1,0,0,0,0,-1,-1,0,0,0,0,0,-1,-1,-1,-1,-1,0,-1,0,0,0,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,0,-1,-1,0,0,-1,-1,0,0,0,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,-1,0,0,0,0,0,0,0,-1,-1,-1,0,0,-1,-1,0,-1,-1,0,0,0,0,0,-1,-1,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,-1,-1,-1,0,-1,-1,-1,-1,0,0,0,0,-1,0,0,0,0,-1,-1,0,-1,0,-1,0,-1,-1,-1,0,0,-1,0,0,0,0,-1,0,0,0,0,-1,0,0,0,-1,0,0,0,-1,-1,-1,-1,0,0,-1,-1,-1,-1,-1,0,0,0,0,0,-1,0,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,-1,-1,0,0,0,-1,0,-1,-1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,-1,-1,0,-1,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,0,0,0,-1,0,-1,-1,-1,0,0,-1,-1,-1,-1,-1,-1,0,0,0,0,0,0,-1,-1,0,0,0,0,0,0,-1,-1,-1,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,0,-1,0,0,0,0,-1,-1,-1,0,0,-1,-1,-1,0,0,0,0,0,0,0,0,-1,-1,0,0,0,0,0,0,0,0,0,0,0,0,-1,-1,0,-1,-1,-1,0,0,0,0,0,-1,0,0,0,0,-1,-1,-1,-1,-1,-1,0,0,0,0,0,0,-1,0,0,-1,0,0,0,-1,-1,-1,0,0,0,0,0,0,0,0,0,-1,0,0,-1,-1,-1,0,0,-1,-1,0,0,0,0,-1,-1,-1,0,0,0,-1,0,0,0,-1,-1,-1,0,0,0,0,0,-1,-1,0,0,0,0,0,0,-1,-1,0,0,0,-1,0,0,0,0,0,0,0,0,-1,-1,-1,-1,0,-1,0,0,0,0,-1,-1,0,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,0,0,0,0,0,0,0,0,-1,-1,0,0,-1,-1,0,0,0,0,0,0,0,0,-1,0,0,0,-1,0,-1,-1,-1,-1,0,-1,-1,-1,0,0,0,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,-1,0,0,0,0,0,-1,0,-1,-1,-1,0,0,-1,-1,0,0,0,-1,-1,-1,-1,-1]},"functions":{"total":53,"covered":0,"pct":0},"branches":{"total":80,"covered":0,"pct":0}}},"title":"DSoftBusGateway.ets.html","relativeHome":"..\\..\\..\\..\\index.html"};
+    }
+  };
+
+  const app = Vue.createApp(App);
+  app.use(ElementPlus);
+  app.mount("#app");
+
+  window.onload = function () {
+    prettyPrint();
+  }
+</script>
+
+<style scoped>
+  table.coverage {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 0 0;
+    padding: 0;
+  }
+
+  table.coverage td {
+    margin: 0;
+    padding: 0;
+    vertical-align: top;
+  }
+
+  table.coverage td.line-count {
+    width: 12%;
+    text-align: right;
+    padding: 0 5px 0 20px;
+  }
+
+  table.coverage td.line-coverage {
+    text-align: right;
+    padding-right: 10px;
+    min-width: 20px;
+  }
+
+  table.coverage td span.cline-any {
+    display: inline-block;
+    padding: 0 5px;
+    width: 100%;
+    height: 18px;
+  }
+
+  .low,
+  .cline-no {
+    background: #FCE1E5
+  }
+
+  .high,
+  .cline-yes {
+    background: rgb(230, 245, 208)
+  }
+
+  span.cline-neutral {
+    background: #eaeaea;
+  }
+
+  pre.prettyprint {
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .el-main {
+    box-sizing: border-box;
+    display: block;
+    flex: 1;
+    flex-basis: auto;
+    overflow: auto;
+    padding: var(--el-main-padding)
+  }
+
+  .el-container {
+    min-height: 100vh;
+    height: 100%;
+  }
+
+  .footer {
+    font-size: small;
+  }
+
+  .el-row {
+    margin-bottom: 20px;
+  }
+
+  .el-row:last-child {
+    margin-bottom: 0;
+  }
+
+  .el-col {
+    border-radius: 4px;
+  }
+
+  .green {
+    color: var(--el-color-success);
+  }
+
+  .red {
+    color: var(--el-color-error);
+  }
+
+  .linenums li {
+    height: 18px;
+    line-height: 18px;
+  }
+
+  li.L0,
+  li.L1,
+  li.L2,
+  li.L3,
+  li.L5,
+  li.L6,
+  li.L7,
+  li.L8 {
+    list-style-type: decimal
+  }
+
+  .el-col-5 {
+    max-width: 100%;
+  }
+
+  .el-col-3 {
+    max-width: 100%;
+  }
+
+</style>
+
+</html>

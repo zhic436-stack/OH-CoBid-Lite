@@ -120,8 +120,10 @@ try:
         prefixes = ("engine/", "results/", "docs/evidence/", "adapters/ohos/evidence/")
         ev = sum(1 for f in tracked if f.startswith(prefixes))
         pct = 100 * ev / len(tracked)
-        check("约 88% 的跟踪文件是证据归档",
-              f"{ev}/{len(tracked)} = {pct:.1f}%", 85.0 <= pct <= 90.0)
+        # README 写的是「八成以上」——区间式表述，不写死具体比例
+        # （比例会随提交增长而变：2026-10-25 是 87.7%，10-26 加了一批证据后是 83.1%）。
+        check("八成以上的跟踪文件是证据归档",
+              f"{ev}/{len(tracked)} = {pct:.1f}%", pct >= 80.0)
 except (OSError, FileNotFoundError):
     pass
 

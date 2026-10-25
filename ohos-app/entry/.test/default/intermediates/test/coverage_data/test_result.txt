@@ -1,0 +1,55 @@
+class=Mt19937
+test=同 seedText 同序列（确定性）
+result=Success
+test=不同 seedText 不同序列
+result=Success
+test=random() 落在 [0,1)
+result=Success
+class=Bidding
+test=proposeBid 确定性：同输入同输出
+result=Success
+test=黄金向量：agent_A / seed 7 → 0.977282
+Error in 黄金向量：agent_A / seed 7 → 0.977282, expect true, actualValue is false
+    at AssertException (oh_modules/.ohpm/@ohos+hypium@1.0.19/oh_modules/@ohos/hypium/src/main/service.js:23:9)
+    at anonymous (oh_modules/.ohpm/@ohos+hypium@1.0.19/oh_modules/@ohos/hypium/src/main/service.js:1097:45)
+    at anonymous (entry/src/test/List.test.ets:77:49)
+    at anonymous (oh_modules/.ohpm/@ohos+hypium@1.0.19/oh_modules/@ohos/hypium/src/main/service.js:38:19)
+    at getFuncWithArgsZero (oh_modules/.ohpm/@ohos+hypium@1.0.19/oh_modules/@ohos/hypium/src/main/service.js:30:12)
+    at processedFunc (oh_modules/.ohpm/@ohos+hypium@1.0.19/oh_modules/@ohos/hypium/src/main/service.js:109:24)
+    at asyncRun (oh_modules/.ohpm/@ohos+hypium@1.0.19/oh_modules/@ohos/hypium/src/main/service.js:932:24)
+    at asyncRunSpecs (oh_modules/.ohpm/@ohos+hypium@1.0.19/oh_modules/@ohos/hypium/src/main/service.js:634:32)
+result=Failure
+test=黄金向量：agent_B / seed 7 → 0.934738
+Error in 黄金向量：agent_B / seed 7 → 0.934738, expect true, actualValue is false
+    at AssertException (oh_modules/.ohpm/@ohos+hypium@1.0.19/oh_modules/@ohos/hypium/src/main/service.js:23:9)
+    at anonymous (oh_modules/.ohpm/@ohos+hypium@1.0.19/oh_modules/@ohos/hypium/src/main/service.js:1097:45)
+    at anonymous (entry/src/test/List.test.ets:82:49)
+    at anonymous (oh_modules/.ohpm/@ohos+hypium@1.0.19/oh_modules/@ohos/hypium/src/main/service.js:38:19)
+    at getFuncWithArgsZero (oh_modules/.ohpm/@ohos+hypium@1.0.19/oh_modules/@ohos/hypium/src/main/service.js:30:12)
+    at processedFunc (oh_modules/.ohpm/@ohos+hypium@1.0.19/oh_modules/@ohos/hypium/src/main/service.js:109:24)
+    at asyncRun (oh_modules/.ohpm/@ohos+hypium@1.0.19/oh_modules/@ohos/hypium/src/main/service.js:932:24)
+    at asyncRunSpecs (oh_modules/.ohpm/@ohos+hypium@1.0.19/oh_modules/@ohos/hypium/src/main/service.js:634:32)
+result=Failure
+test=allocate 选 bid 更高者
+Error in allocate 选 bid 更高者, expect agent_B equals agent_A
+    at AssertException (oh_modules/.ohpm/@ohos+hypium@1.0.19/oh_modules/@ohos/hypium/src/main/service.js:23:9)
+    at anonymous (oh_modules/.ohpm/@ohos+hypium@1.0.19/oh_modules/@ohos/hypium/src/main/service.js:1097:45)
+    at anonymous (entry/src/test/List.test.ets:91:28)
+    at anonymous (oh_modules/.ohpm/@ohos+hypium@1.0.19/oh_modules/@ohos/hypium/src/main/service.js:38:19)
+    at getFuncWithArgsZero (oh_modules/.ohpm/@ohos+hypium@1.0.19/oh_modules/@ohos/hypium/src/main/service.js:30:12)
+    at processedFunc (oh_modules/.ohpm/@ohos+hypium@1.0.19/oh_modules/@ohos/hypium/src/main/service.js:109:24)
+    at asyncRun (oh_modules/.ohpm/@ohos+hypium@1.0.19/oh_modules/@ohos/hypium/src/main/service.js:932:24)
+    at asyncRunSpecs (oh_modules/.ohpm/@ohos+hypium@1.0.19/oh_modules/@ohos/hypium/src/main/service.js:634:32)
+result=Failure
+test=allocate 空数组返回 null
+result=Success
+class=VDR 状态机
+test=非法迁移抛 IllegalTransition
+result=Success
+test=合法路径 OPEN→VERIFYING→VALIDATED
+result=Success
+test=history 含初始状态且只追加
+result=Success
+test=BLOCKING_THRESHOLD 是 0.6
+result=Success
+Tests run: 12, Failure: 3, Error: 0, Pass: 9, Ignore: 0

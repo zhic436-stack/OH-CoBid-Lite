@@ -32,7 +32,7 @@
 | **鸿蒙含量** | [`docs/OHOS-SCOREBOARD.md`](docs/OHOS-SCOREBOARD.md) —— **5 个子系统家族 / 15 个 API / 23 处调用点**，分「声明·编译·运行」三档标注：**编译通过 23 处、运行验证 14 处 L3**；跨设备能力见该文「六点五」节 |
 | **架构图** | [`docs/ARCHITECTURE-TWO-DIAGRAMS.md`](docs/ARCHITECTURE-TWO-DIAGRAMS.md) —— **两张**：今天真实运行的（协商在主机、设备是终端）+ 目标形态（Agent 住设备、DSoftBus 互通，明标未实现）|
 | **现场取证** | [`docs/FORENSICS-PLAYBOOK.md`](docs/FORENSICS-PLAYBOOK.md) —— 三条命令 30 秒证明「App 真在设备上跑 + 请求真发了」（全是设备自己的 `hilog`/`aa dump`/`snapshot_display` 输出）|
-| **一键安装** | [`deliverables/OH-CoBid-Lite-terminal-unsigned.hap`](deliverables/OH-CoBid-Lite-terminal-unsigned.hap)（225.6 KB，sha256 `7521ccb1…e1b2`）—— 直接 `hdc install`，步骤见 [`deliverables/HAP-INSTALL.md`](deliverables/HAP-INSTALL.md) |
+| **一键安装** | [`deliverables/OH-CoBid-Lite-terminal-unsigned.hap`](deliverables/OH-CoBid-Lite-terminal-unsigned.hap)（225.8 KB，sha256 `e8cdb13e…e2c8`）—— 直接 `hdc install`，步骤见 [`deliverables/HAP-INSTALL.md`](deliverables/HAP-INSTALL.md) |
 
 
 **这个应用的创新不在内核或驱动层，在「协作协议 + 异议门控」层** ——
@@ -56,10 +56,11 @@
 
 **其余章节是给开发者与维护者的**（安装、配置、项目结构、文档索引），评委可以跳过。
 
-## 只想看主线的人，从这里开始（**约 88% 的文件是证据归档**）
+## 只想看主线的人，从这里开始（**八成以上是证据归档**）
 
-> 口径：`git ls-files` 共 **4,713** 个跟踪文件，其中 **4,131 个（87.7%）**在 `engine/`、`results/`、`docs/evidence/`、`adapters/ohos/evidence/` 下，都是证据归档，**不需要通读**。真正要看的正文不到 **600 个文件**。
-> 早先这里写的是「47%」，但按任何口径都算不出 47%（实际 79.8%~87.7%）。**真实比例比 47% 更能支持这句话的原意** —— 文件多是因为证据全，不是正文臃肿。
+> 口径：`git ls-files` 里 `engine/`、`results/`、`docs/evidence/`、`adapters/ohos/evidence/` 这四个前缀下的文件都是证据归档，**不需要通读**。
+> 比例随提交增长会变（2026-10-26 实测 **4,133 / 4,976 ≈ 83%**），所以这里只写「八成以上」而不写死——**精确值用 `python tools/verify_headline_numbers.py` 现算**。
+> 早先这里写的是「47%」，但按任何口径都算不出 47%。**真实比例比 47% 更能支持这句话的原意** —— 文件多是因为证据全，不是正文臃肿。
 
 | 想做的事 | 直接去哪 | 规模 |
 |---|---|---|

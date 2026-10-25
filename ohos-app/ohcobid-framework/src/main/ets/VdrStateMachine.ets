@@ -108,6 +108,22 @@ export class VdrObjection {
   exitReason: string = '';
 
   /**
+   * 把**初始状态**也写进 `history`。
+   *
+   * 与 Python 侧同源的问题（`protocol/vdr.py` 的 `Objection.__post_init__`，
+   * 2026-10-26 修的）：`status` 默认 `OPEN` 而 `history` 默认空 ⇒
+   * 构造那一刻在审计链里看不见。之前靠调用方手工 push 第一格，
+   * 换个入口就漏。
+   *
+   * **ArkTS 侧当时漏改了**，2026-10-26 补上 —— 两套实现必须同语义，
+   * 否则同一个异议在 ArkTS 与 Python 里 `history` 长度不一样，
+   * 「逐位一致」这句就只对 Bid 成立、对异议不成立。
+   */
+  constructor() {
+    this.history.push(this.status);
+  }
+
+  /**
    * 状态迁移并留痕。
    *
    * 三条与 Python 一致的规则：
