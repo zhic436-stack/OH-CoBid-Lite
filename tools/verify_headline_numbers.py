@@ -260,6 +260,32 @@ if _abl:
     check("README 说 ablation「6 目录 × 75 = 450」",
           f"{len(_abl)} 目录，合计 {_total} 个 per-task 文件",
           len(_abl) == 6 and all(p == 75 for p in _per) and _total == 450)
+# ── 8. md 与 docx 两份「同一份设计文档」不许分叉 ─────────────────
+#: 2026-10-26 发现：`deliverables/开发设计文档-赛道一.md` 一直是对的，
+#: 而交出去的 `.docx` 停在 10-24 —— 里面还把 hard-10 的 0.6000/0.6000/0.6000
+#: 配在「20 道题」上，并写着「460 行」「如实标注为未完成」。
+#: 仓库改的是 md，交出去的是 docx，**两边没有同步机制**。
+#: 这里只做最低成本的护栏：md 里有的关键数字，docx 里也必须有；
+#: 已确认过时的表述，docx 里不许再出现。
+_md = ROOT / "deliverables" / "开发设计文档-赛道一.md"
+_docx = ROOT / "deliverables" / "开发设计文档-赛道一（脱敏）.docx"
+if _md.is_file() and _docx.is_file():
+    try:
+        from docx import Document as _Doc
+        _doc_text = "\n".join(x.text for x in _Doc(str(_docx)).paragraphs)
+        _md_text = _md.read_text(encoding="utf-8")
+        # md 里出现的关键数字，docx 也要有
+        _must = [s for s in ("0.65 / 0.55 / 0.60",) if s in _md_text]
+        _missing = [s for s in _must if s not in _doc_text]
+        check("docx 设计文档与 md 的关键数字一致",
+              "缺 " + str(_missing) if _missing else "一致", not _missing)
+        # 已确认过时的表述，docx 不许再有
+        _stale = [s for s in ("0.6000/0.6000/0.6000", "460 行", "如实标注为未完成")
+                  if s in _doc_text]
+        check("docx 设计文档里不含已确认过时的表述",
+              "含 " + "、".join(_stale) if _stale else "0 处", not _stale)
+    except ImportError:
+        pass  # 没装 python-docx 就跳过（不阻塞）
 # ── 输出 ─────────────────────────────────────────────────────────
 w = max(len(c) for c, _, _, _ in rows) if rows else 10
 print("=" * (w + 44))
