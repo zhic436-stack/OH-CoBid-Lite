@@ -396,6 +396,33 @@ for _md in ROOT.rglob("*.md"):
         _bad.append(_rel)
 check("平台名称：非归档文档里不写 HarmonyOS 7",
       "；".join(_bad[:3]) if _bad else "0 处", not _bad)
+# ── 12. 全仓（非归档）提 undetected 就必须有口径说明 ─────────────
+#: 第 9 组只查了 deliverables/。但 2026-10-26 发现 `docs/ATOMGIT-REPO-SETTINGS.md`
+#: （仓库的公开简介）里还写着「未被发现的错误率从 0.60 降到 0.00」，
+#: 既没说分母，也没有恒等式警告。docs/ 里的申明同样对评委可见。
+#: 白名单：只提到指标名、没有做出主张的文档（测试期望值、纯链接索引）。
+_WHITELIST = {
+    "adapters/ohos/verification-checklist.md",   # 上机清单里的指标期望值
+    "docs/README-FOR-REVIEWERS.md",              # 只是索引链接
+}
+_WARN2 = ("恒等式", "同函数", "同一个 `run_validator`", "不构成检测能力", "结构保证",
+          "两个分母", "分母是全部运行", "分母=全部运行", "错误中未检出")
+_bad2 = []
+for _md in ROOT.rglob("*.md"):
+    _rel = _md.relative_to(ROOT).as_posix()
+    if _rel.startswith(("engine/", "results/", ".git/")) or _ARCHIVE_RE.match(_rel):
+        continue
+    if _rel in _WHITELIST:
+        continue
+    try:
+        _txt = _md.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
+        continue
+    if ("undetected" in _txt) or ("未被发现" in _txt):
+        if not any(w in _txt for w in _WARN2):
+            _bad2.append(_rel)
+check("全仓提 undetected 时必须带口径说明",
+      ("；".join(_bad2[:3]) if _bad2 else "0 处"), not _bad2)
 # ── 输出 ─────────────────────────────────────────────────────────
 w = max(len(c) for c, _, _, _ in rows) if rows else 10
 print("=" * (w + 44))
