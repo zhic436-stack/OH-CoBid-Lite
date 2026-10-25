@@ -323,6 +323,27 @@ if _md.is_file() and _docx.is_file():
               "；".join(_stale) if _stale else "0 处", not _stale)
     except ImportError:
         pass  # 没装 python-docx 就跳过（不阻塞）
+# ── 9. 交付文档里提 undetected 就必须带恒等式警告 ────────────────
+#: 2026-10-26 发现：`deliverables/项目文档.md`（主提交文档）里
+#: 7.1 的表直接用 `undetected_err` 当卖点，**整篇没有一个字的恒等式警告** ——
+#: 而 README 和设计文档都有。主文档反而漏了，这是最不该漏的地方。
+#: 下面把这个要求钉死：任何 deliverable 里的 md，只要提到 undetected/未被发现，
+#: 就必须同时出现恒等式/同函数的说明。
+_WARN = ("恒等式", "同函数", "同一个 `run_validator`", "不构成检测能力", "不构成检测能力证据")
+_deliv = ROOT / "deliverables"
+if _deliv.is_dir():
+    _bad = []
+    for _f in sorted(_deliv.glob("*.md")):
+        try:
+            _txt = _f.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            continue
+        _mentions = ("undetected" in _txt) or ("未被发现" in _txt)
+        _warns = any(w in _txt for w in _WARN)
+        if _mentions and not _warns:
+            _bad.append(_f.name)
+    check("交付文档提 undetected 时必须带恒等式警告",
+          ("；".join(_bad) if _bad else "0 处缺警告"), not _bad)
 # ── 输出 ─────────────────────────────────────────────────────────
 w = max(len(c) for c, _, _, _ in rows) if rows else 10
 print("=" * (w + 44))
