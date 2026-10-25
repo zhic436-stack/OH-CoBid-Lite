@@ -196,7 +196,7 @@ extraction 查原文 / planning 查依赖），**全程不读 `task.expected`**�
 | # | GPT 说的 | 我们的状态 |
 |---|---|---|
 | 4 | 核心协商在主机侧，不在设备侧 | ✅ **已在 README 与 `INNOVATION-LAYER.md` 明说**：鸿蒙端是控制台 + 传输通道 |
-| 7 | 跨节点容错语义不完整 | ⚠️ **部分**：丢包/延迟/重连/超时有测试；**乱序与重复有测试**；**状态不一致确认无共识实现**；**异常恢复未做** —— 见 `tests/test_transport_faults.py` |
+| 7 | 跨节点容错语义不完整 | ⚠️ **大部分**：丢包/延迟/重连/超时有测试；乱序与重复有测试；**状态不一致检测已进生产代码**（`src/ohcobid/protocol/divergence.py`，分歧 ⇒ `unverifiable`，14 项测试）；**仍然没有共识协议**（PGT：检出 ≠ 解决）；**异常恢复未做** —— 见 `tests/test_transport_faults.py` 与 `tests/test_divergence_detection.py` |
 | 9 | HAP 是 unsigned/debug | ✅ **明说**：`HAP-INSTALL.md` 写「适用于模拟器，真机需签名，真机部署未做」|
 | 10 | GSM8K 只 20 题单 seed | ✅ **明说**：`EXTERNAL-BENCHMARK-GSM8K.md` 第 4 节四条边界 |
 | 12 | 主要基于 deepseek-chat | ⚠️ **异构实验已做过**（deepseek + glm + gpt），见 `HETEROGENEITY-RESULT.md`；**但主实验仍是单模型** |

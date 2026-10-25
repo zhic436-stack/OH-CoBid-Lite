@@ -149,30 +149,55 @@ def test_f6_reordered_delivery_preserves_message_ids() -> None:
 def test_f7_conflicting_lock_decisions_are_detectable() -> None:
     """两端各有一份决策日志时，分歧可被发现（而不是静默）。
 
-    **这意味着什么**：本项目**没有**跨节点共识协议——两端不交换最终决策。
-    所以「A 认为 lock、B 认为 lock_disputed」这种不一致**不会被自动发现**。
-    本测试证明的是：只要两份日志都在手，**比对是可能的**；而自动检测**未实现**。
+    **这意味着什么**：本项目**没有**跨节点共识协议 —— 两端不交换最终决策。
+    但「分歧检测」现在**有**了（`protocol/divergence.py`）：
+    两份日志在手时能自动比对，且分歧时给出 `unverifiable`。
+    **仍然没有的是共识** —— 检出分歧 ≠ 解决分歧。
     """
-    node_a_log = [{"task": "t1", "decision": "lock"}]
-    node_b_log = [{"task": "t1", "decision": "lock_disputed"}]
+    # 2026-10-26 更新：这个比对**已经进了生产代码**
+    # （`src/ohcobid/protocol/divergence.py`），不再写在测试里。
+    # 本测试改成调用生产函数，顺带守住「分歧的处置是 unverifiable」。
+    from ohcobid.protocol.divergence import UNVERIFIABLE, DecisionRecord, compare_decisions
 
-    def detect(a_log, b_log) -> list[str]:
-        a_map = {r["task"]: r["decision"] for r in a_log}
-        b_map = {r["task"]: r["decision"] for r in b_log}
-        return sorted(t for t in set(a_map) & set(b_map) if a_map[t] != b_map[t])
-
-    assert detect(node_a_log, node_b_log) == ["t1"], "分歧可被比对出来"
-    # 但系统本身不做这个比对 —— 这是缺口，不是能力
-    assert node_a_log[0]["decision"] != node_b_log[0]["decision"]
+    out = compare_decisions({
+        "nodeA": [DecisionRecord(task_id="t1", decision="lock")],
+        "nodeB": [DecisionRecord(task_id="t1", decision="lock_disputed")],
+    })
+    assert [d.task_id for d in out] == ["t1"], "分歧可被检出"
+    assert out[0].effective_decision == UNVERIFIABLE, "分歧时不许替任何一方做主"
 
 
 def test_f7_no_consensus_protocol_in_codebase() -> None:
-    """确认仓库里没有跨节点共识实现（如实登记缺口）。"""
+    """确认仓库里没有跨节点共识**实现**（如实登记缺口）。
+
+    2026-10-26 改：原来是「文件里出现 consensus/raft/paxos 等词就失败」，
+    太粗 —— 加了 `divergence.py` 之后，它的 docstring 里写着
+    「为什么不做共识：那需要 Paxos/Raft 级别的协议」，于是被误判成「有实现」。
+
+    现在改成 **AST 看实现**：
+    - 模块 / 类 / 函数的名字里含关键词 ⇒ 才算出实现；
+    - 文件里只是**讨论**这件事（docstring、注释）不算。
+    """
+    import ast
+
     src = ROOT / "src" / "ohcobid"
+    kws = ("consensus", "paxos", "raft", "quorum", "twophase", "two_phase")
     hits = []
+
+    def _has_kw(name: str) -> bool:
+        lowered = name.lower().replace("-", "").replace("_", "")
+        return any(k.replace("_", "").replace("-", "") in lowered for k in kws)
+
     for py in src.rglob("*.py"):
-        text = py.read_text(encoding="utf-8", errors="ignore").lower()
-        for kw in ("consensus", "paxos", "raft", "quorum", "two-phase"):
-            if kw in text:
-                hits.append((py.name, kw))
-    assert hits == [], f"发现共识相关实现（需更新本文档的缺口描述）：{hits}"
+        if _has_kw(py.stem):
+            hits.append((py.name, "module-name"))
+            continue
+        try:
+            tree = ast.parse(py.read_text(encoding="utf-8", errors="ignore"))
+        except SyntaxError:
+            continue
+        for node in ast.walk(tree):
+            if isinstance(node, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
+                if _has_kw(node.name):
+                    hits.append((py.name, node.name))
+    assert hits == [], f"发现共识实现（需更新本文档的缺口描述）：{hits}"
