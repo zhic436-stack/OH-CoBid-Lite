@@ -52,13 +52,6 @@
 				"startWindowBackground":	"$color:start_window_background",
 				"startWindowIconId":	33554439,
 				"startWindowBackgroundId":	33554438
-			}, {
-				"name":	"TestAbility",
-				"srcEntrance":	"../../.test/testability/TestAbility.ets",
-				"startWindowIcon":	"$media:icon",
-				"startWindowBackground":	"$color:start_window_background",
-				"startWindowIconId":	33554439,
-				"startWindowBackgroundId":	33554438
 			}],
 		"packageName":	"entry",
 		"virtualMachine":	"ark12.0.2.0",

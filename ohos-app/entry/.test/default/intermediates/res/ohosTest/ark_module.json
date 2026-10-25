@@ -49,12 +49,6 @@
 				"srcEntrance": "../../.test/testability/TestAbility.ets",
 				"startWindowIcon": "$media:icon",
 				"startWindowBackground": "$color:start_window_background"
-			},
-			{
-				"name": "TestAbility",
-				"srcEntrance": "../../.test/testability/TestAbility.ets",
-				"startWindowIcon": "$media:icon",
-				"startWindowBackground": "$color:start_window_background"
 			}
 		],
 		"packageName": "entry",
