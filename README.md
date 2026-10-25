@@ -6,10 +6,21 @@
 > （`install bundle successfully` → `state #FOREGROUND`，hdc 输出原文见
 > [`docs/EMULATOR-RUN-RECORD.md`](docs/EMULATOR-RUN-RECORD.md)）。
 
-⚠️ **我们手上只有「连接前」状态的截图**：模拟器里的实拍见
-[`docs/evidence/emulator-connected-231339.jpeg`](docs/evidence/emulator-connected-231339.jpeg)，
-顶部四项是离线统计，下方面板显示「未连接」——**那是 UI 状态更新的已知 bug（已登记未修）**，
-不是没跑起来。**我们不放这张图当门面，因为容易被误读成「没跑通」。**
+⚠️ **界面「状态」显示「未连接」，但请求其实成功了。** 这不是辩解，有日志：
+
+```
+10-25 13:00:31.769  NETSTACK: [http_exec.cpp:882]
+  taskid=-2147483644, size:475, dns:0.053, connect:1.384, tls:0.000
+```
+
+**`size:475`** —— 而 `/api/overview` 的响应是 **469 字节**。App 不仅发出了请求，还收到了响应。
+`uitest dumpLayout` 也确认「连接」按钮存在且 `enabled: true`（`origBounds [2727,388][2848,468]`），
+点击返回 `No Error`。
+
+⇒ **这是 ArkUI 侧状态没跟着响应刷新的 bug，不是网络失败。**
+修它需要 **DevEco Studio / hvigor** 重新编译 ArkTS，**本机不可用**，所以**登记为已知缺陷**，
+不做假装修好。完整证据：[`docs/EMULATOR-RUN-RECORD.md`](docs/EMULATOR-RUN-RECORD.md)
+（含 `hilog` 原文、`uitest` 坐标、三张实拍）。
 
 | | |
 |---|---|
