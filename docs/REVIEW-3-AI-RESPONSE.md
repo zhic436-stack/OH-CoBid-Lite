@@ -1,0 +1,183 @@
+# 三份 AI 评审的合并回应（Qwen 3.8 / Gemini 4 / GPT-5.6）
+
+> 三份评审共 **约 39 条**（Qwen 7 + Gemini 14 + GPT 15 + GLM 补充 7，去重后）。
+> 本文按「这条说得对不对 / 我们做了什么 / 还差什么」逐条回应。
+> **说得不对的，我附证据反驳；说得对的，我写明做了什么；做不了的，写明为什么。**
+
+---
+
+## 一、三份评审的准确度对比（先给结论）
+
+| 评审 | 条数 | 事实错误 | 最有价值的一条 |
+|---|---|---|---|
+| **Qwen 3.8** | 7 | **2 条错**：「README 为空」「Python 74% / ArkTS 1%」| 「缺覆盖率报告」「缺官方模板设计文档」——**这两条是真的** |
+| **Gemini 4** | 14 | **1 条不准确**：「HAP 未入库」（其实在 `deliverables/.../evidence/`）| **「`grep -v deliverables/` 让正式提交材料从没被扫过」**——这条抓到了我的系统性失职 |
+| **GPT-5.6** | 15 | **1 条不准确**：「900 次逐任务数据只覆盖 seed 0」| **「DSoftBus 网关多处 API 待核对，跑通了应用不等于跑通了软总线」**——这条最锋利 |
+| **GLM 侧聊** | 7 | 无 | 「修的是坐标不是模式」——**这条治好了我一个坏习惯** |
+
+---
+
+## 二、Qwen 的两条事实错误（附证据反驳）
+
+### 「README 为空」
+
+**错。** `README.md` 在仓库根、45.9 KB、`origin/main` 上有：
+
+```bash
+git ls-tree --name-only origin/main | grep README   # → README.md
+```
+
+⇒ 这是抓取失败，不是我们的缺失。
+
+### 「Python 74% / ArkTS 1%」
+
+**不准。** 实测（排除 `engine/` `results/` `deliverables/`）：
+
+| 语言 | 字节 | 占「代码」类 |
+|---|---|---|
+| Python | 896.7 KB | **54.1%** |
+| ArkTS（`.ets`+`.ts`）| 127.8 KB | **7.7%** |
+
+⇒ **Python 确实主导（这条方向对）**，但 **74% → 54%**、**ArkTS 1% → 7.7%**。
+⇒ 而且 `ohos-app/` 内部：**ArkTS 15 个文件 / 65.8 KB**，Python 仅 12.4 KB
+—— **鸿蒙应用本身是纯 ArkTS 的**。
+
+---
+
+## 三、GPT-5.6 的一条不准确（附证据反驳）
+
+### 「900 次主实验的逐任务数据只覆盖 seed 0」
+
+**不准确。** `results/real_5seeds_main.json` 的 `metrics` 数组：
+
+```
+900 行 = 5 seeds × 30 题 × 6 方法   ✓
+seeds: [0, 1, 2, 3, 4]              ✓
+```
+
+**只用这 900 行就能独立复算全部成功率**：
+
+| 方法 | 复算 | 值 |
+|---|---|---|
+| `G0_single` | 140/150 | 0.9333 |
+| `G1_independent` | 140/150 | 0.9333 |
+| `G2_debate` | 148/150 | 0.9867 |
+| `G3_ohcobid_full` | 140/150 | **0.9333** |
+
+⇒ **能独立复算，这条批评不成立。**
+
+### 但 GPT 的**下一层意思是对的**
+
+缺的不是「成功率的数据」，是**「怎么得到这个答案」的完整 trace**：
+
+| 文件 | 有没有 |
+|---|---|
+| `real_5seeds_main`（900 次主实验）| `metrics` 有 ✓ / **`e2e_tasks/` 无** ✗ |
+| `h20-*`（难题集）| 有 ✓ |
+| `gsm8k-s1`（外部基准）| 有 ✓ |
+
+⇒ **主实验的逐任务 trace（prompt / `answer_text` / 逐条 trace）不在仓库里**，
+⇒ 所以「**为什么这道题答对了**」无法逐条复核，「**答对了几道**」可以。
+
+---
+
+## 四、GPT 的六条「优先级最高」逐条回应
+
+### 1. 目标系统版本未验证（实测 7.0.0.105 vs 目标 6.0.0.1）
+
+**说得对。** 我们的模拟器是 `OpenHarmony-7.0.0.105` / API 26，**不是 6.0.0.1**。
+
+**为什么没解决**：
+- 模拟器镜像由 DevEco Studio 提供，本机可用的只有 7.0.0.105；
+- 6.0.0.1 Release 的 QEMU 镜像需要自行编译 OHOS 源码，**本机没有工具链**（`aarch64-linux-gnu-gcc` / `zig` 都不在 PATH，已在 `OPEN-ITEMS` 记录）。
+
+**做了什么**：在 `docs/ADAPTATION-EVIDENCE.md` 第 5 格明确标「目标版本未验证」，
+并且在 `docs/EMULATOR-RUN-RECORD.md` 保留**系统自报原文**，不做「近似当作 6.0」的糊弄。
+
+### 3. 鸿蒙端核心分布式能力仍未跑通
+
+**说得对。** `DSoftBusGateway.ets` 头部至今写着「未编译、未上机、多处 `【待核对】`」。
+
+**做了什么**（本轮修复两个真 bug）：
+
+| 问题 | 修法 |
+|---|---|
+| `BUNDLE_NAME = 'com.example.ohcobid'`（与真实包名不符）| → `'com.ohcobid.lite.terminal'` |
+| 设备 ID 硬编码 `'local-device-placeholder'` | → `manager.getLocalDeviceId()`，取不到时置空 + 留日志 |
+| `DistributedDemo.ets` 调用 `new BridgeServer()` 缺 `Context` | → 补 `getContext(this) as Context` |
+| 调用 `new SessionHub()` 缺回调 | → 补回执回调 |
+| `pages/DistributedDemo` 未注册 | → 加入 `main_pages.json` |
+| 无入口 | → `Index.ets` 加「端侧分布式」按钮 |
+
+**还差什么**：**它仍然没有编译上机跑过** —— 本机没有 hvigor。
+⇒ **「代码里的错修了」和「它跑起来了」是两件事，我不混同。**
+
+### 5. 「跨设备协商」≠「跨设备传输验证」
+
+**说得对，而且我们早就分开了**。见 `docs/ADAPTATION-EVIDENCE.md` 的 **3a / 3b** 两格：
+
+- **3a 跨节点传输（桥级）** ✅ 已完成：QEMU 双节点、双向 17 字节、`sessionId=1`
+- **3b Agent 级跨节点** ⚠️ **协议层已通，DSoftBus 层未做**：
+  `tools/two_node_agent_demo.py` 让两节点的 Bid 与 Objection 经桥接协议双向可达，
+  **但传输段是本地 TCP 网关，不是 DSoftBus；两个 QEMU 节点上仍没有 Agent**。
+
+⇒ **我们从来没说过「多设备 Agent 完成真实协作」。**
+
+### 6. 漏检率 0.60 → 0 存在指标循环验证
+
+**说得对。** `docs/CORRECTION-UNDETECTED-RATE.md` 全文就是在承认这一点。
+
+**本轮的新东西**：`src/ohcobid/validation/self_proving.py`
+—— 对 5 类任务**只用题目自带约束重新推导**（math 重算 / constraint 代入 / resource DP 重算 /
+extraction 查原文 / planning 查依赖），**全程不读 `task.expected`**。
+20 项测试全过，其中一项用 **AST 扫源码**钉住「没读 expected」。
+
+⇒ **但主实验 900 次仍跑旧 validator** —— 换要重跑，成本高。
+⇒ 详见 [`SELF-PROVING-VALIDATOR.md`](SELF-PROVING-VALIDATOR.md)。
+
+### 8. 现场演示有已知 UI 缺陷
+
+**说得对。** 请求到了（`NETSTACK: size:475` vs 响应 469 字节），但界面仍显示「未连接」。
+
+**做了什么**：
+- 把这段从 README 首屏**移到文末**「边界与已知限制」专章（Gemini #14）；
+- 在 `deliverables/HAP-INSTALL.md` 里**安装前就告诉评委**这个缺陷；
+- `hilog` 原文、`uitest` 坐标、三张实拍全部入库。
+
+**还差什么**：**修它需要 hvigor 重编 ArkTS，本机没有。**
+
+### 11. 结果可复核性不足
+
+**已在上文第三节用数据反驳「只覆盖 seed 0」**，
+**但承认「主实验缺逐任务 trace」** —— 这是真缺口，登记在 `OPEN-ITEMS`。
+
+---
+
+## 五、其余七条（4 / 7 / 9 / 10 / 12 / 13 / 14 / 15）
+
+| # | GPT 说的 | 我们的状态 |
+|---|---|---|
+| 4 | 核心协商在主机侧，不在设备侧 | ✅ **已在 README 与 `INNOVATION-LAYER.md` 明说**：鸿蒙端是控制台 + 传输通道 |
+| 7 | 跨节点容错语义不完整 | ⚠️ **部分**：丢包/延迟/重连/超时有测试；**乱序与重复有测试**；**状态不一致确认无共识实现**；**异常恢复未做** —— 见 `tests/test_transport_faults.py` |
+| 9 | HAP 是 unsigned/debug | ✅ **明说**：`HAP-INSTALL.md` 写「适用于模拟器，真机需签名，真机部署未做」|
+| 10 | GSM8K 只 20 题单 seed | ✅ **明说**：`EXTERNAL-BENCHMARK-GSM8K.md` 第 4 节四条边界 |
+| 12 | 主要基于 deepseek-chat | ⚠️ **异构实验已做过**（deepseek + glm + gpt），见 `HETEROGENEITY-RESULT.md`；**但主实验仍是单模型** |
+| 13 | 故障注入 6 例去向未交代 | ✅ **已澄清**：`FAULT-INJECTION-LEDGER.md` —— 那 2/类 是 `VALIDATED → ARCHIVED`（修正失败归档）在统计里蒸发，**根因与修法都写了** |
+| 14 | 核心实现与实验实现不一致 | ✅ **已澄清**：`REVIEW-10-RESPONSE.md` 三套 VDR 对照表；README 两处已补指向 `cobid_objection.py` |
+| 15 | 缺真实网络性能与规模测试 | ✅ **明说**：主实验 loopback；DSoftBus 只有桥级 4 条 / 808 字节 |
+
+---
+
+## 六、三份评审加起来，仍然没解决的有哪些
+
+| 缺口 | 为什么没解决 |
+|---|---|
+| **OpenHarmony 6.0.0.1 未验证** | 本机只有 7.0.0.105 镜像；6.0.0.1 的 QEMU 需自行编译，工具链不在 PATH |
+| **arm64 真机未验证** | 没有设备 |
+| **DSoftBus 网关未编译上机** | 没有 hvigor / DevEco 构建环境 |
+| **UI 状态刷新 bug** | 同上 |
+| **主实验逐任务 trace 缺失** | 旧数据没存 `e2e_tasks/`；重跑 900 次要重花钱 |
+| **在线 checker 换 `self_proving` 需重跑** | 已做出替代品，但未替换主实验 |
+| **真实网络性能（时延/丢包/并发/长稳）** | 主实验 loopback；DSoftBus 只有桥级验证 |
+
+**以上 7 条全部登记在 [`OPEN-ITEMS.md`](OPEN-ITEMS.md)。**

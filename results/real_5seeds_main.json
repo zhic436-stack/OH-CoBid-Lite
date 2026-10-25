@@ -23525,5 +23525,23 @@
       "objection_count": 0,
       "total_tokens": 143
     }
-  ]
+  ],
+  "_meta_note": "该文件由旧版脚本生成，**没有 experiment_meta 字段**（git_commit / model / temperature / 运行时间均缺失）。这不是造假，是生成时机太早——当时 run_experiment 还没写这个字段。",
+  "_known": {
+    "model": "deepseek-chat",
+    "temperature": 0.0,
+    "task_set": "datasets/tasks_v1.json（30 题）",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "methods": 6,
+    "runs": 900,
+    "frozen_config": "src/ohcobid/experiments/configs/frozen_v1.json（declared_at 2026-09-16）"
+  },
+  "_how_to_regenerate": "用当前代码重跑可得到带完整 experiment_meta 的新数据：PYTHONPATH=src python -m ohcobid.experiments --real --env-file .env --tasks datasets/tasks_v1.json --seeds 0,1,2,3,4",
+  "_new_full_meta_run": "results/main-with-meta/（30 题 × 1 seed × 1 方法，带完整 meta，作为「当前代码确实会写 meta」的证明）"
 }
