@@ -39,14 +39,15 @@
 
 ## 评审路线图（按这个顺序看，六步）
 
-> 本文很长（299 行），因为它同时要服务三种读者。**评委只需按下面六步走，每步都标了行号。**
+> 本文很长，因为它同时要服务三种读者。**评委只需按下面六步走，每步都直接给锚点链接。**
+>
 
 | 步 | 看什么 | 在哪 |
 |---|---|---|
-| **1** | **项目解决什么问题、创新在哪** | 本文 [`它解决什么痛`](#它解决什么痛)（113 行）+ [`创新点`](#创新点八项逐条挂证据)（267 行）|
+| **1** | **项目解决什么问题、创新在哪** | 本文 [`它解决什么痛`](#它解决什么痛) + [`创新点`](#创新点八项逐条挂证据)|
 | **2** | **30 秒架构图** | [`docs/DIAGRAMS.md`](docs/DIAGRAMS.md) 图一 |
-| **3** | **最关键的实验结果** | 本文 [`战绩`](#战绩每个数都能可核验)（175 行）+ [`docs/ATTRIBUTION-SPLIT.md`](docs/ATTRIBUTION-SPLIT.md) |
-| **4** | **实际运行环境与适配边界** | [`docs/ADAPTATION-EVIDENCE.md`](docs/ADAPTATION-EVIDENCE.md) + 本文 [`边界与口径`](#边界与口径)（386 行）|
+| **3** | **最关键的实验结果** | 本文 [`战绩`](#战绩每个数都能可核验) + [`docs/ATTRIBUTION-SPLIT.md`](docs/ATTRIBUTION-SPLIT.md) |
+| **4** | **实际运行环境与适配边界** | [`docs/ADAPTATION-EVIDENCE.md`](docs/ADAPTATION-EVIDENCE.md) + 本文 [`边界与口径`](#边界与口径)|
 | **5** | **一键复现** | [`REPRODUCE.md`](REPRODUCE.md)（三条命令，不需要 API 额度）|
 | **6** | **测试证据、已知限制、未做清单** | [`docs/CLAIM-EVIDENCE-MATRIX.md`](docs/CLAIM-EVIDENCE-MATRIX.md) + [`docs/REPRO-GAPS.md`](docs/REPRO-GAPS.md) |
 
@@ -79,7 +80,7 @@
 真正的差别是**流程保证**，不是检测能力：**有错必被拦成 `lock_disputed`，不会静默放行**。
 这句话必须和下面这句一起读 —— **「未被发现的错误率」这个指标在本项目里是恒等式**
 （checker 与评分器调用同一个 `run_validator`、同一份 `task.expected`），
-**它不能用来证明机制价值**，详见 [第 231 行起的更正](docs/CORRECTION-UNDETECTED-RATE.md)。
+**它不能用来证明机制价值**，详见 [`docs/CORRECTION-UNDETECTED-RATE.md`](docs/CORRECTION-UNDETECTED-RATE.md)。
 
 > 口径写在明面上：G3 = 单次模型调用 + 程序侧规则校验收敛器（`mean_llm_calls = 1`）；
 > cross-check 与 VDR 由规则校验器执行，不额外花模型调用。
@@ -104,13 +105,13 @@
 
 赛道一考的是「系统与技术创新」，所以我们把创新点压在**协商协议本身**：一次模型调用加程序侧规则校验，
 用可验证的异议把「错误能不能被发现」压到零。鸿蒙在其中的角色是**承载层**，具体做了三件事：
-原生 ArkTS 应用在 HarmonyOS 7.0.0 上真编装机运行、端侧访问留证、协议与传输解耦后的软总线网关（460 行）。
+原生 ArkTS 应用在 HarmonyOS 7.0.0 上真编装机运行、端侧访问留证、协议与传输解耦后的软总线网关（`DSoftBusGateway.ets` **791 行**；框架目录 7 个文件合计 **1,488 行**）。
 
 鸿蒙侧的量化证据（每条都能一条命令复跑）：
 
 | 检查 | 命令 | 结果 |
 |---|---|---|
-| 工程完整性 | python ohos-app/verify-structure.py | 87 项，0 失败 |
+| 工程完整性 | python ohos-app/verify-structure.py | **104 项**，0 失败 |
 | App 与主机接口契约 | python ohos-app/contract-test.py | 15 项，0 失败 |
 | App 逻辑层真执行 | node ohos-app/logic-test.mjs | 10 项，0 失败 |
 | 端侧真跑 | hdc install / aa start / snapshot_display | 装机成功、前台运行，截图见 docs/assets/emulator-ohcobid.jpg |
@@ -543,7 +544,7 @@ Apache-2.0。
 ### 本机快速验证（无需连接设备）
 
 ```bash
-python ohos-app/verify-structure.py   # 工程完整性 87 项
+python ohos-app/verify-structure.py   # 工程完整性 104 项
 python ohos-app/contract-test.py      # App 与主机接口契约 15 项
 ```
 
