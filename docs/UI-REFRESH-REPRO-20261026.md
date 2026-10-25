@@ -20,7 +20,7 @@ gemini 第 3 条说 `Index.ets` 点击「连接」「刷新」后状态不刷新
 | 项 | 状态 |
 |---|---|
 | OpenHarmony 模拟器 | `MatePad Pro 13`，`hdc list targets` → `127.0.0.1:5555` |
-| App | `deliverables/OH-CoBid-Lite-terminal-unsigned.hap`（231,219 字节）装上，`aa start` 成功 |
+| App | `deliverables/OH-CoBid-Lite-terminal-unsigned.hap`（232,107 字节）装上，`aa start` 成功 |
 | 主机服务 | `tools/dashboard_v2_server.py --host 0.0.0.0 --port 8001` |
 | 主机自测 | `GET http://127.0.0.1:8001/api/overview` → **200，469 字节**（与 gemini 说的 469 一致）|
 | UI 布局导出 | `uitest dumpLayout` → `layout_*.json`，再用 `hdc shell cat` 取回（见第五节）|
@@ -87,7 +87,7 @@ gemini 第 3 条说 `Index.ets` 点击「连接」「刷新」后状态不刷新
 - `refresh()` 用 `raw.split('|')[0]` 取状态码比较 `'200'`，字段映射与 `Overview` 接口一致；
 - `:248-250` 的「连接」按钮有 `.height(40)`，`:260` 的「刷新」按钮也正常。
 
-**重建 HAP 后的字节数与仓库里那份完全相同（231,219）** ⇒ **交付的 HAP 与源码一致**，
+**重建 HAP 后的字节数与仓库里那份完全相同（232,107）** ⇒ **交付的 HAP 与源码一致**，
 不存在「HAP 过期」这个可能。
 
 **所以在拿到可信的点击之前，不改代码** —— 改了也不知道有没有改对。

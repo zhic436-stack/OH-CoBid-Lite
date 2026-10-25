@@ -206,8 +206,8 @@ Bid 是**程序化自评**，不反映任务语义，这是刻意的成本取舍
 
 ### 13. 历史脚本与 HAP —— HAP 已入库，脚本保留有理由
 
-**HAP 已入库**：`deliverables/OH-CoBid-Lite-terminal-unsigned.hap`（225.8 KB，
-sha256 `e8cdb13e…e2c8`），`deliverables/HAP-INSTALL.md` 给了三步安装。
+**HAP 已入库**：`deliverables/OH-CoBid-Lite-terminal-unsigned.hap`（226.7 KB，
+sha256 `c2877a53…0efb`），`deliverables/HAP-INSTALL.md` 给了三步安装。
 
 **历史脚本保留的理由**写在 `engine/README.md` 里：
 「打开时会看到很多 `_fire_rNNN.py`，它们是证据，不是垃圾」——

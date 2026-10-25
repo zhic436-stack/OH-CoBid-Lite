@@ -245,8 +245,17 @@ struct Index {
         TextInput({ text: this.port, placeholder: '端口' })
           .layoutWeight(1).fontSize(14).height(40).margin({ left: 8 })
           .onChange((v: string) => { this.port = v; })
+        // 显式给 width：同 Row 里两个 TextInput 用了 layoutWeight，
+        // 这里写死宽度是为了让「连接」按钮的尺寸不随剩余空间浮动。
+        //
+        // ⚠️ 2026-10-26 实测记录，别把它当成「修好了某个 bug」：
+        // `uitest dumpLayout` 在两台设备上把这个文本节点的 bounds 报成
+        // MatePad Pro 13 的 2816×1352、Mate X7 的 2110×1535。**加了 width(96) 之后
+        // 这两个数字一个都没变** —— 所以那些 bounds 很可能是**外层容器**的，
+        // 不是 Button 自己的。在没有「可信的点击」之前，不要用它推断布局有缺陷。
+        // 详见 docs/INPUT-INJECTION-AND-IME-BLOCKER.md。
         Button(this.loading ? '…' : '连接')
-          .fontSize(14).height(40).margin({ left: 8 })
+          .fontSize(14).height(40).width(96).margin({ left: 8 })
           .onClick(() => { this.refresh(); })
       }.width('100%').margin({ top: 12 })
 
