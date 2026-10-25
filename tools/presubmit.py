@@ -60,8 +60,19 @@ def run(name: str, cmd: list[str]) -> tuple[bool, float]:
     print(f" {'OK' if ok else 'FAIL'} ({elapsed:.1f}s)")
     if not ok:
         tail = (proc.stdout or "") + (proc.stderr or "")
-        lines = [ln for ln in tail.splitlines() if ln.strip()][-15:]
-        for ln in lines:
+        all_lines = [ln for ln in tail.splitlines() if ln.strip()]
+        # 先打印「哪个用例挂了」—— 那是最有用的信息，
+        # 而「最后 15 行」经常只是进度条和耗时统计。
+        # （2026-10-26：一次偶发失败里，我用 Tail 看输出没看到失败用例名，
+        #   误以为工具没打印。其实打印了，只是被摘要行埋在中间。）
+        failed = [ln for ln in all_lines
+                  if ln.lstrip().startswith(("FAILED", "ERROR")) or " failed" in ln or " error" in ln]
+        if failed:
+            print("      ---- 失败用例 ----")
+            for ln in failed[:20]:
+                print("      " + ln.strip())
+            print("      ---- 输出末尾 ----")
+        for ln in all_lines[-10:]:
             print("      " + ln)
     return ok, elapsed
 
