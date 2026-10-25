@@ -34,7 +34,8 @@ import { logE, logI } from './Log';
 import { socket } from '@kit.NetworkKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { util } from '@kit.ArkTS';
-import { proposeBid, BidConfig, Bid } from './Bidding';
+import { proposeBid, allocate, BidConfig, Bid } from './Bidding';
+import { VdrObjection, ObjectionStatus, BLOCKING_THRESHOLD } from './VdrStateMachine';
 
 /** 设备状态变化事件的载荷（ArkTS 不允许内联对象类型，必须显式声明）。 */
 interface IDeviceStateEvent {
@@ -400,8 +401,20 @@ class BridgeServer {
   }
 
   async start(): Promise<void> {
-    this.roster.init();
-    this.roster.startDiscovering();
+    // 【健壮性】设备发现失败**不应该**让整个桥起不来。
+    // 2026-10-25 踩过：DHDM 的 startDiscovering 在 App 被强制停止后可能残留会话，
+    // 再调会抛 "Failed to execute the function."，把 TCP 桥的启动一起带崩。
+    // 桥（TCP）与发现（DHDM）是两条独立的通道，必须解耦。
+    try {
+      this.roster.init();
+    } catch (e) {
+      logE('gateway', 'roster.init failed (继续启动桥): ' + (e as Error).message);
+    }
+    try {
+      this.roster.startDiscovering();
+    } catch (e) {
+      logE('gateway', 'startDiscovering failed (继续启动桥): ' + (e as Error).message);
+    }
 
     const server: socket.TCPSocketServer = socket.constructTCPSocketServerInstance();
     // 只监听回环：Python 侧就在本机，不对外暴露这个控制面
@@ -520,6 +533,85 @@ class BridgeServer {
         const failReply: ReplyFrame = { kind: 'ping_peer_ok', ok: false, from: pAgent, task: pTask };
         this.reply(client, failReply);
       }
+      return;
+    }
+
+
+    if (kind === 'negotiate_peer') {
+      // 【跨设备 VDR 闭环】本机作为节点 A：
+      //   1. 本地算自己的 Bid（A-2 + A-4）
+      //   2. 主动连对端 B，拿回 B 算的 Bid（设备发起的 P2P）
+      //   3. allocate 选赢家（A-2）
+      //   4. 输家按 VDR 状态机提异议（A-1）
+      //   5. 判定 lock / lock_disputed
+      const nHost: string = String(frame.claim ?? '10.0.2.2');
+      const nPort: number = Number(frame.session_port ?? 0);
+      const nTask: string = String(frame.task ?? 'route-decision');
+      const nSeed: number = Number(frame.seed ?? 0);
+      const myAgent: string = String(frame.agent ?? 'agent_A');
+      const peerAgent: string = String(frame.vdr ?? 'agent_B');
+
+      // 1. 本地 Bid
+      const myCfg = new BidConfig();
+      myCfg.agentId = myAgent;
+      myCfg.deviceId = 'self';
+      myCfg.capability = 0.95;
+      myCfg.baseCost = 100;
+      const myBid: Bid = proposeBid(nTask, nSeed, myCfg);
+
+      // 2. 对端 Bid（设备发起的连接）
+      let peerBidValue: number = -1;
+      try {
+        const s: string = await this.probePeerAsync(nHost, nPort, nTask, nSeed, peerAgent);
+        peerBidValue = Number(s);
+        logI('bridge', 'negotiate probe peer=' + peerAgent + ' peerBid=' + s);
+      } catch (e) {
+        logI('bridge', 'negotiate probe FAIL err=' + (e as Error).message);
+      }
+
+      // 3. allocate
+      const pBid = new Bid();
+      pBid.agent_id = peerAgent;
+      pBid.bid = peerBidValue;
+      pBid.confidence = 0.0;
+      pBid.estimated_cost = 100;
+      const wPick: Bid | null = allocate([myBid, pBid]);
+      const winner: Bid = (wPick === null) ? myBid : wPick;
+      const loser: Bid = (winner.agent_id === myBid.agent_id) ? pBid : myBid;
+
+      // 4. VDR 异议（假设赢家答案质量 0.2 —— 这是外部给的，端侧不算答案质量）
+      const WINNER_QUALITY: number = 0.2;
+      const obj = new VdrObjection();
+      obj.objectionId = 'obj-x-' + nSeed.toString();
+      obj.taskId = nTask;
+      obj.sourceAgent = loser.agent_id;
+      obj.targetAgent = winner.agent_id;
+      let sev: number = loser.bid - WINNER_QUALITY;
+      if (sev < 0) { sev = 0; }
+      if (sev > 1) { sev = 1; }
+      obj.severity = sev;
+      obj.transition(ObjectionStatus.VERIFYING);
+      obj.transition(ObjectionStatus.VALIDATED);
+
+      // 5. 判定
+      const blocked: boolean = obj.blocksLock();
+      const decision: string = blocked ? 'lock_disputed' : 'lock';
+      logI('bridge', 'negotiate result winner=' + winner.agent_id
+        + ' myBid=' + myBid.bid.toString() + ' peerBid=' + pBid.bid.toString()
+        + ' severity=' + sev.toString() + ' weight=' + (blocked ? sev.toString() : '0')
+        + ' decision=' + decision);
+
+      const nReply: ReplyFrame = {
+        kind: 'negotiate_ok',
+        ok: peerBidValue >= 0,
+        from: winner.agent_id,
+        claim: winner.bid.toString(),
+        evidence: decision,
+        task: nTask,
+        seed: nSeed,
+        vdr: sev.toString()
+      };
+      this.reply(client, nReply);
       return;
     }
 

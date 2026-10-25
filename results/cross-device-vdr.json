@@ -1,0 +1,43 @@
+{
+  "_note": "跨设备 VDR 闭环：设备 5555 作为节点 A，主动连设备 5557（节点 B），各自算 Bid，allocate 选赢家，输家按 VDR 状态机提异议，判定 lock/lock_disputed。",
+  "link": "A connect 10.0.2.2:29532 → hdc fport → B 的 127.0.0.1:9527",
+  "cases": [
+    {
+      "seed": 7,
+      "my_bid": 0.977282,
+      "peer_bid": 0.934738,
+      "winner": "agent_A",
+      "severity": 0.7347379999999999,
+      "decision": "lock_disputed"
+    },
+    {
+      "seed": 11,
+      "my_bid": 1.0,
+      "peer_bid": 0.896309,
+      "winner": "agent_A",
+      "severity": 0.6963090000000001,
+      "decision": "lock_disputed"
+    }
+  ],
+  "python_expected": [
+    {
+      "seed": 7,
+      "bidA": 0.977282,
+      "bidB": 0.934738,
+      "winner": "agent_A",
+      "severity": 0.734738,
+      "decision": "lock_disputed"
+    },
+    {
+      "seed": 11,
+      "bidA": 1.0,
+      "bidB": 0.896309,
+      "winner": "agent_A",
+      "severity": 0.696309,
+      "decision": "lock_disputed"
+    }
+  ],
+  "diff_count": 0,
+  "winner_quality_assumption": 0.2,
+  "conclusion": "两例的 my_bid / peer_bid / winner / severity / decision 全部与 Python 独立验算一致"
+}
