@@ -56,10 +56,14 @@
 3. **锁定由程序判定，不由模型自觉**：`decision = base.decision if record.lock_allowed else "lock_disputed"`
    （`cobid_objection.py:113`）——模型无法说服系统放行。
 
-**还差什么**：
-- ❌ **OpenHarmony 真机未部署**（没有设备）
-- ⚠️ **ArkTS 网关仅编译未运行**
-- ⚠️ **Agent 级跨节点用的是本地 TCP 网关，不是 DSoftBus**
+**还差什么**（2026-10-26 更新）：
+- ❌ **OpenHarmony 真机未部署**（只有 x86_64 模拟器）—— **仍未做到**
+- ~~⚠️ **ArkTS 网关仅编译未运行**~~ → ✅ **2026-10-25 已做到**：
+  进构建图（`BUILD SUCCESSFUL`）→ 装进模拟器（`state #FOREGROUND`）→
+  **两台模拟器之间跑通设备发起的 A→B 协商**（B 用本地 MT19937 算 Bid 回传、
+  跨设备 VDR 闭环 `lock_disputed`、与 Python 独立验算 `diff_count = 0`）
+- ⚠️ **Agent 级跨节点用的是 TCP 桥，不是 DSoftBus** —— **仍然如此**。
+  双模拟器各自 NAT（都是 `10.0.2.15`），`nStackX` 组播发现不通、`devices=` 恒为空、hichain 无从绑定。
 
 ---
 

@@ -135,6 +135,41 @@ if hap.is_file():
     check("交付 HAP 的 sha256 与 README 一致",
           f"{len(raw):,} 字节 / {short}", short in readme or digest in readme)
 
+    # ── 全仓扫描：非历史文档里不许出现旧 hash ─────────────────────
+    #: 这些位置是**历史快照**，出现旧 hash 是**正确的**（记录当时那次构建）。
+    HISTORICAL = (
+        "docs/evidence/",
+        "deliverables/converged-submission-rc2/",
+    )
+    HISTORICAL_FILES = (
+        "docs/EMULATOR-RUN-RECORD.md",
+        "docs/DELIVERABLE-HAP-SYNCED.md",
+    )
+    KNOWN_OLD_HASHES = (
+        "932ba8685a44c6a11155863f66d9501217c4aa0a65ce24996a535ed13424985f",
+        "8098903bb731d3a7a84520be167081ca6de6b2f5f98ce67e444289cfd4789634",
+        "27646cf8",
+    )
+    stale: list[str] = []
+    for md in ROOT.rglob("*.md"):
+        rel = md.relative_to(ROOT).as_posix()
+        if rel.startswith(("engine/", "results/")):
+            continue
+        if any(rel.startswith(h) for h in HISTORICAL) or rel in HISTORICAL_FILES:
+            continue
+        try:
+            text = md.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            continue
+        for old in KNOWN_OLD_HASHES:
+            if old in text:
+                stale.append(rel + ": " + old[:8])
+                break
+    check("非历史文档里不含旧 HAP hash",
+          str(len(stale)) + " 处" if stale else "0 处",
+          not stale,
+          "；".join(stale[:3]))
+
 # ── 输出 ─────────────────────────────────────────────────────────
 w = max(len(c) for c, _, _, _ in rows) if rows else 10
 print("=" * (w + 44))

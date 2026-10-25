@@ -147,7 +147,7 @@ sha256sum deliverables/OH-CoBid-Lite-terminal-unsigned.hap
 ### 真实输出
 
 ```
-932ba8685a44c6a11155863f66d9501217c4aa0a65ce24996a535ed13424985f
+aa3d5a6d218adcdb279e22aa9e88dd1ed2af1f13da920af1bfa06901507680ac
 ```
 
 ### 现场怎么说
