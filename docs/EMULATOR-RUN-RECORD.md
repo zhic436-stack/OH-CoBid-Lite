@@ -102,3 +102,31 @@ HAP：89.3 KB，sha256 `7095d28b2c6ff6858c9135479db39d6cb321c39f0d9ed0ed701662a4
 | `docs/evidence/emulator-screen-20261024-231148.jpeg` | App 界面实截（初始） |
 | `docs/evidence/emulator-connect2-231537.jpeg` | 点击「连接」后的界面 |
 | `docs/evidence/emulator-refresh-231452.jpeg` | 点击「刷新」后的界面 |
+
+---
+
+## 补记（2026-10-25 13:00）：App 真的发请求了，只是 UI 不刷新
+
+**新增证据**：[`evidence/emulator-live-20261025-1300.txt`](evidence/emulator-live-20261025-1300.txt) · 截图 [`emulator-live-1.jpeg`](evidence/emulator-live-1.jpeg) / `emulator-live-2/3.jpeg`
+
+### 关键日志
+
+```
+10-25 13:00:31.769  NETSTACK: [http_exec.cpp:882]
+  taskid=-2147483644, size:475, dns:0.053, connect:1.384, tls:0.000
+```
+
+**`size:475`** —— 而 `/api/overview` 的响应是 **469 字节**。
+⇒ **App 不仅发出了请求，还收到了响应。**
+
+### 但界面还是「未连接」
+
+`uitest dumpLayout` 确认「连接」按钮真实存在且 `enabled: true`（`origBounds [2727,388][2848,468]`），
+点击返回 `No Error`，请求也发出去了 —— **但 `状态` 面板仍显示「未连接」，四个数据面板全是 `—`**。
+
+⇒ **这是 UI 状态更新的 bug**（ArkUI 侧状态没有跟着响应刷新），**不是网络失败**。
+
+### 为什么修不了
+
+需要 **DevEco Studio / hvigor 工具链**重新编译 ArkTS 才能改 UI 逻辑。
+本机当前 **hvigor 不可用**，所以**登记为已知缺陷**，不做假装修好。

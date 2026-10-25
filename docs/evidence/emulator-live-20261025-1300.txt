@@ -1,0 +1,56 @@
+# 模拟器实跑证据（2026-10-25 13:00）
+
+## 1. 设备
+127.0.0.1:5555
+
+## 2. 前台状态
+Mission ID #36  mission name #[#com.ohcobid.lite.terminal:entry:EntryAbility]  lockedState #0  mission affinity #[]
+app name [com.ohcobid.lite.terminal]
+bundle name [com.ohcobid.lite.terminal]
+state #FOREGROUND  start time [92128]
+app state #FOREGROUND
+Mission ID #37  mission name #[#com.huawei.hmos.settings:phone_settings:com.huawei.hmos.settings.MainAbility]  lockedState #0  mission affinity #[]
+state #BACKGROUND  start time [7078028]
+app state #BACKGROUND
+AbilityRecord ID #6   state #ACTIVE   start time [15635]
+app state #BEGIN
+AbilityRecord ID #33   state #ACTIVE   start time [46530]
+app state #BEGIN
+> com.huawei.hmsapp.intelligent/ServiceAbility   connectionState #CONNECTED
+AbilityRecord ID #7   state #ACTIVE   start time [15682]
+app state #BEGIN
+AbilityRecord ID #5   state #ACTIVE   start time [15079]
+app state #BEGIN
+> com.ohos.medialibrary.medialibrarydata/DataShareExtAbility   connectionState #CONNECTED
+AbilityRecord ID #14   state #FOREGROUND   start time [29431]
+app state #FOREGROUND
+AbilityRecord ID #52   state #INACTIVE   start time [7079910]
+app state #BEGIN
+AbilityRecord ID #4   state #ACTIVE   start time [14847]
+app state #FOREGROUND
+AbilityRecord ID #13   state #ACTIVE   start time [23587]
+app state #FOREGROUND
+state #READY
+state #READY
+state #READY
+state #FOREGROUND
+state #READY
+state #READY
+state #READY
+state #READY
+state #FOREGROUND
+state #READY
+process name [com.ohcobid.lite.terminal]
+state #FOREGROUND
+state #BACKGROUND
+state #READY
+
+## 3. HTTP 请求铁证（NETSTACK 日志）
+10-25 13:00:31.769  3630  4860 I C015b0/NETSTACK: [http_exec.cpp:882] taskid=-2147483644, size:475, dns:0.053, connect:1.384, tls:0.000, firstSend:0.061, firstRecv:10.388, total:11.958, redirect:0.000, reuse:1, inactivityMs:0, HandoverNum:0, handverReason:unknown type0.000000, isRead:false, isInQueue:false, isStream:false, errCode:0, RespCode:200, httpVer:1, method:GET, osErr:0, saddr:10.0.*.**, sport:53948, daddr:10.0.*.*, dport:8001
+
+## 4. 「连接」按钮的真实坐标（uitest dumpLayout）
+origBounds: [2727,388][2848,468]  type: Button  text: 连接  enabled: true
+
+## 5. 结论
+- App 真的发出了 HTTP 请求（NETSTACK size:475 ≈ /api/overview 的 469 字节）
+- 但界面「状态」仍显示「未连接」—— UI 状态更新 bug，不是网络失败
