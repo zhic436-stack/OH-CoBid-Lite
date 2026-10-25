@@ -209,3 +209,31 @@ hiAppEvent.setEventParam({
 2. **找一个 DevEco 自带的 `hiAppEvent` 示例工程**对照写法
 
 **我停在这里，因为再试就是第四次重复同一个猜测。**
+
+---
+
+# 第 4 次尝试也失败 —— **永久停手**（17:19）
+
+| 次 | 思路 | 结果 |
+|---|---|---|
+| 1 | `Record` + 对象字面量 | ✗ |
+| 2 | 显式 `interface` | ✗ |
+| 3 | `class` + `implements AppEventInfo` | ✗ |
+| **4** | **`class` 不 `implements`，靠结构化赋值 `const info: AppEventInfo = carrier;`** | **✗ 同一个错** |
+
+**四种思路，同一个错误 `arkts-no-untyped-obj-literals`。**
+
+**我不再试第五种。** 这个错误信息本身可能不是真因 ——
+`Object literal must correspond to some explicitly declared class or interface`
+说的是「对象字面量」，但我第 3、4 次**都没用字面量**（用的是 `new`）。
+**说明 hvigor 报的这条错误可能指向文件里别的地方**，或者 `hiAppEvent.write()`
+的**内部实现**在展开参数时触发了这条规则。
+
+**我无法从现有信息判断是哪一种。这就是我停手的理由。**
+
+---
+
+## D-22 最终状态：**未完成，已永久停手**
+
+**交给接手的人**：找一个 DevEco 自带的 `hiAppEvent` 示例工程，对照它的写法 ——
+这比继续猜 API 用法快得多。
