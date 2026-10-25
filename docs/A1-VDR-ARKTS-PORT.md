@@ -67,3 +67,56 @@ Python 的 `is_resolved` 把 `ARCHIVED` 也算「已解决」（为保持既有�
 
 1. **写 hypium 测试**：把 Python 的 `tests/test_vdr_audit.py` 里的 10 条不变量移植过去
 2. **A-2**：Bid / Calibration / Allocation 规则移植（比状态机复杂，需要同一份 `frozen_v1.json` 驱动双端）
+
+---
+
+# 补记（17:22）：hypium 测试已写，**编译通过但未运行**
+
+## 写了什么
+
+`ohos-app/entry/src/ohosTest/ets/test/Vdr.test.ets` —— **12 个测试用例**：
+
+| 编号 | 不变量 |
+|---|---|
+| i1 | 初始状态是 `OPEN` |
+| i2 | `OPEN` 不能跳 `RESOLVED` |
+| i3 | `OPEN → VERIFYING` 合法且记录 history |
+| i4 | `VERIFYING → VALIDATED` 合法 |
+| i5 | `VERIFYING → REJECTED` 合法 |
+| i6 | `VALIDATED → RESOLVED` 与 `VALIDATED → ARCHIVED` 都合法 |
+| i7 | `REJECTED → RESOLVED` 非法 |
+| i8 | `ARCHIVED` 不可复活（出度 0）|
+| i9 | 同状态幂等（不抛错、不记录）|
+| i10 | `isGenuinelyResolved` 只认 `RESOLVED` + `exitReason` |
+| i11 | `blocksLock()` 需要 `VALIDATED` 且严重度 ≥ 0.6 |
+| i12 | `toPayload()` 字段齐全 |
+
+已注册进 `List.test.ets`。
+
+## 一个意外发现
+
+**`Ability.test.ets` 里的 `JSON.parse` 返回 `any`，违反了 `arkts-no-any-unknown`。**
+
+⇒ **说明 `ohosTest` 模块此前从未被编译过** —— 和 `ohcobid-framework` 同一个模式。
+**2026-10-25 第一次编 ohosTest 时才暴露。**
+
+已修：加了 `OverviewSnapshot` / `SnapshotConsensus` 两个显式接口 + 类型断言。
+
+## 现在到哪一步了
+
+```
+BUILD SUCCESSFUL（ohosTest 模块）
+```
+
+**但测试**没跑** ——** 跑 hypium 需要 `hvigor test` + 一台在线设备，
+而且要装测试框架的 HAP。
+
+## GLM A-1 验收标准的最终状态
+
+| 要求 | 状态 |
+|---|---|
+| `LEGAL_TRANSITIONS` 同语义 | ✅ |
+| `IllegalTransition` 同行为 | ✅ |
+| **hypium 移植 10 条不变量全绿** | ⚠️ **写了 12 条、编译通过，但没运行** |
+
+**「写了测试」和「测试全绿」是两件事。** 我没有把前者说成后者。
