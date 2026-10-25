@@ -298,13 +298,15 @@ class SessionHub {
   }
 
   closeAll(): void {
-    for (const [deviceId, sessionId] of this.sessions) {
+    // ArkTS 的 arkts-no-destruct-decls 不允许 `for (const [k, v] of map)`。
+    // Map.forEach 的回调参数顺序是 (value, key)。
+    this.sessions.forEach((sessionId: number, deviceId: string): void => {
       try {
         abilityConnectionManager.disconnect(sessionId);
       } catch (err) {
         console.error(`disconnect 失败 device=${deviceId}`);
       }
-    }
+    });
     this.sessions.clear();
   }
 }
@@ -455,12 +457,13 @@ class BridgeServer {
   }
 
   private forgetClient(clientId: string): void {
-    for (const [nodeId, conn] of this.clients) {
+    // 同上：arkts-no-destruct-decls
+    this.clients.forEach((conn: socket.TCPSocketConnection, nodeId: string): void => {
       if (conn.clientId === clientId) {
         this.clients.delete(nodeId);
         this.agentDevice.delete(nodeId);
       }
-    }
+    });
     this.readers.delete(clientId);
   }
 
