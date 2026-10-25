@@ -7,11 +7,11 @@
 | 项 | 值 |
 |---|---|
 | 文件 | `OH-CoBid-Lite-terminal-unsigned.hap` |
-| 大小 | **89.3 KB**（91,382 字节）|
-| sha256 | `7095d28b2c6ff6858c9135479db39d6cb321c39f0d9ed0ed701662a4802b1b56` |
+| 大小 | **217.9 KB**（223,120 字节）|
+| sha256 | `932ba8685a44c6a11155863f66d9501217c4aa0a65ce24996a535ed13424985f` |
 | bundleName | `com.ohcobid.lite.terminal` |
 | 入口 Ability | `EntryAbility` |
-| 构建 | 2026-10-08，ArkTS + ArkUI，**未签名**（模拟器调试用）|
+| 构建 | 2026-10-25（含 VDR 状态机 / Bid·MT19937 / 跨设备 deliver 协商 / F5 不可达判定），ArkTS + ArkUI，**未签名**（模拟器调试用）|
 | 目标系统 | OpenHarmony 7.0.0.105 / API 26 / x86_64（模拟器）|
 
 ## 安装与启动
@@ -68,7 +68,7 @@ hdc shell "aa dump -a" | grep -A2 com.ohcobid
 
 ```bash
 sha256sum deliverables/OH-CoBid-Lite-terminal-unsigned.hap
-# 应为 7095d28b2c6ff6858c9135479db39d6cb321c39f0d9ed0ed701662a4802b1b56
+# 应为 932ba8685a44c6a11155863f66d9501217c4aa0a65ce24996a535ed13424985f
 ```
 
 ## 另两份同内容副本
@@ -78,4 +78,4 @@ sha256sum deliverables/OH-CoBid-Lite-terminal-unsigned.hap
 - `deliverables/converged-submission-rc2/evidence/entry-default-unsigned.hap`
 - `deliverables/converged-submission-rc2/evidence/ohcobid-lite-terminal.hap`
 
-三份 sha256 一致，都是 `7095d28b…1b56`。顶层这份是**为评委放的**。
+三份 sha256 一致，都是 `932ba868…985f`。顶层这份是**为评委放的**。
