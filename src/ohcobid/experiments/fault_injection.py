@@ -279,6 +279,26 @@ def _aggregate(rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
             "detected_and_resolved_rate": (sum(bucket["rates"]) / len(bucket["rates"]))
             if bucket["rates"] else None,
             "unresolved_blocking_rate": (bucket["unresolved"] / det) if det else None,
+            # --- 2026-10-26 补：闭账口径 ---
+            #
+            # 上面两个键保留原值不动（冻结产物 + 下游引用依赖）。
+            # 但它们有一处**漏计**：`unresolved` 来自 `unresolved_at_lock =
+            # len(pending)`，只数「锁定时仍在 pending 里」的异议。
+            # 而「VALIDATED 之后直接 ARCHIVED、从未 RESOLVED」的异议
+            # 虽然**同样未解决**，却因为已离开 pending 而不被计入。
+            #
+            # 实测（results/fault_injection_v1/verdict.json）：
+            #   row `same_answer` / `new_wrong` 各有 2 条异议，
+            #   一条停在 VALIDATED（计入 unresolved=1）、
+            #   另一条 VALIDATED→ARCHIVED（**未计入**）。
+            #   每类漏 2 条 × 3 类 = 6 条 —— 正是 GLM 审计说的「6 例去向未交代」。
+            #
+            # 下面三个字段按「detected 且从未 RESOLVED」重算，恒等式闭合：
+            #   resolved + detected_not_resolved == detected
+            "detected_not_resolved": (det - bucket["resolved"]) if det else None,
+            "detected_and_unresolved_rate_corrected": (
+                (det - bucket["resolved"]) / det if det else None
+            ),
         }
     return out
 

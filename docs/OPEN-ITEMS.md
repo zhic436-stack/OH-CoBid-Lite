@@ -19,7 +19,7 @@
 
 | # | 项 | 发现来源 | 现状 | 卡在哪 |
 |---|---|---|---|---|
-| 1 | **故障注入的账不闭合**：18 例检出、解决 1/3、阻断 1/3 = 12/18，**剩 6 例去向未交代** | GLM 第 2 轮审计 | 未修 | 需要回看 `results/fault_injection_v1/verdict.json` 的逐例记录，确认 6 例是「未达阻断条件」还是「记账遗漏」 |
+| 1 | ~~**故障注入的账不闭合**：18 例检出、解决 1/3、阻断 1/3 = 12/18，剩 6 例去向未交代~~ | GLM 第 2 轮审计 | ✅ **已查清（2026-10-26）** | **不是记账遗漏，是一个口径 bug**：`unresolved_at_lock = len(pending)` 只数「锁定时仍在 pending 里」的异议，而「VALIDATED 后直接 ARCHIVED、从未 RESOLVED」的异议同样未解决却因为离开 pending 而被漏计。实测：`same_answer` 与 `new_wrong` 各有一条异议走 `VALIDATED→ARCHIVED`，每类漏 2 条 × 3 类 = **6 条**，正是那 6 例。**后果**：阻断率被低估成 2/6，真实 **4/6**（偏差对项目不利）。已加 `detected_not_resolved` 与 `detected_and_unresolved_rate_corrected`，恒等式 `resolved + not_resolved == detected` 闭合；旧字段不动 |
 | 2 | **三套 VDR 图与代码的对应关系**：README 描述 `protocol/vdr.py`，跑实验的是 `baselines/cobid_objection.py` | 本轮自查 | README 已补说明，**但不变量测试只覆盖 `vdr.py`** | `cobid_objection.py` 缺同等的不变量测试 |
 | 3 | **`is_resolved` 把 `ARCHIVED` 算成已解决** | 05 审计 | 已用测试记录现状（`test_i2`），**未改代码** | 改它会变更已有实验的判定语义，需重跑 900 次 |
 | 4 | **归档无 `exit_reason` 字段** | 05 / 09 | 未修 | 同上，改语义需重跑 |
