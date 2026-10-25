@@ -1,0 +1,82 @@
+{
+  "task_id": "trap_multiconstraint_02",
+  "method": "G3_ohcobid_full",
+  "seed": 1,
+  "input": {
+    "task_id": "trap_multiconstraint_02",
+    "category": "trap_multiconstraint",
+    "prompt": "把 1 到 9 排成一行，使相邻两数之差都不小于 2。第一个数是 1，最后一个数是 9，第二个数是多少？只输出数字。"
+  },
+  "expected": 3,
+  "result": {
+    "method": "G3_ohcobid_full",
+    "task_id": "trap_multiconstraint_02",
+    "answer_text": "2",
+    "selected_agent": "agent_A",
+    "decision": "lock_disputed",
+    "statuses": {
+      "agent_B": "objection",
+      "agent_C": "objection"
+    },
+    "trace": [
+      "Bid agent_A = 0.9297",
+      "Bid agent_B = 0.5644",
+      "Bid agent_C = 0.6530",
+      "Score agent_A = 1.3885",
+      "Score agent_B = 0.8569",
+      "Score agent_C = 1.0519",
+      "Allocation -> agent_A",
+      "Cross-check agent_B -> objection",
+      "Cross-check agent_C -> objection",
+      "Lock -> lock_disputed"
+    ],
+    "error": null
+  },
+  "messages": [
+    "Bid agent_A = 0.9297",
+    "Bid agent_B = 0.5644",
+    "Bid agent_C = 0.6530",
+    "Score agent_A = 1.3885",
+    "Score agent_B = 0.8569",
+    "Score agent_C = 1.0519",
+    "Allocation -> agent_A",
+    "Cross-check agent_B -> objection",
+    "Cross-check agent_C -> objection",
+    "Lock -> lock_disputed"
+  ],
+  "metrics": {
+    "method": "G3_ohcobid_full",
+    "task_id": "trap_multiconstraint_02",
+    "category": "trap_multiconstraint",
+    "seed": 1,
+    "correct": false,
+    "error_kind": "F4_verifiable",
+    "quality_reason": "期望 3.0，实际 2.0",
+    "error_detected": true,
+    "messages_sent": 8,
+    "messages_received": 12,
+    "bytes_sent": 1827,
+    "bytes_received": 2882,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": 0.053199987936144076,
+    "llm_calls": 1,
+    "input_tokens": 97,
+    "output_tokens": 1,
+    "duration_ms": 4663.582900015172,
+    "selected_agent": "agent_A",
+    "decision": "lock_disputed",
+    "objection_count": 2,
+    "total_tokens": 98,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "8c5a854",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

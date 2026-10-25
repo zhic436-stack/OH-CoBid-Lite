@@ -1,0 +1,63 @@
+{
+  "task_id": "trap_multiconstraint_01",
+  "method": "G0_single",
+  "seed": 1,
+  "input": {
+    "task_id": "trap_multiconstraint_01",
+    "category": "trap_multiconstraint",
+    "prompt": "一个两位数，各位数字之和为 12；把十位与个位交换后得到的新数比原数大 18。原数是多少？只输出数字。"
+  },
+  "expected": 57,
+  "result": {
+    "method": "G0_single",
+    "task_id": "trap_multiconstraint_01",
+    "answer_text": "57",
+    "selected_agent": "agent_A",
+    "decision": null,
+    "statuses": {},
+    "trace": [
+      "agent_A（设备 device_agent_A）独立作答",
+      "LLM 调用耗时 4845.1 ms"
+    ],
+    "error": null
+  },
+  "messages": [
+    "agent_A（设备 device_agent_A）独立作答",
+    "LLM 调用耗时 4845.1 ms"
+  ],
+  "metrics": {
+    "method": "G0_single",
+    "task_id": "trap_multiconstraint_01",
+    "category": "trap_multiconstraint",
+    "seed": 1,
+    "correct": true,
+    "error_kind": null,
+    "quality_reason": null,
+    "error_detected": null,
+    "messages_sent": 0,
+    "messages_received": 0,
+    "bytes_sent": 0,
+    "bytes_received": 0,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": null,
+    "llm_calls": 1,
+    "input_tokens": 93,
+    "output_tokens": 1,
+    "duration_ms": 4845.1161999837495,
+    "selected_agent": "agent_A",
+    "decision": null,
+    "objection_count": 0,
+    "total_tokens": 94,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "8c5a854",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

@@ -7,7 +7,7 @@
 | **709 passed** | `canonical pytest -q`（无 `--ignore`/`skip`） | 同上闭包日志第一行 |
 | **808 字节 / 零丢包** | 跨节点真实通信：DSoftBus 正式 run 中 G3 实发 4 条消息 / 808 字节，`broadcast_drops = 0`，`criteria_passed = true` | [`results/l4-dsoftbus-formal-20261006.json`](results/l4-dsoftbus-formal-20261006.json) |
 | **1 / 8** | 同样成功率下，平均 tokens **170.0 对一轮 Debate 的 1413.4**；调用次数 **1 次对 6 次** | [`RC2-EXPERIMENT-CLAIMS.md`](deliverables/converged-submission-rc2/docs/RC2-EXPERIMENT-CLAIMS.md) |
-| **0.0000 对 0.1333** | 未被发现的错误率：全机制 0.0000，单 Agent / 关掉交叉检查 0.1333（消融把功劳收敛到**交叉检查**一项） | [`results/ablation-2x2-seed0-analysis/2x2-COMPLETE.md`](results/ablation-2x2-seed0-analysis/2x2-COMPLETE.md) |
+| **被拦成 `lock_disputed` 的比例** | 全机制：错误一律被拦；单 Agent / 关掉交叉检查：错误不再被拦（⚠️ 「未被发现的错误率 0.0000 vs 0.1333」是恒等式，**不能归因给交叉检查的检测能力**） | [`results/ablation-2x2-seed0-analysis/2x2-COMPLETE.md`](results/ablation-2x2-seed0-analysis/2x2-COMPLETE.md) |
 | **真编 → 装机 → 前台运行** | 原生 **ArkTS + ArkUI** 应用（无 WebView）跑在 **HarmonyOS 7.0.0 鸿蒙镜像**上；设备侧界面含随包真实快照与服务端访问留证 | [`DEVICE-RUN-EVIDENCE.md`](deliverables/converged-submission-rc2/DEVICE-RUN-EVIDENCE.md) |
 
 > 边界（与上表同时成立）：`native OpenHarmony 执行未验证`；`单 Agent 成功率与我们相同（0.8667）`；r191 的运行**未回写源项目**（`AUTO_APPLY_TO_SOURCE=false`），但**在源树内创建了 3 个交付物文件**，详见 [`docs/EVIDENCE-FIELD-EXPLAINERS.md`](docs/EVIDENCE-FIELD-EXPLAINERS.md)。

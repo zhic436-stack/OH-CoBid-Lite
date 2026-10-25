@@ -38,7 +38,7 @@ checker 与评分器是同一个 `run_validator`，所以「0 漏检」是恒等
 [`CORRECTION-UNDETECTED-RATE.md`](CORRECTION-UNDETECTED-RATE.md)。真正的检测能力看 A3 实验。
 关掉历史校准（`no_calibration`）漏检率仍是 **0.0000**。
 
-⇒ **有效机制是交叉检查，不是历史校准，也不是"多跑几个模型"。**
+⇒ **交叉检查的作用是「让错的被拦下」，不是「让漏检率下降」。** 关掉它，错误不再被拦成 `lock_disputed`。⚠️ 本项目「未被发现的错误率」是恒等式（checker 与评分器同函数），**不能用来证明检测能力**。
 
 ## 三、代价：几乎为零
 

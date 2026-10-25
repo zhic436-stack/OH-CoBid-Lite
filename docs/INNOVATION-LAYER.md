@@ -65,6 +65,17 @@ LEGAL_TRANSITIONS = {
 ⇒ **`OPEN → RESOLVED` 这种「跳过验证等于没有证据」的路径在结构上不存在** ✓
 ⇒ `tests/test_vdr_audit.py` 用 10 条测试钉住这条不变量 ✓
 
+⚠️ **这里必须说明一件会挨刀的事**：本项目有**三套 VDR 实现**。
+
+| 实现 | 状态词 | 谁在用 |
+|---|---|---|
+| **`src/ohcobid/protocol/vdr.py`** | `OPEN/VERIFYING/VALIDATED/RESOLVED/ARCHIVED` | **上面这段引的就是它**；但**跑 900 次实验的不是它** |
+| `src/ohcobid/baselines/cobid_objection.py` | `VALIDATED/DISPUTED/RESOLVED/UNRESOLVED` | **900 次主实验跑的是它**（`lock_disputed` 语义更严）|
+| `engine/vdc_lite.py` | `OPEN/VALIDATED/REJECTED/RESOLVED/CONFLICTED/UNRESOLVED` | engine 内核 |
+
+⇒ **所以「状态机单向不可回退」这个创新点，严格说属于协议层实现（`vdr.py`）；
+主实验用的是 `cobid_objection.py`，两者差别见 [`REVIEW-10-RESPONSE.md`](REVIEW-10-RESPONSE.md)。**
+
 ### 4. 传输可替换，**协议代码一行不改**
 
 ```

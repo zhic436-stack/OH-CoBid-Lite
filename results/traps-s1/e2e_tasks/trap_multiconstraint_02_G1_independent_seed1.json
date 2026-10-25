@@ -1,0 +1,67 @@
+{
+  "task_id": "trap_multiconstraint_02",
+  "method": "G1_independent",
+  "seed": 1,
+  "input": {
+    "task_id": "trap_multiconstraint_02",
+    "category": "trap_multiconstraint",
+    "prompt": "把 1 到 9 排成一行，使相邻两数之差都不小于 2。第一个数是 1，最后一个数是 9，第二个数是多少？只输出数字。"
+  },
+  "expected": 3,
+  "result": {
+    "method": "G1_independent",
+    "task_id": "trap_multiconstraint_02",
+    "answer_text": "2",
+    "selected_agent": null,
+    "decision": null,
+    "statuses": {},
+    "trace": [
+      "agent_A（设备 device_agent_A）独立作答",
+      "agent_B（设备 device_agent_B）独立作答",
+      "agent_C（设备 device_agent_C）独立作答",
+      "汇总规则：多数投票，共 1 种不同答案"
+    ],
+    "error": null
+  },
+  "messages": [
+    "agent_A（设备 device_agent_A）独立作答",
+    "agent_B（设备 device_agent_B）独立作答",
+    "agent_C（设备 device_agent_C）独立作答",
+    "汇总规则：多数投票，共 1 种不同答案"
+  ],
+  "metrics": {
+    "method": "G1_independent",
+    "task_id": "trap_multiconstraint_02",
+    "category": "trap_multiconstraint",
+    "seed": 1,
+    "correct": false,
+    "error_kind": "F4_verifiable",
+    "quality_reason": "期望 3.0，实际 2.0",
+    "error_detected": false,
+    "messages_sent": 0,
+    "messages_received": 0,
+    "bytes_sent": 0,
+    "bytes_received": 0,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": null,
+    "llm_calls": 3,
+    "input_tokens": 291,
+    "output_tokens": 3,
+    "duration_ms": 14069.550700020045,
+    "selected_agent": null,
+    "decision": null,
+    "objection_count": 0,
+    "total_tokens": 294,
+    "actual_llm_calls": 3,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "8c5a854",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

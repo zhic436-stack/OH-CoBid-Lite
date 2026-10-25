@@ -1,0 +1,82 @@
+{
+  "task_id": "trap_multiconstraint_03",
+  "method": "G3_ohcobid_full",
+  "seed": 1,
+  "input": {
+    "task_id": "trap_multiconstraint_03",
+    "category": "trap_multiconstraint",
+    "prompt": "某次会议，每两人握手一次，共握手 45 次。参会人数是多少？只输出数字。"
+  },
+  "expected": 10,
+  "result": {
+    "method": "G3_ohcobid_full",
+    "task_id": "trap_multiconstraint_03",
+    "answer_text": "10",
+    "selected_agent": "agent_A",
+    "decision": "lock",
+    "statuses": {
+      "agent_B": "pass",
+      "agent_C": "pass"
+    },
+    "trace": [
+      "Bid agent_A = 1.0000",
+      "Bid agent_B = 0.6320",
+      "Bid agent_C = 0.6612",
+      "Score agent_A = 1.4367",
+      "Score agent_B = 0.9901",
+      "Score agent_C = 1.1259",
+      "Allocation -> agent_A",
+      "Cross-check agent_B -> pass",
+      "Cross-check agent_C -> pass",
+      "Lock -> lock"
+    ],
+    "error": null
+  },
+  "messages": [
+    "Bid agent_A = 1.0000",
+    "Bid agent_B = 0.6320",
+    "Bid agent_C = 0.6612",
+    "Score agent_A = 1.4367",
+    "Score agent_B = 0.9901",
+    "Score agent_C = 1.1259",
+    "Allocation -> agent_A",
+    "Cross-check agent_B -> pass",
+    "Cross-check agent_C -> pass",
+    "Lock -> lock"
+  ],
+  "metrics": {
+    "method": "G3_ohcobid_full",
+    "task_id": "trap_multiconstraint_03",
+    "category": "trap_multiconstraint",
+    "seed": 1,
+    "correct": true,
+    "error_kind": null,
+    "quality_reason": null,
+    "error_detected": null,
+    "messages_sent": 4,
+    "messages_received": 8,
+    "bytes_sent": 869,
+    "bytes_received": 1922,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": 0.04482500662561506,
+    "llm_calls": 1,
+    "input_tokens": 80,
+    "output_tokens": 1,
+    "duration_ms": 4570.449099992402,
+    "selected_agent": "agent_A",
+    "decision": "lock",
+    "objection_count": 0,
+    "total_tokens": 81,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "8c5a854",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

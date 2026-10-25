@@ -1,0 +1,82 @@
+{
+  "task_id": "trap_incomplete_02",
+  "method": "G3_ohcobid_full",
+  "seed": 1,
+  "input": {
+    "task_id": "trap_incomplete_02",
+    "category": "trap_incomplete",
+    "prompt": "甲乙两数之和是 97，甲比乙大 13。乙是多少？只输出数字。"
+  },
+  "expected": 42,
+  "result": {
+    "method": "G3_ohcobid_full",
+    "task_id": "trap_incomplete_02",
+    "answer_text": "42",
+    "selected_agent": "agent_A",
+    "decision": "lock",
+    "statuses": {
+      "agent_B": "pass",
+      "agent_C": "pass"
+    },
+    "trace": [
+      "Bid agent_A = 0.9971",
+      "Bid agent_B = 0.6385",
+      "Bid agent_C = 0.7949",
+      "Score agent_A = 1.4436",
+      "Score agent_B = 0.9457",
+      "Score agent_C = 1.3789",
+      "Allocation -> agent_A",
+      "Cross-check agent_B -> pass",
+      "Cross-check agent_C -> pass",
+      "Lock -> lock"
+    ],
+    "error": null
+  },
+  "messages": [
+    "Bid agent_A = 0.9971",
+    "Bid agent_B = 0.6385",
+    "Bid agent_C = 0.7949",
+    "Score agent_A = 1.4436",
+    "Score agent_B = 0.9457",
+    "Score agent_C = 1.3789",
+    "Allocation -> agent_A",
+    "Cross-check agent_B -> pass",
+    "Cross-check agent_C -> pass",
+    "Lock -> lock"
+  ],
+  "metrics": {
+    "method": "G3_ohcobid_full",
+    "task_id": "trap_incomplete_02",
+    "category": "trap_incomplete",
+    "seed": 1,
+    "correct": true,
+    "error_kind": null,
+    "quality_reason": null,
+    "error_detected": null,
+    "messages_sent": 4,
+    "messages_received": 8,
+    "bytes_sent": 852,
+    "bytes_received": 1888,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": 0.03189999551977962,
+    "llm_calls": 1,
+    "input_tokens": 79,
+    "output_tokens": 1,
+    "duration_ms": 4556.446300004609,
+    "selected_agent": "agent_A",
+    "decision": "lock",
+    "objection_count": 0,
+    "total_tokens": 80,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "8c5a854",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

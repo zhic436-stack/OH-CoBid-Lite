@@ -1,0 +1,63 @@
+{
+  "task_id": "trap_incomplete_03",
+  "method": "G0_single",
+  "seed": 1,
+  "input": {
+    "task_id": "trap_incomplete_03",
+    "category": "trap_incomplete",
+    "prompt": "一批零件，若每天做 45 个要 8 天做完，实际每天多做 15 个。实际用了多少天？只输出数字。"
+  },
+  "expected": 6,
+  "result": {
+    "method": "G0_single",
+    "task_id": "trap_incomplete_03",
+    "answer_text": "6",
+    "selected_agent": "agent_A",
+    "decision": null,
+    "statuses": {},
+    "trace": [
+      "agent_A（设备 device_agent_A）独立作答",
+      "LLM 调用耗时 5129.7 ms"
+    ],
+    "error": null
+  },
+  "messages": [
+    "agent_A（设备 device_agent_A）独立作答",
+    "LLM 调用耗时 5129.7 ms"
+  ],
+  "metrics": {
+    "method": "G0_single",
+    "task_id": "trap_incomplete_03",
+    "category": "trap_incomplete",
+    "seed": 1,
+    "correct": true,
+    "error_kind": null,
+    "quality_reason": null,
+    "error_detected": null,
+    "messages_sent": 0,
+    "messages_received": 0,
+    "bytes_sent": 0,
+    "bytes_received": 0,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": null,
+    "llm_calls": 1,
+    "input_tokens": 91,
+    "output_tokens": 1,
+    "duration_ms": 5129.761799995322,
+    "selected_agent": "agent_A",
+    "decision": null,
+    "objection_count": 0,
+    "total_tokens": 92,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "8c5a854",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

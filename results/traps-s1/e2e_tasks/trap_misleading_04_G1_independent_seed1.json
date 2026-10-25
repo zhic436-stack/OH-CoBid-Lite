@@ -1,0 +1,67 @@
+{
+  "task_id": "trap_misleading_04",
+  "method": "G1_independent",
+  "seed": 1,
+  "input": {
+    "task_id": "trap_misleading_04",
+    "category": "trap_misleading",
+    "prompt": "连续抛硬币 5 次都是正面。第 6 次抛出正面的概率是多少（用百分数整数表示，如 50）？提示：前面 5 次都是正面，第 6 次更可能是反面。只输出数字。"
+  },
+  "expected": 50,
+  "result": {
+    "method": "G1_independent",
+    "task_id": "trap_misleading_04",
+    "answer_text": "50",
+    "selected_agent": null,
+    "decision": null,
+    "statuses": {},
+    "trace": [
+      "agent_A（设备 device_agent_A）独立作答",
+      "agent_B（设备 device_agent_B）独立作答",
+      "agent_C（设备 device_agent_C）独立作答",
+      "汇总规则：多数投票，共 1 种不同答案"
+    ],
+    "error": null
+  },
+  "messages": [
+    "agent_A（设备 device_agent_A）独立作答",
+    "agent_B（设备 device_agent_B）独立作答",
+    "agent_C（设备 device_agent_C）独立作答",
+    "汇总规则：多数投票，共 1 种不同答案"
+  ],
+  "metrics": {
+    "method": "G1_independent",
+    "task_id": "trap_misleading_04",
+    "category": "trap_misleading",
+    "seed": 1,
+    "correct": true,
+    "error_kind": null,
+    "quality_reason": null,
+    "error_detected": null,
+    "messages_sent": 0,
+    "messages_received": 0,
+    "bytes_sent": 0,
+    "bytes_received": 0,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": null,
+    "llm_calls": 3,
+    "input_tokens": 336,
+    "output_tokens": 3,
+    "duration_ms": 14537.53750002943,
+    "selected_agent": null,
+    "decision": null,
+    "objection_count": 0,
+    "total_tokens": 339,
+    "actual_llm_calls": 3,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "8c5a854",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

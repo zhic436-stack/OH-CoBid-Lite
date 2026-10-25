@@ -1,0 +1,63 @@
+{
+  "task_id": "trap_misleading_02",
+  "method": "G0_single",
+  "seed": 1,
+  "input": {
+    "task_id": "trap_misleading_02",
+    "category": "trap_misleading",
+    "prompt": "一件商品原价 200 元，打八折后再打九折。最终价格是多少元？提示：八折加九折等于七折。只输出数字。"
+  },
+  "expected": 144,
+  "result": {
+    "method": "G0_single",
+    "task_id": "trap_misleading_02",
+    "answer_text": "144",
+    "selected_agent": "agent_A",
+    "decision": null,
+    "statuses": {},
+    "trace": [
+      "agent_A（设备 device_agent_A）独立作答",
+      "LLM 调用耗时 4783.1 ms"
+    ],
+    "error": null
+  },
+  "messages": [
+    "agent_A（设备 device_agent_A）独立作答",
+    "LLM 调用耗时 4783.1 ms"
+  ],
+  "metrics": {
+    "method": "G0_single",
+    "task_id": "trap_misleading_02",
+    "category": "trap_misleading",
+    "seed": 1,
+    "correct": true,
+    "error_kind": null,
+    "quality_reason": null,
+    "error_detected": null,
+    "messages_sent": 0,
+    "messages_received": 0,
+    "bytes_sent": 0,
+    "bytes_received": 0,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": null,
+    "llm_calls": 1,
+    "input_tokens": 94,
+    "output_tokens": 1,
+    "duration_ms": 4783.1414000247605,
+    "selected_agent": "agent_A",
+    "decision": null,
+    "objection_count": 0,
+    "total_tokens": 95,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "8c5a854",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

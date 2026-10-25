@@ -12,7 +12,7 @@
 
 | # | 子主张 | 支撑证据（可复核） |
 |---|---|---|
-| **C1** | **可审计的协作与异议处理机制已实现**：不要求达成共识，只要求**每条有效反对被处理**；终态由确定性程序裁决，模型不能自行宣布完成 | `engine/EVIDENCE-RUNS/r191/closure-24of24.log`：`ALL required tasks DONE {T1..T4}`、`ReviewGate 真实裁决`、`reviewer 调用有界（≤4/task）=[1,1,1,1]`、`单一 terminal 提交（恰一次）`、`strict dispute-verifier audit 14 passed`、`canonical pytest -q → 709 passed`；异议机制的效果见 `docs/SINGLE-AGENT-VS-MULTI-AGENT.md`（未发现错误率 0.1333 → 0.0000，**归因到交叉检查**） |
+| **C1** | **可审计的协作与异议处理机制已实现**：不要求达成共识，只要求**每条有效反对被处理**；终态由确定性程序裁决，模型不能自行宣布完成 | `engine/EVIDENCE-RUNS/r191/closure-24of24.log`：`ALL required tasks DONE {T1..T4}`、`ReviewGate 真实裁决`、`reviewer 调用有界（≤4/task）=[1,1,1,1]`、`单一 terminal 提交（恰一次）`、`strict dispute-verifier audit 14 passed`、`canonical pytest -q → 709 passed`；异议机制的效果见 `docs/SINGLE-AGENT-VS-MULTI-AGENT.md`（未发现错误率 0.1333 → 0.0000，**可定位到交叉检查的**决策语义**（是否拦成 `lock_disputed`）——⚠️「未被发现的错误率」是恒等式，不能说明检测能力**） |
 | **C2** | **兼容栈通信验证已完成** | `results/l4-dsoftbus-formal-20261006.json`：`transport=dsoftbus`、`bridge tag=bridge-channel-v1.0-verified`、`build=cb285c3`、`runs=18`、`G3_ohcobid_full` 实发 **4 条 / 808 字节**、`broadcast_drops=0`、`criteria_passed=true`；执行位置以 `transport_run.scope` 原文为准（**Agent 决策在宿主机**） |
 
 **三条链的执行位置**见 `docs/END-TO-END-TRACE.md`（引擎 r191 / 兼容栈 L4 / 鸿蒙端 App，逐步标注）。
@@ -36,7 +36,7 @@
 | **native OpenHarmony 端到端执行** | 未验证；已完成的是**适配层工程探索**（DSoftBus / AARCH64 / shim）与**兼容栈通信验证** | 需在原生 OH 环境跑通并留下同等强度的记录 |
 | **真机侧 Agent 执行** | 未发生（Agent 决策在宿主机；鸿蒙定位为用户侧交互终端） | 需真机侧执行体 + 同口径证据 |
 | **安全性/一致性形式化结论** | 未提供定义/假设/证明范围 | 按 `END-TO-END-TRACE.md` §5.2 补齐四项 |
-| **多 Agent 协商提升效果** | 成功率无差异；差异可归因到交叉检查单一机制 | 需同题集、开辩论、与 `G0/G3` 同口径的对照实验 |
+| **多 Agent 协商提升效果** | 成功率无差异；差异可定位到交叉检查的**决策语义**（是否拦成 `lock_disputed`），**不是它的检测能力** | 需同题集、开辩论、与 `G0/G3` 同口径的对照实验 |
 | **异议生命周期的量化价值** | **未测**（2×2 消融跑的是 `--no-debate`） | 补跑：同题集开辩论，与 `G0_single`/`G3_full` 同口径 |
 
 ---
@@ -45,7 +45,7 @@
 
 > 我们实现了**可审计的协作与异议处理机制**：不要求所有 Agent 达成共识，只要求每条有效反对被处理，终态由确定性程序裁决，`r191` 上走完一次完整生命周期，T1–T4 全 DONE、ReviewGate 真实裁决、闭包审计 **24/24**。
 > 我们也**完成了兼容栈通信验证**：冻结的桥 + DSoftBus，在正式 run 里真实发出 4 条消息 / 808 字节、零丢包。
-> 我们要主动说明边界：**成功率上单 Agent 与我们相同（0.8667）**，我们的可测差异在**未被发现的错误率（0.1333 → 0.0000）**，且该差异**归因到交叉检查**这一机制；
+> 我们要主动说明边界：**成功率上单 Agent 与我们相同（0.8667）**，我们的可测差异在**未被发现的错误率（0.1333 → 0.0000）**，且该差异**可定位到交叉检查的决策语义**（是否拦成 `lock_disputed`）——**注意「未被发现的错误率」是恒等式，不能用来说明检测能力**这一机制；
 > **原生 OpenHarmony 端到端执行与安全性形式化结论，我们尚未证明**，会逐项补齐后再加入主张。
 
 ## 「这个思路是不是借鉴了 XX」——怎么答
