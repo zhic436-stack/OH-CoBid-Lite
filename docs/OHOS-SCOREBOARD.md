@@ -112,8 +112,8 @@ Namespace 'distributedDeviceManager' has no exported member 'DiscoverSuccessEven
 > hvigor BUILD SUCCESSFUL in 5 s 753 ms
 ```
 
-**交付 HAP 223.4 KB**（228,808 字节；旧包 89.3 KB → 141.7 KB → 217.9 KB → 现在这一版）
-**sha256 `8098903bb731d3a7a84520be167081ca6de6b2f5f98ce67e444289cfd4789634`**
+**交付 HAP 223.5 KB**（228,899 字节；89.3 → 141.7 → 217.9 → 223.4 → 现在这一版）
+**sha256 `27646cf8b8803b87f3b7df9079f981ae8b9adfd1aeda597f1cee3307279db7ed`**
 **安装成功 → 启动成功 → `state #FOREGROUND` 无崩溃**
 
 ## 五、诚实的自我评分（2026-10-25 更新）

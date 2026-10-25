@@ -346,3 +346,31 @@ if (decision === 'unverifiable') {
 | 运行 | ❌ | ❌ **仍未上机**（需要设备看 hilog 有没有 `appevent reported`）|
 
 **仍然是 L2 —— 「编译通过且被调用」不等于「运行过」。**
+
+## 再补记（2026-10-26 02:16）：删掉一个死代码常量
+
+上一轮把 `reportEvent` 接进 `negotiate` 后，我检查了事件表的**每一个常量是不是都有真实调用点**：
+
+| 常量 | 调用次数 |
+|---|---|
+| `DISCONNECT` | 1 ✓ |
+| `OBJECTION` | 1 ✓ |
+| `LOCK_DISPUTED` | 1 ✓ |
+| ~~`TIMEOUT`~~ | **0** ✗ |
+
+**一开始定义了四个事件，实际只有三处会报。** 多出来那个就是死代码。
+
+### 改法
+
+**删掉 `TIMEOUT`** —— 因为「对端联系不上」在业务上属于 **`DISCONNECT`**，不另设 TIMEOUT。
+这比「留着不用」和「硬塞一个调用点」都好。
+
+现在的映射：
+
+| 决策 | 上报事件 |
+|---|---|
+| `unverifiable`（探测重试耗尽）| `OHCOBID_DISCONNECT` |
+| 其它（异议一定被创建）| `OHCOBID_OBJECTION` |
+| 其中 `lock_disputed` | 再加一条 `OHCOBID_LOCK_DISPUTED` |
+
+**三个常量、三处调用、零死代码。**

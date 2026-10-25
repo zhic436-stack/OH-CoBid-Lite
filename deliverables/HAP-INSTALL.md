@@ -7,8 +7,8 @@
 | 项 | 值 |
 |---|---|
 | 文件 | `OH-CoBid-Lite-terminal-unsigned.hap` |
-| 大小 | **223.4 KB**（228,808 字节）|
-| sha256 | `8098903bb731d3a7a84520be167081ca6de6b2f5f98ce67e444289cfd4789634` |
+| 大小 | **223.5 KB**（228,899 字节）|
+| sha256 | `27646cf8b8803b87f3b7df9079f981ae8b9adfd1aeda597f1cee3307279db7ed` |
 | bundleName | `com.ohcobid.lite.terminal` |
 | 入口 Ability | `EntryAbility` |
 | 构建 | 2026-10-25（含 VDR 状态机 / Bid·MT19937 / 跨设备 deliver 协商 / F5 不可达判定），ArkTS + ArkUI，**未签名**（模拟器调试用）|
@@ -68,7 +68,7 @@ hdc shell "aa dump -a" | grep -A2 com.ohcobid
 
 ```bash
 sha256sum deliverables/OH-CoBid-Lite-terminal-unsigned.hap
-# 应为 8098903bb731d3a7a84520be167081ca6de6b2f5f98ce67e444289cfd4789634
+# 应为 27646cf8b8803b87f3b7df9079f981ae8b9adfd1aeda597f1cee3307279db7ed
 ```
 
 ## 另两份同内容副本
@@ -78,4 +78,4 @@ sha256sum deliverables/OH-CoBid-Lite-terminal-unsigned.hap
 - `deliverables/converged-submission-rc2/evidence/entry-default-unsigned.hap`
 - `deliverables/converged-submission-rc2/evidence/ohcobid-lite-terminal.hap`
 
-三份 sha256 一致，都是 `8098903b…9634`。顶层这份是**为评委放的**。
+三份 sha256 一致，都是 `27646cf8…b7ed`。顶层这份是**为评委放的**。

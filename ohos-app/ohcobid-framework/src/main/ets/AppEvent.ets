@@ -31,11 +31,19 @@ import { logE, logI } from './Log';
 /** 应用自定义事件域。必须字母开头、字母数字下划线、不以下划线结尾。 */
 export const APP_EVENT_DOMAIN: string = 'OHCOBID';
 
-/** 四类业务事件名。事件名最长 48 字符，字母/数字/下划线/美元符。 */
+/**
+ * 三类业务事件名。事件名最长 48 字符，字母/数字/下划线/美元符。
+ *
+ * **只保留真的会被上报的三个。** 一开始写了四个（多一个 `TIMEOUT`），
+ * 但实际调用点只有三处 —— 多出来的那个就是死代码，删掉。
+ * 「对端联系不上」在业务上属于 **DISCONNECT**，不另设 TIMEOUT。
+ */
 export class OhcobidEvents {
+  /** 对端不可达（探测重试耗尽） */
   static readonly DISCONNECT: string = 'OHCOBID_DISCONNECT';
-  static readonly TIMEOUT: string = 'OHCOBID_TIMEOUT';
+  /** 产生了一条 VALIDATED 的异议 */
   static readonly OBJECTION: string = 'OHCOBID_OBJECTION';
+  /** 判定为 lock_disputed（有阻断级异议） */
   static readonly LOCK_DISPUTED: string = 'OHCOBID_LOCK_DISPUTED';
 }
 

@@ -642,9 +642,14 @@ class BridgeServer {
       evParams.reason = decision;
       evParams.elapsed_ms = Date.now() - tNeg;
       if (decision === 'unverifiable') {
-        reportEvent(OhcobidEvents.TIMEOUT, evParams);
-      } else if (decision === 'lock_disputed') {
-        reportEvent(OhcobidEvents.LOCK_DISPUTED, evParams);
+        // 对端探测重试耗尽 —— 业务上是「断连」，不是「超时」
+        reportEvent(OhcobidEvents.DISCONNECT, evParams);
+      } else {
+        // 异议一定会被创建（成交或阻断都有），这里报 OBJECTION
+        reportEvent(OhcobidEvents.OBJECTION, evParams);
+        if (decision === 'lock_disputed') {
+          reportEvent(OhcobidEvents.LOCK_DISPUTED, evParams);
+        }
       }
 
       const nReply: ReplyFrame = {
