@@ -183,7 +183,7 @@
     {
       "name": "权限含 INTERNET",
       "ok": true,
-      "detail": "['ohos.permission.INTERNET', 'ohos.permission.GET_NETWORK_INFO']"
+      "detail": "['ohos.permission.DISTRIBUTED_DATASYNC', 'ohos.permission.INTERNET', 'ohos.permission.GET_NETWORK_INFO']"
     },
     {
       "name": "有 EntryAbility",
@@ -228,7 +228,7 @@
     {
       "name": "ArkTS 文件数 >= 3",
       "ok": true,
-      "detail": "6"
+      "detail": "10"
     },
     {
       "name": "括号配平 {}: entry/src/main/ets/common/contract.ets",
@@ -253,7 +253,7 @@
     {
       "name": "括号配平 {}: entry/src/main/ets/entryability/EntryAbility.ets",
       "ok": true,
-      "detail": "5/5"
+      "detail": "6/6"
     },
     {
       "name": "括号配平 (): entry/src/main/ets/entryability/EntryAbility.ets",
@@ -273,17 +273,17 @@
     {
       "name": "括号配平 {}: entry/src/main/ets/pages/DistributedDemo.ets",
       "ok": true,
-      "detail": "30/30"
+      "detail": "41/41"
     },
     {
       "name": "括号配平 (): entry/src/main/ets/pages/DistributedDemo.ets",
       "ok": true,
-      "detail": "67/67"
+      "detail": "135/135"
     },
     {
       "name": "括号配平 []: entry/src/main/ets/pages/DistributedDemo.ets",
       "ok": true,
-      "detail": "2/2"
+      "detail": "10/10"
     },
     {
       "name": "import 只用 @ohos.* 或相对路径: entry/src/main/ets/pages/DistributedDemo.ets",
@@ -313,7 +313,7 @@
     {
       "name": "括号配平 {}: entry/src/ohosTest/ets/test/Ability.test.ets",
       "ok": true,
-      "detail": "12/12"
+      "detail": "14/14"
     },
     {
       "name": "括号配平 (): entry/src/ohosTest/ets/test/Ability.test.ets",
@@ -338,7 +338,7 @@
     {
       "name": "括号配平 (): entry/src/ohosTest/ets/test/List.test.ets",
       "ok": true,
-      "detail": "2/2"
+      "detail": "3/3"
     },
     {
       "name": "括号配平 []: entry/src/ohosTest/ets/test/List.test.ets",
@@ -347,6 +347,86 @@
     },
     {
       "name": "import 只用 @ohos.* 或相对路径: entry/src/ohosTest/ets/test/List.test.ets",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "括号配平 {}: entry/src/ohosTest/ets/test/Vdr.test.ets",
+      "ok": true,
+      "detail": "20/20"
+    },
+    {
+      "name": "括号配平 (): entry/src/ohosTest/ets/test/Vdr.test.ets",
+      "ok": true,
+      "detail": "117/117"
+    },
+    {
+      "name": "括号配平 []: entry/src/ohosTest/ets/test/Vdr.test.ets",
+      "ok": true,
+      "detail": "2/2"
+    },
+    {
+      "name": "import 只用 @ohos.* 或相对路径: entry/src/ohosTest/ets/test/Vdr.test.ets",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "括号配平 {}: entry/src/ohosTest/ets/testability/TestAbility.ets",
+      "ok": true,
+      "detail": "26/26"
+    },
+    {
+      "name": "括号配平 (): entry/src/ohosTest/ets/testability/TestAbility.ets",
+      "ok": true,
+      "detail": "30/30"
+    },
+    {
+      "name": "括号配平 []: entry/src/ohosTest/ets/testability/TestAbility.ets",
+      "ok": true,
+      "detail": "0/0"
+    },
+    {
+      "name": "import 只用 @ohos.* 或相对路径: entry/src/ohosTest/ets/testability/TestAbility.ets",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "括号配平 {}: entry/src/ohosTest/ets/testability/pages/Index.ets",
+      "ok": true,
+      "detail": "4/4"
+    },
+    {
+      "name": "括号配平 (): entry/src/ohosTest/ets/testability/pages/Index.ets",
+      "ok": true,
+      "detail": "8/8"
+    },
+    {
+      "name": "括号配平 []: entry/src/ohosTest/ets/testability/pages/Index.ets",
+      "ok": true,
+      "detail": "0/0"
+    },
+    {
+      "name": "import 只用 @ohos.* 或相对路径: entry/src/ohosTest/ets/testability/pages/Index.ets",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "括号配平 {}: entry/src/ohosTest/ets/testrunner/OpenHarmonyTestRunner.ets",
+      "ok": true,
+      "detail": "36/36"
+    },
+    {
+      "name": "括号配平 (): entry/src/ohosTest/ets/testrunner/OpenHarmonyTestRunner.ets",
+      "ok": true,
+      "detail": "49/49"
+    },
+    {
+      "name": "括号配平 []: entry/src/ohosTest/ets/testrunner/OpenHarmonyTestRunner.ets",
+      "ok": true,
+      "detail": "3/3"
+    },
+    {
+      "name": "import 只用 @ohos.* 或相对路径: entry/src/ohosTest/ets/testrunner/OpenHarmonyTestRunner.ets",
       "ok": true,
       "detail": "[]"
     },

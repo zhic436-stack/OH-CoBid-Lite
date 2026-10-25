@@ -85,6 +85,45 @@
 | **运行态** | `Mission ID #36  state #FOREGROUND  start time [92128]` |
 | **架构差异** | 包 `cpuAbi=x86_64`；**arm64 真机未验证** |
 
+### ⚠️ 两个版本号不是矛盾 —— 是两个不同字段
+
+材料里会出现 `7.0.0.105` 和 `7.0.0.107` 两个数字，**它们来自同一台设备的两个不同字段**：
+
+```
+$ hdc shell param get const.ohos.fullname
+OpenHarmony-7.0.0.105                              ← ① OpenHarmony OS 版本
+
+$ hdc shell param get const.product.software.version
+emulator 7.0.0.107(SP8DEVC00E16R1P1)               ← ② 模拟器"产品软件版本"
+
+$ hdc shell param get const.ohos.apiversion
+26                                                 ← ③ API 版本
+```
+
+**① 是我们一直在说的「OpenHarmony 7.0.0.105 / API 26」；
+② 是 DevEco 模拟器自己的产品版本号，它与 OS 版本不是同一个东西。**
+
+### 两台设备的 build ID 不同 —— 这证明它们是两个独立实例
+
+```
+5555: emulator 7.0.0.107(SP8DEVC00E16R1P1)
+5557: emulator 7.0.0.107(SP8DEVC00E999R4P11)
+```
+
+**`E16R1P1` vs `E999R4P11`** —— 两个不同的镜像 build。
+**这是「两台设备真的是两台」的旁证**，比「端口不同」更有力。
+
+### 复算
+
+```powershell
+$hdc='D:\DevEco Studio\sdk\default\openharmony\toolchains\hdc.exe'
+foreach($t in @('127.0.0.1:5555','127.0.0.1:5557')){
+  & $hdc -t $t shell "param get const.ohos.fullname"
+  & $hdc -t $t shell "param get const.product.software.version"
+}
+```
+
+
 ### 与比赛要求的兼容差异（必须讲清）
 
 | 项 | 比赛要求 | 我们实测 | 差异性质 |

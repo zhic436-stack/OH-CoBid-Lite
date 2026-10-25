@@ -8,8 +8,8 @@
 | # | 技术主张 | 证据 | 不证明什么 |
 |---|---|---|---|
 | 1 | **未解决的有效异议会阻断锁定** | `docs/VDR-GATE-AUDIT.md`（G3/G4 两条路径的区别）；`tests/test_vdr.py` 40 项 + `tests/test_vdr_isolation.py` 11 项，全过；状态白名单在 `src/ohcobid/protocol/vdr.py:71` | **G3 主实验方法本身不设 VDR 门控**（设计如此），只有 G4 强制 |
-| 2 | **交叉检查把未被发现的错误率从 0.60 压到 0.00** | `docs/ATTRIBUTION.md` 第一节表；原始数据 `results/h20-*/e2e.json`；复算 `tools/merge_h20.py`；机器可读 `results/h20-ATTRIBUTION.json` | 成功率**不变**（0.40，五个方法全一样）；不证明换模型成立 |
-| 3 | **鸿蒙端应用真编、真装、真运行** | `docs/ADAPTATION-EVIDENCE.md`；原始记录 `docs/evidence/emulator-run-20261021.txt`（API 26、`emulator 7.0.0.107`、`install bundle successfully`、`state #FOREGROUND`）；截图 `docs/assets/emulator-ohcobid.jpg` | **不是 OpenHarmony 6.0.0.1 真机**；架构是 x86_64 模拟器，非 arm64 真机 |
+| 2 | **交叉检查让「错误中未检出」从 1.00 压到 0.00**（按「全部运行」分母是 0.60 → 0.00） | `docs/ATTRIBUTION.md` 第一节表；原始数据 `results/h20-*/e2e.json`；复算 `tools/merge_h20.py`；机器可读 `results/h20-ATTRIBUTION.json` | 成功率**不变**（0.40，五个方法全一样）；不证明换模型成立 |
+| 3 | **鸿蒙端应用真编、真装、真运行** | `docs/ADAPTATION-EVIDENCE.md`；原始记录 `docs/evidence/emulator-run-20261021.txt`（**OS 版本 `OpenHarmony-7.0.0.105` / API 26**；证据文件里的 `emulator 7.0.0.107` 是`const.product.software.version`，属另一个字段，见 `ADAPTATION-EVIDENCE.md` 版本澄清段。`install bundle successfully`、`state #FOREGROUND`）；截图 `docs/assets/emulator-ohcobid.jpg` | **不是 OpenHarmony 6.0.0.1 真机**；架构是 x86_64 模拟器，非 arm64 真机 |
 | 4 | **通信层在兼容栈上跑通** | `results/l4-dsoftbus-formal-20261006.json`（4 条 / 808 字节 / `broadcast_drops = 0` / `criteria_passed = true`）；`adapters/ohos/evidence/qemu-runs/` 保留批次；证据登记 `adapters/ohos/evidence/citations.json`（6 条断言全核对通过） | **不是双机真机协商**；跨设备决策是 mock；900 次主实验全在 loopback |
 | 5 | **结果可复现** | 冻结配置 `src/ohcobid/experiments/configs/frozen_v1.json`；任务集 `datasets/tasks_hard_v2.json` + 5 个切片；运行脚本 `tools/merge_h20.py`；离线测试 363 项；`tools/check_links.py` 与 `tools/check_evidence_citations.py` 均通过 | 复现需要模型 API 额度；同一模型（`deepseek-chat`）之外未验证 |
 
@@ -39,7 +39,7 @@ python tools/merge_h20.py
 cat results/h20-ATTRIBUTION.json
 
 # 主张 3：鸿蒙端
-python ohos-app/verify-structure.py        # 87/0
+python ohos-app/verify-structure.py        # 104/0
 python ohos-app/contract-test.py           # 15/0
 node ohos-app/logic-test.mjs               # 10/0
 cat docs/evidence/emulator-run-20261021.txt
@@ -48,7 +48,7 @@ cat docs/evidence/emulator-run-20261021.txt
 python tools/check_evidence_citations.py   # evidence_citations_ok=True
 
 # 主张 5：可复现
-python -m pytest tests/ -q                 # 363 passed
+python -m pytest tests/ -q                 # 477 passed
 python tools/check_links.py                # 死链 0
 ```
 
@@ -58,7 +58,7 @@ python tools/check_links.py                # 死链 0
 2. 我们没有在 **arm64 真机**上运行过
 3. 我们没有完成**双机软总线联调**
 4. 我们的机制**不提升成功率**
-5. 我们的跨设备决策是 **mock**
+5. ~~我们的跨设备决策是 **mock**~~ → **2026-10-25 更新：已不是 mock。** 两台模拟器上各跑一个 App，A 主动发起 TCP 连接、B 用本地 MT19937 算 Bid 回传，跨设备 VDR 闭环判出 `lock_disputed`，与 Python 独立验算 `diff_count=0`。**但传输层是 `hdc fport`+TCP，不是 DSoftBus**（见第 3 条与 `C14-C15-DUAL-EMULATOR-RESULT.md`）；**且只有一台物理主机上的两个模拟器实例**，不是跨机器。
 6. 我们没有**内核模块或驱动**
 
 ## 五、维护方式
