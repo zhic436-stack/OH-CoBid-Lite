@@ -9,11 +9,11 @@
 
 | 指标 | 数字 |
 |---|---|
-| 覆盖 OpenHarmony 子系统 | **3 个子系统家族**（通信 / 数据与资源 / 应用框架）|
-| 实际调用的 API 家族 | **6 个** |
+| 覆盖 OpenHarmony 子系统 | **5 个子系统家族**（通信 / 分布式硬件 / 数据与资源 / 应用框架 / **DFX**）|
+| 实际调用的 API 家族 | **9 个** |
 | API 调用点（含重复） | **23 处** |
 | **编译通过**的调用点 | **23 处**（2026-10-25 16:52 BUILD SUCCESSFUL）|
-| **运行验证**的调用点 | **3 处**（`net.http`、`resourceManager`、`distributedDeviceManager`）|
+| **运行验证**的调用点 | **6 处**（`net.http`、`resourceManager`、`distributedDeviceManager`、`hilog`、`hiTraceChain`、`hiTraceMeter`）|
 | 声明的权限 | **2 个** |
 
 ---
@@ -33,7 +33,12 @@
 | **资源** | `@ohos.resourceManager` | 4 处 | **L3** | 离线演示快照读取（`overview-snapshot.json`），模拟器实跑 |
 | **路由** | `@ohos.router` | 2 处 | **L2** ✅ | `Index.ets` → `DistributedDemo`（本轮新增，未编译）|
 | **基础** | `@ohos.util` | 8 处 | **L2** | TextEncoder/TextDecoder（`entry` 模块编译通过）|
-| **UI** | ArkUI（`@Entry` / `@Component` / `@State`）| 全页面 | **L3** | `state #FOREGROUND` + 三张实拍 |
+| **UI** | ArkUI（`@Entry` / `@Component` / `@State`）| 全页面 | **L3** |
+| **DFX** | `@ohos.hilog` | 3 处（`Log.ets`）| **L3** ✅ | `A0c0b1/demo` / `A0c0b1/gateway` 可 grep（`evidence/hilog-c0b1-business-logs-20261025.txt`）|
+| **DFX** | `@ohos.hiTraceChain` | 1 处 | **L3** ✅ | `chainId=761859425633097205` 贯穿 begin→end（`evidence/hilog-stage-timing-20261025.txt`）|
+| **DFX** | `@ohos.hiTraceMeter` | 4 处 | **L3** ✅ | 真实耗时 permission **3,608 ms** / bridge **290 ms** / total **3,898 ms** |
+| **DFX** | `@ohos.hiviewdfx.hiAppEvent` | 0 处 | **❌ 未实现** | 三次尝试失败，见 `D22-HISYSEVENT-FINDING.md`（`hiSysEvent` 在 ArkTS 侧不存在）|
+ `state #FOREGROUND` + 三张实拍 |
 
 **子系统归属**（按 OpenHarmony 官方分层）：
 - **通信子系统**（`net.http`）✅
