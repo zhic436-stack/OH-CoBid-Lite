@@ -10,6 +10,7 @@
 import { BridgeServer, SessionHub, encodeFrame, logI, logE } from '@ohcobid/framework';
 import abilityAccessCtrl from '@ohos.abilityAccessCtrl';
 import hiTraceChain from '@ohos.hiTraceChain';
+import hiTraceMeter from '@ohos.hiTraceMeter';
 import common from '@ohos.app.ability.common';
 
 interface DemoState {
@@ -67,22 +68,35 @@ struct DistributedDemo {
     // 用 `hitrace` 抓取时能把「权限 → 发现 → 桥启动 → 收发」串成一条链。
     const traceId = hiTraceChain.begin('ohcobid.startReceiver');
     logI('demo', 'hitrace begin, chainId=' + traceId.chainId + ' spanId=' + traceId.spanId);
+    // D-23：五阶段耗时打点。HiTraceMeter 供 hitrace 抓取，Date.now 供我们自己算 ms。
+    const tStart: number = Date.now();
+    hiTraceMeter.startTrace('ohcobid.startReceiver', 1001);
     try {
-      // 先要权限 —— 没有它会直接 code:201
+      // 阶段 1：权限
+      const t0: number = Date.now();
+      hiTraceMeter.startTrace('stage.permission', 1002);
       const granted: boolean = await this.requestDistributedPermission();
+      hiTraceMeter.finishTrace('stage.permission', 1002);
+      logI('demo', 'stage=permission ms=' + (Date.now() - t0) + ' granted=' + (granted ? '1' : '0'));
       if (!granted) {
         this.st.status = '权限未授予，无法启动接收端';
         return;
       }
+      const tBridge: number = Date.now();
+      hiTraceMeter.startTrace('stage.bridge', 1003);
       // BridgeServer 的构造签名是 constructor(context: Context)，必须传上下文
       this.server = new BridgeServer(getContext(this) as Context);
       await this.server.start();
       this.st.status = '接收端已启动（等待对端发帧）';
+      hiTraceMeter.finishTrace('stage.bridge', 1003);
+      logI('demo', 'stage=bridge ms=' + (Date.now() - tBridge));
       logI('demo', 'BridgeServer started, waiting for peer frames');
     } catch (e) {
       this.st.status = '接收端启动失败：' + (e as Error).message;
       logE('demo', 'startReceiver failed: ' + (e as Error).message);
     } finally {
+      hiTraceMeter.finishTrace('ohcobid.startReceiver', 1001);
+      logI('demo', 'stage=total ms=' + (Date.now() - tStart));
       logI('demo', 'hitrace end, chainId=' + traceId.chainId);
       hiTraceChain.end(traceId);
     }
