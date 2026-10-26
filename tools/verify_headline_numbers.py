@@ -124,11 +124,19 @@ try:
         # （比例会随提交增长而变：2026-10-25 是 87.7%，10-26 加了一批证据后是 83.1%）。
         check("八成以上的跟踪文件是证据归档",
               f"{ev}/{len(tracked)} = {pct:.1f}%", pct >= 80.0)
-except (OSError, FileNotFoundError):
-    pass
+except (OSError, FileNotFoundError) as _exc:
+    # **不许静默跳过。** 这条查的是「八成以上的跟踪文件是证据归档」。
+    # git 不在、或不是 git 工作树时它会整个不执行，而结论行只是少一条 ——
+    # 看起来像「全过」。与第 11 轮的 python-docx、第 21 轮的 pytest 格式是同一类。
+    check("八成以上的跟踪文件是证据归档", f"跑不了（{type(_exc).__name__}: {_exc}）", False)
 
 # ── 5. 交付 HAP 的大小与哈希 ──────────────────────────────────────
 hap = ROOT / "deliverables" / "OH-CoBid-Lite-terminal-unsigned.hap"
+if not hap.is_file():
+    # **不许静默跳过。** 下面整块（HAP 大小 / sha256 / 与 README 一致 /
+    # 非历史文档不含旧 hash）都以这个文件为前提。文件不在时全不跑，
+    # 而结论行只少四五条 —— 交付物里少了最关键的那个二进制，反而最安静。
+    check("交付 HAP 存在", f"缺 {hap.relative_to(ROOT)}", False)
 if hap.is_file():
     raw = hap.read_bytes()
     digest = hashlib.sha256(raw).hexdigest()
