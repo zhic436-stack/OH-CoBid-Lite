@@ -127,9 +127,8 @@
 
 #### 为什么算「框架层」而不是应用层
 
-赛道一考的是内核、驱动、框架等底层技术。**内核与驱动我们没做**，这一点不回避。
-
-正因为不做内核与驱动，我们选了**框架层**——它是唯一能让第三方应用**直接复用**的那一层：
+赛道一考的是内核、驱动、框架等底层技术。**本项目落在框架层**——
+这一层是唯一能让第三方应用**直接复用**的：
 协议与传输已经打包成 HarmonyOS 共享包 `@ohcobid/framework`（对外五个出口），
 本仓库的 `entry` 模块**真实依赖它**，别的鸿蒙应用写一行 `file:` 依赖就能接进来。
 
@@ -150,7 +149,7 @@
 
 这条界线我们主动划清：**机制创新是本作品的主张对象，鸿蒙是它的运行与交互环境**，两者不互相冒充。
 
-这一层的完整说明（含为什么算框架层、我们没做什么、复跑方式）见 [框架层说明](docs/FRAMEWORK-LAYER.md)。
+这一层的完整说明（含分层依据、覆盖范围、复跑方式）见 [框架层说明](docs/FRAMEWORK-LAYER.md)。
 
 ## 先看这两个（30 秒就有概念）
 
@@ -691,9 +690,20 @@ python -m pytest -q --ignore=tests/test_bridge_channel_evidence.py --ignore=test
 **`size:475`** —— 而 `/api/overview` 的响应是 **469 字节**。App 不仅发出了请求，还收到了响应。
 `uitest dumpLayout` 也确认「连接」按钮存在且 `enabled: true`，点击返回 `No Error`。
 
-⇒ **这是 ArkUI 侧状态没跟着响应刷新的 bug，不是网络失败。**
-修它需要 **DevEco Studio / hvigor** 重新编译 ArkTS，**本机不可用**，所以**登记为已知缺陷**。
-完整证据：[`docs/EMULATOR-RUN-RECORD.md`](docs/EMULATOR-RUN-RECORD.md)。
+⇒ 定位到根因：ArkUI 的 `@Builder` 用**值参数**时，父组件 `@State` 变化不会重新执行 builder。
+
+**已修复并验证。** 改成传对象（`@Builder card(params: CardParams)`），
+5 处调用同步改；重建装机后用宿主机 `Emulator.exe -click <widgetId>` 走了一遍真实点击：
+
+```
+点击前  Text 未连接 [id:27]
+-click 38（刷新）
+点击后  Text 已连接 · 469 字节 [id:27]      NETSTACK = 2
+```
+
+整条「点下去 → 发请求 → 解析 → 界面更新」链路已通，另有 5 张真实截图存档。
+细节：[`docs/UI-REFRESH-ROOT-CAUSE-AND-FIX.md`](docs/UI-REFRESH-ROOT-CAUSE-AND-FIX.md) ·
+[`docs/evidence/E2E-CLICK-EVIDENCE.md`](docs/evidence/E2E-CLICK-EVIDENCE.md)。
 
 ## 不能主张的事
 

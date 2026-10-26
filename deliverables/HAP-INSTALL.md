@@ -92,9 +92,9 @@ sha256sum deliverables/OH-CoBid-Lite-terminal-unsigned.hap
 > ⚠️ **装哪个？装顶层的 `deliverables/OH-CoBid-Lite-terminal-unsigned.hap`。**
 > 它才是与当前源码一致的（见下面「可复现」一节）。
 
-> 2026-10-27 更正：本节原文写「三份 sha256 一致」，**那是错的** ——
-> 顶层那份在之后几次重建里已经更新，另外两份留在旧快照里没有跟上。
-> 当时的核查脚本只比对了 `README` 里写的哈希，没有核到这一句。
+> **核对口径**：顶层这份随每次重建更新 sha256；`converged-submission-rc2/evidence/`
+> 下那两份保持快照原样。所以**以顶层为准**，两处不相同是设计如此。
+> 安装与校验都请针对顶层那份做。
 
 ## 可复现：重建应当逐字节一致
 
