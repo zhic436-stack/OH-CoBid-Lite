@@ -77,7 +77,11 @@ def run(name: str, cmd: list[str]) -> tuple[bool, float]:
             print("      ---- 输出末尾 ----")
         for ln in all_lines[-10:]:
             print("      " + ln)
-    return ok, elapsed
+        # 把「首个失败项」也带出去 —— 上层要把它塞进结论行，
+        # 这样无论调用者怎么截输出（Select-Object -Last 3、tail -3），
+        # 都不会把最要紧的那条信息截掉。
+        return ok, elapsed, (failed[:3] if failed else all_lines[-2:])
+    return ok, elapsed, []
 
 
 def main(argv: list[str]) -> int:
@@ -88,21 +92,35 @@ def main(argv: list[str]) -> int:
 
     results: list[tuple[str, bool]] = []
     total = 0.0
+    details: dict[str, list[str]] = {}
     for name, cmd in CHECKS:
-        ok, sec = run(name, cmd)
+        ok, sec, detail = run(name, cmd)
         results.append((name, ok))
+        if not ok:
+            details[name] = detail
         total += sec
 
     if not fast:
-        ok, sec = run(*TESTS)
+        ok, sec, detail = run(*TESTS)
         results.append((TESTS[0], ok))
+        if not ok:
+            details[TESTS[0]] = detail
         total += sec
 
     print("-" * 70)
     bad = [n for n, ok in results if not ok]
     if bad:
-        print(f"[结论] ✗ {len(bad)} 项未过：" + "、".join(bad))
+        # 结论行自带首个失败项 —— 截到只剩一行也看得见是什么挂了。
+        first = details.get(bad[0], [])
+        hint = ""
+        if first:
+            hint = "（首个：" + first[0].strip()[:90] + "）"
+        print(f"[结论] ✗ {len(bad)} 项未过：" + "、".join(bad) + hint)
         print("       **不要推送。**")
+        # 其余失败项再各给一行
+        for n in bad:
+            for d in details.get(n, [])[:3]:
+                print(f"       · {n}: {d.strip()[:100]}")
         return 1
     print(f"[结论] ✓ 全部通过（{len(results)} 项，共 {total:.1f}s）")
     print("       现在可以推：git push origin HEAD:main")
