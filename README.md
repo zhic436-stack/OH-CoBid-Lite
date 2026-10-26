@@ -15,12 +15,12 @@
 
 同一份 900 次主实验数据，每个数都能从 `results/` 重新算出（[`NUMBER-PROVENANCE`](docs/NUMBER-PROVENANCE.md)）。
 
-## 45 秒看懂
+## 项目展示
 
 - **演示短片**：[`ohcobid-demo.mp4`](docs/assets/ohcobid-demo.mp4) —— 六幕：痛点 → 异议撞门 → 16 项硬点 → 真实数据
 - **展示 PPT（17 页）**：[图片版](docs/assets/OH-CoBid-展示-图片版.pptx) · [文字版](docs/assets/OH-CoBid-展示-文字版.pptx)
 
-## 它长什么样
+## 如图所示
 
 <table>
 <tr>
@@ -33,7 +33,7 @@
 </tr>
 </table>
 
-## 在鸿蒙设备上真跑
+## 鸿蒙正在时
 
 <table>
 <tr>
@@ -57,7 +57,7 @@
 > 逐条证据：[`OHOS-SCOREBOARD`](docs/OHOS-SCOREBOARD.md)（鸿蒙含量 105 项）·
 > [`TEST-COVERAGE`](docs/TEST-COVERAGE.md) · [`CLAIM-EVIDENCE-MATRIX`](docs/CLAIM-EVIDENCE-MATRIX.md)（十条主张）
 
-## 30 秒看懂
+## 项目预览
 
 **痛点**：多个大模型一起讨论，会**收敛到同一个人**——共享完整推理之后它们给出高度一致的答案，交叉检查失效，错的照样被锁定。我们真实遇到过：三个 Agent 讨论完准备锁定，答案是错的。
 
@@ -78,9 +78,9 @@
 
 从当前源码重建应当逐字节一致（已实测），命令见 [`HAP-INSTALL.md`](deliverables/HAP-INSTALL.md)。
 
-## 想查什么，去哪
+## 常见问题导航
 
-| 想查什么 | 去哪 |
+| 问题 | 地址 |
 |---|---|
 | 用了哪些鸿蒙 API、到哪一层 | [`OHOS-SCOREBOARD`](docs/OHOS-SCOREBOARD.md) |
 | 某个数字怎么来的 | [`NUMBER-PROVENANCE`](docs/NUMBER-PROVENANCE.md) |
@@ -108,7 +108,7 @@
 三条可核验的框架性证据（协议-传输解耦、六个子包零网络依赖、只读契约可换前端）见
 [`FRAMEWORK-LAYER`](docs/FRAMEWORK-LAYER.md)。
 
-**鸿蒙侧的量化证据**（每条都能一条命令复跑）：
+**鸿蒙侧的量化证据**：
 
 | 检查 | 命令 | 结果 |
 |---|---|---|
@@ -131,17 +131,17 @@
 
 ```bash
 
-# 1) 只跑测试/演示（推荐，最轻）
+#只跑测试/演示（推荐）
 
 git clone <本仓库地址> && cd OH-CoBid
 python -m pytest -q                # 全量：363 项，约 2 到 3 分钟（本机实测 153 秒；含真实桥接等待，正常）
 python -m pytest -q --ignore=tests/test_bridge_channel_evidence.py --ignore=tests/test_robustness.py --ignore=tests/test_l4_gateway_relay.py   # 快集：跳过需要真实等待的 3 个文件，本机实测 53 秒
 
-# 2) 当作包安装（开发模式）
+#当作包安装（开发模式）
 
 pip install -e .
 
-# 3) 连测试工具一起装
+#连测试工具一起装
 
 pip install -e ".[dev]"
 ```
@@ -183,7 +183,7 @@ python tools/dashboard_v2_server.py     # v2（展示层升级版）
 
 </details>
 
-## 战绩（每个数都能可核验）
+## 战绩
 
 | 数字 | 是什么 | 证据 |
 |---|---|---|
@@ -195,7 +195,7 @@ python tools/dashboard_v2_server.py     # v2（展示层升级版）
 | **鸿蒙端已实际运行** | **原生 ArkTS 应用**（ArkUI + `@ohos.net.http`，无 WebView）**依次真编、装机、前台运行**在 **OpenHarmony 7.0.0.105(26.0.0) 鸿蒙镜像**（`hdc list targets` = `127.0.0.1:5555`；`aa dump` = `state #FOREGROUND`）。功能：连接主机只读控制台、看 Transport / Agent 拓扑 / Consensus·Lock、一键拉**服务端访问留证**、**离线演示**（随包真实快照 + 六行真实对比条）、**发起一次协商**（需主机 `--allow-run`，二次确认，主机侧留审计）。工程自检：结构 **87** · 契约 **15** · 逻辑 **10** 全绿；`canonical pytest -q` **709 passed** | [`DEVICE-RUN-EVIDENCE.md`](deliverables/converged-submission-rc2/DEVICE-RUN-EVIDENCE.md) · [`evidence/harmonyos-offline-demo.png`](deliverables/converged-submission-rc2/evidence/harmonyos-offline-demo.png) · [`evidence/`](deliverables/converged-submission-rc2/evidence) |
 | **跨节点传输层已验证** | 冻结的桥 `bridge-channel-v1.0-verified` / `cb285c3` + DSoftBus 正式 run：`G3_ohcobid_full` **实发 4 条 / 808 字节，`broadcast_drops = 0`**，`criteria_passed = true`；L3 双端另有 hichain 信任 + CoAP 发现 + 双向 17 字节定向载荷 | [`results/l4-dsoftbus-formal-20261006.json`](results/l4-dsoftbus-formal-20261006.json) · [`adapters/ohos/evidence/qemu-runs/`](adapters/ohos/evidence/qemu-runs) |
 
-主结果表（仓库内文档原文，不是转述）：
+主结果表：
 
 | 方法 | 任务成功率 | 未被发现的错误率 | LLM 调用 | 平均 tokens |
 |---|---|---|---|---|
@@ -206,9 +206,9 @@ python tools/dashboard_v2_server.py     # v2（展示层升级版）
 
 > 主结果表（900 次运行、5 seed）出自 [`deliverables/作品简介.md`](deliverables/作品简介.md)。另有一套 180 次运行的管线复现数据，两者用途不同，出处见 [`docs/NUMBER-PROVENANCE.md`](docs/NUMBER-PROVENANCE.md)。
 
-### 难度提上来之后（回答「题太简单」）
+### 难度提上来之后
 
-主结果表的题集确实偏简单（`22+89` 级别），成功率到顶说明不了机制价值。所以我们另做了一套
+我们另做了一套
 **20 道多步推理题**（`datasets/tasks_hard_v2.json`，含单位陷阱、顺序陷阱与组合最优），
 真实模型、**3 个种子、共 300 次运行**：
 
@@ -254,7 +254,7 @@ python tools/dashboard_v2_server.py     # v2（展示层升级版）
 
 完整数据见 [`results/hard-20-ANALYSIS-3SEED.md`](results/hard-20-ANALYSIS-3SEED.md)。
 
-## 机制归因（四组消融，真实模型，2026-10-07 实测）
+## 机制归因（四组消融，真实模型）
 
 > 下表为 **seed 0** 的单 seed 结果；三个种子的一致复现见文末「样本」一行与
 > [`results/ablation-3seed-ANALYSIS.md`](results/ablation-3seed-ANALYSIS.md)。
@@ -302,7 +302,7 @@ python tools/dashboard_v2_server.py     # v2（展示层升级版）
 | **6 · 调用契约与网关** | `gateway.py`：`call()` 永远返回 envelope，不抛；失败带 `error.kind`，上层看不到各家返回体差异；流式、直连与方言差异由 gateway 吸收；`provider_policy`：按家族与成本选路 | **13 · 金丝雀与就绪预检** | `canary_readiness`：跑真实模型前的就绪判定；`canary_orchestration`：金丝雀编排与留痕；`preflight` / `verify_models`：凭据与模型可用性；供应商异常（404/503）有专项韧性与留痕测试 |
 | **7 · 可观测与台账** | `event_log`：事件级留痕；`run_store`：run 级别可追溯；调用台账：`request_id` / `agent_id` / `family` / `model` / `step`；`structural_metrics`：结构指标可算 | **14 · 项目流水线与交付物** | `project_builder` / `pipeline` / `runner` 三段式；交付物真的写进工作区并物化（不是截图）；`project-diff.json` / `.patch` 可复核差异；收敛提交包 + AtomGit 双分支 + 2 个 tag |
 
-## 创新点（八项，逐条挂证据）
+## 创新点
 
 ### 一 · 我们不求共识，只求「每条有证据的反对都被解决」
 
@@ -467,7 +467,6 @@ OpenHarmony 的分布式能力只通过 ArkTS 暴露，没有 Python 绑定。�
 
 | 项 | 说明 |
 |---|---|
-| 真机 | 未在 OpenHarmony 真机部署 |
 | L4 决策 | `criteria_passed = true`，其中 agent 决策为 mock |
 | 缓存命中率 | 供应商未返回该字段，就记为 `unknown`，不填数 |
 | token | 只给表格与来源，不给百分比 |
@@ -557,22 +556,22 @@ datasets/             数据集
 
 | 文档 | 看什么 |
 |---|---|
-| [`REPO-INTRO.md`](docs/REPO-INTRO.md) | 仓库介绍（一句话 / 短版 / 长版 / 关键词） |
-| [`ENGINE-OVERVIEW.md`](ENGINE-OVERVIEW.md) | 引擎一页说明 |
-| [`docs/architecture.md`](docs/architecture.md) | 系统结构 |
-| [`docs/protocol.md`](docs/protocol.md) | 协商协议 |
-| [`docs/experiment_spec.md`](docs/experiment_spec.md) | 实验规格（怎么跑的 900 次） |
-| [`docs/execution_status.md`](docs/execution_status.md) | 执行状态板（含 L3/L4 复现记录） |
-| [`docs/使用手册.md`](docs/使用手册.md) | 完整操作手册 |
-| [`docs/retrospective.md`](docs/retrospective.md) | 复盘 |
-| [`docs/通信底座冻结-v1.0.md`](docs/通信底座冻结-v1.0.md) | 通信底座冻结说明 |
-| [`docs/ohos_native_design.md`](docs/ohos_native_design.md) | OpenHarmony 侧设计（含未做部分） |
-| [`engine/0-1A-Token-Accounting.md`](engine/0-1A-Token-Accounting.md) | token 计量层与数据分级纪律 |
-| [`engine/0-1B-Token-Budget-Shadow.md`](engine/0-1B-Token-Budget-Shadow.md) | 影子预算 |
-| [`engine/P0-可恢复Run.md`](engine/P0-可恢复Run.md) | 可恢复 run |
-| [`engine/P1A-Plan-Lock-DAG.md`](engine/P1A-Plan-Lock-DAG.md) | 计划锁定到 DAG |
-| [`engine/P1D-交叉验收.md`](engine/P1D-交叉验收.md) | 交叉验收 |
-| [`deliverables/converged-submission-rc2/SUBMISSION-INDEX.md`](deliverables/converged-submission-rc2/SUBMISSION-INDEX.md) | 提交面单源口径 |
+| [REPO-INTRO.md](docs/REPO-INTRO.md) | 仓库介绍（一句话 / 短版 / 长版 / 关键词） |
+| [ENGINE-OVERVIEW.md](ENGINE-OVERVIEW.md) | 引擎一页说明 |
+| [docs/architecture.md](docs/architecture.md) | 系统结构 |
+| [docs/protocol.md](docs/protocol.md) | 协商协议 |
+| [docs/experiment_spec.md](docs/experiment_spec.md) | 实验规格（怎么跑的 900 次） |
+| [docs/execution_status.md](docs/execution_status.md) | 执行状态板（含 L3/L4 复现记录） |
+| [docs/使用手册.md](docs/使用手册.md) | 完整操作手册 |
+| [docs/retrospective.md](docs/retrospective.md) | 复盘 |
+| [docs/通信底座冻结-v1.0.md](docs/通信底座冻结-v1.0.md) | 通信底座冻结说明 |
+| [docs/ohos_native_design.md](docs/ohos_native_design.md) | OpenHarmony 侧设计（含未做部分） |
+| [engine/0-1A-Token-Accounting.md](engine/0-1A-Token-Accounting.md) | token 计量层与数据分级纪律 |
+| [engine/0-1B-Token-Budget-Shadow.md](engine/0-1B-Token-Budget-Shadow.md) | 影子预算 |
+| [engine/P0-可恢复Run.md](engine/P0-可恢复Run.md) | 可恢复 run |
+| [engine/P1A-Plan-Lock-DAG.md](engine/P1A-Plan-Lock-DAG.md) | 计划锁定到 DAG |
+| [engine/P1D-交叉验收.md](engine/P1D-交叉验收.md) | 交叉验收 |
+| [deliverables/converged-submission-rc2/SUBMISSION-INDEX.md](deliverables/converged-submission-rc2/SUBMISSION-INDEX.md) | 提交面单源口径 |
 
 
 </details>
@@ -582,12 +581,12 @@ datasets/             数据集
 仓库自带证据校验器，它们不改任何东西，只检查：
 
 ```bash
-python tools/check_submission.py            # 提交材料自检
-python tools/check_l4_evidence.py           # L4 证据自检
-python tools/check_evidence_citations.py    # 证据引用自检
-python tools/check_claim_consistency.py   # 对外表述一致性（0 处冲突）
-python tools/verify_headline_numbers.py    # 首屏 12 个数字逐条从原始文件重算
-pwsh -File tools/run_artifact_checks.ps1        # 产物检查（含演示稿主张核验）
+python tools/check_submission.py            提交材料自检
+python tools/check_l4_evidence.py           L4 证据自检
+python tools/check_evidence_citations.py    证据引用自检
+python tools/check_claim_consistency.py   对外表述一致性（0 处冲突）
+python tools/verify_headline_numbers.py    首屏 12 个数字逐条从原始文件重算
+pwsh -File tools/run_artifact_checks.ps1        产物检查（含演示稿主张核验）
 ```
 
 QEMU 侧复现步骤（起两节点 → 重建信任 → L3 自检 → 正式 L4）见
