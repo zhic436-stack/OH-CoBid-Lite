@@ -104,17 +104,35 @@ static void handle_bytes(Peer *p, const uint8_t *data, size_t len) {
                                             (const char *)frames[i], (size_t)lens[i],
                                             reply, sizeof(reply));
         if (rlen == 0) {
-            /* 兜底：拼 "ACK:" + 原帧体 */
-            static const char prefix[] = "ACK:";
-            const size_t plen = sizeof(prefix) - 1;
-            if (plen + lens[i] >= sizeof(reply)) {
-                g_last_error = -12;
-                close_peer(p);
-                return;
+            /*
+             * 两种兜底，按帧体首字节分：
+             *
+             *   '{' —— **JSON 报文，原样回显**。
+             *          协商协议的 Message.encode() 产出的就是 JSON；
+             *          加前缀会破坏解析，所以这一路必须逐字节不动。
+             *   其他 —— 加 "ACK:" 前缀。这是最简单的连通性检查，
+             *          用 nc 或一行 Python 就能看出服务端活着。
+             */
+            if (lens[i] > 0 && frames[i][0] == '{') {
+                if (lens[i] >= sizeof(reply)) {
+                    g_last_error = -12;
+                    close_peer(p);
+                    return;
+                }
+                memcpy(reply, frames[i], lens[i]);
+                rlen = lens[i];
+            } else {
+                static const char prefix[] = "ACK:";
+                const size_t plen = sizeof(prefix) - 1;
+                if (plen + lens[i] >= sizeof(reply)) {
+                    g_last_error = -12;
+                    close_peer(p);
+                    return;
+                }
+                memcpy(reply, prefix, plen);
+                memcpy(reply + plen, frames[i], lens[i]);
+                rlen = plen + lens[i];
             }
-            memcpy(reply, prefix, plen);
-            memcpy(reply + plen, frames[i], lens[i]);
-            rlen = plen + lens[i];
         }
         OC_LOG_I(OC_TAG_SERVER, "frame in #%llu len=%u -> %s",
                  (unsigned long long)g_frames_in, lens[i], reply);

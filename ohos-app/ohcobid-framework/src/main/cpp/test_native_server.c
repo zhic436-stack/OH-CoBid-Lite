@@ -423,6 +423,36 @@ static void test_bench_concurrent(void) {
     CHECK(oc_server_bench(2, 5, NULL) != 0, "out=NULL 应被拒");
 }
 
+
+static void test_json_echo_is_verbatim(void) {
+    /*
+     * 协商协议的 Message.encode() 产出 JSON。服务端必须**原样回显** ——
+     * 加任何前缀都会让对端解析失败。
+     * 这条测试守的是「传输层真的是透明的」。
+     */
+    CHECK(oc_server_start(0) == 0, "start 失败");
+    OcServerStats st;
+    oc_server_stats(&st);
+    const int fd = connect_to(st.port);
+    CHECK(fd >= 0, "连不上");
+    if (fd < 0) {
+        oc_server_stop();
+        return;
+    }
+
+    const char *payload = "{\"kind\":\"result\",\"sender\":\"agent_A\",\"n\":42}";
+    char reply[512];
+    CHECK(ask(fd, payload, reply, sizeof(reply)) == 0, "发送失败");
+    CHECK(strcmp(reply, payload) == 0, "JSON 应原样回显，实为 %s", reply);
+
+    /* 非 JSON 仍走 ACK 前缀（连通性检查用） */
+    CHECK(ask(fd, "ping", reply, sizeof(reply)) == 0, "发送失败");
+    CHECK(strcmp(reply, "ACK:ping") == 0, "非 JSON 应 ACK:，实为 %s", reply);
+
+    close(fd);
+    oc_server_stop();
+}
+
 int main(void) {
     printf("native_server 宿主集成测试（真起 TCP、真连、真收发）\n");
 
@@ -434,6 +464,7 @@ int main(void) {
     test_stop_is_clean();
     test_vdr_commands_over_tcp();
     test_bench_concurrent();
+    test_json_echo_is_verbatim();
 
     printf("\n  通过 %d / 失败 %d\n", g_pass, g_fail);
     return g_fail == 0 ? 0 : 1;
