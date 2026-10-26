@@ -1,1 +1,0 @@
-D:\OH-CoBid-Lite\ohos-app\ohcobid-framework\.cxx\default\default\debug\arm64-v8a

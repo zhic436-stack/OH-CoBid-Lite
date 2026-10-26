@@ -1,1 +1,0 @@
-D:\OH-CoBid-Lite\ohos-app\ohcobid-framework\src\main\cpp\CMakeLists.txt

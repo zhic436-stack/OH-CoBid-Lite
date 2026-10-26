@@ -1,3 +1,0 @@
-D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/.cxx/default/default/debug/x86_64/CMakeFiles/ohcobid_native.dir
-D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/.cxx/default/default/debug/x86_64/CMakeFiles/edit_cache.dir
-D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/.cxx/default/default/debug/x86_64/CMakeFiles/rebuild_cache.dir
