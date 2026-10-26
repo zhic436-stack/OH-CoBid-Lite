@@ -179,6 +179,33 @@ A0c0b1/native: encodeFrame 走原生路径（产品路径第一帧）
 这一版把这段写成单元自检（主页面 `aboutToAppear` 直接调 `encodeFrame`），
 所以每次启动都会验证一次接线，而不是靠一次性的手工检查。
 
+
+## 三之六、结构化事件：hiAppEvent 也由 C 自己报
+
+日志（hilog）是**给人看的行**；`hiAppEvent` 是**给系统收的结构化事件** ——
+带 domain、事件名、类型化参数，进系统的应用事件库，可被诊断工具捞出。
+
+项目的 ArkTS 侧早就在用（`AppEvent.ets`，domain `OHCOBID`）。
+这一轮让**原生层也报同样的事件**：service 启停、帧统计、非法迁移。
+
+domain 与 ArkTS 侧**必须一致**（`OHCOBID`），否则同一个应用的事件会被系统分到两个域里，
+诊断时找不全。这条写在头文件注释里。
+
+设备上实测（每行的 `rc=0` 是 `OH_HiAppEvent_Write` 的返回值）：
+
+```
+A00c0b/OCEVT: appevent OHCOBID_NATIVE_SERVER_START rc=0
+A00c0b/OCEVT: appevent ILLEGAL rc=0 RESOLVED->OPEN
+A00c0b/OCEVT: appevent OHCOBID_NATIVE_SERVER_STOP rc=0
+A00c0b/OCEVT: appevent FRAME rc=0 in=1600 out=1600
+```
+
+**非法迁移报的是 `FAULT` 级**（其余是 `STATISTIC`）——
+这在本项目的语义里是对的：状态机被绕过是故障，不是统计。
+
+宿主测试里这些调用降级为空操作（`OC_HAS_HIAPPEVENT` 未定义），
+所以 271 项宿主测试不为了一个事件上报去链接 OHOS 的库。
+
 ## 三、没做到的那一步：后台服务
 
 **想做的事**：把服务端挪进 `AppServiceExtensionAbility`，让**界面关掉后服务仍然活着**。

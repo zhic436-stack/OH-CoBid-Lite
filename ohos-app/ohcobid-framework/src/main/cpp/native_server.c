@@ -11,6 +11,7 @@
 #include <string.h>
 
 #include "frame_codec.h"
+#include "oc_appevent.h"
 #include "oc_dfx.h"
 #include "oc_posix_compat.h"
 #include "vdr_state.h"
@@ -329,6 +330,7 @@ int oc_server_start(uint16_t port) {
     g_running = 1;
 
     OC_LOG_I(OC_TAG_SERVER, "listening on 127.0.0.1:%d", (int)g_port);
+    oc_event_server(OC_EVENT_SERVER_START, (int)g_port, 1);
 
     if (pthread_create(&g_thread, NULL, server_main, NULL) != 0) {
         g_running = 0;
@@ -347,6 +349,8 @@ void oc_server_stop(void) {
     /* 线程最长 500ms 后看到 g_stop（poll 超时） */
     pthread_join(g_thread, NULL);
     g_running = 0;
+    oc_event_server(OC_EVENT_SERVER_STOP, (int)g_port, 0);
+    oc_event_frames((long long)g_frames_in, (long long)g_frames_out, (long long)g_bytes_out);
     OC_LOG_I(OC_TAG_SERVER, "stopped (accepted=%llu frames=%llu/%llu)",
              (unsigned long long)g_accepted, (unsigned long long)g_frames_in,
              (unsigned long long)g_frames_out);
