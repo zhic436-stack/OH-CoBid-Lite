@@ -293,17 +293,17 @@
     {
       "name": "括号配平 {}: entry/src/main/ets/pages/Index.ets",
       "ok": true,
-      "detail": "119/119"
+      "detail": "121/121"
     },
     {
       "name": "括号配平 (): entry/src/main/ets/pages/Index.ets",
       "ok": true,
-      "detail": "290/290"
+      "detail": "292/292"
     },
     {
       "name": "括号配平 []: entry/src/main/ets/pages/Index.ets",
       "ok": true,
-      "detail": "27/27"
+      "detail": "29/29"
     },
     {
       "name": "import 只用 @ohos.* 或相对路径: entry/src/main/ets/pages/Index.ets",
@@ -519,6 +519,11 @@
       "name": "har_type",
       "ok": true,
       "detail": "模块类型为 har"
+    },
+    {
+      "name": "builder_no_scalar_params",
+      "ok": true,
+      "detail": ""
     }
   ],
   "ok": true

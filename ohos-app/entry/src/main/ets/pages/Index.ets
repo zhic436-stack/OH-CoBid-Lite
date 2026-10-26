@@ -18,6 +18,11 @@ import { base, runOncePath, parseOverview, overviewLines } from '../common/contr
 const DEFAULT_HOST: string = '10.0.2.2';
 const DEFAULT_PORT: string = '8001';
 
+interface BarsParams {
+  title: string;
+  rows: string[][];
+}
+
 interface CardParams {
   title: string;
   body: string;
@@ -206,11 +211,14 @@ struct Index {
     .border({ width: 2, color: '#B8E3FF' })
   }
 
+  // 与 card() 同一个道理：参数必须传对象。
+  // 这里原来写的是 `bars(title: string, rows: string[][])`，而 rows 来自
+  // `@State costRows` —— 值参数同样是快照，状态变了不会重绘。
   @Builder
-  bars(title: string, rows: string[][]) {
+  bars(params: BarsParams) {
     Column() {
-      Text(title).fontSize(14).fontColor('#12304A').fontWeight(FontWeight.Bold).width('100%')
-      ForEach(rows, (r: string[]) => {
+      Text(params.title).fontSize(14).fontColor('#12304A').fontWeight(FontWeight.Bold).width('100%')
+      ForEach(params.rows, (r: string[]) => {
         Row() {
           Text(r[0]).fontSize(12).fontColor('#334E68').width(150)
           Text(r[1]).fontSize(12).fontColor('#0077CC').fontWeight(FontWeight.Bold).width(70)
@@ -326,7 +334,7 @@ struct Index {
           }.margin({ top: 12 })
           this.card({ title: '服务端访问记录（取证）', body: this.accessText })
           if (this.costRows.length > 0) {
-            this.bars('方法对比（随包快照 · phase2A 管线复现轮，非效果对照）：调用次数 / 平均 tokens', this.costRows)
+            this.bars({ title: '方法对比（随包快照 · phase2A 管线复现轮，非效果对照）：调用次数 / 平均 tokens', rows: this.costRows })
           }
           if (this.taskLine.length > 0) { this.card({ title: '任务清单', body: this.taskLine }) }
           Text('口径：UA/访问记录只能证明该终端访问过控制台，不能作为 Agent 在该设备上运行的证据。')

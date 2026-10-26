@@ -77,7 +77,7 @@ $env:PYTHONPATH = "src"
 
 1. **语句覆盖，不是分支覆盖** —— `coverage` 默认口径。分支覆盖会更低；
 2. **只覆盖 `src/ohcobid`** —— ArkTS（`ohos-app/`）与 C（`adapters/`）不在 Python 覆盖率口径内。
-   那边有另外两套：`ohos-app/verify-structure.py`（104 项结构检查）、
+   那边有另外两套：`ohos-app/verify-structure.py`（105 项结构检查）、
    `hypium` 单测（设备上 16/16），以及 `adapters/ohos/test_bridge_resilience.c`（16 项）；
 3. **72% 不等于「代码质量 72 分」** —— 覆盖率只说明「哪些行被执行过」，不说明断言写得对不对。
    这组测试里真正值钱的是 `test_vdr_isolation.py`（五个文件哈希 + import 隔离）

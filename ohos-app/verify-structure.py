@@ -125,6 +125,34 @@ def main():
     if os.path.isfile(mj):
         chk("har_type", '"type": "har"' in io.open(mj, encoding="utf-8").read(), "模块类型为 har")
 
+    # ── @Builder 不许用「标量参数」（2026-10-26 加）────────────────────
+    #
+    # 为什么：ArkUI 的 @Builder 用**值参数**时，父组件 @State 变化**不会**重新
+    # 执行 builder。实测过的真实事故：`@Builder card(title: string, body: string)`
+    # 配合 `this.card('状态', this.status)`，refresh() 把 this.status 改成
+    # 「已连接 · 469 字节」（console 日志亲眼看到字段变了），而界面一直停在
+    # 「未连接」。这是 gemini 第 3 条报的那个 bug。
+    #
+    # 正确写法：参数传对象（@Builder card(params: CardParams) + this.card({...})），
+    # 或者不传参直接读 this.*。
+    idx_page = os.path.join(APP, "entry", "src", "main", "ets", "pages", "Index.ets")
+    if os.path.exists(idx_page):
+        src_page = io.open(idx_page, encoding="utf-8").read()
+        bad_builders = []
+        for m in re.finditer(r"@Builder\s*\n\s*(\w+)\(([^)]*)\)", src_page):
+            name, params = m.group(1), m.group(2).strip()
+            if not params:
+                continue  # 无参 builder 读 this.* 是安全的
+            for part in params.split(","):
+                if ":" not in part:
+                    continue
+                typ = part.split(":", 1)[1].strip()
+                if re.match(r"^(string|number|boolean)(\[\])?$", typ):
+                    bad_builders.append(name + ":" + typ)
+        chk("builder_no_scalar_params", not bad_builders,
+            ("这些 @Builder 用了标量值参数，状态变化不会重绘：" + ", ".join(bad_builders))
+            if bad_builders else "")
+
     dst = os.path.join(APP, "STRUCTURE-CHECK.json")
     io.open(dst, "w", encoding="utf-8", newline="\n").write(json.dumps(out, ensure_ascii=False, indent=2) + "\n")
     print("checks=%d failed=%d -> %s" % (len(out["checks"]), sum(1 for c in out["checks"] if not c["ok"]), dst))
