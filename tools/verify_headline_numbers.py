@@ -387,7 +387,19 @@ if _md.is_file() and _docx.is_file():
         check("md 与 docx 两份设计文档都不含已确认过时的表述",
               "；".join(_stale) if _stale else "0 处", not _stale)
     except ImportError:
-        pass  # 没装 python-docx 就跳过（不阻塞）
+        # **不许静默跳过。**
+        #
+        # 2026-10-27 发现：用没装 python-docx 的解释器跑，上面那两条 md↔docx 检查
+        # 整段不执行，结论行从「30 条」变成「28 条」，中间没有任何一行提示 ——
+        # 看起来像「全过」。而这两条守的正是「交出去的 docx 与仓库里的 md 不许分叉」，
+        # 恰恰是最不该在无声无息中消失的那两条。
+        #
+        # 现在缺依赖时打一行显式 FAIL：它会进结论行，也会让退出码非 0。
+        check(
+            "md 与 docx 一致性检查可执行",
+            "缺 python-docx —— 上面两条 md↔docx 检查没跑成（换带 docx 的解释器，或 pip install python-docx）",
+            False,
+        )
 # ── 9. 交付文档里提 undetected 就必须带恒等式警告 ────────────────
 #: 2026-10-26 发现：`deliverables/项目文档.md`（主提交文档）里
 #: 7.1 的表直接用 `undetected_err` 当卖点，**整篇没有一个字的恒等式警告** ——
