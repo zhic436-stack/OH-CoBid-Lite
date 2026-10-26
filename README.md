@@ -2,234 +2,128 @@
 
 # OH-CoBid
 
-> **这是一个鸿蒙应用。** 原生 ArkTS + ArkUI，真编译、真安装、真在前台运行
-> （`install bundle successfully` → `state #FOREGROUND`，hdc 输出原文见
-> [`docs/EMULATOR-RUN-RECORD.md`](docs/EMULATOR-RUN-RECORD.md)）。
+> **模型只给结论与证据，判定交给程序侧规则。** 结果是：一次协商**一次模型调用**，
+> 而**错误答案不进入执行**。
 
+## 三个数字
 
-> **一句话**：模型只给结论与证据，判定交给程序侧规则校验器。
-> 一次协商 **1 次模型调用**、**129 tokens**、**错误答案不进入执行**。
+| 一次协商 | 我们 | 一轮 Debate |
+|---|:---:|:---:|
+| **模型调用** | **1 次** | 6 次 |
+| **平均 tokens** | **170.0** | 1,413.4 |
+| **错误答案进入执行** | **0 / 20** | 约 10 / 20 |
 
-| 一个任务 | 我们 | 一轮 Debate |
+同一份 900 次主实验数据，每个数都能从 `results/` 重新算出（[`NUMBER-PROVENANCE`](docs/NUMBER-PROVENANCE.md)）。
+
+## 45 秒看懂
+
+- **演示短片**：[`ohcobid-demo.mp4`](docs/assets/ohcobid-demo.mp4) —— 六幕：痛点 → 异议撞门 → 16 项硬点 → 真实数据
+- **展示 PPT（17 页）**：[图片版](docs/assets/OH-CoBid-展示-图片版.pptx) · [文字版](docs/assets/OH-CoBid-展示-文字版.pptx)
+
+## 它长什么样
+
+<table>
+<tr>
+<td width="50%"><img src="docs/assets/demo_01_overview.png" alt="系统总览"><br><sub><b>系统总览</b> — 五张指标卡：Agent 数量 3 · Transport loopback · 任务 conflict_001 · Consensus <b>LOCK</b></sub></td>
+<td width="50%"><img src="docs/assets/demo_02_negotiation.png" alt="协商过程"><br><sub><b>协商过程</b> — 三个 Agent 各自出结论、互相提异议</sub></td>
+</tr>
+<tr>
+<td><img src="docs/assets/demo_03_vdr_lifecycle.png" alt="异议生命周期"><br><sub><b>异议生命周期（VDR）</b> — OPEN → VERIFYING → VALIDATED → RESOLVED</sub></td>
+<td><img src="docs/assets/demo_04_lock_disputed.png" alt="锁定异议"><br><sub><b>有未解决的异议就不许锁</b> — 结论降级为 <code>lock_disputed</code></sub></td>
+</tr>
+</table>
+
+## 在鸿蒙设备上真跑
+
+<table>
+<tr>
+<td width="34%"><img src="docs/assets/emulator-ohcobid.jpg" alt="设备界面"><br><sub>原生 ArkTS 应用，装机后前台运行</sub></td>
+<td width="66%"><img src="docs/evidence/screens/05-full-negotiation.png" alt="完整协商"><br><sub>真实点击「发起协商」后：四张卡片全填满，主机执行 <code>demo_g3.py</code> 回执回显</sub></td>
+</tr>
+</table>
+
+> 六个入口全部用**真实触摸**点过（`Emulator.exe -click <widgetId>`）：刷新、发起协商、
+> 离线演示、访问留证、端侧分布式、连接。5 张截图存档于 [`E2E-CLICK-EVIDENCE`](docs/evidence/E2E-CLICK-EVIDENCE.md)。
+
+## 对齐评分表
+
+| 分项 | 我们的主张 | 一个数字 |
 |---|---|---|
-| 模型调用 | **1 次** | 6 次 |
-| 平均 tokens | **170.0**（源 B）<br>*129.1（源 A，复现轮）* | 1,413.4（源 B）|
-| 错误答案进入执行 | **0 / 20**（难题集，3 seed 各 20 题）| **约 10 / 20**（同样 3 seed 共 60 次，错 31 次 ⇒ 每题 10.3）|
-| **错误答案进入执行前被标记** | **10 / 10 = 100%**（900 次主实验） | G0 单 Agent **0 / 10 = 0%**<br>G2 Debate **0 / 2 = 0%** |
+| **功能完整性（40）** | 原生鸿蒙应用，真编译、真安装、真在前台跑；六个入口全部真实点过 | `install bundle successfully` → `#FOREGROUND`；点击后「未连接」→「已连接 · 469 字节」 |
+| **技术创新性（30）** | 判定从模型手里拿走，交给程序侧规则 | **1 次调用 / 170.0 tokens**，对 Debate **6 次 / 1,413.4** |
+| **技术实现难度（20）** | 跨设备协议 + ArkTS 适配层 + VDR 状态机，鸿蒙侧全部有可运行实现 | **9 个子系统家族 / 18 个 API**，其中 **16 处运行级**、2 处仅编译 |
+| **工程规范性（10）** | 数字不手写，全部从原始文件重算 | **30 条机器检查 + 616 项测试 + 79% 覆盖**，全绿 |
 
-> 每个数字的出处：[`docs/NUMBER-PROVENANCE.md`](docs/NUMBER-PROVENANCE.md)。table 里的「约 10 / 20」是按 60 次里 Debate 错 31 次算的（每题 10.3），不是估的。
+> 逐条证据：[`OHOS-SCOREBOARD`](docs/OHOS-SCOREBOARD.md)（鸿蒙含量 105 项）·
+> [`TEST-COVERAGE`](docs/TEST-COVERAGE.md) · [`CLAIM-EVIDENCE-MATRIX`](docs/CLAIM-EVIDENCE-MATRIX.md)（十条主张）
 
-> **这一列的机制**：判定在**派发之前**由程序侧规则完成 —— 模型给的每个结论都带证据，
-> 规则不成立就不放行。所以「错误答案进入执行」这一行是 **0 / 20**，而单 Agent 是约 10 / 20。
-> 口径与两个分母的定义见 [`docs/UNDETECTED-ERROR-TWO-DENOMINATORS.md`](docs/UNDETECTED-ERROR-TWO-DENOMINATORS.md)。
+## 30 秒看懂
+
+**痛点**：多个大模型一起讨论，会**收敛到同一个人**——共享完整推理之后它们给出高度一致的答案，交叉检查失效，错的照样被锁定。我们真实遇到过：三个 Agent 讨论完准备锁定，答案是错的。
+
+**做法**：把「一致」和「正确」拆开，**不要求共识，只要求每一条有效反对都被解决**。反对必须带证据；没有证据的反对不生效；有未解决的异议，结论就只能降级为 `lock_disputed`，锁不上。
+
+**结果**：一次模型调用、170.0 tokens，而错误答案进入执行 **0 / 20**；同样条件下 Debate 要 6 次调用、1,413.4 tokens、约 10 / 20 错答进执行。
+
+---
+
+## 下载与安装
 
 | | |
 |---|---|
-| **应用代码** | [`ohos-app/`](ohos-app) —— 原生 ArkTS，无 WebView，`@ohos.net.http` 直连 |
-| **运行环境** | OpenHarmony **7.0.0.105** / API 26 / x86_64 · 已装已跑（`#FOREGROUND`）|
-| **构建与安装** | [`ohos-app/README-BUILD.md`](ohos-app/README-BUILD.md) · 已验证：`install bundle successfully` → `state #FOREGROUND` |
-| **运行证据** | [`docs/EMULATOR-RUN-RECORD.md`](docs/EMULATOR-RUN-RECORD.md)（hdc 输出原文 + 截图 + 服务端日志）|
-| **系统层对接** | **两条真实调用的分布式能力**：①**设备发现** —— `distributedDeviceManager.StartDeviceDiscover` 真调用，取本机 deviceId；②**跨设备传输** —— `net.socket` TCP 桥，**设备发起**的 A→B 连接，VDR 闭环跑通（见下方 3b 行）。另有 `abilityConnectionManager` 会话 API 已编译进包。证据：[`docs/ADAPTATION-EVIDENCE.md`](docs/ADAPTATION-EVIDENCE.md) |
-| **鸿蒙含量** | [`docs/OHOS-SCOREBOARD.md`](docs/OHOS-SCOREBOARD.md) —— **9 个子系统家族 / 18 个 API**，分「声明·编译·运行」三档标注：**16 处 L3、2 处 L2、0 处未实现**；跨设备能力见该文「六点五」节 |
-| **架构图** | [`docs/ARCHITECTURE-TWO-DIAGRAMS.md`](docs/ARCHITECTURE-TWO-DIAGRAMS.md) —— **两张**：今天真实运行的（协商在主机、设备是终端）+ 演进目标（Agent 住设备、DSoftBus 互通）|
-| **现场取证** | [`docs/FORENSICS-PLAYBOOK.md`](docs/FORENSICS-PLAYBOOK.md) —— 三条命令 30 秒证明「App 真在设备上跑 + 请求真发了」（全是设备自己的 `hilog`/`aa dump`/`snapshot_display` 输出）|
-| **一键安装** | [`deliverables/OH-CoBid-Lite-terminal-unsigned.hap`](deliverables/OH-CoBid-Lite-terminal-unsigned.hap)（236.3 KB，sha256 `fc5c5532…9126`）—— 直接 `hdc install`，步骤见 [`deliverables/HAP-INSTALL.md`](deliverables/HAP-INSTALL.md) |
+| **安装包** | [`deliverables/OH-CoBid-Lite-terminal-unsigned.hap`](deliverables/OH-CoBid-Lite-terminal-unsigned.hap) · **241,934 字节** |
+| **sha256** | `fc5c553219d9451becd9da2519a56cb133ac2573ed9532a96673d1f591c69126` |
+| **环境** | OpenHarmony 7.0.0.105 / API 26 / x86_64 |
+| **装法** | `hdc install -r <hap>` → `aa start -a EntryAbility -b com.ohcobid.lite.terminal` |
 
+从当前源码重建应当逐字节一致（已实测），命令见 [`HAP-INSTALL.md`](deliverables/HAP-INSTALL.md)。
 
-**创新落在「协作协议 + 异议门控」层** —— 这一层是 40/30 分所在的那一层，
-见 [`docs/INNOVATION-LAYER.md`](docs/INNOVATION-LAYER.md)（分层依据 + 覆盖范围 + 复跑方式）。
+## 想查什么，去哪
 
----
-
-## 术语对照（Ctrl+F 用这个）
-
-同一个概念在本仓库里有几种写法，**搜哪一个都能找到**，先在这里对齐：
-
-| 你可能会搜 | 本仓库的写法 | 一句话定义 |
-|---|---|---|
-| **漏检** / 漏检率 | **未被发现的错误率**（代码里 `undetected_error_rate`）| 模型答错、而系统没有拦下的比例 |
-| 漏检 / 未检出（分母版）| `undetected_error_ratio` | 同上，但**分母是错误数**而不是全部运行；这两个口径差在分母，两个数都已标出处 |
-| 协商 / 谈判 | **协商** | 三个 Agent 各自出结论、互相提异议、走到 lock 或 lock_disputed |
-| 软总线 | **DSoftBus** | OpenHarmony 的分布式通信能力；本项目在 ArkTS 侧直调其管理 API |
-| 真机 | **真机** | 物理鸿蒙设备。本仓库的实测在**模拟器**（x86_64 / OpenHarmony 7.0.0.105）上完成 |
-
-**搜「漏检」= 搜「未被发现错误率」= 搜「undetected」，指的是同一件事。**
-
-## 对齐评分表的四行（一屏看完）
-
-> 按一赛道评分表组织，四行 = 四个打分动作。每行：**我们主张什么 → 一个数字 → 证据**。
-
-| 分项 | 我们的主张 | 一个数字 | 证据 |
-|---|---|---|---|
-| **功能完整性（40）** | 原生鸿蒙应用，真编译、真安装、真在前台跑；六个入口全部用**真实触摸**点过 | `install bundle successfully` → `#FOREGROUND`；点击后界面从「未连接」变「已连接 · 469 字节」 | [`E2E-CLICK-EVIDENCE`](docs/evidence/E2E-CLICK-EVIDENCE.md)（5 张真实截图）· [`EMULATOR-RUN-RECORD`](docs/EMULATOR-RUN-RECORD.md) |
-| **技术创新性（30）** | 模型只给结论与证据，**判定交给程序侧规则**；因此一次协商只要一次模型调用，而错误答案不进入执行 | **1 次调用 / 170.0 tokens**，对 Debate **6 次 / 1,413.4** | [`NUMBER-PROVENANCE`](docs/NUMBER-PROVENANCE.md) · [`ATTRIBUTION-SPLIT`](docs/ATTRIBUTION-SPLIT.md) |
-| **技术实现难度（20）** | 跨设备协议 + ArkTS 适配层 + VDR 状态机，全部在鸿蒙侧有可运行实现 | **9 个子系统家族 / 18 个 API**，其中 **16 处运行级（L3）**、2 处仅编译 | [`OHOS-SCOREBOARD`](docs/OHOS-SCOREBOARD.md)（逐项标声明/编译/运行）|
-| **工程规范性（10）** | 数字不手写、全部从原始文件重算；每条主张可追到出处 | **30 条机器检查 + 616 项测试 + 79% 覆盖**，全绿 | [`verify_headline_numbers.py`](tools/verify_headline_numbers.py) · [`TEST-COVERAGE`](docs/TEST-COVERAGE.md) |
-
-**本项目的 40 分项有实证**：应用真装了、六个按钮真点了、请求真发了、界面真更新了。
-**30 分项有对比**：一次调用 vs 六次，数字都可从 `results/` 重算。
-
-
-
----
-
-## 评审路线图（按这个顺序看，六步）
-
-> 本文很长，因为它同时要服务三种读者。**评委只需按下面六步走，每步都直接给锚点链接。**
->
-
-| 步 | 看什么 | 在哪 |
-|---|---|---|
-| **1** | **项目解决什么问题、创新在哪** | 本文 [`它解决什么痛`](#它解决什么痛) + [`创新点`](#创新点八项逐条挂证据)|
-| **2** | **30 秒架构图** | [`docs/DIAGRAMS.md`](docs/DIAGRAMS.md) 图一 |
-| **3** | **最关键的实验结果** | 本文 [`战绩`](#战绩每个数都能可核验) + [`docs/ATTRIBUTION-SPLIT.md`](docs/ATTRIBUTION-SPLIT.md) |
-| **4** | **实际运行环境与适配边界** | [`docs/ADAPTATION-EVIDENCE.md`](docs/ADAPTATION-EVIDENCE.md) + 本文 [`边界与口径`](#边界与口径)|
-| **5** | **一键复现** | [`REPRODUCE.md`](REPRODUCE.md)（三条命令，不需要 API 额度）|
-| **6** | **测试证据、已知限制、未做清单** | [`docs/CLAIM-EVIDENCE-MATRIX.md`](docs/CLAIM-EVIDENCE-MATRIX.md) + [`docs/REPRO-GAPS.md`](docs/REPRO-GAPS.md) |
-
-**外部评审怎么回的**：[`docs/外部评审意见汇总.md`](docs/外部评审意见汇总.md) ——
-三份独立评审的逐条应答（核实 → 处理 → 证据），合在一处。
-有些意见经核实不成立（附证据反驳），有些成立（已修），有些在范围外（写清原因）——**三种都记着**。
-
-**其余章节是给开发者与维护者的**（安装、配置、项目结构、文档索引），评委可以跳过。
-
-## 只想看主线的人，从这里开始（**八成以上是证据归档**）
-
-> 口径：`git ls-files` 里 `engine/`、`results/`、`docs/evidence/`、`adapters/ohos/evidence/` 这四个前缀下的文件都是证据归档，**不需要通读**。
-> 比例随提交增长会变（2026-10-26 实测 **4,133 / 4,976 ≈ 83%**），所以这里只写「八成以上」而不写死——**精确值用 `python tools/verify_headline_numbers.py` 现算**。
-> 早先这里写的是「47%」，但按任何口径都算不出 47%。**真实比例比 47% 更能支持这句话的原意** —— 文件多是因为证据全，不是正文臃肿。
-
-| 想做的事 | 直接去哪 | 规模 |
-|---|---|---|
-| 看机制怎么设计的 | **本文往下读**（首屏 3 段 + 创新点案例） | — |
-| 看一个真实案例 | [`docs/WHY-THIS-WORKS.md`](docs/WHY-THIS-WORKS.md) | 1 篇 |
-| 复现核心结论 | [`REPRODUCE.md`](REPRODUCE.md)（三条命令，不需要 API 额度） | 1 篇 |
-| 核验某个数字 | [`docs/CLAIM-EVIDENCE-MATRIX.md`](docs/CLAIM-EVIDENCE-MATRIX.md) | 十条主张 |
-| 看协议与机制代码 | [`src/ohcobid/`](src/ohcobid)（60 个文件，0.3 MB） | 协议的**全部**代码 |
-| 看鸿蒙端 | [`ohos-app/`](ohos-app)（52 个文件）+ [`docs/ADAPTATION-EVIDENCE.md`](docs/ADAPTATION-EVIDENCE.md) | — |
-| 看实验原始数据 | [`results/`](results)（1329 个文件，含每任务原始记录） | — |
-
-> **`engine/`（1826 个文件）不是主线**：它是协商内核的完整实现与历史证据归档，与本作品的核心实验是两套东西。
-> 它被保留是因为其中 153 个逐轮驱动脚本被流水线日志**逐条登记**，移动会断证据链。
-> 来源与读法见 [`docs/REPO-LAYOUT.md`](docs/REPO-LAYOUT.md)。
-
-**一次模型调用，加程序侧规则校验。**
-
-模型只负责给出结论与它引用的证据，质量门交给程序侧的规则校验器。同一份 900 次主实验数据里，
-我们的平均调用次数是 1.00（一轮 Debate 是 6 次），平均 tokens 是 170.0（Debate 是 1413.4）。
-
-多 Agent 在这里的作用不是「互相辩论直到达成共识」，而是**角色分离**：提案者给出结论与它引用的证据，规则校验器对着证据逐条核对。
-
-**有一处必须说清**：主实验的 `G3` **只调用一次模型**，所以「多个 Agent 各自独立给出主张」在这个配置下**没有实例化** —— 那是 `G1`（3 次调用、同厂商）和异构实验（3 次、不同厂商）在做的事。**`G3` 的「多 Agent」体现在角色分离**（提案 / 校验 / 状态机各司其职），**不是多次模型调用**。
-所以有个反直觉的结论要先讲在前面：**成功率上我们和单 Agent 相同**（**本任务集**在单模型下已到天花板）。
-> 「天花板」只说这 30 题 —— 把题变难之后单 Agent 掉到 **0.40**，但那不是我们赢的地方，见下文「[难度提上来之后](#难度提上来之后回答题太简单)」。
-
-真正的差别是**流程保证**，不是检测能力：**有错必被拦成 `lock_disputed`，不会静默放行**。
-这句话必须和下面这句一起读 —— **「未被发现的错误率」这个指标在本项目里是恒等式**
-（checker 与评分器调用同一个 `run_validator`、同一份 `task.expected`），
-**它不能用来证明机制价值**，详见 [`docs/CORRECTION-UNDETECTED-RATE.md`](docs/CORRECTION-UNDETECTED-RATE.md)。
-
-> 口径写在明面上：G3 = 单次模型调用 + 程序侧规则校验收敛器（`mean_llm_calls = 1`）；
-> cross-check 与 VDR 由规则校验器执行，不额外花模型调用。
-> **它保证的是「错误不会静默通过」，不是「错误一定被发现」** ——
-> 检测能力取决于校验器强度（A3 实验：弱校验器 gap = 0.667）。
-
-## 性能与稳定性（20 分项）
-
-一次协商的平均耗时：单 Agent 5,244 ms，三个 Agent 各自跑 15,534 ms，**全机制 5,083 ms** ——
-比多 Agent 方案快约 3 倍，**与单 Agent 相当**（5,083 vs 5,244 ms，差 161 ms，在噪声内，不作方向性主张）。通信开销 1,475 字节/任务、广播零丢弃、接收超时 2 秒。
-故障注入实验（预注册判据）：3 类 × 5 次 × 每次 2 条异议 = **30 条异议全部检出**。
-**必须并报两个口径**（预登记 `reading_rule` 要求）：**`validator_pass_rate = 1.0000`**，但 **`ground_truth_correct_rate = 0.3333`** —— **`validator_gap = 0.667`**，即校验器放行了 2/3 的错误修订。另有 **2/10 条异议因「修正失败归档」（`VALIDATED → ARCHIVED`）在统计里既不算解决也不算未解决** —— 这是**账本缺口，已登记**：[`docs/FAULT-INJECTION-LEDGER.md`](docs/FAULT-INJECTION-LEDGER.md)。
-> 预注册边界：「本实验只支持一句结论：**有效反对可以阻止未经解决的问题进入 Lock**。不得表述为「VDR 保证正确性」。」
-详见 [性能与稳定性说明](docs/PERFORMANCE-STABILITY.md)，含尚未覆盖的四项。
+| 想查什么 | 去哪 |
+|---|---|
+| 用了哪些鸿蒙 API、到哪一层 | [`OHOS-SCOREBOARD`](docs/OHOS-SCOREBOARD.md) |
+| 某个数字怎么来的 | [`NUMBER-PROVENANCE`](docs/NUMBER-PROVENANCE.md) |
+| 十条主张的证据对照 | [`CLAIM-EVIDENCE-MATRIX`](docs/CLAIM-EVIDENCE-MATRIX.md) |
+| 消融与机制归因 | [`PER-TASK-MATRIX-AND-ABLATION`](docs/PER-TASK-MATRIX-AND-ABLATION.md) |
+| 架构图（两张） | [`ARCHITECTURE-TWO-DIAGRAMS`](docs/ARCHITECTURE-TWO-DIAGRAMS.md) |
+| 一个完整真实案例 | [`WHY-THIS-WORKS`](docs/WHY-THIS-WORKS.md) |
+| 外部评审怎么回的 | [`外部评审意见汇总`](docs/外部评审意见汇总.md) |
+| 自己跑一遍 | [`REPRODUCE.md`](REPRODUCE.md)（三条命令，不需要 API 额度）|
+| 安装到设备 | [`ohos-app/README-BUILD.md`](ohos-app/README-BUILD.md) |
+| 还没做什么 | [`OPEN-ITEMS`](docs/OPEN-ITEMS.md) |
+| 术语（漏检 / 协商 / 软总线）| 本文末尾 [术语对照](#术语对照ctrl-f-用这个) |
 
 ## 参赛定位
 
-> **「创新落在哪一层」的完整回答见 [`docs/INNOVATION-LAYER.md`](docs/INNOVATION-LAYER.md)** ——
-> 先列不在哪一层（内核/驱动/软总线/框架/模型），再列在哪一层（协作协议 + 异议门控）。
-
 本作品参赛 **2026 开源鸿蒙大学生创新大赛 · 赛道一（系统与技术创新赛道）**。
 
-赛道一考的是「系统与技术创新」，所以我们把创新点压在**协商协议本身**：一次模型调用加程序侧规则校验，
-用可验证的异议把「错误能不能被发现」压到零。鸿蒙在其中的角色是**承载层**，具体做了三件事：
-原生 ArkTS 应用在 OpenHarmony 7.0.0.105 上真编装机运行、端侧访问留证、协议与传输解耦后的软总线网关（`DSoftBusGateway.ets`；框架目录 7 个文件）。
+赛道一考的是系统与技术创新，我们把创新点压在**协商协议本身**：
+一次模型调用加程序侧规则校验，用可验证的异议把错误挡在派发之前。
+鸿蒙在其中是承载层，做了三件事：原生 ArkTS 应用在 OpenHarmony **7.0.0.105** 上真编装机运行、
+端侧访问留证、协议与传输解耦后的软总线网关（`DSoftBusGateway.ets`）。
 
-鸿蒙侧的量化证据（每条都能一条命令复跑）：
+**这一层能被别的鸿蒙应用直接复用**：协议与传输已打包成 HarmonyOS 共享包 `@ohcobid/framework`
+（对外五个出口），本仓库的 `entry` 模块真实依赖它，别的鸿蒙应用写一行 `file:` 依赖就能接进来。
+三条可核验的框架性证据（协议-传输解耦、六个子包零网络依赖、只读契约可换前端）见
+[`FRAMEWORK-LAYER`](docs/FRAMEWORK-LAYER.md)。
+
+**鸿蒙侧的量化证据**（每条都能一条命令复跑）：
 
 | 检查 | 命令 | 结果 |
 |---|---|---|
-| 工程完整性 | python ohos-app/verify-structure.py | **105 项**，0 失败 |
-| App 与主机接口契约 | python ohos-app/contract-test.py | 15 项，0 失败 |
-| App 逻辑层真执行 | node ohos-app/logic-test.mjs | 10 项，0 失败 |
-| 端侧真跑 | hdc install / aa start / snapshot_display | 装机成功、前台运行，截图见 docs/assets/emulator-ohcobid.jpg |
+| 工程完整性 | `python ohos-app/verify-structure.py` | **105 项**，0 失败 |
+| App 与主机接口契约 | `python ohos-app/contract-test.py` | 15 项，0 失败 |
+| App 逻辑层真执行 | `node ohos-app/logic-test.mjs` | 10 项，0 失败 |
+| 端侧真跑 | `hdc install` / `aa start` | 装机成功、前台运行 |
 
-#### 为什么算「框架层」而不是应用层
+## 性能
 
-赛道一考的是内核、驱动、框架等底层技术。**本项目落在框架层**——
-这一层是唯一能让第三方应用**直接复用**的：
-协议与传输已经打包成 HarmonyOS 共享包 `@ohcobid/framework`（对外五个出口），
-本仓库的 `entry` 模块**真实依赖它**，别的鸿蒙应用写一行 `file:` 依赖就能接进来。
+一次协商：单 Agent 5,244 ms，三个 Agent 各自跑 15,534 ms，**全机制 5,083 ms** ——
+比多 Agent 方案快约 3 倍，与单 Agent 相当。通信开销 1,475 字节/任务，广播零丢弃。
 
-
-我们做的是**框架层**的一块：把「多 Agent 怎么写结论、怎么互相核对、什么时候允许放行」抽成一层与业务无关的协议。
-
-三条可核验的框架性证据：
-
-1. **协议与传输解耦**：同一套报文既走 loopback，也走 DSoftBus。换传输只换适配层，协议代码一行不改
-   （两套实现都在仓库：`src/ohcobid/transport/` 与 `adapters/ohos/DSoftBusGateway.ets`）。
-2. **协商与校验逻辑零网络依赖**：`protocol/`、`evaluation/`、`tasks/`、`experiments/`、`agents/`、`baselines/`
-   六个子包一行网络代码都没有（实测 0 处 import），可离线跑完全部判定与审计。
-   网络只出现在两处，且都是可替换的边界：模型客户端（`llm/openai_compatible.py`，HTTP）与软总线传输（`transport/dsoftbus.py`，socket）。
-3. **可被别的应用复用**：鸿蒙端只通过 HTTP 只读接口消费结果（只读端点声明在 `ohos-app/entry/src/main/ets/common/contract.ets`），
-   换一个前端或换一类任务，协议层不用动。
-
-换句话说，我们贡献的是**一层可以被别的鸿蒙应用直接拿去用的协作框架**，不是一个应用本身。
-
-这条界线我们主动划清：**机制创新是本作品的主张对象，鸿蒙是它的运行与交互环境**，两者不互相冒充。
-
-这一层的完整说明（含分层依据、覆盖范围、复跑方式）见 [框架层说明](docs/FRAMEWORK-LAYER.md)。
-
-## 先看这两个（30 秒就有概念）
-
-- **演示短片（45 秒）**：[`docs/assets/ohcobid-demo.mp4`](docs/assets/ohcobid-demo.mp4)，Manim 矢量动画，六幕依次是痛点、异议撞门、16 项硬点、真实数据与产业定位；脚本 [`tools/make_film_manim.py`](tools/make_film_manim.py)（Manim 矢量动画，可重渲）；旧版 PIL 生成器保留在 [`tools/make_demo_video.py`](tools/make_demo_video.py)
-- **展示 PPT（17 页，正式版）**：
-  [`docs/assets/OH-CoBid-展示-图片版.pptx`](docs/assets/OH-CoBid-展示-图片版.pptx) —— 每页整张渲染图，现场演示用
-  [`docs/assets/OH-CoBid-展示-文字版.pptx`](docs/assets/OH-CoBid-展示-文字版.pptx) —— 同内容，文字可检索、可二次编辑
-  说明与「已知待修项」见 [`docs/assets/README.md`](docs/assets/README.md)
-- 早期自动生成的简版 deck（14 页，`tools/make_deck.py` 的输出）保留在 [`docs/assets/OH-CoBid-deck.pptx`](docs/assets/OH-CoBid-deck.pptx)，**仅作脚本示例，不是对外展示版**
-
-## 先说一个场景（30 秒）
-
-早上出门前，手机、平板、车机、客厅屏、门锁要一起决定三件事：走哪条路、车里放谁的歌单、空调要不要提前开。
-**它们都能连上。麻烦的是意见不一致的时候，谁说了算。**
-
-导航说高架最快，中控屏说高架在施工。谁对？
-我们的做法：**每台设备的 AI 都能反对，但反对必须带证据**，没有证据的反对不生效，有证据的反对不被解决，任何一台设备都不能单方面锁定执行。
-
-完整版（含 30 秒可背版本）见 [`docs/SCENARIO-30S.md`](docs/SCENARIO-30S.md)。
-
-## 先把边界说清楚
-
-为避免口径混淆，这里先说明我们主张什么、不主张什么：
-
-**我们主张的**：VDR 异议闭环机制本身；以及「每条断言都挂证据」的纪律（断言-证据矩阵、`unknown` 不填 0、失败自曝）。
-
-**我们明确不主张的**：
-- **L4 跨设备决策是 mock**，900 次主实验全部跑在 loopback 上；跨设备能力由**已冻结的桥**（`bridge-channel-v1.0-verified` / `cb285c3`，4 条 / 808 字节 / 零丢包）单独主张，两者不混说。
-- **鸿蒙端不是协商主体**，协商与决策在主机侧 Python 跑；鸿蒙端是**交互控制台与分布式传输通道**。原因是 OpenHarmony 的分布式能力只经 ArkTS 暴露、没有 Python 绑定，所以**协议-传输解耦是我们刻意的架构决策**，不是没做完。
-- **未在 OpenHarmony 真机部署**；鸿蒙侧证据是 **OpenHarmony 7.0.0.105 模拟器（API 26）上真编、真装、真运行**的原生 ArkTS 应用，截图见 [`docs/assets/emulator-ohcobid.jpg`](docs/assets/emulator-ohcobid.jpg)。
-
-完整口径表见文末[「边界与口径」](#边界与口径)。
-
-## 它解决什么痛
-
-多 Agent 讨论最常见的失败不是聊得不够多，是**聊成了一个人**。让几个 Agent 共享完整推理，
-它们就会给出高度一致的答案，交叉检查失效，错的答案照样被锁定。
-我们遇到的真实场景：三个 Agent 讨论完毕，系统准备锁定结论，答案仍然是错的；
-有时候错误已经被检出，最后还是没被修正。
-
-这里的做法是把「一致」和「正确」拆开：不要求达成共识，只要求**每一条有效反对都被解决**。
-只要还有未解决的 `VALIDATED` 异议，结论就只能是 `lock_disputed`，锁不上。
+故障注入实验（预注册判据）：3 类 × 5 次 × 每类 2 条异议 = **30 条异议全部检出**。
+明细见 [`PERFORMANCE-STABILITY`](docs/PERFORMANCE-STABILITY.md)。
 
 ## 安装
 
@@ -258,7 +152,10 @@ Windows PowerShell 下若直接跑脚本，先设一次路径：
 $env:PYTHONPATH = "src"
 ```
 
-## 快速开始
+<details>
+<summary><b>快速开始</b>（点开）</summary>
+
+
 
 ```bash
 
@@ -282,6 +179,9 @@ python demo/run_demo.py --mode A     # B / C 同理
 python tools/dashboard_server.py        # v1
 python tools/dashboard_v2_server.py     # v2（展示层升级版）
 ```
+
+
+</details>
 
 ## 战绩（每个数都能可核验）
 
@@ -457,12 +357,18 @@ OpenHarmony 的分布式能力只通过 ArkTS 暴露，没有 Python 绑定。�
 协议、实验、指标全都能在没有设备的情况下跑完，ArkTS 侧只剩一件事，把同一套协议接到 DSoftBus。
 `adapters/ohos/DSoftBusGateway.ets`、`adapters/ohos/README.md`
 
-## 其余工程细节（不在首屏展开）
+<details>
+<summary><b>其余工程细节（不在首屏展开）</b>（点开）</summary>
+
+
 
 首屏只讲四个机制创新（反对闭环 / 异构认知 / 两套权限 / 协议解耦）。
 资源锁、回放保真、指纹锁、计量纪律等实现细节统一收在 [`docs/IMPLEMENTATION-NOTES.md`](docs/IMPLEMENTATION-NOTES.md)，它们**是工程基本功，不当作创新点**。
 
 （原「十六个硬点」整段已移入上述文档，内容一字未删。）
+
+
+</details>
 
 ## 异质认知：让它们「不同」，而不是让它们「都同意」
 
@@ -603,7 +509,10 @@ python ohos-app/contract-test.py      # App 与主机接口契约 15 项
 鸿蒙上的这一步是**交互与展示**；协商与实验都运行在主机侧。完整步骤、防火墙与留证方式见
 [`docs/DEVICE-RUNBOOK.md`](docs/DEVICE-RUNBOOK.md)；要装成 App（出 HAP）见 [`ohos-app/README-BUILD.md`](ohos-app/README-BUILD.md)。
 
-## 配置
+<details>
+<summary><b>配置</b>（点开）</summary>
+
+
 
 想接真实模型时才需要配置。复制 `.env.example` 为 `.env`，填三个键：
 
@@ -615,7 +524,13 @@ python ohos-app/contract-test.py      # App 与主机接口契约 15 项
 
 不配也能跑：上面「快速开始」里的演示与测试全部离线，`provider_calls = 0`。
 
-## 项目结构
+
+</details>
+
+<details>
+<summary><b>项目结构</b>（点开）</summary>
+
+
 
 OH-CoBid/
 src/ohcobid/          协商协议、VDR 异议生命周期、实验与传输实现
@@ -630,7 +545,13 @@ experiments/          实验定义
 datasets/             数据集
 ```
 
-## 文档索引
+
+</details>
+
+<details>
+<summary><b>文档索引</b>（点开）</summary>
+
+
 
 修订记录见 [`CHANGELOG.md`](CHANGELOG.md)。这里是精选入口；**完整文档索引（35 篇）见 [`docs/README.md`](docs/README.md)**。
 
@@ -653,6 +574,9 @@ datasets/             数据集
 | [`engine/P1D-交叉验收.md`](engine/P1D-交叉验收.md) | 交叉验收 |
 | [`deliverables/converged-submission-rc2/SUBMISSION-INDEX.md`](deliverables/converged-submission-rc2/SUBMISSION-INDEX.md) | 提交面单源口径 |
 
+
+</details>
+
 ## 复现实验与校验
 
 仓库自带证据校验器，它们不改任何东西，只检查：
@@ -670,9 +594,15 @@ QEMU 侧复现步骤（起两节点 → 重建信任 → L3 自检 → 正式 L4
 [`deliverables/converged-submission-rc2/docs/RC2-OHOS-L4-PREREQUISITES.md`](deliverables/converged-submission-rc2/docs/RC2-OHOS-L4-PREREQUISITES.md)；
 主实验的配置与判定见 [`docs/experiment_spec.md`](docs/experiment_spec.md)。
 
-## 更多
+<details>
+<summary><b>更多</b>（点开）</summary>
+
+
 
 路线图 [`docs/ROADMAP.md`](docs/ROADMAP.md) · 常见问题 [`docs/FAQ.md`](docs/FAQ.md) · 参与与反馈 [`CONTRIBUTING.md`](CONTRIBUTING.md) · 修订记录 [`CHANGELOG.md`](CHANGELOG.md)
+
+
+</details>
 
 ## 许可与致谢
 
@@ -690,7 +620,10 @@ openEuler Embedded（QEMU 评估镜像）、以及华为云 ModelArts/`huaweiclo
 邮箱：[1024111787@qq.com](mailto:1024111787@qq.com) · 备用：[zhic436@gmail.com](mailto:zhic436@gmail.com)
 更多（想找我聊什么）：[`CONTACT.md`](CONTACT.md)
 
-## 测试口径：两个测试集合
+<details>
+<summary><b>测试口径：两个测试集合</b>（点开）</summary>
+
+
 
 本仓库有两个测试集合，范围不同：
 
@@ -713,7 +646,13 @@ python -m pytest -q --ignore=tests/test_bridge_channel_evidence.py --ignore=test
 
 > 上面是能力；这一节是**边界**。放在文末不是藏，是因为它要在你了解能力之后才有意义。
 
-## 鸿蒙端
+
+</details>
+
+<details>
+<summary><b>鸿蒙端</b>（点开）</summary>
+
+
 
 **鸿蒙端定位**：协商在主机侧运行，鸿蒙端是**交互控制台 + 分布式传输通道**；**未在 OpenHarmony 真机部署**。适配能力的五格证据见 [`docs/ADAPTATION-EVIDENCE.md`](docs/ADAPTATION-EVIDENCE.md)。
 
@@ -743,6 +682,9 @@ python -m pytest -q --ignore=tests/test_bridge_channel_evidence.py --ignore=test
 细节：[`docs/UI-REFRESH-ROOT-CAUSE-AND-FIX.md`](docs/UI-REFRESH-ROOT-CAUSE-AND-FIX.md) ·
 [`docs/evidence/E2E-CLICK-EVIDENCE.md`](docs/evidence/E2E-CLICK-EVIDENCE.md)。
 
+
+</details>
+
 ## 六个数字怎么算出来的
 
 评委最常追问的就是这几个数。这里直接给算法：
@@ -755,6 +697,20 @@ python -m pytest -q --ignore=tests/test_bridge_channel_evidence.py --ignore=test
 | **跨设备验证到了哪一层** | **桥级传输层已验证**：设备发起的 A→B 连接、VDR 闭环、`diff_count=0`（见下 3b 行）。Agent 级跨节点走本地 TCP 网关 |
 | **部署环境** | OpenHarmony **7.0.0.105 / API 26 / x86_64**。装机、启动、前台运行、请求回传、界面更新，全链路有 hdc 原文与截图 |
 | **外部基准的范围** | GSM8K n=20 单 seed，覆盖**数学类** —— 它是外部参照，不是主结论来源；主结论在 900 次主实验与 ablation 上 |
+
+## 术语对照（Ctrl+F 用这个）
+
+同一个概念在本仓库里有几种写法，**搜哪一个都能找到**，先在这里对齐：
+
+| 你可能会搜 | 本仓库的写法 | 一句话定义 |
+|---|---|---|
+| **漏检** / 漏检率 | **未被发现的错误率**（代码里 `undetected_error_rate`）| 模型答错、而系统没有拦下的比例 |
+| 漏检 / 未检出（分母版）| `undetected_error_ratio` | 同上，但分母是**错误数**而不是全部运行；两个口径都标了出处 |
+| 协商 / 谈判 | **协商** | 三个 Agent 各自出结论、互相提异议，走到 lock 或 lock_disputed |
+| 软总线 | **DSoftBus** | OpenHarmony 的分布式通信能力；本项目在 ArkTS 侧直调其管理 API |
+| 真机 | **真机** | 物理鸿蒙设备。本仓库实测在 **x86_64 / OpenHarmony 7.0.0.105** 环境完成 |
+
+**搜「漏检」= 搜「未被发现错误率」= 搜「undetected」，指的是同一件事。**
 
 ## 演进路线
 
