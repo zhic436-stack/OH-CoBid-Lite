@@ -305,7 +305,18 @@ _docx = ROOT / "deliverables" / "开发设计文档-赛道一（脱敏）.docx"
 if _md.is_file() and _docx.is_file():
     try:
         from docx import Document as _Doc
-        _doc_text = "\n".join(x.text for x in _Doc(str(_docx)).paragraphs)
+        # ⚠️ 必须把**表格**也算进去。
+        # python-docx 的 `document.paragraphs` **不含表格单元格** ——
+        # 2026-10-26 实证：把「延迟 P95 = 34,899 ms」写进 docx 的表格之后，
+        # 这个检查报「docx 缺 34,899 ms」，而解压读 word/document.xml 明明有。
+        # 那是检查自己的盲点，不是文档缺内容。
+        _dd = _Doc(str(_docx))
+        _parts = [p.text for p in _dd.paragraphs]
+        for _t in _dd.tables:
+            for _row in _t.rows:
+                for _cell in _row.cells:
+                    _parts.append(_cell.text)
+        _doc_text = "\n".join(_parts)
         _md_text = _md.read_text(encoding="utf-8")
         # **对称断言**：两边都必须有这个确定的数字。
         #
@@ -325,6 +336,11 @@ if _md.is_file() and _docx.is_file():
             "ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets",  # 真实路径
             "20 题多步推理难题集 hard-20",                 # 不再是 10 题
             "已在两台模拟器上跑通设备发起的 A→B 协商",      # 双机已验证
+            # 2026-10-26 新增的两节，两边都必须在
+            "OpenHarmony 原生 API 清单",                  # qwen #2：API 清单要进交付文档
+            "16 处运行级",                                # 与计分板同一个数
+            "性能与成本量化",                             # qwen #7：性能量化要进交付文档
+            "34,899 ms",                                  # G2 单独批次的 P95
         )
         _problems = []
         for s in _EXPECT:
