@@ -59,6 +59,27 @@ ArkTS 侧**只有毫秒时钟**（`systemDateTime.TimeType` 只有 `STARTUP`/`AC
 **变异测试**：把 C 代码改坏五处（大端写成小端、半包判断 `<` 改 `<=`、三处检查删掉），
 **五个变异全部被抓**。能不过的测试才有意义。
 
+
+## 三之二、消毒器：真系统代码要过这一关
+
+```bash
+python tools/test_native_host.py --sanitize
+```
+
+同一批 254 项测试再过一遍 **ASan + UBSan**（`-fsanitize=address,undefined
+-fno-sanitize-recover=all`）：越界、use-after-free、未定义行为。
+
+**验证过它真能抓** —— 往 C 代码里注入三类经典错误：
+
+| 注入 | 结果 |
+|---|---|
+| 堆越界写（`history[CAP+3]`）| ✓ 被抓，exit=1 |
+| 整数溢出（`severity * 2147483647³`）| ✓ 被抓，exit=1 |
+| 空指针解引用（去掉 `if (o == NULL)` 判）| ✓ 被抓，exit=1 |
+| 全部恢复 | exit=0 |
+
+能不过的检查才有意义 —— 这一条用来确认消毒器不是摆设（上表就是实测记录）。
+
 ## 三、没做到的那一步：后台服务
 
 **想做的事**：把服务端挪进 `AppServiceExtensionAbility`，让**界面关掉后服务仍然活着**。

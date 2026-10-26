@@ -48,7 +48,11 @@ CHECKS = [
     ("头条数字", [sys.executable, "tools/verify_headline_numbers.py"]),
     # 原生层：frame_codec.c 的宿主测试。纯函数，本机几毫秒跑完，
     # 不需要鸿蒙 SDK 或模拟器 —— 改了 C 代码立刻就知道有没有改坏。
-    ("原生编解码", [sys.executable, "tools/test_frame_codec_host.py"]),
+    # 原生层：三套宿主测试。纯代码，本机几秒跑完，不需要鸿蒙 SDK 或模拟器。
+    ("原生宿主测试", [sys.executable, "tools/test_native_host.py"]),
+    # 同一批测试再过一遍 ASan + UBSan：越界、use-after-free、未定义行为。
+    # 验证过它真能抓（注入堆越界 / 整数溢出 / 空指针解引用，三类全部报出）。
+    ("原生消毒器", [sys.executable, "tools/test_native_host.py", "--sanitize"]),
 ]
 TESTS = ("全量测试", [sys.executable, "-m", "pytest", "tests/", "-q"])
 

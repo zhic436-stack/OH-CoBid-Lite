@@ -54,7 +54,8 @@ def find_compiler() -> tuple[list[str], str] | None:
     return None
 
 
-def run_suite(cmd_prefix: list[str], label: str, name: str, sources: tuple[str, ...]) -> bool:
+def run_suite(cmd_prefix: list[str], label: str, name: str,
+              sources: tuple[str, ...], sanitize: bool = False) -> bool:
     print(f"\n[{name}]")
     for s in sources:
         if not (CPP / s).is_file():
@@ -69,6 +70,13 @@ def run_suite(cmd_prefix: list[str], label: str, name: str, sources: tuple[str, 
             "-Wextra",
             "-Werror",
             "-D_GNU_SOURCE",  # usleep / memmove 等在 glibc 下要它
+        ]
+        if sanitize:
+            # 真系统代码要过这一关：越界、use-after-free、未定义行为
+            cmd += ["-g", "-fno-omit-frame-pointer",
+                    "-fsanitize=address,undefined",
+                    "-fno-sanitize-recover=all"]
+        cmd += [
             "-I",
             str(CPP),
             "-o",
@@ -87,7 +95,7 @@ def run_suite(cmd_prefix: list[str], label: str, name: str, sources: tuple[str, 
             print(build.stderr)
             return False
 
-        print(f"  [编译] {label} ok")
+        print(f"  [编译] {label}{'（ASan+UBSan）' if sanitize else ''} ok")
         run = subprocess.run([str(exe)], capture_output=True, text=True, encoding="utf-8", errors="replace")
         for line in run.stdout.splitlines():
             print("  " + line)
@@ -100,7 +108,9 @@ def run_suite(cmd_prefix: list[str], label: str, name: str, sources: tuple[str, 
 
 
 def main(argv: list[str]) -> int:
-    only = argv[1] if len(argv) > 1 else None
+    sanitize = "--sanitize" in argv
+    rest = [a for a in argv[1:] if not a.startswith("--")]
+    only = rest[0] if rest else None
     suites = [s for s in SUITES if only is None or s[0] == only]
     if not suites:
         print(f"[失败] 没有名为 {only} 的套件；可选：{[s[0] for s in SUITES]}")
@@ -111,11 +121,11 @@ def main(argv: list[str]) -> int:
         print("[失败] 找不到 C 编译器（Zig / gcc / clang 都没有）")
         return 1
     cmd_prefix, label = comp
-    print(f"原生层宿主测试 · 编译器 {label}")
+    print(f"原生层宿主测试 · 编译器 {label}" + ("（消毒器模式）" if sanitize else ""))
 
     ok = True
     for name, sources in suites:
-        if not run_suite(cmd_prefix, label, name, sources):
+        if not run_suite(cmd_prefix, label, name, sources, sanitize=sanitize):
             ok = False
     print("\n" + ("[结论] 全部通过" if ok else "[结论] 有失败"))
     return 0 if ok else 1
