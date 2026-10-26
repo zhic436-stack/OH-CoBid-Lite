@@ -78,7 +78,7 @@ def scan_links(mds):
 
 #: 反引号里写成文件名的路径：`src/ohcobid/validation/self_proving.py`
 #:
-#: **为什么加这一条**：2026-10-26 核对 REVIEW-3-AI-RESPONSE.md 的引用时，
+#: **为什么加这一条**：2026-10-26 核对 外部评审意见汇总.md 的引用时，
 #: 手工跑了一遍「文档提到 39 个文件路径，它们真的存在吗」—— 结果全在。
 #: 但那是**临时写脚本跑的**，下次没人跑就不知道了。
 #: 现有的 LINK_RE 只查 markdown 链接 `[x](y)`，查不到反引号里写的路径，
@@ -100,9 +100,9 @@ BACKTICK_PATH_RE = re.compile(
 #: 这些文档里提到某个文件，就是在说「证据在这儿」，写错就是真问题。
 PATH_CHECKED_DOCS = (
     "docs/evidence/",
-    "docs/REVIEW-3-AI-RESPONSE.md",
-    "docs/GEMINI-14-RESPONSE.md",
-    "docs/GLM-ITEM-INDEX.md",
+    "docs/外部评审意见汇总.md",
+    "docs/外部评审意见汇总.md",
+    "docs/鸿蒙适配意见索引.md",
     "docs/OPEN-ITEMS.md",
     "docs/SELF-PROVING-EXPERIMENT.md",
 )

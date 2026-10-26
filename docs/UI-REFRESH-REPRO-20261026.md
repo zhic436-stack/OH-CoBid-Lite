@@ -12,7 +12,7 @@
 gemini 第 3 条说 `Index.ets` 点击「连接」「刷新」后状态不刷新，
 而且请求其实到达了主机（`NETSTACK: size:475` vs 响应 469 字节）。
 
-`REVIEW-3-AI-RESPONSE.md` 第 8 条当时写的是「修它需要 hvigor 重编 ArkTS，本机没有」——
+`外部评审意见汇总.md` 第 8 条当时写的是「修它需要 hvigor 重编 ArkTS，本机没有」——
 **这条现在不成立了**（本机已有 DevEco + hvigor，第 50 轮起）。所以应当亲自验一次。
 
 ## 二、准备好了什么（这些都可以复用）

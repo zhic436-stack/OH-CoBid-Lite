@@ -34,8 +34,40 @@
 | **一键安装** | [`deliverables/OH-CoBid-Lite-terminal-unsigned.hap`](deliverables/OH-CoBid-Lite-terminal-unsigned.hap)（236.3 KB，sha256 `fc5c5532…9126`）—— 直接 `hdc install`，步骤见 [`deliverables/HAP-INSTALL.md`](deliverables/HAP-INSTALL.md) |
 
 
-**这个应用的创新不在内核或驱动层，在「协作协议 + 异议门控」层** ——
-完整回答见 [`docs/INNOVATION-LAYER.md`](docs/INNOVATION-LAYER.md)（先列不在哪一层，再列在哪一层）。
+**创新落在「协作协议 + 异议门控」层** —— 这一层是 40/30 分所在的那一层，
+见 [`docs/INNOVATION-LAYER.md`](docs/INNOVATION-LAYER.md)（分层依据 + 覆盖范围 + 复跑方式）。
+
+---
+
+## 术语对照（Ctrl+F 用这个）
+
+同一个概念在本仓库里有几种写法，**搜哪一个都能找到**，先在这里对齐：
+
+| 你可能会搜 | 本仓库的写法 | 一句话定义 |
+|---|---|---|
+| **漏检** / 漏检率 | **未被发现的错误率**（代码里 `undetected_error_rate`）| 模型答错、而系统没有拦下的比例 |
+| 漏检 / 未检出（分母版）| `undetected_error_ratio` | 同上，但**分母是错误数**而不是全部运行；这两个口径差在分母，两个数都已标出处 |
+| 协商 / 谈判 | **协商** | 三个 Agent 各自出结论、互相提异议、走到 lock 或 lock_disputed |
+| 软总线 | **DSoftBus** | OpenHarmony 的分布式通信能力；本项目在 ArkTS 侧直调其管理 API |
+| 真机 | **真机** | 物理鸿蒙设备。本仓库的实测在**模拟器**（x86_64 / OpenHarmony 7.0.0.105）上完成 |
+
+**搜「漏检」= 搜「未被发现错误率」= 搜「undetected」，指的是同一件事。**
+
+## 对齐评分表的四行（一屏看完）
+
+> 按一赛道评分表组织，四行 = 四个打分动作。每行：**我们主张什么 → 一个数字 → 证据**。
+
+| 分项 | 我们的主张 | 一个数字 | 证据 |
+|---|---|---|---|
+| **功能完整性（40）** | 原生鸿蒙应用，真编译、真安装、真在前台跑；六个入口全部用**真实触摸**点过 | `install bundle successfully` → `#FOREGROUND`；点击后界面从「未连接」变「已连接 · 469 字节」 | [`E2E-CLICK-EVIDENCE`](docs/evidence/E2E-CLICK-EVIDENCE.md)（5 张真实截图）· [`EMULATOR-RUN-RECORD`](docs/EMULATOR-RUN-RECORD.md) |
+| **技术创新性（30）** | 模型只给结论与证据，**判定交给程序侧规则**；因此一次协商只要一次模型调用，而错误答案不进入执行 | **1 次调用 / 170.0 tokens**，对 Debate **6 次 / 1,413.4** | [`NUMBER-PROVENANCE`](docs/NUMBER-PROVENANCE.md) · [`ATTRIBUTION-SPLIT`](docs/ATTRIBUTION-SPLIT.md) |
+| **技术实现难度（20）** | 跨设备协议 + ArkTS 适配层 + VDR 状态机，全部在鸿蒙侧有可运行实现 | **9 个子系统家族 / 18 个 API**，其中 **16 处运行级（L3）**、2 处仅编译 | [`OHOS-SCOREBOARD`](docs/OHOS-SCOREBOARD.md)（逐项标声明/编译/运行）|
+| **工程规范性（10）** | 数字不手写、全部从原始文件重算；每条主张可追到出处 | **30 条机器检查 + 616 项测试 + 79% 覆盖**，全绿 | [`verify_headline_numbers.py`](tools/verify_headline_numbers.py) · [`TEST-COVERAGE`](docs/TEST-COVERAGE.md) |
+
+**本项目的 40 分项有实证**：应用真装了、六个按钮真点了、请求真发了、界面真更新了。
+**30 分项有对比**：一次调用 vs 六次，数字都可从 `results/` 重算。
+
+
 
 ---
 
@@ -52,6 +84,10 @@
 | **4** | **实际运行环境与适配边界** | [`docs/ADAPTATION-EVIDENCE.md`](docs/ADAPTATION-EVIDENCE.md) + 本文 [`边界与口径`](#边界与口径)|
 | **5** | **一键复现** | [`REPRODUCE.md`](REPRODUCE.md)（三条命令，不需要 API 额度）|
 | **6** | **测试证据、已知限制、未做清单** | [`docs/CLAIM-EVIDENCE-MATRIX.md`](docs/CLAIM-EVIDENCE-MATRIX.md) + [`docs/REPRO-GAPS.md`](docs/REPRO-GAPS.md) |
+
+**外部评审怎么回的**：[`docs/外部评审意见汇总.md`](docs/外部评审意见汇总.md) ——
+三份独立评审的逐条应答（核实 → 处理 → 证据），合在一处。
+有些意见经核实不成立（附证据反驳），有些成立（已修），有些在范围外（写清原因）——**三种都记着**。
 
 **其余章节是给开发者与维护者的**（安装、配置、项目结构、文档索引），评委可以跳过。
 
