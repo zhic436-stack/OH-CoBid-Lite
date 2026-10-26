@@ -12,9 +12,13 @@
 
 #include "frame_codec.h"
 #include "oc_posix_compat.h"
+#include "vdr_state.h"
 
 typedef struct {
     int fd;
+    /* 每条连接一条独立的异议：这样两个客户端驱动的是两个状态机，互不干扰。
+     * 这是刻意的：一条连接 = 一个协商会话。 */
+    oc_vdr_objection objection;
     /* 读缓冲：每次 read 落在这里，拼到 carry 上再切帧 */
     uint8_t buf[OC_SERVER_READ_CHUNK];
     /* carry：上次没切完的尾巴。TCP 不保证一次发送 = 一次接收，靠它拼接。 */
@@ -91,19 +95,34 @@ static void handle_bytes(Peer *p, const uint8_t *data, size_t len) {
     uint8_t out[OC_SERVER_READ_CHUNK];
     for (int i = 0; i < n; i++) {
         g_frames_in++;
-        /* body = "ACK:" + 原帧体 */
-        static const char prefix[] = "ACK:";
-        const size_t plen = sizeof(prefix) - 1;
-        if (plen + lens[i] + OC_HEADER_BYTES > sizeof(out)) {
+        /* 帧体当成一条命令交给异议状态机；不认识的命令回 ACK 原样返回。
+         * 这样既能驱动真实状态机，也保留了「回显」这个最简单的连通性检查。 */
+        char reply[256];
+        size_t rlen = oc_vdr_handle_command(&p->objection,
+                                            (const char *)frames[i], (size_t)lens[i],
+                                            reply, sizeof(reply));
+        if (rlen == 0) {
+            /* 兜底：拼 "ACK:" + 原帧体 */
+            static const char prefix[] = "ACK:";
+            const size_t plen = sizeof(prefix) - 1;
+            if (plen + lens[i] >= sizeof(reply)) {
+                g_last_error = -12;
+                close_peer(p);
+                return;
+            }
+            memcpy(reply, prefix, plen);
+            memcpy(reply + plen, frames[i], lens[i]);
+            rlen = plen + lens[i];
+        }
+        if (OC_HEADER_BYTES + rlen > sizeof(out)) {
             g_last_error = -12; /* 单帧太大，放不进回包缓冲 */
             close_peer(p);
             return;
         }
-        memcpy(out + OC_HEADER_BYTES, prefix, plen);
-        memcpy(out + OC_HEADER_BYTES + plen, frames[i], lens[i]);
-        oc_write_be32(out, (uint32_t)(plen + lens[i]));
+        oc_write_be32(out, (uint32_t)rlen);
+        memcpy(out + OC_HEADER_BYTES, reply, rlen);
 
-        const size_t total = OC_HEADER_BYTES + plen + lens[i];
+        const size_t total = OC_HEADER_BYTES + rlen;
         if (write_all(p->fd, out, total) != 0) {
             close_peer(p);
             return;
@@ -172,6 +191,7 @@ static void *server_main(void *arg) {
                     if (g_peer_slots[i].fd < 0) {
                         g_peer_slots[i].fd = cfd;
                         g_peer_slots[i].carry_len = 0;
+                        oc_vdr_init(&g_peer_slots[i].objection, "conn", 0.8);
                         g_accepted++;
                         g_peers++;
                         placed = 1;

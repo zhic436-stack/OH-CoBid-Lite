@@ -282,6 +282,90 @@ static void test_stop_is_clean(void) {
     oc_server_stop();
 }
 
+
+/** 发一帧、读一帧，返回回包字符串（写进 out）。 */
+static int ask(int fd, const char *cmd, char *out, size_t cap) {
+    uint8_t frm[256];
+    size_t fl = 0;
+    oc_frame_encode((const uint8_t *)cmd, strlen(cmd), frm, sizeof(frm), &fl);
+    if (write(fd, frm, fl) != (ssize_t)fl) {
+        return -1;
+    }
+    uint8_t hdr[4];
+    if (read_exact(fd, hdr, 4) != 0) {
+        return -2;
+    }
+    const uint32_t n = oc_read_be32(hdr);
+    if (n >= cap) {
+        return -3;
+    }
+    if (read_exact(fd, (uint8_t *)out, n) != 0) {
+        return -4;
+    }
+    out[n] = '\0';
+    return 0;
+}
+
+static void test_vdr_commands_over_tcp(void) {
+    /*
+     * 这一条把两件事连起来了：**项目的核心机制（异议状态机）** +
+     * **原生 TCP 服务端**。客户端发命令，服务端真的走状态机，
+     * 非法迁移真的被拒 —— 全在协议层验证，不靠读代码猜。
+     */
+    CHECK(oc_server_start(0) == 0, "start 失败");
+    OcServerStats st;
+    oc_server_stats(&st);
+    const int fd = connect_to(st.port);
+    CHECK(fd >= 0, "连不上");
+    if (fd < 0) {
+        oc_server_stop();
+        return;
+    }
+
+    char reply[256];
+
+    /* ① 初始状态 */
+    CHECK(ask(fd, "STATUS", reply, sizeof(reply)) == 0, "STATUS 失败");
+    CHECK(strcmp(reply, "OK:OPEN:1:0") == 0, "初始应 OK:OPEN:1:0，实为 %s", reply);
+
+    /* ② 正常路径：VERIFY → VALIDATE → RESOLVE */
+    CHECK(ask(fd, "VERIFY", reply, sizeof(reply)) == 0, "VERIFY 失败");
+    CHECK(strcmp(reply, "OK:VERIFYING") == 0, "VERIFY 应 OK:VERIFYING，实为 %s", reply);
+
+    CHECK(ask(fd, "VALIDATE", reply, sizeof(reply)) == 0, "VALIDATE 失败");
+    CHECK(strcmp(reply, "OK:VALIDATED") == 0, "VALIDATE 应 OK:VALIDATED，实为 %s", reply);
+
+    /* ③ 此时应阻断锁（severity 默认 0.8 >= 0.6） */
+    CHECK(ask(fd, "STATUS", reply, sizeof(reply)) == 0, "STATUS 失败");
+    CHECK(strcmp(reply, "OK:VALIDATED:3:1") == 0,
+          "VALIDATED 时应阻断锁（末位 1），实为 %s", reply);
+
+    CHECK(ask(fd, "RESOLVE", reply, sizeof(reply)) == 0, "RESOLVE 失败");
+    CHECK(strcmp(reply, "OK:RESOLVED") == 0, "RESOLVE 应 OK:RESOLVED，实为 %s", reply);
+
+    /* ④ 非法迁移：从 RESOLVED 不能回到 OPEN */
+    CHECK(ask(fd, "OPEN", reply, sizeof(reply)) == 0, "OPEN 失败");
+    CHECK(strcmp(reply, "ERR:1:RESOLVED") == 0,
+          "RESOLVED→OPEN 应被拒，实为 %s", reply);
+
+    /* ⑤ 不认识的命令：回落到 ACK 回显 */
+    CHECK(ask(fd, "hello-not-a-command", reply, sizeof(reply)) == 0, "未知命令失败");
+    CHECK(strcmp(reply, "ACK:hello-not-a-command") == 0,
+          "未知命令应 ACK 回显，实为 %s", reply);
+
+    /* ⑥ RESET 开一条新异议，且能指定严重度 */
+    CHECK(ask(fd, "RESET:0.4", reply, sizeof(reply)) == 0, "RESET 失败");
+    CHECK(strcmp(reply, "OK:OPEN") == 0, "RESET 应 OK:OPEN，实为 %s", reply);
+    ask(fd, "VERIFY", reply, sizeof(reply));
+    ask(fd, "VALIDATE", reply, sizeof(reply));
+    CHECK(ask(fd, "STATUS", reply, sizeof(reply)) == 0, "STATUS 失败");
+    CHECK(strcmp(reply, "OK:VALIDATED:3:0") == 0,
+          "severity=0.4 不应阻断锁（末位 0），实为 %s", reply);
+
+    close(fd);
+    oc_server_stop();
+}
+
 int main(void) {
     printf("native_server 宿主集成测试（真起 TCP、真连、真收发）\n");
 
@@ -291,6 +375,7 @@ int main(void) {
     test_multi_frames_one_write();
     test_two_connections();
     test_stop_is_clean();
+    test_vdr_commands_over_tcp();
 
     printf("\n  通过 %d / 失败 %d\n", g_pass, g_fail);
     return g_fail == 0 ? 0 : 1;

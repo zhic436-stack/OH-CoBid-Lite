@@ -37,7 +37,8 @@ ZIG_GLOBS = (".codex-build/zig/*/zig.exe", ".codex-build/zig/*/zig")
 #: (名字, 源文件列表)。frame_codec.c 两条都要用，所以重复列出。
 SUITES: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("frame_codec", ("frame_codec.c", "test_frame_codec.c")),
-    ("native_server", ("frame_codec.c", "native_server.c", "test_native_server.c")),
+    ("native_server", ("frame_codec.c", "vdr_state.c", "native_server.c", "test_native_server.c")),
+    ("vdr_state", ("vdr_state.c", "test_vdr_state.c")),
 )
 
 

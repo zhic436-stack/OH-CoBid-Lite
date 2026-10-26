@@ -18,6 +18,7 @@
 #include "napi/native_api.h"
 #include "frame_codec.h"
 #include "native_server.h"
+#include "vdr_state.h"
 
 /* ---------- P1 遗留的自检函数 ---------- */
 
@@ -277,6 +278,95 @@ static napi_value ServerStats(napi_env env, napi_callback_info info) {
     return obj;
 }
 
+/* ---------- VDR 状态机（原生侧，供 ArkTS 直接驱动）---------- */
+
+/*
+ * 一个进程级的异议实例。刻意不做多实例管理 ——
+ * ArkTS 侧要看的是「同一套迁移规则在原生侧是不是也成立」，
+ * 一条就够；多实例留给 TCP 服务端（它每连接一条）。
+ */
+static oc_vdr_objection g_vdr;
+static int g_vdr_ready = 0;
+
+static void ensure_vdr(void) {
+    if (!g_vdr_ready) {
+        oc_vdr_init(&g_vdr, "napi", 0.8);
+        g_vdr_ready = 1;
+    }
+}
+
+/** vdrReset(severity: number): string — 重置并返回状态名 */
+static napi_value VdrReset(napi_env env, napi_callback_info info) {
+    size_t argc = 1;
+    napi_value argv[1] = {nullptr};
+    napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr);
+    double sev = 0.8;
+    if (argc > 0) {
+        napi_get_value_double(env, argv[0], &sev);
+    }
+    oc_vdr_init(&g_vdr, "napi", sev);
+    g_vdr_ready = 1;
+    napi_value s = nullptr;
+    napi_create_string_utf8(env, oc_vdr_status_name(g_vdr.status), NAPI_AUTO_LENGTH, &s);
+    return s;
+}
+
+/**
+ * vdrTransition(to: string, reason: string): string
+ * 返回 `OK:<status>` 或 `ERR:<status>`（拒绝时状态不变）。
+ */
+static napi_value VdrTransition(napi_env env, napi_callback_info info) {
+    ensure_vdr();
+    size_t argc = 2;
+    napi_value argv[2] = {nullptr, nullptr};
+    napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr);
+
+    char to[32] = {0};
+    char reason[32] = {0};
+    size_t n = 0;
+    if (argc > 0) {
+        napi_get_value_string_utf8(env, argv[0], to, sizeof(to), &n);
+    }
+    if (argc > 1) {
+        napi_get_value_string_utf8(env, argv[1], reason, sizeof(reason), &n);
+    }
+
+    const oc_vdr_status target = oc_vdr_status_from_name(to);
+    const int rc = oc_vdr_transition(&g_vdr, target, reason[0] != '\0' ? reason : nullptr);
+    char out[64];
+    const char *head = rc == OC_VDR_OK ? "OK:" : "ERR:";
+    const char *st = oc_vdr_status_name(g_vdr.status);
+    size_t k = 0;
+    while (*head != '\0' && k < sizeof(out) - 1) out[k++] = *head++;
+    size_t j = 0;
+    while (st[j] != '\0' && k < sizeof(out) - 1) out[k++] = st[j++];
+    out[k] = '\0';
+
+    napi_value s = nullptr;
+    napi_create_string_utf8(env, out, NAPI_AUTO_LENGTH, &s);
+    return s;
+}
+
+/** vdrStatus(): string — `status:historyLen:blocksLock` */
+static napi_value VdrStatus(napi_env env, napi_callback_info info) {
+    (void)info;
+    ensure_vdr();
+    char out[96];
+    const char *st = oc_vdr_status_name(g_vdr.status);
+    size_t k = 0;
+    for (size_t j = 0; st[j] != '\0' && k < sizeof(out) - 1; j++) out[k++] = st[j];
+    if (k + 4 < sizeof(out)) {
+        out[k++] = ':';
+        out[k++] = (char)('0' + (g_vdr.history_len % 10));
+        out[k++] = ':';
+        out[k++] = (char)('0' + (oc_vdr_blocks_lock(&g_vdr) ? 1 : 0));
+        out[k] = '\0';
+    }
+    napi_value s = nullptr;
+    napi_create_string_utf8(env, out, NAPI_AUTO_LENGTH, &s);
+    return s;
+}
+
 EXTERN_C_START
 static napi_value Init(napi_env env, napi_value exports) {
     napi_property_descriptor desc[] = {
@@ -288,6 +378,9 @@ static napi_value Init(napi_env env, napi_value exports) {
         {"startServer", nullptr, StartServer, nullptr, nullptr, nullptr, napi_default, nullptr},
         {"stopServer", nullptr, StopServer, nullptr, nullptr, nullptr, napi_default, nullptr},
         {"serverStats", nullptr, ServerStats, nullptr, nullptr, nullptr, napi_default, nullptr},
+        {"vdrReset", nullptr, VdrReset, nullptr, nullptr, nullptr, napi_default, nullptr},
+        {"vdrTransition", nullptr, VdrTransition, nullptr, nullptr, nullptr, napi_default, nullptr},
+        {"vdrStatus", nullptr, VdrStatus, nullptr, nullptr, nullptr, napi_default, nullptr},
     };
     napi_define_properties(env, exports, sizeof(desc) / sizeof(desc[0]), desc);
     return exports;

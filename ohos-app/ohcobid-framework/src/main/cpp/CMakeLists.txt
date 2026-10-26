@@ -10,6 +10,7 @@ add_library(ohcobid_native SHARED
     napi_init.cpp
     frame_codec.c
     native_server.c
+    vdr_state.c
 )
 
 target_link_libraries(ohcobid_native PUBLIC libace_napi.z.so)

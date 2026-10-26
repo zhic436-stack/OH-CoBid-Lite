@@ -16,7 +16,7 @@ import { Want } from '@kit.AbilityKit';
 import util from '@ohos.util';
 import { base, runOncePath, parseOverview, overviewLines } from '../common/contract';
 import { nativeAvailable, nativeHello, nativeAdd, codecSelfTest, codecSpeedup,
-  nativeServerStart, nativeServerStop, nativeServerStats } from '@ohcobid/framework';
+  nativeServerStart, nativeServerStop, nativeServerStats, nativeVdrWalkthrough } from '@ohcobid/framework';
 
 const DEFAULT_HOST: string = '10.0.2.2';
 const DEFAULT_PORT: string = '8001';
@@ -54,6 +54,7 @@ struct Index {
   @State taskLine: string = '';
   @State nativeText: string = '';
   @State serverText: string = '';
+  @State vdrText: string = '';
 
   /**
    * 原生层自检（NAPI → C）。
@@ -84,6 +85,8 @@ struct Index {
      */
     const port: number = nativeServerStart(0);
     this.serverText = port > 0 ? `服务端口 ${port}（随界面存活）` : '服务启动失败';
+    // 原生侧走一遍异议生命周期（含一次故意的非法迁移）
+    this.vdrText = nativeVdrWalkthrough();
   }
 
   private base(): string {
@@ -367,6 +370,7 @@ struct Index {
           this.card({ title: '状态', body: this.status })
           this.card({ title: '原生层（NAPI / C）', body: this.nativeText })
           this.card({ title: '原生 TCP 服务端', body: this.serverText })
+          this.card({ title: '原生 VDR 状态机', body: this.vdrText })
           this.card({ title: 'Transport / 指标', body: this.overviewText })
           this.card({ title: 'Agent 拓扑', body: this.agentsText })
           this.card({ title: 'Consensus / Lock', body: this.consensusText })

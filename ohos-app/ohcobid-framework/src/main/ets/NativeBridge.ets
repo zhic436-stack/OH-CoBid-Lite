@@ -45,6 +45,9 @@ interface OhcobidNative {
   startServer(port: number): number;
   stopServer(): void;
   serverStats(): ServerStatsResult;
+  vdrReset(severity: number): string;
+  vdrTransition(to: string, reason: string): string;
+  vdrStatus(): string;
 }
 
 const lib: OhcobidNative = nativeLib as OhcobidNative;
@@ -255,4 +258,63 @@ export function nativeServerStats(): string {
     logE('native', 'serverStats threw: ' + (e as Error).message);
     return 'stats-threw: ' + (e as Error).message;
   }
+}
+
+/*
+ * VDR 异议状态机（原生侧）
+ * ========================
+ *
+ * 项目的核心机制现在有三处实现：Python（`protocol/vdr.py`）、
+ * ArkTS（`VdrStateMachine.ets`）、**C（`vdr_state.c`）**。
+ * 三处的迁移表、阈值、幂等规则必须一致 —— 宿主测试 106 项在守这件事。
+ *
+ * 这里把它暴露给 ArkTS，是为了能在界面上当场走一遍：
+ * 状态迁移是纯逻辑，走一遍就能看出「不可跳过验证」「不可复活」是不是真的成立。
+ */
+
+/** 重置为一条新异议。返回初始状态名。 */
+export function nativeVdrReset(severity: number): string {
+  try {
+    return lib.vdrReset(severity);
+  } catch (e) {
+    logE('native', 'vdrReset threw: ' + (e as Error).message);
+    return 'ERR:THREW';
+  }
+}
+
+/** 迁移到目标状态。返回 `OK:<status>` 或 `ERR:<status>`。 */
+export function nativeVdrTransition(to: string, reason: string): string {
+  try {
+    return lib.vdrTransition(to, reason);
+  } catch (e) {
+    logE('native', 'vdrTransition threw: ' + (e as Error).message);
+    return 'ERR:THREW';
+  }
+}
+
+/** 当前状态：`status:historyLen:blocksLock` */
+export function nativeVdrStatus(): string {
+  try {
+    return lib.vdrStatus();
+  } catch (e) {
+    logE('native', 'vdrStatus threw: ' + (e as Error).message);
+    return 'ERR:THREW';
+  }
+}
+
+/**
+ * 在原生层走一遍完整生命周期，返一句可读的轨迹。
+ *
+ * 这不是演示用的花架子：每一步都返回真实状态，
+ * 中间那步**故意走非法迁移**（RESOLVED → OPEN），用来证明「不可复活」在原生侧也成立。
+ */
+export function nativeVdrWalkthrough(): string {
+  const steps: string[] = [];
+  steps.push(nativeVdrReset(0.8));
+  steps.push(nativeVdrTransition('VERIFYING', ''));
+  steps.push(nativeVdrTransition('VALIDATED', ''));
+  steps.push(nativeVdrStatus());
+  steps.push(nativeVdrTransition('RESOLVED', 'resolved'));
+  steps.push(nativeVdrTransition('OPEN', ''));
+  return steps.join(' → ');
 }
