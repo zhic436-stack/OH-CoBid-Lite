@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""在宿主机上编译并运行原生层的 C 测试。
+
+两条套件：
+    frame_codec    纯函数单元测试（大端读写 / 编码 / 解码 / 半包 / 往返）
+    native_server  真起 TCP 的集成测试（accept / 收帧 / 回 ACK / 多连接 / 半包重组）
+
+为什么都要在宿主跑：这两层不依赖鸿蒙运行时。
+socket 与 poll 在宿主机上行为一样，模拟器验证证明「在设备上对」，
+这个脚本保证「每次改完 C 代码，本机立刻知道有没有改坏」——
+不需要 SDK、不需要装机、几毫秒出结果。
+
+编译器：优先用仓库里 vendored 的 Zig（`zig cc` 就是 clang），
+         找不到时回落系统里的 cc / gcc / clang。
+
+用法：
+    python tools/test_native_host.py            # 跑全部
+    python tools/test_native_host.py frame_codec  # 只跑一条
+退出码：0 = 全过；1 = 有失败或编译不通过。
+"""
+from __future__ import annotations
+
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+CPP = ROOT / "ohos-app" / "ohcobid-framework" / "src" / "main" / "cpp"
+
+#: Zig 是 vendored 的，版本号随升级变化，所以按 glob 找。
+ZIG_GLOBS = (".codex-build/zig/*/zig.exe", ".codex-build/zig/*/zig")
+
+#: (名字, 源文件列表)。frame_codec.c 两条都要用，所以重复列出。
+SUITES: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("frame_codec", ("frame_codec.c", "test_frame_codec.c")),
+    ("native_server", ("frame_codec.c", "native_server.c", "test_native_server.c")),
+)
+
+
+def find_compiler() -> tuple[list[str], str] | None:
+    for pattern in ZIG_GLOBS:
+        for cand in ROOT.glob(pattern):
+            if cand.is_file():
+                return ([str(cand), "cc"], f"zig cc ({cand.name})")
+    for name in ("cc", "gcc", "clang"):
+        found = shutil.which(name)
+        if found:
+            return ([found], name)
+    return None
+
+
+def run_suite(cmd_prefix: list[str], label: str, name: str, sources: tuple[str, ...]) -> bool:
+    print(f"\n[{name}]")
+    for s in sources:
+        if not (CPP / s).is_file():
+            print(f"  [失败] 找不到 {s}")
+            return False
+
+    with tempfile.TemporaryDirectory() as td:
+        exe = Path(td) / ("t.exe" if os.name == "nt" else "t")
+        cmd = cmd_prefix + [
+            "-std=c11",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-D_GNU_SOURCE",  # usleep / memmove 等在 glibc 下要它
+            "-I",
+            str(CPP),
+            "-o",
+            str(exe),
+            *(str(CPP / s) for s in sources),
+        ]
+        # Windows 宿主：Winsock 的函数在 ws2_32.lib 里，必须显式链接。
+        # Linux / OHOS 宿主不需要（socket 在 libc 里）。
+        if os.name == "nt":
+            cmd.append("-lws2_32")
+        build = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        if build.returncode != 0:
+            print("  [失败] 编译不通过")
+            print("    " + " ".join(cmd))
+            print(build.stdout)
+            print(build.stderr)
+            return False
+
+        print(f"  [编译] {label} ok")
+        run = subprocess.run([str(exe)], capture_output=True, text=True, encoding="utf-8", errors="replace")
+        for line in run.stdout.splitlines():
+            print("  " + line)
+        if run.stderr.strip():
+            print(run.stderr)
+        if not run.stdout.strip():
+            print("  [失败] 测试程序没有输出（可能没跑起来）")
+            return False
+        return run.returncode == 0
+
+
+def main(argv: list[str]) -> int:
+    only = argv[1] if len(argv) > 1 else None
+    suites = [s for s in SUITES if only is None or s[0] == only]
+    if not suites:
+        print(f"[失败] 没有名为 {only} 的套件；可选：{[s[0] for s in SUITES]}")
+        return 1
+
+    comp = find_compiler()
+    if comp is None:
+        print("[失败] 找不到 C 编译器（Zig / gcc / clang 都没有）")
+        return 1
+    cmd_prefix, label = comp
+    print(f"原生层宿主测试 · 编译器 {label}")
+
+    ok = True
+    for name, sources in suites:
+        if not run_suite(cmd_prefix, label, name, sources):
+            ok = False
+    print("\n" + ("[结论] 全部通过" if ok else "[结论] 有失败"))
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

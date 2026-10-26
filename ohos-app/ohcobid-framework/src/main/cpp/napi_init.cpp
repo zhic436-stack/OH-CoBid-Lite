@@ -17,6 +17,7 @@
 #include <ctime>
 #include "napi/native_api.h"
 #include "frame_codec.h"
+#include "native_server.h"
 
 /* ---------- P1 遗留的自检函数 ---------- */
 
@@ -216,6 +217,66 @@ static napi_value CodecBench(napi_env env, napi_callback_info info) {
     return obj;
 }
 
+/* ---------- 原生 TCP 服务端 ---------- */
+
+/** startServer(port: number): number — 返回实际端口，失败返回负值。 */
+static napi_value StartServer(napi_env env, napi_callback_info info) {
+    size_t argc = 1;
+    napi_value argv[1] = {nullptr};
+    napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr);
+    int32_t port = 0;
+    if (argc > 0) {
+        napi_get_value_int32(env, argv[0], &port);
+    }
+    if (oc_server_start((uint16_t)port) != 0) {
+        napi_value bad = nullptr;
+        napi_create_int32(env, -1, &bad);
+        return bad;
+    }
+    OcServerStats st;
+    oc_server_stats(&st);
+    napi_value v = nullptr;
+    napi_create_int32(env, st.port, &v);
+    return v;
+}
+
+/** stopServer(): void */
+static napi_value StopServer(napi_env env, napi_callback_info info) {
+    (void)info;
+    oc_server_stop();
+    return nullptr;
+}
+
+/** serverStats(): { listening, port, accepted, framesIn, framesOut, bytesIn, bytesOut, peers, lastError } */
+static napi_value ServerStats(napi_env env, napi_callback_info info) {
+    (void)info;
+    OcServerStats st;
+    oc_server_stats(&st);
+    napi_value obj = nullptr;
+    napi_create_object(env, &obj);
+
+    napi_value v = nullptr;
+    napi_create_int32(env, st.listening, &v);
+    napi_set_named_property(env, obj, "listening", v);
+    napi_create_int32(env, st.port, &v);
+    napi_set_named_property(env, obj, "port", v);
+    napi_create_double(env, (double)st.accepted, &v);
+    napi_set_named_property(env, obj, "accepted", v);
+    napi_create_double(env, (double)st.frames_in, &v);
+    napi_set_named_property(env, obj, "framesIn", v);
+    napi_create_double(env, (double)st.frames_out, &v);
+    napi_set_named_property(env, obj, "framesOut", v);
+    napi_create_double(env, (double)st.bytes_in, &v);
+    napi_set_named_property(env, obj, "bytesIn", v);
+    napi_create_double(env, (double)st.bytes_out, &v);
+    napi_set_named_property(env, obj, "bytesOut", v);
+    napi_create_int32(env, st.peers, &v);
+    napi_set_named_property(env, obj, "peers", v);
+    napi_create_int32(env, st.last_error, &v);
+    napi_set_named_property(env, obj, "lastError", v);
+    return obj;
+}
+
 EXTERN_C_START
 static napi_value Init(napi_env env, napi_value exports) {
     napi_property_descriptor desc[] = {
@@ -224,6 +285,9 @@ static napi_value Init(napi_env env, napi_value exports) {
         {"encodeFrame", nullptr, EncodeFrame, nullptr, nullptr, nullptr, napi_default, nullptr},
         {"decodeFrames", nullptr, DecodeFrames, nullptr, nullptr, nullptr, napi_default, nullptr},
         {"codecBench", nullptr, CodecBench, nullptr, nullptr, nullptr, napi_default, nullptr},
+        {"startServer", nullptr, StartServer, nullptr, nullptr, nullptr, napi_default, nullptr},
+        {"stopServer", nullptr, StopServer, nullptr, nullptr, nullptr, napi_default, nullptr},
+        {"serverStats", nullptr, ServerStats, nullptr, nullptr, nullptr, napi_default, nullptr},
     };
     napi_define_properties(env, exports, sizeof(desc) / sizeof(desc[0]), desc);
     return exports;

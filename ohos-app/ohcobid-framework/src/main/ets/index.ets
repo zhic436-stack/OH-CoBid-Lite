@@ -27,4 +27,5 @@ export { negotiate, defaultAgents, LocalAgent, NegotiationOutcome } from './Nego
 export { reportEvent, OhcobidEvents, OhcobidEventParams, OhcobidEventInfo, APP_EVENT_DOMAIN } from './AppEvent';
 
 // 原生层（NAPI / C）—— P1 只有自检函数，P2 起接编解码与传输
-export { nativeAvailable, nativeHello, nativeAdd, codecSelfTest, nativeCodecBench, arktsCodecBench, codecSpeedup } from './NativeBridge';
+export { nativeAvailable, nativeHello, nativeAdd, codecSelfTest, nativeCodecBench, arktsCodecBench, codecSpeedup,
+  nativeServerStart, nativeServerStop, nativeServerStats } from './NativeBridge';

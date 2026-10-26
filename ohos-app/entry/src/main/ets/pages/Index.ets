@@ -14,7 +14,8 @@ import resourceManager from '@ohos.resourceManager';
 import common from '@ohos.app.ability.common';
 import util from '@ohos.util';
 import { base, runOncePath, parseOverview, overviewLines } from '../common/contract';
-import { nativeAvailable, nativeHello, nativeAdd, codecSelfTest, nativeCodecBench, codecSpeedup } from '@ohcobid/framework';
+import { nativeAvailable, nativeHello, nativeAdd, codecSelfTest, codecSpeedup,
+  nativeServerStart, nativeServerStop, nativeServerStats } from '@ohcobid/framework';
 
 const DEFAULT_HOST: string = '10.0.2.2';
 const DEFAULT_PORT: string = '8001';
@@ -51,6 +52,7 @@ struct Index {
   @State costRows: string[][] = [];
   @State taskLine: string = '';
   @State nativeText: string = '';
+  @State serverText: string = '';
 
   /**
    * 原生层自检（NAPI → C）。
@@ -68,7 +70,11 @@ struct Index {
     // P2 验收：同一串 body，C 与 ArkTS 编出来的帧逐字节比
     const cmp: string = codecSelfTest('[1,4]');
     const bench: string = codecSpeedup(100000, 300);
+    // 起原生 TCP 服务端：port=0 让内核挑，拿回实际端口显示出来
+    const port: number = nativeServerStart(0);
+    const srv: string = port > 0 ? `服务端口 ${port}` : '服务启动失败';
     this.nativeText = `${s} · add=${v} · 对照 ${cmp} · ${bench}`;
+    this.serverText = srv;
   }
 
   private base(): string {
@@ -351,6 +357,7 @@ struct Index {
         Column() {
           this.card({ title: '状态', body: this.status })
           this.card({ title: '原生层（NAPI / C）', body: this.nativeText })
+          this.card({ title: '原生 TCP 服务端', body: this.serverText })
           this.card({ title: 'Transport / 指标', body: this.overviewText })
           this.card({ title: 'Agent 拓扑', body: this.agentsText })
           this.card({ title: 'Consensus / Lock', body: this.consensusText })

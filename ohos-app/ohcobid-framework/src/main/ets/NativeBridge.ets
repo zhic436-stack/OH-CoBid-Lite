@@ -24,12 +24,27 @@ interface CodecBenchResult {
   bodySize: number;
 }
 
+interface ServerStatsResult {
+  listening: number;
+  port: number;
+  accepted: number;
+  framesIn: number;
+  framesOut: number;
+  bytesIn: number;
+  bytesOut: number;
+  peers: number;
+  lastError: number;
+}
+
 interface OhcobidNative {
   hello(): string;
   add(a: number, b: number): number;
   encodeFrame(body: string): ArrayBuffer;
   decodeFrames(buf: ArrayBuffer): string[];
   codecBench(rounds: number, bodySize: number): CodecBenchResult;
+  startServer(port: number): number;
+  stopServer(): void;
+  serverStats(): ServerStatsResult;
 }
 
 const lib: OhcobidNative = nativeLib as OhcobidNative;
@@ -198,3 +213,46 @@ export function codecSpeedup(rounds: number, bodySize: number): string {
   }
 }
 
+/*
+ * 原生 TCP 服务端
+ * ==============
+ *
+ * 这是本项目的原生层里第一段**长期驻留、自己持有 socket** 的代码：
+ * 它在自己的线程里跑 poll 循环，accept 连接、切帧、回 `ACK:<body>`。
+ * ArkTS 只是启动它、读它的统计。
+ *
+ * 为什么值得单独做一层：编解码再快也只是「被调用一次」；
+ * 服务端是「自己活着」——这是系统编程与函数库的分界。
+ */
+
+/** 启动服务端。port 传 0 让内核挑端口。返回实际端口，失败返回 -1。 */
+export function nativeServerStart(port: number): number {
+  try {
+    return lib.startServer(port);
+  } catch (e) {
+    logE('native', 'startServer threw: ' + (e as Error).message);
+    return -1;
+  }
+}
+
+/** 停止服务端（幂等）。 */
+export function nativeServerStop(): void {
+  try {
+    lib.stopServer();
+  } catch (e) {
+    logE('native', 'stopServer threw: ' + (e as Error).message);
+  }
+}
+
+/** 读一眼服务端统计。 */
+export function nativeServerStats(): string {
+  try {
+    const s: ServerStatsResult = lib.serverStats();
+    return `listen=${s.listening} port=${s.port} peers=${s.peers} ` +
+      `in=${s.framesIn} out=${s.framesOut} bytes=${s.bytesIn}/${s.bytesOut}` +
+      (s.lastError !== 0 ? ` err=${s.lastError}` : '');
+  } catch (e) {
+    logE('native', 'serverStats threw: ' + (e as Error).message);
+    return 'stats-threw: ' + (e as Error).message;
+  }
+}
