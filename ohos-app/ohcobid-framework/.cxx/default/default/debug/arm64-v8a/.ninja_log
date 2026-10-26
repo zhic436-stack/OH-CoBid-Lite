@@ -1,3 +1,8 @@
 # ninja log v7
 15	189	8147402018171245	CMakeFiles/ohcobid_native.dir/napi_init.cpp.o	3b8e084eb1de4858
 190	277	8147402019927852	D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/build/default/intermediates/cmake/default/obj/arm64-v8a/libohcobid_native.so	d483c426cc29a4f8
+50	179	8147408731196246	CMakeFiles/ohcobid_native.dir/frame_codec.c.o	b07dd3ce0db0dbba
+13	136	8147408835957498	CMakeFiles/ohcobid_native.dir/napi_init.cpp.o	3b8e084eb1de4858
+20	68	8147408928150965	CMakeFiles/ohcobid_native.dir/frame_codec.c.o	b07dd3ce0db0dbba
+14	73	8147408928087253	CMakeFiles/ohcobid_native.dir/napi_init.cpp.o	3b8e084eb1de4858
+73	153	8147408928682255	D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/build/default/intermediates/cmake/default/obj/arm64-v8a/libohcobid_native.so	2a58b95f8f4d25a

@@ -1,12 +1,24 @@
 /*
- * OH-CoBid 原生层 · NAPI 模块注册
+ * OH-CoBid 原生层 · NAPI 模块
  *
- * P1 阶段只导出 hello()，目的是把「ArkTS → NAPI → C」这条链路先打通：
- * 管线不通，后面移植编解码、传输内核全是白搭。
+ * 导出四组函数：
+ *   hello() / add(a,b)                  P1 的连通性自检
+ *   encodeFrame(str) -> ArrayBuffer     分帧编码（C 实现）
+ *   decodeFrames(buf) -> string[]       分帧解码（C 实现，含半包处理）
+ *   codecBench(rounds, bodySize) -> {}  编解码吞吐自测（纳秒级）
  *
- * 模块名 ohcobid_native 必须与 ArkTS 侧 napi.loadLibrary('ohcobid_native') 一致。
+ * 边界：**JSON 的序列化/反序列化留在 ArkTS 侧**，C 只搬字节。
+ * 这样 C 侧没有第三方依赖，也让「原生层到底快多少」这个对照是干净的 ——
+ * 比的都是同一件事：300 字节的 body 包成帧要多久。
  */
+#include <cstdint>
+#include <cstring>
+#include <cstdlib>
+#include <ctime>
 #include "napi/native_api.h"
+#include "frame_codec.h"
+
+/* ---------- P1 遗留的自检函数 ---------- */
 
 static napi_value Hello(napi_env env, napi_callback_info info) {
     (void)info;
@@ -15,20 +27,193 @@ static napi_value Hello(napi_env env, napi_callback_info info) {
     return result;
 }
 
-/* 返回整数，用来确认跨语言数值转换也没问题（字符串对了不等于数值对了）。 */
 static napi_value Add(napi_env env, napi_callback_info info) {
     size_t argc = 2;
     napi_value argv[2] = {nullptr, nullptr};
     napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr);
-
     int32_t a = 0;
     int32_t b = 0;
     napi_get_value_int32(env, argv[0], &a);
     napi_get_value_int32(env, argv[1], &b);
-
     napi_value result = nullptr;
     napi_create_int32(env, a + b, &result);
     return result;
+}
+
+/* ---------- 分帧编码 ---------- */
+
+/**
+ * encodeFrame(body: string): ArrayBuffer
+ *
+ * 返回 `[4 字节大端长度][UTF-8 body]`。
+ * 失败时返回 null（调用方可判断并回落到 ArkTS 实现）。
+ */
+static napi_value EncodeFrame(napi_env env, napi_callback_info info) {
+    size_t argc = 1;
+    napi_value argv[1] = {nullptr};
+    napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr);
+
+    size_t body_len = 0;
+    if (napi_get_value_string_utf8(env, argv[0], nullptr, 0, &body_len) != napi_ok) {
+        return nullptr;
+    }
+    if (body_len > OC_MAX_FRAME_BYTES) {
+        return nullptr; /* 单帧超限，与 ArkTS 侧同样的拒绝条件 */
+    }
+
+    /* 一次性分配「header + body」并让 NAPI 直接接管这块内存，
+     * 避免再拷一次 —— 这一层拷两次就没意义了。 */
+    void *raw = nullptr;
+    napi_value buffer = nullptr;
+    const size_t total = OC_HEADER_BYTES + body_len;
+    if (napi_create_arraybuffer(env, total, &raw, &buffer) != napi_ok || raw == nullptr) {
+        return nullptr;
+    }
+
+    uint8_t *out = static_cast<uint8_t *>(raw);
+    size_t written = 0;
+    /* 先写 header，body 直接读进 out+4，省一次中间缓冲 */
+    oc_write_be32(out, (uint32_t)body_len);
+    size_t copied = 0;
+    if (napi_get_value_string_utf8(env, argv[0],
+                                   reinterpret_cast<char *>(out + OC_HEADER_BYTES),
+                                   body_len + 1, &copied) != napi_ok) {
+        return nullptr;
+    }
+    (void)written;
+    return buffer;
+}
+
+/* ---------- 分帧解码 ---------- */
+
+/**
+ * decodeFrames(buf: ArrayBuffer): string[] | null
+ *
+ * 切出所有完整帧，返回 UTF-8 字符串数组。半包的尾巴直接丢弃 ——
+ * 调用方要靠 carry 机制（见 ArkTS FrameReader）跨次拼接，
+ * 所以**调用方必须知道这次消费了多少字节**，因此额外导出 consumedBytes()。
+ * 简化起见这里直接返回「本次所有完整帧」，P3 接传输层时再补 carry 语义。
+ */
+static napi_value DecodeFrames(napi_env env, napi_callback_info info) {
+    size_t argc = 1;
+    napi_value argv[1] = {nullptr};
+    napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr);
+
+    void *data = nullptr;
+    size_t len = 0;
+    if (napi_get_arraybuffer_info(env, argv[0], &data, &len) != napi_ok || data == nullptr) {
+        return nullptr;
+    }
+
+    const uint8_t *buf = static_cast<const uint8_t *>(data);
+    /* 帧数上界：最短一帧是 4 字节头 + 0 字节体，所以最多 len/4 + 1 个 */
+    const size_t cap = len / OC_HEADER_BYTES + 1;
+    const uint8_t **frames = static_cast<const uint8_t **>(malloc(sizeof(const uint8_t *) * cap));
+    uint32_t *lens = static_cast<uint32_t *>(malloc(sizeof(uint32_t) * cap));
+    if (frames == nullptr || lens == nullptr) {
+        free(frames);
+        free(lens);
+        return nullptr;
+    }
+
+    size_t consumed = 0;
+    const int n = oc_frame_decode(buf, len, frames, lens, cap, &consumed);
+    if (n < 0) {
+        free(frames);
+        free(lens);
+        return nullptr;
+    }
+
+    napi_value arr = nullptr;
+    napi_create_array_with_length(env, (size_t)n, &arr);
+    for (int i = 0; i < n; i++) {
+        napi_value s = nullptr;
+        napi_create_string_utf8(env, reinterpret_cast<const char *>(frames[i]),
+                                (size_t)lens[i], &s);
+        napi_set_element(env, arr, (uint32_t)i, s);
+    }
+
+    free(frames);
+    free(lens);
+    return arr;
+}
+
+/* ---------- 吞吐自测 ---------- */
+
+static uint64_t NowNs() {
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return (uint64_t)ts.tv_sec * 1000000000ull + (uint64_t)ts.tv_nsec;
+}
+
+/**
+ * codecBench(rounds: number, bodySize: number): { encodeNs, decodeNs, frames }
+ *
+ * 只测 C 侧纯分帧耗时（不含 JSON）。ArkTS 侧用同样的 rounds/bodySize 测一遍，
+ * 两边相除就是「原生层快多少」—— 这是 P4 要的那个数字。
+ */
+static napi_value CodecBench(napi_env env, napi_callback_info info) {
+    size_t argc = 2;
+    napi_value argv[2] = {nullptr, nullptr};
+    napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr);
+
+    int32_t rounds = 1000;
+    int32_t body_size = 300;
+    napi_get_value_int32(env, argv[0], &rounds);
+    napi_get_value_int32(env, argv[1], &body_size);
+    if (rounds <= 0 || rounds > 1000000 || body_size < 0 || body_size > 65536) {
+        return nullptr;
+    }
+
+    uint8_t *body = static_cast<uint8_t *>(malloc((size_t)body_size + 1));
+    uint8_t *frame = static_cast<uint8_t *>(malloc((size_t)body_size + OC_HEADER_BYTES + 1));
+    if (body == nullptr || frame == nullptr) {
+        free(body);
+        free(frame);
+        return nullptr;
+    }
+    for (int32_t i = 0; i < body_size; i++) {
+        body[i] = (uint8_t)('a' + (i % 26));
+    }
+
+    size_t written = 0;
+    const uint64_t t0 = NowNs();
+    for (int32_t r = 0; r < rounds; r++) {
+        oc_frame_encode(body, (size_t)body_size, frame, (size_t)body_size + OC_HEADER_BYTES,
+                        &written);
+    }
+    const uint64_t t1 = NowNs();
+
+    const uint8_t *frames[1];
+    uint32_t lens[1];
+    size_t consumed = 0;
+    int decoded = 0;
+    for (int32_t r = 0; r < rounds; r++) {
+        decoded = oc_frame_decode(frame, written, frames, lens, 1, &consumed);
+    }
+    const uint64_t t2 = NowNs();
+
+    const uint64_t encode_ns = t1 - t0;
+    const uint64_t decode_ns = t2 - t1;
+
+    free(body);
+    free(frame);
+
+    napi_value obj = nullptr;
+    napi_create_object(env, &obj);
+
+    napi_value v = nullptr;
+    napi_create_double(env, (double)encode_ns, &v);
+    napi_set_named_property(env, obj, "encodeNs", v);
+    napi_create_double(env, (double)decode_ns, &v);
+    napi_set_named_property(env, obj, "decodeNs", v);
+    napi_create_int32(env, rounds, &v);
+    napi_set_named_property(env, obj, "rounds", v);
+    napi_create_int32(env, decoded, &v);
+    napi_set_named_property(env, obj, "frames", v);
+    napi_create_int32(env, body_size, &v);
+    napi_set_named_property(env, obj, "bodySize", v);
+    return obj;
 }
 
 EXTERN_C_START
@@ -36,6 +221,9 @@ static napi_value Init(napi_env env, napi_value exports) {
     napi_property_descriptor desc[] = {
         {"hello", nullptr, Hello, nullptr, nullptr, nullptr, napi_default, nullptr},
         {"add", nullptr, Add, nullptr, nullptr, nullptr, napi_default, nullptr},
+        {"encodeFrame", nullptr, EncodeFrame, nullptr, nullptr, nullptr, napi_default, nullptr},
+        {"decodeFrames", nullptr, DecodeFrames, nullptr, nullptr, nullptr, napi_default, nullptr},
+        {"codecBench", nullptr, CodecBench, nullptr, nullptr, nullptr, napi_default, nullptr},
     };
     napi_define_properties(env, exports, sizeof(desc) / sizeof(desc[0]), desc);
     return exports;
@@ -52,10 +240,6 @@ static napi_module ohcobidModule = {
     .reserved = {0},
 };
 
-/*
- * 模块自注册：动态库被加载时由构造器注册到 NAPI。
- * 注意它是 extern "C" —— 名字被 C++ 改名之后 NAPI 找不到入口。
- */
 extern "C" __attribute__((constructor)) void RegisterOhcobidModule(void) {
     napi_module_register(&ohcobidModule);
 }

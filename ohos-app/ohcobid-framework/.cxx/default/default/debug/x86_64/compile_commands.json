@@ -4,5 +4,11 @@
   "command": "\"D:\\DevEco Studio\\sdk\\default\\openharmony\\native\\llvm\\bin\\clang++.exe\" --target=x86_64-linux-ohos --gcc-toolchain=\"D:/DevEco Studio/sdk/default/openharmony/native/llvm\" --sysroot=\"D:/DevEco Studio/sdk/default/openharmony/native/sysroot\" -Dohcobid_native_EXPORTS -I\"D:/DevEco Studio/sdk/default/hms/native/sysroot/usr/include\" -ID:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/cpp -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security   -D__MUSL__ -O0 -g -fno-limit-debug-info  -fPIC -o CMakeFiles\\ohcobid_native.dir\\napi_init.cpp.o -c D:\\OH-CoBid-Lite\\ohos-app\\ohcobid-framework\\src\\main\\cpp\\napi_init.cpp",
   "file": "D:\\OH-CoBid-Lite\\ohos-app\\ohcobid-framework\\src\\main\\cpp\\napi_init.cpp",
   "output": "CMakeFiles\\ohcobid_native.dir\\napi_init.cpp.o"
+},
+{
+  "directory": "D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/.cxx/default/default/debug/x86_64",
+  "command": "\"D:\\DevEco Studio\\sdk\\default\\openharmony\\native\\llvm\\bin\\clang.exe\" --target=x86_64-linux-ohos --gcc-toolchain=\"D:/DevEco Studio/sdk/default/openharmony/native/llvm\" --sysroot=\"D:/DevEco Studio/sdk/default/openharmony/native/sysroot\" -Dohcobid_native_EXPORTS -I\"D:/DevEco Studio/sdk/default/hms/native/sysroot/usr/include\" -ID:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/cpp -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security  -D__MUSL__ -O0 -g -fno-limit-debug-info  -fPIC -o CMakeFiles\\ohcobid_native.dir\\frame_codec.c.o -c D:\\OH-CoBid-Lite\\ohos-app\\ohcobid-framework\\src\\main\\cpp\\frame_codec.c",
+  "file": "D:\\OH-CoBid-Lite\\ohos-app\\ohcobid-framework\\src\\main\\cpp\\frame_codec.c",
+  "output": "CMakeFiles\\ohcobid_native.dir\\frame_codec.c.o"
 }
 ]

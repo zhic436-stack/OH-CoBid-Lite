@@ -12,6 +12,16 @@
 # =============================================================================
 
 #############################################
+# Rule for compiling C files.
+
+rule C_COMPILER__ohcobid_native_unscanned_Debug
+  depfile = $DEP_FILE
+  deps = gcc
+  command = ${LAUNCHER}${CODE_CHECK}"D:\DevEco Studio\sdk\default\openharmony\native\llvm\bin\clang.exe" --target=aarch64-linux-ohos --gcc-toolchain="D:/DevEco Studio/sdk/default/openharmony/native/llvm" --sysroot="D:/DevEco Studio/sdk/default/openharmony/native/sysroot" $DEFINES $INCLUDES $FLAGS -MD -MT $out -MF $DEP_FILE -o $out -c $in
+  description = Building C object $out
+
+
+#############################################
 # Rule for compiling CXX files.
 
 rule CXX_COMPILER__ohcobid_native_unscanned_Debug

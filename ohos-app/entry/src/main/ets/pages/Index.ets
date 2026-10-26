@@ -14,7 +14,7 @@ import resourceManager from '@ohos.resourceManager';
 import common from '@ohos.app.ability.common';
 import util from '@ohos.util';
 import { base, runOncePath, parseOverview, overviewLines } from '../common/contract';
-import { nativeAvailable, nativeHello, nativeAdd } from '@ohcobid/framework';
+import { nativeAvailable, nativeHello, nativeAdd, codecSelfTest, nativeCodecBench, codecSpeedup } from '@ohcobid/framework';
 
 const DEFAULT_HOST: string = '10.0.2.2';
 const DEFAULT_PORT: string = '8001';
@@ -65,7 +65,10 @@ struct Index {
     }
     const s: string = nativeHello();
     const v: number = nativeAdd(20, 22);
-    this.nativeText = `${s} · add(20,22)=${v}`;
+    // P2 验收：同一串 body，C 与 ArkTS 编出来的帧逐字节比
+    const cmp: string = codecSelfTest('[1,4]');
+    const bench: string = codecSpeedup(2000, 300);
+    this.nativeText = `${s} · add=${v} · 对照 ${cmp} · ${bench}`;
   }
 
   private base(): string {
