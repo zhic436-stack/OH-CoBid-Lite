@@ -8,7 +8,7 @@
 |---|---|
 | 文件 | `OH-CoBid-Lite-terminal-unsigned.hap` |
 | 大小 | **236.3 KB**（241,934 字节）|
-| sha256 | `2b8bdf7a2c8778c2d320266a329a2eda0907383481d64485165f8d80748b344b7df9079f981ae8b9adfd1aeda597f1cee3307279db7ed` |
+| sha256 | `fc5c553219d9451becd9da2519a56cb133ac2573ed9532a96673d1f591c69126` |
 | bundleName | `com.ohcobid.lite.terminal` |
 | 入口 Ability | `EntryAbility` |
 | 构建 | 2026-10-25（含 VDR 状态机 / Bid·MT19937 / 跨设备 deliver 协商 / F5 不可达判定），ArkTS + ArkUI，**未签名**（模拟器调试用）|
@@ -68,14 +68,43 @@ hdc shell "aa dump -a" | grep -A2 com.ohcobid
 
 ```bash
 sha256sum deliverables/OH-CoBid-Lite-terminal-unsigned.hap
-# 应为 2b8bdf7a2c8778c2d320266a329a2eda0907383481d64485165f8d80748b344b7df9079f981ae8b9adfd1aeda597f1cee3307279db7ed
+# 应为 fc5c553219d9451becd9da2519a56cb133ac2573ed9532a96673d1f591c69126
 ```
 
-## 另两份同内容副本
+## 另外两份 HAP 是**旧构建**，不是副本
 
-仓库里还有两份同样的 HAP（早期放在证据目录里）：
+`deliverables/converged-submission-rc2/evidence/` 下还有两个 HAP：
 
-- `deliverables/converged-submission-rc2/evidence/entry-default-unsigned.hap`
-- `deliverables/converged-submission-rc2/evidence/ohcobid-lite-terminal.hap`
+- `entry-default-unsigned.hap`
+- `ohcobid-lite-terminal.hap`
 
-三份 sha256 一致，都是 `2b8bdf7a218adcdb279e22aa9e88dd1ed2af1f13da920af1bfa06901507680ac…b7ed`。顶层这份是**为评委放的**。
+**它们与顶层这份不同**：
+
+| 位置 | 大小 | sha256 前缀 |
+|---|---|---|
+| `deliverables/OH-CoBid-Lite-terminal-unsigned.hap`（**当前，给评委的**）| **241,934 字节** | `fc5c553219d9` |
+| `converged-submission-rc2/evidence/` 下两份 | 91,4xx 字节 | `7095d28b2c6f` |
+
+那两份是 **2026-10 早些时候的构建**（只含当时的功能），
+所在的 `converged-submission-rc2/` 是**冻结的提交包快照**，
+**故意没有跟着更新**（改它会让那个包的 MANIFEST 校验失效）。
+
+> ⚠️ **装哪个？装顶层的 `deliverables/OH-CoBid-Lite-terminal-unsigned.hap`。**
+> 它才是与当前源码一致的（见下面「可复现」一节）。
+
+> 2026-10-27 更正：本节原文写「三份 sha256 一致」，**那是错的** ——
+> 顶层那份在之后几次重建里已经更新，另外两份留在旧快照里没有跟上。
+> 当时的核查脚本只比对了 `README` 里写的哈希，没有核到这一句。
+
+## 可复现：重建应当逐字节一致
+
+```bash
+cd ohos-app
+DEVECO_SDK_HOME="<sdk 路径>" node <hvigorw.js> assembleHap --mode module -p product=default --no-daemon
+sha256sum entry/build/default/outputs/default/entry-default-unsigned.hap
+# 应等于 fc5c553219d9451becd9da2519a56cb133ac2573ed9532a96673d1f591c69126
+```
+
+**2026-10-27 实测过**：从当前源码重建出来的 HAP 与入库那份
+**逐字节相同**（241,934 字节 / `fc5c553219d9…`）。
+这是「入库的包确实来自这份源码」的直接证据 —— 不是靠声明。

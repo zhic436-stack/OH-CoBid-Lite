@@ -84,3 +84,27 @@ def test_documented_sha256_matches_the_file() -> None:
     assert short in readme or digest in readme, (
         f"README 里没有这个 HAP 的 sha256（{short}）—— 改了包没改文档？"
     )
+
+def test_hap_install_doc_hash_matches_the_file() -> None:
+    """`deliverables/HAP-INSTALL.md` 里写的 sha256 必须就是那个文件。
+
+    **为什么补这条**：2026-10-27 发现这份文档里写着一个更早版本的完整哈希，
+    而原来的测试只比对 README —— 于是它一直绿着，错的那个数一直躺着。
+    评委如果照着 HAP-INSTALL.md 去校验，会得到「不匹配」。
+
+    这条测试只认第一种形态：``| sha256 | `...` |`` 那一行。改文档格式要同步改这里。
+    """
+    import hashlib
+    import re
+
+    doc = ROOT / "deliverables" / "HAP-INSTALL.md"
+    if not doc.is_file():
+        pytest.skip("没有 HAP-INSTALL.md")
+    text = doc.read_text(encoding="utf-8")
+    digests = re.findall(r"\| sha256 \| `([0-9a-f]{64})` \|", text)
+    assert digests, "HAP-INSTALL.md 里找不到 `| sha256 | `...` |` 这一行"
+    actual = hashlib.sha256(HAP.read_bytes()).hexdigest()
+    for d in digests:
+        assert d == actual, (
+            f"HAP-INSTALL.md 写的 sha256 {d[:12]}… 与实际 {actual[:12]}… 不符"
+        )

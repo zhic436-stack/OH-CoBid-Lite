@@ -113,7 +113,7 @@ Namespace 'distributedDeviceManager' has no exported member 'DiscoverSuccessEven
 ```
 
 **交付 HAP 236.3 KB**（241,934 字节；89.3 → 141.7 → 217.9 → 223.4 → 现在这一版）
-**sha256 `2b8bdf7a2c8778c2d320266a329a2eda0907383481d64485165f8d80748b344b7df9079f981ae8b9adfd1aeda597f1cee3307279db7ed`**
+**sha256 `fc5c553219d9451becd9da2519a56cb133ac2573ed9532a96673d1f591c69126`**
 **安装成功 → 启动成功 → `state #FOREGROUND` 无崩溃**
 
 ## 五、诚实的自我评分（2026-10-25 更新）
