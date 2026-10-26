@@ -69,15 +69,39 @@ def test_source_never_reads_expected() -> None:
 
 
 # ---------------------------------------------------------------- 正确答案放行
-@pytest.mark.parametrize("cat", SELF_PROVABLE)
+@pytest.mark.parametrize("cat", [c for c in SELF_PROVABLE if c != "extraction"])
 def test_correct_answers_are_accepted(cat: str) -> None:
-    """每类的正确答案都应自证通过。"""
+    """每类的正确答案都应自证通过。
+
+    ⚠️ `extraction` 被排除了 —— 2026-10-26 从 `_PROVERS` 里摘掉了它。
+    它的 metadata 缺 `source_text`，`_prove_extraction` 每次都在"无法核对"上返回 False；
+    拿真实结果一跑就看出来：122 条被它判否而离线评分器判对（该类一致率 10.9%）。
+    `ok=False` + `kind=self_proved` 等于告诉调用方「我判了，答案是错的」——它其实没判。
+    现在它返回 `unprovable`，由 `test_extraction_is_unprovable` 守着。
+    """
     for t in BY_CAT[cat]:
         ans = t["expected"]
         text = json.dumps(ans, ensure_ascii=False) if not isinstance(ans, str) else ans
         ok, kind, reason = self_prove(t, text)
         assert ok is True, f"{t['task_id']} 正确答案被误杀：{reason}"
         assert kind == "self_proved"
+
+
+def test_extraction_is_unprovable() -> None:
+    """`extraction` 必须报「判不了」，不能报一个假的 False。
+
+    metadata 没有 source_text ⇒ 无法核对 ⇒ 应该是 `unprovable`，
+    这样调用方才知道该回落到离线评分器，而不是认为「答案错了」。
+    """
+    tasks = BY_CAT.get("extraction") or []
+    if not tasks:
+        pytest.skip("数据集里没有 extraction")
+    for t in tasks:
+        ans = t["expected"]
+        text = json.dumps(ans, ensure_ascii=False) if not isinstance(ans, str) else ans
+        ok, kind, reason = self_prove(t, text)
+        assert kind == "unprovable", f"{t['task_id']} 应报 unprovable，实际 {kind}：{reason}"
+        assert ok is False
 
 
 # ---------------------------------------------------------------- 错误答案被拒
@@ -134,6 +158,8 @@ def test_resource_missing_item_names_rejected() -> None:
 
 
 def test_extraction_value_not_in_source_rejected() -> None:
+    # 注意：这条测的是 `_prove_extraction` 函数本身（直接在函数上测），
+    # 不是走 `self_prove` 的分派 —— 它已经从 `_PROVERS` 摘掉了。
     """答案里编一个原文没有的值，必须被拒。"""
     t = BY_CAT["extraction"][0]
     bad = dict(t["expected"])

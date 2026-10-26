@@ -99,6 +99,13 @@ def _prove_math(task: dict, answer: str) -> tuple[bool, str]:
 def _prove_constraint(task: dict, answer: str) -> tuple[bool, str]:
     md = task.get("metadata") or {}
     eqs = md.get("equations") or []
+    # ⚠️ 空集合恒真 —— 没有方程就等于「全满足」，于是**任何格式合法的答案都会被放行**。
+    # 2026-10-26 实测踩过：把 `input`（只有 category/prompt/task_id，没有 metadata）
+    # 直接喂进来，`constraint_001` 返回了 `ok=True, "0 条方程全部满足"`，
+    # 而那个答案恰好也是对的 —— 差一点就看不出这条路径是坏的。
+    # 校验器在**没法判**的时候必须说「没法判」，不能说「判过了」。
+    if not eqs:
+        return False, "metadata 缺 equations，无法重算（不是通过，是判不了）"
     data = _parse_json(answer)
     if not isinstance(data, dict):
         return False, "答案不是 JSON 对象"
@@ -145,7 +152,20 @@ def _prove_resource(task: dict, answer: str) -> tuple[bool, str]:
         got = _numeric(answer)
         if got is not None and abs(got - total_value) > 1e-9:
             return False, f"声明的价值 {got} 与所选物品之和 {total_value} 不符"
-        return True, f"所选 {picked} 总重 {total_size} ≤ {cap}，总价值 {total_value}"
+        # ⚠️ 检查**最优性**，不能只检查可行性。
+        #
+        # 2026-10-26 用真实结果查出来的漏洞：原来这里只做「总重 ≤ 容量 + 自洽」就返回 True，
+        # 于是**任何装得下的子集都算对**。实测 resource 类别里 97 条错误答案因此被判过 ——
+        # 例如 capacity=6、最优 15，模型答 ["B","C"]（总价值 13），自证说「总重 4 ≤ 6，通过」，
+        # 而离线评分器判 F4（13 ≠ 15）。**判别的东西不算验证。**
+        #
+        # 最优值用 `_best_knapsack` 从 items + capacity **重新推导**，仍然不读 expected。
+        if cap is not None and items_list:
+            best = _best_knapsack(items_list, int(cap))
+            if abs(total_value - best) > 1e-9:
+                return False, (f"所选 {picked} 总价值 {total_value}（总重 {total_size} ≤ {cap}）"
+                               f"，但 DP 重算最优是 {best} —— 装得下不等于最优")
+        return True, f"所选 {picked} 总重 {total_size} ≤ {cap}，总价值 {total_value}（= DP 最优）"
 
     # 只有数字：DP 重算最优
     got = _numeric(answer)
@@ -220,7 +240,6 @@ _PROVERS = {
     "math": _prove_math,
     "constraint": _prove_constraint,
     "resource": _prove_resource,
-    "extraction": _prove_extraction,
     "planning": _prove_planning,
     "conflict": _prove_conflict,
     # ── 2026-10-26 补：数据集里有这两个 category，形状与上面两个**完全一样**，
@@ -232,13 +251,22 @@ _PROVERS = {
     #    核实过真实数据（datasets/slice_*.json）之后才加的，不是猜的。
     "linear": _prove_constraint,
     "knapsack": _prove_resource,
-    # ── 下面这几个**故意不注册**，因为注册了就是恒等式：
+    # ── 下面这几个**故意不注册**：
     #
     #    set：metadata 只有 {steps, raw:{both:[...]}} —— raw.both 就是标准答案换个名字，
     #         拿它去「证明」答案是循环论证。留成 unprovable 才诚实。
-    #    math / extraction：metadata 里的 raw 只给了中间量（share_a/share_b）或干脆没有
-    #         源文本（extraction 缺 source_text），要判对错得写题目专用规则 —— 太脆，不做。
-    #         它们会照常返回 unprovable，不假装能判。
+    #
+    #    extraction：**2026-10-26 从注册表里摘掉的。**
+    #         它的 metadata 缺 `source_text`，所以 `_prove_extraction` 每次都在
+    #         "metadata 缺 source_text，无法核对" 上返回 False。
+    #         拿真实结果一跑就看出来了：122 条被它判否、而离线评分器判对 ——
+    #         它把**正确答案**全否了（该类一致率只有 10.9%）。
+    #         `ok=False` 加上 `kind=self_proved`，等于告诉调用方「我判了，答案是错的」——
+    #         而它其实**根本没判**。摘掉之后 `kind=unprovable`，调用方就知道该回落到离线评分器。
+    #         **判不了要说判不了，不能报一个假的 False。**
+    #
+    #    math：metadata 的 raw 只给中间量（share_a/share_b），要判对错得写题目专用规则 ——
+    #         太脆，不做。它会照常返回 unprovable，不假装能判。
 }
 
 

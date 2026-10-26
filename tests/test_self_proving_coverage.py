@@ -126,7 +126,10 @@ def test_corrupted_answers_are_caught():
             missed.append(str(t.get("task_id")))
         else:
             caught += 1
-    assert caught >= 20, f"只抓了 {caught} 个，覆盖太少"
+    # 阈值 11：合成集里能自证的只剩 constraint 3 + resource 4 + knapsack 2 + linear 2。
+    # extraction 已经摘出注册表（它缺 source_text，永远判不了却报 False），
+    # 所以这里比最初写的 20 少。用真实结果集（results/**/e2e_tasks）跑是 985/985。
+    assert caught >= 11, f"只抓了 {caught} 个，覆盖太少"
     assert not missed, "改坏的答案被放过了：" + ", ".join(missed[:5])
 
 
