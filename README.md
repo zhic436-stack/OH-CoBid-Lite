@@ -70,7 +70,8 @@
 | **异议状态机下沉到 C** | `OPEN→VERIFYING→VALIDATED→RESOLVED` 在原生层走通；**`RESOLVED→OPEN` 被拒**（不可复活）| [`NATIVE-LAYER`](docs/NATIVE-LAYER.md) |
 | **原生 DFX** | C 自己往 hilog 写，domain `0x0C0B`、标签 `OCSRV` / `OCVDR` | 下方日志 |
 | **并发吞吐** | 设备上 **8 连接 × 200 帧 = 1,600 帧 / 0.071s = 22,599 帧/秒**（全部在设备内完成，不经 hdc）| 
-| **测试** | **265 项宿主测试**（不需要 SDK、不需要模拟器，秒级）+ **过 ASan/UBSan** | [`test_native_host.py`](tools/test_native_host.py) |
+| **产品路径已接上** | `DSoftBusGateway.encodeFrame` 的三个调用点（收帧回执 / TCP 桥 / 网关广播）**先走原生**；设备日志实测 `encodeFrame 走原生路径（产品路径第一帧）`，帧长 20 = 4 头 + 16 体 | 下方日志 |
+| **测试** | **271 项宿主测试**（不需要 SDK、不需要模拟器，秒级）+ **过 ASan/UBSan** | [`test_native_host.py`](tools/test_native_host.py) |
 
 **设备上 `hilog -x | grep -E 'OCSRV|OCVDR'` 的原文**：
 
@@ -80,6 +81,7 @@ A00c0b/OCVDR: transition OPEN -> VERIFYING (history=2)
 A00c0b/OCVDR: transition VERIFYING -> VALIDATED (history=3)
 A00c0b/OCVDR: transition VALIDATED -> RESOLVED (history=4)
 A00c0b/OCVDR: illegal transition RESOLVED -> OPEN rejected
+A0c0b1/native: encodeFrame 走原生路径（产品路径第一帧）
 ```
 
 ![原生层日志](docs/evidence/screens/11-native-hilog.png)
