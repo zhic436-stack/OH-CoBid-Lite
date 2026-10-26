@@ -123,8 +123,17 @@ def test_frame_header_is_big_endian_uint32() -> None:
         raw = server.received[0]
     assert _HEADER.unpack(raw[:4])[0] == expected_len, "长度头应为 body 字节数"
     assert len(raw) == 4 + expected_len, "整帧 = 4 字节头 + body"
-    # 再验一次大端的具体字节：177 = 0x000000B1，应当是 00 00 00 B1
-    assert raw[:4] == b"\x00\x00\x00\xb1", f"大端字节序错: {raw[:4].hex()}"
+    # 再验一次**字节序**：长度头必须是大端。
+    #
+    # 这里不能把长度写死。第一版写的是 `raw[:4] == b"\x00\x00\x00\xb1"`，
+    # 而 `Message.timestamp` 是浮点数，它的十进制表示长度会变
+    # （实测同一份报文出现过 175 / 176 / 177 三种长度），
+    # 于是那条断言只在某一个长度上成立，表现为偶发失败 —— 被 pre-commit 抓到。
+    # **写成「计算出来的大端字节」才对**：验的是字节序，不是某个具体数值。
+    assert raw[:4] == expected_len.to_bytes(4, "big"), (
+        f"长度头不是大端表示：期望 {expected_len} → "
+        f"{expected_len.to_bytes(4, 'big').hex()}，实际 {raw[:4].hex()}"
+    )
 
 
 def test_connect_failure_names_what_to_check() -> None:
