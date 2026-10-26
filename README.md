@@ -117,6 +117,7 @@ A0c0b1/native: encodeFrame 走原生路径（产品路径第一帧）
 | 问题 | 地址 |
 |---|---|
 | 用了哪些鸿蒙 API、到哪一层 | [`OHOS-SCOREBOARD`](docs/OHOS-SCOREBOARD.md) |
+| 原生层做过什么、踩过什么 | [`NATIVE-TIMELINE`](docs/NATIVE-TIMELINE.md)（十五轮总账）|
 | 某个数字怎么来的 | [`NUMBER-PROVENANCE`](docs/NUMBER-PROVENANCE.md) |
 | 十条主张的证据对照 | [`CLAIM-EVIDENCE-MATRIX`](docs/CLAIM-EVIDENCE-MATRIX.md) |
 | 消融与机制归因 | [`PER-TASK-MATRIX-AND-ABLATION`](docs/PER-TASK-MATRIX-AND-ABLATION.md) |
