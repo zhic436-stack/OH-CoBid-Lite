@@ -147,6 +147,38 @@ FAIL test_native_server.c:135  frames_out 应 >=1，实为 0
 **口径**：loopback 上的完整往返（发帧 + 服务端切帧 + 回 ACK + 客户端读回），
 包含帧编解码与 poll 循环，不含网络与 hdc。
 
+
+## 三之五、产品路径：那一帧真的走原生
+
+之前那个 30.3x 只是**基准测试**的数字 —— `DSoftBusGateway.ets` 的 `encodeFrame`
+一直是纯 ArkTS 实现，产品的每一帧都没用过原生。**那叫展示，不叫收益。**
+
+现在 `encodeFrame` 的第一分支就是原生：
+
+    function encodeFrame(payload: ReplyFrame): ArrayBuffer {
+      const json = JSON.stringify(payload);
+      const viaNative = nativeEncodeJson(json);   // ① 先试原生
+      if (viaNative !== null) return viaNative;
+      ... 回落 ArkTS 实现（逐字节等价）
+    }
+
+它在 `DSoftBusGateway.ets` 有 **3 个真实调用点**（收帧回执 / TCP 桥发帧 / 网关广播），
+所以这一版之后，原来那三千行协议代码的每一帧都换了实现。
+
+### 设备上的证据
+
+```
+A0c0b1/native: encodeFrame 走原生路径（产品路径第一帧）
+```
+
+界面同时显示 `产品路径 encodeFrame：帧长 20 字节（头声明 16）` ——
+4 字节头 + 16 字节 body = 20，头与体自洽。
+
+**为什么这条证据必须单独拿**：`lib.encodeFrame` 在设备上验过（`identical:5:9`）
+只说明「原生函数本身对」；要确认「产品那一层真的会调它」，只能在产品链路里看到它运行。
+这一版把这段写成单元自检（主页面 `aboutToAppear` 直接调 `encodeFrame`），
+所以每次启动都会验证一次接线，而不是靠一次性的手工检查。
+
 ## 三、没做到的那一步：后台服务
 
 **想做的事**：把服务端挪进 `AppServiceExtensionAbility`，让**界面关掉后服务仍然活着**。

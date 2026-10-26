@@ -17,7 +17,7 @@ import util from '@ohos.util';
 import { base, runOncePath, parseOverview, overviewLines } from '../common/contract';
 import { nativeAvailable, nativeHello, nativeAdd, codecSelfTest, codecSpeedup,
   nativeServerStart, nativeServerStop, nativeServerStats, nativeVdrWalkthrough,
-  nativeServerBench } from '@ohcobid/framework';
+  nativeServerBench, encodeFrame, ReplyFrame } from '@ohcobid/framework';
 
 const DEFAULT_HOST: string = '10.0.2.2';
 const DEFAULT_PORT: string = '8001';
@@ -57,6 +57,7 @@ struct Index {
   @State serverText: string = '';
   @State vdrText: string = '';
   @State benchText: string = '';
+  @State frameText: string = '';
 
   /**
    * 原生层自检（NAPI → C）。
@@ -91,6 +92,20 @@ struct Index {
     this.vdrText = nativeVdrWalkthrough();
     // 并发压测：8 连接 × 200 帧，全部在设备内完成
     this.benchText = nativeServerBench(8, 200);
+
+    /*
+     * 走一遍**产品路径的编码函数**（就是 DSoftBusGateway 里那 3 个调用点用的同一个）。
+     *
+     * 这一步是上一轮欠的证据：之前只有基准测试证明 lib.encodeFrame 在设备上可用，
+     * 没有证明「产品那一层真的会走原生」。这里直接调它，并在 NativeBridge 里
+     * 打一次性日志「encodeFrame 走原生路径」—— 日志出现就说明接线生效了。
+     */
+    const probe: ReplyFrame = { kind: 'probe' };
+    const frame: ArrayBuffer = encodeFrame(probe);
+    const bytes: Uint8Array = new Uint8Array(frame);
+    // 头 4 字节大端 = body 长度；帧总长 = 4 + body 长度
+    const bodyLen: number = (bytes[0] << 24) | (bytes[1] << 16) | (bytes[2] << 8) | bytes[3];
+    this.frameText = `产品路径 encodeFrame：帧长 ${bytes.length} 字节（头声明 ${bodyLen}）`;
   }
 
   private base(): string {
@@ -376,6 +391,7 @@ struct Index {
           this.card({ title: '原生 TCP 服务端', body: this.serverText })
           this.card({ title: '原生 VDR 状态机', body: this.vdrText })
           this.card({ title: '原生并发压测', body: this.benchText })
+          this.card({ title: '产品路径分帧', body: this.frameText })
           this.card({ title: 'Transport / 指标', body: this.overviewText })
           this.card({ title: 'Agent 拓扑', body: this.agentsText })
           this.card({ title: 'Consensus / Lock', body: this.consensusText })
