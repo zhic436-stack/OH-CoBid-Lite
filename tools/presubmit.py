@@ -53,6 +53,9 @@ CHECKS = [
     # 同一批测试再过一遍 ASan + UBSan：越界、use-after-free、未定义行为。
     # 验证过它真能抓（注入堆越界 / 整数溢出 / 空指针解引用，三类全部报出）。
     ("原生消毒器", [sys.executable, "tools/test_native_host.py", "--sanitize"]),
+    # 跨文档计数一致性：同一个概念在不同文档里必须同一个数。
+    # 第 20 轮发现三处过期（测试数 265/271、结构检查 87/105/109）而没有任何检查在守。
+    ("跨文档计数", [sys.executable, "tools/check_number_consistency.py", "--dist"]),
 ]
 TESTS = ("全量测试", [sys.executable, "-m", "pytest", "tests/", "-q"])
 
