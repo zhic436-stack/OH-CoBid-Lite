@@ -209,6 +209,26 @@ startAppServiceExtensionAbility(want)
 代码里保留了注释说明这一点，`module.json5` 里的 `extensionAbilities` 已移除 ——
 **留一个跑不起来的声明在交付物里比没有更糟。**
 
+
+### 第 17 轮补的排查：把「也许下次就行」变成定论
+
+第 3 轮试了三种写法都报 `Capability not support.`，但当时没查清**为什么**。
+第 17 轮补了三条：
+
+| 查什么 | 结果 |
+|---|---|
+| SDK 里这个接口有没有额外限制 | 只有 `@stagemodelonly` + `@since 20`，**没有 `@atomicservice`、没有 `@systemapi`** |
+| 设备 API 版本 | **26**（> 20）|
+| 设备模型 | **stage 模型 · phone** |
+
+**三条都满足，系统仍报 `Capability not support.`**
+
+所以这不是「声明漏了什么」、也不是「API 级别不够」——
+**是这个模拟器镜像的 bundle 服务没有实现 `appService` 这个 extension 类型。**
+
+写在这里是为了关掉这条悬念：**不是待办，是环境不提供。**
+真机上可能没有这个限制（没设备，未验证），但在这份交付物的环境里，它就是不通。
+
 ## 四、为什么这层值得单独写文档
 
 因为它和「多调几个框架 API」不是一回事：
