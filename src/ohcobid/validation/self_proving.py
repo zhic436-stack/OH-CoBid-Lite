@@ -223,6 +223,22 @@ _PROVERS = {
     "extraction": _prove_extraction,
     "planning": _prove_planning,
     "conflict": _prove_conflict,
+    # ── 2026-10-26 补：数据集里有这两个 category，形状与上面两个**完全一样**，
+    #    但之前没注册，于是 4 道题被判成「未知类别 unprovable」。
+    #
+    #    linear  的 metadata 与 constraint 同形：{variables, equations:[{label,coefficients,rhs}]}
+    #    knapsack 的 metadata 与 resource   同形：{items:[{name,size,value}], capacity}
+    #
+    #    核实过真实数据（datasets/slice_*.json）之后才加的，不是猜的。
+    "linear": _prove_constraint,
+    "knapsack": _prove_resource,
+    # ── 下面这几个**故意不注册**，因为注册了就是恒等式：
+    #
+    #    set：metadata 只有 {steps, raw:{both:[...]}} —— raw.both 就是标准答案换个名字，
+    #         拿它去「证明」答案是循环论证。留成 unprovable 才诚实。
+    #    math / extraction：metadata 里的 raw 只给了中间量（share_a/share_b）或干脆没有
+    #         源文本（extraction 缺 source_text），要判对错得写题目专用规则 —— 太脆，不做。
+    #         它们会照常返回 unprovable，不假装能判。
 }
 
 
