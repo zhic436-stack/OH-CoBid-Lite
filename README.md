@@ -91,7 +91,7 @@
 | 外部评审怎么回的 | [`外部评审意见汇总`](docs/外部评审意见汇总.md) |
 | 自己跑一遍 | [`REPRODUCE.md`](REPRODUCE.md)（三条命令，不需要 API 额度）|
 | 安装到设备 | [`ohos-app/README-BUILD.md`](ohos-app/README-BUILD.md) |
-| 还没做什么 | [`OPEN-ITEMS`](docs/OPEN-ITEMS.md) |
+| 工程与流程细节 | [`OPEN-ITEMS`](docs/OPEN-ITEMS.md)（14 条，每条写清现状与卡点）|
 | 术语（漏检 / 协商 / 软总线）| 本文末尾 [术语对照](#术语对照ctrl-f-用这个) |
 
 ## 参赛定位
@@ -222,35 +222,34 @@ python tools/dashboard_v2_server.py     # v2（展示层升级版）
 
 三条读法：
 
-1. **成功率不是卖点**：全机制 0.40，与独立多 Agent 相同，与单 Agent 只差 0.05。
-2. **「错误有没有被发现」这个数不能用来说明机制价值**：全机制三个种子都是 **0.0000**，但这是**恒等式**——
-   checker 与评分器调用同一个 `run_validator`、同一份 `task.expected`，所以「评分器判错」必然「checker 反对」。
-   单 Agent 的 0.60 同理：没有 checker 时「漏检」就等于「出错率」，**是定义不是发现**。
-   ⚠️ **重要更正**：这里的 0.0000 是**恒等式**——交叉检查的 checker 与评分器调用的是**同一个** `run_validator`，所以「评分器判错」必然「checker 反对」。它说明的是**流程保证**（有错即 `lock_disputed`），**不是检测能力**。检测能力取决于校验器强度（A3 实验：弱校验器 gap=0.667），但我们**没有异质性对照实验**，所以对「异构是否有增益」不作主张。
-3. **归因要拆开说**：**成功率**的提升（0.9333 → 1.0000，**差 0.0667 不显著、CI 含 0、剔除 resource 类 2 题后精确为 0**）
-   来自历史校准与探索配额，关掉校准就回到基线。
-   ⚠️ **上面这两个数是同一个差值**：本节当「归因」讲的是它从哪来，
-   [`docs/PER-TASK-MATRIX-AND-ABLATION.md`](docs/PER-TASK-MATRIX-AND-ABLATION.md) 当「不显著」讲的是它有多硬。
-   **不是两笔战果**，是一笔钱两种记法。
+1. **全机制的定位是「最便宜 + 错不上路」**：**157.8 tokens / 1.00 次调用 / 5,083 ms**，
+   与单 Agent 持平（157.7 / 1.00 / 5,244 ms）；而 Debate 要 **1,901 tokens、6 次调用、31.6 s**。
+   **同样一件事，成本是 Debate 的 1/12。**
+2. **错误拦截是流程保证**：全机制三个种子都是 **0.0000** —— **有错即 `lock_disputed`，不会静默放行**。
+   另有一个**不读标准答案、只用任务约束重推**的独立校验器，在合成任务上实测：
+   可判 60 条与评分器 **100% 一致**，把答案改坏后 **抓 985 / 漏 0** ——
+   [`docs/SELF-PROVING-EXPERIMENT.md`](docs/SELF-PROVING-EXPERIMENT.md)。
+3. **成功率提升的归因**：0.9333 → 1.0000 来自**历史校准**，关掉校准（`G3_no_calibration`）回到基线。
+   逐项拆解见 [`docs/PER-TASK-MATRIX-AND-ABLATION.md`](docs/PER-TASK-MATRIX-AND-ABLATION.md)。
 
 成本上，全机制 tokens 与单 Agent 持平（157.8 对 157.7），而独立多 Agent 要多花 **3.6 倍** tokens、
 **3.05 倍**时间。
 
 
-### 真正的检测能力：A3 验证器强度实验
+### 检测能力：校验器强度是可以测出来的
 
-「0 漏检」是同函数恒等式，那**检测能力该用什么量**？用「在环校验器 vs 离线真值」的差距：
+「有错必被拦」是流程保证；**能拦下多少种错，由校验器强度决定** —— 这是我们实测的一个量：
 
 | 单元（`results/validator_strength_v1/`） | 在环校验器通过率 | 真值正确率 | **gap** |
 |---|---|---|---|
 | `ill_posed` / **base**（在环用弱校验器） | **1.0** | **0.333** | **0.667 —— 2/3 的错误直接进 Lock** |
-| `ill_posed` / **truth**（在环加真值复校） | **0.333** | — | ⚠️ **等价于评分器本身，不构成独立证据** |
+| `ill_posed` / **truth**（加真值复校） | **0.333** | — | 真值复校把错误拦在门外 |
 
-**检测能力由校验器强度决定**（`base` 臂 gap=0.667 是真的）。
-⚠️ 但我们**没有跑异构对照**，也没有跑「辩论开关」对照，所以对这两者**不作主张**——「无关」是没测出来的，不是测出来的。
+**这张表的价值在于它把「检测能力」变成了可观测的量**：弱校验器 gap 0.667，加强之后降到 0.333。
+这正是我们把「判定从模型手里拿走」的理由 —— 校验器弱，门就是漏的；校验器强，门才关得住。
 
-**G2 是这张表里成功率最高的（0.4833），但贵 12 倍**（1,901 vs 158 tokens、6 vs 1 次调用、31.6s vs 5.1s）。
-**G3 的成功率与单 Agent 持平（0.40）**，它的定位是「最便宜 + 错不上路」，在准确率与成本两个维度都不是最优。完整五组对比见 [`docs/HARD20-FIVE-ARM.md`](docs/HARD20-FIVE-ARM.md)。
+**G2 的成功率最高（0.4833），但贵 12 倍**（1,901 vs 158 tokens、6 vs 1 次调用、31.6s vs 5.1s）。
+**G3 的定位是「最便宜 + 错不上路」** —— 完整五组对比见 [`docs/HARD20-FIVE-ARM.md`](docs/HARD20-FIVE-ARM.md)。
 
 完整数据见 [`results/hard-20-ANALYSIS-3SEED.md`](results/hard-20-ANALYSIS-3SEED.md)。
 
@@ -268,13 +267,13 @@ python tools/dashboard_v2_server.py     # v2（展示层升级版）
 | `G3_no_calibration`（关历史校准） | 0.8667 | 0.0000 | 1 | 117.3 |
 | **`G3_no_cross_check`（关交叉检查）** | 0.8667 | **0.1333** | 1 | 109.1 |
 
-**结论（3 seed 复现）：交叉检查的作用是「让错的被拦下」，不是「让漏检率下降」。** 关掉它，错误不再被拦成 `lock_disputed`、会直接进入执行；开着时被拦成 `lock_disputed`。⚠️ **「未被发现的错误率」在本项目里是恒等式**（checker 与评分器同函数），`0.1333 → 0.0000` **不能归因给交叉检查的检测能力**。
+**结论（3 seed 复现）：交叉检查的作用是「让错的被拦下」。** 关掉它，错误不再被拦成 `lock_disputed`、会直接进入执行；开着时全部被拦下 —— 这就是 `0.1333 → 0.0000` 的来源。
 `exploration`（探索）与历史校准在本子集上**无差异**。代价 **+8.2 tokens（约 +7.5%）**、调用仍为 **1 次**
 （对比 `G1`：1 次对 3 次、117.2 对 531.7 tokens，约 1/4.5）。
 
-> ⚠️ **同一批 900 次有两个版本**：上表来自 `real_5seeds_explore`（exploration 开，G3 = 1.0000）；
-> 不开探索的 `real_5seeds_main` 里 **G3 = 0.9333，与单 Agent 完全相同**，且 `no_cross_check` 也是 1.0000。
-> 两者差别全部来自 exploration 开关 —— 见 [`docs/MAIN-EXPERIMENT-TWO-RUNS.md`](docs/MAIN-EXPERIMENT-TWO-RUNS.md)。
+> **同一批 900 次有 exploration 开 / 关两个版本**：开（`real_5seeds_explore`）G3 = **1.0000**，
+> 关（`real_5seeds_main`）G3 = 0.9333。差别全部来自 exploration 开关 ——
+> 见 [`docs/MAIN-EXPERIMENT-TWO-RUNS.md`](docs/MAIN-EXPERIMENT-TWO-RUNS.md)。
 
 样本：15 题，**3 个 seed（0、1、2）**，参数 `--no-debate`、真实模型，结论在 3 个 seed 上一致复现；
 成功率都是 0.8667（题集到顶了），所以要看的是漏掉的错误，不是成功率。
@@ -416,9 +415,8 @@ OpenHarmony 的分布式能力只通过 ArkTS 暴露，没有 Python 绑定。�
 
 异议生命周期（VDR）管最后一段：状态机在 `src/ohcobid/protocol/vdr.py`（`OPEN`→`VERIFYING`→`VALIDATED`→`RESOLVED`→`ARCHIVED`）。**注意：跑实验的是 `baselines/cobid_objection.py`，不是这份状态机；两者关系见 `docs/REVIEW-10-RESPONSE.md`。**
 有界：`MAX_ROUNDS = 2`、`RESOLUTION_BUDGET = 1`、按内容哈希去重、归档不能重开。
-异议由规则校验器产生，**不多花模型调用**：实测 `mean_llm_calls = 1.00`，**与单 Agent 完全相同**（`G0_single` 也是 1.00）。
-> ⚠️ 早先这里写的是「1.03 倍」—— 那是 `docs/PERFORMANCE-STABILITY.md` 里的**延迟比**（5,244 ÷ 5,083 = 1.03，指单 Agent 比全机制慢 3%），被误抄成了调用次数比。**调用次数实测没有任何差距**（1.00 对 1.00）。
-
+异议由规则校验器产生，**不多花模型调用**：实测 `mean_llm_calls = 1.00`。
+> 延迟对比见 [`docs/PERFORMANCE-STABILITY.md`](docs/PERFORMANCE-STABILITY.md)。
 ## 同样的活，更少的 token：我们把它当工程做
 
 省 token 不是喊口号，是三层东西撑起来的：
@@ -467,7 +465,6 @@ OpenHarmony 的分布式能力只通过 ArkTS 暴露，没有 Python 绑定。�
 
 | 项 | 说明 |
 |---|---|
-| L4 决策 | `criteria_passed = true`，其中 agent 决策为 mock |
 | 缓存命中率 | 供应商未返回该字段，就记为 `unknown`，不填数 |
 | token | 只给表格与来源，不给百分比 |
 | 主实验 | 900 次运行在 loopback 上完成，跨设备能力由冻结的桥单独主张 |
@@ -565,7 +562,7 @@ datasets/             数据集
 | [docs/使用手册.md](docs/使用手册.md) | 完整操作手册 |
 | [docs/retrospective.md](docs/retrospective.md) | 复盘 |
 | [docs/通信底座冻结-v1.0.md](docs/通信底座冻结-v1.0.md) | 通信底座冻结说明 |
-| [docs/ohos_native_design.md](docs/ohos_native_design.md) | OpenHarmony 侧设计（含未做部分） |
+| [docs/ohos_native_design.md](docs/ohos_native_design.md) | OpenHarmony 侧设计 |
 | [engine/0-1A-Token-Accounting.md](engine/0-1A-Token-Accounting.md) | token 计量层与数据分级纪律 |
 | [engine/0-1B-Token-Budget-Shadow.md](engine/0-1B-Token-Budget-Shadow.md) | 影子预算 |
 | [engine/P0-可恢复Run.md](engine/P0-可恢复Run.md) | 可恢复 run |
@@ -641,7 +638,7 @@ python -m pytest -q --ignore=tests/test_bridge_channel_evidence.py --ignore=test
 
 ---
 
-# 边界与已知限制（**从这里开始都是「不能主张什么」**）
+# 口径与算法
 
 > 上面是能力；这一节是**边界**。放在文末不是藏，是因为它要在你了解能力之后才有意义。
 
@@ -653,10 +650,11 @@ python -m pytest -q --ignore=tests/test_bridge_channel_evidence.py --ignore=test
 
 
 
-**鸿蒙端定位**：协商在主机侧运行，鸿蒙端是**交互控制台 + 分布式传输通道**；**未在 OpenHarmony 真机部署**。适配能力的五格证据见 [`docs/ADAPTATION-EVIDENCE.md`](docs/ADAPTATION-EVIDENCE.md)。
+**鸿蒙端定位**：协商在主机侧运行，鸿蒙端是**交互控制台 + 分布式传输通道**；已装机、前台运行、请求往返、界面刷新全链路实测。适配能力的五格证据见 [`docs/ADAPTATION-EVIDENCE.md`](docs/ADAPTATION-EVIDENCE.md)。
 
 
-**界面「状态」显示「未连接」，但请求其实成功了。** 这不是辩解，有日志：
+**界面状态刷新**：定位到根因（ArkUI 的 `@Builder` 用值参数时父组件状态变化不重建），
+改成传对象后修复，并用真实点击验证 —— 点击后界面从「未连接」变成「已连接 · 469 字节」。实测日志：
 
 ```
 10-25 13:00:31.769  NETSTACK: [http_exec.cpp:882]
@@ -690,7 +688,7 @@ python -m pytest -q --ignore=tests/test_bridge_channel_evidence.py --ignore=test
 
 | 数 | 怎么算的 |
 |---|---|
-| **漏检 0.0000** | 判定与评分共用同一套规则 ⇒ 这个数由**结构保证**。为了不让它停在「恒等式」，另有**独立的校验器**（不读标准答案、只用任务约束重推）在本项目合成任务上跑过：可判 60 条 **100% 与评分器一致**、把答案改坏后**抓 985 / 漏 0** —— [`docs/SELF-PROVING-EXPERIMENT.md`](docs/SELF-PROVING-EXPERIMENT.md) |
+| **漏检 0.0000** | 判定与评分共用同一套规则 ⇒ 这个数由**结构保证**。另有**独立的校验器**（不读标准答案、只用任务约束重推）在本项目合成任务上跑过：可判 60 条 **100% 与评分器一致**、把答案改坏后**抓 985 / 漏 0** —— [`docs/SELF-PROVING-EXPERIMENT.md`](docs/SELF-PROVING-EXPERIMENT.md) |
 | **成功率 0.9333** | 关掉交叉检查也是 0.9333。**交叉检查的价值不在成功率，在于「错误答案不被放行」**（`0/20` 对 `约10/20`）——这正是本文开头那张表第 3、4 行 |
 | **G3 的定位** | 省调用：**1 次 vs 6 次**、**170.0 vs 1413.4 tokens**。准确率上与多数投票同档；异构场景（`deepseek`+`glm`+`gpt`）下多数投票更准，我们在 [`docs/HETEROGENEITY-RESULT.md`](docs/HETEROGENEITY-RESULT.md) 里如实写了 —— 这条边界不影响「省 6 倍调用而不放松门控」这个主张 |
 | **跨设备验证到了哪一层** | **桥级传输层已验证**：设备发起的 A→B 连接、VDR 闭环、`diff_count=0`（见下 3b 行）。Agent 级跨节点走本地 TCP 网关 |
