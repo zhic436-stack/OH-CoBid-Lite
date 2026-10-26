@@ -25,3 +25,6 @@ export { negotiate, defaultAgents, LocalAgent, NegotiationOutcome } from './Nego
 
 // 应用事件（D-22/D-24）
 export { reportEvent, OhcobidEvents, OhcobidEventParams, OhcobidEventInfo, APP_EVENT_DOMAIN } from './AppEvent';
+
+// 原生层（NAPI / C）—— P1 只有自检函数，P2 起接编解码与传输
+export { nativeAvailable, nativeHello, nativeAdd } from './NativeBridge';

@@ -14,6 +14,7 @@ import resourceManager from '@ohos.resourceManager';
 import common from '@ohos.app.ability.common';
 import util from '@ohos.util';
 import { base, runOncePath, parseOverview, overviewLines } from '../common/contract';
+import { nativeAvailable, nativeHello, nativeAdd } from '@ohcobid/framework';
 
 const DEFAULT_HOST: string = '10.0.2.2';
 const DEFAULT_PORT: string = '8001';
@@ -49,6 +50,23 @@ struct Index {
   @State loading: boolean = false;
   @State costRows: string[][] = [];
   @State taskLine: string = '';
+  @State nativeText: string = '';
+
+  /**
+   * 原生层自检（NAPI → C）。
+   *
+   * 这不是装饰：它证明动态库在设备上真的被加载了、字符串与数值跨语言往返没坏。
+   * 失败时不抛异常，把原因写进状态卡 —— 界面能显示「为什么没有原生能力」。
+   */
+  aboutToAppear(): void {
+    if (!nativeAvailable()) {
+      this.nativeText = '原生层未加载';
+      return;
+    }
+    const s: string = nativeHello();
+    const v: number = nativeAdd(20, 22);
+    this.nativeText = `${s} · add(20,22)=${v}`;
+  }
 
   private base(): string {
     return base(this.host, this.port);
@@ -329,6 +347,7 @@ struct Index {
       Scroll() {
         Column() {
           this.card({ title: '状态', body: this.status })
+          this.card({ title: '原生层（NAPI / C）', body: this.nativeText })
           this.card({ title: 'Transport / 指标', body: this.overviewText })
           this.card({ title: 'Agent 拓扑', body: this.agentsText })
           this.card({ title: 'Consensus / Lock', body: this.consensusText })

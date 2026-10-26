@@ -1,6 +1,15 @@
 {
   "apiType": "stageMode",
-  "buildOption": {},
+  "buildOption": {
+    // 原生层：ArkTS 通过 NAPI 调用自己写的 C 代码（P1 起）
+    "externalNativeOptions": {
+      "path": "./src/main/cpp/CMakeLists.txt",
+      "arguments": "",
+      "cppFlags": "",
+      // 仿真器是 x86_64、真机是 arm64 —— 两个都编，否则装到仿真器上加载不了
+      "abiFilters": ["x86_64", "arm64-v8a"]
+    }
+  },
   "targets": [
     { "name": "default", "runtimeOS": "HarmonyOS" }
   ]
