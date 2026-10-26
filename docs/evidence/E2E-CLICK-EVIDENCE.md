@@ -87,6 +87,73 @@ Emulator.exe -instance "Mate X7" -uiLayout
 **注意**：`-screenshotPath` 要传**已存在的目录**，传文件路径会警告并改存到
 `C:\Users\<user>\Pictures`。
 
+**注意二**：`-click` 依赖**上一次 `-uiLayout` 的缓存** ——
+不先跑 `-uiLayout` 会直接报 `No widget data available. Run -uiLayout first.`。
+所以「读 → 点 → 读」这个顺序不是可选的。
+
+---
+
+## 补验：另外三个按钮也都点了
+
+上面三张图之后，把剩下三个按钮逐个点了一遍（同样「uiLayout → click → uiLayout」）：
+
+### 「访问留证」(id 41) → **真读到了服务端访问记录**
+
+控件树里 `服务端访问记录（取证）` 那一栏从 `—` 变成：
+
+```
+{"entries": [{"path": "/api/overview", "remote": "127.0.0.1",
+  "user_agent": "Mozilla/5.0 (Windows NT; ...WindowsPowerShell/5.1.26100.9711)",
+  "client_kind": "Windows 桌面浏览器"},
+ {"path": "/api/overview", ..., "user_agent": "libcurl-agent/1.0", "client_kind": "未知终端"}, ...]}
+```
+
+**这是主机侧真实的 UA 日志**，不是 mock。
+
+### 「发起协商」(id 39) → **弹出确认框，且确认后报了一条正确的错误**
+
+点下去先出现 `AlertDialog`：
+```
+Text 发起一次协商 [id:51]
+Text 将在主机侧执行一次离线协商演示（零模型调用），并写入服务端审计。 [id:54]
+Text 取消 [id:57] / Text 确认发起 [id:60]
+```
+
+点「确认发起」(id 60) 之后，状态卡变成：
+```
+Text 主机未开放运行端点（需以 --allow-run 启动控制台） [id:27]
+```
+
+**这是正确行为**：控制台启动时没带 `--allow-run`，App 识别出来并给了可操作的提示。
+`NETSTACK = 2`（确实发了请求）。**不是失败，是错误路径走通了。**
+
+### 「端侧分布式」(id 42) → **跳转成功，且页面自己写明了边界**
+
+![端侧分布式实验页](screens/04-distributed-demo-page.png)
+
+```
+Text 端侧分布式协商（实验页） [id:4]
+Text 未连接 [id:5]
+Text 已发 0 [id:12] / 已收 0 [id:13]
+Text 未在双机环境验证：本页需要两台已完成互信的设备，详见 docs/DISTRIBUTED-DEMO-PLAN.md [id:14]
+```
+
+**路由通了，页面内容也是诚实的** —— 它自己就说「未在双机环境验证」。
+
+## 汇总：六个按钮全部点过
+
+| 按钮 | widget id | 结果 |
+|---|---|---|
+| 连接 | 22 | ✅ 与「刷新」共用 `refresh()` |
+| 刷新 | 38 | ✅ `未连接` → `已连接 · 469 字节`，NETSTACK=2 |
+| 发起协商 | 39 | ✅ 弹确认框 → 确认后报「主机未开放运行端点」，NETSTACK=2 |
+| 离线演示 | 40 | ✅ 出现 `方法对比` 与 `任务清单`（验证 `bars()`） |
+| 访问留证 | 41 | ✅ 读到真实 UA 访问记录 |
+| 端侧分布式 | 42 | ✅ 跳转到实验页，页面自述「未在双机环境验证」 |
+
+**六个按钮、六条路径、全部真实点击。**
+
+
 ## 边界
 
 - **不是真机**：x86_64 模拟器，OpenHarmony 7.0.0.105 / API 26；
