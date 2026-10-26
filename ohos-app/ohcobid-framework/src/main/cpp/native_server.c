@@ -353,3 +353,169 @@ int oc_server_stats(OcServerStats *out) {
 int oc_server_running(void) {
     return g_running;
 }
+
+/* ---------- 并发压测 ---------- */
+
+/*
+ * 压测的客户端线程。
+ *
+ * 每条线程连到服务端，发 frames 帧、每发一帧读回一帧，校验回包内容。
+ * 全部在设备内完成 —— 不经 hdc、不经端口转发，
+ * 这样测到的才是我们的 poll 循环与帧编解码，而不是传输层。
+ */
+typedef struct {
+    int port;
+    int frames;
+    int ok;
+    uint64_t frames_done;
+    uint64_t bytes;
+} BenchClient;
+
+static uint64_t bench_now_ns(void) {
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return (uint64_t)ts.tv_sec * 1000000000ull + (uint64_t)ts.tv_nsec;
+}
+
+static void *bench_client_main(void *arg) {
+    BenchClient *bc = (BenchClient *)arg;
+    bc->ok = 1;
+
+    const int fd = socket(AF_INET, SOCK_STREAM, 0);
+    if (fd < 0) {
+        bc->ok = 0;
+        return NULL;
+    }
+    struct sockaddr_in addr;
+    memset(&addr, 0, sizeof(addr));
+    addr.sin_family = AF_INET;
+    addr.sin_port = htons((uint16_t)bc->port);
+    addr.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+    if (connect(fd, (struct sockaddr *)&addr, sizeof(addr)) != 0) {
+        bc->ok = 0;
+        close(fd);
+        return NULL;
+    }
+
+    /* 固定 body：8 字节，够短也够真实（回包是 "ACK:" + body） */
+    static const char BODY[] = "1234567";
+    uint8_t frame[64];
+    size_t flen = 0;
+    oc_frame_encode((const uint8_t *)BODY, sizeof(BODY) - 1, frame, sizeof(frame), &flen);
+
+    uint8_t hdr[4];
+    uint8_t rbody[64];
+
+    for (int i = 0; i < bc->frames; i++) {
+        if (write(fd, frame, flen) != (ssize_t)flen) {
+            bc->ok = 0;
+            break;
+        }
+        /* 读长度头（可能分多次到达，必须 read 到够为止） */
+        size_t got = 0;
+        while (got < 4) {
+            const ssize_t n = read(fd, hdr + got, 4 - got);
+            if (n <= 0) {
+                bc->ok = 0;
+                break;
+            }
+            got += (size_t)n;
+        }
+        if (!bc->ok) {
+            break;
+        }
+        const uint32_t rlen = oc_read_be32(hdr);
+        if (rlen >= sizeof(rbody)) {
+            bc->ok = 0;
+            break;
+        }
+        got = 0;
+        while (got < rlen) {
+            const ssize_t n = read(fd, rbody + got, rlen - got);
+            if (n <= 0) {
+                bc->ok = 0;
+                break;
+            }
+            got += (size_t)n;
+        }
+        if (!bc->ok) {
+            break;
+        }
+        /* 回包应是 "ACK:" + BODY */
+        if (rlen != 4 + sizeof(BODY) - 1) {
+            bc->ok = 0;
+            break;
+        }
+        if (rbody[0] != 'A' || rbody[4] != '1') {
+            bc->ok = 0;
+            break;
+        }
+        bc->frames_done++;
+        bc->bytes += flen + rlen;
+    }
+
+    close(fd);
+    return NULL;
+}
+
+int oc_server_bench(int conns, int frames_per_conn, OcBenchResult *out) {
+    if (out == NULL || frames_per_conn <= 0) {
+        return -1;
+    }
+    if (conns < 1) {
+        conns = 1;
+    }
+    if (conns > OC_SERVER_MAX_PEERS) {
+        conns = OC_SERVER_MAX_PEERS;
+    }
+    memset(out, 0, sizeof(*out));
+
+    /* 压测自起一个服务端，端口 0 —— 不干扰调用方正在跑的那个 */
+    if (g_running) {
+        return -2; /* 已经有服务在跑，别混在一起测 */
+    }
+    if (oc_server_start(0) != 0) {
+        return -3;
+    }
+    OcServerStats st;
+    oc_server_stats(&st);
+
+    BenchClient clients[OC_SERVER_MAX_PEERS];
+    pthread_t threads[OC_SERVER_MAX_PEERS];
+    for (int i = 0; i < conns; i++) {
+        clients[i].port = st.port;
+        clients[i].frames = frames_per_conn;
+        clients[i].ok = 1;
+        clients[i].frames_done = 0;
+        clients[i].bytes = 0;
+    }
+
+    const uint64_t t0 = bench_now_ns();
+    int started = 0;
+    for (int i = 0; i < conns; i++) {
+        if (pthread_create(&threads[i], NULL, bench_client_main, &clients[i]) == 0) {
+            started++;
+        } else {
+            clients[i].ok = 0;
+        }
+    }
+    for (int i = 0; i < started; i++) {
+        pthread_join(threads[i], NULL);
+    }
+    const uint64_t t1 = bench_now_ns();
+
+    out->connections = started;
+    out->frames_per_conn = frames_per_conn;
+    out->elapsed_ns = t1 - t0;
+    out->ok = 1;
+    for (int i = 0; i < conns; i++) {
+        out->frames += clients[i].frames_done;
+        out->bytes += clients[i].bytes;
+        if (!clients[i].ok) {
+            out->ok = 0;
+        }
+    }
+
+    oc_server_stop();
+    return 0;
+}

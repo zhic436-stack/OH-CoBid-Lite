@@ -69,7 +69,8 @@
 | **TCP 服务端在 C 里** | 自己 `socket/bind/listen`、自己跑 `poll` 循环；宿主 `hdc fport` 连进去，单帧 / 半包 / 三帧一次写 / 并发两条**全部跑通** | [`NATIVE-LAYER`](docs/NATIVE-LAYER.md) |
 | **异议状态机下沉到 C** | `OPEN→VERIFYING→VALIDATED→RESOLVED` 在原生层走通；**`RESOLVED→OPEN` 被拒**（不可复活）| [`NATIVE-LAYER`](docs/NATIVE-LAYER.md) |
 | **原生 DFX** | C 自己往 hilog 写，domain `0x0C0B`、标签 `OCSRV` / `OCVDR` | 下方日志 |
-| **测试** | **255 项宿主测试**（不需要 SDK、不需要模拟器，秒级）+ **254 项过 ASan/UBSan** | [`test_native_host.py`](tools/test_native_host.py) |
+| **并发吞吐** | 设备上 **8 连接 × 200 帧 = 1,600 帧 / 0.071s = 22,599 帧/秒**（全部在设备内完成，不经 hdc）| 
+| **测试** | **265 项宿主测试**（不需要 SDK、不需要模拟器，秒级）+ **过 ASan/UBSan** | [`test_native_host.py`](tools/test_native_host.py) |
 
 **设备上 `hilog -x | grep -E 'OCSRV|OCVDR'` 的原文**：
 

@@ -55,6 +55,27 @@ int oc_server_stats(OcServerStats *out);
 /** 服务端是否在跑。 */
 int oc_server_running(void);
 
+/** 压测结果。全部在设备内测得，不经过 hdc / 端口转发。 */
+typedef struct {
+    int connections;      /**< 实际并发连接数 */
+    int frames_per_conn;  /**< 每条连接发的帧数 */
+    int ok;               /**< 1 = 全部收发正确 */
+    uint64_t frames;      /**< 成功往返的帧总数 */
+    uint64_t bytes;       /**< 往返总字节 */
+    uint64_t elapsed_ns;  /**< 总耗时 */
+} OcBenchResult;
+
+/**
+ * 并发压测：起服务端（端口 0），拉 conns 条连接，
+ * 每连接发 frames_per_conn 帧并读回同样数量，最后关闭。
+ *
+ * 为什么放在原生层里做：如果从宿主机经 `hdc fport` 打过去，
+ * 测到的瓶颈是端口转发，不是我们的 poll 循环。**要测的必须是自己的代码。**
+ *
+ * conns 会被夹到 OC_SERVER_MAX_PEERS（8）以内。
+ */
+int oc_server_bench(int conns, int frames_per_conn, OcBenchResult *out);
+
 #ifdef __cplusplus
 }
 #endif

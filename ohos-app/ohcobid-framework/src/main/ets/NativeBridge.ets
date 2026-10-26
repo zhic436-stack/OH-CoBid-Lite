@@ -36,6 +36,15 @@ interface ServerStatsResult {
   lastError: number;
 }
 
+interface BenchResult {
+  connections: number;
+  framesPerConn: number;
+  ok: number;
+  frames: number;
+  bytes: number;
+  elapsedNs: number;
+}
+
 interface OhcobidNative {
   hello(): string;
   add(a: number, b: number): number;
@@ -45,6 +54,7 @@ interface OhcobidNative {
   startServer(port: number): number;
   stopServer(): void;
   serverStats(): ServerStatsResult;
+  serverBench(conns: number, framesPerConn: number): BenchResult | null;
   vdrReset(severity: number): string;
   vdrTransition(to: string, reason: string): string;
   vdrStatus(): string;
@@ -317,4 +327,32 @@ export function nativeVdrWalkthrough(): string {
   steps.push(nativeVdrTransition('RESOLVED', 'resolved'));
   steps.push(nativeVdrTransition('OPEN', ''));
   return steps.join(' → ');
+}
+
+/**
+ * 并发压测：全部在设备内完成（不经 hdc fport）。
+ *
+ * **调用前必须停掉正在跑的服务端** —— 压测会自己起一个端口 0 的实例，
+ * 两者混在一起测出来的数没有意义。这里先停、测完再起回来。
+ */
+export function nativeServerBench(conns: number, framesPerConn: number): string {
+  try {
+    const wasRunning: boolean = nativeServerStart(0) > 0;
+    if (wasRunning) {
+      nativeServerStop();
+    }
+    const r: BenchResult | null = lib.serverBench(conns, framesPerConn);
+    // 压测自己起停，结束后把界面要的那个服务起回来
+    const port: number = nativeServerStart(0);
+    if (r === null) {
+      return 'bench 失败（服务端当时在跑？）';
+    }
+    const secs: number = r.elapsedNs / 1e9;
+    const fps: number = secs > 0 ? r.frames / secs : 0;
+    return `${r.connections} 连接 × ${r.framesPerConn} 帧 = ${r.frames} 帧 / ${secs.toFixed(3)}s = ${fps.toFixed(0)} 帧每秒` +
+      (r.ok === 1 ? '' : '（有错误连接）');
+  } catch (e) {
+    logE('native', 'serverBench threw: ' + (e as Error).message);
+    return 'bench-threw: ' + (e as Error).message;
+  }
 }

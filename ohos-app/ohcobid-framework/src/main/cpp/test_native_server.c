@@ -392,6 +392,37 @@ static void test_vdr_commands_over_tcp(void) {
     oc_server_stop();
 }
 
+
+static void test_bench_concurrent(void) {
+    /*
+     * 并发压测：4 条连接 × 每条 100 帧。
+     * 这同时是**压力测试**与**正确性测试** —— 每条连接都校验回包内容，
+     * 不是只数数量。poll 循环若在并发下有串话/丢帧，这里会挂。
+     */
+    OcBenchResult r;
+    CHECK(oc_server_bench(4, 100, &r) == 0, "bench 返回失败");
+    CHECK(r.ok == 1, "bench 报告有错误连接");
+    CHECK(r.connections == 4, "应有 4 条连接，实为 %d", r.connections);
+    CHECK(r.frames == 400, "应完成 400 帧往返，实为 %llu", (unsigned long long)r.frames);
+    CHECK(r.bytes > 0, "字节数应大于 0");
+    CHECK(r.elapsed_ns > 0, "耗时应大于 0");
+
+    /* 打印一行，方便人眼看数量级（测试不看这个数，但值得记录） */
+    const double secs = (double)r.elapsed_ns / 1e9;
+    const double fps = secs > 0 ? (double)r.frames / secs : 0.0;
+    printf("       bench: %d 连接 × %d 帧 = %llu 帧 / %.3fs = %.0f 帧每秒\n",
+           r.connections, r.frames_per_conn, (unsigned long long)r.frames, secs, fps);
+
+    /* 超过服务端上限时应当被夹住，而不是崩 */
+    CHECK(oc_server_bench(99, 5, &r) == 0, "超上限的 bench 应仍能执行");
+    CHECK(r.connections == OC_SERVER_MAX_PEERS, "应被夹到 %d，实为 %d",
+          OC_SERVER_MAX_PEERS, r.connections);
+
+    /* 参数校验 */
+    CHECK(oc_server_bench(2, 0, &r) != 0, "frames=0 应被拒");
+    CHECK(oc_server_bench(2, 5, NULL) != 0, "out=NULL 应被拒");
+}
+
 int main(void) {
     printf("native_server 宿主集成测试（真起 TCP、真连、真收发）\n");
 
@@ -402,6 +433,7 @@ int main(void) {
     test_two_connections();
     test_stop_is_clean();
     test_vdr_commands_over_tcp();
+    test_bench_concurrent();
 
     printf("\n  通过 %d / 失败 %d\n", g_pass, g_fail);
     return g_fail == 0 ? 0 : 1;

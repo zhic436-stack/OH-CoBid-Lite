@@ -367,6 +367,38 @@ static napi_value VdrStatus(napi_env env, napi_callback_info info) {
     return s;
 }
 
+/** serverBench(conns: number, framesPerConn: number): object|null */
+static napi_value ServerBench(napi_env env, napi_callback_info info) {
+    size_t argc = 2;
+    napi_value argv[2] = {nullptr, nullptr};
+    napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr);
+    int32_t conns = 4;
+    int32_t frames = 100;
+    if (argc > 0) napi_get_value_int32(env, argv[0], &conns);
+    if (argc > 1) napi_get_value_int32(env, argv[1], &frames);
+
+    OcBenchResult r;
+    if (oc_server_bench(conns, frames, &r) != 0) {
+        return nullptr;
+    }
+    napi_value obj = nullptr;
+    napi_create_object(env, &obj);
+    napi_value v = nullptr;
+    napi_create_int32(env, r.connections, &v);
+    napi_set_named_property(env, obj, "connections", v);
+    napi_create_int32(env, r.frames_per_conn, &v);
+    napi_set_named_property(env, obj, "framesPerConn", v);
+    napi_create_int32(env, r.ok, &v);
+    napi_set_named_property(env, obj, "ok", v);
+    napi_create_double(env, (double)r.frames, &v);
+    napi_set_named_property(env, obj, "frames", v);
+    napi_create_double(env, (double)r.bytes, &v);
+    napi_set_named_property(env, obj, "bytes", v);
+    napi_create_double(env, (double)r.elapsed_ns, &v);
+    napi_set_named_property(env, obj, "elapsedNs", v);
+    return obj;
+}
+
 EXTERN_C_START
 static napi_value Init(napi_env env, napi_value exports) {
     napi_property_descriptor desc[] = {
@@ -378,6 +410,7 @@ static napi_value Init(napi_env env, napi_value exports) {
         {"startServer", nullptr, StartServer, nullptr, nullptr, nullptr, napi_default, nullptr},
         {"stopServer", nullptr, StopServer, nullptr, nullptr, nullptr, napi_default, nullptr},
         {"serverStats", nullptr, ServerStats, nullptr, nullptr, nullptr, napi_default, nullptr},
+        {"serverBench", nullptr, ServerBench, nullptr, nullptr, nullptr, napi_default, nullptr},
         {"vdrReset", nullptr, VdrReset, nullptr, nullptr, nullptr, napi_default, nullptr},
         {"vdrTransition", nullptr, VdrTransition, nullptr, nullptr, nullptr, napi_default, nullptr},
         {"vdrStatus", nullptr, VdrStatus, nullptr, nullptr, nullptr, napi_default, nullptr},

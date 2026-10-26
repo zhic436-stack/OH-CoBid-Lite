@@ -29,4 +29,5 @@ export { reportEvent, OhcobidEvents, OhcobidEventParams, OhcobidEventInfo, APP_E
 // 原生层（NAPI / C）—— P1 只有自检函数，P2 起接编解码与传输
 export { nativeAvailable, nativeHello, nativeAdd, codecSelfTest, nativeCodecBench, arktsCodecBench, codecSpeedup,
   nativeServerStart, nativeServerStop, nativeServerStats,
-  nativeVdrReset, nativeVdrTransition, nativeVdrStatus, nativeVdrWalkthrough } from './NativeBridge';
+  nativeVdrReset, nativeVdrTransition, nativeVdrStatus, nativeVdrWalkthrough,
+  nativeServerBench } from './NativeBridge';

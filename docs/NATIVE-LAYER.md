@@ -12,7 +12,7 @@
 | `native_server.c/.h` | TCP 服务端：单线程 `poll` 循环、accept、切帧、回 `ACK:<body>` | **52 项** |
 | `napi_init.cpp` | NAPI 绑定：`encodeFrame` / `decodeFrames` / `codecBench` / `startServer` / `stopServer` / `serverStats` | 设备上验 |
 
-合计 **255 项宿主测试**，`python tools/test_native_host.py` 一条命令跑完，
+合计 **265 项宿主测试**，`python tools/test_native_host.py` 一条命令跑完，
 **不需要鸿蒙 SDK、不需要模拟器、几毫秒出结果**。
 
 ## 二、三个层次，一层比一层外
@@ -123,6 +123,29 @@ FAIL test_native_server.c:135  frames_out 应 >=1，实为 0
 
 **修法不是放宽断言，是等**：加了 `wait_frames_out()`（与 `frames_in` 对称），
 统计是异步更新的，就该按异步的方式验。修完 `OC_DFX_VERBOSE=1` 连跑 15 轮，0 失败。
+
+
+## 三之四、并发吞吐：设备上的数字
+
+**为什么要单独测**：单帧编码 199ns 只说明「编一次有多快」，不说明「服务端能扛多少」。
+而且这个数必须**在设备内**测 —— 从宿主机经 `hdc fport` 打过去，
+测到的瓶颈是端口转发，不是我们的 poll 循环。
+
+`oc_server_bench(conns, frames_per_conn)` 的做法：起一个端口 0 的服务端，
+拉 N 条客户端线程，每线程发 M 帧并逐帧校验回包内容（不是只数数量），最后停掉。
+全程在设备进程内完成。
+
+设备上实测（x86_64 模拟器 / API 26）：
+
+```
+8 连接 × 200 帧 = 1600 帧 / 0.071s = 22599 帧每秒
+```
+
+宿主同一个测试跑出来是 **74,510 帧/秒**。两者量级一致 ——
+说明测的是同一套代码，设备慢是正常的（模拟器 + 相对弱的 CPU）。
+
+**口径**：loopback 上的完整往返（发帧 + 服务端切帧 + 回 ACK + 客户端读回），
+包含帧编解码与 poll 循环，不含网络与 hdc。
 
 ## 三、没做到的那一步：后台服务
 
