@@ -284,7 +284,7 @@ ArkUI 才会在渲染时追踪属性访问。5 处调用全部改掉。
 | 7 | 跨节点容错语义不完整 | ✅ **四个子项都有对应实现/测试**（2026-10-26 复核）：①丢包/延迟/超时 → `tests/test_transport_faults.py`；②乱序与重复 → 同上（F5 重复、F6 乱序）；③**状态不一致检测**已进生产代码 `src/ohcobid/protocol/divergence.py`（分歧 ⇒ `unverifiable`，14 项测试）；④**异常恢复**分两层且都测了 —— **实验级**：`experiments/recover.py` + `tests/test_recover.py` 9 项（含「中断时最后一行是半截 JSON 要跳过」）；**协议级**：`tests/test_unreachable.py` 9 项（F5 无条件阻断、传输错误归 F5、LLM 错误不归 F5、低 domain_match 也阻断 —— 绕开严重度×可靠性×领域匹配的乘积）。**仍然没有的是共识协议**（检出 ≠ 解决），这一点登记在 `tests/test_divergence_detection.py::test_still_no_consensus_protocol` |
 | 9 | HAP 是 unsigned/debug | ✅ **明说**：`HAP-INSTALL.md` 写「适用于模拟器，真机需签名，真机部署未做」|
 | 10 | GSM8K 只 20 题单 seed | ✅ **明说**：`EXTERNAL-BENCHMARK-GSM8K.md` 第 4 节四条边界 |
-| 12 | 主要基于 deepseek-chat | ⚠️ **异构实验已做过**（deepseek + glm + gpt），见 `HETEROGENEITY-RESULT.md`；**但主实验仍是单模型** |
+| 12 | 主要基于 deepseek-chat | ⚠️ **异构实验已做过**（deepseek + glm + gpt），见 `HETEROGENEITY-RESULT.md`；**异构只有小规模对照，主实验仍是单模型** |
 | 13 | 故障注入 6 例去向未交代 | ✅ **已澄清**：`FAULT-INJECTION-LEDGER.md` —— 那 2/类 是 `VALIDATED → ARCHIVED`（修正失败归档）在统计里蒸发，**根因与修法都写了** |
 | 14 | 核心实现与实验实现不一致 | ✅ **已澄清**：`REVIEW-10-RESPONSE.md` 三套 VDR 对照表；README 两处已补指向 `cobid_objection.py` |
 | 15 | 缺真实网络性能与规模测试 | ✅ **明说**：主实验 loopback；DSoftBus 只有桥级 4 条 / 808 字节 |
@@ -299,8 +299,8 @@ ArkUI 才会在渲染时追踪属性访问。5 处调用全部改掉。
 | **arm64 真机未验证** | 没有设备 |
 | ~~**DSoftBus 网关未编译上机**~~ | ✅ **2026-10-25 已解决**：补了 `build-profile.json5` + `hvigorfile.ts`，框架进入构建图，`BUILD SUCCESSFUL`，装进模拟器并 `state #FOREGROUND`（见第三节的更新表）|
 | ~~**UI 状态刷新 bug**~~ | ✅ **已修**：`DeviceRoster` 触发 → `BridgeServer` 转发 → Demo 刷新，设备上注册无崩溃（见 `docs/C13-REALTIME-REFRESH-BLOCKER.md`）。**但「真实上下线触发」仍无法验证**（双模拟器 NAT 发现不到对端）|
-| **主实验逐任务 trace 缺失** | 旧数据没存 `e2e_tasks/`；重跑 900 次要重花钱 |
-| **在线 checker 换 `self_proving` 需重跑** | 替代品已实测（11 题可自证、改坏 25 抓 25），但**主实验仍是同函数**；换成它要重跑 900 次 |
+| ~~**主实验逐任务 trace 缺失**~~ | **部分已补（2026-10-26）**：`results/main-with-meta/e2e_tasks/` 有 90 个逐任务文件（30 题 × 3 方法，含 `answer_text`）；但 **900 次那批仍然只有 `metrics` 汇总**，没有逐任务文件 —— 重跑要重花钱 |
+| **在线 checker 换 `self_proving`** | **已实测（2026-10-26）**：主实验那 90 条里可判的 **60 条 100% 一致、0 误杀 0 漏过**；消融 468 条 **98.3%**（6 误杀 2 漏过 ⇒ 两套判别不是同一判定）；全批次可判 744 条一致率 **95.7%**。**仍然只有一套判别的部分**：`extraction` / `conflict` / `gsm8k-s1`。**900 次那批没有逐任务文件，所以没法这样重评** |
 | **真实网络性能（时延/丢包/并发/长稳）** | 主实验 loopback；DSoftBus 只有桥级验证 |
 | **没有跨节点共识协议** | 不是疏漏，是设计边界：协商是一次性的（不重议、不加轮）。检出分歧（`divergence.py`）≠ 解决分歧；后者要 Paxos/Raft 级别的东西，那是另一个项目 |
 
