@@ -17,7 +17,7 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SKIP_DIRS = ("node_modules", ".git", "oh_modules", ".hvigor", "tools/media", "docs/assets/_audio")
+SKIP_DIRS = ("node_modules", ".git", "oh_modules", ".hvigor", ".codex-build", "tools/media", "docs/assets/_audio")
 LINK_RE = re.compile(r"\]\((?!https?:|mailto:|#)([^)\s]+)\)")
 # 中文词照常匹配；英文标记只认全大写，避免把 Mermaid 的 :::todo / classDef todo 当成 TODO
 PLACEHOLDERS = ("待补", "待定", "占位", "xxx", "暂缺")
@@ -74,6 +74,82 @@ def scan_links(mds):
             if k in text:
                 refs[k] += 1
     return dead, refs
+
+
+#: 反引号里写成文件名的路径：`src/ohcobid/validation/self_proving.py`
+#:
+#: **为什么加这一条**：2026-10-26 核对 REVIEW-3-AI-RESPONSE.md 的引用时，
+#: 手工跑了一遍「文档提到 39 个文件路径，它们真的存在吗」—— 结果全在。
+#: 但那是**临时写脚本跑的**，下次没人跑就不知道了。
+#: 现有的 LINK_RE 只查 markdown 链接 `[x](y)`，查不到反引号里写的路径，
+#: 而文档里大量引用是这种形式，所以它们一直没被检查。
+BACKTICK_PATH_RE = re.compile(
+    r"`([A-Za-z0-9_\-./\\]+\.(?:py|md|json|ets|h|c|txt|docx|png))`"
+)
+
+
+#: 只在这些文档里查反引号路径 —— 它们引用文件是**承诺**，不是举例。
+#:
+#: 为什么不全仓查：2026-10-26 第一版全仓扫，报出 179 处，绝大多数是噪音 ——
+#:   * `AGENTS.md` 写「遇到含 `pyproject.toml` / `requirements.txt` 的项目」——
+#:     那是在给**通用建议**，不是说仓库里有这个文件；
+#:   * Zig 自己的 README 引用它自己的 `include/llvm/Pass.h`；
+#:   * 有些文档写「计划中的文件名」（比如等 openEuler sysroot 才有的 `discovery_service.h`）。
+#:
+#: 这三类从字面上跟「引用错了文件」分不开。所以范围收到「证据与评审回应」：
+#: 这些文档里提到某个文件，就是在说「证据在这儿」，写错就是真问题。
+PATH_CHECKED_DOCS = (
+    "docs/evidence/",
+    "docs/REVIEW-3-AI-RESPONSE.md",
+    "docs/GEMINI-14-RESPONSE.md",
+    "docs/GLM-ITEM-INDEX.md",
+    "docs/OPEN-ITEMS.md",
+    "docs/SELF-PROVING-EXPERIMENT.md",
+)
+
+
+def _path_checked(path):
+    rel = os.path.relpath(path, ROOT).replace("\\", "/")
+    return any(rel == d or rel.startswith(d) for d in PATH_CHECKED_DOCS)
+
+
+def scan_backtick_paths(mds):
+    """反引号里的文件路径必须能找到 —— **只在「引用即承诺」的文档里查**。
+
+    判定：按仓库根、按当前文档目录、或按文件名在仓库里能找到，任一成立即通过。
+
+    第三条是必要的：文档里普遍写 `OPEN-ITEMS.md` 而不写 `docs/OPEN-ITEMS.md`，
+    只按前两条判会制造大量假红（第一版就是这么误报 17 个的 —— 那 17 个全都
+    只是「没写目录」，不是「文件不存在」）。
+    """
+    index = {}
+    for dp, dn, fns in os.walk(ROOT):
+        rel_dir = os.path.relpath(dp, ROOT).replace("\\", "/")
+        if any(s in rel_dir for s in SKIP_DIRS):
+            dn[:] = []
+            continue
+        for fn in fns:
+            index.setdefault(fn.lower(), []).append(rel_dir + "/" + fn)
+
+    missing = []
+    for path in mds:
+        if not _path_checked(path):
+            continue
+        try:
+            text = open(path, encoding="utf-8").read()
+        except Exception:
+            continue
+        rel_md = os.path.relpath(path, ROOT).replace("\\", "/")
+        for m in BACKTICK_PATH_RE.finditer(text):
+            raw = m.group(1).replace("\\", "/")
+            if os.path.exists(os.path.join(ROOT, raw)):
+                continue
+            if os.path.exists(os.path.join(os.path.dirname(path), raw)):
+                continue
+            if os.path.basename(raw).lower() in index:
+                continue
+            missing.append({"in": rel_md, "target": raw})
+    return missing
 
 
 def scan_placeholders(mds):
@@ -154,6 +230,7 @@ def main():
 
     mds = md_files()
     dead, refs = scan_links(mds)
+    bad_paths = scan_backtick_paths(mds)
     placeholders = scan_placeholders(mds)
     big = scan_big_files()
     tracked_count, top_dirs = repo_scale()
@@ -164,11 +241,16 @@ def main():
                     if os.path.exists(os.path.join(ROOT, k)) and refs[k] == 0]
 
     fatal = bool(dead or missing_media or unreferenced or manifest_issues)
-    warn = bool(placeholders or big)
+    warn = bool(placeholders or big or bad_paths)
+    # ⚠️ 反引号路径**只警告不致命**。原因见 scan_backtick_paths 的注释：
+    # 文档里大量「提到一个文件」并不等于「引用它」，两者从字面上分不开。
+    # 2026-10-26 第一版把它设成 fatal，报出 176 处，绝大多数是第三方 README
+    # （Zig 自己的文档引用它自己的文件）和「计划中的文件名」。
 
     report = {
         "markdown_files": len(mds),
         "dead_links": dead,
+        "missing_backtick_paths": bad_paths,
         "required_media_missing": missing_media,
         "required_media_unreferenced": unreferenced,
         "submission_manifest_issues": manifest_issues,
@@ -184,6 +266,9 @@ def main():
         print("[体检] markdown 文件 %d 个" % len(mds))
         print("[死链] %d" % len(dead))
         for d in dead[:20]:
+            print("  ✗ %s → %s" % (d["in"], d["target"]))
+        print("[反引号路径] 找不到 %d" % len(bad_paths))
+        for d in bad_paths[:20]:
             print("  ✗ %s → %s" % (d["in"], d["target"]))
         print("[必需媒体] 缺失 %d · 未被引用 %d" % (len(missing_media), len(unreferenced)))
         for k in missing_media:
