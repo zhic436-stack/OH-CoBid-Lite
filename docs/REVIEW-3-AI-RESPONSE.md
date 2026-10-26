@@ -165,6 +165,33 @@ seeds: [0, 1, 2, 3, 4]              ✓
 
 **说得对。** `docs/CORRECTION-UNDETECTED-RATE.md` 全文就是在承认这一点。
 
+**2026-10-26 补：它现在有实测数据了。**
+
+之前这个模块只是「写好了、有 20 项单元测试」，**从来没对真实数据集跑过**。
+这一轮跑了，而且做了反向测试：
+
+| 项 | 结果 |
+|---|---|
+| 能自证的类别（correct 判过）| `constraint` 3 · `resource` 4 · `knapsack` 2 · `linear` 2 = **11 题** |
+| 判不了的类别（照实返回 ok=False）| `set` 2 · `math` 4 · `extraction` 6 · `conflict` 4（structure_only）|
+| **改坏答案能不能抓** | **抓 25 / 漏 0** |
+
+跑之前先修了两个 bug：
+1. `_PROVERS` 漏注册了 `linear` 与 `knapsack` —— 而这两个类别的 metadata
+   与 `constraint` / `resource` 的 metadata 结构一致（`variables`+`equations` / `items`+`capacity`），对应的 _prove_* 函数早写好了，只是没注册进 `_PROVERS`；
+2. 我自己的测试用 `str(expected)` 传答案，那是 Python repr（单引号）不是 JSON，
+   6 题误报「答案不是 JSON 对象」。
+
+**故意没注册的三个类别**（理由在代码注释里）：
+`set` 的 `metadata.raw.both` **就是标准答案本身**，注册它等于循环论证；
+`math` 的 `raw` 只给中间量，要判对错得写题目专用规则；
+`extraction` 缺 `source_text`。
+
+**边界**：这 11 题来自**合成任务集**（`datasets/slice_*.json`）。
+主实验用的 **GSM8K（`external_gsm8k`）不在此列** —— 算术应用题不重算就验不了答案，
+所以主实验的「0 漏检」**仍然是同函数恒等式**，这一点没有变。
+新增 `tests/test_self_proving_coverage.py`（7 项）守着这些结论。
+
 **本轮的新东西**：`src/ohcobid/validation/self_proving.py`
 —— 对 5 类任务**只用题目自带约束重新推导**（math 重算 / constraint 代入 / resource DP 重算 /
 extraction 查原文 / planning 查依赖），**全程不读 `task.expected`**。
@@ -244,7 +271,7 @@ ArkUI 才会在渲染时追踪属性访问。5 处调用全部改掉。
 | ~~**DSoftBus 网关未编译上机**~~ | ✅ **2026-10-25 已解决**：补了 `build-profile.json5` + `hvigorfile.ts`，框架进入构建图，`BUILD SUCCESSFUL`，装进模拟器并 `state #FOREGROUND`（见第三节的更新表）|
 | ~~**UI 状态刷新 bug**~~ | ✅ **已修**：`DeviceRoster` 触发 → `BridgeServer` 转发 → Demo 刷新，设备上注册无崩溃（见 `docs/C13-REALTIME-REFRESH-BLOCKER.md`）。**但「真实上下线触发」仍无法验证**（双模拟器 NAT 发现不到对端）|
 | **主实验逐任务 trace 缺失** | 旧数据没存 `e2e_tasks/`；重跑 900 次要重花钱 |
-| **在线 checker 换 `self_proving` 需重跑** | 已做出替代品，但未替换主实验 |
+| **在线 checker 换 `self_proving` 需重跑** | 替代品已实测（11 题可自证、改坏 25 抓 25），但**主实验仍是同函数**；换成它要重跑 900 次 |
 | **真实网络性能（时延/丢包/并发/长稳）** | 主实验 loopback；DSoftBus 只有桥级验证 |
 | **没有跨节点共识协议** | 不是疏漏，是设计边界：协商是一次性的（不重议、不加轮）。检出分歧（`divergence.py`）≠ 解决分歧；后者要 Paxos/Raft 级别的东西，那是另一个项目 |
 
