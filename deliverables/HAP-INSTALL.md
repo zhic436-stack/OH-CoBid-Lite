@@ -7,7 +7,7 @@
 | 项 | 值 |
 |---|---|
 | 文件 | `OH-CoBid-Lite-terminal-unsigned.hap` |
-| 大小 | **231.5 KB**（237,103 字节）|
+| 大小 | **236.3 KB**（241,934 字节）|
 | sha256 | `2b8bdf7a2c8778c2d320266a329a2eda0907383481d64485165f8d80748b344b7df9079f981ae8b9adfd1aeda597f1cee3307279db7ed` |
 | bundleName | `com.ohcobid.lite.terminal` |
 | 入口 Ability | `EntryAbility` |

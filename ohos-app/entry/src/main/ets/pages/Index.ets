@@ -258,6 +258,30 @@ struct Index {
     .border({ width: 1, color: '#B8E3FF' })
   }
 
+
+  // 键盘与点击共用的动作（2026-10-26）。
+  // 抽成方法是为了让 onClick 和 onKeyEvent 调同一个入口 —— 两边各写一份迟早会写岔。
+  private askRunOnce(): void {
+    AlertDialog.show({
+      title: '发起一次协商',
+      message: '将在主机侧执行一次离线协商演示（零模型调用），并写入服务端审计。',
+      primaryButton: { value: '取消', action: () => {} },
+      secondaryButton: { value: '确认发起', action: () => { this.runOnce(); } }
+    });
+  }
+
+  private gotoDemo(): void {
+    router.pushUrl({ url: 'pages/DistributedDemo' }).catch((e: Error) => {
+      this.status = '跳转失败：' + e.message;
+    });
+  }
+
+  private loadOfflineBoth(): void {
+    const ctx = getContext(this) as common.UIAbilityContext;
+    this.loadOffline(ctx);
+    this.loadOfflineData(ctx);
+  }
+
   build() {
     Column() {
       Text('OH-CoBid-Lite · 交互终端').fontSize(20).fontWeight(FontWeight.Bold).fontColor('#12304A')
@@ -308,30 +332,59 @@ struct Index {
           this.card({ title: 'Transport / 指标', body: this.overviewText })
           this.card({ title: 'Agent 拓扑', body: this.agentsText })
           this.card({ title: 'Consensus / Lock', body: this.consensusText })
+          // 键盘可达性（2026-10-26）：这五个按钮都加 focusable + onKeyEvent。
+          //
+          // 两个理由，都很实在：
+          // 1. **无障碍**：外接键盘或辅助功能下，按钮必须能被选中并按 Enter/空格触发。
+          //    原来只有 onClick，键盘用户用不了这个界面。
+          // 2. **可测**：这台模拟器的触摸注入完全不可用（用系统弹窗做过对照，
+          //    uinput -T -c 与 uitest uiInput click 都点不动，uinput -K 键盘有效）。
+          //    加了之后，任何按钮都能用 keyEvent 驱动，包括「离线演示」——
+          //    那个按钮填的是 @State costRows，是 bars() 的数据源。
           Row() {
-            Button('刷新').fontSize(14).onClick(() => { this.refresh(); })
-            Button('发起协商').fontSize(14).margin({ left: 10 }).onClick(() => {
-              AlertDialog.show({
-                title: '发起一次协商',
-                message: '将在主机侧执行一次离线协商演示（零模型调用），并写入服务端审计。',
-                primaryButton: { value: '取消', action: () => {} },
-                secondaryButton: { value: '确认发起', action: () => { this.runOnce(); } }
-              });
-            })
-            Button('离线演示').fontSize(14).margin({ left: 10 }).onClick(() => {
-              const ctx = getContext(this) as common.UIAbilityContext;
-              this.loadOffline(ctx);
-              this.loadOfflineData(ctx);
-            })
-            Button('访问留证').fontSize(14).margin({ left: 10 }).onClick(() => { this.loadAccess(); })
+            Button('刷新').fontSize(14)
+              .focusable(true)
+              .onClick(() => { this.refresh(); })
+              .onKeyEvent((event: KeyEvent) => {
+                if (event.type === KeyType.Down && (event.keyCode === 2054 || event.keyCode === 2050)) {
+                  this.refresh();
+                }
+              })
+            Button('发起协商').fontSize(14).margin({ left: 10 })
+              .focusable(true)
+              .onClick(() => { this.askRunOnce(); })
+              .onKeyEvent((event: KeyEvent) => {
+                if (event.type === KeyType.Down && (event.keyCode === 2054 || event.keyCode === 2050)) {
+                  this.askRunOnce();
+                }
+              })
+            Button('离线演示').fontSize(14).margin({ left: 10 })
+              .focusable(true)
+              .onClick(() => { this.loadOfflineBoth(); })
+              .onKeyEvent((event: KeyEvent) => {
+                if (event.type === KeyType.Down && (event.keyCode === 2054 || event.keyCode === 2050)) {
+                  this.loadOfflineBoth();
+                }
+              })
+            Button('访问留证').fontSize(14).margin({ left: 10 })
+              .focusable(true)
+              .onClick(() => { this.loadAccess(); })
+              .onKeyEvent((event: KeyEvent) => {
+                if (event.type === KeyType.Down && (event.keyCode === 2054 || event.keyCode === 2050)) {
+                  this.loadAccess();
+                }
+              })
             // 端侧分布式演示页：直接在设备上跑 @ohcobid/framework 的软总线网关收发帧。
             // 该页已在 main_pages.json 注册；这里只做跳转入口。未在双机环境验证，页面内会明示。
-            Button('端侧分布式').fontSize(14).margin({ left: 10 }).onClick(() => {
-              router.pushUrl({ url: 'pages/DistributedDemo' }).catch((e: Error) => {
-                this.status = '跳转失败：' + e.message;
-              });
-            })
-          }.margin({ top: 12 })
+            Button('端侧分布式').fontSize(14).margin({ left: 10 })
+              .focusable(true)
+              .onClick(() => { this.gotoDemo(); })
+              .onKeyEvent((event: KeyEvent) => {
+                if (event.type === KeyType.Down && (event.keyCode === 2054 || event.keyCode === 2050)) {
+                  this.gotoDemo();
+                }
+              })
+          }.width('100%').margin({ top: 12 })
           this.card({ title: '服务端访问记录（取证）', body: this.accessText })
           if (this.costRows.length > 0) {
             this.bars({ title: '方法对比（随包快照 · phase2A 管线复现轮，非效果对照）：调用次数 / 平均 tokens', rows: this.costRows })
