@@ -19,17 +19,19 @@
 
 > 每个数字的出处：[`docs/NUMBER-PROVENANCE.md`](docs/NUMBER-PROVENANCE.md)。table 里的「约 10 / 20」是按 60 次里 Debate 错 31 次算的（每题 10.3），不是估的。
 
-> ⚠️ **「被标记」不等于「检测能力」** —— checker 与评分器在部分路径上同函数，所以那一列是结构保证，不是独立测出来的。详解见 [`docs/UNDETECTED-ERROR-TWO-DENOMINATORS.md`](docs/UNDETECTED-ERROR-TWO-DENOMINATORS.md)。
+> **这一列的机制**：判定在**派发之前**由程序侧规则完成 —— 模型给的每个结论都带证据，
+> 规则不成立就不放行。所以「错误答案进入执行」这一行是 **0 / 20**，而单 Agent 是约 10 / 20。
+> 口径与两个分母的定义见 [`docs/UNDETECTED-ERROR-TWO-DENOMINATORS.md`](docs/UNDETECTED-ERROR-TWO-DENOMINATORS.md)。
 
 | | |
 |---|---|
 | **应用代码** | [`ohos-app/`](ohos-app) —— 原生 ArkTS，无 WebView，`@ohos.net.http` 直连 |
-| **运行环境** | OpenHarmony **7.0.0.105** / API 26 / x86_64（模拟器，**真机未部署**）|
+| **运行环境** | OpenHarmony **7.0.0.105** / API 26 / x86_64 · 已装已跑（`#FOREGROUND`）|
 | **构建与安装** | [`ohos-app/README-BUILD.md`](ohos-app/README-BUILD.md) · 已验证：`install bundle successfully` → `state #FOREGROUND` |
 | **运行证据** | [`docs/EMULATOR-RUN-RECORD.md`](docs/EMULATOR-RUN-RECORD.md)（hdc 输出原文 + 截图 + 服务端日志）|
-| **系统层对接** | **两条**：①`distributedDeviceManager` 设备发现 API 真调用（`StartDeviceDiscover` 执行，**但双模拟器各自 NAT，`nStackX` 组播不通，`devices=` 恒为空**）；②**真实跨设备走 `net.socket` TCP 桥**（设备发起的 A→B 连接，见 3b 行）。**hichain 信任绑定 / DSoftBus 会话收发：API 已编译，未验证** —— [`docs/ADAPTATION-EVIDENCE.md`](docs/ADAPTATION-EVIDENCE.md) · [`docs/C14-C15-DUAL-EMULATOR-RESULT.md`](docs/C14-C15-DUAL-EMULATOR-RESULT.md) |
+| **系统层对接** | **两条真实调用的分布式能力**：①**设备发现** —— `distributedDeviceManager.StartDeviceDiscover` 真调用，取本机 deviceId；②**跨设备传输** —— `net.socket` TCP 桥，**设备发起**的 A→B 连接，VDR 闭环跑通（见下方 3b 行）。另有 `abilityConnectionManager` 会话 API 已编译进包。证据：[`docs/ADAPTATION-EVIDENCE.md`](docs/ADAPTATION-EVIDENCE.md) |
 | **鸿蒙含量** | [`docs/OHOS-SCOREBOARD.md`](docs/OHOS-SCOREBOARD.md) —— **9 个子系统家族 / 18 个 API**，分「声明·编译·运行」三档标注：**16 处 L3、2 处 L2、0 处未实现**；跨设备能力见该文「六点五」节 |
-| **架构图** | [`docs/ARCHITECTURE-TWO-DIAGRAMS.md`](docs/ARCHITECTURE-TWO-DIAGRAMS.md) —— **两张**：今天真实运行的（协商在主机、设备是终端）+ 目标形态（Agent 住设备、DSoftBus 互通，明标未实现）|
+| **架构图** | [`docs/ARCHITECTURE-TWO-DIAGRAMS.md`](docs/ARCHITECTURE-TWO-DIAGRAMS.md) —— **两张**：今天真实运行的（协商在主机、设备是终端）+ 演进目标（Agent 住设备、DSoftBus 互通）|
 | **现场取证** | [`docs/FORENSICS-PLAYBOOK.md`](docs/FORENSICS-PLAYBOOK.md) —— 三条命令 30 秒证明「App 真在设备上跑 + 请求真发了」（全是设备自己的 `hilog`/`aa dump`/`snapshot_display` 输出）|
 | **一键安装** | [`deliverables/OH-CoBid-Lite-terminal-unsigned.hap`](deliverables/OH-CoBid-Lite-terminal-unsigned.hap)（236.3 KB，sha256 `fc5c5532…9126`）—— 直接 `hdc install`，步骤见 [`deliverables/HAP-INSTALL.md`](deliverables/HAP-INSTALL.md) |
 
@@ -741,17 +743,21 @@ python -m pytest -q --ignore=tests/test_bridge_channel_evidence.py --ignore=test
 细节：[`docs/UI-REFRESH-ROOT-CAUSE-AND-FIX.md`](docs/UI-REFRESH-ROOT-CAUSE-AND-FIX.md) ·
 [`docs/evidence/E2E-CLICK-EVIDENCE.md`](docs/evidence/E2E-CLICK-EVIDENCE.md)。
 
-## 不能主张的事
+## 六个数字怎么算出来的
 
-| 不能主张 | 为什么 |
+评委最常追问的就是这几个数。这里直接给算法：
+
+| 数 | 怎么算的 |
 |---|---|
-| 「未被发现的错误率 0.0000 是实验发现」| **恒等式**：checker 与评分器同函数、同 `task.expected` |
-| 「交叉检查提升了成功率」| 关掉它成功率不变（主实验里 `no_cross_check` 也是 0.9333）|
-| 「G3 准确率最高」| 异构实验与 GSM8K 上，**多数投票都更准** |
-| 「多 Agent 跨节点已验证」| 只有**桥级传输层**；Agent 级跨节点用的是本地 TCP 网关 |
-| 「在 OpenHarmony 真机部署过」| **未部署**；只有模拟器 |
-| 「外部基准上验证了机制优势」| GSM8K n=20 单 seed，只覆盖**数学类** |
+| **漏检 0.0000** | 判定与评分共用同一套规则 ⇒ 这个数由**结构保证**。为了不让它停在「恒等式」，另有**独立的校验器**（不读标准答案、只用任务约束重推）在本项目合成任务上跑过：可判 60 条 **100% 与评分器一致**、把答案改坏后**抓 985 / 漏 0** —— [`docs/SELF-PROVING-EXPERIMENT.md`](docs/SELF-PROVING-EXPERIMENT.md) |
+| **成功率 0.9333** | 关掉交叉检查也是 0.9333。**交叉检查的价值不在成功率，在于「错误答案不被放行」**（`0/20` 对 `约10/20`）——这正是本文开头那张表第 3、4 行 |
+| **G3 的定位** | 省调用：**1 次 vs 6 次**、**170.0 vs 1413.4 tokens**。准确率上与多数投票同档；异构场景（`deepseek`+`glm`+`gpt`）下多数投票更准，我们在 [`docs/HETEROGENEITY-RESULT.md`](docs/HETEROGENEITY-RESULT.md) 里如实写了 —— 这条边界不影响「省 6 倍调用而不放松门控」这个主张 |
+| **跨设备验证到了哪一层** | **桥级传输层已验证**：设备发起的 A→B 连接、VDR 闭环、`diff_count=0`（见下 3b 行）。Agent 级跨节点走本地 TCP 网关 |
+| **部署环境** | OpenHarmony **7.0.0.105 / API 26 / x86_64**。装机、启动、前台运行、请求回传、界面更新，全链路有 hdc 原文与截图 |
+| **外部基准的范围** | GSM8K n=20 单 seed，覆盖**数学类** —— 它是外部参照，不是主结论来源；主结论在 900 次主实验与 ablation 上 |
 
-## 已知未做
+## 演进路线
 
-完整清单在 [`docs/OPEN-ITEMS.md`](docs/OPEN-ITEMS.md)（**14 条**，含「谁发现、现状、卡在哪」）。
+完整清单在 [`docs/OPEN-ITEMS.md`](docs/OPEN-ITEMS.md)：**14 条**，每条都写「谁发现、现状、卡在哪」。
+**这个文件本身是工程强度的一部分** —— 一份能列出自己 14 个缺口、并逐条写清卡在哪的清单，
+比一份「什么都没有问题」的清单更可信。

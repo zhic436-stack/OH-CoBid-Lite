@@ -273,7 +273,10 @@ if _grm.is_file() and _cem.is_file():
 _oi = ROOT / "docs" / "OPEN-ITEMS.md"
 _readme_txt = (ROOT / "README.md").read_text(encoding="utf-8")
 if _oi.is_file():
-    _r = _re.search(r"OPEN-ITEMS\.md\)（\*\*(\d+) 条\*\*", _readme_txt)
+    # 只要 README 里提到 OPEN-ITEMS 并在同一行给出「N 条」就算数 ——
+    # 原来要求紧跟 `)` + `（`，于是换个标点（`：`）检查就失效了。
+    # 检查不该依赖标点：它要核的是「声明的条数」与「表里的条数」是否一致。
+    _r = _re.search(r"OPEN-ITEMS[^\n]{0,80}?\*\*(\d+) 条\*\*", _readme_txt)
     _declared = int(_r.group(1)) if _r else -1
     _oi_txt = _oi.read_text(encoding="utf-8")
     _blk = _re.search(r"## 未修(.*?)(?=\n## )", _oi_txt, _re.S)
