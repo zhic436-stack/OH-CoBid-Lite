@@ -512,6 +512,36 @@ if _report.is_file() and _ver.is_file():
     _declared_t = _mt.group(1) if _mt else "?"
     check("检查报告里的测试数 == 实际收集数",
           f"报告 {_declared_t} / 实收集 {_tot}", _declared_t == str(_tot))
+
+    # ── 16. 十六进制串长度必须是 64 位（sha256）────────────────────────
+    #
+    # **为什么加这条**：2026-10-27 发现两份交付文档里写着被拼坏的哈希 ——
+    #   deliverables/HAP-INSTALL.md:11    102 个字符
+    #   docs/OHOS-SCOREBOARD.md:116       109 个字符
+    # 两次都是我早前批量替换哈希的脚本留下的（替换了前缀，尾巴没删）。
+    # 因为它不是 64 位，所有 64 位正则都匹配不上，于是它一直躺着，
+    # 而原来那条「报告里的 sha256 == 文件实际值」只查 README，查不到这两处。
+    #
+    # 规则很窄：**只看长度 65..130 的纯十六进制串**。这个长度区间只有一种解释 ——
+    # 两个哈希粘在一起。真正的长哈希（比如 git blob 用 40，sha256 用 64）不会落进来。
+    # 所以它不像「推断性措辞」「占位」那样会误报 —— 这是规则能表达的那一类判断。
+    _SUSPECT = _re.compile(r"\b[0-9a-f]{65,130}\b")
+    _bad_hex = []
+    for _f in sorted((ROOT / "docs").rglob("*.md")) + [ROOT / "README.md"]:
+        if not _f.is_file():
+            continue
+        _rels = _f.relative_to(ROOT).as_posix()
+        if _rels.startswith(("engine/", "docs/evidence/qemu-runs/")):
+            continue
+        try:
+            _txt = _f.read_text(encoding="utf-8", errors="ignore")
+        except OSError:
+            continue
+        for _i, _line in enumerate(_txt.split("\n"), 1):
+            for _m in _SUSPECT.finditer(_line):
+                _bad_hex.append(f"{_rels}:{_i} len={len(_m.group(0))}")
+    check("十六进制串长度都是 64（没有被拼坏的哈希）",
+          ("; ".join(_bad_hex[:3]) if _bad_hex else "0 处"), not _bad_hex)
 # ── 输出 ─────────────────────────────────────────────────────────
 w = max(len(c) for c, _, _, _ in rows) if rows else 10
 print("=" * (w + 44))
