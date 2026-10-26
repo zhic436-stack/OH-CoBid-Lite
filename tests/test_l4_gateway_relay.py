@@ -169,6 +169,25 @@ def test_relay_routes_cross_device_and_local_messages_without_payload_evidence(t
         assert transports[1].send(_message("agent_B", "agent_C")).ok is True
         assert transports[2].recv(timeout=2.0) is not None
 
+        # 计数是**异步**更新的：ACK 走的是与刚才 recv 同一批 socket，
+        # 应用消息到达时 ACK 可能还没被数进去。立刻断言是竞态——
+        # 2026-10-27 实测：本地 25 轮里挂 1 次，报 `assert 1 >= 2`（local_delivered）。
+        #
+        # 修法与 hello 注册那段（上面那个 while）一致：**等**，不是放宽断言。
+        # 三个计数一起等，避免只等好了一个、另外两个还在窗口里。
+        limit = time.monotonic() + 2.0
+        while True:
+            summary = relay.evidence()["summary"]
+            if (
+                summary["cross_device_sent"] >= 2
+                and summary["cross_device_received"] >= 2
+                and summary["local_delivered"] >= 2
+            ):
+                break
+            if time.monotonic() >= limit:
+                break
+            time.sleep(0.01)
+
         evidence = relay.evidence()
         assert evidence["summary"]["cross_device_sent"] >= 2  # application message + ACK
         assert evidence["summary"]["cross_device_received"] >= 2
