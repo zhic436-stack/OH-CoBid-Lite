@@ -1,0 +1,121 @@
+# 原生层：C 代码在鸿蒙上做了什么、到哪一步
+
+> 这一层是本轮新增的。之前整个仓库一行 native 代码都没有：
+> 17 个框架 kit 是**应用层使用框架**，而**应用进程里自己写的 C、
+> 被 ArkTS 通过 NAPI 调过去**，一直空白。
+
+## 一、三块东西
+
+| 文件 | 是什么 | 宿主测试 |
+|---|---|---|
+| `frame_codec.c/.h` | 分帧编解码：`[4 字节大端长度][UTF-8 body]`，`MAX_FRAME_BYTES = 1<<20` | **76 项** |
+| `native_server.c/.h` | TCP 服务端：单线程 `poll` 循环、accept、切帧、回 `ACK:<body>` | **52 项** |
+| `napi_init.cpp` | NAPI 绑定：`encodeFrame` / `decodeFrames` / `codecBench` / `startServer` / `stopServer` / `serverStats` | 设备上验 |
+
+合计 **128 项宿主测试**，`python tools/test_native_host.py` 一条命令跑完，
+**不需要鸿蒙 SDK、不需要模拟器、几毫秒出结果**。
+
+## 二、三个层次，一层比一层外
+
+### ① 编解码：与 ArkTS 逐字节一致
+
+设备上实测（x86_64 模拟器 / API 26）：
+
+```
+对照 identical:5:9 · C 199ns vs ArkTS 6030ns = 30.3x (n=100000,chk=1)
+```
+
+- `identical:5:9` —— 同一串 body，C 与 ArkTS 编出来的帧**逐字节相同**（body 5 字节，帧 9 字节）
+- `30.3x` —— 同一件事，C 199 纳秒 / ArkTS 6,030 纳秒
+- `n=100000` —— 10 万轮，相对误差约 0.03%
+- `chk=1` —— 累加变量参与输出，排除编译器把循环体消掉
+
+**测量口径说清楚**：C 侧用 `clock_gettime(CLOCK_MONOTONIC)`；
+ArkTS 侧**只有毫秒时钟**（`systemDateTime.TimeType` 只有 `STARTUP`/`ACTIVE`），
+所以精度靠轮数堆出来。早先用 2000 轮只得 7 个刻度，那个 20.3x 方向对、位数不可信。
+
+### ② TCP 服务端：自己持有 socket、自己跑事件循环
+
+设备上启动后界面显示「服务端口 39481」。宿主 `hdc fport tcp:19999 tcp:39481` 之后：
+
+```
+发送 '[1,4]'  →  收到 'ACK:[1,4]'
+半包发送      →  收到 'ACK:hello-half'      ← 拆两次发，服务端自己拼回
+三帧一次写    →  ['ACK:a', 'ACK:bb', 'ACK:ccc']
+并发两条      →  'ACK:from-one' / 'ACK:from-two'
+```
+
+⇒ **一个 emulator 外面的进程，穿过端口转发，连进设备里我们写的 C 服务端，
+真的收发帧、真的重组半包、真的并发服务。**
+
+线程模型：一个 `poll` 线程，500ms 超时（这样 `stop` 能在半秒内被看到，不用自唤醒管道）。
+计数器只有一个写者，读方拿到的可能差一两帧 —— **刻意的简化，不装作没有**。
+
+### ③ 宿主集成测试：真起 TCP、真连、真收发
+
+`test_native_server.c` 不是 mock：它 `socket()` + `connect()` 连自己起的服务端，
+覆盖 accept / 单帧往返 / **半包重组** / 三帧一次写 / 两条并发 / start-stop-start。
+
+**变异测试**：把 C 代码改坏五处（大端写成小端、半包判断 `<` 改 `<=`、三处检查删掉），
+**五个变异全部被抓**。能不过的测试才有意义。
+
+## 三、没做到的那一步：后台服务
+
+**想做的事**：把服务端挪进 `AppServiceExtensionAbility`，让**界面关掉后服务仍然活着**。
+那是「应用内服务」与「系统管理服务」的分界。
+
+**实测结果：这个模拟器镜像不支持。**
+
+```
+startAppServiceExtensionAbility(want)
+  → 服务拉起失败: Capability not support.
+```
+
+查过 SDK：`AppServiceExtensionAbility` 是 `@since 20` 的接口，
+`onRequest` 的注释明确写着由 `UIAbilityContext.startAppServiceExtensionAbility()` 拉起
+（**不是** `startAbility` —— 用后者会报 `Incorrect ability type.`）。
+
+两种写法都试过：
+
+| 写法 | 结果 |
+|---|---|
+| `ctx.startAbility(want)` | `Incorrect ability type.` |
+| `ctx.startAppServiceExtensionAbility(want)`，`exported: false` | `Capability not support.` |
+| 同上，`exported: true` | `Capability not support.` |
+
+**⇒ 这是镜像能力限制，不是配置错误。** 当前环境能做到的边界是：
+**服务端随 UIAbility 存活；界面销毁时它一起停。**
+
+代码里保留了注释说明这一点，`module.json5` 里的 `extensionAbilities` 已移除 ——
+**留一个跑不起来的声明在交付物里比没有更糟。**
+
+## 四、为什么这层值得单独写文档
+
+因为它和「多调几个框架 API」不是一回事：
+
+| | 调框架 API | 这一层 |
+|---|---|---|
+| 代码在哪跑 | ArkTS 运行时里 | **应用进程里的原生线程** |
+| 谁持有 socket | 框架 | **我们** |
+| 出错怎么查 | 看 ArkTS 异常 | **看 `errno` 与 `poll` 返回值** |
+| 能不能在宿主测 | 不能（要设备） | **能，128 项几毫秒跑完** |
+
+## 五、复跑
+
+```bash
+# ① 宿主测试（不需要 SDK / 模拟器）
+python tools/test_native_host.py
+
+# ② 构建（需要 DevEco SDK）
+cd ohos-app
+DEVECO_SDK_HOME=<sdk> node <hvigorw.js> assembleHap --mode module -p product=default --no-daemon
+
+# ③ 设备验证
+hdc install -r entry/build/default/outputs/default/entry-default-unsigned.hap
+hdc shell "aa start -a EntryAbility -b com.ohcobid.lite.terminal"
+# 界面会显示「原生层（NAPI / C）」与「原生 TCP 服务端」两张卡片，后者带端口号
+
+# ④ 从宿主连进去（端口换成界面上显示的那个）
+hdc fport tcp:19999 tcp:<界面上的端口>
+python tools/test_native_host.py --remote 19999   # 见脚本说明
+```

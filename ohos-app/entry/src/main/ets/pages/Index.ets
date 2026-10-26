@@ -12,6 +12,7 @@ import http from '@ohos.net.http';
 import router from '@ohos.router';
 import resourceManager from '@ohos.resourceManager';
 import common from '@ohos.app.ability.common';
+import { Want } from '@kit.AbilityKit';
 import util from '@ohos.util';
 import { base, runOncePath, parseOverview, overviewLines } from '../common/contract';
 import { nativeAvailable, nativeHello, nativeAdd, codecSelfTest, codecSpeedup,
@@ -70,11 +71,19 @@ struct Index {
     // P2 验收：同一串 body，C 与 ArkTS 编出来的帧逐字节比
     const cmp: string = codecSelfTest('[1,4]');
     const bench: string = codecSpeedup(100000, 300);
-    // 起原生 TCP 服务端：port=0 让内核挑，拿回实际端口显示出来
-    const port: number = nativeServerStart(0);
-    const srv: string = port > 0 ? `服务端口 ${port}` : '服务启动失败';
     this.nativeText = `${s} · add=${v} · 对照 ${cmp} · ${bench}`;
-    this.serverText = srv;
+    /*
+     * 起原生 TCP 服务端：port=0 让内核挑，拿回实际端口显示出来。
+     *
+     * 试过把它挪进 AppServiceExtensionAbility（界面关了服务还在），
+     * 但这个模拟器镜像**不支持 appService 类型** ——
+     * startAppServiceExtensionAbility 直接报 `Capability not support.`，
+     * 加 exported: true 也一样。所以退回 UIAbility 内启动：
+     * 服务端随界面存活，这是当前环境能做到的边界。
+     * 详见 docs/NATIVE-LAYER.md 的「没做到的那一步」。
+     */
+    const port: number = nativeServerStart(0);
+    this.serverText = port > 0 ? `服务端口 ${port}（随界面存活）` : '服务启动失败';
   }
 
   private base(): string {
