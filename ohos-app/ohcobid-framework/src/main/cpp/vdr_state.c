@@ -6,6 +6,8 @@
  */
 #include "vdr_state.h"
 
+#include "oc_dfx.h"
+
 /* 用下标循环拷字符串，不依赖 <string.h> —— 与 frame_codec 同理，
  * 让这一层在最小 libc 环境里也能编。 */
 static void copy_into(char *dst, size_t cap, const char *src) {
@@ -128,6 +130,8 @@ int oc_vdr_transition(oc_vdr_objection *o, oc_vdr_status to, const char *exit_re
         }
     }
     if (!found) {
+        OC_LOG_W(OC_TAG_VDR, "illegal transition %s -> %s rejected",
+                 oc_vdr_status_name(o->status), oc_vdr_status_name(to));
         return OC_VDR_ERR_ILLEGAL;
     }
 
@@ -136,6 +140,8 @@ int oc_vdr_transition(oc_vdr_objection *o, oc_vdr_status to, const char *exit_re
         /* 不静默丢审计记录：宁可报错让上层知道历史装不下了 */
         return OC_VDR_ERR_HISTORY_FULL;
     }
+    OC_LOG_I(OC_TAG_VDR, "transition %s -> %s (history=%zu)",
+             oc_vdr_status_name(o->status), oc_vdr_status_name(to), o->history_len + 1);
     o->status = to;
     o->history[o->history_len++] = to;
     if (exit_reason != NULL) {

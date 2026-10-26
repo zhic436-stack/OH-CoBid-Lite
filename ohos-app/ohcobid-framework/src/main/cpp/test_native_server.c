@@ -75,6 +75,31 @@ static int wait_frames_in(uint64_t want) {
 
 /* ---------- 测试 ---------- */
 
+/**
+ * 等 frames_out 涨到期望值（最多 2 秒）。
+ *
+ * **为什么需要这个**：服务端的 frames_out 是在 write 返回之后才自增的。
+ * 客户端读到回包的那一刻，服务端可能还没执行到那行自增 ——
+ * 于是「读到了回包」与「统计已更新」之间有一个微秒级的窗口。
+ *
+ * 这个窗口就是 `flutter` 的来源：2026-10-27 一次偶发失败里，
+ * frames_out 读到 0（`test_native_server.c:135`），重跑就好。
+ * 当时没复现出来，直到给服务端加原生日志（日志变慢）之后它变成常驻可复现。
+ *
+ * 修法不是放宽断言，而是**等**：统计是异步更新的，就该按异步的方式验。
+ */
+static int wait_frames_out(uint64_t want) {
+    OcServerStats st;
+    for (int i = 0; i < 200; i++) {
+        oc_server_stats(&st);
+        if (st.frames_out >= want) {
+            return 1;
+        }
+        usleep(10 * 1000);
+    }
+    return 0;
+}
+
 static void test_start_stop(void) {
     /* port=0：让内核挑一个，验证我们能把实际端口读回来 */
     CHECK(oc_server_start(0) == 0, "start 失败");
@@ -128,8 +153,9 @@ static void test_roundtrip_single(void) {
     rbody[rlen] = '\0';
     CHECK(strcmp((const char *)rbody, "ACK:[1,4]") == 0, "回包内容错: %s", rbody);
 
-    /* 统计应当对得上 */
+    /* 统计是异步更新的：先等，再断言（不是放宽断言，是尊重竞态） */
     CHECK(wait_frames_in(1), "frames_in 未涨到 1");
+    CHECK(wait_frames_out(1), "frames_out 未涨到 1");
     oc_server_stats(&st);
     CHECK(st.frames_in >= 1, "frames_in 应 >=1，实为 %llu", (unsigned long long)st.frames_in);
     CHECK(st.frames_out >= 1, "frames_out 应 >=1，实为 %llu", (unsigned long long)st.frames_out);

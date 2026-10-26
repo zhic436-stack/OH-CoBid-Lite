@@ -13,4 +13,7 @@ add_library(ohcobid_native SHARED
     vdr_state.c
 )
 
-target_link_libraries(ohcobid_native PUBLIC libace_napi.z.so)
+# 原生 DFX：启用 hilog（宿主测试不定义这个宏，宏自动降级为空操作）
+target_compile_definitions(ohcobid_native PRIVATE OC_HAS_HILOG=1)
+
+target_link_libraries(ohcobid_native PUBLIC libace_napi.z.so libhilog_ndk.z.so)

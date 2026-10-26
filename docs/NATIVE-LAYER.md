@@ -80,6 +80,50 @@ python tools/test_native_host.py --sanitize
 
 能不过的检查才有意义 —— 这一条用来确认消毒器不是摆设（上表就是实测记录）。
 
+
+## 三之三、原生 DFX：日志由 C 自己写
+
+之前 `hilog` 里那条 `A0c0b1/native: hello -> ...` 是 **ArkTS 发的** ——
+只是 tag 里带了 "native" 两个字。看起来像原生在说话，其实不是。
+
+现在 C 代码用 `OC_HAS_HILOG` 分支直接调 `OH_LOG_Print`，**domain 0x0C0B、标签 OCSRV / OCVDR**。
+设备上实测（`hilog -x | grep -E 'OCSRV|OCVDR'`）：
+
+```
+A00c0b/OCSRV: listening on 127.0.0.1:36545
+A00c0b/OCVDR: transition OPEN -> VERIFYING (history=2)
+A00c0b/OCVDR: transition VERIFYING -> VALIDATED (history=3)
+A00c0b/OCVDR: transition VALIDATED -> RESOLVED (history=4)
+A00c0b/OCVDR: illegal transition RESOLVED -> OPEN rejected
+```
+
+**与 ArkTS 的 `A0c0b1/native` 是两套**：domain 不同（`A00c0b` vs `A0c0b1`）、
+标签不同、来源不同。最后一条是 WARN —— 非法迁移在日志里也留痕。
+
+### 一个格式兼容的坑
+
+OHOS 的 `OH_LOG_Print` 要求格式串写 `%{public}s` 才打印内容，否则脱敏成 `<private>`。
+但 `%{public}` 是 OHOS 专有语法，宿主 clang / zig 直接报 `-Wformat` 错，宿主测试因此编不过。
+
+**做法**：`oc_dfx.h` 里调用方只写普通 `%d` / `%s`，本层先 `vsnprintf` 成完整字符串，
+再用固定的 `%{public}s` 交给 hilog。**OHOS 的格式规则不外泄到业务代码**，
+宿主也能编 —— 宿主上降级为 stderr，且只在 `OC_DFX_VERBOSE=1` 时才打。
+
+### 顺带找出了那个说不清的偶发失败
+
+加日志之后测试变慢，之前「重跑就过」的偶发失败变成**常驻可复现**：
+
+```
+FAIL test_native_server.c:135  frames_out 应 >=1，实为 0
+```
+
+**根因是竞态**：服务端的 `frames_out` 在 write 返回**之后**才自增；
+客户端读到回包的那一刻，服务端可能还没走到那行自增。
+「读到回包」与「统计已更新」之间有一个微秒级窗口。
+
+**修法不是放宽断言，是等**：加了 `wait_frames_out()`（与 `frames_in` 对称），
+统计是异步更新的，就该按异步的方式验。修完 `OC_DFX_VERBOSE=1` 连跑 15 轮，0 失败。
+
 ## 三、没做到的那一步：后台服务
 
 **想做的事**：把服务端挪进 `AppServiceExtensionAbility`，让**界面关掉后服务仍然活着**。

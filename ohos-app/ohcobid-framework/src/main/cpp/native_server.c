@@ -11,6 +11,7 @@
 #include <string.h>
 
 #include "frame_codec.h"
+#include "oc_dfx.h"
 #include "oc_posix_compat.h"
 #include "vdr_state.h"
 
@@ -87,6 +88,7 @@ static void handle_bytes(Peer *p, const uint8_t *data, size_t len) {
     if (n < 0) {
         /* 帧长度非法 => 字节流已错位，断开重连比继续猜安全 */
         g_last_error = n;
+        OC_LOG_E(OC_TAG_SERVER, "bad frame length, closing peer: err=%d", n);
         close_peer(p);
         return;
     }
@@ -114,6 +116,8 @@ static void handle_bytes(Peer *p, const uint8_t *data, size_t len) {
             memcpy(reply + plen, frames[i], lens[i]);
             rlen = plen + lens[i];
         }
+        OC_LOG_I(OC_TAG_SERVER, "frame in #%llu len=%u -> %s",
+                 (unsigned long long)g_frames_in, lens[i], reply);
         if (OC_HEADER_BYTES + rlen > sizeof(out)) {
             g_last_error = -12; /* 单帧太大，放不进回包缓冲 */
             close_peer(p);
@@ -195,6 +199,8 @@ static void *server_main(void *arg) {
                         g_accepted++;
                         g_peers++;
                         placed = 1;
+                        OC_LOG_I(OC_TAG_SERVER, "peer accepted fd=%d peers=%d",
+                                 cfd, g_peers);
                         break;
                     }
                 }
@@ -304,6 +310,8 @@ int oc_server_start(uint16_t port) {
     g_stop = 0;
     g_running = 1;
 
+    OC_LOG_I(OC_TAG_SERVER, "listening on 127.0.0.1:%d", (int)g_port);
+
     if (pthread_create(&g_thread, NULL, server_main, NULL) != 0) {
         g_running = 0;
         close(g_listen_fd);
@@ -321,6 +329,9 @@ void oc_server_stop(void) {
     /* 线程最长 500ms 后看到 g_stop（poll 超时） */
     pthread_join(g_thread, NULL);
     g_running = 0;
+    OC_LOG_I(OC_TAG_SERVER, "stopped (accepted=%llu frames=%llu/%llu)",
+             (unsigned long long)g_accepted, (unsigned long long)g_frames_in,
+             (unsigned long long)g_frames_out);
 }
 
 int oc_server_stats(OcServerStats *out) {
