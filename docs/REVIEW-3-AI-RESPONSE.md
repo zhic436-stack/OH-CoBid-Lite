@@ -205,9 +205,19 @@ seeds: [0, 1, 2, 3, 4]              ✓
 3. `_prove_constraint` 在 `equations` 为空时**空集合恒真**，任何格式合法的答案都放行。
    已加守卫。
 
-**边界**：这 11 题来自**合成任务集**（`datasets/slice_*.json`）。
-主实验用的 **GSM8K（`external_gsm8k`）不在此列** —— 算术应用题不重算就验不了答案，
-所以主实验的「0 漏检」**仍然是同函数恒等式**，这一点没有变。
+**边界（2026-10-26 修正）**：~~主实验用的 GSM8K 不在此列~~ —— **这句是错的，已改。**
+
+主实验的任务类别是 `math / constraint / resource / extraction / conflict / planning`，
+**都是本项目自己的合成任务**；GSM8K 只是单独一个 `gsm8k-s1` 外部基准批次（60 条）。
+
+在实际主实验数据（`results/main-with-meta/e2e_tasks`，90 条）上重评：
+可判的 **60 条 100% 一致、0 误杀 0 漏过**；消融 468 条 98.3%（6 误杀 2 漏过）。
+**⇒ 在合成任务上，两套判别不是同一个判定。**
+
+仍然只有一套判别的部分，照实说：
+`extraction`（缺 `source_text`）· `conflict`（只做结构检查）· `gsm8k-s1`（算术应用题无第二解法）。
+**这三类的「0 漏检」还是同函数恒等式。**
+另外 **900 次主实验没有逐任务文件**，`main-with-meta` 只有 90 条，用它推 900 次是外推。
 完整方法、逐类数据、复算脚本见 [`SELF-PROVING-EXPERIMENT.md`](SELF-PROVING-EXPERIMENT.md)。
 新增 `tests/test_self_proving_coverage.py`（7 项）守着这些结论。
 
