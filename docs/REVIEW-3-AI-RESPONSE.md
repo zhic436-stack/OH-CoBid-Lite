@@ -194,6 +194,12 @@ ArkUI 才会在渲染时追踪属性访问。5 处调用全部改掉。
 **设备验证（Mate X7）**：按 Enter 前界面「未连接」；按后显示「已连接」且文本里出现
 `469`（响应体长度，与 gemini 当时说的 469 一致）与 `transport` 字段。
 
+**2026-10-26 补：真实点击也验完了。** 后来发现宿主机的 `Emulator.exe` 自己有
+`-uiLayout` / `-click <widgetId>` 这套接口（绕开 hdc），于是做了端到端的一次：
+`-click 38`（刷新）→ `Text 未连接` 变成 `Text 已连接 · 469 字节`，NETSTACK=2。
+**这是「点下去→发请求→解析→界面更新」整条链路的证据，用的是真实触摸事件。**
+见 docs/EMULATOR-CLICK-CHANNEL.md。
+
 **过程里还有两件事值得记**：
 - 前两轮点不动，不是 App 的问题 —— 我用**系统弹窗**做对照，证明 `uinput -T -c` 与
   `uitest uiInput click` 在两台模拟器上**都点不动**，`uinput -K` 键盘有效。
