@@ -13,7 +13,7 @@
 | 实际调用的 API 家族 | **15 个**（`net.http`、`net.socket`、`distributedDeviceManager`、`abilityConnectionManager`、`cryptoFramework`、`ability.common`、`UIAbility`、`abilityAccessCtrl`、`resourceManager`、`router`、`util`、ArkUI、`window`、`hilog`、`hiTraceChain`、`hiTraceMeter`）|
 | API 调用点（含重复） | **23 处** |
 | **编译通过**的调用点 | **23 处**（2026-10-25 16:52 BUILD SUCCESSFUL）|
-| **运行验证**的调用点 | **16 处 L3**；**2 处 L2**（`abilityConnectionManager`、`window`）；**0 处未实现** |
+| **运行验证**的调用点 | **17 处 L3**；**1 处 L2**（`abilityConnectionManager`）；**0 处未实现** |
 | 声明的权限 | **2 个** |
 
 ---
@@ -40,7 +40,7 @@
 | **基础** | `@ohos.util` | 8 处 | **L3** | `TextEncoder`/`TextDecoder` 在分帧里运行时使用 |
 | **基础** | `@ohos.util`（`@kit.ArkTS`）| 同上 | **L3** | 新写法（`@kit.ArkTS`）已编译 |
 | **UI** | ArkUI（`@Entry` / `@Component` / `@State`）| 全页面 | **L3** | |
-| **UI** | `@ohos.window` | 1 处 | **L2** | 仅在 `ohosTest` 的 `TestAbility` 模板里（`hvigor test` 跑不起来，见 `A1-VDR-ARKTS-PORT.md`）|
+| **UI** | `@ohos.window` | 2 处 | **L3** ✅ | 生产代码 `EntryAbility.onWindowStageCreate` → `windowStage.loadContent('pages/Index')`；另在 `ohosTest` 模板里 1 处 |
 | **DFX** | `@ohos.hilog` | 3 处（`Log.ets`）| **L3** ✅ | `A0c0b1/demo` / `A0c0b1/bridge` / `A0c0b1/gateway` 可 grep |
 | **DFX** | `@ohos.hiTraceChain` | 1 处 | **L3** ✅ | `chainId` 贯穿 begin→end |
 | **DFX** | `@ohos.hiTraceMeter` | 4 处 | **L3** ✅ | 真实耗时（`stage=bridge ms=95` 等）|
@@ -122,7 +122,7 @@ Namespace 'distributedDeviceManager' has no exported member 'DiscoverSuccessEven
 |---|---|---|
 | 子系统覆盖 | **5 个家族** | 通信 / 分布式硬件 / **安全** / 数据与资源 / 应用框架 / DFX |
 | API 家族 | **15 个** | 见第二节；每个 L3 都能指到具体日志行 |
-| 调用深度 | **L3 16 处 / L2 2 处 / 未实现 0 处** | L2 是 `abilityConnectionManager`（需要 hichain 互信对端，双模拟器 NAT 使 DSoftBus 发现不通）与 `window`（仅测试宿主）；`hiAppEvent` 2026-10-26 已上机跑通 |
+| 调用深度 | **L3 17 处 / L2 1 处 / 未实现 0 处** | L2 唯一一处是 `abilityConnectionManager`（需要 hichain 互信对端，双模拟器 NAT 使 DSoftBus 发现不通）与 `window`（仅测试宿主）；`hiAppEvent` 2026-10-26 已上机跑通 |
 | **hypium 单测** | **16 / 16 Pass**（设备实测）| 2026-10-26 03:55 `aa test ... -m entry_test -s unittest OpenHarmonyTestRunner` → `Tests run: 16, Failure: 0, Error: 0, Pass: 16`，`ResultCode: 0`。覆盖 Bid 基元 / 离线快照解析 / VDR 状态机 12 条不变量。证据 `docs/evidence/hypium-16-tests-l3-20261026.txt`。**注意**：`hvigor test` 只编译不运行，执行证据要看 `aa test` |
 | 编译通过 | **23 处** | `BUILD SUCCESSFUL`，2026-10-25 |
 | 权限最小化 | **2 个**（`INTERNET` + `DISTRIBUTED_DATASYNC`）| 后者只在跨设备协商真的用上时才加 |
@@ -142,7 +142,7 @@ Namespace 'distributedDeviceManager' has no exported member 'DiscoverSuccessEven
 | 目标 | 当时 | 现在 |
 |---|---|---|
 | 编译通过 | 0 | ✅ **23 处** |
-| 分布式真运行 | L1 | ✅ **16 处 L3**（含 `distributedDeviceManager` / `net.socket` / `cryptoFramework`）|
+| 分布式真运行 | L1 | ✅ **17 处 L3**（含 `distributedDeviceManager` / `net.socket` / `cryptoFramework` / `window`）|
 | 子系统数 | 3 | ✅ **9**（网络/分布式硬件/安全/应用框架/资源/路由/基础/UI/DFX）|
 | 权限 | 2 | ✅ **2**（`INTERNET` + `DISTRIBUTED_DATASYNC`）|
 

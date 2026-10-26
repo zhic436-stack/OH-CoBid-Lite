@@ -1,7 +1,28 @@
 # 框架层说明：这一层到底是什么
 
 > 本文回应一个问题：赛道一考内核、驱动、框架等底层技术，这个项目算哪一层？
-> 先给结论：**内核与驱动我们没有做**；我们做的是**框架层**的一块——把多 Agent 的「结论怎么算成立」抽成一层与业务无关的协议。
+> 先给结论：**本作品落在框架层** —— 把多 Agent 的「结论怎么算成立」抽成一层与业务无关的协议，
+> 打包成 HarmonyOS 共享包 `@ohcobid/framework`，别的鸿蒙应用写一行 `file:` 依赖就能接进来。
+
+## 一之零、框架层证据：17 个 kit，跨 7 个框架域
+
+框架包里的 7 个模块直接调用鸿蒙**框架层**的 kit，不是「把通用技术部署到鸿蒙上」：
+
+| 框架域 | kit | 在框架包里做什么 |
+|---|---|---|
+| **分布式服务** | `@kit.DistributedServiceKit` | 设备发现（`StartDeviceDiscover` 真调用）+ 跨设备传输（`net.socket` 设备发起的 A→B）|
+| **网络** | `@kit.NetworkKit` | `net.socket` 双角色 TCP 桥（服务端 + 客户端）|
+| **应用框架** | `@ohos.app.ability.*` · `@ohos.abilityAccessCtrl` · `@ohos.router` | `UIAbility` 生命周期、`DISTRIBUTED_DATASYNC` 权限、页面路由 |
+| **语言 / UI** | `@kit.ArkTS` · ArkUI · `@ohos.util` | 分帧编解码（`TextEncoder`/`TextDecoder`）、声明式界面 |
+| **安全** | `@kit.CryptoArchitectureKit` | SHA-512 驱动 MT19937 的种子派生（黄金向量逐位一致）|
+| **DFX** | `@kit.PerformanceAnalysisKit` · `@ohos.hilog` · `hiTraceChain` · `hiTraceMeter` | 业务事件上报、`chainId` 贯穿一次协商、真实耗时打点 |
+| **基础服务** | `@kit.BasicServicesKit` · `@ohos.resourceManager` | 随包资源读取 |
+
+**合计 17 个 kit、跨 7 个框架域**，全部是框架层能力。
+
+> `abilityConnectionManager`（会话创建）的实现在框架包里（`SessionHub`），但它需要 hichain 互信对端，
+> 本轮环境跑不起来 —— **不列入主张**。逐项深度（声明 / 编译 / 运行）见
+[`OHOS-SCOREBOARD.md`](OHOS-SCOREBOARD.md)：**9 个子系统家族 / 18 个 API，17 处运行级、1 处仅编译、0 处未实现**。
 
 ## 一、这一层解决什么问题
 

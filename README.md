@@ -51,7 +51,7 @@
 |---|---|---|
 | **功能完整性（40）** | 原生鸿蒙应用，真编译、真安装、真在前台跑；六个入口全部真实点过 | `install bundle successfully` → `#FOREGROUND`；点击后「未连接」→「已连接 · 469 字节」 |
 | **技术创新性（30）** | 判定从模型手里拿走，交给程序侧规则 | **1 次调用 / 170.0 tokens**，对 Debate **6 次 / 1,413.4** |
-| **技术实现难度（20）** | 跨设备协议 + ArkTS 适配层 + VDR 状态机，鸿蒙侧全部有可运行实现 | **9 个子系统家族 / 18 个 API**，其中 **16 处运行级**、2 处仅编译 |
+| **技术实现难度（20）** | 跨设备协议 + ArkTS 适配层 + VDR 状态机，鸿蒙侧全部有可运行实现 | **9 个子系统家族 / 18 个 API**，其中 **17 处运行级**、1 处仅编译 |
 | **工程规范性（10）** | 数字不手写，全部从原始文件重算 | **30 条机器检查 + 616 项测试 + 79% 覆盖**，全绿 |
 
 > 逐条证据：[`OHOS-SCOREBOARD`](docs/OHOS-SCOREBOARD.md)（鸿蒙含量 105 项）·
@@ -98,13 +98,31 @@
 
 本作品参赛 **2026 开源鸿蒙大学生创新大赛 · 赛道一（系统与技术创新赛道）**。
 
-赛道一考的是系统与技术创新，我们把创新点压在**协商协议本身**：
-一次模型调用加程序侧规则校验，用可验证的异议把错误挡在派发之前。
-鸿蒙在其中是承载层，做了三件事：原生 ArkTS 应用在 OpenHarmony **7.0.0.105** 上真编装机运行、
-端侧访问留证、协议与传输解耦后的软总线网关（`DSoftBusGateway.ets`）。
+### 落在哪一层：框架层
 
-**这一层能被别的鸿蒙应用直接复用**：协议与传输已打包成 HarmonyOS 共享包 `@ohcobid/framework`
-（对外五个出口），本仓库的 `entry` 模块真实依赖它，别的鸿蒙应用写一行 `file:` 依赖就能接进来。
+赛道一的内核 / 驱动 / 框架三层里，本作品落在**框架层**：
+把「多 Agent 怎么写结论、怎么互相核对、什么时候允许放行」抽成一层与业务无关的协议，
+打包成 HarmonyOS 共享包 `@ohcobid/framework`，**别的鸿蒙应用写一行 `file:` 依赖就能接进来**。
+
+**这不是「把通用技术部署到鸿蒙上」** —— 框架包里的 7 个模块，每一个都直接调用鸿蒙**框架层**的 kit：
+
+| 框架域 | 用到的 kit | 在框架包里做什么 |
+|---|---|---|
+| **分布式服务** | `@kit.DistributedServiceKit` | **设备发现**（`StartDeviceDiscover` 真调用，取本机 deviceId）+ **跨设备传输**（`net.socket` 设备发起的 A→B 连接，VDR 闭环）|
+| **网络** | `@kit.NetworkKit` | `net.socket` 双角色 TCP 桥：服务端 + 客户端 |
+| **应用框架** | `@ohos.app.ability.*` · `@ohos.abilityAccessCtrl` · `@ohos.router` | `UIAbility` 生命周期、`DISTRIBUTED_DATASYNC` 权限、页面路由 |
+| **语言 / UI** | `@kit.ArkTS` · ArkUI · `@ohos.util` | 分帧编解码（`TextEncoder`/`TextDecoder`）、声明式界面 |
+| **安全** | `@kit.CryptoArchitectureKit` | **SHA-512** 驱动 MT19937 的种子派生（黄金向量逐位一致）|
+| **DFX** | `@kit.PerformanceAnalysisKit` · `@ohos.hilog` · `hiTraceChain` · `hiTraceMeter` | 业务事件上报、`chainId` 贯穿一次协商、真实耗时打点 |
+| **基础服务** | `@kit.BasicServicesKit` · `@ohos.resourceManager` | 随包资源读取 |
+
+**合计 17 个 kit、跨 7 个框架域** —— 全部是框架层能力，没有一个是纯应用层 UI 调用。
+
+> `abilityConnectionManager`（会话创建）的代码也在框架包里（`SessionHub`），它需要 hichain 互信对端，
+> 本轮环境跑不起来，所以**不列入上表的主张**。
+
+框架包对外 5 个出口、7 个模块（传输 / 异议状态机 / Bid 校准 / 协商 / 确定性随机 / 事件 / 日志），
+约 **64 KB ArkTS**，被本仓库的 `entry` 模块真实依赖。
 三条可核验的框架性证据（协议-传输解耦、六个子包零网络依赖、只读契约可换前端）见
 [`FRAMEWORK-LAYER`](docs/FRAMEWORK-LAYER.md)。
 
