@@ -187,9 +187,28 @@ seeds: [0, 1, 2, 3, 4]              ✓
 `math` 的 `raw` 只给中间量，要判对错得写题目专用规则；
 `extraction` 缺 `source_text`。
 
+**2026-10-26 续：发现原始答案其实一直存着，于是拿 1264 个真实任务文件重评了一遍。**
+
+`results/**/e2e_tasks/*.json` 每个文件都有 `result.answer_text`（模型原始输出）与
+`metrics.correct`（离线评分器结论）。**零模型调用**就能让 `self_prove` 独立再判一遍。
+
+结果（按类别一致率）：`linear` 100% · `planning` 100% · `constraint` 99.6% ·
+`resource` 92.9% · `knapsack` 91.3% · `math` 89.2%；
+**合计 839 / 可对比 894 = 93.8%**。
+反向测试：把 `expected` 改坏再重评，**抓 985 / 漏 0**。
+
+重评过程中修了三个 bug（都写进文档了）：
+1. `_prove_resource` **只验可行不验最优** —— resource_002 capacity=6、最优 15，
+   模型答总价值 13，自证说「总重 4 ≤ 6，通过」。修完该类从 53.5% 升到 92.9%；
+2. `extraction` 缺 `source_text` 却报 `ok=False + kind=self_proved`，等于谎称「判了」，
+   真实数据里 122 条正确答案被它否掉。已从注册表摘除，现在报 `unprovable`；
+3. `_prove_constraint` 在 `equations` 为空时**空集合恒真**，任何格式合法的答案都放行。
+   已加守卫。
+
 **边界**：这 11 题来自**合成任务集**（`datasets/slice_*.json`）。
 主实验用的 **GSM8K（`external_gsm8k`）不在此列** —— 算术应用题不重算就验不了答案，
 所以主实验的「0 漏检」**仍然是同函数恒等式**，这一点没有变。
+完整方法、逐类数据、复算脚本见 [`SELF-PROVING-EXPERIMENT.md`](SELF-PROVING-EXPERIMENT.md)。
 新增 `tests/test_self_proving_coverage.py`（7 项）守着这些结论。
 
 **本轮的新东西**：`src/ohcobid/validation/self_proving.py`
