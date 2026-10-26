@@ -68,7 +68,7 @@
 | **分帧编解码下沉到 C** | 同一帧 **C 199ns vs ArkTS 6,030ns = 30.3x**，输出**逐字节相同**（`identical:5:9`）| [`NATIVE-LAYER`](docs/NATIVE-LAYER.md) |
 | **TCP 服务端在 C 里** | 自己 `socket/bind/listen`、自己跑 `poll` 循环；宿主 `hdc fport` 连进去，单帧 / 半包 / 三帧一次写 / 并发两条**全部跑通** | [`NATIVE-LAYER`](docs/NATIVE-LAYER.md) |
 | **异议状态机下沉到 C** | `OPEN→VERIFYING→VALIDATED→RESOLVED` 在原生层走通；**`RESOLVED→OPEN` 被拒**（不可复活）| [`NATIVE-LAYER`](docs/NATIVE-LAYER.md) |
-| **原生 DFX** | C 自己往 hilog 写，domain `0x0C0B`、标签 `OCSRV` / `OCVDR` | 下方日志 |
+| **原生 DFX（两层）** | ①**hilog**：C 自己写，domain `0x0C0B`、标签 `OCSRV` / `OCVDR`；②**hiAppEvent**：结构化事件，domain `OHCOBID`（与 ArkTS 侧同域），启停/帧统计/非法迁移都报，**每行 rc=0** | 下方日志 |
 | **并发吞吐** | 设备上 **8 连接 × 200 帧 = 1,600 帧 / 0.071s = 22,599 帧/秒**（全部在设备内完成，不经 hdc）| 
 | **产品路径已接上** | `DSoftBusGateway.encodeFrame` 的三个调用点（收帧回执 / TCP 桥 / 网关广播）**先走原生**；设备日志实测 `encodeFrame 走原生路径（产品路径第一帧）`，帧长 20 = 4 头 + 16 体 | 下方日志 |
 | **测试** | **271 项宿主测试**（不需要 SDK、不需要模拟器，秒级）+ **过 ASan/UBSan** | [`test_native_host.py`](tools/test_native_host.py) |
@@ -82,6 +82,9 @@ A00c0b/OCVDR: transition VERIFYING -> VALIDATED (history=3)
 A00c0b/OCVDR: transition VALIDATED -> RESOLVED (history=4)
 A00c0b/OCVDR: illegal transition RESOLVED -> OPEN rejected
 A0c0b1/native: encodeFrame 走原生路径（产品路径第一帧）
+A00c0b/OCEVT: appevent OHCOBID_NATIVE_SERVER_START rc=0
+A00c0b/OCEVT: appevent ILLEGAL rc=0 RESOLVED->OPEN      <- FAULT 级：状态机被绕过
+A00c0b/OCEVT: appevent FRAME rc=0 in=1600 out=1600
 ```
 
 ![原生层日志](docs/evidence/screens/11-native-hilog.png)
