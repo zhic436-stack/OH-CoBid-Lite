@@ -293,12 +293,12 @@
     {
       "name": "括号配平 {}: entry/src/main/ets/pages/Index.ets",
       "ok": true,
-      "detail": "146/146"
+      "detail": "147/147"
     },
     {
       "name": "括号配平 (): entry/src/main/ets/pages/Index.ets",
       "ok": true,
-      "detail": "342/342"
+      "detail": "344/344"
     },
     {
       "name": "括号配平 []: entry/src/main/ets/pages/Index.ets",

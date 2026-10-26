@@ -1,0 +1,8 @@
+{
+  "modelVersion": "5.0.0",
+  "description": "第三方应用最小示例：只依赖 @ohcobid/framework",
+  "dependencies": {},
+  "devDependencies": {
+    "@ohos/hypium": "1.0.19"
+  }
+}

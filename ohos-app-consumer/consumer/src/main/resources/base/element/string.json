@@ -1,0 +1,7 @@
+{
+  "string": [
+    { "name": "module_desc", "value": "第三方应用最小示例" },
+    { "name": "ConsumerAbility_desc", "value": "证明框架包可被外部复用" },
+    { "name": "ConsumerAbility_label", "value": "框架复用示例" }
+  ]
+}

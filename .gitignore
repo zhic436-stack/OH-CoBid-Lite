@@ -78,3 +78,14 @@ ohos-app/signature/
 # CMake 原生构建中间产物
 .cxx/
 **/.cxx/
+
+# 消费者示例工程（第三方应用）：源码入库，构建产物与依赖不入库
+ohos-app-consumer/.hvigor/
+ohos-app-consumer/**/build/
+ohos-app-consumer/**/oh_modules/
+ohos-app-consumer/**/oh-package-lock.json5
+ohos-app-consumer/oh-package-lock.json5
+ohos-app-consumer/*.log
+# 消费者工程的图标：上面的 media/ 规则太宽，这里显式放行
+!ohos-app-consumer/consumer/src/main/resources/base/media/
+!ohos-app-consumer/consumer/src/main/resources/base/media/*.png

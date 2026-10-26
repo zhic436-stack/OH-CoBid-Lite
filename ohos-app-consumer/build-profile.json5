@@ -1,0 +1,28 @@
+{
+  "app": {
+    "signingConfigs": [],
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "default",
+        "compatibleSdkVersion": "5.0.0(12)",
+        "runtimeOS": "HarmonyOS"
+      }
+    ],
+    "buildModeSet": [{ "name": "debug" }, { "name": "release" }]
+  },
+  "modules": [
+    {
+      "name": "consumer",
+      "srcPath": "./consumer",
+      "targets": [{ "name": "default", "applyToProducts": ["default"] }]
+    },
+    {
+      // 框架包作为**本地模块**引入 —— 跨工程目录，srcPath 指回仓库里那一份。
+      // 这与「npm 装一个包」是同一种关系：consumer 不复制任何协议代码。
+      "name": "ohcobid_framework",
+      "srcPath": "../ohos-app/ohcobid-framework",
+      "targets": [{ "name": "default" }]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "consumer",
+  "version": "1.0.0",
+  "description": "第三方应用：证明框架包可被外部直接复用",
+  "main": "",
+  "author": "",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@ohcobid/framework": "file:../../ohos-app/ohcobid-framework"
+  }
+}
