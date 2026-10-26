@@ -12,7 +12,7 @@
 | `native_server.c/.h` | TCP 服务端：单线程 `poll` 循环、accept、切帧、回 `ACK:<body>` | **52 项** |
 | `napi_init.cpp` | NAPI 绑定：`encodeFrame` / `decodeFrames` / `codecBench` / `startServer` / `stopServer` / `serverStats` | 设备上验 |
 
-合计 **128 项宿主测试**，`python tools/test_native_host.py` 一条命令跑完，
+合计 **255 项宿主测试**，`python tools/test_native_host.py` 一条命令跑完，
 **不需要鸿蒙 SDK、不需要模拟器、几毫秒出结果**。
 
 ## 二、三个层次，一层比一层外

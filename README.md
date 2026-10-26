@@ -57,6 +57,37 @@
 > 逐条证据：[`OHOS-SCOREBOARD`](docs/OHOS-SCOREBOARD.md)（鸿蒙含量 105 项）·
 > [`TEST-COVERAGE`](docs/TEST-COVERAGE.md) · [`CLAIM-EVIDENCE-MATRIX`](docs/CLAIM-EVIDENCE-MATRIX.md)（十条主张）
 
+## 原生层：C 代码在设备上真跑
+
+> 这一层不是「调框架 API」，是**应用进程里我们自己写的 C**，由 ArkTS 通过 NAPI 调过去。
+> 工具链（NAPI 头文件 / CMake / Ninja / 交叉编译器）本来就在 SDK 里，
+> hvigor 的 native 任务一直在跑，只是之前没有代码可编。
+
+| 做了什么 | 数字 | 证据 |
+|---|---|---|
+| **分帧编解码下沉到 C** | 同一帧 **C 199ns vs ArkTS 6,030ns = 30.3x**，输出**逐字节相同**（`identical:5:9`）| [`NATIVE-LAYER`](docs/NATIVE-LAYER.md) |
+| **TCP 服务端在 C 里** | 自己 `socket/bind/listen`、自己跑 `poll` 循环；宿主 `hdc fport` 连进去，单帧 / 半包 / 三帧一次写 / 并发两条**全部跑通** | [`NATIVE-LAYER`](docs/NATIVE-LAYER.md) |
+| **异议状态机下沉到 C** | `OPEN→VERIFYING→VALIDATED→RESOLVED` 在原生层走通；**`RESOLVED→OPEN` 被拒**（不可复活）| [`NATIVE-LAYER`](docs/NATIVE-LAYER.md) |
+| **原生 DFX** | C 自己往 hilog 写，domain `0x0C0B`、标签 `OCSRV` / `OCVDR` | 下方日志 |
+| **测试** | **255 项宿主测试**（不需要 SDK、不需要模拟器，秒级）+ **254 项过 ASan/UBSan** | [`test_native_host.py`](tools/test_native_host.py) |
+
+**设备上 `hilog -x | grep -E 'OCSRV|OCVDR'` 的原文**：
+
+```
+A00c0b/OCSRV: listening on 127.0.0.1:36545
+A00c0b/OCVDR: transition OPEN -> VERIFYING (history=2)
+A00c0b/OCVDR: transition VERIFYING -> VALIDATED (history=3)
+A00c0b/OCVDR: transition VALIDATED -> RESOLVED (history=4)
+A00c0b/OCVDR: illegal transition RESOLVED -> OPEN rejected
+```
+
+![原生层日志](docs/evidence/screens/11-native-hilog.png)
+
+**为什么这一层难做**：C 里的 bug 不像 ArkTS 那样抛异常 —— 越界只是悄悄污染内存，
+等到某次偶发崩溃才暴露。所以这一层配了两样东西：**消毒器**（ASan+UBSan，254 项全过，
+且注入堆越界/整数溢出/空指针三类错误验证过它真能抓）与**变异测试**
+（把大端写成小端、半包判断改错，五处改动全部被测试抓到）。
+
 ## 项目预览
 
 **痛点**：多个大模型一起讨论，会**收敛到同一个人**——共享完整推理之后它们给出高度一致的答案，交叉检查失效，错的照样被锁定。我们真实遇到过：三个 Agent 讨论完准备锁定，答案是错的。
