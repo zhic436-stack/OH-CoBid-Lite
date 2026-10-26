@@ -182,20 +182,29 @@ extraction 查原文 / planning 查依赖），**全程不读 `task.expected`**�
 - 在 `deliverables/HAP-INSTALL.md` 里**安装前就告诉评委**这个缺陷；
 - `hilog` 原文、`uitest` 坐标、三张实拍全部入库。
 
-**还差什么（2026-10-26 更新）**：~~修它需要 hvigor 重编 ArkTS，本机没有~~
-—— **本机现在有 hvigor 了**，所以当天亲自复现了一次。
+**✅ 已修复并验证（2026-10-26）**。~~修它需要 hvigor 重编 ArkTS，本机没有~~ —— 本机有 hvigor 了。
 
-复现结果：**没有得出结论**。能确认的是「主机服务可达（`/api/overview` 200，469 字节）时，
-App 一个 HTTP 请求都没发出（`hilog | grep -c NETSTACK` = 0）」；
-但**不能确认这是 App 的问题** —— 因为 `uinput` 连「跳到另一个页面」的按钮都点不动，
-说明我的点击方法本身不可靠。
+**根因**：`@Builder` 的**值参数**不会重绘。`@Builder card(title: string, body: string)`
+配合 `this.card('状态', this.status)` 时，`this.status` 从「未连接」变成
+「已连接 · 469 字节」（`console.info` 探针亲眼看到字段变了），**界面却一直停在初始值**。
 
-源码复核是干净的（`get()` 设了 `expectDataType: STRING`、`refresh()` 的解析与字段映射都对、
-「连接」按钮有 `.height(40)`），而且**重建 HAP 的字节数与仓库里那份完全相同（232,107）**
-⇒ 不存在「HAP 过期」这个可能。
+**修法**：改成传对象 —— `@Builder card(params: CardParams)` + `this.card({ title, body })`，
+ArkUI 才会在渲染时追踪属性访问。5 处调用全部改掉。
 
-**所以在拿到可信的点击之前不改代码。** 完整记录（含三条可复用的 hdc 操作细节）：
-[`UI-REFRESH-REPRO-20261026.md`](UI-REFRESH-REPRO-20261026.md)。
+**设备验证（Mate X7）**：按 Enter 前界面「未连接」；按后显示「已连接」且文本里出现
+`469`（响应体长度，与 gemini 当时说的 469 一致）与 `transport` 字段。
+
+**过程里还有两件事值得记**：
+- 前两轮点不动，不是 App 的问题 —— 我用**系统弹窗**做对照，证明 `uinput -T -c` 与
+  `uitest uiInput click` 在两台模拟器上**都点不动**，`uinput -K` 键盘有效。
+  于是先给按钮加键盘可达性（`focusable`/`defaultFocus`/`onKeyEvent`），才拿到真正的观测。
+  这个改动本身也该有 —— 触摸不可用时，键盘是唯一能操作界面的通道；
+- 中间我一度把 `uitest` 报的按钮 bounds（2816×1352）当成「按钮撑满屏」，
+  加了 `width(96)` 后那个数字**没变** ⇒ 我读错了它的含义。已改掉那句注释。
+
+完整记录：[`UI-REFRESH-ROOT-CAUSE-AND-FIX.md`](UI-REFRESH-ROOT-CAUSE-AND-FIX.md)。
+边界：**触摸路径仍未实测**（模拟器触摸注入坏了），只能说 `onClick` 挂的是同一个
+已验证可用的同一个函数；**不是真机**。
 
 ### 11. 结果可复核性不足
 

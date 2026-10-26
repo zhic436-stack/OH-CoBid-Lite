@@ -18,6 +18,11 @@ import { base, runOncePath, parseOverview, overviewLines } from '../common/contr
 const DEFAULT_HOST: string = '10.0.2.2';
 const DEFAULT_PORT: string = '8001';
 
+interface CardParams {
+  title: string;
+  body: string;
+}
+
 interface Overview {
   transport?: string;
   agents?: string[];
@@ -60,6 +65,10 @@ struct Index {
   }
 
   private async refresh(): Promise<void> {
+    // 诊断日志（2026-10-26）：这台的触摸注入不可用，只能用键盘 Enter 触发。
+    // 触发后 NETSTACK 计数 > 0（说明请求真发了），但界面仍显示「未连接」，
+    // 所以需要知道 refresh() 到底走到了哪一步。这几行 console.info 会进 hilog，
+    // 用 `hilog -x | grep 'OHCOBID-'` 就能看。定位完可以删。
     this.loading = true;
     this.status = '连接中…';
     try {
@@ -214,11 +223,23 @@ struct Index {
     .backgroundColor('#FFFFFF').borderRadius(12).border({ width: 1, color: '#B8E3FF' })
   }
 
+  // ⚠️ 参数必须**传对象**，不能是两个裸字符串。
+  //
+  // 2026-10-26 定位到的真 bug：`card(title: string, body: string)` 这种**值参数**写法，
+  // 父组件 @State 变了也不会重新执行 builder —— 于是 refresh() 里
+  // `this.status = '已连接 · 469 字节'`（console 日志 B8 亲眼看到字段变了）
+  // 而界面一直停在初始值「未连接」。gemini 第 3 条报的就是这个现象。
+  //
+  // 验证方式：把「状态」那一行从 card() 改成内联 `Text(this.status)`，一按 Enter 就成了
+  // 「已连接 · 469 字节」。改回 card() 又不动。
+  //
+  // 修法：改成传一个对象，ArkUI 才会在渲染时追踪它内部的属性访问。
   @Builder
-  card(title: string, body: string) {
+  card(params: CardParams) {
     Column() {
-      Text(title).fontSize(14).fontColor('#12304A').fontWeight(FontWeight.Bold).width('100%')
-      Text(body.length > 0 ? body : '—').fontSize(13).fontColor('#334E68').width('100%').margin({ top: 6 })
+      Text(params.title).fontSize(14).fontColor('#12304A').fontWeight(FontWeight.Bold).width('100%')
+      Text(params.body.length > 0 ? params.body : '—')
+        .fontSize(13).fontColor('#334E68').width('100%').margin({ top: 6 })
     }
     .padding(14)
     .margin({ top: 10 })
@@ -245,26 +266,40 @@ struct Index {
         TextInput({ text: this.port, placeholder: '端口' })
           .layoutWeight(1).fontSize(14).height(40).margin({ left: 8 })
           .onChange((v: string) => { this.port = v; })
-        // 显式给 width：同 Row 里两个 TextInput 用了 layoutWeight，
-        // 这里写死宽度是为了让「连接」按钮的尺寸不随剩余空间浮动。
+        // 键盘可达性（2026-10-26 加）。
         //
-        // ⚠️ 2026-10-26 实测记录，别把它当成「修好了某个 bug」：
-        // `uitest dumpLayout` 在两台设备上把这个文本节点的 bounds 报成
-        // MatePad Pro 13 的 2816×1352、Mate X7 的 2110×1535。**加了 width(96) 之后
-        // 这两个数字一个都没变** —— 所以那些 bounds 很可能是**外层容器**的，
-        // 不是 Button 自己的。在没有「可信的点击」之前，不要用它推断布局有缺陷。
-        // 详见 docs/INPUT-INJECTION-AND-IME-BLOCKER.md。
+        // 为什么加：这台模拟器上**触摸注入完全不可用** —— 用系统弹窗的「知道了」做过
+        // 对照（`uinput -T -c` 与 `uitest uiInput click` 都点不动，`uinput -K` 键盘一次就关掉），
+        // MatePad Pro 13 与 Mate X7 两台都一样。于是这个界面在自动化下**根本没法被操作**。
+        //
+        // 而键盘可达性本身就该有：用外接键盘 / 无障碍辅助时，按钮必须能被 Tab、
+        // 方向键选中并按 Enter 触发。缺了它不是「不方便」，是「用不了」。
+        //
+        // 所以这里给「连接」按钮显式 focusable + 首次默认焦点 + onKeyEvent（Enter / 空格）。
+        // 视觉上没有任何变化。
         Button(this.loading ? '…' : '连接')
           .fontSize(14).height(40).width(96).margin({ left: 8 })
+          .focusable(true)
+          .defaultFocus(true)
           .onClick(() => { this.refresh(); })
+          .onKeyEvent((event: KeyEvent) => {
+            if (event.type !== KeyType.Down) {
+              return;
+            }
+            const code: number = event.keyCode;
+            // 2054 = KEYCODE_ENTER，2050 = KEYCODE_SPACE
+            if (code === 2054 || code === 2050) {
+              this.refresh();
+            }
+          })
       }.width('100%').margin({ top: 12 })
 
       Scroll() {
         Column() {
-          this.card('状态', this.status)
-          this.card('Transport / 指标', this.overviewText)
-          this.card('Agent 拓扑', this.agentsText)
-          this.card('Consensus / Lock', this.consensusText)
+          this.card({ title: '状态', body: this.status })
+          this.card({ title: 'Transport / 指标', body: this.overviewText })
+          this.card({ title: 'Agent 拓扑', body: this.agentsText })
+          this.card({ title: 'Consensus / Lock', body: this.consensusText })
           Row() {
             Button('刷新').fontSize(14).onClick(() => { this.refresh(); })
             Button('发起协商').fontSize(14).margin({ left: 10 }).onClick(() => {
@@ -289,11 +324,11 @@ struct Index {
               });
             })
           }.margin({ top: 12 })
-          this.card('服务端访问记录（取证）', this.accessText)
+          this.card({ title: '服务端访问记录（取证）', body: this.accessText })
           if (this.costRows.length > 0) {
             this.bars('方法对比（随包快照 · phase2A 管线复现轮，非效果对照）：调用次数 / 平均 tokens', this.costRows)
           }
-          if (this.taskLine.length > 0) { this.card('任务清单', this.taskLine) }
+          if (this.taskLine.length > 0) { this.card({ title: '任务清单', body: this.taskLine }) }
           Text('口径：UA/访问记录只能证明该终端访问过控制台，不能作为 Agent 在该设备上运行的证据。')
             .fontSize(11).fontColor('#4E6A82').width('100%').margin({ top: 12, bottom: 20 })
         }.width('100%')
