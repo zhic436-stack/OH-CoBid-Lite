@@ -67,7 +67,7 @@ struct Index {
     const v: number = nativeAdd(20, 22);
     // P2 验收：同一串 body，C 与 ArkTS 编出来的帧逐字节比
     const cmp: string = codecSelfTest('[1,4]');
-    const bench: string = codecSpeedup(2000, 300);
+    const bench: string = codecSpeedup(100000, 300);
     this.nativeText = `${s} · add=${v} · 对照 ${cmp} · ${bench}`;
   }
 

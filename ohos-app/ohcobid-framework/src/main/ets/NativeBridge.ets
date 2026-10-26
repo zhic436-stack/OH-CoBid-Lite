@@ -13,6 +13,7 @@
  */
 import nativeLib from 'libohcobid_native.so';
 import util from '@ohos.util';
+
 import { logI, logE } from './Log';
 
 interface CodecBenchResult {
@@ -155,18 +156,42 @@ export function codecSpeedup(rounds: number, bodySize: number): string {
     const cNs: number = c.encodeNs / c.rounds;
 
     const body: string = 'a'.repeat(bodySize);
-    // 预热 1 轮，避免把首次 JIT/分配算进去
-    new Uint8Array(arktsEncodeFrame(body));
+    // 预热：让 JIT 与首次分配先发生，别把它算进测量区间
+    for (let w = 0; w < 200; w++) {
+      new Uint8Array(arktsEncodeFrame(body));
+    }
+
+    /*
+     * 计时器只能用毫秒的 —— ArkTS 没有纳秒时钟。
+     *
+     * `systemDateTime.TimeType` 只有 STARTUP / ACTIVE 两个值，都是毫秒；
+     * 想用 `NANOSECOND` 编译会直接报 "Property 'NANOSECOND' does not exist"。
+     *
+     * 所以精度靠**轮数**堆出来：10 万轮 × 3.5µs ≈ 350ms，
+     * 也就是 350 个毫秒刻度，相对误差约 0.3% —— 够用来说明倍数了。
+     * 早先用 2000 轮只有 7 个刻度，那个 20.3x 是方向对、位数不可信的。
+     */
     const t0: number = Date.now();
+    /*
+     * sink 必须被累加**并且最终被读**，否则编译器可能把整个循环体的分配消掉 ——
+     * 那样测出来的就是"空循环有多快"。下面把它塞进返回值里。
+     */
     let sink: number = 0;
     for (let r = 0; r < rounds; r++) {
-      sink += new Uint8Array(arktsEncodeFrame(body)).length;
+      const buf: ArrayBuffer = arktsEncodeFrame(body);
+      sink += new Uint8Array(buf).length;
     }
     const t1: number = Date.now();
-    const aNs: number = ((t1 - t0) / rounds) * 1e6;
 
+    /*
+     * 单位换算：Date.now() 给毫秒。
+     *   (t1 - t0) / rounds  = 每轮毫秒
+     *   × 1e6               = 每轮纳秒（要和 C 侧的 clock_gettime 纳秒对齐）
+     * 漏掉 × 1e6 的话，10 万轮会显示成 0ns —— 这个 bug 我踩过一次。
+     */
+    const aNs: number = ((t1 - t0) / rounds) * 1e6;
     const ratio: number = aNs / cNs;
-    return `C ${cNs.toFixed(0)}ns vs ArkTS ${aNs.toFixed(0)}ns = ${ratio.toFixed(1)}x`;
+    return `C ${cNs.toFixed(0)}ns vs ArkTS ${aNs.toFixed(0)}ns = ${ratio.toFixed(1)}x (n=${rounds},chk=${sink > 0 ? 1 : 0})`;
   } catch (e) {
     logE('native', 'codecSpeedup threw: ' + (e as Error).message);
     return 'speedup-threw: ' + (e as Error).message;
