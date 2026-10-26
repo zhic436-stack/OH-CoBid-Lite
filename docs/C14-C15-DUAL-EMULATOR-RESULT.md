@@ -105,3 +105,34 @@ DSoftBus 的 `nStackX` 设备发现基于**局域网组播**，**两个各自 NA
 
 > 这一条补验的意义：原来的结论「NAT 导致不通」是**从 IP 相同推断的**；
 > 现在多了一步「手动握手也不可行」，结论从推断变成两个独立证据。
+
+## 七、2026-10-26 再补：桥接网络这条路，连配置入口都没有
+
+第六节说「唯一没试的是方案 B（QEMU 桥接网络）」。这一轮去看了。
+
+**模拟器实例的两个配置文件都不含任何网络设置**：
+
+| 文件 | 内容 |
+|---|---|
+| `E:\huawei\Mate X7\config.ini` | 设备型号、屏幕、内存、CPU 核数、SDK 路径、`hw.hdc.port` —— **没有任何 `net.*`** |
+| `E:\huawei\Mate X7\hardware-qemu.ini` | `[General]` 里只有 CPU/内存/磁盘镜像/分辨率 —— **没有任何网络项** |
+
+`Emulator.exe -help` 也没有 —— 它的参数只有 `-start/-stop/-create/-delete/-install/
+-list/-config/-instance/...`，**没有 `-net`、没有桥接、没有 host-only/tap**。
+
+**⇒ 网络配置是编进 `Emulator.exe` 的，从外面改不了。**
+
+## 八、所以 C 组的结论是：三条路都堵死，而且每条都试过
+
+| 路径 | 结果 | 依据 |
+|---|---|---|
+| ① 组播发现（正常路径）| ❌ 不通 | 两台 IP 都是 `10.0.2.15`（user-mode NAT）|
+| ② 手工 `bindTarget(networkId)` | ❌ 做不到 | `hidumper -s DSoftbus` / `-a '-n'` 都只有标题行，拿不到 networkId |
+| ③ QEMU 桥接网络（host-only / tap）| ❌ 没有配置入口 | `config.ini` 与 `hardware-qemu.ini` 均无网络项，`Emulator.exe` 也无网络参数 |
+
+**这不是「我们没试」，是三条都试过了。**
+要推进 C-14~C-19，**只能换两台真机**。
+
+> 这一节的意义：上一版把方案 B 写成「需改 DevEco 模拟器网络配置」——
+> 听起来像「改一下就行」。实际是**根本没有这个配置项**。
+> 「改一下就能做」和「没有这个开关」是两件完全不同的事，不能含糊。
