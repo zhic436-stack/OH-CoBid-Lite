@@ -30,4 +30,4 @@ export { reportEvent, OhcobidEvents, OhcobidEventParams, OhcobidEventInfo, APP_E
 export { nativeAvailable, nativeHello, nativeAdd, codecSelfTest, nativeCodecBench, arktsCodecBench, codecSpeedup,
   nativeServerStart, nativeServerStop, nativeServerStats,
   nativeVdrReset, nativeVdrTransition, nativeVdrStatus, nativeVdrWalkthrough,
-  nativeServerBench } from './NativeBridge';
+  nativeServerBench, nativeEncodeJson } from './NativeBridge';

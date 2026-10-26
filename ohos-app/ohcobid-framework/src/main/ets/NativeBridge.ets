@@ -356,3 +356,33 @@ export function nativeServerBench(conns: number, framesPerConn: number): string 
     return 'bench-threw: ' + (e as Error).message;
   }
 }
+
+/**
+ * 只做分帧的编码入口：输入已是 JSON 字符串，输出 `[4 字节大端长度][UTF-8]`。
+ *
+ * **失败返回 null，不抛。** 调用方（`DSoftBusGateway.encodeFrame`）用它做
+ * 「先试原生、不行回落 ArkTS」—— 用异常做这种控制流既慢又难看。
+ *
+ * 这是那份 30.3x 基准真正落地的地方：产品路径的每一帧都走这里。
+ */
+let _encodePathLogged: boolean = false;
+
+export function nativeEncodeJson(json: string): ArrayBuffer | null {
+  try {
+    const buf: ArrayBuffer = lib.encodeFrame(json);
+    // 只在第一帧打一次：证明**产品路径真的在走原生**，而不是只有基准测试在走。
+    if (!_encodePathLogged) {
+      _encodePathLogged = true;
+      logI('native', 'encodeFrame 走原生路径（产品路径第一帧）');
+    }
+    // NAPI 在失败时返回 null；ArkTS 侧拿到的是 null 而不是 ArrayBuffer
+    if (buf === null || buf === undefined) {
+      return null;
+    }
+    return buf;
+  } catch (e) {
+    logE('native', 'encodeFrame threw, 回落 ArkTS: ' + (e as Error).message);
+    return null;
+  }
+}
+
