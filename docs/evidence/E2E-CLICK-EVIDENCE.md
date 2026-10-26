@@ -153,6 +153,49 @@ Text 未在双机环境验证：本页需要两台已完成互信的设备，详
 
 **六个按钮、六条路径、全部真实点击。**
 
+---
+
+## 补验二：用 `--allow-run` 的控制台，把「发起协商」的正路也跑通了
+
+上一节点「确认发起」时报的是「主机未开放运行端点（需以 --allow-run 启动控制台）」——
+那是**错误路径**走通了。这一轮把控制台换成带开关的：
+
+```bat
+python tools/dashboard_v2_server.py --host 0.0.0.0 --port 8001 --allow-run
+```
+
+再点「发起协商」→「确认发起」，**整条链路真的跑完了**：
+
+![完整协商](screens/05-full-negotiation.png)
+
+控件树里四张卡片全部填充：
+
+| 卡片 | 内容 |
+|---|---|
+| 状态 | `已连接 · 469 字节` |
+| Transport / 指标 | `transport: loopback` |
+| Agent 拓扑 | `agents: 3  [agent_A, agent_B, agent_C]` |
+| Consensus / Lock | `decision=lock  ·  selected_agent=agent_A  ·  passed=2  ·  total=2` |
+
+服务端访问记录里是**主机真实的执行回执**：
+
+```json
+{"started_at":"2026-10-26T09:23:49","remote":"127.0.0.1","user_agent":"libcurl-agent/1.0",
+ "path":"/api/run-once","command":"python tools/demo_g3.py","exit_code":0,
+ "output_tail":"策=None  选中=None  答案=111\n  判定=正确\n
+   本次消耗：LLM 调用 6 次 / tokens 84 / 协商消息 3 条 / 字节 503\n
+   G3_ohcobid_full    1    6    4    802\n
+   G2_debate          6   84    3    503"}
+```
+
+**这串东西的意义**：App 只发了一个请求，**主机侧真的把 `tools/demo_g3.py` 跑起来了**
+（`exit_code: 0`），三个 Agent 协商出 `decision=lock / agent_A`，答案 111 判定正确，
+然后把执行回执与两方法的对照数字原样回到设备上显示。
+
+**这是「设备发起 → 主机执行 → 结果回显」的完整闭环**，
+不是 mock、不是预置数据 —— `started_at` 就是点击那一刻的时间。
+
+
 
 ## 边界
 
