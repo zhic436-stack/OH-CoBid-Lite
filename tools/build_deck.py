@@ -273,6 +273,29 @@ def build() -> Presentation:
              {"size": 16, "color": MUTED})]])
     _kicker(s, "python tools/adversarial_suite.py --verbose · docs/ADVERSARIAL-VALIDATION.md")
 
+    # 8.5 三件能在命令行当场核的事
+    s = _blank(prs)
+    _title(s, "三件能当场核对的事（各自一条命令）",
+           "不是「我们做了」，是「你可以自己跑一遍，包括看它被改坏时会不会红」")
+    _table(s, Inches(0.7), Inches(1.85), Inches(11.9), [
+        ["主张", "怎么核", "结果"],
+        ["异议的证据**能被重算**", "python tools/verify_evidence.py --tamper",
+         "诚实 2/2 通过；篡改结论 → 被拒"],
+        ["门控**不读标准答案**也能抓错", "python tools/no_expected_baseline.py",
+         "错答进入执行 16 → 4（到不了 0，因为判不了「非最优」）"],
+        ["两实现**判定一致**", "python tools/check_conformance.py",
+         "17 条已映射用例全部一致"],
+    ], col_widths=[3, 4, 3], size=13)
+    _text(s, Inches(0.7), Inches(4.05), Inches(11.9), Inches(2.5),
+          [[("第二行那个「到不了 0」是刻意的诚实：", {"size": 17, "bold": True}),
+            ("主实验的 0/20 是**结构性保证**（checker 与评分器共用一套规则），", {"size": 16})],
+           [("不是检出能力。把这两件事分开量，比把前者说成后者更值钱。", {"size": 16})],
+           [("", {"size": 8})],
+           [("第三行抓到过一处真分叉：ArkTS 的 numeric_exact 认不出「答案是 42」，"
+             "已对齐，并留了变异测试守着。", {"size": 15, "color": MUTED})]])
+    _kicker(s, "docs/NO-EXPECTED-VALIDATION.md · docs/CROSS-IMPLEMENTATION-CONFORMANCE.md · "
+               "docs/THREAT-MODEL.md §3.7")
+
     # 9 安全 vs 可用
     s = _blank(prs)
     _title(s, "「门控是不是只会拒绝？」—— 数据回答")
