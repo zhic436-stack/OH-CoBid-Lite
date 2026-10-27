@@ -136,3 +136,43 @@ DSoftBus 的 `nStackX` 设备发现基于**局域网组播**，**两个各自 NA
 > 这一节的意义：上一版把方案 B 写成「需改 DevEco 模拟器网络配置」——
 > 听起来像「改一下就行」。实际是**根本没有这个配置项**。
 > 「改一下就能做」和「没有这个开关」是两件完全不同的事，不能含糊。
+
+---
+
+## 四、2026-10-27 复核：结论没变，但过程里发现一个**别的** bug
+
+第 8 轮修掉了一个真 bug：`DISTRIBUTED_DATASYNC` 是 **user_grant** 权限，
+而运行时申请原先只写在 `DistributedDemo` 页面里；网关却在 `EntryAbility.onCreate`
+自动启动 —— 早于任何页面。所以**冷启动时 `startDiscovering` 直接被系统拒**
+（`Permission verification failed`），压根没跑过发现。
+
+修好之后单设备实测：
+
+    DISTRIBUTED_DATASYNC granted=true
+    DiscCoap: coap start active discovery succ, filters=192
+    gateway: startDiscovering issued (discoverTargetType=1)
+
+### 那这个修复会不会推翻「双模拟器不可行」的结论？
+
+**不会。** 因为本文第二节那次双机实验，**权限是授过的**：
+
+| 检查项 | 结果 |
+|---|---|
+| 两台 App 安装 | ✅ ✅ |
+| 两台权限授权 | ✅ ✅ |
+| 两台发现调用 | **都执行了，都返回空** |
+| 两台 IP | 都是 `10.0.2.15`（各自 NAT）|
+| `deviceId` | `PHONE-001` —— **占位符，不是真实 udid-hash** |
+
+**发现跑了、权限有了、还是空** —— 所以归因（各自 NAT + 组播过不去）成立，
+而且还有第二个独立阻塞：**模拟器里的设备身份是模拟的**。
+
+### 2026-10-27 的第三次尝试：**起不来两台**
+
+今天再试，第二台（`MatePad Pro 13`）起不来 —— 内存不够
+（一台 Emulator 进程就占 **3,330 MB**，当时空闲只有 1.53 GB）。
+
+**这是与 NAT 完全不同的约束**：不是「跑起来看不见」，是「跑不起来」。
+所以这一节的结论**只能引用 2026-10-26 那次的双机记录**，
+今天无法复现，原因写在这里。
+
