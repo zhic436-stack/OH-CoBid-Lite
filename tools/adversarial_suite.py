@@ -57,6 +57,10 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from ohcobid.validation.self_proving import self_prove  # noqa: E402
 
+# 终端输出不该带 markdown 标记（`**` 与反引号会被原样印出来）。
+# 详见 tools/_console.py。
+from _console import plain_print as print  # noqa: A001
+
 try:
     from ohcobid.tasks.validators import run_validator  # noqa: E402
     HAS_SCORER = True

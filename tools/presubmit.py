@@ -128,6 +128,9 @@ CHECKS = [
     # 真机缺口台账：引的路径要存在、引的数要有出处、缺口要与别处登记一致。
     # **这份文档的全部价值是可核对 —— 引错了就等于没有。**
     ("真机缺口台账", [sys.executable, "tools/check_device_gap_ledger.py", "--strict"]),
+    # **评委跑得出来的命令，输出里不许有未渲染 markdown。**
+    # PPT 上写着「三件能当场核对的事」—— 敲下去看到一行 `**` 就露馅了。
+    ("终端输出干净", [sys.executable, "tools/check_console_output.py", "--strict"]),
     # 不读标准答案的校验能力：把「结构性保证」与「检出能力」分开量。
     # 它会自检「不读答案的门不该比读答案的门更严」，逻辑反了就退出 1。
     ("不读答案的校验", [sys.executable, "tools/no_expected_baseline.py"]),

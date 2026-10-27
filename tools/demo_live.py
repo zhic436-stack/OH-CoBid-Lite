@@ -52,6 +52,10 @@ from ohcobid.protocol.vdr import (  # noqa: E402
 )
 from ohcobid.tasks.validators import run_validator  # noqa: E402
 
+# 终端输出不该带 markdown 标记（`**` 与反引号会被原样印出来）。
+# 详见 tools/_console.py。
+from _console import plain_print as print  # noqa: A001
+
 DATASETS = [
     ROOT / "datasets" / "tasks_ohos_devices.json",
     ROOT / "datasets" / "tasks_hard_v2.json",

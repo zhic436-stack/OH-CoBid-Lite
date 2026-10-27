@@ -50,6 +50,10 @@ from ohcobid.protocol.vdr import run_vdr  # noqa: E402
 from ohcobid.tasks import build_dataset  # noqa: E402
 from ohcobid.tasks.validators import run_validator  # noqa: E402
 
+# 终端输出不该带 markdown 标记（`**` 与反引号会被原样印出来）。
+# 详见 tools/_console.py。
+from _console import plain_print as print  # noqa: A001
+
 AGENTS = ("agent_A", "agent_B", "agent_C")
 PROPOSER = AGENTS[0]
 
