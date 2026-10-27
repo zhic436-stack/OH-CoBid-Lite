@@ -1,105 +1,149 @@
 # 文档索引
 
-> 本目录共 **36** 篇文档。按用途分组，点标题即可打开。
-> 想快速了解项目，先看根目录的 [README](../README.md)，或看 [评委导航](README-FOR-REVIEWERS.md)。
+> **本目录有 120 篇文档。你不用都读。**
+>
+> 评审第 11 条说：「docs/ 膨胀到 118 篇，内部代号文档混在对外 docs 里，评委会迷路。」
+> 这份索引就是来解决迷路的 —— **按下面顺序读，十五分钟抓住全部要点；其余按主题查。**
+>
+> ⚠️ 上一版索引写的是「共 36 篇」。那时候确实是 36 篇，后来加到了 120 篇而索引没跟着改。
+> **索引自己过期，比没有索引更误导** —— 所以这版开头直接写真实数字，并且每次加文档都该改这里。
 
-## 评审入口
+---
 
-- [给评审的一页导航（按提问索引）](README-FOR-REVIEWERS.md) — `README-FOR-REVIEWERS.md`
-- [30 秒讲清这件事（给评委复述用）](SCENARIO-30S.md) — `SCENARIO-30S.md`
-- [现场演示流程（固定顺序，5 分钟）](DEMO-FLOW-5MIN.md) — `DEMO-FLOW-5MIN.md`
-- [仓库介绍（可直接粘贴到平台描述栏）](REPO-INTRO.md) — `REPO-INTRO.md`
-- [常见问题](FAQ.md) — `FAQ.md`
+## 一、必读（5 篇，约 15 分钟）
 
-## 证据与数字
+| # | 文档 | 讲什么 |
+|---|---|---|
+| 1 | [`../README.md`](../README.md) | 首屏：三个数字、对齐评分表、原生层证据 |
+| 2 | [`PITCH-5MIN.md`](PITCH-5MIN.md) | **五分钟讲述稿**，现场可直接念，每段标了放哪张图 |
+| 3 | [`NATIVE-LAYER.md`](NATIVE-LAYER.md) | 原生层做了什么、设备实测数字、**没做到的四件事及原因** |
+| 4 | [`DEVICE-PERFORMANCE.md`](DEVICE-PERFORMANCE.md) | 设备侧启动 / 内存 / 吞吐 / 断连 / 长时运行实测 |
+| 5 | [`IMPLEMENTATION-DIFFICULTY.md`](IMPLEMENTATION-DIFFICULTY.md) | 114,431 行怎么分布、四个真难点、四条边界实测 |
 
-- [断言–证据矩阵（对外口径的唯一依据）](CLAIM-EVIDENCE-MATRIX.md) — `CLAIM-EVIDENCE-MATRIX.md`
-- [数字出处表（对外引用前必读）](NUMBER-PROVENANCE.md) — `NUMBER-PROVENANCE.md`
-- [数据覆盖审计（仓库里到底有哪些实验产物）](DATA-COVERAGE-AUDIT.md) — `DATA-COVERAGE-AUDIT.md`
-- [证据字段解释：r191 的三个可疑字段（评委追问预案）](EVIDENCE-FIELD-EXPLAINERS.md) — `EVIDENCE-FIELD-EXPLAINERS.md`
-- [端到端贯通 trace：一次运行里每一步跑在哪里](END-TO-END-TRACE.md) — `END-TO-END-TRACE.md`
-- [答辩主张（收敛版）与逐条支撑 / 暂不主张清单](DEFENSE-CLAIMS.md) — `DEFENSE-CLAIMS.md`
+**读完这五篇，能回答「这是什么、凭什么、难在哪、哪里做不到」。**
 
-## 鸿蒙与设备
+另有给评委的两个短入口：[`README-FOR-REVIEWERS.md`](README-FOR-REVIEWERS.md)（按提问索引）·
+[`SCENARIO-30S.md`](SCENARIO-30S.md)（30 秒复述版）。
 
-- [鸿蒙侧证据清单（一页看全）](HARMONYOS-EVIDENCE.md) — `HARMONYOS-EVIDENCE.md`
-- [鸿蒙运行手册（零签名路径，今天就能跑）](DEVICE-RUNBOOK.md) — `DEVICE-RUNBOOK.md`
-- [鸿蒙现场演示脚本（HarmonyOS 终端 · 5 步）](DEVICE-DEMO-SCRIPT.md) — `DEVICE-DEMO-SCRIPT.md`
-- [端侧分布式行为：现状、方案与阻塞（如实说明）](DISTRIBUTED-DEMO-PLAN.md) — `DISTRIBUTED-DEMO-PLAN.md`
+---
 
-## 设计与实现
+## 二、按主题查
 
-- [实现细节与硬点清单](IMPLEMENTATION-NOTES.md) — `IMPLEMENTATION-NOTES.md`
-- [架构说明](architecture.md) — `architecture.md`
-- [协议说明](protocol.md) — `protocol.md`
-- [Execution status](execution_status.md) — `execution_status.md`
-- [实验规范](experiment_spec.md) — `experiment_spec.md`
+### 机制与创新
 
-## 边界声明
+| 想知道 | 看这里 |
+|---|---|
+| 核心机制到底在做什么 | [`WHY-THIS-WORKS.md`](WHY-THIS-WORKS.md) |
+| 创新点在哪一层 | [`INNOVATION-LAYER.md`](INNOVATION-LAYER.md) |
+| 异议闭环怎么工作 | [`VDR-GATE-AUDIT.md`](VDR-GATE-AUDIT.md) |
+| 为什么不是「多问几个模型」 | [`SINGLE-AGENT-VS-MULTI-AGENT.md`](SINGLE-AGENT-VS-MULTI-AGENT.md) |
+| 异构模型实验 | [`HETEROGENEITY.md`](HETEROGENEITY.md) · [`HETEROGENEITY-RESULT.md`](HETEROGENEITY-RESULT.md) |
 
-- [DSoftBus 兼容 ≠ 分布式协商](DISTRIBUTION-BOUNDARY.md) — 有唯一标识与来源，但没有完整性校验/去重/乱序/重连；成果限定为传输层验证
+### 数据与实验
 
-## 图解
+| 想知道 | 看这里 |
+|---|---|
+| 主实验怎么跑的 | [`MAIN-EXPERIMENT-TWO-RUNS.md`](MAIN-EXPERIMENT-TWO-RUNS.md) |
+| **每个数从哪来** | [`NUMBER-PROVENANCE.md`](NUMBER-PROVENANCE.md) ← **对外引用前必读** |
+| 断言与证据的对应 | [`CLAIM-EVIDENCE-MATRIX.md`](CLAIM-EVIDENCE-MATRIX.md) |
+| **「未被发现」有两个口径** | [`UNDETECTED-ERROR-TWO-DENOMINATORS.md`](UNDETECTED-ERROR-TWO-DENOMINATORS.md) ← **不读会误读所有相关数字**。<br>口径警告：这个 0 是**恒等式**的结果 —— 判定与评分用的是同一个 `run_validator`，所以「被标记」与「答错」必然重合；**它不构成检测能力证据**。要检验检测能力，看独立校验器那两篇（它不读标准答案，只用任务约束重推）。 |
+| 独立校验器（不读标准答案） | [`SELF-PROVING-EXPERIMENT.md`](SELF-PROVING-EXPERIMENT.md) · [`SELF-PROVING-VALIDATOR.md`](SELF-PROVING-VALIDATOR.md) |
+| 成本与延迟 | [`COST-LATENCY.md`](COST-LATENCY.md) |
+| 消融 | [`PER-TASK-MATRIX-AND-ABLATION.md`](PER-TASK-MATRIX-AND-ABLATION.md) |
+| 一次运行里每一步跑在哪 | [`END-TO-END-TRACE.md`](END-TO-END-TRACE.md) |
+| 数据覆盖审计 | [`DATA-COVERAGE-AUDIT.md`](DATA-COVERAGE-AUDIT.md) |
 
-- [三张图](DIAGRAMS.md) — 总体架构、异议生命周期、实验数据流，每张都标注已实现/未做
+### 鸿蒙与原生层
 
-## 创新点
+| 想知道 | 看这里 |
+|---|---|
+| 用了哪些鸿蒙 API、到哪一层 | [`OHOS-SCOREBOARD.md`](OHOS-SCOREBOARD.md) |
+| 原生层做了什么、踩过什么 | [`NATIVE-TIMELINE.md`](NATIVE-TIMELINE.md) |
+| 设备侧性能与稳定性实测 | [`DEVICE-PERFORMANCE.md`](DEVICE-PERFORMANCE.md) |
+| 鸿蒙构建怎么交接 | [`OHOS-BUILD-HANDOVER.md`](OHOS-BUILD-HANDOVER.md) |
+| 鸿蒙运行手册 | [`DEVICE-RUNBOOK.md`](DEVICE-RUNBOOK.md) |
+| DSoftBus API 用到什么程度 | [`DSOFTBUS-API-USAGE.md`](DSOFTBUS-API-USAGE.md) |
+| 边界：兼容栈 ≠ 分布式协商 | [`DISTRIBUTION-BOUNDARY.md`](DISTRIBUTION-BOUNDARY.md) |
+| 双模拟器为什么不通 | [`C14-C15-DUAL-EMULATOR-RESULT.md`](C14-C15-DUAL-EMULATOR-RESULT.md) |
 
-- [创新点：一个真实案例两分钟看懂](WHY-THIS-WORKS.md) — 同一题四个方法答案都错、决策不同；与投票/辩论/自我反思的区别
+### 工程与合规
 
-## 答辩
+| 想知道 | 看这里 |
+|---|---|
+| 仓库怎么组织 | [`REPO-LAYOUT.md`](REPO-LAYOUT.md) |
+| 测试覆盖 | [`TEST-COVERAGE.md`](TEST-COVERAGE.md) |
+| 推送前有哪些闸门 | [`PRE-COMMIT-HOOK.md`](PRE-COMMIT-HOOK.md) |
+| 还没做完的事 | [`OPEN-ITEMS.md`](OPEN-ITEMS.md) |
+| 复现缺口 | [`REPRO-GAPS.md`](REPRO-GAPS.md) |
+| 安全 | [`SECURITY.md`](SECURITY.md) |
 
-- [三个必问风险的 30 秒答案](DEFENSE-30S.md) — 赛道错位 / 成功率等于单 Agent / 跨设备实证偏薄，每条含口述版、追问接法与证据位置
+### 演示与提交
 
-## 归因拆分
+| 想知道 | 看这里 |
+|---|---|
+| 五分钟怎么讲 | [`PITCH-5MIN.md`](PITCH-5MIN.md) |
+| 现场演示脚本 | [`DEVICE-DEMO-SCRIPT.md`](DEVICE-DEMO-SCRIPT.md) · [`DEMO-FLOW-5MIN.md`](DEMO-FLOW-5MIN.md) |
+| 提交材料 | [`SUBMISSION-FORM.md`](SUBMISSION-FORM.md) · [`SUBMISSION-INTRO-2000.md`](SUBMISSION-INTRO-2000.md) |
+| 答辩主张（收敛版） | [`DEFENSE-CLAIMS.md`](DEFENSE-CLAIMS.md) |
 
-- [选择收益 ≠ 检测收益](ATTRIBUTION-SPLIT.md) — 成功率增益来自校准/探索（只靠 2 道题），交叉检查对正确率零贡献
+---
 
-## 收益归因
+## 三、内部工作记录（**可以不读**）
 
-- [收益归因](ATTRIBUTION.md) — 五组对比、交叉检查的决策语义、代价几乎为零、三种子波动
+下面这些是项目推进过程里的工作记录。**它们不是给人读的正文**，
+是「当时为什么这么做、后来怎么改的」台账 —— 留档是为了可追溯，不是为了从头读。
 
-## 机制审计
+### 任务代号文档（A / B / C / D / F / P 系列）
 
-- [VDR 0.6 阈值敏感性分析](VDR-THRESHOLD-SENSITIVITY.md) — 236 条异议扫描：0.1~0.8 结果相同；severity 全部 ≥0.8，分级从未触发
+| 系列 | 文件 | 是什么 |
+|---|---|---|
+| **A** | `A1-VDR-ARKTS-PORT.md` · `A2-BIDDING-ARKTS-PORT.md` · `A3-MESSAGE-CONTRACT.md` · `A4-BID-VECTORS-REFERENCE.md` · `A4-MT19937-FINDING.md` | ArkTS 移植与契约核对 |
+| **B** | `B7-THREE-AGENT-NEGOTIATION.md` | 三方协商 |
+| **C** | `C12-GATEWAY-RUN-RESULT.md` · `C13-DEVICE-LIST-VERIFIED.md` · `C13-REALTIME-REFRESH-BLOCKER.md` · `C14-C15-DUAL-EMULATOR-RESULT.md` · `C17-DUAL-EMULATOR-PROBE.md` | 网关与双模拟器排查 |
+| **D** | `D20-HILOG-MIGRATION.md` · `D22-HISYSEVENT-FINDING.md` | 日志系统迁移 |
+| **F** | `F5-UNREACHABLE-VS-F3.md` · `F4-…` | 不可达性分析 |
+| **P** | `P1A-Plan-Lock-DAG.md` · `P1B-…` · `P1C-Worker-Runtime.md` · `P1D-交叉验收.md` | 编排引擎分阶段 |
 
+**这些不是「正文」，是证据链的一部分** —— 每条对外主张都要指得到「当时是怎么验的」。
 
-- [VDR 门控审计](VDR-GATE-AUDIT.md) — 异议状态机、G3/G4 两条锁定路径的区别、八类异常路径核对、不变量与测试覆盖
+### 评审往返
 
-## 目标系统适配
+`REVIEW-10-RESPONSE.md` · `REVIEW-RESPONSE.md` · `外部评审意见汇总.md` ·
+`鸿蒙适配意见索引.md` · `CORRECTION-UNDETECTED-RATE.md` · `DEFENSE-QA-15.md`
 
-- [适配证据](ADAPTATION-EVIDENCE.md) — 实测系统版本/API/架构、OpenHarmony 6.0.0.1 未验证声明、三份分离的测试报告
+**「被指出问题 → 怎么改的」的记录。** 想核对某条改了没有时再翻。
 
-## 安全与可诊断性
+### 排查与复现记录
 
-- [部署安全与故障可诊断](SECURITY.md) — 密钥扫描结果（.env 从未提交）、超时与重试、失败不静默成功、演示降级预案
+`UI-REFRESH-REPRO-20261026.md` · `UI-REFRESH-ROOT-CAUSE-AND-FIX.md` ·
+`INPUT-INJECTION-AND-IME-BLOCKER.md` · `QEMU-ENVIRONMENT.md` ·
+`B-RUNBOOK.md` · `RESOURCE-MATRIX-BOOTSTRAP.md` · `C-BRIDGE-RECONNECT.md` ·
+`CROSS-NODE-EVIDENCE.md` · `CROSS-DEVICE-VDR-LOOP.md` · `DISCONNECT-RECONNECT-VERIFIED.md`
 
-## 成本与延迟
+### 其他过程文档
 
-- [成本、延迟与可靠性](COST-LATENCY.md) — 输入/输出 token、中位数与 P95 延迟、重试与传输失败、失败分类、哪些场景不值得用
+`retrospective.md` · `execution_status.md` · `phase2A-registration.md` · `phase2A-report.md` ·
+`ARCHIVED-SUPERSESSION.md` · `ATTRIBUTION.md` · `ATTRIBUTION-SPLIT.md` ·
+`AI-COMPANY-VISION.md` · `ROADMAP.md` · `DISTRIBUTED-DEMO-PLAN.md` ·
+`PPT-TEMPLATE-CONTENT.md` · `PPT-TEXT-FIX.md` · `demo_plan.md` · `experiment_spec.md` ·
+`protocol.md` · `architecture.md` · `ohos_native_design.md` · `openharmony-base-plan.md` ·
+`使用手册.md` · `实验元数据自证.md` · `通信底座冻结-v1.0.md` · `ATOMGIT-REPO-SETTINGS.md` ·
+`DELIVERABLE-HAP-SYNCED.md` · `IMPLEMENTATION-NOTES.md` · `3B-CROSS-NODE-AGENT-REAL.md` ·
+`3B-DEVICE-INITIATED-P2P.md` · `EVIDENCE-FIELD-EXPLAINERS.md` · `MAIN-EXPERIMENT-TWO-RUNS.md` ·
+`PER-CATEGORY-BREAKDOWN.md` · `UNANSWERABLE-TASKSET.md` · `VDR-THRESHOLD-SENSITIVITY.md` ·
+`REPO-INTRO.md` · `FAQ.md`
 
-## 性能与稳定性
+---
 
-- [性能与稳定性](PERFORMANCE-STABILITY.md) — `PERFORMANCE-STABILITY.md`：协商耗时、通信开销、超时重试与故障注入
+## 四、为什么不全删
 
-## 提交与发布
+评审问过「为什么不收敛」。答案是**删不得**：
 
-- [框架层说明](FRAMEWORK-LAYER.md) — `FRAMEWORK-LAYER.md`：为什么算框架层、HAR 交付物、我们没做什么
-- [提交界面填法](SUBMISSION-FORM.md) — `SUBMISSION-FORM.md`：项目地址、命题、应用名称、提交说明的逐项答案
-- [平台作品简介](SUBMISSION-INTRO-2000.md) — `SUBMISSION-INTRO-2000.md`：1500 字作品简介，可直接粘贴到提交表单
-- [仓库字段设置](ATOMGIT-REPO-SETTINGS.md) — `ATOMGIT-REPO-SETTINGS.md`：AtomGit 简介、标题、话题标签的粘贴稿
+- **代号文档是证据链的一部分** —— 每条对外主张都要指得到「当时是怎么验的」。
+  删掉之后，主张还在，出处没了。
+- **评审往返记录是修改凭据** —— 「他们说的那条到底改了没有」，靠这些查。
+- **但读者不该从头读** —— 所以有了这份索引。
 
-## 其他
-
-- [逐条回应评审意见（四点）](REVIEW-RESPONSE.md) — `REVIEW-RESPONSE.md`
-- [路线图](ROADMAP.md) — `ROADMAP.md`
-- [单 Agent + 同一校验器 vs 多 Agent：能说什么、不能说什么](SINGLE-AGENT-VS-MULTI-AGENT.md) — `SINGLE-AGENT-VS-MULTI-AGENT.md`
-- [演示脚本（3 分钟）：OH-CoBid 协商机制可视化演示](demo_plan.md) — `demo_plan.md`
-- [把 OpenHarmony 的能力用起来（而不只是"适配"）](ohos_native_design.md) — `ohos_native_design.md`
-- [命题底座（OpenHarmony 6.0.0.1）可行性评估与本机构建机方案](openharmony-base-plan.md) — `openharmony-base-plan.md`
-- [Phase 2-A 预登记（跑前登记，跑完不改）](phase2A-registration.md) — `phase2A-registration.md`
-- [Phase 2-A 报告：冻结实验管线后的单 seed 复现轮](phase2A-report.md) — `phase2A-report.md`
-- [复现环境复盘](retrospective.md) — `retrospective.md`
-- [使用手册（本项目怎么用）](使用手册.md) — `使用手册.md`
-- [通信底座冻结 v1.0（Communication Baseline v1.0）](通信底座冻结-v1.0.md) — `通信底座冻结-v1.0.md`
-
+**真正要收敛的不是文件数，是入口数。**
+以前入口只有一个（`README` 指向 120 篇），现在入口是这份索引：
+**必读 5 篇，其余按主题查，代号文档明说可跳过。**
