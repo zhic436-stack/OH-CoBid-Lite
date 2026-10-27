@@ -102,6 +102,15 @@ A00c0b/OCEVT: appevent FRAME rc=0 in=1600 out=1600
 
 **结果**：一次模型调用、170.0 tokens，而错误答案进入执行 **0 / 20**；同样条件下 Debate 要 6 次调用、1,413.4 tokens、约 10 / 20 错答进执行。
 
+
+> **跑之前先看依赖**（缺了不会静默跳过，会明确告诉你缺什么）：
+> **`python -m pytest -q`** 只依赖 Python + `pytest`；
+> **完整的推送前闸门 `python tools/presubmit.py`** 还需要
+> **C 编译器**（zig / gcc / clang 任一，推荐 zig）与 **`python-docx`**。
+> 缺这两样时这两项会标 `SKIP` 并说明原因 —— **它们不计入「未过」**，
+> 但结论行会写出「N 项因缺工具链跳过」，不会假装全过。
+
+
 ---
 
 ## 下载与安装

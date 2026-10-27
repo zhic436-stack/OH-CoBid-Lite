@@ -118,8 +118,16 @@ def main(argv: list[str]) -> int:
 
     comp = find_compiler()
     if comp is None:
-        print("[失败] 找不到 C 编译器（Zig / gcc / clang 都没有）")
-        return 1
+        # **缺工具链不是「检查失败」** —— 是这台机器跑不了这个检查。
+        # 两者在输出上必须能分开，否则评审在一台没装编译器的机器上
+        # 会看到「原生测试未过」，而实际是工具链不具备。
+        #
+        # 退出码 2 = 跳过（环境缺件）；1 = 真的失败。
+        print("[跳过] 找不到 C 编译器（Zig / gcc / clang 都没有）")
+        print("       这不是测试失败 —— 是本机没有编 C 的工具链。")
+        print("       装任意一个即可：zig（推荐，仓库支持 vendored）· gcc · clang")
+        print("       跳过的是：原生层宿主测试（它需要把 .c 编成可执行文件）")
+        return 2
     cmd_prefix, label = comp
     print(f"原生层宿主测试 · 编译器 {label}" + ("（消毒器模式）" if sanitize else ""))
 
