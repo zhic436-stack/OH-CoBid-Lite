@@ -48,6 +48,17 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 SUB_DOC = ROOT / "deliverables" / "作品简介.md"
 DECK = ROOT / "deliverables" / "OH-CoBid-展示-当前版.pptx"
+PITCH = ROOT / "deliverables" / "报名文案-多长度.md"
+
+#: **报名文案里必须出现的**（短标最多一千多字符，装不下 13 条）。
+#: 只要求「评委只看到这一份时也必须知道」的那几条。
+PITCH_REQUIRED = frozenset({
+    "定位：谁有权决定可以执行",
+    "门：有未解决异议就锁不上",
+    "不读标准答案的校验（16→4）",
+    "形式化验证（TLA+ / TLC）",
+    "边界：没有真机 / DSoftBus 不通",
+})
 
 #: (主张名, 作品简介可接受写法, PPT 可接受写法)
 #:
@@ -112,33 +123,51 @@ def main(argv: list[str]) -> int:
 
     sub = SUB_DOC.read_text(encoding="utf-8")
     deck = _deck_text()
+    pitch = PITCH.read_text(encoding="utf-8") if PITCH.is_file() else ""
 
     missing_sub: list[str] = []
     missing_deck: list[str] = []
-    rows: list[tuple[str, bool, bool]] = []
+    missing_pitch: list[str] = []
+    rows: list[tuple[str, bool, bool, bool]] = []
 
     for name, sub_keys, deck_keys in CLAIMS:
         in_sub = any(k in sub for k in sub_keys)
         in_deck = any(k in deck for k in deck_keys)
-        rows.append((name, in_sub, in_deck))
+        # 报名文案只查「必须出现」的那几条，且用**更宽松的**判定：
+        # 它的写法是给人快速读的，不该被关键词表绑死。
+        needs_pitch = name in PITCH_REQUIRED
+        # 报名文案用**两份关键词的并集**判：它的写法是给人快速读的，
+        # 不该被某一侧的措辞绑死。
+        if needs_pitch:
+            in_pitch = any(k in pitch for k in (sub_keys + deck_keys))
+        else:
+            in_pitch = True
+        rows.append((name, in_sub, in_deck, in_pitch))
         if not in_sub:
             missing_sub.append(f"{name}（任一：{' / '.join(sub_keys)}）")
         if not in_deck:
             missing_deck.append(f"{name}（任一：{' / '.join(deck_keys)}）")
+        if needs_pitch and not in_pitch:
+            missing_pitch.append(name)
 
     print("=" * 76)
     print("核心主张覆盖：作品简介 ↔ PPT")
     print("=" * 76)
-    print(f"  {'主张':32} {'简介':>6} {'PPT':>6}")
-    print("  " + "-" * 52)
-    for name, in_sub, in_deck in rows:
-        print(f"  {name:32} {'✓' if in_sub else '✗':>6} {'✓' if in_deck else '✗':>6}")
+    print(f"  {'主张':32} {'简介':>6} {'PPT':>6} {'文案':>6}")
+    print("  " + "-" * 60)
+    for name, in_sub, in_deck, in_pitch in rows:
+        p_mark = "✓" if in_pitch else ("✗" if name in PITCH_REQUIRED else "·")
+        print(f"  {name:32} {'✓' if in_sub else '✗':>6} {'✓' if in_deck else '✗':>6} {p_mark:>6}")
 
     print()
-    if missing_sub or missing_deck:
+    if missing_sub or missing_deck or missing_pitch:
         if missing_sub:
             print(f"  ✗ 作品简介缺 {len(missing_sub)} 条：")
             for m in missing_sub:
+                print(f"    · {m}")
+        if missing_pitch:
+            print(f"  ✗ 报名文案缺 {len(missing_pitch)} 条（评委最早看到的就是它）：")
+            for m in missing_pitch:
                 print(f"    · {m}")
         if missing_deck:
             print(f"  ✗ PPT 缺 {len(missing_deck)} 条：")
@@ -149,9 +178,10 @@ def main(argv: list[str]) -> int:
             print("     （第 30 轮：README 还指着旧 PPT；第 56 轮：PPT 缺了三块新内容）。")
             print("     跑 `python tools/build_deck.py` 重新生成，或在 build_deck.py 里补一页。")
     else:
-        print(f"  ✓ {len(rows)} 条核心主张在简介与 PPT 里都能被读者遇到")
+        print(f"  ✓ {len(rows)} 条核心主张在简介与 PPT 里都能被读者遇到；"
+              f"其中 {len(PITCH_REQUIRED)} 条在报名文案里也有")
 
-    if "--strict" in argv and (missing_sub or missing_deck):
+    if "--strict" in argv and (missing_sub or missing_deck or missing_pitch):
         return 2
     return 0
 
