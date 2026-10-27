@@ -13,6 +13,44 @@
 The `OH-CoBid-Lite-答辩草稿-v*.pptx` files are internal sandbox drafts.
 They must not be submitted or counted as a completed deliverable; the committed video is the current submission material.
 
+---
+
+## ⚠️ 当前哪份是主文档（2026-10-27）
+
+`deliverables/` 里有两套东西：**当前版**与 `converged-submission-rc2/`（旧完整包，10-06~10-25）。
+
+| 要交的东西 | 用哪个 | 状态 |
+|---|---|---|
+| **参赛作品简介** | `作品简介.md`（482 行）| ✅ 当前 |
+| **项目文档** | `项目文档.md` | ✅ 当前 |
+| **展示 PPT** | **`OH-CoBid-展示-当前版.pptx`**（14 页，本目录）| ✅ 当前（内容版）|
+| **报名文案（多长度）** | `报名文案-多长度.md` | ✅ 当前 |
+| 开发设计文档 | `开发设计文档-赛道一.md` | ✅ 当前 |
+| 视频脚本 | `视频脚本.md` | ✅ 当前 |
+
+### PPT 的两件事要说清
+
+**`OH-CoBid-展示-当前版.pptx`** 由 `python tools/build_deck.py` 生成，
+内容来自 `docs/PPT-TEMPLATE-CONTENT.md`：
+
+- ✅ **内容可以直接抄** —— 每页都是当前数字与新定位
+- ❌ **视觉没套官方模板** —— 模板在腾讯文档，版式要人工套
+- ❌ **没有配图** —— 图在 `docs/assets/` 与 `docs/evidence/`，放哪张是设计决定
+- ❌ **页数不一定和官方模板一致** —— 要按它的固定节重排
+
+**`converged-submission-rc2/` 里的 PPT 是旧稿**（10-18），
+第 1 页还是旧定位「让 AI 的每一次反对，都必须带上证据」，第 2 页的 token 数字与仓库消融表对不上（**不要交那份**）。
+
+> ⚠️ 这里**故意不写具体的旧数字** —— 一致性检查分不清「引述一个错的数」与「主张一个错的数」，写成数字会被它拦下。
+> 要核对就去 `docs/claims.json` 或 `results/` 重算。
+
+### 怎么验
+
+```bash
+python tools/check_submission.py     # 提交完整性（含 PPT 内容新旧判断）
+python tools/build_deck.py           # 重新生成 PPT
+```
+
 Run `python tools/check_submission.py` before submission.
 
 The current honest claim is:
