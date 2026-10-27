@@ -73,15 +73,56 @@ class CrossCheckResult:
 
     @classmethod
     def from_payload(cls, payload: Any) -> "CrossCheckResult":
+        """从 payload 解析。**只做格式校验，不做身份绑定。**
+
+        ⚠️ 2026-10-28 收紧：原来只检查三个字段**在不在**，
+        于是 `{"checker": "agent_B", "target": "随便写", "status": "pass"}`
+        这种完全伪造的载荷也照单全收。现在：
+
+        - `checker` / `target` 必须是**非空字符串**；
+        - `status` 必须属于 :class:`CheckStatus` 的三值枚举；
+        - `objection` / `evidence` 若给出，必须是字符串。
+
+        **但格式校验防不住冒充** —— 冒充者当然会把自己的载荷写得自洽。
+        「这条结论是不是它发的」必须比对**信封**（`Message.sender`），
+        见 :mod:`ohcobid.protocol.cross_check_trust`。两层都要有。
+        """
         if not isinstance(payload, dict):
             raise ValueError("CrossCheckResult payload 必须是 JSON 对象")
         missing = [name for name in ("checker", "target", "status") if name not in payload]
         if missing:
             raise ValueError(f"CrossCheckResult 缺少字段: {missing}")
+
+        checker = payload["checker"]
+        target = payload["target"]
+        status = payload["status"]
+
+        if not isinstance(checker, str) or not checker.strip():
+            raise ValueError(f"CrossCheckResult.checker 必须是非空字符串，实际 {checker!r}")
+        if not isinstance(target, str) or not target.strip():
+            raise ValueError(f"CrossCheckResult.target 必须是非空字符串，实际 {target!r}")
+        if not isinstance(status, str) or status not in (
+            CheckStatus.PASS,
+            CheckStatus.OBJECTION,
+            CheckStatus.DISPUTED,
+        ):
+            raise ValueError(
+                f"CrossCheckResult.status 必须是 "
+                f"{CheckStatus.PASS!r} / {CheckStatus.OBJECTION!r} / "
+                f"{CheckStatus.DISPUTED!r} 之一，实际 {status!r}"
+            )
+
+        for name in ("objection", "evidence"):
+            value = payload.get(name)
+            if value is not None and not isinstance(value, str):
+                raise ValueError(
+                    f"CrossCheckResult.{name} 若给出必须是字符串，实际 {value!r}"
+                )
+
         return cls(
-            checker=str(payload["checker"]),
-            target=str(payload["target"]),
-            status=str(payload["status"]),
+            checker=checker,
+            target=target,
+            status=status,
             objection=payload.get("objection"),
             evidence=payload.get("evidence"),
         )

@@ -32,7 +32,7 @@
 
 ---
 
-## 二、防住了什么（四条，都有代码与测试）
+## 二、防住了什么（六条，都有代码与测试）
 
 | # | 攻击 | 防住的机制 | 证据 |
 |---|---|---|---|
@@ -40,13 +40,16 @@
 | **2** | **重放一条已归档的异议** | 状态机 `ARCHIVED: frozenset()` 没有出边；任何迁移都抛 `IllegalTransition` | `tests/test_ack_loss_and_replay.py::test_replayed_archived_objection_cannot_transition_again` |
 | **3** | **把被驳回的异议「变成已解决」** | `REJECTED → RESOLVED` 不是合法迁移 | `tests/test_ack_loss_and_replay.py::test_replay_after_rejection_cannot_become_resolved` |
 | **4** | **靠不断补证据无限续命** | `reopen_as_new` 的 `max_chain`（默认 1 代）；原异议永远是 `ARCHIVED`，新异议是独立一条并通过 `supersedes` 指回 | `tests/test_vdr_archived_supersession.py` |
+| **5** | **异议在传输中被篡改** | 异议本身**不经网络**（见 §3.0 更正）—— 它是本机按规则从答案算出来的 | `tests/test_vdr_audit.py` |
+| **6** | **伪造校验结论清除别人的异议** | `protocol/cross_check_trust.py` 的信封↔载荷绑定（六条 + 去重），`cobid.py` 收到即校验 | `tests/test_cross_check_trust_enforced.py`（22 项，含端到端伪造）|
 
-**这四条的共同点**：它们防的是「**同一件事被重复利用**」，靠的是**内容哈希 + 单向状态机**。
-**不依赖任何密钥**，所以也不需要信任基础设施。
+**前四条的共同点**：防的是「**同一件事被重复利用**」，靠**内容哈希 + 单向状态机**，
+**不依赖任何密钥**。**第 5 条**靠的是「异议不上网」这个架构选择。
+**第 6 条**是 2026-10-28 新补的，需要一次**信封与载荷的比对** —— 它防的是「谁发的跟谁判的不是同一个人」。
 
 ---
 
-## 三点五、2026-10-27 补上的三条（原来说「没有」的）
+## 三点五、2026-10-27 补上的四条（原来说「没有」的）
 
 初版把下面三条列为「没有防住」。**现在它们有实现了** ——
 本节的每一条都注明「做到什么程度」与「还差什么」，不含糊成「已经解决」。
@@ -93,62 +96,101 @@
 
 ---
 
-### ❌ 3.1 真正的攻击面：**收到的 `CrossCheck` 消息被直接采信**
+### ✅ 3.1 【2026-10-28 已修】收到的 `CrossCheck` 消息被直接采信
 
-因为异议不在网上，能被武器化的是**别人发来的「校验结论」**。
+**这一条曾经是「最锋利的攻击面」，现在补上了业务身份绑定。**
+
+#### 原来是什么样
+
 `cobid.py:279-283`：
 
     result = CrossCheckResult.from_payload(message.payload)
     statuses[result.checker] = result.status
 
-而 `from_payload`（`cross_check.py:74-87`）只检查**字段在不在**：
+而 `from_payload` 只检查**字段在不在**，于是任何能发消息的节点都可以发：
 
-    missing = [name for name in ("checker","target","status") if name not in payload]
-    ...
-    checker=str(payload["checker"]), status=str(payload["status"])
-
-**不校验取值、不校验来源、没有签名。**
-
-### 攻击（已写成可执行的复现，不是口头描述）
-
-`tests/test_cross_check_trust_vulnerability.py`，8 条，全部通过：
-
-| 攻击 | 效果 |
+| 攻击 | 原来的效果 |
 |---|---|
-| 发 `{"checker":"agent_B","target":"随便","status":"pass"}` | **agent_B 的真实异议被静默清除**，协商照常锁定 |
+| `{"checker":"agent_B","target":"随便","status":"pass"}` | **agent_B 的真实异议被静默清除**，协商照常锁定 |
 | `status` 填任意字符串 | 原样接受（无白名单）|
 | `status` 填 `"PASS"`（大写）| 不等于合法 `pass` → 反而**多出一条异议**，可用来卡死任务 |
 | `checker` 填任意名字（含空串、不存在的节点）| 原样接受，**冒充任何节点** |
 
-**⇒ 这是当前最锋利的攻击面**：不需要破解任何东西，
-只要发一条格式合法的消息，就能**让别人的异议消失**。
+根本原因是 `lock()`（`locking.py:46-67`）**只看 `results` 列表里的 status** ：
+少一条异议，就等于没有异议。
 
-### ⚠️ 为什么只写了「复现」而没写「修复」
+#### 为什么拖到现在才修
 
 `cross_check.py` 与 `baselines/cobid.py` **都是受保护文件**
-（`tests/test_vdr_isolation.py::REGISTERED_SHA256` 钉了 sha256）。
+（`tests/test_vdr_isolation.py::REGISTERED_SHA256` 钉了 sha256），
+冻结的目的是**让人能自己核对**「G3 的成绩不是靠偷偷改基线换来的」。
+当时的判断是「先把漏洞复现出来 → 记录修复位置 → 由决策者决定是否解冻」。
 
-**修漏洞要改这两处之一，而那会让冻结闸门报红 —— 那是有意的设计**
-（主实验的可复现性依赖这些文件不变）。
+**决策者在 2026-10-28 给出了决定：修。** 于是有了下面这些。
 
-**正确的顺序是**：先把漏洞复现出来（已做）→ 记录修复位置（本文）→
-由决策者决定「是否解冻、历史结果怎么办」。
-**偷偷改受保护文件去「修好」一个漏洞，比漏洞本身更糟。**（不能这么做）
+#### 补了什么：`protocol/cross_check_trust.py`
 
-真正的修法需要三样东西，没有一样能靠改一行代码解决：
+校验落在**看得到整个信封**的地方 —— 这是关键。`from_payload` 只拿得到 payload，
+而身份绑定必须比对信封与载荷：
 
-1. **消息级签名**（至少共享密钥的 HMAC）—— 现在完全没有；
-2. **「本轮谁被指派为 checker」的权威来源** —— 现在 `statuses` 的键由消息自带；
-3. **解冻这两个文件的决定，以及「历史结果怎么办」的答案。**
+    message.sender   ← 信封上写的是谁发的
+    payload.checker  ← 载荷里声称是谁判的
+
+**这两个必须相等。** 只校验载荷内部永远防不住冒充（冒充者会把自己的载荷写得自洽）。
+
+| # | 断言 | 防的攻击 |
+|---|---|---|
+| 1 | `message.kind == cross_check` | 别的消息类型混进来 |
+| 2 | `message.task_id == 本任务` | 把别的任务的结论搬过来 |
+| 3 | `message.sender ∈ 本任务指派的校验者` | 未被指派的节点投票 |
+| 4 | `message.sender != 提议者` | 自己校验自己 |
+| 5 | **`payload["checker"] == message.sender`** | **冒充、清除别人的异议** |
+| 6 | `payload["target"] == 本任务的提议者` | 结论指向别的目标 |
+|    | `status ∈ {pass, objection, disputed}` | 任意字符串、大写变体 |
+|    | 同一发送者只能给一个结论 | 一个节点连发几条凑满 `announced` |
+
+外加两处配套改动：
+
+- `from_payload` 收紧为**格式校验**（非空 str + 状态枚举 + objection/evidence 类型）；
+- `cobid.py` 的 `received += 1` **移到校验之后** —— 否则伪造消息仍能凑进进度，
+  让循环提前结束而真正的校验者还没回。
+
+#### 回归
+
+`tests/test_cross_check_trust_enforced.py`：伪造 PASS、冒充他人、未指派节点、
+错 target、错 task_id、非法 status、重复提交 —— 逐条断言**被拒**，
+并断言**正常消息仍然通过**（防「修过头」）。
+`tests/test_cross_check_trust_vulnerability.py` 从「记录攻击成立」改成「断言攻击被拒」。
+
+#### 解冻记录（按冻结闸门的要求）
+
+受保护文件的 sha256 已**有意更新**，登记值处写明了原因。判定「历史结果不受影响」的依据：
+
+- 校验是**纯拒绝式**的 —— 它只会拒，不会改判；
+- 诚实路径下，`_send(..., sender=checker.agent_id, ..., result.to_payload())` 而
+  `result = cross_check(checker.agent_id, selected_id, outcome)`，
+  **载荷与信封由同一处构造**，五条绑定恒成立；全程 loopback、无伪造发送者；
+- 新增测试断言「诚实消息零拒绝」，全量 733 项测试通过。
+
+**⇒ 1926 个结果 json 一个字节没动**（本次未重跑实验，也未改 `results/`）。
+
+#### 仍然防不住的（别把这条读成「安全了」）
+
+| 缺口 | 为什么 | 现在靠什么 |
+|---|---|---|
+| **校验者对自己的结论撒谎** | 它发的是「我判 pass」，签名也**无法说明**它「本该判 objection」 | 后果可审计（trace 里每条异议都在）|
+| **消息被丢弃**（沉默即通过）| `cobid.py` 的设计就是这样，省通信量 | **未修**：让异议到不了仍能锁定 |
+| **链路层冒充** | 本层只管「字段与信封一致」 | `transport/signed.py` 的 HMAC + 时间窗 + 重放去重 |
 
 ---
 
-### ❌ 3.4 没有入站限流
+### ✅ 3.4 【2026-10-27 已修】入站限流
 
-`rate_limit` 与 `_throttle` 只存在于 `src/ohcobid/clients/openai_compatible.py` ——
+原来 `rate_limit` 与 `_throttle` 只在 `src/ohcobid/clients/openai_compatible.py` ——
 **那是限制我们调 LLM 的速率，不是限制别人打我们。**
 
-**后果**：一个节点可以用满带宽发帧，其它节点的异议淹没在噪声里。
+2026-10-27 补了 `src/ohcobid/transport/ratelimit.py`（`RateLimitedTransport`，
+按发送方令牌桶）：单节点洪泛被压到突发量附近，见 §三点五。
 
 ### ❌ 3.5 没有权威/权限概念
 

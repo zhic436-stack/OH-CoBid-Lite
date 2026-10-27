@@ -36,9 +36,28 @@ TASKS_DIR = ARTIFACT_DIR / "phase2A_baseline_v1_tasks"
 
 #: L1 登记值：VDR 落地时这五个文件的 sha256（CRLF→LF 归一后）。
 REGISTERED_SHA256 = {
-    "src/ohcobid/protocol/cross_check.py": "bd71ccd97c9b046776046da4ceaf1f4f606ac7adb26f8cb92323d9f5edd1789e",
+    # ⚠️ **2026-10-28 有意更新（不是绕过）**：补上了 CrossCheck 的业务身份绑定。
+    #
+    # 改了什么：`from_payload` 收紧为格式校验（非空 str + 状态枚举）；
+    # `cobid.py` 收到结论时改走 `protocol/cross_check_trust.py`（新文件）做
+    # 信封↔载荷绑定（`payload.checker == message.sender` 等六条 + 去重），
+    # 并把 `received += 1` 移到校验之后。
+    #
+    # 补的是什么洞：原来任何节点发一条 `{"checker":"agent_B","status":"pass"}`
+    # 就能**把 agent_B 的真实异议静默清除**，协商照常锁定。
+    # 见 docs/THREAT-MODEL.md §3.1 与 tests/test_cross_check_trust_enforced.py。
+    #
+    # 为什么「历史结果不受影响」：
+    #   · 校验是**纯拒绝式**的 —— 只会拒，不会改判；
+    #   · 诚实路径下载荷与信封由同一处构造
+    #     （`_send(sender=checker.agent_id, result.to_payload())`，而
+    #     `result = cross_check(checker.agent_id, selected_id, outcome)`），
+    #     六条绑定恒成立；全程 loopback，无伪造发送者；
+    #   · `tests/test_cross_check_trust_enforced.py` 有「诚实消息零拒绝」的断言；
+    #   · 全量 702 项测试通过；**`results/` 一个字节没动**（未重跑、未改写）。
+    "src/ohcobid/protocol/cross_check.py": "6e6a3ac0d0769346aa3c4c95c061f02f40343c1a1246912151a9d608a5d62699",
     "src/ohcobid/protocol/locking.py": "c920ffbc2b145a983027652d636ab2f8be321511d22b08c1f85121e5b6c3b1b4",
-    "src/ohcobid/baselines/cobid.py": "073c190995273c2ce378627447dbe72e67f3612ee0f3a7bb46943afbddba6105",
+    "src/ohcobid/baselines/cobid.py": "a7fbf990d954ad9c36eb36c32d57703293abbc8f6ef90af9be6250d3ec23a04f",
     "src/ohcobid/agents/calibration.py": "4d2caf73762efc4bcc96b17076966a6027171dc8f95ad5eb26b82e82a90c0c1d",
     # 2026-09-17 **有意更新**（不是绕过）：冻结闸门把指纹从「原始字节哈希」改为
     # 「文本内容哈希」（CRLF→LF 归一化），本配置因此多了 hash_mode 字段、sha256 与 bytes 随之更新。

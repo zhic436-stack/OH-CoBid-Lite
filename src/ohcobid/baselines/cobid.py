@@ -36,6 +36,12 @@ from ..protocol.cross_check import (
     cross_check,
     evaluate_answer,
 )
+# 2026-10-28：收到的 CrossCheck 必须做**业务身份绑定**才能采信。
+# 只解析 payload 防不住冒充 —— 冒充者会把自己的载荷写得自洽。
+from ..protocol.cross_check_trust import (
+    CrossCheckTrustPolicy,
+    verify_incoming_cross_check,
+)
 from ..protocol.locking import lock
 from ..tasks.schemas import TaskSpec
 from ..tasks.validators import run_validator
@@ -267,6 +273,26 @@ class CoBidMethod(BaseMethod):
                     result.to_payload(),
                 )
 
+        # **收到的结论必须能追溯到真实发送者与本任务，否则不采信。**
+        #
+        # 2026-10-28 修复：原来这里是
+        #     result = CrossCheckResult.from_payload(message.payload)
+        #     statuses[result.checker] = result.status
+        # 而 `from_payload` 只看字段在不在 —— 于是任何能发消息的节点都可以发
+        #     {"checker": "agent_B", "target": "随便写", "status": "pass"}
+        # 把 agent_B 的异议静默清除。`lock()` 只看 results 里的 status，少一条异议
+        # 就等于没有异议，协商照常锁定。
+        #
+        # 绑定规则（六条 + 去重）见 `protocol/cross_check_trust.py`。
+        trust_policy = CrossCheckTrustPolicy.for_task(
+            task.task_id, selected_id, [c.agent_id for c in checkers]
+        )
+
+        # ⚠️ 去重**不能拿 `statuses` 当 seen**：`statuses` 在上一段（checker 循环）
+        # 就已经被各节点**自己算出的**结论预填了。拿它当 seen，会把每条诚实的
+        # 回传都判成「重复提交」—— 写这版时实测踩到了，5 条诚实消息全被误拒。
+        # 所以单独记「**收到过谁的**」。
+        seen_senders: set[str] = set()
         received = 0
         while received < announced:
             message = transports[selected_id].recv(timeout=self.recv_timeout)
@@ -274,12 +300,17 @@ class CoBidMethod(BaseMethod):
                 break
             if message.kind != MessageKind.CROSS_CHECK:
                 continue
-            received += 1
             try:
-                result = CrossCheckResult.from_payload(message.payload)
+                result = verify_incoming_cross_check(
+                    message, trust_policy, seen=seen_senders
+                )
             except ValueError as exc:
                 trace.append(f"非法 CrossCheck 消息（F1）: {exc}")
                 continue
+            # **计数放在校验之后**：伪造/重放的消息不能凑进 `announced` 的进度，
+            # 否则一个节点连发几条就能让循环提前结束，而真正的校验者还没回。
+            received += 1
+            seen_senders.add(result.checker)
             statuses[result.checker] = result.status
 
         return statuses
