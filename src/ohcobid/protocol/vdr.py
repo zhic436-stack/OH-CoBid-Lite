@@ -38,6 +38,7 @@ from typing import Any
 
 from .cross_check import CheckStatus, CheckOutcome, FatalErrorKind, cross_check, evaluate_answer
 from .authorization import ObjectionPolicy, UnauthorizedObjection
+from .deadline import Deadline, DeadlineExceeded
 from .evidence import issue_evidence, verify_evidence
 from .unreachable import F5_UNREACHABLE, is_unreachable_error
 
@@ -355,6 +356,8 @@ class VDRRecord:
     #: 未获授权的异议（谁想对哪个任务提异议被拒）。
     #: 有了它，「权限」才是**可看见的结果**，而不是一句「我们检查了」。
     unauthorized: tuple[str, ...] = ()
+    #: 是否因**硬截止**而停止（§3.6）。True 表示「我们没等完」，不是「我们问过了」。
+    deadline_exceeded: bool = False
 
     # 计数一律看 **history**，不能看当前 status：
     # 异议是单向状态机，RESOLVED 之后会被 ARCHIVED（终态），
@@ -403,6 +406,7 @@ class VDRRecord:
             "disputed": self.disputed,
             "evidence_rejected": list(self.evidence_rejected),
             "unauthorized": list(self.unauthorized),
+            "deadline_exceeded": self.deadline_exceeded,
             "detected_count": self.detected_count,
             "resolved_count": self.resolved_count,
             "detected_and_resolved_rate": self.detected_and_resolved_rate,
@@ -427,6 +431,7 @@ def run_vdr(
     reliability: float = 1.0,
     domain_match: float = 1.0,
     execution_error: str | None = None,
+    deadline_seconds: float | None = None,
 ) -> VDRRecord:
     """跑一次「可验证分歧闭环」。
 
@@ -455,6 +460,10 @@ def run_vdr(
     # **谁有权对本任务提异议** —— 见 `protocol/authorization.py`。
     # 以前这条规则只体现在「异议恰好是从 checkers 里构造的」，模型本身没写下来。
     authz = ObjectionPolicy.for_task(task_id, proposer, list(checkers))
+    # **硬截止（§3.6）**：过了就按「不可达」处理，不按「没有异议」处理。
+    # `None` 表示不设上限 —— 历史行为一个字节不变。
+    deadline = Deadline(deadline_seconds)
+    deadline_exceeded = False
 
     # ---- 0) 对端不可达 → 先注入一条 F5 阻断性异议 ----
     # 为什么必须在这里：`evaluate_answer` 只跑 validator，**不接收执行错误**，
@@ -568,9 +577,63 @@ def run_vdr(
         # ---- 3) 解决（Resolution）：只在确有阻断性异议时才花预算 ----
         if attempts >= resolution_budget or revise is None:
             break
+
+        # **硬截止（§3.6）**：`revise` 是唯一会真的等的地方（它可能调模型）。
+        # 过了截止就不再等 —— 而且**按不可达处理**：注入一条 F5，锁不上。
+        #
+        # 为什么不「直接 break」：break 之后那些阻断性异议**仍然 VALIDATED**，
+        # 所以锁本来就锁不上。下面这一步是为了让记录里**写得清为什么停**：
+        # 「我们不知道对端会说什么」与「我们问过了、它没意见」是两件事。
+        def _stop_for_deadline(exc: Exception) -> None:
+            """把「等太久」写成一条**成立的 F5 异议**，然后停。
+
+            为什么不只是 break：break 之后阻断性异议仍然 VALIDATED（锁本来就锁不上），
+            但记录里会**说不清为什么停**。「我们没等到」与「问过了它没意见」
+            是两件事，必须可区分。
+            """
+            nonlocal deadline_exceeded
+            deadline_exceeded = True
+            d_oid = _objection_id(task_id, "transport", proposer, F5_UNREACHABLE, str(exc))
+            if d_oid in objections:
+                return
+            d = Objection(
+                objection_id=d_oid,
+                task_id=task_id,
+                source_agent="transport",
+                target_agent=proposer,
+                round=rounds,
+                category=F5_UNREACHABLE,
+                claim=str(exc),
+                severity=severity_of(F5_UNREACHABLE),
+                verification_method="rule:deadline",
+                evidence_ref=str(exc),
+            )
+            try:
+                authz.check(d.task_id, d.source_agent, d.category)
+            except UnauthorizedObjection as auth_exc:
+                trace_unauthorized.append(f"超时异议未获授权：{auth_exc}")
+            else:
+                d.transition(ObjectionStatus.VERIFYING)
+                d.transition(ObjectionStatus.VALIDATED)
+                objections[d_oid] = d
+
+        try:
+            deadline.check("等待修正（revise）")
+        except DeadlineExceeded as exc:
+            _stop_for_deadline(exc)
+            break
         attempts += 1
         target = max(blockers, key=lambda o: o.severity)
         candidate = revise(target, answer)
+
+        # **`revise` 之后再查一次**：它本身就是「会等的地方」。
+        # 只在调用前查，等于只防「已经超时还去调」，防不住「调用的这一下把预算等爆了」。
+        try:
+            deadline.check("修正返回（revise 已耗时）")
+        except DeadlineExceeded as exc:
+            _stop_for_deadline(exc)
+            break
+
         if candidate is None:
             # 修正失败：该异议归档，不再重开（保证有界）。
             # **必须写 exit_reason**：归档 ≠ 解决。不写原因，`is_genuinely_resolved`
@@ -640,6 +703,7 @@ def run_vdr(
         disputed=disputed,
         evidence_rejected=tuple(trace_evidence_rejected),
         unauthorized=tuple(trace_unauthorized),
+        deadline_exceeded=deadline_exceeded,
     )
 
 

@@ -61,7 +61,7 @@ error_rate = answer_error_rate（跑成了但答错）+ execution_failure_rate�
 | 2 | **交叉检查让「错误中未检出」从 1.00 压到 0.00**（按「全部运行」分母是 0.60 → 0.00） | `docs/ATTRIBUTION.md` 第一节表；原始数据 `results/h20-*/e2e.json`；复算 `tools/merge_h20.py`；机器可读 `results/h20-ATTRIBUTION.json` | 成功率**不变**（0.40，五个方法全一样）；不证明换模型成立 |
 | 3 | **鸿蒙端应用真编、真装、真运行** | `docs/ADAPTATION-EVIDENCE.md`；原始记录 `docs/evidence/emulator-run-20261021.txt`（**OS 版本 `OpenHarmony-7.0.0.105` / API 26**；证据文件里的 `emulator 7.0.0.107` 是`const.product.software.version`，属另一个字段，见 `ADAPTATION-EVIDENCE.md` 版本澄清段。`install bundle successfully`、`state #FOREGROUND`）；截图 `docs/assets/emulator-ohcobid.jpg` | **不是 OpenHarmony 6.0.0.1 真机**；架构是 x86_64 模拟器，非 arm64 真机 |
 | 4 | **通信层在兼容栈上跑通** | `results/l4-dsoftbus-formal-20261006.json`（4 条 / 808 字节 / `broadcast_drops = 0` / `criteria_passed = true`）；`adapters/ohos/evidence/qemu-runs/` 保留批次；证据登记 `adapters/ohos/evidence/citations.json`（6 条断言全核对通过） | **不是双机真机协商**；跨设备决策是 mock；900 次主实验全在 loopback |
-| 5 | **结果可复现** | 冻结配置 `src/ohcobid/experiments/configs/frozen_v1.json`；任务集 `datasets/tasks_hard_v2.json` + 5 个切片；运行脚本 `tools/merge_h20.py`；离线测试 799 项；`tools/check_links.py` 与 `tools/check_evidence_citations.py` 均通过 | 复现需要模型 API 额度；同一模型（`deepseek-chat`）之外未验证 |
+| 5 | **结果可复现** | 冻结配置 `src/ohcobid/experiments/configs/frozen_v1.json`；任务集 `datasets/tasks_hard_v2.json` + 5 个切片；运行脚本 `tools/merge_h20.py`；离线测试 810 项；`tools/check_links.py` 与 `tools/check_evidence_citations.py` 均通过 | 复现需要模型 API 额度；同一模型（`deepseek-chat`）之外未验证 |
 
 ## 二、支撑性主张
 
