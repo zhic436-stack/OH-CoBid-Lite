@@ -55,7 +55,7 @@ from dataclasses import dataclass, field, replace
 from typing import Any
 
 from .base import Message, Transport
-from .keys import KeyRegistry, UnknownPeer
+from .keys import KeyRegistry, UnknownKeyGeneration, UnknownPeer
 
 __all__ = ["SignedTransport", "SigningStats", "AUTH_KEY"]
 
@@ -81,6 +81,12 @@ class SigningStats:
     unsigned: int = 0
     #: 发送方不在密钥登记表里（与「签名算错」不是一回事）
     unknown_peer: int = 0
+    #: `kid` 指向的代次不存在或已过宽限期（旧消息，或伪造代次）
+    bad_kid: int = 0
+    #: 签名块里没有 `kid` —— 兼容旧格式，按当前代验证。**这个数长期大于 0 说明有人在绕**
+    legacy_kid: int = 0
+    #: 用**上一代**密钥验过的消息数（轮换宽限期内在途的那些）
+    stale_key_used: int = 0
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -91,13 +97,17 @@ class SigningStats:
             "signed_from_future": self.from_future,
             "signed_unsigned": self.unsigned,
             "signed_unknown_peer": self.unknown_peer,
+            "signed_bad_kid": self.bad_kid,
+            "signed_legacy_kid": self.legacy_kid,
+            "signed_stale_key_used": self.stale_key_used,
         }
 
     @property
     def rejected(self) -> int:
         """被拒的总数（不含 verified）。"""
         return (self.bad_signature + self.replayed + self.stale
-                + self.from_future + self.unsigned + self.unknown_peer)
+                + self.from_future + self.unsigned + self.unknown_peer
+                + self.bad_kid)
 
 
 def _canonical(msg: Message) -> bytes:
@@ -187,6 +197,39 @@ class SignedTransport(Transport):
                 return None
         return self._key
 
+    def _key_for_generation(self, sender: str, kid: object) -> bytes | None:
+        """按 `kid`（代次）取发送方的密钥。取不到返回 None 并记账。
+
+        - `kid` 缺失 → 按**当前代**验证，计 `legacy_kid`（兼容旧签名块）；
+        - `kid` 非法 / 代次不存在 / 已过宽限期 → 计 `bad_kid`，拒。
+        """
+        if self._keys is None:
+            return self._key
+        try:
+            if kid is None:
+                with self._sig_lock:
+                    self.signing_stats.legacy_kid += 1
+                return self._keys.key_for(sender)
+            epoch = int(str(kid))
+        except UnknownPeer:
+            with self._sig_lock:
+                self.signing_stats.unknown_peer += 1
+            return None
+        except (TypeError, ValueError):
+            with self._sig_lock:
+                self.signing_stats.bad_kid += 1
+            return None
+        try:
+            return self._keys.key_for_generation(sender, epoch)
+        except UnknownPeer:
+            with self._sig_lock:
+                self.signing_stats.unknown_peer += 1
+            return None
+        except UnknownKeyGeneration:
+            with self._sig_lock:
+                self.signing_stats.bad_kid += 1
+            return None
+
     # ------------------------------------------------------------------ 出站
 
     def _wire_put(self, message: Message) -> bool | None:
@@ -212,8 +255,13 @@ class SignedTransport(Transport):
                 f"没有登记接收方 {message.receiver!r} 的密钥，无法签名投递"
             )
         sig = _sign_bytes(send_key, _canonical(message))
+        auth: dict[str, Any] = {"sig": sig, "alg": "hmac-sha256"}
+        if self._keys is not None:
+            # **代次随签名走**：接收方据此选择用哪一代密钥验证，
+            # 轮换期间新旧两代因此能同时被正确验证（而不是「谁先换谁输」）。
+            auth["kid"] = str(self._keys.epoch_for(message.receiver))
         payload = dict(message.payload)
-        payload[AUTH_KEY] = {"sig": sig, "alg": "hmac-sha256"}
+        payload[AUTH_KEY] = auth
         return self._inner._wire_put(replace(message, payload=payload))
 
     # ------------------------------------------------------------------ 入站
@@ -256,18 +304,31 @@ class SignedTransport(Transport):
             return None
 
         # ③ 验签（**用剥掉 _oc_auth 的规范串**，与出站时一致）
-        recv_key = self._key_for(msg.sender)
+        #
+        # **密钥轮换**：签名块里带 `kid`（代次号）。接收方按代次取密钥 ——
+        # 这样轮换期间「发送方用旧钥签发、接收方已换新钥」的在途消息仍能验证，
+        # 而宽限期一过，旧代的密钥就不再被接受（`KeyRegistry.keys_for` 负责这一点）。
+        if self._keys is not None:
+            recv_key = self._key_for_generation(msg.sender, auth.get("kid"))
+        else:
+            recv_key = self._key
         if recv_key is None:
-            # 未登记的对端：**不予认证**。会计入 bad_signature 还是单独一类？
-            # 单独一类更诚实 —— 它和「签名算错了」不是一回事。
-            with self._sig_lock:
-                self.signing_stats.unknown_peer += 1
             return None
         expected = _sign_bytes(recv_key, _canonical(msg))
         if not hmac.compare_digest(str(auth["sig"]), expected):
             with self._sig_lock:
                 self.signing_stats.bad_signature += 1
             return None
+
+        # 验过了，但如果用的是**上一代**密钥，要记下来 ——
+        # 轮换期间这是正常的（在途消息）；长期持续说明有一方没在轮换。
+        stale_generation = False
+        if self._keys is not None and auth.get("kid") is not None:
+            try:
+                used_epoch = int(str(auth["kid"]))
+                stale_generation = used_epoch != self._keys.epoch_for(msg.sender)
+            except (TypeError, ValueError, UnknownPeer):
+                stale_generation = False
 
         # ④ 重放：同 message_id 只认第一次
         with self._sig_lock:
@@ -279,6 +340,8 @@ class SignedTransport(Transport):
             while len(self._seen) > self._max_seen:
                 self._seen.pop(next(iter(self._seen)))
             self.signing_stats.verified += 1
+            if stale_generation:
+                self.signing_stats.stale_key_used += 1
 
         clean = dict(msg.payload)
         clean.pop(AUTH_KEY, None)

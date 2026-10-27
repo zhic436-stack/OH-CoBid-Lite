@@ -1,130 +1,261 @@
 # -*- coding: utf-8 -*-
-"""节点密钥登记：让「谁发的」不再只是一个字符串。
+"""节点 ↔ 密钥的登记表（**带代次与设备绑定**）。
 
-## 它补的是威胁模型 3.1
+## 用法
 
-`docs/THREAT-MODEL.md` 第 3.1 条：
+    >>> reg = KeyRegistry()
+    >>> reg.register("agent_A", b"a-secret", device_id="dev-01")
+    >>> reg.key_for("agent_A")
+    b'a-secret'
 
-> **没有身份认证。** 传输层是明文 TCP，`Objection.source_agent` 就是一个字符串，
-> 没有任何东西能确认发送方真是它。
-> 攻击：恶意节点用 `source_agent="agent_B"` 发东西。
+未登记的对端会抛 :class:`UnknownPeer` —— **不返回默认密钥**。
+返回默认密钥等于「没登记的也放行」，那这个类就没有意义了。
 
-**注意这一条与「设备身份」不是一回事。**
-真正的设备身份要用 DSoftBus 的 `deviceId`，那需要真机；
-而**「每个节点有自己的密钥、并且我们只接受登记过的节点」**
-是纯软件的事，现在就能做。
+## 2026-10-28 补的三件事（评审第 4 条）
 
-## 为什么要按对端分密钥
+原来这张表只有 `{node_id: key}`。对于一个「可信设备协商」的闭环，它缺三样：
 
-`SignedTransport` 第一版只接受**一把共享密钥**。那有个致命问题：
+### ① 密钥轮换（代次）
 
-    A、B、C 共用一把 key
-    ⇒ A 可以签出「我是 B」的消息，C 验签通过
+`register` 给的是第 1 代；`rotate` 推进一代，**上一代在宽限期内仍可验证**。
 
-**共享密钥把「认证」退化成了「只要在圈子里就能冒充任何人」。**
+为什么要宽限期：轮换永远有在途消息 —— 发送方用旧密钥签完、还没到，接收方已经换新的了。
+不留宽限期，每次轮换都会丢一批在途消息；但宽限期必须**有界**，
+否则「旧的永远能验」就等于没轮换。
 
-按对端分密钥之后：
+### ② 密钥与设备身份绑定
 
-    A↔B 一把、A↔C 一把、B↔C 一把
-    ⇒ A 签不出「我是 B」的消息，除非它还拿到了 B↔C 那把
+每条密钥记录带 `device_id`。关键约束是**不能悄悄改绑**：
 
-这是对称密钥能达到的最强形态。**它仍然有固有限制**（见文末），
-但比「一把全局密钥」强得多。
+    reg.register("agent_A", k1, device_id="dev-01")
+    reg.register("agent_A", k2, device_id="dev-02")   # ← 抛 DeviceRebind
 
-## 它挡什么、不挡什么
+「同一个 agent 名换到另一台设备上」是攻击者最想要的一步（接管身份），
+所以它必须是一次**显式**动作（`rebind_device=True`），而不是顺手覆盖。
 
-挡：
-  - **未登记的节点**发来的消息（没有它的密钥，验不了）；
-  - **冒充**（冒充者没有对方那把密钥，除非密钥已泄露）；
-  - **一台被攻陷的节点冒充第三方**（它只有自己那几把）。
+⚠️ **这是配置级绑定，不是硬件证明。** 我们拿不到可信的 `deviceId`
+（模拟器里是占位符 `PHONE-001`，见 `docs/ADAPTATION-EVIDENCE.md`）。
+它能防「同一个名字被悄悄搬走」，防不了「一开始就登记了假 device_id」。
 
-不挡：
-  - **密钥泄露**：任一对端的密钥泄露，那对之间就不再可信；
-  - **密钥分发本身**：本模块只存密钥，怎么安全地把密钥放进来不在范围内；
-  - **重放**：与密钥无关，见 `signed.py` 的时间窗与 nonce；
-  - **真正的设备身份**：那要 DSoftBus `deviceId`，需要真机。
-    **「我们有密钥」不等于「我们是那台设备」** —— 密钥可以在别的机器上用。
+### ③ 代次可协商（`kid`）
+
+签名块里带 `kid`（代次号），接收方据此选择用哪一代的密钥验证 ——
+这样轮换期间新旧两代能同时被正确验证，而不是「谁先换谁输」。
 """
+
 from __future__ import annotations
 
 import secrets
 import threading
-
-__all__ = ["KeyRegistry", "UnknownPeer"]
+import time
+from dataclasses import dataclass, field, replace
 
 
 class UnknownPeer(KeyError):
     """对端没有登记密钥。**这是一条安全边界，不是普通 KeyError。**"""
 
 
+class DeviceRebind(RuntimeError):
+    """同一个节点被静默改绑到另一台设备 —— **这是一次接管尝试的形状**，必须显式。"""
+
+
+class UnknownKeyGeneration(KeyError):
+    """`kid` 指向的代次不存在或已过期 —— 可能是旧消息，也可能是伪造。"""
+
+
+@dataclass(frozen=True)
+class KeyRecord:
+    """一代密钥。"""
+
+    key: bytes
+    epoch: int
+    device_id: str = ""
+    #: 单调时钟下的轮换时刻（`time.monotonic()`）。第 1 代记 0.0。
+    rotated_at: float = 0.0
+
+    def __repr__(self) -> str:  # pragma: no cover - 排障用，不回显密钥
+        return f"KeyRecord(epoch={self.epoch}, device={self.device_id!r})"
+
+
 class KeyRegistry:
     """节点 ↔ 密钥的登记表。
 
-    用法
-    ----
-    >>> reg = KeyRegistry()
-    >>> reg.register("agent_A", b"a-secret")
-    >>> reg.register("agent_B", b"b-secret")
-    >>> reg.key_for("agent_A")
-    b'a-secret'
-
     未登记的对端会抛 :class:`UnknownPeer` —— **不返回默认密钥**。
-    返回默认密钥等于「没登记的也放行」，那这个类就没有意义了。
+
+    :param rotation_grace_seconds: 轮换后**上一代**还能被验证多久。
+        默认 60 秒。设 0 表示轮换即刻生效（会丢在途消息，只适合测试）。
     """
 
-    def __init__(self) -> None:
-        self._keys: dict[str, bytes] = {}
+    def __init__(self, *, rotation_grace_seconds: float = 60.0) -> None:
+        if rotation_grace_seconds < 0:
+            raise ValueError("rotation_grace_seconds 不能为负")
+        self._grace = float(rotation_grace_seconds)
+        self._current: dict[str, KeyRecord] = {}
+        self._previous: dict[str, KeyRecord] = {}
         self._lock = threading.Lock()
 
-    def register(self, node_id: str, key: bytes) -> None:
-        """登记（或覆盖）一个节点的密钥。"""
+    # ------------------------------------------------------------------ 登记
+
+    def register(
+        self,
+        node_id: str,
+        key: bytes,
+        *,
+        device_id: str = "",
+        rebind_device: bool = False,
+    ) -> KeyRecord:
+        """登记（或覆盖）一个节点的密钥。**覆盖会把代次 +1**，旧钥进上一代。
+
+        :param device_id: 该节点所在的设备标识。空串表示「不声明设备」。
+        :param rebind_device: 允许把已登记的节点改绑到另一台设备。
+            默认 False —— 改绑会抛 :class:`DeviceRebind`。
+        :raises DeviceRebind: 节点已绑定到别的设备，且没有显式允许改绑。
+        """
         if not node_id:
             raise ValueError("node_id 不能为空")
         if not key:
             raise ValueError("key 不能为空")
+
         with self._lock:
-            self._keys[node_id] = bytes(key)
+            prev = self._current.get(node_id)
+            if prev is not None and device_id and prev.device_id and device_id != prev.device_id:
+                if not rebind_device:
+                    raise DeviceRebind(
+                        f"节点 {node_id!r} 已绑定到设备 {prev.device_id!r}，"
+                        f"现在要绑到 {device_id!r}。"
+                        "改绑是一次接管动作，必须显式传 rebind_device=True。"
+                    )
+            epoch = 1 if prev is None else prev.epoch + 1
+            now = time.monotonic()
+            record = KeyRecord(
+                key=bytes(key),
+                epoch=epoch,
+                device_id=device_id or (prev.device_id if prev else ""),
+                rotated_at=0.0 if prev is None else now,
+            )
+            if prev is not None:
+                # **宽限期从「被取代的那一刻」算起，不是从它被创建时算起。**
+                # 写第一版时这里直接把 `prev` 存进去，而第 1 代的 `rotated_at`
+                # 是 0.0 —— 于是 `_in_grace` 拿 `monotonic() - 0.0` 去比，
+                # 永远超出宽限期，上一代**立刻失效**（轮换变成了硬切换）。
+                # 实测：`keys_for` 只剩 {2: k2}，`test_previous_generation_is_available_within_grace` 红。
+                self._previous[node_id] = replace(prev, rotated_at=now)
+            self._current[node_id] = record
+            return record
+
+    def rotate(self, node_id: str, new_key: bytes) -> KeyRecord:
+        """推进一代密钥，保留设备绑定。旧钥进上一代并开始计宽限期。"""
+        record = self.device_for(node_id)  # 未登记则抛 UnknownPeer
+        return self.register(node_id, new_key, device_id=record)
 
     def unregister(self, node_id: str) -> None:
-        """撤销一个节点。撤销后它的消息一律验不过。"""
+        """撤销一个节点。撤销后它的消息一律验不过（**连上一代也不再接受**）。"""
         with self._lock:
-            self._keys.pop(node_id, None)
+            self._current.pop(node_id, None)
+            self._previous.pop(node_id, None)
+
+    # ------------------------------------------------------------------ 取用
 
     def key_for(self, node_id: str) -> bytes:
-        """取密钥。**未登记抛 UnknownPeer**，不给默认值。"""
+        """取**当前代**密钥。未登记抛 UnknownPeer，不给默认值。"""
+        return self._require(node_id).key
+
+    def record_for(self, node_id: str) -> KeyRecord:
+        return self._require(node_id)
+
+    def keys_for(self, node_id: str) -> dict[int, bytes]:
+        """当前代 + （宽限期内）上一代 → ``{epoch: key}``。
+
+        宽限期过后的上一代**不再返回** —— 否则「旧的永远能验」就等于没轮换。
+        """
+        with self._lock:
+            cur = self._current.get(node_id)
+            if cur is None:
+                raise UnknownPeer(
+                    f"节点 {node_id!r} 没有登记密钥 —— 未登记的对端不予认证"
+                )
+            out = {cur.epoch: cur.key}
+            prev = self._previous.get(node_id)
+            if prev is not None and self._in_grace(prev):
+                out[prev.epoch] = prev.key
+            return out
+
+    def key_for_generation(self, node_id: str, epoch: int) -> bytes:
+        """按代次取密钥。过期或不存在抛 :class:`UnknownKeyGeneration`。"""
+        gens = self.keys_for(node_id)
+        try:
+            return gens[epoch]
+        except KeyError as exc:
+            raise UnknownKeyGeneration(
+                f"节点 {node_id!r} 的第 {epoch} 代密钥不可用"
+                f"（可用代次 {sorted(gens)}；上一代只在 "
+                f"{self._grace:g}s 宽限期内可用）"
+            ) from exc
+
+    def epoch_for(self, node_id: str) -> int:
+        return self._require(node_id).epoch
+
+    def device_for(self, node_id: str) -> str:
+        return self._require(node_id).device_id
+
+    def knows(self, node_id: str) -> bool:
+        with self._lock:
+            return node_id in self._current
+
+    def registered(self) -> list[str]:
+        with self._lock:
+            return sorted(self._current)
+
+    # ------------------------------------------------------------------ 内部
+
+    def _require(self, node_id: str) -> KeyRecord:
         with self._lock:
             try:
-                return self._keys[node_id]
+                return self._current[node_id]
             except KeyError as exc:
                 raise UnknownPeer(
                     f"节点 {node_id!r} 没有登记密钥 —— 未登记的对端不予认证"
                 ) from exc
 
-    def knows(self, node_id: str) -> bool:
-        with self._lock:
-            return node_id in self._keys
-
-    def registered(self) -> list[str]:
-        with self._lock:
-            return sorted(self._keys)
+    def _in_grace(self, record: KeyRecord) -> bool:
+        if self._grace <= 0:
+            return False
+        return (time.monotonic() - record.rotated_at) <= self._grace
 
     # ------------------------------------------------------------------ 便利
 
     @classmethod
-    def random_keys(cls, node_ids: list[str], *, length: int = 32) -> "KeyRegistry":
+    def random_keys(
+        cls, node_ids: list[str], *, length: int = 32, devices: dict[str, str] | None = None
+    ) -> "KeyRegistry":
         """给一组节点各生成一把随机密钥。
 
         **这是给测试与本地演示用的** —— 真实部署里密钥不该由这个模块自己生成，
         而应该由部署方注入（谁持有哪把、怎么轮换，都是部署问题）。
         """
         reg = cls()
+        devices = devices or {}
         for nid in node_ids:
-            reg.register(nid, secrets.token_bytes(length))
+            reg.register(nid, secrets.token_bytes(length), device_id=devices.get(nid, ""))
         return reg
+
+    def snapshot(self) -> dict[str, dict]:
+        """可审计快照：代次与设备绑定，**不含密钥本身**。"""
+        with self._lock:
+            return {
+                nid: {
+                    "epoch": rec.epoch,
+                    "device_id": rec.device_id,
+                    "previous_epoch": (
+                        self._previous[nid].epoch if nid in self._previous else None
+                    ),
+                }
+                for nid, rec in sorted(self._current.items())
+            }
 
     def __len__(self) -> int:
         with self._lock:
-            return len(self._keys)
+            return len(self._current)
 
     def __repr__(self) -> str:  # pragma: no cover - 排障用
         return f"KeyRegistry({self.registered()})"

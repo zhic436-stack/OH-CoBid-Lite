@@ -110,6 +110,9 @@ CHECKS = [
     # 只验「能通过」不够 —— 一个只会说「全部通过」的校验器没有说服力，
     # 所以这条带 --tamper。
     ("证据可重算", [sys.executable, "tools/verify_evidence.py", "--tamper"]),
+    # 安全配置 ↔ 实际部署路径：声明了安全就必须真的被套上。
+    # 这条查的是「声明与生效之间有没有桥」，不是「签名实现了没有」。
+    ("安全配置一致", [sys.executable, "tools/check_security_wiring.py", "--brief"]),
     ("安全演示可跑", [sys.executable, "tools/demo_secure.py", "--brief"]),
 ]
 TESTS = ("全量测试", [sys.executable, "-m", "pytest", "tests/", "-q"])

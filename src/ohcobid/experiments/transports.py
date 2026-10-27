@@ -162,6 +162,17 @@ def make_transports(
         from ..transport.signed import SignedTransport
 
         out: dict[str, Transport] = {}
+        #: 有没有**真的**套上任何一层。
+        #:
+        #: ⚠️ 2026-10-28 补的守卫：`SecureOptions()` 全默认时
+        #: （`keys=None` 且 `per_sender_rate=0`）两个 `if` 都不进，
+        #: 于是每个节点拿回的是**原始未加密传输** —— 而调用方传了 `SecureOptions`，
+        #: 大概率以为自己被保护了。
+        #:
+        #: **「声明了安全但实际没启用」比「明确不启用」危险得多** ——
+        #: 后者调用方知道自己没保护，前者会让人把不安全的东西当安全的用。
+        #: 所以要显式不启用就传 `secure=None`；传了对象却一项都没生效，直接报错。
+        wrapped_any = False
         for nid, tr in trs.items():
             wrapped: Transport = tr
             if secure.per_sender_rate:
@@ -170,6 +181,7 @@ def make_transports(
                     per_sender_rate=secure.per_sender_rate,
                     burst=secure.burst,
                 )
+                wrapped_any = True
             if secure.keys is not None:
                 # secure.keys 是 {node_id: KeyRegistry}
                 wrapped = SignedTransport(
@@ -177,7 +189,15 @@ def make_transports(
                     keys=secure.keys[nid],
                     window_seconds=secure.window_seconds,
                 )
+                wrapped_any = True
             out[nid] = wrapped
+        if not wrapped_any:
+            raise TransportConfigError(
+                "传了 SecureOptions，但**没有任何一项生效**"
+                "（keys=None 且 per_sender_rate=0）。\n"
+                "「声明了安全但实际没启用」比「明确不启用」危险得多 ——\n"
+                "调用方会以为自己被保护了。要显式不启用，请传 secure=None。"
+            )
         return out
 
     if mode == "loopback":
