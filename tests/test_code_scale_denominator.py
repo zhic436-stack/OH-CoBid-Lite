@@ -89,3 +89,39 @@ def test_scale_is_stable_across_runs() -> None:
     a = count_code.collect()
     b = count_code.collect()
     assert a == b
+
+
+def test_every_counted_file_is_git_tracked() -> None:
+    """**根因守卫**：数到的文件必须是被 git 跟踪的。
+
+    上一层的 `test_no_build_artifact_is_counted` 只挡**已知的**构建目录 ——
+    下次换个构建工具（`.gradle` / `.nx` / `out`）又会漏。
+
+    这一条挡的是**原因**而不是**清单**：工作区里只要有一个未跟踪的文件被数进去，
+    文档里的规模就与「别人 clone 下来看到的」不一致。
+
+    （2026-10-28 就是这么发现的：工作区 664/112,323 vs 干净 clone 657/111,897。）
+
+    没有 git 时跳过 —— 本测试只在有仓库信息时有意义。
+    """
+    import shutil
+    import subprocess
+
+    if shutil.which("git") is None or not (ROOT / ".git").exists():
+        pytest.skip("没有 git 或不是仓库，跳过（本检查只对仓库有意义）")
+
+    proc = subprocess.run(
+        ["git", "ls-files"], cwd=ROOT, capture_output=True, text=True,
+        encoding="utf-8", errors="replace",
+    )
+    if proc.returncode != 0:
+        pytest.skip(f"git ls-files 失败：{proc.stderr[:120]}")
+
+    tracked = {line.strip().replace("/", "\\") for line in proc.stdout.splitlines() if line.strip()}
+    counted = {f for f in _all_counted_files()}
+    untracked = sorted(counted - tracked)
+    assert untracked == [], (
+        "这些文件被算进了规模，但**没有被 git 跟踪** ——\n"
+        "  别人 clone 下来看到的数会比你小：\n  "
+        + "\n  ".join(untracked[:10])
+    )
