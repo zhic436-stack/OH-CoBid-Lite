@@ -78,7 +78,7 @@
 | 项 | 内容 |
 |---|---|
 | **实测系统版本** | OpenHarmony **7.0.0.105**（API 26） |
-| **编译记录** | HAP 2,877.8 KB，sha256 `4011ecbdfd05…95651d`；`es2abc` 把框架层两个 `.ets` 编成 `.abc`（exit=0） |
+| **编译记录** | HAP 2877.9 KB，sha256 `9fa23afbed2c…6f9ba5`；`es2abc` 把框架层两个 `.ets` 编成 `.abc`（exit=0） |
 | **包内声明的编译 SDK** | `compileSdkVersion=26.0.0.105`、`compileSdkType=HarmonyOS`（`bm dump -n` 读出） |
 | **安装结果** | `msg:install bundle successfully.  AppMod finish` |
 | **启动结果** | `start ability successfully.` |

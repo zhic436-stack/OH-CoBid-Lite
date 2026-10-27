@@ -80,7 +80,11 @@ export class IllegalTransition extends Error {
  *                    ↘ ARCHIVED（修正失败，直接归档）
  * 明确禁止：ARCHIVED → OPEN（不得复活）、OPEN → RESOLVED（跳过验证等于没有证据）。
  */
-function legalTargets(status: string): Array<string> {
+// **导出**是为了让 `ohos-app/vdr-transitions.mjs` 能把这张表打出来，
+// 供 `tests/test_vdr_transition_conformance.py` 与 Python / C 逐条比对。
+// 少写一条边不会有任何编译错误 —— 只会在某次真实运行里表现为
+// 「这台设备锁不上而另一台能锁」。
+export function legalTargets(status: string): Array<string> {
   if (status === ObjectionStatus.OPEN) { return [ObjectionStatus.VERIFYING]; }
   if (status === ObjectionStatus.VERIFYING) {
     return [ObjectionStatus.VALIDATED, ObjectionStatus.REJECTED];

@@ -42,7 +42,7 @@
 
 ## 项目展示
 
-- **演示短片（约 46 秒）**：[`ohcobid-demo.mp4`](docs/assets/ohcobid-demo.mp4) —— 六幕：① 让每一次反对都带上证据（105 项工程硬点 / 3 个机制创新 / 24 项闭包审计 / 822 项测试）→ ② 三个 AI 一起讨论，最后都说一样的话 → ③ 证据缺失就拦住 → ④ **把题变难之后，机制才现原形**（错答进入执行 0.60 → 0.00）→ ⑤ 关键数字（24/24 · 621 · 808 字节 · 1/8.3 token）→ ⑥ 把「谁有权决定可以执行」工程化
+- **演示短片（约 46 秒）**：[`ohcobid-demo.mp4`](docs/assets/ohcobid-demo.mp4) —— 六幕：① 让每一次反对都带上证据（105 项工程硬点 / 3 个机制创新 / 24 项闭包审计 / 828 项测试）→ ② 三个 AI 一起讨论，最后都说一样的话 → ③ 证据缺失就拦住 → ④ **把题变难之后，机制才现原形**（错答进入执行 0.60 → 0.00）→ ⑤ 关键数字（24/24 · 621 · 808 字节 · 1/8.3 token）→ ⑥ 把「谁有权决定可以执行」工程化
 - **展示 PPT（17 页，当前版）**：[`deliverables/OH-CoBid-展示-当前版.pptx`](deliverables/OH-CoBid-展示-当前版.pptx) —— 内容与本文一致；视觉尚未套官方模板、未配图（见 [`deliverables/README.md`](deliverables/README.md)）
   - 旧版（内容过期，仅留档）：[图片版](docs/assets/OH-CoBid-展示-图片版.pptx) · [文字版](docs/assets/OH-CoBid-展示-文字版.pptx)
 
@@ -77,8 +77,8 @@
 |---|---|---|
 | **功能完整性（40）** | 原生鸿蒙应用真编译、真安装、真在前台跑；六个入口全部真实点过；另有一个独立鸿蒙工程只写一行 `file:` 依赖就接进框架包 | `install bundle successfully` → `#FOREGROUND`；点击后「未连接」→「已连接 · 469 字节」 |
 | **技术创新性（30）** | **一条「谁有权决定可以执行」的协议 + 它在鸿蒙应用进程里的原生实现 + 对它的形式化验证**。协议解决分布式协商里最难的一环：分歧无法判定 | **9 子系统 / 18 API** · **C 199ns vs ArkTS 6,030ns** · **TLA+/TLC 穷尽 1,713 状态、4 条性质成立** · 对抗测试检出 100% / 误报 0% |
-| **技术实现难度（20）** | 三套技术栈（Python / 原生 C / ArkTS）、**同一份协议三种独立实现**、TLA+ 形式化验证 | **113,153 行 / 666 文件**；**271 项宿主测试过 ASan+UBSan**；TLC 穷尽 **1,713 个状态** |
-| **工程规范性（10）** | 数字不手写，全部从原始文件重算；缺工具链时明示跳过而不是假装通过 | **27 道提交前闸门 + 30 条头条数字复算 + 822 项测试 + 81% 覆盖**，全绿 |
+| **技术实现难度（20）** | 三套技术栈（Python / 原生 C / ArkTS）、**同一份协议三种独立实现**、TLA+ 形式化验证 | **113,369 行 / 667 文件**；**271 项宿主测试过 ASan+UBSan**；TLC 穷尽 **1,713 个状态** |
+| **工程规范性（10）** | 数字不手写，全部从原始文件重算；缺工具链时明示跳过而不是假装通过 | **27 道提交前闸门 + 30 条头条数字复算 + 828 项测试 + 81% 覆盖**，全绿 |
 
 > 逐条证据：[`OHOS-SCOREBOARD`](docs/OHOS-SCOREBOARD.md)（鸿蒙含量 105 项）·
 > [`IMPLEMENTATION-DIFFICULTY`](docs/IMPLEMENTATION-DIFFICULTY.md) · [`FORMAL-VERIFICATION`](docs/FORMAL-VERIFICATION.md) ·
@@ -160,8 +160,8 @@ python tools/presubmit.py                  # → 29 项全过（约 178 s）
 
 | | |
 |---|---|
-| **安装包** | [`deliverables/OH-CoBid-Lite-terminal-unsigned.hap`](deliverables/OH-CoBid-Lite-terminal-unsigned.hap) · **2,946,918 字节** |
-| **sha256** | `4011ecbdfd05f615217fb0926fb7b3915465d88c918a43f631b6c6fd6295651d` |
+| **安装包** | [`deliverables/OH-CoBid-Lite-terminal-unsigned.hap`](deliverables/OH-CoBid-Lite-terminal-unsigned.hap) · **2,946,947 字节** |
+| **sha256** | `9fa23afbed2cfa76cfa7985e8ea292fd3bd8ce05c5792512a1f01e0d1f6f9ba5` |
 | **环境** | OpenHarmony 7.0.0.105 / API 26 / x86_64 |
 | **装法** | `hdc install -r <hap>` → `aa start -a EntryAbility -b com.ohcobid.lite.terminal` |
 
