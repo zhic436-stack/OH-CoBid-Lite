@@ -7,7 +7,7 @@
 // 依赖：DSoftBusGateway.ets 已复制到 common/ 下（原文件在 adapters/ohos/，
 // 通过 HAR 共享包引用，不再复制一份到本模块）。
 
-import { BridgeServer, SessionHub, encodeFrame, logI, logE, Mt19937, proposeBid, BidConfig, Bid, negotiate, defaultAgents, LocalAgent, NegotiationOutcome } from '@ohcobid/framework';
+import { BridgeServer, SessionHub, encodeFrame, logI, logE, Mt19937, proposeBid, BidConfig, Bid, negotiate, defaultAgents, LocalAgent, NegotiationOutcome, AgentAnswer, TaskRule } from '@ohcobid/framework';
 import abilityAccessCtrl from '@ohos.abilityAccessCtrl';
 import hiTraceChain from '@ohos.hiTraceChain';
 import hiTraceMeter from '@ohos.hiTraceMeter';
@@ -102,14 +102,51 @@ struct DistributedDemo {
 
       // B-7：端侧三 Agent 拓扑演示（纯规则，零模型调用）。
       // 三个 Agent 在同一台设备上，走 Bid → 分配 → 异议 → 锁定/拒绝 全链路。
+      //
+      // **2026-10-28 改：质量分不再由外部给。**
+      // 原来这里传 `quality = [0.55, 0.9, 0.7]`（注释写着「假设的答案质量，
+      // 外部给，不是算出来的」）—— 那等于端侧只是复述外面的结论。
+      // 现在传**答案 + 规则**，由端侧 `verifyAnswer` 自己判。
       const ags: Array<LocalAgent> = defaultAgents(0);
-      const quality: Array<number> = [0.55, 0.9, 0.7];   // 假设的答案质量（外部给，不是算出来的）
-      const outc: NegotiationOutcome = negotiate('math_001', 0, ags, quality);
+      const rule = new TaskRule();
+      rule.taskId = 'math_001';
+      rule.ruleId = 'numeric_exact';
+      rule.ruleVersion = 'v1';
+      rule.expected = '42';
+
+      // 三份答案：A 对、B 错、C 对。竞价会让 A 胜出（能力最高），
+      // 所以这一组用来演示「赢家答案被端侧判否 → 未胜者提异议」。
+      const ansA = new AgentAnswer();
+      ansA.agentId = 'agent_A';
+      ansA.text = '42';
+      const ansB = new AgentAnswer();
+      ansB.agentId = 'agent_B';
+      ansB.text = '41';
+      const ansC = new AgentAnswer();
+      ansC.agentId = 'agent_C';
+      ansC.text = '42';
+      const answers: Array<AgentAnswer> = [ansA, ansB, ansC];
+
+      const outc: NegotiationOutcome = negotiate('math_001', 0, ags, answers, rule);
       logI('demo', 'negotiation winner=' + outc.winner
         + ' bid=' + outc.winningBid.toString()
         + ' objections=' + outc.objectionCount.toString()
         + ' weight=' + outc.blockingWeight.toString()
         + ' decision=' + outc.decision);
+      // 端侧自己算出来的判定与证据 —— 这两行是「判断在设备上」的可观测证据。
+      logI('demo', 'negotiation judged=' + outc.judged.toString()
+        + ' note=' + outc.judgeNote);
+      for (let vi = 0; vi < outc.verdicts.length; vi++) {
+        const v = outc.verdicts[vi];
+        logI('demo', 'verdict[' + vi.toString() + '] ok=' + v.ok.toString()
+          + ' kind=' + v.kind + ' tag=' + v.answerTag + ' reason=' + v.reason);
+      }
+      for (let ei = 0; ei < outc.evidence.length; ei++) {
+        const c = outc.evidence[ei];
+        logI('demo', 'evidence[' + ei.toString() + '] rule=' + c.ruleId + '@' + c.ruleVersion
+          + ' verdict=' + c.verdict + ' producer=' + c.producer
+          + ' answerTag=' + c.answerTag);
+      }
 
       // A-4 黄金向量：9 条 Bid（3 seeds × 3 agents）。
       // Python 侧参考值见 docs/A4-BID-VECTORS-REFERENCE.md。

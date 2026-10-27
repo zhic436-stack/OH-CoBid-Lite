@@ -1,0 +1,231 @@
+/**
+ * 端侧协商逻辑的**可执行测试** —— 在 Node 里跑真的 `.ets` 源码。
+ *
+ * ## 为什么需要它
+ *
+ * `AnswerValidator.ets` / `Negotiation.ets` 是端侧**唯一做判断**的代码。
+ * 但它们跑在鸿蒙上，而本机没有模拟器在跑（`hdc list targets` 是空的）。
+ * 那就只剩「能编译」这一层保证 —— **编译通过不等于判得对**。
+ *
+ * 这四个文件是**纯 TypeScript**（无装饰器、无 enum、无平台 import），
+ * 所以可以用 Node 24 的原生类型剥离直接执行：
+ *
+ *     node --experimental-strip-types ohos-app/negotiation-test.mjs
+ *
+ * ## 测什么
+ *
+ * 1. 规则判定本身（数值 / 文本 / JSON 键 / 空答 / 不认识的规则）
+ * 2. **协商链路**：赢家答案被判否 → 未胜者有权提异议 → 附证据证书 → 阻断锁
+ * 3. **反向**：赢家答案通过 ⇒ 不提异议 ⇒ 可锁（防「修过头」）
+ * 4. **资格**：自己答案也不对的 Agent **不该**有资格提异议
+ * 5. **判不了就不猜**：规则不认识 ⇒ `judged=false`，不提异议
+ * 6. 答案标签能把结论绑到答案上（换答案 ⇒ 换标签）
+ */
+
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const HERE = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
+const SRC = path.join(HERE, 'ohcobid-framework', 'src', 'main', 'ets');
+const NEEDED = [
+  'Mt19937.ets', 'Bidding.ets', 'VdrStateMachine.ets', 'AnswerValidator.ets', 'Negotiation.ets',
+];
+
+// **平台桩**：`Mt19937.ets` 用 `@kit.CryptoArchitectureKit` 的 SHA-512 与 `@ohos.util` 的
+// TextEncoder —— 这两个在 Node 里没有。这里用 Node 的 crypto 提供**同一个算法**，
+// 于是被执行的仍然是**真文件**，只是密码学后端换成了等价的实现。
+//
+// ⚠️ 本测试**不**用来验 MT19937 与 CPython 的一致性 —— 那由设备上的黄金向量负责
+// （`docs/A4-BID-VECTORS-REFERENCE.md`，9 条向量 diff=0）。这里只要竞价能跑起来。
+// ---- 平台桩：Mt19937.ets 用 @kit.CryptoArchitectureKit 的 SHA-512 与 @ohos.util ----
+// 这两个在 Node 里没有。这里用 Node 的 crypto 提供同一个算法，
+// 所以被执行的仍然是真文件，只是密码学后端换成了等价实现。
+// 本测试不验 MT19937 与 CPython 的一致性 —— 那由设备上的黄金向量负责。
+const STUB_LINES = [
+  "import { createHash } from 'node:crypto';",
+  'export const cryptoFramework = {',
+  '  createMd() {',
+  '    const chunks = [];',
+  '    return {',
+  '      updateSync(blob) { chunks.push(blob.data); },',
+  '      digestSync() {',
+  "        const h = createHash('sha512');",
+  '        for (const c of chunks) { h.update(c); }',
+  '        return { data: new Uint8Array(h.digest()) };',
+  '      },',
+  '    };',
+  '  },',
+  '};',
+  'const util = {',
+  '  TextEncoder: class {',
+  "    encode(s) { return new Uint8Array(Buffer.from(s, 'utf8')); }",
+  '  },',
+  '};',
+  'export { util };',
+  'export default util;',
+];
+const PLATFORM_STUB = STUB_LINES.join('\n') + '\n';
+
+// ---- 把 .ets 复制成 .ts（改扩展名引用），供 Node 原生类型剥离执行 ----
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ohcobid-neg-'));
+fs.writeFileSync(path.join(tmp, '_platform.ts'), PLATFORM_STUB);
+for (const f of NEEDED) {
+  let src = fs.readFileSync(path.join(SRC, f), 'utf8');
+  // 平台 import 指向桩
+  src = src.replace(/from '@kit\.CryptoArchitectureKit'/g, "from './_platform.ts'");
+  src = src.replace(/from '@ohos\.util'/g, "from './_platform.ts'");
+  // 相对 import 补 .ts 扩展名
+  src = src.replace(/from '(\.[^']+)'/g, (_m, p) => (p.endsWith('.ts') ? _m : `from '${p}.ts'`));
+  fs.writeFileSync(path.join(tmp, f.replace(/\.ets$/, '.ts')), src);
+}
+
+const AV = await import(pathToFileURL(path.join(tmp, 'AnswerValidator.ts')).href);
+const NG = await import(pathToFileURL(path.join(tmp, 'Negotiation.ts')).href);
+
+// ---------------------------------------------------------------- 迷你断言
+let passed = 0;
+const failures = [];
+function ok(cond, label) {
+  if (cond) {
+    passed++;
+  } else {
+    failures.push(label);
+  }
+}
+function eq(actual, want, label) {
+  ok(actual === want, `${label}（期望 ${JSON.stringify(want)}，实际 ${JSON.stringify(actual)}）`);
+}
+
+function rule(ruleId, expected) {
+  const r = new AV.TaskRule();
+  r.taskId = 'math_001';
+  r.ruleId = ruleId;
+  r.ruleVersion = 'v1';
+  r.expected = expected === undefined ? '' : expected;
+  return r;
+}
+
+function answer(agentId, text) {
+  const a = new NG.AgentAnswer();
+  a.agentId = agentId;
+  a.text = text;
+  return a;
+}
+
+// ================================================================ 1. 规则判定
+{
+  const r = rule('numeric_exact', '42');
+  eq(AV.verifyAnswer(r, '42').ok, true, '数值：相等应通过');
+  eq(AV.verifyAnswer(r, ' 42 ').ok, true, '数值：首尾空白不该影响');
+  eq(AV.verifyAnswer(r, '42.0').ok, true, '数值：42.0 等价于 42');
+  const bad = AV.verifyAnswer(r, '41');
+  eq(bad.ok, false, '数值：不相等应判否');
+  eq(bad.kind, AV.AnswerFault.F4_VERIFIABLE, '数值：错误类型应为 F4');
+  ok(bad.reason.indexOf('41') >= 0, '数值：原因里要点出实际值');
+}
+{
+  const r = rule('string_exact', 'Beijing');
+  eq(AV.verifyAnswer(r, 'Beijing').ok, true, '文本：相等应通过');
+  eq(AV.verifyAnswer(r, 'beijing').ok, false, '文本：大小写敏感');
+}
+{
+  const r = rule('json_keys');
+  r.requiredKeys = ['total', 'unit'];
+  eq(AV.verifyAnswer(r, '{"total":1,"unit":"kg"}').ok, true, 'JSON：键齐全应通过');
+  const miss = AV.verifyAnswer(r, '{"total":1}');
+  eq(miss.ok, false, 'JSON：缺键应判否');
+  eq(miss.kind, AV.AnswerFault.F1_SCHEMA, 'JSON：错误类型应为 F1');
+  ok(miss.reason.indexOf('unit') >= 0, 'JSON：原因里要点出缺哪个键');
+  eq(AV.verifyAnswer(r, 'not json').kind, AV.AnswerFault.F1_SCHEMA, 'JSON：非法 JSON 应为 F1');
+}
+{
+  const r = rule('numeric_exact', '42');
+  eq(AV.verifyAnswer(r, '').kind, AV.AnswerFault.F2_EMPTY, '空答应为 F2');
+  eq(AV.verifyAnswer(r, '   ').kind, AV.AnswerFault.F2_EMPTY, '纯空白也算空答');
+}
+{
+  const r = rule('semantic_judgement', '');
+  const v = AV.verifyAnswer(r, 'any text');
+  eq(v.ok, false, '不认识的规则不该判通过');
+  eq(v.kind, AV.AnswerFault.UNVERIFIABLE, '不认识的规则应明确说判不了');
+  eq(AV.canJudge(r), false, 'canJudge 对不认识的规则应为 false');
+}
+
+// ================================================================ 2. 端侧判定：坏答案
+{
+  const agents = NG.defaultAgents(0);
+  const r = rule('numeric_exact', '42');
+  // 竞价会让能力最高的 agent_A 胜出，而它给的是错答案。
+  const answers = [answer('agent_A', '41'), answer('agent_B', '42'), answer('agent_C', '42')];
+  const outc = NG.negotiate('math_001', 0, agents, answers, r);
+
+  eq(outc.winner, 'agent_A', '竞价赢家应是能力最高的 agent_A');
+  eq(outc.judged, true, '规则可判 ⇒ judged 应为 true');
+  eq(outc.verdicts.length, 3, '三个 Agent 都要有判定');
+  eq(outc.verdicts[0].ok, false, '赢家答案应被端侧判否');
+  ok(outc.objectionCount >= 1, '胜者答案不通过 ⇒ 应有异议');
+  eq(outc.evidence.length, outc.objectionCount, '每条异议都要附一条证书');
+  eq(outc.decision, 'lock_disputed', '有阻断级异议 ⇒ 不许锁');
+
+  const cert = outc.evidence[0];
+  eq(cert.ruleId, 'numeric_exact', '证书要写清规则身份');
+  eq(cert.ruleVersion, 'v1', '证书要写清规则版本');
+  eq(cert.verdict, AV.AnswerFault.F4_VERIFIABLE, '证书要写清结论');
+  eq(cert.answerTag, outc.verdicts[0].answerTag, '证书的答案标签要指向被否的那份答案');
+  ok(cert.producer !== 'agent_A', '提异议的不该是赢家自己');
+}
+
+// ================================================================ 3. 反向：好答案
+{
+  const agents = NG.defaultAgents(0);
+  const r = rule('numeric_exact', '42');
+  const answers = [answer('agent_A', '42'), answer('agent_B', '42'), answer('agent_C', '42')];
+  const outc = NG.negotiate('math_001', 0, agents, answers, r);
+  eq(outc.verdicts[0].ok, true, '答案对 ⇒ 应判通过');
+  eq(outc.objectionCount, 0, '答案对 ⇒ 不该有异议');
+  eq(outc.decision, 'lock', '没有阻断级异议 ⇒ 可以锁');
+}
+
+// ================================================================ 4. 资格：自己也不对
+{
+  const agents = NG.defaultAgents(0);
+  const r = rule('numeric_exact', '42');
+  // 赢家错、其他人也全错 ⇒ 谁都没资格提异议（自己也没给出对的答案）
+  const answers = [answer('agent_A', '41'), answer('agent_B', '41'), answer('agent_C', '41')];
+  const outc = NG.negotiate('math_001', 0, agents, answers, r);
+  eq(outc.verdicts[0].ok, false, '赢家答案确实不对');
+  eq(outc.objectionCount, 0, '**自己答案也不对 ⇒ 不该有资格提异议**');
+  eq(outc.decision, 'lock', '没有人有资格提异议 ⇒ 走到 lock（这是代价，不是漏洞）');
+}
+
+// ================================================================ 5. 判不了就不猜
+{
+  const agents = NG.defaultAgents(0);
+  const r = rule('semantic_judgement', '');
+  const answers = [answer('agent_A', '任意文本'), answer('agent_B', '另一个'), answer('agent_C', '再来')];
+  const outc = NG.negotiate('math_001', 0, agents, answers, r);
+  eq(outc.judged, false, '规则不认识 ⇒ judged 应为 false');
+  ok(outc.judgeNote.length > 0, '判不了必须留下说明，不能静默');
+  eq(outc.objectionCount, 0, '判不了 ⇒ 不提异议（无法指回规则就不算数）');
+}
+
+// ================================================================ 6. 标签绑定
+{
+  ok(AV.answerTagOf('42') !== AV.answerTagOf('41'), '不同答案要得到不同标签');
+  eq(AV.answerTagOf('42'), AV.answerTagOf('42'), '同一答案标签必须稳定');
+  ok(AV.answerTagOf('').length === 16, '标签长度固定 16 位十六进制');
+}
+
+// ---------------------------------------------------------------- 结果
+const total = passed + failures.length;
+if (failures.length === 0) {
+  console.log(`  ✓ 端侧协商逻辑 ${passed}/${total} 条断言通过`);
+  process.exit(0);
+}
+console.log(`  ✗ ${failures.length}/${total} 条失败：`);
+for (const f of failures) {
+  console.log('    · ' + f);
+}
+process.exit(1);

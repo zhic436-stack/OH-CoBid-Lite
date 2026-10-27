@@ -20,8 +20,11 @@ export { proposeBid, allocate, Bid, BidConfig, DeterministicRng, BID_JITTER, CON
 // MT19937（A-4 前置）
 export { Mt19937 } from './Mt19937';
 
-// 端侧三 Agent 协商（B-7）
-export { negotiate, defaultAgents, LocalAgent, NegotiationOutcome } from './Negotiation';
+// 端侧规则校验器：让设备自己判答案（评审第 13 条）
+export { AnswerVerdict, AnswerFault, TaskRule, verifyAnswer, canJudge, answerTagOf } from './AnswerValidator';
+
+// 端侧三 Agent 协商（B-7）—— 判定在设备上，异议附证据证书
+export { negotiate, defaultAgents, LocalAgent, AgentAnswer, EvidenceCertificate, NegotiationOutcome } from './Negotiation';
 
 // 应用事件（D-22/D-24）
 export { reportEvent, OhcobidEvents, OhcobidEventParams, OhcobidEventInfo, APP_EVENT_DOMAIN } from './AppEvent';

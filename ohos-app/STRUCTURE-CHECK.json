@@ -273,17 +273,17 @@
     {
       "name": "括号配平 {}: entry/src/main/ets/pages/DistributedDemo.ets",
       "ok": true,
-      "detail": "41/41"
+      "detail": "43/43"
     },
     {
       "name": "括号配平 (): entry/src/main/ets/pages/DistributedDemo.ets",
       "ok": true,
-      "detail": "135/135"
+      "detail": "148/148"
     },
     {
       "name": "括号配平 []: entry/src/main/ets/pages/DistributedDemo.ets",
       "ok": true,
-      "detail": "10/10"
+      "detail": "15/15"
     },
     {
       "name": "import 只用 @ohos.* 或相对路径: entry/src/main/ets/pages/DistributedDemo.ets",

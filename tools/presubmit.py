@@ -113,6 +113,9 @@ CHECKS = [
     # 安全配置 ↔ 实际部署路径：声明了安全就必须真的被套上。
     # 这条查的是「声明与生效之间有没有桥」，不是「签名实现了没有」。
     ("安全配置一致", [sys.executable, "tools/check_security_wiring.py", "--brief"]),
+    # 端侧协商逻辑：在 Node 里跑真的 .ets 源码。
+    # 本机没有模拟器在跑，所以「能编译」是唯一的自动保证 —— 而编译通过不等于判得对。
+    ("端侧逻辑", [sys.executable, "tools/check_device_logic.py"]),
     ("安全演示可跑", [sys.executable, "tools/demo_secure.py", "--brief"]),
 ]
 TESTS = ("全量测试", [sys.executable, "-m", "pytest", "tests/", "-q"])
