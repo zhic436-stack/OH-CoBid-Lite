@@ -277,6 +277,27 @@ def self_prove(task: dict, answer: str) -> tuple[bool, str, str]:
     :param answer: 模型输出的原始文本
     :return: ``(ok, kind, reason)``；``kind`` 是 ``"self_proved"`` /
         ``"structure_only"`` / ``"unprovable"``
+
+    ## 2026-10-27 修的一个根因 bug
+
+    **prover 说「我判不了」时，不能把它报成「答案是错的」。**
+
+    修之前：只要 prover 返回 ``ok=False``，`kind` 就一律是
+    ``self_proved`` / ``structure_only`` —— 于是调用方看到的是
+    「我判了，答案是错的」。而真实情况常常是
+    「metadata 缺字段，我**根本没法判**」。
+
+    这不是理论问题。`extraction` 就是因为这个被整个从注册表里摘掉的
+    （真实数据里 122 条正确答案被判否，一致率只有 10.9%）。
+    **但摘掉只是绕开，`math` 上同样的问题还留着** ——
+    多步计算题没有 `operands`/`operator`，`_prove_math` 每次都返回
+    ``(False, "metadata 缺 operands/operator，无法重算")``，
+    而在 `SELF-PROVING-EXPERIMENT.md` 里它被记成「误杀」。
+
+    ⇒ 修法是在**一个地方**统一处理：prover 的 reason 如果是
+    「没法判」这一类，就把 `kind` 降为 ``unprovable``，
+    让调用方知道该回落到离线评分器。各个 prover 的措辞不同，
+    所以下面按**语义标记**识别，而不是精确匹配某一句。
     """
     cat = str(task.get("category") or "")
     fn = _PROVERS.get(cat)
@@ -286,5 +307,15 @@ def self_prove(task: dict, answer: str) -> tuple[bool, str, str]:
         ok, reason = fn(task, answer or "")
     except Exception as exc:  # noqa: BLE001 - 校验器自身坏了不该中断实验
         return False, "unprovable", f"自证规则抛异常: {exc}"
+
+    # 「判不了」的四类措辞（见各 prover 的返回）：不能重算 / 无法核对 /
+    # metadata 缺字段 / 任务定义不足以判定。
+    _CANNOT_JUDGE = ("无法重算", "无法核对", "无法判定", "metadata 缺",
+                     "任务缺少", "没有自证规则")
+    if not ok and any(mark in reason for mark in _CANNOT_JUDGE):
+        # **判不了要说判不了。** 这里的 `ok=False` 只表示「没有通过验证」，
+        # 不表示「答案是错的」——后者需要真的判过。
+        return False, "unprovable", reason
+
     kind = "structure_only" if cat in NOT_SELF_PROVABLE else "self_proved"
     return ok, kind, reason

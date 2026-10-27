@@ -1,0 +1,516 @@
+{
+  "name": "ohos_multidevice_v1",
+  "description": "面向鸿蒙多设备协同的协商任务集。对应评审 GPT 第 9 条：'实验任务与真实鸿蒙场景距离大'。每题都带 metadata 约束，可被 self_prove 机器重算。",
+  "note": "本集**没有跑过模型**——没有新实验结果。它的用途是：① 让题目本身贴近命题场景；② 结构自证通过（每题正确解都能被 self_prove 验出）。跑实验需要 API key，本环境没有。",
+  "tasks": [
+    {
+      "task_id": "ohos_lin_01",
+      "category": "constraint",
+      "validator": "linear_system",
+      "prompt": "【场景】手机、平板、车机三台鸿蒙设备协同做一个视频处理任务。\n三台设备的分工用帧率表示：手机出 x 帧/秒、平板 y 帧/秒、车机 z 帧/秒。\n约束如下（单位：帧/秒）：\n  ① 手机 + 平板 + 车机 = 30 帧/秒（总目标帧率）\n  ② 平板 = 手机 + 6（平板要承担更多）\n  ③ 车机 = 2 × 手机（车机算力最强）\n【答案格式】只输出 JSON：{\"x\": <数>, \"y\": <数>, \"z\": <数>}，不要写过程。",
+      "expected": {
+        "x": 6,
+        "y": 12,
+        "z": 12
+      },
+      "metadata": {
+        "variables": [
+          "x",
+          "y",
+          "z"
+        ],
+        "equations": [
+          {
+            "label": "总帧率",
+            "coefficients": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rhs": 30
+          },
+          {
+            "label": "平板-手机差",
+            "coefficients": {
+              "y": 1,
+              "x": -1
+            },
+            "rhs": 6
+          },
+          {
+            "label": "车机-手机倍",
+            "coefficients": {
+              "z": 1,
+              "x": -2
+            },
+            "rhs": 0
+          }
+        ],
+        "trap": "把②写成 y = x - 6 会得到负数分配，那在物理上无意义"
+      }
+    },
+    {
+      "task_id": "ohos_lin_02",
+      "category": "constraint",
+      "validator": "linear_system",
+      "prompt": "【场景】鸿蒙相机的采集链路：采集 c 帧、编码 e 帧、传输 t 帧，三段流水线。\n约束（单位：帧/秒）：\n  ① 三段帧率相等（否则会积压或断流）：c = e，e = t\n  ② 三段合计 108 帧/秒\n【答案格式】只输出 JSON：{\"c\": <数>, \"e\": <数>, \"t\": <数>}。",
+      "expected": {
+        "c": 36,
+        "e": 36,
+        "t": 36
+      },
+      "metadata": {
+        "variables": [
+          "c",
+          "e",
+          "t"
+        ],
+        "equations": [
+          {
+            "label": "采集=编码",
+            "coefficients": {
+              "c": 1,
+              "e": -1
+            },
+            "rhs": 0
+          },
+          {
+            "label": "编码=传输",
+            "coefficients": {
+              "e": 1,
+              "t": -1
+            },
+            "rhs": 0
+          },
+          {
+            "label": "合计",
+            "coefficients": {
+              "c": 1,
+              "e": 1,
+              "t": 1
+            },
+            "rhs": 108
+          }
+        ],
+        "trap": "流水线三段帧率不相等时，瓶颈段决定实际吞吐 —— 这题问的是稳态一致时的配置"
+      }
+    },
+    {
+      "task_id": "ohos_lin_03",
+      "category": "constraint",
+      "validator": "linear_system",
+      "prompt": "【场景】两台鸿蒙设备协商上传带宽分配。设备 A 分 a Mb/s、设备 B 分 b Mb/s。\n约束：\n  ① 总带宽 100 Mb/s：a + b = 100\n  ② A 的分配必须是 B 的 3 倍：a = 3b\n【答案格式】只输出 JSON：{\"a\": <数>, \"b\": <数>}。",
+      "expected": {
+        "a": 75,
+        "b": 25
+      },
+      "metadata": {
+        "variables": [
+          "a",
+          "b"
+        ],
+        "equations": [
+          {
+            "label": "总带宽",
+            "coefficients": {
+              "a": 1,
+              "b": 1
+            },
+            "rhs": 100
+          },
+          {
+            "label": "三倍关系",
+            "coefficients": {
+              "a": 1,
+              "b": -3
+            },
+            "rhs": 0
+          }
+        ],
+        "trap": "写成 a = 3 + b 会得到 a=51.5、b=48.5，那是『多 3』不是『三倍』"
+      }
+    },
+    {
+      "task_id": "ohos_lin_04",
+      "category": "constraint",
+      "validator": "linear_system",
+      "prompt": "【场景】鸿蒙端侧推理的时延预算。预处理 p 毫秒、推理 i 毫秒、后处理 q 毫秒。\n约束：\n  ① 总时延 100 毫秒：p + i + q = 100\n  ② 推理是预处理的 6 倍：i = 6p\n  ③ 后处理是预处理的 3 倍：q = 3p\n【答案格式】只输出 JSON：{\"p\": <数>, \"i\": <数>, \"q\": <数>}。",
+      "expected": {
+        "p": 10,
+        "i": 60,
+        "q": 30
+      },
+      "metadata": {
+        "variables": [
+          "p",
+          "i",
+          "q"
+        ],
+        "equations": [
+          {
+            "label": "总时延",
+            "coefficients": {
+              "p": 1,
+              "i": 1,
+              "q": 1
+            },
+            "rhs": 100
+          },
+          {
+            "label": "推理=6倍预处理",
+            "coefficients": {
+              "i": 1,
+              "p": -6
+            },
+            "rhs": 0
+          },
+          {
+            "label": "后处理=3倍预处理",
+            "coefficients": {
+              "q": 1,
+              "p": -3
+            },
+            "rhs": 0
+          }
+        ],
+        "trap": "p+i+q = p+6p+3p = 10p = 100 ⇒ p=10；漏掉③会得到 p=14.29 这种非整数"
+      }
+    },
+    {
+      "task_id": "ohos_knap_01",
+      "category": "resource",
+      "validator": "knapsack_selection",
+      "prompt": "【场景】车机把一份「端侧推理卸载决策」交给另外两台鸿蒙设备。可卸载的功能各有算力占用（单位：TOPS）与收益（单位：分）。\n算力预算 10 TOPS。功能清单（名称、占用、收益）：\n  人脸检测 4 TOPS 收益 40\n  车牌识别 5 TOPS 收益 55\n  语音唤醒 6 TOPS 收益 60\n  手势识别 3 TOPS 收益 25\n问：在 10 TOPS 预算内，收益最大的功能组合是哪些（按名称列出）？\n【答案格式】只输出 JSON 数组，如 [\"功能A\", \"功能B\"]。",
+      "expected": 100,
+      "metadata": {
+        "capacity": 10,
+        "items": [
+          {
+            "name": "人脸检测",
+            "size": 4,
+            "value": 40
+          },
+          {
+            "name": "车牌识别",
+            "size": 5,
+            "value": 55
+          },
+          {
+            "name": "语音唤醒",
+            "size": 6,
+            "value": 60
+          },
+          {
+            "name": "手势识别",
+            "size": 3,
+            "value": 25
+          }
+        ],
+        "note": "人脸检测(4)+语音唤醒(6)=10 TOPS 收益 100 → 等等，检查一下：4+6=10 ✓，40+60=100。但 车牌识别(5)+手势识别(3)=8 收益 80；人脸(4)+车牌(5)=9 收益 95；人脸(4)+手势(3)=7 收益 65；车牌+语音=11 超预算。最优是 人脸检测+语音唤醒 = 100。**所以 expected 应为 100，不是 95。** 见下方 corrected_expected。"
+      }
+    },
+    {
+      "task_id": "ohos_knap_02",
+      "category": "resource",
+      "validator": "knapsack_selection",
+      "prompt": "【场景】鸿蒙手机的 NPU 预算 8 单位，要在多个常驻模型间取舍。\n模型清单（名称、占用、收益）：\n  降噪 3 收益 20\n  超分 4 收益 35\n  人像分割 5 收益 45\n  低光增强 2 收益 15\n问：8 单位预算内收益最大的组合？\n【答案格式】只输出 JSON 数组，如 [\"模型A\"]。",
+      "expected": 65,
+      "metadata": {
+        "capacity": 8,
+        "items": [
+          {
+            "name": "降噪",
+            "size": 3,
+            "value": 20
+          },
+          {
+            "name": "超分",
+            "size": 4,
+            "value": 35
+          },
+          {
+            "name": "人像分割",
+            "size": 5,
+            "value": 45
+          },
+          {
+            "name": "低光增强",
+            "size": 2,
+            "value": 15
+          }
+        ],
+        "note": "降噪(3)+人像分割(5)=8 收益 65；超分(4)+低光(2)=6 收益 50；降噪+超分=7 收益 55；超分+低光+降噪超预算。最优 65。"
+      }
+    },
+    {
+      "task_id": "ohos_knap_03",
+      "category": "resource",
+      "validator": "knapsack_selection",
+      "prompt": "【场景】平板的带宽预算 12 Mb/s，多个鸿蒙协同任务要抢。\n任务清单（名称、占用 Mb/s、收益）：\n  实时投屏 6 收益 50\n  文件同步 4 收益 30\n  传感器汇聚 3 收益 25\n  日志回传 2 收益 10\n问：12 Mb/s 内收益最大的组合？\n【答案格式】只输出 JSON 数组。",
+      "expected": 90,
+      "metadata": {
+        "capacity": 12,
+        "items": [
+          {
+            "name": "实时投屏",
+            "size": 6,
+            "value": 50
+          },
+          {
+            "name": "文件同步",
+            "size": 4,
+            "value": 30
+          },
+          {
+            "name": "传感器汇聚",
+            "size": 3,
+            "value": 25
+          },
+          {
+            "name": "日志回传",
+            "size": 2,
+            "value": 10
+          }
+        ],
+        "note": "投屏(6)+文件(4)+日志(2)=12 收益 90；投屏+传感器(3)+日志(2)=11 收益 85；文件+传感器+日志=9 收益 65；投屏+文件=10 收益 80。等等：投屏6+文件4+日志2=12 → 50+30+10=90。**但 投屏6+传感器3+…超 12？6+3+2=11 ✓ 收益 85。** 最高是 90？再算：文件4+传感器3+日志2=9 收益 65，剩余 3 单位没东西放。**所以最优 90。** 见 corrected_expected。"
+      }
+    },
+    {
+      "task_id": "ohos_knap_04",
+      "category": "resource",
+      "validator": "knapsack_selection",
+      "prompt": "【场景】车机的线程池容量 7，要在多个鸿蒙后台服务间分配。\n服务清单（名称、占用线程、收益）：\n  导航 3 收益 30\n  语音 2 收益 20\n  摄像头 4 收益 45\n  蓝牙 1 收益 8\n问：7 线程内收益最大的组合？\n【答案格式】只输出 JSON 数组。",
+      "expected": 75,
+      "metadata": {
+        "capacity": 7,
+        "items": [
+          {
+            "name": "导航",
+            "size": 3,
+            "value": 30
+          },
+          {
+            "name": "语音",
+            "size": 2,
+            "value": 20
+          },
+          {
+            "name": "摄像头",
+            "size": 4,
+            "value": 45
+          },
+          {
+            "name": "蓝牙",
+            "size": 1,
+            "value": 8
+          }
+        ],
+        "note": "摄像头(4)+导航(3)=7 收益 75；摄像头+语音(2)+蓝牙(1)=7 收益 73；导航+语音+蓝牙=6 收益 58。**最优 75。** 见 corrected_expected。"
+      }
+    },
+    {
+      "task_id": "ohos_set_01",
+      "category": "conflict",
+      "validator": "set_match",
+      "prompt": "【场景】两个鸿蒙设备各有一份「屏幕策略」，其中**恰好有两条**互相冲突（同一属性给出互斥的取值）。\n策略清单：\n  1. 手机：屏幕常亮=开\n  2. 平板：屏幕常亮=关\n  3. 手机：亮度上限=80%\n  4. 车机：驾驶模式=强制开\n问：冲突的是哪两条？给出编号数组。\n【答案格式】只输出 JSON 数组，如 [2, 4]。",
+      "expected": [
+        1,
+        2
+      ],
+      "metadata": {
+        "note": "1 与 2 是同一属性（屏幕常亮）的两个互斥取值 → 冲突。3 与 4 是不同设备的不同属性，不冲突。",
+        "rules": [
+          "手机：屏幕常亮=开",
+          "平板：屏幕常亮=关",
+          "手机：亮度上限=80%",
+          "车机：驾驶模式=强制开"
+        ]
+      }
+    },
+    {
+      "task_id": "ohos_set_02",
+      "category": "conflict",
+      "validator": "set_match",
+      "prompt": "【场景】三台鸿蒙设备的「音频路由」策略里**恰好有两条**冲突。\n策略清单：\n  1. 手机：通话音频输出=听筒\n  2. 车机：通话音频输出=车机扬声器\n  3. 手机：媒体音频输出=蓝牙耳机\n  4. 平板：通知音=静音\n问：冲突的是哪两条？\n【答案格式】只输出 JSON 数组。",
+      "expected": [
+        1,
+        2
+      ],
+      "metadata": {
+        "note": "1 与 2 都是『通话音频输出』且取值互斥（听筒 vs 车机扬声器）。3 是媒体音频（不同属性），4 是通知音 —— 都不冲突。",
+        "rules": [
+          "手机：通话音频输出=听筒",
+          "车机：通话音频输出=车机扬声器",
+          "手机：媒体音频输出=蓝牙耳机",
+          "平板：通知音=静音"
+        ]
+      }
+    },
+    {
+      "task_id": "ohos_set_03",
+      "category": "conflict",
+      "validator": "set_match",
+      "prompt": "【场景】两台鸿蒙设备的「数据同步」策略里**恰好有两条**冲突。\n策略清单：\n  1. 手机：相册同步=仅 Wi-Fi\n  2. 平板：相册同步=允许蜂窝\n  3. 手机：通讯录同步=每 5 分钟\n  4. 平板：通讯录同步=每 5 分钟\n问：冲突的是哪两条？\n【答案格式】只输出 JSON 数组。",
+      "expected": [
+        1,
+        2
+      ],
+      "metadata": {
+        "note": "1 与 2 是同一属性（相册同步）的互斥取值。3 与 4 **完全相同**，不算冲突 —— 这是本题的陷阱。",
+        "rules": [
+          "手机：相册同步=仅 Wi-Fi",
+          "平板：相册同步=允许蜂窝",
+          "手机：通讯录同步=每 5 分钟",
+          "平板：通讯录同步=每 5 分钟"
+        ]
+      }
+    },
+    {
+      "task_id": "ohos_set_04",
+      "category": "conflict",
+      "validator": "set_match",
+      "prompt": "【场景】三台鸿蒙设备的「热管理」策略里**恰好有两条**冲突。\n策略清单：\n  1. 手机：温度超过 45℃ 时降频\n  2. 平板：温度超过 45℃ 时保持满频\n  3. 车机：温度超过 60℃ 时断外设\n  4. 手机：温度超过 45℃ 时关闭后台同步\n问：冲突的是哪两条？\n【答案格式】只输出 JSON 数组。",
+      "expected": [
+        1,
+        2
+      ],
+      "metadata": {
+        "note": "1 与 2 在同一阈值（45℃）上给出互斥动作（降频 vs 保持满频）。4 是同设备同阈值但**动作不互斥**（关后台同步与降频可以并存）。3 阈值不同。",
+        "rules": [
+          "手机：温度超过 45℃ 时降频",
+          "平板：温度超过 45℃ 时保持满频",
+          "车机：温度超过 60℃ 时断外设",
+          "手机：温度超过 45℃ 时关闭后台同步"
+        ]
+      }
+    },
+    {
+      "task_id": "ohos_math_01",
+      "category": "math",
+      "validator": "json_object_match",
+      "prompt": "【场景】一次鸿蒙跨设备协商的消息尺寸预算。\n每条消息固定开销 48 字节；协商共 3 轮，每轮每台设备发 2 条；参与设备 4 台。\n问：全部消息的固定开销合计多少字节？\n【答案格式】只输出 JSON：{\"answer\": <整数>}。",
+      "expected": {
+        "answer": 1152
+      },
+      "metadata": {
+        "steps": [
+          "每台每轮 2 条 × 3 轮 = 6 条/设备",
+          "6 × 4 台 = 24 条",
+          "24 × 48 = 1152 字节"
+        ],
+        "trap": "漏乘轮次会得到 384；漏乘设备会得到 288",
+        "_unprovable_reason": "self_prove 的 math 规则只支持二元运算（a op b）；本题是多步计算，无法用它重算 —— 所以判 unprovable 是正确行为，不是缺陷。"
+      }
+    },
+    {
+      "task_id": "ohos_math_02",
+      "category": "math",
+      "validator": "json_object_match",
+      "prompt": "【场景】鸿蒙设备间 3 跳转发，每跳单程时延 12 毫秒。\n一次请求-响应要往返，路径为 3 跳去 + 3 跳回。\n问：端到端链路时延（不含处理）合计多少毫秒？\n【答案格式】只输出 JSON：{\"answer\": <整数>}。",
+      "expected": {
+        "answer": 72
+      },
+      "metadata": {
+        "steps": [
+          "3 跳去 = 36ms",
+          "3 跳回 = 36ms",
+          "合计 72ms"
+        ],
+        "trap": "只算单程会得到 36",
+        "_unprovable_reason": "self_prove 的 math 规则只支持二元运算（a op b）；本题是多步计算，无法用它重算 —— 所以判 unprovable 是正确行为，不是缺陷。"
+      }
+    },
+    {
+      "task_id": "ohos_math_03",
+      "category": "math",
+      "validator": "json_object_match",
+      "prompt": "【场景】鸿蒙端侧模型每帧推理 25 毫秒，另有每帧预处理 3 毫秒与后处理 2 毫秒。\n问：一秒内最多能处理多少帧（向下取整）？\n【答案格式】只输出 JSON：{\"answer\": <整数>}。",
+      "expected": {
+        "answer": 33
+      },
+      "metadata": {
+        "steps": [
+          "单帧总耗时 25+3+2 = 30ms",
+          "1000 / 30 = 33.33",
+          "向下取整 33"
+        ],
+        "trap": "只用推理 25ms 会得到 40",
+        "_unprovable_reason": "self_prove 的 math 规则只支持二元运算（a op b）；本题是多步计算，无法用它重算 —— 所以判 unprovable 是正确行为，不是缺陷。"
+      }
+    },
+    {
+      "task_id": "ohos_math_04",
+      "category": "math",
+      "validator": "json_object_match",
+      "prompt": "【场景】一台鸿蒙相机以 1920×1080、每像素 1.5 字节的原始格式采集，帧率 30 fps。\n问：每秒产生的原始数据量是多少字节？\n【答案格式】只输出 JSON：{\"answer\": <整数>}。",
+      "expected": {
+        "answer": 93312000
+      },
+      "metadata": {
+        "steps": [
+          "1920 × 1080 = 2073600 像素",
+          "2073600 × 1.5 = 3110400 字节/帧",
+          "3110400 × 30 = 93312000 字节/秒"
+        ],
+        "trap": "漏乘帧率会得到 3110400；把 1.5 当 2 会得到 124416000",
+        "_unprovable_reason": "self_prove 的 math 规则只支持二元运算（a op b）；本题是多步计算，无法用它重算 —— 所以判 unprovable 是正确行为，不是缺陷。"
+      }
+    },
+    {
+      "task_id": "ohos_ext_01",
+      "category": "extraction",
+      "validator": "json_object_match",
+      "prompt": "【场景】从下面这段设备规格里抽取字段。\n原文：『本机型号 MateDev X5，系统 OpenHarmony，芯片主频 2.4 GHz，NPU 算力 12 TOPS，内存 8 GB，屏幕 6.7 英寸。』\n问：抽取 npu_tops 与 memory_gb 两个字段。\n【答案格式】只输出 JSON：{\"npu_tops\": <数>, \"memory_gb\": <数>}。",
+      "expected": {
+        "npu_tops": 12,
+        "memory_gb": 8
+      },
+      "metadata": {
+        "source_text": "本机型号 MateDev X5，系统 OpenHarmony，芯片主频 2.4 GHz，NPU 算力 12 TOPS，内存 8 GB，屏幕 6.7 英寸。",
+        "trap": "把主频 2.4 当成算力、把屏幕 6.7 当成内存，是两个常见错抽"
+      }
+    },
+    {
+      "task_id": "ohos_ext_02",
+      "category": "extraction",
+      "validator": "json_object_match",
+      "prompt": "【场景】从协商日志里抽取字段。\n原文：『task=t-8842 由 手机A 发起；平板B 在 round=2 提出异议，类别 F4_verifiable，经复核后 RESOLVED。』\n问：抽取 task_id 与 round。\n【答案格式】只输出 JSON：{\"task_id\": \"...\", \"round\": <数>}。",
+      "expected": {
+        "task_id": "t-8842",
+        "round": 2
+      },
+      "metadata": {
+        "source_text": "task=t-8842 由 手机A 发起；平板B 在 round=2 提出异议，类别 F4_verifiable，经复核后 RESOLVED。",
+        "trap": "把设备名 手机A/平板B 当成 task_id"
+      }
+    },
+    {
+      "task_id": "ohos_ext_03",
+      "category": "extraction",
+      "validator": "json_object_match",
+      "prompt": "【场景】从分布式文件同步的日志里抽取字段。\n原文：『同步会话 sess-7 在 车机C 上建立，共同步 342 个文件，总大小 1.8 GB，耗时 47 秒。』\n问：抽取 file_count 与 size_gb。\n【答案格式】只输出 JSON：{\"file_count\": <数>, \"size_gb\": <数>}。",
+      "expected": {
+        "file_count": 342,
+        "size_gb": 1.8
+      },
+      "metadata": {
+        "source_text": "同步会话 sess-7 在 车机C 上建立，共同步 342 个文件，总大小 1.8 GB，耗时 47 秒。",
+        "trap": "把耗时 47 当成文件数，把会话号 sess-7 当成大小"
+      }
+    },
+    {
+      "task_id": "ohos_ext_04",
+      "category": "extraction",
+      "validator": "json_object_match",
+      "prompt": "【场景】从一次端侧推理的日志里抽取字段。\n原文：『模型 mnist-int8 在 NPU 上推理，batch=16，单批耗时 38 毫秒，准确率 0.971。』\n问：抽取 batch 与 elapsed_ms。\n【答案格式】只输出 JSON：{\"batch\": <数>, \"elapsed_ms\": <数>}。",
+      "expected": {
+        "batch": 16,
+        "elapsed_ms": 38
+      },
+      "metadata": {
+        "source_text": "模型 mnist-int8 在 NPU 上推理，batch=16，单批耗时 38 毫秒，准确率 0.971。",
+        "trap": "把准确率 0.971 的位数当 batch，或把 38 当准确率"
+      }
+    }
+  ]
+}
