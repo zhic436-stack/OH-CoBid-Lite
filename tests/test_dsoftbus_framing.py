@@ -65,8 +65,19 @@ class ArkTSFrameReader:
 # ------------------------------------------------------------------- 一致性
 
 
-def test_encode_is_byte_identical_to_python_side():
-    """两边编码出的字节必须完全一样——差一个字节就是跨语言不通。"""
+def test_encode_matches_the_documented_wire_format():
+    """**验的是「符合规格」，不是「两处实现一致」。**
+
+    ⚠️ 2026-10-28 更正：这个测试原来叫 `test_encode_is_byte_identical_to_python_side`，
+    但 `arkts_like` 是**用 Python 现场造出来的**（`struct.pack` + `json.dumps`），
+    所以它比的是「Python 与 Python」——
+
+    **那是恒等式，不是跨语言对照。** 和主实验那个「0 漏检」是同一类形状：
+    看起来在对照，其实是自证。
+
+    真正的跨语言比对在 `tests/test_frame_codec_cross_language.py`：
+    它用 zig 编译 **C 的 `frame_codec.c`**、跑它、再与 Python 逐字节比。
+    """
     payload = {"kind": "send", "to": "agent_B", "n": 7}
 
     arkts_like = struct.pack(">I", len(json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))) + json.dumps(
