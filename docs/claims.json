@@ -342,6 +342,86 @@
       "value": 157.75,
       "source": "results/hetero-ANALYSIS.json"
     },
+    "mcnemarn_tasks": {
+      "value": 20.0,
+      "source": "results/hetero-stats.json"
+    },
+    "mcnemarG1_independent_accuracy": {
+      "value": 0.75,
+      "source": "results/hetero-stats.json"
+    },
+    "mcnemarG3_ohcobid_full_accuracy": {
+      "value": 0.6,
+      "source": "results/hetero-stats.json"
+    },
+    "mcnemaronly_a_right": {
+      "value": 4.0,
+      "source": "results/hetero-stats.json"
+    },
+    "mcnemaronly_b_right": {
+      "value": 1.0,
+      "source": "results/hetero-stats.json"
+    },
+    "mcnemarconcordant": {
+      "value": 15.0,
+      "source": "results/hetero-stats.json"
+    },
+    "mcnemarmcnemar_exact_p": {
+      "value": 0.375,
+      "source": "results/hetero-stats.json"
+    },
+    "mcnemaralt_aggregation_any_record.n_tasks": {
+      "value": 20.0,
+      "source": "results/hetero-stats.json"
+    },
+    "mcnemaralt_aggregation_any_record.G1_independent_accuracy": {
+      "value": 0.75,
+      "source": "results/hetero-stats.json"
+    },
+    "mcnemaralt_aggregation_any_record.G3_ohcobid_full_accuracy": {
+      "value": 0.6,
+      "source": "results/hetero-stats.json"
+    },
+    "mcnemaralt_aggregation_any_record.only_a_right": {
+      "value": 4.0,
+      "source": "results/hetero-stats.json"
+    },
+    "mcnemaralt_aggregation_any_record.only_b_right": {
+      "value": 1.0,
+      "source": "results/hetero-stats.json"
+    },
+    "mcnemaralt_aggregation_any_record.concordant": {
+      "value": 15.0,
+      "source": "results/hetero-stats.json"
+    },
+    "mcnemaralt_aggregation_any_record.mcnemar_exact_p": {
+      "value": 0.375,
+      "source": "results/hetero-stats.json"
+    },
+    "mcnemarhetero_vs_homogeneous_G3.n_tasks": {
+      "value": 20.0,
+      "source": "results/hetero-stats.json"
+    },
+    "mcnemarhetero_vs_homogeneous_G3.hetero_accuracy": {
+      "value": 0.6,
+      "source": "results/hetero-stats.json"
+    },
+    "mcnemarhetero_vs_homogeneous_G3.homogeneous_accuracy": {
+      "value": 0.4,
+      "source": "results/hetero-stats.json"
+    },
+    "mcnemarhetero_vs_homogeneous_G3.only_hetero_right": {
+      "value": 5.0,
+      "source": "results/hetero-stats.json"
+    },
+    "mcnemarhetero_vs_homogeneous_G3.only_homogeneous_right": {
+      "value": 1.0,
+      "source": "results/hetero-stats.json"
+    },
+    "mcnemarhetero_vs_homogeneous_G3.mcnemar_exact_p": {
+      "value": 0.2188,
+      "source": "results/hetero-stats.json"
+    },
     "faultregistered_criteria.c1_runs": {
       "value": 9.0,
       "source": "results/fault_injection_v1/verdict.json"

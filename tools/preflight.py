@@ -62,6 +62,9 @@ CLAIMS = ROOT / "docs" / "claims.json"
 SOURCES: dict[str, str] = {
     "h20g2": "results/h20-g2-all/e2e.json",
     "hetero": "results/hetero-ANALYSIS.json",
+    # 2026-10-27 新增：McNemar 精确检验（tools/mcnemar_test.py --write 生成）
+    # docs 里长期引用的两个 p 值都要能在这里找到出处，否则就是不可复现的数字
+    "mcnemar": "results/hetero-stats.json",
     "fault": "results/fault_injection_v1/verdict.json",
     "main900": "results/real_5seeds_main.json",
     "main900x": "results/real_5seeds_explore.json",

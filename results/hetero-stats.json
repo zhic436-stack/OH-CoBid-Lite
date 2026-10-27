@@ -1,0 +1,35 @@
+{
+  "n_tasks": 20,
+  "G1_independent_accuracy": 0.75,
+  "G3_ohcobid_full_accuracy": 0.6,
+  "only_a_right": 4,
+  "only_b_right": 1,
+  "concordant": 15,
+  "mcnemar_exact_p": 0.375,
+  "significant_at_0.05": false,
+  "note": "n 很小（每个方法独立单元是题数，不是记录数）。p >= 0.05 只说明『这批判题不足以判定两者不同』，**不说明两者等效**。",
+  "alt_aggregation_any_record": {
+    "n_tasks": 20,
+    "G1_independent_accuracy": 0.75,
+    "G3_ohcobid_full_accuracy": 0.6,
+    "only_a_right": 4,
+    "only_b_right": 1,
+    "concordant": 15,
+    "mcnemar_exact_p": 0.375,
+    "significant_at_0.05": false,
+    "note": "n 很小（每个方法独立单元是题数，不是记录数）。p >= 0.05 只说明『这批判题不足以判定两者不同』，**不说明两者等效**。"
+  },
+  "aggregation_warning": "两个口径的结论可能不同 —— 对外报数时必须写明用的是哪个。",
+  "hetero_vs_homogeneous_G3": {
+    "method": "G3_ohcobid_full",
+    "data_hetero": "results/hetero-B-s1/e2e.json",
+    "data_homogeneous": "results/h20-*/e2e.json",
+    "n_tasks": 20,
+    "hetero_accuracy": 0.6,
+    "homogeneous_accuracy": 0.4,
+    "only_hetero_right": 5,
+    "only_homogeneous_right": 1,
+    "mcnemar_exact_p": 0.2188,
+    "significant_at_0.05": false
+  }
+}
