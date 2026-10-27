@@ -58,6 +58,7 @@ struct Index {
   @State vdrText: string = '';
   @State benchText: string = '';
   @State frameText: string = '';
+  @State liveServerText: string = '未启动';
 
   /**
    * 原生层自检（NAPI → C）。
@@ -106,6 +107,9 @@ struct Index {
     // 头 4 字节大端 = body 长度；帧总长 = 4 + body 长度
     const bodyLen: number = (bytes[0] << 24) | (bytes[1] << 16) | (bytes[2] << 8) | bytes[3];
     this.frameText = `产品路径 encodeFrame：帧长 ${bytes.length} 字节（头声明 ${bodyLen}）`;
+
+    // 长驻服务端默认不启动 —— 由用户点按钮，便于观察「启动前 / 运行中 / 停止后」三种状态。
+    this.liveServerText = '未启动（点「启动服务端」）';
   }
 
   private base(): string {
@@ -241,6 +245,35 @@ struct Index {
   }
 
   /** 首屏大号数字（视觉验收口径：退后一步也能第一眼抓到） */
+  /*
+   * 长驻原生服务端的三个动作。
+   *
+   * 为什么需要一个「长驻」入口：serverBench 是跑完就停的压测，
+   * 没法观察「连接断开之后服务端还在不在」。而**断连恢复**正是稳定性要看的。
+   *
+   * 端口传 0 表示让系统分配，返回值 > 0 就是实际端口。
+   */
+  private startLiveServer(): void {
+    const port: number = nativeServerStart(0);
+    if (port > 0) {
+      this.liveServerText = `监听 127.0.0.1:${port}\n`
+        + `hdc fport tcp:19999 tcp:${port} 之后可从宿主机连入\n`
+        + `发一帧 [4 字节大端长度][UTF-8] 即可收到回显`;
+    } else {
+      this.liveServerText = '启动失败（原生库不可用？）';
+    }
+  }
+
+  private stopLiveServer(): void {
+    const stats: string = nativeServerStats();
+    nativeServerStop();
+    this.liveServerText = '已停止\n' + stats;
+  }
+
+  private refreshLiveServer(): void {
+    this.liveServerText = nativeServerStats();
+  }
+
   @Builder
   headline() {
     Row() {
@@ -392,6 +425,17 @@ struct Index {
           this.card({ title: '原生 VDR 状态机', body: this.vdrText })
           this.card({ title: '原生并发压测', body: this.benchText })
           this.card({ title: '产品路径分帧', body: this.frameText })
+          Column() {
+            Text('长驻原生 TCP 服务端').fontSize(19).fontWeight(FontWeight.Bold).margin({ bottom: 8 })
+            Text(this.liveServerText).fontSize(13).width('100%')
+            Row({ space: 8 }) {
+              Button('启动服务端').fontSize(14).onClick(() => this.startLiveServer())
+              Button('刷新统计').fontSize(14).onClick(() => this.refreshLiveServer())
+              Button('停止').fontSize(14).onClick(() => this.stopLiveServer())
+            }.margin({ top: 10 })
+          }
+          .width('100%').padding(16).margin({ bottom: 12 })
+          .backgroundColor('#16232b').borderRadius(12)
           this.card({ title: 'Transport / 指标', body: this.overviewText })
           this.card({ title: 'Agent 拓扑', body: this.agentsText })
           this.card({ title: 'Consensus / Lock', body: this.consensusText })
