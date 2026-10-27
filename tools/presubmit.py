@@ -76,6 +76,10 @@ CHECKS = [
     ("对抗测试可复算", [sys.executable, "tools/adversarial_suite.py", "--json"]),
     ("McNemar 可复算", [sys.executable, "tools/mcnemar_test.py", "--glob",
                         "results/hetero-B-s1/e2e.json"]),
+    # 两根演示脚本：**它们是要在现场跑的**，跑不起来比没有更糟。
+    # 这里只验「能不能跑完」，不看输出好不好看。
+    ("现场演示可跑", [sys.executable, "tools/demo_live.py"]),
+    ("安全演示可跑", [sys.executable, "tools/demo_secure.py", "--brief"]),
 ]
 TESTS = ("全量测试", [sys.executable, "-m", "pytest", "tests/", "-q"])
 
