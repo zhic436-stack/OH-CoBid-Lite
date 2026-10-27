@@ -88,6 +88,9 @@ CHECKS = [
     # 版本号一致性：同一份材料里两个运行时版本号会让人怀疑「他们自己都不知道跑在什么上」。
     # 6.0.0.1 是命题目标版本，材料里提到它是边界声明，不参与比较。
     ("版本号一致", [sys.executable, "tools/check_version_consistency.py", "--strict"]),
+    # 文档自己声明的计量值（「实际 N 字符」）要用脚本真数一遍。
+    # 2026-10-27 报名文案的字符数全是猜的，而正文还写着「给实际字符数」。
+    ("声明的计量值", [sys.executable, "tools/check_declared_counts.py", "--strict"]),
     # PPT 文字溢出估算：本机没有 LibreOffice 渲染不了，只能按字号与框宽估。
     # 它抓到过东西（造一份小框塞长文的测试，需要 12.13in / 框高 0.40in，报出）。
     ("PPT 文字溢出", [sys.executable, "tools/check_deck_layout.py", "--strict"]),
