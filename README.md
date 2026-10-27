@@ -137,6 +137,22 @@ A00c0b/OCEVT: appevent FRAME rc=0 in=1600 out=1600
 > 缺这两样时这两项会标 `SKIP` 并说明原因 —— **它们不计入「未过」**，
 > 但结论行会写出「N 项因缺工具链跳过」，不会假装全过。
 
+**干净 clone 的实测（2026-10-28，已验证两遍）**：
+
+```bash
+git clone <仓库> ohcobid && cd ohcobid
+export PYTHONPATH=src
+export OHCOBID_ZIG=/path/to/zig            # 或者系统里有 gcc / clang 就不用设
+python tools/presubmit.py                  # → 29 项全过（约 178 s）
+```
+
+- **设了 `OHCOBID_ZIG`**：**29 / 29 全过**（含 271 项宿主测试 + ASan / UBSan）。
+- **没有任何 C 编译器**：**27 通过 + 2 明确跳过**，结论行写明跳过原因。
+
+`OHCOBID_ZIG` 是 2026-10-28 加的 —— 在此之前 `find_compiler()` **只找仓库内的
+`.codex-build/zig/`**，而那个目录是 gitignored 的，所以**任何 clone 都跑不了原生测试**。
+「我本机能跑」和「你 clone 下来能跑」是两件事，这条让后者成立。
+
 
 ---
 
