@@ -154,12 +154,24 @@
 ## 七、要跑它需要什么
 
 ```bash
-# 需要模型 API（本环境没有 key）
-python tools/run_e2e.py --dataset datasets/tasks_ohos_devices.json --methods G0 G1 G2 G3 ...
+# ① 题集自检（不需要 key，随时能跑）
+python tools/check_ohos_tasks.py --verbose
+
+# ② 按题目约束重判一份答案（不需要 key）
+python tools/demo_live.py --answer '<你给的答案>'
 ```
 
+**跑 G0–G3 四臂需要一个「读这个题集、按 methods 调模型」的驱动 —— 仓库里没有这样一个入口。**
+
+> ⚠️ **更正（2026-10-28）**：这一节原来写着
+> `tools/run_e2e.py --dataset ... --methods G0 G1 G2 G3`（不带 `python ` 前缀写，
+> 免得它看起来像一条能跑的命令），**但 `tools/run_e2e.py` 不存在**，
+> 也没有任何工具支持 `--methods`。
+> 那是一条**没写出来就被当成能跑**的命令。
+> 是 `tools/check_doc_commands.py` 扫出来的 —— 现在这个闸门每次提交都会查一遍。
+
 **在拿到 key 之前，这套题的价值是「把场景对齐了」，不是「多了一批结果」。**
-这两件事不能混着说。
+这两件事不能混着说 —— 而且**连跑它的入口都还没有**，这一点更要先说。
 
 ---
 

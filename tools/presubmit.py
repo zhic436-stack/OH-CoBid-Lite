@@ -134,6 +134,9 @@ CHECKS = [
     # **看交付件里装的到底是什么**，而不是「文件在不在」。
     # 2026-10-28 查出：交付的 HAP 是两天前编的、连原生库都没有。
     ("交付件新鲜度", [sys.executable, "tools/check_hap_freshness.py", "--strict"]),
+    # **文档里写的命令，对应的文件存在吗。** 查链接查不到这一层。
+    # 2026-10-28 抓到一条 `python tools/run_e2e.py` —— 那个工具根本不存在。
+    ("文档命令存在", [sys.executable, "tools/check_doc_commands.py", "--strict"]),
     # 不读标准答案的校验能力：把「结构性保证」与「检出能力」分开量。
     # 它会自检「不读答案的门不该比读答案的门更严」，逻辑反了就退出 1。
     ("不读答案的校验", [sys.executable, "tools/no_expected_baseline.py"]),
