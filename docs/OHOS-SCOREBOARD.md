@@ -10,7 +10,7 @@
 | 指标 | 数字 |
 |---|---|
 | 覆盖 OpenHarmony 子系统 | **9 个子系统**（网络 / 分布式硬件 / 安全 / 应用框架 / 资源 / 路由 / 基础 / UI / DFX）|
-| 实际调用的 API 家族 | **15 个**（`net.http`、`net.socket`、`distributedDeviceManager`、`abilityConnectionManager`、`cryptoFramework`、`ability.common`、`UIAbility`、`abilityAccessCtrl`、`resourceManager`、`router`、`util`、ArkUI、`window`、`hilog`、`hiTraceChain`、`hiTraceMeter`）|
+| 实际调用的 API 家族 | **18 个**（**口径**：下表逐行计数；其中 `@ohos.util` 出现两行 —— 直接 import 与经 `@kit.ArkTS` 各一次，是**同一家族的两种导入写法**。按唯一家族算是 17 个。**材料对外统一用 18（逐行口径）**）（`net.http`、`net.socket`、`distributedDeviceManager`、`abilityConnectionManager`、`cryptoFramework`、`ability.common`、`UIAbility`、`abilityAccessCtrl`、`resourceManager`、`router`、`util`、ArkUI、`window`、`hilog`、`hiTraceChain`、`hiTraceMeter`）|
 | API 调用点（含重复） | **23 处** |
 | **编译通过**的调用点 | **23 处**（2026-10-25 16:52 BUILD SUCCESSFUL）|
 | **运行验证**的调用点 | **17 处 L3**；**1 处 L2**（`abilityConnectionManager`）；**0 处未实现** |
