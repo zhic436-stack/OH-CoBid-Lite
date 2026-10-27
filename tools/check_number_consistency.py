@@ -174,7 +174,20 @@ HARD = (
     ("结构检查项数", r"(\d+)\s*项结构检查", 1, truth_structure),
     ("宿主测试项数", r"(\d+)\s*项宿主测试", 1, truth_native_host),
     # 「离线单测 N 项」—— 提交材料检查报告里的写法。同一份报告里出现过 0，是残留。
-    ("离线单测项数", r"离线单测\s*\*\*(\d+) 项\*\*", 1, truth_pytest),
+    # ⚠️ **两种词序都要认。**
+    #
+    # 2026-10-28 发现：这个正则原来只写 `离线单测\s*\*\*(\d+) 项\*\*`，
+    # 只匹配「离线单测 **685 项**」这一种写法。
+    # 而作品简介写的是「**621 项离线单测**」—— 词序相反，压根不匹配，
+    # 于是那条**过期了 64 项**的数字一直被漏检，闸门还报「✓ 全部等于 685」。
+    #
+    # **按固定词序写的正则，等于给检查开了一个语法后门。**
+    ("离线单测项数",
+     # 加粗标记 `**` 也要可选 —— 文档里有时加粗、有时不加。
+     # 2026-10-28 实测：「、105 项结构检查、**621 项离线单测**。」这种写法
+     # 在「项」前面的 `**` 只有一个（只是尾部加粗），第一版两条正则都不匹配。
+     r"(?:离线单测\s*\*{0,2}(\d+) 项\*{0,2}|\*{0,2}(\d+) 项离线单测\*{0,2})",
+     1, truth_pytest),
     # 子系统家族数：README 与计分板里都出现过，且曾经不一致（9 vs 5）。
     ("子系统家族数", r"(\d+) 个子系统", 1, truth_subsystems),
 )
@@ -197,7 +210,16 @@ def run_hard(mds: list[Path]) -> list[str]:
             rel = md.relative_to(ROOT).as_posix()
             for i, line in enumerate(text.split("\n"), 1):
                 for m in re.finditer(pat, line):
-                    val = int(m.group(group))
+                    # **容忍多分组**：取第一个非空的捕获组。
+                    # 2026-10-28：为了让「离线单测 **N 项**」与「**N 项**离线单测」
+                    # 两种词序都能匹配，那条正则有两个组；这里若只取 group(1)，
+                    # 第二种写法永远是 None → 转 int 就崩 / 或整条被跳过。
+                    raw = m.group(group) if m.lastindex and m.group(group) else None
+                    if raw is None:
+                        raw = next((g for g in m.groups() if g), None)
+                    if raw is None:
+                        continue
+                    val = int(raw)
                     if val != truth:
                         bad.append(f"{rel}:{i}  写 {val}，实为 {truth}")
         if bad:
