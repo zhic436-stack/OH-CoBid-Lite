@@ -131,6 +131,9 @@ CHECKS = [
     # **评委跑得出来的命令，输出里不许有未渲染 markdown。**
     # PPT 上写着「三件能当场核对的事」—— 敲下去看到一行 `**` 就露馅了。
     ("终端输出干净", [sys.executable, "tools/check_console_output.py", "--strict"]),
+    # **看交付件里装的到底是什么**，而不是「文件在不在」。
+    # 2026-10-28 查出：交付的 HAP 是两天前编的、连原生库都没有。
+    ("交付件新鲜度", [sys.executable, "tools/check_hap_freshness.py", "--strict"]),
     # 不读标准答案的校验能力：把「结构性保证」与「检出能力」分开量。
     # 它会自检「不读答案的门不该比读答案的门更严」，逻辑反了就退出 1。
     ("不读答案的校验", [sys.executable, "tools/no_expected_baseline.py"]),
