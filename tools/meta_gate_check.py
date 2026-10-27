@@ -98,6 +98,31 @@ def _tmp_write(rel: str, content: str) -> Path:
 
 # ---------------------------------------------------------------- 各闸门的坏样本
 
+def case_presubmit_skip_semantics() -> tuple[bool, str]:
+    """**静态检查**：`presubmit.py` 不能把「退出码 2」一律当成「跳过」。
+
+    这是 2026-10-28 那个假绿的根因：
+
+        skipped = (rc == 2)          ← 「有未引用的证据文档」被当成「缺工具链」
+
+    一个工具用 2 表示「我发现了问题」，另一个工具用 2 表示「我跑不了」，
+    **同一个退出码两种语义** —— 而调用方只能猜。
+
+    修法是要求「跳过必须是工具自己声明的」（打印 `[跳过]`）。
+
+    这条检查不跑工具，只读源码 —— 所以它抓的是「有人又把这一条改回去了」。
+    """
+    src = ROOT / "tools" / "presubmit.py"
+    if not src.is_file():
+        return False, "找不到 presubmit.py"
+    text = src.read_text(encoding="utf-8")
+    # 找 `skipped = (rc == 2)` 这种「只看退出码」的写法
+    bad = "skipped = (rc == 2)" in text and '"[跳过]" in' not in text
+    if bad:
+        return False, "presubmit.py 又把 `skipped = (rc == 2)` 改回去了（会造出假绿）"
+    return True, "跳过必须由工具自己声明（`[跳过]` 标记）"
+
+
 def case_deadlink() -> tuple[bool, str]:
     p = _tmp_write("docs/_MUT-deadlink.md",
                    "# 临时\n\n[不存在的文件](./_mut-nonexistent.md)\n")
@@ -224,6 +249,7 @@ def case_deck_layout() -> tuple[bool, str]:
 
 
 CASES = [
+    ("跳过语义（静态）", case_presubmit_skip_semantics),
     ("死链", case_deadlink),
     ("表述一致", case_claim_consistency),
     ("preflight --strict", case_preflight_strict),
