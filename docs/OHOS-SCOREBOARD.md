@@ -9,7 +9,7 @@
 
 | 指标 | 数字 |
 |---|---|
-| 覆盖 OpenHarmony 子系统 | **5 个子系统家族**（通信 / 分布式硬件 / 安全 / 数据与资源 / 应用框架 / DFX）|
+| 覆盖 OpenHarmony 子系统 | **9 个子系统**（网络 / 分布式硬件 / 安全 / 应用框架 / 资源 / 路由 / 基础 / UI / DFX）|
 | 实际调用的 API 家族 | **15 个**（`net.http`、`net.socket`、`distributedDeviceManager`、`abilityConnectionManager`、`cryptoFramework`、`ability.common`、`UIAbility`、`abilityAccessCtrl`、`resourceManager`、`router`、`util`、ArkUI、`window`、`hilog`、`hiTraceChain`、`hiTraceMeter`）|
 | API 调用点（含重复） | **23 处** |
 | **编译通过**的调用点 | **23 处**（2026-10-25 16:52 BUILD SUCCESSFUL）|
@@ -120,7 +120,7 @@ Namespace 'distributedDeviceManager' has no exported member 'DiscoverSuccessEven
 
 | 维度 | 现在 | 说明 |
 |---|---|---|
-| 子系统覆盖 | **5 个家族** | 通信 / 分布式硬件 / **安全** / 数据与资源 / 应用框架 / DFX |
+| 子系统覆盖 | **9 个** | 网络 / 分布式硬件 / **安全** / 应用框架 / 资源 / 路由 / 基础 / UI / DFX |
 | API 家族 | **15 个** | 见第二节；每个 L3 都能指到具体日志行 |
 | 调用深度 | **L3 17 处 / L2 1 处 / 未实现 0 处** | L2 唯一一处是 `abilityConnectionManager`（需要 hichain 互信对端，双模拟器 NAT 使 DSoftBus 发现不通）与 `window`（仅测试宿主）；`hiAppEvent` 2026-10-26 已上机跑通 |
 | **hypium 单测** | **16 / 16 Pass**（设备实测）| 2026-10-26 03:55 `aa test ... -m entry_test -s unittest OpenHarmonyTestRunner` → `Tests run: 16, Failure: 0, Error: 0, Pass: 16`，`ResultCode: 0`。覆盖 Bid 基元 / 离线快照解析 / VDR 状态机 12 条不变量。证据 `docs/evidence/hypium-16-tests-l3-20261026.txt`。**注意**：`hvigor test` 只编译不运行，执行证据要看 `aa test` |

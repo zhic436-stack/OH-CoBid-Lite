@@ -128,6 +128,33 @@ def truth_pytest() -> int | None:
     return None
 
 
+def truth_subsystems() -> int | None:
+    """子系统数 —— 从计分板的 API 表**现数**第一列有几个不同值。
+
+    不写死：写死过一次的教训（检查里不该出现它要检查的那个值）。
+    """
+    p = ROOT / "docs" / "OHOS-SCOREBOARD.md"
+    if not p.is_file():
+        return None
+    try:
+        text = p.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return None
+    # 只取「二、子系统 × API」那一节的表
+    if "## 二、" not in text:
+        return None
+    sec = text.split("## 二、", 1)[1].split("## 三、", 1)[0]
+    cols = re.findall(r"^\|\s*([^|]+?)\s*\|", sec, re.M)
+    seen: list[str] = []
+    for c in cols:
+        c = c.strip()
+        # 跳过表头、分隔行、纯符号行
+        if not c or c == "子系统" or set(c) <= set("-: "):
+            continue
+        if c not in seen:
+            seen.append(c)
+    return len(seen) or None
+
 def truth_l3() -> tuple[int | None, int | None]:
     """L3 / L2 的处数 —— 从计分板现读（计分板本身由别的检查守着）。"""
     p = ROOT / "docs" / "OHOS-SCOREBOARD.md"
@@ -148,6 +175,8 @@ HARD = (
     ("宿主测试项数", r"(\d+)\s*项宿主测试", 1, truth_native_host),
     # 「离线单测 N 项」—— 提交材料检查报告里的写法。同一份报告里出现过 0，是残留。
     ("离线单测项数", r"离线单测\s*\*\*(\d+) 项\*\*", 1, truth_pytest),
+    # 子系统家族数：README 与计分板里都出现过，且曾经不一致（9 vs 5）。
+    ("子系统家族数", r"(\d+) 个子系统", 1, truth_subsystems),
 )
 
 
@@ -228,10 +257,18 @@ def main(argv: list[str]) -> int:
     run_dist(mds)
 
     print()
+    if dist_only:
+        # ⚠️ --dist 跳过全部硬检查。**不能说「硬检查全过」** ——
+        # 2026-10-27 被指出：presubmit 用 --dist 调这个脚本，于是那道闸门是空转的，
+        # 却照样打印「✓ 硬检查全过」，制造绿色假象。
+        # 空转的绿灯比红灯更糟：红灯会让人改，假绿会让人以为已经改好了。
+        print("[结论] ⚠ 仅列分布 —— 硬检查**没有跑**（--dist 模式）。")
+        print("        要真跑硬检查：python tools/check_number_consistency.py")
+        return 0
     if problems:
         print(f"[结论] ✗ {len(problems)} 处与真值不符 —— 改文档或改数据，别放着")
         return 1
-    print("[结论] ✓ 硬检查全过（分布仅供人看）")
+    print("[结论] ✓ 硬检查全过（含 4 条从原始文件现算的真值）")
     return 0
 
 

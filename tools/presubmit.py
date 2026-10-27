@@ -55,7 +55,11 @@ CHECKS = [
     ("原生消毒器", [sys.executable, "tools/test_native_host.py", "--sanitize"]),
     # 跨文档计数一致性：同一个概念在不同文档里必须同一个数。
     # 第 20 轮发现三处过期（测试数 265/271、结构检查 87/105/109）而没有任何检查在守。
-    ("跨文档计数", [sys.executable, "tools/check_number_consistency.py", "--dist"]),
+    # 跑**完整模式**（含硬检查）。原来的 --dist 跳过全部硬检查，
+    # 却照样打印「✓ 硬检查全过」—— 空转的绿灯比红灯更糟。
+    # 硬检查会跑 verify-structure / test_native_host / pytest --collect-only，
+    # 合计约 10s，换掉一个假绿，值得。
+    ("跨文档计数", [sys.executable, "tools/check_number_consistency.py"]),
 ]
 TESTS = ("全量测试", [sys.executable, "-m", "pytest", "tests/", "-q"])
 
