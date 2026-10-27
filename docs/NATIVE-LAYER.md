@@ -269,6 +269,53 @@ SDK 里 `@ohos.app.form.FormExtensionAbility` / `formProvider` / `formInfo` 也�
 要补齐，需要一份可用的 form 工程样例（官方模板或别人跑通的项目），
 而不是继续猜字段。
 
+
+## 三之八、分布式数据服务：补上了，而且是真调用
+
+评审第 7 条点名四样缺失：**分布式数据服务 / 软总线 API 直调 / 端侧推理 / 服务卡片**。
+这一条补掉了第一个。
+
+### 做了什么
+
+在应用启动时用 `@kit.ArkData` 的 `distributedKVStore` 走一遍真调用：
+
+```typescript
+const mgr = distributedKVStore.createKVManager({ context, bundleName });
+const store = await mgr.getKVStore('ohcobid_vdr', {
+  createIfMissing: true, encrypt: false, backup: false,
+  autoSync: true,                                  // 分布式同步开关
+  kvStoreType: distributedKVStore.KVStoreType.SINGLE_VERSION,
+  securityLevel: distributedKVStore.SecurityLevel.S1
+});
+await store.put('vdr_state', 'OPEN->VALIDATED');
+const back = String(await store.get('vdr_state'));  // → 逐字相同
+```
+
+### 设备上的结果
+
+界面卡片：
+
+    分布式数据服务（ArkData）
+    分布式 KV：写 vdr_state=OPEN->VALIDATED，读回 OPEN->VALIDATED → 一致
+
+**磁盘上的证据**（不是界面上的一个字符串）：
+
+    /data/app/el2/100/database/com.ohcobid.lite.terminal/entry/key/ohcobid_vdr.key_lock
+    /data/app/el2/100/database/com.ohcobid.lite.terminal/entry/kvdb/<hash>/single_ver/main/gen_natural_store.db
+
+库名 `ohcobid_vdr`、类型 `single_ver` —— 与配置完全对得上。
+
+截图：`docs/evidence/screens/15-distributed-kv.png`
+
+### 这个「补上了」到底证明什么，不证明什么
+
+**能说明**：`distributedKVStore` 在这个镜像上**可创建、可写、可读回**，
+且落盘成了一个真实的分布式 KV 库。**API 是通的路，不是纸面声明。**
+
+**不能说明**：**跨设备同步**。`autoSync: true` 这个开关是真的，
+但同步需要第二台互信设备 —— 那个条件本环境不满足（见下方边界表）。
+**这两件事不能混说**，所以这条卡片显示的是「写与读回一致」，不是「已同步到对端」。
+
 ## 三、没做到的那一步：后台服务
 
 **想做的事**：把服务端挪进 `AppServiceExtensionAbility`，让**界面关掉后服务仍然活着**。

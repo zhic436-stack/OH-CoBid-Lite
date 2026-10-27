@@ -12,6 +12,7 @@ import http from '@ohos.net.http';
 import router from '@ohos.router';
 import resourceManager from '@ohos.resourceManager';
 import common from '@ohos.app.ability.common';
+import { distributedKVStore } from '@kit.ArkData';
 import { Want } from '@kit.AbilityKit';
 import util from '@ohos.util';
 import { base, runOncePath, parseOverview, overviewLines } from '../common/contract';
@@ -59,6 +60,7 @@ struct Index {
   @State benchText: string = '';
   @State frameText: string = '';
   @State liveServerText: string = '未启动';
+  @State kvText: string = '未测';
 
   /**
    * 原生层自检（NAPI → C）。
@@ -124,6 +126,7 @@ struct Index {
 
     // 长驻服务端默认不启动 —— 由用户点按钮，便于观察「启动前 / 运行中 / 停止后」三种状态。
     this.liveServerText = '未启动（点「启动服务端」）';
+    this.kvSelfTest();
   }
 
   private base(): string {
@@ -259,6 +262,51 @@ struct Index {
   }
 
   /** 首屏大号数字（视觉验收口径：退后一步也能第一眼抓到） */
+  /**
+   * 分布式键值存储自检：建库 → 写 → 读回 → 比对。
+   *
+   * **这是补评审第 7 条「无分布式数据服务」的那一条。**
+   * 用 `@kit.ArkData` 的 `distributedKVStore`（不是 SQLite，不是应用沙箱文件）——
+   * 它是鸿蒙的**分布式**数据服务，设计上跨设备同步。
+   *
+   * 单设备也能跑通「建库 / 写 / 读回」这一半，跨设备同步需要两台互信设备
+   * （那个条件本环境不满足，见 NATIVE-LAYER 的边界表）。
+   *
+   * **所以这条自检证明的是「API 真的调通了」，不是「跨设备同步验证过」。**
+   * 两者不能混说。
+   */
+  private async kvSelfTest(): Promise<void> {
+    try {
+      const cfg: distributedKVStore.KVManagerConfig = {
+        context: getContext(this) as common.UIAbilityContext,
+        bundleName: 'com.ohcobid.lite.terminal'
+      };
+      const mgr: distributedKVStore.KVManager = distributedKVStore.createKVManager(cfg);
+      const opt: distributedKVStore.Options = {
+        createIfMissing: true,
+        encrypt: false,
+        backup: false,
+        autoSync: true,          // 分布式同步开关：单设备时无对端，但开关是真的
+        kvStoreType: distributedKVStore.KVStoreType.SINGLE_VERSION,
+        securityLevel: distributedKVStore.SecurityLevel.S1
+      };
+      const store: distributedKVStore.SingleKVStore =
+        await mgr.getKVStore('ohcobid_vdr', opt) as distributedKVStore.SingleKVStore;
+
+      const key: string = 'vdr_state';
+      const value: string = 'OPEN->VALIDATED';
+      await store.put(key, value as string);
+      // 不标注类型：get() 的返回不是 Value，让它自己推断，再统一转成字符串比较。
+      const backStr: string = String(await store.get(key));
+
+      const ok: boolean = backStr === value;
+      this.kvText = `分布式 KV：写 ${key}=${value}，读回 ${backStr} → ${ok ? '一致' : '不一致'}`;
+    } catch (e) {
+      // 失败也要显示出来 —— 这条自检的价值一部分就在于「它会不会失败」。
+      this.kvText = `分布式 KV：调用失败 —— ${(e as Error).message}`;
+    }
+  }
+
   /*
    * 长驻原生服务端的三个动作。
    *
@@ -439,6 +487,7 @@ struct Index {
           this.card({ title: '原生 VDR 状态机', body: this.vdrText })
           this.card({ title: '原生并发压测', body: this.benchText })
           this.card({ title: '产品路径分帧', body: this.frameText })
+          this.card({ title: '分布式数据服务（ArkData）', body: this.kvText })
           Column() {
             Text('长驻原生 TCP 服务端').fontSize(19).fontWeight(FontWeight.Bold).margin({ bottom: 8 })
             Text(this.liveServerText).fontSize(13).width('100%')
