@@ -52,6 +52,7 @@
 | **「未被发现」有两个口径** | [`UNDETECTED-ERROR-TWO-DENOMINATORS.md`](UNDETECTED-ERROR-TWO-DENOMINATORS.md) ← **不读会误读所有相关数字**。<br>口径警告：这个 0 是**恒等式**的结果 —— 判定与评分用的是同一个 `run_validator`，所以「被标记」与「答错」必然重合；**它不构成检测能力证据**。要检验检测能力，看独立校验器那两篇（它不读标准答案，只用任务约束重推）。 |
 | 独立校验器（不读标准答案） | [`SELF-PROVING-EXPERIMENT.md`](SELF-PROVING-EXPERIMENT.md) · [`SELF-PROVING-VALIDATOR.md`](SELF-PROVING-VALIDATOR.md) |
 | 成本与延迟 | [`COST-LATENCY.md`](COST-LATENCY.md) |
+| **现场演示（评委改输入即时跑）** | [`LIVE-DEMO.md`](LIVE-DEMO.md) —— `python tools/demo_live.py --answer '<你的答案>'`，秒级、不联网 |
 | **结果口径的三层分级** | [`RESULT-SCOPES.md`](RESULT-SCOPES.md) —— 全局 / 类别切片 / 高难子集，提数字必须带层号 |
 | **安全 vs 可用的量化权衡** | [`SAFETY-UTILITY.md`](SAFETY-UTILITY.md) —— 错误执行率 / 拦截率 / **误拦截率** / 覆盖率，六个方法并排 |
 | 消融 | [`PER-TASK-MATRIX-AND-ABLATION.md`](PER-TASK-MATRIX-AND-ABLATION.md) |
