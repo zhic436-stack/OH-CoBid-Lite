@@ -37,6 +37,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from .cross_check import CheckStatus, CheckOutcome, FatalErrorKind, cross_check, evaluate_answer
+from .authorization import ObjectionPolicy, UnauthorizedObjection
 from .evidence import issue_evidence, verify_evidence
 from .unreachable import F5_UNREACHABLE, is_unreachable_error
 
@@ -351,6 +352,9 @@ class VDRRecord:
     #: 证据不可重算而被驳回的异议说明（每条写清哪一道检查没过）。
     #: 有了它，「证据不成立」才是可看见的结果，而不是静默少一条异议。
     evidence_rejected: tuple[str, ...] = ()
+    #: 未获授权的异议（谁想对哪个任务提异议被拒）。
+    #: 有了它，「权限」才是**可看见的结果**，而不是一句「我们检查了」。
+    unauthorized: tuple[str, ...] = ()
 
     # 计数一律看 **history**，不能看当前 status：
     # 异议是单向状态机，RESOLVED 之后会被 ARCHIVED（终态），
@@ -398,6 +402,7 @@ class VDRRecord:
             "unresolved_at_lock": self.unresolved_at_lock,
             "disputed": self.disputed,
             "evidence_rejected": list(self.evidence_rejected),
+            "unauthorized": list(self.unauthorized),
             "detected_count": self.detected_count,
             "resolved_count": self.resolved_count,
             "detected_and_resolved_rate": self.detected_and_resolved_rate,
@@ -446,6 +451,10 @@ def run_vdr(
     attempts = 0
     disputed = 0
     trace_evidence_rejected: list[str] = []
+    trace_unauthorized: list[str] = []
+    # **谁有权对本任务提异议** —— 见 `protocol/authorization.py`。
+    # 以前这条规则只体现在「异议恰好是从 checkers 里构造的」，模型本身没写下来。
+    authz = ObjectionPolicy.for_task(task_id, proposer, list(checkers))
 
     # ---- 0) 对端不可达 → 先注入一条 F5 阻断性异议 ----
     # 为什么必须在这里：`evaluate_answer` 只跑 validator，**不接收执行错误**，
@@ -467,9 +476,16 @@ def run_vdr(
             verification_method="rule:unreachable",
             evidence_ref=execution_error,
         )
-        f5.transition(ObjectionStatus.VERIFYING)
-        f5.transition(ObjectionStatus.VALIDATED)
-        objections[f5_oid] = f5
+        # **合成来源也要过授权**：`transport` 只被允许用于 F5。
+        # 不检查的话，「传输层」会变成一个万能提异议入口。
+        try:
+            authz.check(f5.task_id, f5.source_agent, f5.category)
+        except UnauthorizedObjection as exc:
+            trace_unauthorized.append(f"F5 异议未获授权：{exc}")
+        else:
+            f5.transition(ObjectionStatus.VERIFYING)
+            f5.transition(ObjectionStatus.VALIDATED)
+            objections[f5_oid] = f5
 
     while rounds < max_rounds:
         rounds += 1
@@ -501,6 +517,12 @@ def run_vdr(
                 verification_method="rule:validator",
                 evidence_ref=result.evidence or "unknown",
             )
+            # **授权先于验证**：无权对任务提异议的来源，连 VERIFYING 都不该进。
+            try:
+                authz.check(obj.task_id, obj.source_agent, obj.category)
+            except UnauthorizedObjection as exc:
+                trace_unauthorized.append(f"异议 {oid} 未获授权：{exc}")
+                continue
             obj.transition(ObjectionStatus.VERIFYING)
             # **验证依据不再是「异议由 validator 产出所以成立」** ——
             # 那只是「我们刚刚跑过它」，不构成一条**能被别人重算**的证据。
@@ -617,6 +639,7 @@ def run_vdr(
         unresolved_at_lock=len(pending),
         disputed=disputed,
         evidence_rejected=tuple(trace_evidence_rejected),
+        unauthorized=tuple(trace_unauthorized),
     )
 
 
