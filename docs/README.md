@@ -79,6 +79,7 @@
 | 还没做完的事 | [`OPEN-ITEMS.md`](OPEN-ITEMS.md) |
 | 复现缺口 | [`REPRO-GAPS.md`](REPRO-GAPS.md) |
 | 安全 | [`SECURITY.md`](SECURITY.md) |
+| **威胁模型：哪些攻击防住了、哪些没有** | [`THREAT-MODEL.md`](THREAT-MODEL.md) —— 四条防住（有测试）· 七条没防住（每条指出缺什么）|
 
 ### 演示与提交
 
