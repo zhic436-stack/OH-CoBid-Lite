@@ -107,6 +107,70 @@ function normalize(text: string): string {
   return text.trim();
 }
 
+
+/** 数字字面量（与 Python 侧 `validators.py` 的 `number` 正则一致）。 */
+const NUMBER_PATTERN: string = '-?\\d+(?:\\.\\d+)?';
+
+/**
+ * 从自由文本里抽「最终答案」的数字。
+ *
+ * **2026-10-28 与 Python 对齐**：原来这里只有 `Number(text)`，
+ * 于是 `"答案是 42"` 得到 NaN —— 判成「数值不相等」（F4），
+ * 而 Python 侧能抽出 42 判通过。**同一条规则、两个实现、两个结论。**
+ *
+ * 现在按 Python `validators.py::_final_number` 的三段优先级照做：
+ *   1) 显式答案标记之后的数字；2) 最后一行里的数字；3) 全文最后一个数字。
+ * 三段都取不到 ⇒ null，由调用方判成 **F1**（结构问题），与 Python 同类。
+ */
+function finalNumber(text: string): number | null {
+  if (!text) {
+    return null;
+  }
+  const markers: Array<string> = [
+    '答案[是为:]?\\s*(' + NUMBER_PATTERN + ')',
+    '答[:：]?\\s*(' + NUMBER_PATTERN + ')',
+    '[=＝]\\s*(' + NUMBER_PATTERN + ')\\s*$',
+    '为\\s*(' + NUMBER_PATTERN + ')\\s*[。.]?\\s*$',
+    '结果[是为:]?\\s*(' + NUMBER_PATTERN + ')',
+  ];
+  for (let i = 0; i < markers.length; i++) {
+    const found: RegExpMatchArray | null = text.match(new RegExp(markers[i], 'gm'));
+    if (found !== null && found.length > 0) {
+      const nums: RegExpMatchArray | null =
+        found[found.length - 1].match(new RegExp(NUMBER_PATTERN));
+      if (nums !== null && nums.length > 0) {
+        return Number(nums[0]);
+      }
+    }
+  }
+  const lines: Array<string> =
+    text.split('\n').filter((ln: string): boolean => ln.trim().length > 0);
+  if (lines.length > 0) {
+    const nums: RegExpMatchArray | null =
+      lines[lines.length - 1].match(new RegExp(NUMBER_PATTERN, 'g'));
+    if (nums !== null && nums.length > 0) {
+      return Number(nums[nums.length - 1]);
+    }
+  }
+  const all: RegExpMatchArray | null = text.match(new RegExp(NUMBER_PATTERN, 'g'));
+  if (all !== null && all.length > 0) {
+    return Number(all[all.length - 1]);
+  }
+  return null;
+}
+
+/** 先试「整串就是一个数」，不行再从自由文本里抽。 */
+function valueOfAnswer(text: string): number | null {
+  const trimmed: string = text.trim();
+  if (trimmed.length > 0) {
+    const direct: number = Number(trimmed);
+    if (!isNaN(direct) && isFinite(direct)) {
+      return direct;
+    }
+  }
+  return finalNumber(text);
+}
+
 /** 把 `"42"` / `"42.0"` / `" 42 "` 归一到 `"42"`，便于数值比较。 */
 function canonicalNumber(raw: string): string {
   const t: string = raw.trim();
@@ -144,21 +208,32 @@ export function verifyAnswer(rule: TaskRule, answer: string): AnswerVerdict {
 
   // ② 按规则判
   if (rule.ruleId === 'numeric_exact') {
-    const got: string = canonicalNumber(text);
-    const want: string = canonicalNumber(rule.expected);
-    if (want.length === 0) {
+    // **语义与 Python `validators.py::numeric_exact` 逐条对齐**：
+    //   期望值不是数字      → F4（「任务定义有误」也是可验证错误）
+    //   答案里找不到数字     → **F1**（结构问题，不是 F4）
+    //   数值不等            → F4，容差 1e-6 × max(1, |期望|)
+    const want: number = Number(rule.expected.trim());
+    if (rule.expected.trim().length === 0 || isNaN(want) || !isFinite(want)) {
       out.ok = false;
-      out.kind = AnswerFault.UNVERIFIABLE;
-      out.reason = '规则没有给期望值，端侧不猜';
+      out.kind = AnswerFault.F4_VERIFIABLE;
+      out.reason = '标准答案不是数字，任务定义有误';
       return out;
     }
-    if (got === want) {
+    const got: number | null = valueOfAnswer(text);
+    if (got === null) {
+      out.ok = false;
+      out.kind = AnswerFault.F1_SCHEMA;
+      out.reason = '答案中未找到数字';
+      return out;
+    }
+    const tolerance: number = 1e-6 * Math.max(1.0, Math.abs(want));
+    if (Math.abs(got - want) <= tolerance) {
       out.ok = true;
       return out;
     }
     out.ok = false;
     out.kind = AnswerFault.F4_VERIFIABLE;
-    out.reason = '数值不相等：期望 ' + want + '，实际 ' + got;
+    out.reason = '期望 ' + want.toString() + '，实际 ' + got.toString();
     return out;
   }
 

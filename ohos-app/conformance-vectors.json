@@ -1,0 +1,37 @@
+{
+  "_note": "跨实现一致性向量：同一条规则、同一份答案，Python 与 ArkTS 必须得到同一个结论。",
+  "_why": "项目主张「同一份协议，多种独立实现」。Bid/Allocation 已有 diff=0；这份文件把**判定规则**也纳入同一条标准。",
+  "_fields": {
+    "id": "用例标识",
+    "rule": "规则名（两边同名才算映射）",
+    "expected": "标准答案（只给规则用）",
+    "answer": "待判的答案",
+    "expect": "agree = 两边必须一致；unmapped = 另一边没有对应规则，只记录不判"
+  },
+  "cases": [
+    { "id": "num-plain",        "rule": "numeric_exact", "expected": "42",  "answer": "42",            "expect": "agree" },
+    { "id": "num-spaces",       "rule": "numeric_exact", "expected": "42",  "answer": "  42  ",        "expect": "agree" },
+    { "id": "num-trailing-dot", "rule": "numeric_exact", "expected": "42",  "answer": "42.0",          "expect": "agree" },
+    { "id": "num-negative",     "rule": "numeric_exact", "expected": "-5",  "answer": "-5",            "expect": "agree" },
+    { "id": "num-exponent",     "rule": "numeric_exact", "expected": "1000","answer": "1e3",           "expect": "agree" },
+    { "id": "num-wrong",        "rule": "numeric_exact", "expected": "42",  "answer": "41",            "expect": "agree" },
+    { "id": "num-tolerance-in", "rule": "numeric_exact", "expected": "42",  "answer": "42.0000001",    "expect": "agree" },
+    { "id": "num-tolerance-out","rule": "numeric_exact", "expected": "42",  "answer": "42.001",        "expect": "agree" },
+
+    { "id": "num-free-text",    "rule": "numeric_exact", "expected": "42",  "answer": "答案是 42",      "expect": "agree" },
+    { "id": "num-colon",        "rule": "numeric_exact", "expected": "42",  "answer": "答案：42",       "expect": "agree" },
+    { "id": "num-equals-tail",  "rule": "numeric_exact", "expected": "17",  "answer": "先算 3x4=12，再加 5 = 17", "expect": "agree" },
+    { "id": "num-last-line",    "rule": "numeric_exact", "expected": "17",  "answer": "过程略\n结论如下\n17", "expect": "agree" },
+    { "id": "num-result-marker","rule": "numeric_exact", "expected": "99",  "answer": "结果：99",       "expect": "agree" },
+
+    { "id": "num-no-number",    "rule": "numeric_exact", "expected": "42",  "answer": "abc",           "expect": "agree" },
+    { "id": "num-empty",        "rule": "numeric_exact", "expected": "42",  "answer": "",              "expect": "agree" },
+    { "id": "num-blank",        "rule": "numeric_exact", "expected": "42",  "answer": "    ",          "expect": "agree" },
+    { "id": "num-bad-expected", "rule": "numeric_exact", "expected": "abc", "answer": "42",            "expect": "agree" },
+
+    { "id": "str-exact",        "rule": "string_exact",  "expected": "Beijing", "answer": "Beijing",  "expect": "unmapped" },
+    { "id": "str-case",         "rule": "string_exact",  "expected": "Beijing", "answer": "beijing",  "expect": "unmapped" },
+    { "id": "json-keys-ok",     "rule": "json_keys",     "expected": "",        "answer": "{\"total\":1,\"unit\":\"kg\"}", "expect": "unmapped" },
+    { "id": "json-keys-miss",   "rule": "json_keys",     "expected": "",        "answer": "{\"total\":1}", "expect": "unmapped" }
+  ]
+}

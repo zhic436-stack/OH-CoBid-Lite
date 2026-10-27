@@ -119,6 +119,9 @@ CHECKS = [
     # 跨设备两类证据不能拼成一句：端点与链路都不同（原生App+TCP桥 / 兼容栈+DSoftBus）。
     # 这个仓库真的拼过一次（README 一格并排列了桥与 DSoftBus run），所以要有闸门。
     ("跨设备不拼接", [sys.executable, "tools/check_cross_device_claims.py", "--strict"]),
+    # 跨实现一致性：同一条规则、同一份答案，Python 与 ArkTS 必须同一个结论。
+    # 「两边都有代码」不等于「两边行为一致」—— 这条一比就抓到过真分叉。
+    ("跨实现一致", [sys.executable, "tools/check_conformance.py"]),
     # 不读标准答案的校验能力：把「结构性保证」与「检出能力」分开量。
     # 它会自检「不读答案的门不该比读答案的门更严」，逻辑反了就退出 1。
     ("不读答案的校验", [sys.executable, "tools/no_expected_baseline.py"]),
