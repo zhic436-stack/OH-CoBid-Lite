@@ -89,3 +89,9 @@ ohos-app-reuse-fixture/*.log
 # 消费者工程的图标：上面的 media/ 规则太宽，这里显式放行
 !ohos-app-reuse-fixture/consumer/src/main/resources/base/media/
 !ohos-app-reuse-fixture/consumer/src/main/resources/base/media/*.png
+
+# TLA+ 工具（2.2 MB 二进制，用时自行下载）
+docs/formal/tla2tools.jar
+# TLC 运行产物（每次模型检查都会生成）
+docs/formal/states/
+docs/formal/*.out

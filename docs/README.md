@@ -36,6 +36,7 @@
 | 核心机制到底在做什么 | [`WHY-THIS-WORKS.md`](WHY-THIS-WORKS.md) |
 | 创新点在哪一层 | [`INNOVATION-LAYER.md`](INNOVATION-LAYER.md) |
 | 异议闭环怎么工作 | [`VDR-GATE-AUDIT.md`](VDR-GATE-AUDIT.md) |
+| **异议闭环的形式化验证（TLA+/TLC）** | [`FORMAL-VERIFICATION.md`](FORMAL-VERIFICATION.md) —— 四条性质、1713 个状态穷尽检查 |
 | 为什么不是「多问几个模型」 | [`SINGLE-AGENT-VS-MULTI-AGENT.md`](SINGLE-AGENT-VS-MULTI-AGENT.md) |
 | 异构模型实验 | [`HETEROGENEITY.md`](HETEROGENEITY.md) · [`HETEROGENEITY-RESULT.md`](HETEROGENEITY-RESULT.md) |
 
