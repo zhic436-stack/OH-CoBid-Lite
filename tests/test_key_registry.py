@@ -106,19 +106,22 @@ def _mesh(per_peer: bool = True):
     net = LoopbackNetwork()
     raw = {n: net.node(n, require_ack=False) for n in ("agent_A", "agent_B", "agent_C")}
     if per_peer:
-        # 每对一把独立密钥
-        reg = {
-            "agent_A": KeyRegistry(),
-            "agent_B": KeyRegistry(),
-            "agent_C": KeyRegistry(),
-        }
-        secrets = {}
+        # **pairwise 语义：每对节点一把独立密钥。**
+        #
+        # 这是唯一能防冒充的对称密钥形态：
+        #   A 只知道 A↔B、A↔C 那把；要冒充 B 去骗 C，需要 B↔C 那把 —— 它没有。
+        #
+        # 另外两种都不行（都试过）：
+        #   一把全局密钥        → A 能签「我是 B」
+        #   每节点一把人人知道   → **一样白送**，A 就知道 B 的密钥
+        secrets: dict[tuple[str, str], bytes] = {}
         for a in raw:
             for b in raw:
                 if a < b:
                     k = f"{a}|{b}".encode()
                     secrets[(a, b)] = k
                     secrets[(b, a)] = k
+        reg = {n: KeyRegistry() for n in raw}
         for me in raw:
             for other in raw:
                 if other != me:
@@ -178,13 +181,17 @@ def test_unknown_sender_is_rejected_and_counted_separately() -> None:
     assert tr["agent_B"].signing_stats.bad_signature == 0
 
 
-def test_sending_to_unregistered_peer_raises() -> None:
-    """给没登记的对端发消息 → 明确报错，不静默失败。"""
+def test_sending_to_unregistered_receiver_raises() -> None:
+    """**接收方**没登记 → 明确报错，不静默失败。
+
+    pairwise 语义下，A 要发给 B 就必须有 A↔B 那把；没有就发不出去。
+    **这不是「静默失败」** —— 静默失败会让配置错误变成「消息莫名丢了」。
+    """
     net = LoopbackNetwork()
     a_raw = net.node("agent_A", require_ack=False)
     net.node("agent_B", require_ack=False)
     reg = KeyRegistry()
-    reg.register("agent_A", b"a")     # 只登记了自己，没登记 B
+    reg.register("agent_C", b"c")     # 登记了 C，但**没有 B** —— A 发不出去
     t = SignedTransport(a_raw, keys=reg)
     t.start()
     with pytest.raises(UnknownPeer, match="没有登记接收方"):

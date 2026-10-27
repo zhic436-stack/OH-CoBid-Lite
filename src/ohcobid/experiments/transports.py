@@ -21,6 +21,7 @@
 from __future__ import annotations
 
 import json
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
@@ -81,6 +82,31 @@ def load_transport_config(
     return normalized
 
 
+@dataclass(frozen=True)
+class SecureOptions:
+    """传输层安全的开关集合。**默认不启用**（见 `make_transports` 的 docstring）。
+
+    三个组件各自独立，可以只开其中一部分：
+
+        keys              消息签名 + 时间窗 + 重放去重（KeyRegistry）
+        per_sender_rate   入站限流（每发送方每秒消息数）
+        burst             限流桶容量（允许的瞬时突发）
+        window_seconds    签名的时间窗
+
+    为什么要做成独立开关：
+      - 只测签名时不需要限流（限流会丢包，干扰别的断言）；
+      - 只测限流时不需要密钥（省掉生成密钥的步骤）。
+    """
+
+    #: `{node_id: KeyRegistry}` —— **每个节点一份**，每份里放它与各对端的密钥。
+    #: 为什么不是「一份共享注册表」：pairwise 语义下每个节点知道的密钥不同
+    #: （A 知道 A↔B 与 A↔C，不知道 B↔C），一份共享表就等于人人知道所有 —— 那防不住冒充。
+    keys: "Any" = None
+    per_sender_rate: float = 0.0  # 0 = 不限流
+    burst: float = 40.0
+    window_seconds: float = 30.0
+
+
 def make_transports(
     agents: Sequence[Agent],
     *,
@@ -90,16 +116,69 @@ def make_transports(
     mode: str = "loopback",
     env_file: str | None = None,
     transport_config: str | Path | Mapping[str, Any] | None = None,
+    secure: SecureOptions | None = None,
 ) -> dict[str, Transport]:
     """按 ``mode`` 为每个 Agent 建一个传输。
 
     :param mode: ``loopback`` 或 ``dsoftbus``。
     :param env_file: 读取设备侧配置的 .env 路径（仅 ``dsoftbus`` 用）。
+    :param secure: **可选的传输层安全**（签名 + 入站限流）。
+        **默认 None = 不启用** —— 这不是遗漏，是有意的：
+        900 次主实验是在**无签名**链路上跑的，默认开启会让历史结果不可复现。
+
+        要用就显式传：
+
+            from ohcobid.transport.keys import KeyRegistry
+            from ohcobid.experiments.transports import SecureOptions
+
+            # ⚠️ 必须是 **pairwise**：`random_keys` 给的是「每节点一把」，
+            # 那两种语义都防不住冒充（A 会知道 B 的密钥）。见 signed.py 的注释。
+            ids = [a.agent_id for a in agents]
+            reg = {me: KeyRegistry() for me in ids}
+            for a in ids:
+                for b in ids:
+                    if a < b:
+                        k = f"{a}|{b}".encode()
+                        reg[a].register(b, k)
+                        reg[b].register(a, k)
+            ts = make_transports(agents, seed=1,
+                                 secure=SecureOptions(keys=reg, per_sender_rate=50))
+
+        **已知代价（必须说清）**：包装层强制 `require_ack=False`
+        —— 它自己接管读取，不能与基类的接收循环共存。
+        所以启用 `secure` 后**没有 ACK 重传**。
+        对「签名 + 限流」的演示够用，对需要 ACK 语义的实验不够。
     """
     if mode not in TRANSPORT_MODES:
         raise ValueError(
             "未知传输模式 " + repr(mode) + "，可选：" + ", ".join(TRANSPORT_MODES)
         )
+
+    def _maybe_secure(trs: dict[str, Transport]) -> dict[str, Transport]:
+        """把安全包装层套上去。**默认不套**（见 docstring）。"""
+        if secure is None:
+            return trs
+        from ..transport.ratelimit import RateLimitedTransport
+        from ..transport.signed import SignedTransport
+
+        out: dict[str, Transport] = {}
+        for nid, tr in trs.items():
+            wrapped: Transport = tr
+            if secure.per_sender_rate:
+                wrapped = RateLimitedTransport(
+                    wrapped,
+                    per_sender_rate=secure.per_sender_rate,
+                    burst=secure.burst,
+                )
+            if secure.keys is not None:
+                # secure.keys 是 {node_id: KeyRegistry}
+                wrapped = SignedTransport(
+                    wrapped,
+                    keys=secure.keys[nid],
+                    window_seconds=secure.window_seconds,
+                )
+            out[nid] = wrapped
+        return out
 
     if mode == "loopback":
         network = LoopbackNetwork(
@@ -107,12 +186,16 @@ def make_transports(
             latency_seconds=latency_seconds,
             drop_probability=drop_probability,
         )
-        return {
+        # 安全层需要 require_ack=False（它自己接管读取，不能与基类接收循环共存）
+        ack = secure is None
+        raw = {
             agent.agent_id: network.node(
-                agent.agent_id, ack_timeout=1.0, max_retries=2
+                agent.agent_id, require_ack=ack,
+                ack_timeout=1.0, max_retries=2,
             )
             for agent in agents
         }
+        return _maybe_secure(raw)
 
     from ..transport.dsoftbus import (
         DSoftBusTransport,

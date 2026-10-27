@@ -191,11 +191,23 @@ class SignedTransport(Transport):
 
     def _wire_put(self, message: Message) -> bool | None:
         """签名后投递。**每次投递都重算签名** —— 重传也不能复用旧签名块。"""
-        # 出站用**对端那把**密钥（对称密钥：A↔B 共用的那一把）。
-        # 单密钥模式下就是全局那把。
+        # **密钥语义必须是「按对端(pairwise)」。** 这一条改过两次，两次都错，
+        # 记在这里免得再改回去：
+        #
+        #   语义 A「一把全局密钥」  —— A 能签出「我是 B」，冒充白送。
+        #   语义 B「每节点一把，人人知道」 —— **一样白送**：A 知道 B 的密钥。
+        #   语义 C「每对一把 pairwise」 —— A 只知道 A↔B、A↔C 那把；
+        #            要冒充 B 去骗 C，需要 B↔C 那把，**它没有**。✓
+        #
+        # 所以出站查 `key_for(receiver)`、入站查 `key_for(sender)` ——
+        # 在 C 语义下这两次查询**解析到同一个密钥**（A 与 B 之间只有一把）。
+        #
+        # ⚠️ 如果哪天有人把 KeyRegistry 改成「每节点一把」，
+        # 这两次查询就会解析到**不同的**密钥，签名永远验不过 ——
+        # 而且只在真的把两个 transport 连起来时才暴露（单元测试里常两边同 key）。
+        # `tests/test_secure_transport_wiring.py` 就是为这个盲区写的。
         send_key = self._key_for(message.receiver) if self._keys is not None else self._key
         if send_key is None:
-            # 对端没登记 —— 发不出去。这不是「静默失败」，是明确的配置错误。
             raise UnknownPeer(
                 f"没有登记接收方 {message.receiver!r} 的密钥，无法签名投递"
             )
