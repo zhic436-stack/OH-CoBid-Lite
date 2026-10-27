@@ -186,6 +186,18 @@ def case_declared_counts() -> tuple[bool, str]:
         expect_in_output="9999")
 
 
+def case_doc_structure() -> tuple[bool, str]:
+    """造一份三级编号错位的文档，看骨架检查会不会红。"""
+    p = _tmp_write("deliverables/_MUT-struct.md",
+                   "# T\n\n## 六、A\n\n### 6.3 A1\n\n### 6.3.1 不应该\n")
+    try:
+        rc, out = _run([PY, "tools/check_doc_structure.py", "--strict"])
+        hit = "_MUT-struct" in out
+        return rc != 0 and hit, f"exit={rc} 提到了坏样本={hit}"
+    finally:
+        p.unlink(missing_ok=True)
+
+
 def case_deck_layout() -> tuple[bool, str]:
     """造一份小框塞长文的 PPT，看溢出检查会不会红。"""
     try:
@@ -220,6 +232,7 @@ CASES = [
     ("证据索引覆盖", case_evidence_coverage),
     ("鸿蒙任务集自检", case_ohos_tasks),
     ("声明的计量值", case_declared_counts),
+    ("文档骨架", case_doc_structure),
     ("PPT 文字溢出", case_deck_layout),
 ]
 
