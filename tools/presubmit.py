@@ -78,6 +78,9 @@ CHECKS = [
                         "results/hetero-B-s1/e2e.json"]),
     # 两根演示脚本：**它们是要在现场跑的**，跑不起来比没有更糟。
     # 这里只验「能不能跑完」，不看输出好不好看。
+    # 证据索引覆盖：docs/ 里的证据类文档有没有进 deliverables/。
+    # 2026-10-27 连续发现三处「跑通了但没写」——现有闸门一条都抓不到。
+    ("证据索引覆盖", [sys.executable, "tools/check_evidence_coverage.py", "--strict"]),
     ("现场演示可跑", [sys.executable, "tools/demo_live.py"]),
     ("安全演示可跑", [sys.executable, "tools/demo_secure.py", "--brief"]),
 ]
