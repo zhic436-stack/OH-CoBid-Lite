@@ -25,6 +25,25 @@ from ohcobid.transport.base import Message  # noqa: E402
 from ohcobid.transport.dsoftbus import TcpGatewayClient  # noqa: E402
 
 
+def _wait_until(pred, timeout: float = 5.0, interval: float = 0.02) -> bool:
+    """轮询直到 pred() 为真，或超时。
+
+    **为什么不用固定 sleep**：`time.sleep(0.3)` 之后直接断言，
+    在机器负载高时必然偶发失败 —— 2026-10-27 实测这个文件
+    20 轮挂 10 次（50%），断言全落在 `assert "node_y" in gw1._peers`。
+
+    sleep 不是保证，只是「希望它已经好了」。轮询才是。
+    这是本项目第三次同一类修法（前两次：frames_out、local_delivered），
+    **修法都是等，不是放宽断言**。
+    """
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        if pred():
+            return True
+        time.sleep(interval)
+    return False
+
+
 def _start(port: int):
     gw = Gateway()
     ready = threading.Event()
@@ -110,15 +129,15 @@ def test_hello_is_sent_again_after_reconnect() -> None:
     gw1, box1 = _start(port)
     c = TcpGatewayClient(node_id="node_y", host="127.0.0.1", port=port, timeout=1.0)
     c.connect()
-    time.sleep(0.3)
-    assert "node_y" in gw1._peers
+    assert _wait_until(lambda: "node_y" in gw1._peers), \
+        f"客户端未在 5 秒内注册到网关：peers={list(gw1._peers)}"
     _kill(gw1, box1)
     time.sleep(0.4)
+    # `_start()` 内部已经用 `ready.wait(5)` 等到就绪了，这里不需要再等。
     gw2, box2 = _start(port)
-    time.sleep(0.3)
     # 触发一次重连（对端不在线，但 send 会先重连再判失败）
     c.send_message(Message(kind="bid", sender="node_y", receiver="node_z", task_id="t"))
-    time.sleep(1.0)
-    assert "node_y" in gw2._peers, "重连后应重新注册到新网关"
+    assert _wait_until(lambda: "node_y" in gw2._peers), \
+        f"重连后未在 5 秒内重新注册：peers={list(gw2._peers)}"
     c.close()
     box2["srv"].close()
