@@ -184,18 +184,49 @@ def build() -> Presentation:
     ], col_widths=[3, 1, 1])
     _kicker(s, "来源：docs/NUMBER-PROVENANCE.md · python tools/verify_headline_numbers.py")
 
-    # 5 鸿蒙栈图
+    # 4.5 四件可核对的贡献（**论证先行**：先讲贡献，再讲载体）
     s = _blank(prs)
-    _title(s, "鸿蒙侧：不止「用了框架」，还往下一层写了 C")
-    _text(s, Inches(1.0), Inches(2.0), Inches(11.0), Inches(4.4),
-          [[("别的应用    ArkTS 业务代码", {"size": 19})],
-           [("框架层      @ohcobid/framework      ← 协议在这里，9 子系统 / 18 API",
-             {"size": 19, "bold": True})],
-           [("原生层      libohcobid_native.so    ← 我们自己写的 C（NAPI 之下，2,941 行）",
-             {"size": 19, "bold": True, "color": ACCENT})],
+    _title(s, "鸿蒙赛道上，贡献在哪四件事上",
+           "不是「用了多少 kit、写了多少行 C」—— 那度量的是适配广度与下沉深度，不是创新程度")
+    _text(s, Inches(0.85), Inches(1.95), Inches(11.6), Inches(4.4), [
+        [("① 可复用协议  ", {"size": 19, "bold": True, "color": ACCENT}),
+         ("@ohcobid/framework 被一个**包名故意不同**的独立工程用一行 file: 依赖接进去",
+          {"size": 17})],
+        [("    证据：ohos-app-reuse-fixture（不是「我们自己的 App 也在用」）", {"size": 14, "color": MUTED})],
+        [("", {"size": 8})],
+        [("② 设备生命周期适配  ", {"size": 19, "bold": True, "color": ACCENT}),
+         ("发现服务必须挂在 onWindowStageCreate 之后，否则冷启动时系统直接拒", {"size": 17})],
+        [("    证据：697 ms 冷启动 · force-stop 后 3 次重试降级 · 同一 pid 重连成功", {"size": 14, "color": MUTED})],
+        [("", {"size": 8})],
+        [("③ 故障语义  ", {"size": 19, "bold": True, "color": ACCENT}),
+         ("F1–F5 五类，且**改变控制流**：F5 由传输层显式注入、无条件阻断", {"size": 17})],
+        [("    证据：联系不上时不知道自己错过了什么异议 —— 不注入就会被当成「没异议」", {"size": 14, "color": MUTED})],
+        [("", {"size": 8})],
+        [("④ 执行权限门控  ", {"size": 19, "bold": True, "color": ACCENT}),
+         ("有未解决的有效异议 → lock_disputed，锁不上、执行不了", {"size": 17})],
+        [("    证据：单向状态机 + 按历史判定的门 + 可审计记录。**是执行资格门控，不是沙箱隔离**",
+          {"size": 14, "color": MUTED})],
+    ])
+    _kicker(s, "逐条展开：作品简介 §一 · 证据索引见 docs/README.md")
+
+    # 5 鸿蒙栈图 —— **载体说明，不是创新层级的论证**
+    s = _blank(prs)
+    _title(s, "鸿蒙侧：先说清边界，再说贡献")
+    _text(s, Inches(1.0), Inches(1.75), Inches(11.2), Inches(1.0),
+          [[("我们没有修改 OpenHarmony 框架层 —— 没动内核 / 驱动 / 系统服务，也没提交补丁。",
+             {"size": 17})],
+           [("所以下面这张图只说明「跑在哪里」：调框架 API 不等于扩展框架，写 C 也不自动等于系统级创新。",
+             {"size": 15, "color": MUTED})]])
+    _text(s, Inches(1.0), Inches(3.05), Inches(11.0), Inches(2.9),
+          [[("别的应用    ArkTS 业务代码", {"size": 18})],
+           [("框架层      @ohcobid/framework      ← 协议打包成共享包（9 子系统 / 18 API）",
+             {"size": 18, "bold": True})],
+           [("原生层      libohcobid_native.so    ← 自己写的 C（NAPI 之下，2,941 行）",
+             {"size": 18, "bold": True, "color": ACCENT})],
            [("系统层      内核 / 驱动 / 系统服务   ← 没有做（边界见第 12 页）",
-             {"size": 19, "color": MUTED})]])
-    _kicker(s, "来源：docs/NATIVE-LAYER.md · docs/OHOS-SCOREBOARD.md")
+             {"size": 18, "color": MUTED})]])
+    _kicker(s, "18 个 API = 适配广度 · 2,941 行 C = 下沉深度 · "
+               "**两者都不是创新程度的标尺**；贡献是四条可核对的：协议 / 生命周期 / 故障语义 / 执行门控")
 
     # 6 原生层三件事
     s = _blank(prs)
