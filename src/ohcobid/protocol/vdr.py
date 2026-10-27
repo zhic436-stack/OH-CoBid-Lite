@@ -37,6 +37,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from .cross_check import CheckStatus, CheckOutcome, FatalErrorKind, cross_check, evaluate_answer
+from .evidence import issue_evidence, verify_evidence
 from .unreachable import F5_UNREACHABLE, is_unreachable_error
 
 #: 阻断阈值：有效反对的权重达到它才允许阻断 Lock。
@@ -152,6 +153,15 @@ class Objection:
     #: 本异议**取代**了哪一条已归档的异议（见 :func:`reopen_as_new`）。
     #: 空串表示它是独立产生的，不是任何归档的后继。
     supersedes: str = ""
+    #: **可重算的证据证书**（见 `protocol/evidence.py`）。
+    #:
+    #: 2026-10-28 之前，异议只带 `evidence_ref` 一个字符串 —— 那只能说明
+    #: 「它写了一个东西」，不能说明证据真实、可读、有效、与本任务相关
+    #: （`docs/THREAT-MODEL.md` §3.7 自己承认过这一点）。
+    #: 现在每条异议附一张证书：任务 / 答案摘要 / 规则身份与版本 / 结论 / 产出者，
+    #: 任何第三方拿它 + 本地的规则就能**重算出同一个结论**。
+    #: `None` 表示这条异议是旧格式（例如 F5 由传输层注入，走的是另一条判定路径）。
+    evidence_cert: dict[str, Any] | None = None
 
     def __post_init__(self) -> None:
         """把**初始状态**也写进 `history`。
@@ -236,6 +246,7 @@ class Objection:
             "history": list(self.history),
             "exit_reason": self.exit_reason,
             "supersedes": self.supersedes,
+            "evidence_cert": self.evidence_cert,
         }
 
 
@@ -337,6 +348,9 @@ class VDRRecord:
     lock_allowed: bool = True
     unresolved_at_lock: int = 0
     disputed: int = 0
+    #: 证据不可重算而被驳回的异议说明（每条写清哪一道检查没过）。
+    #: 有了它，「证据不成立」才是可看见的结果，而不是静默少一条异议。
+    evidence_rejected: tuple[str, ...] = ()
 
     # 计数一律看 **history**，不能看当前 status：
     # 异议是单向状态机，RESOLVED 之后会被 ARCHIVED（终态），
@@ -383,6 +397,7 @@ class VDRRecord:
             "lock_allowed": self.lock_allowed,
             "unresolved_at_lock": self.unresolved_at_lock,
             "disputed": self.disputed,
+            "evidence_rejected": list(self.evidence_rejected),
             "detected_count": self.detected_count,
             "resolved_count": self.resolved_count,
             "detected_and_resolved_rate": self.detected_and_resolved_rate,
@@ -430,6 +445,7 @@ def run_vdr(
     rounds = 0
     attempts = 0
     disputed = 0
+    trace_evidence_rejected: list[str] = []
 
     # ---- 0) 对端不可达 → 先注入一条 F5 阻断性异议 ----
     # 为什么必须在这里：`evaluate_answer` 只跑 validator，**不接收执行错误**，
@@ -486,8 +502,38 @@ def run_vdr(
                 evidence_ref=result.evidence or "unknown",
             )
             obj.transition(ObjectionStatus.VERIFYING)
-            # 验证依据：异议由 validator 直接产出，因此成立即 VALIDATED。
-            obj.transition(ObjectionStatus.VALIDATED)
+            # **验证依据不再是「异议由 validator 产出所以成立」** ——
+            # 那只是「我们刚刚跑过它」，不构成一条**能被别人重算**的证据。
+            # 2026-10-28 起：签发一张证书，再**重算**一遍它；重算不过就不算成立。
+            #
+            # 见 `protocol/evidence.py` 的 `issue_evidence` / `verify_evidence`。
+            cert = issue_evidence(
+                task_id=task_id,
+                answer=answer,
+                outcome=outcome,
+                validator=validator,
+                producer=checker,
+            )
+            obj.evidence_cert = cert.to_payload()
+            check = verify_evidence(
+                cert,
+                answer=answer,
+                validator=validator,
+                task_id=task_id,
+                allowed_producers=frozenset(checkers),
+            )
+            if check.ok:
+                obj.transition(ObjectionStatus.VALIDATED)
+            else:
+                # 证据重算不上 ⇒ 这条异议**不成立**，按被驳回处理。
+                # 它因此也不会阻断 Lock（`blocks_lock` 要求历史里有 VALIDATED）。
+                obj.transition(
+                    ObjectionStatus.REJECTED,
+                    exit_reason=ExitReason.EVIDENCE_REJECTED,
+                )
+                trace_evidence_rejected.append(
+                    f"异议 {oid} 的证据不可重算，已驳回：{check.summary()}"
+                )
             objections[oid] = obj
 
         # ---- 2) 阻断判定（Lock 的唯一门槛） ----
@@ -570,6 +616,7 @@ def run_vdr(
         lock_allowed=not pending,
         unresolved_at_lock=len(pending),
         disputed=disputed,
+        evidence_rejected=tuple(trace_evidence_rejected),
     )
 
 

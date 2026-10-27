@@ -106,6 +106,10 @@ CHECKS = [
     # 它抓到过东西（造一份小框塞长文的测试，需要 12.13in / 框高 0.40in，报出）。
     ("PPT 文字溢出", [sys.executable, "tools/check_deck_layout.py", "--strict"]),
     ("现场演示可跑", [sys.executable, "tools/demo_live.py"]),
+    # 证据可重算：诚实重算必须全通过，且**篡改的证书必须被拒**。
+    # 只验「能通过」不够 —— 一个只会说「全部通过」的校验器没有说服力，
+    # 所以这条带 --tamper。
+    ("证据可重算", [sys.executable, "tools/verify_evidence.py", "--tamper"]),
     ("安全演示可跑", [sys.executable, "tools/demo_secure.py", "--brief"]),
 ]
 TESTS = ("全量测试", [sys.executable, "-m", "pytest", "tests/", "-q"])
