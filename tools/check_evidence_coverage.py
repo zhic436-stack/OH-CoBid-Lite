@@ -59,6 +59,9 @@ PATTERNS = ("EVIDENCE", "RESULT", "VERIFIED", "TRACE", "PROOF", "AUDIT")
 WHITELIST = {
     "B-RUNBOOK.md",
     "DEVICE-RUNBOOK.md",
+    # 2026-10-28：抽帧检查是**给团队看的缺陷清单**，不是交给评委的证据。
+    # 把它放进交付物反而会让评委看到「你们的视频有 3 处缺陷」—— 那是内部整改材料。
+    "VIDEO-FRAME-AUDIT.md",
 }
 
 

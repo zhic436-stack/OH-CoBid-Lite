@@ -119,12 +119,22 @@ def run(name: str, cmd: list[str]) -> tuple[bool, float]:
     # 两者必须分开：评委会在一台没装 C 编译器的机器上跑，
     # 看到「未过 · 不要推送」会以为项目坏了，而实际只是工具链不具备。
     # 但「跳过」必须是**响亮的**（打印 ⚠ + 原因），不能像之前那样静默。
-    skipped = (rc == 2)
+    # ⚠️ **不能把「退出码 2」一律当成「环境缺件」。**
+    #
+    # 2026-10-28 实测：`check_evidence_coverage.py --strict` 用 2 表示「有未引用的
+    # 证据文档」—— 那是**真失败**。而这里曾经 `skipped = (rc == 2)`，
+    # 于是它被静默降级成 SKIP，结论还打「✓ 全部通过」。
+    #
+    # **一个把失败降级成跳过的闸门，比没有闸门更糟。**
+    #
+    # 改法：只有工具**自己打印了 `[跳过]`** 才算跳过（`test_native_host.py` 就是这么做的）。
+    # 别的工具用 2 表示真失败，就老老实实报 FAIL。
+    _out = (proc.stdout or "") + (proc.stderr or "")
+    skipped = (rc == 2) and ("[跳过]" in _out)
     ok = (rc == 0)
     print(f" {'OK' if ok else ('SKIP' if skipped else 'FAIL')} ({elapsed:.1f}s)")
     if skipped:
-        tail = (proc.stdout or "") + (proc.stderr or "")
-        lines = [ln for ln in tail.splitlines() if ln.strip()]
+        lines = [ln for ln in _out.splitlines() if ln.strip()]
         for ln in lines[-8:]:
             print("      " + ln)
         return ok, elapsed, ["SKIP: " + (lines[-1].strip() if lines else "环境缺件")]
