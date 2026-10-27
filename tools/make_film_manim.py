@@ -78,8 +78,8 @@ class OhCobidFilm(MovingCameraScene):
         sub = self.txt("让每一次反对，都带上证据", 40, CYAN_C, NORMAL)
         chips = VGroup(*[
             self.txt(s, 22, col, NORMAL)
-            for s, col in [("16 项工程硬点", CYAN_C), ("3 个机制创新", LIME_C),
-                           ("24 项闭包审计", VIOL_C), ("709 项测试", AMBER_C)]
+            for s, col in [("105 项工程硬点", CYAN_C), ("3 个机制创新", LIME_C),
+                           ("24 项闭包审计", VIOL_C), ("621 项测试", AMBER_C)]
         ]).arrange(RIGHT, buff=0.5).next_to(title, DOWN, buff=1.6)
 
         self.play(Write(title), run_time=1.2 * BEAT)
@@ -192,8 +192,8 @@ class OhCobidFilm(MovingCameraScene):
             tip = self.txt(sub, 15, DIM_C).next_to(name, DOWN, buff=0.10)
             return VGroup(rect, num, name, tip)
 
-        g_single = bar(-2.6, 0.60, RED_C, "单 Agent", "漏检率 · 3 seed 全是 0.6000")
-        g_full = bar(2.6, 0.00, CYAN_C, "全机制 G3", "漏检率 · 3 seed 全是 0.0000")
+        g_single = bar(-2.6, 0.60, RED_C, "单 Agent", "错误答案进入执行 · 0.60")
+        g_full = bar(2.6, 0.00, CYAN_C, "全机制 G3", "错误答案进入执行 · 0.00")
         axis = Line([-4.4, BASE_Y, 0], [4.4, BASE_Y, 0], color=DIM_C, stroke_width=1.4)
 
         self.play(Create(axis), run_time=0.5)
@@ -203,8 +203,8 @@ class OhCobidFilm(MovingCameraScene):
                   FadeIn(g_full[2]), FadeIn(g_full[3]), run_time=1.1)
 
         note = VGroup(
-            self.txt("10 道多步推理题 · seed 1 / 2 / 3 三次跑，结果一字不差", 21, INK_C),
-            self.txt("成本还只有它的 1/5（170.2 vs 874.7 tokens）", 19, DIM_C),
+            self.txt("20 题多步推理难题集 · 3 seed 复现，结论一致", 21, INK_C),
+            self.txt("成本是它的 1/8.3（170.0 vs 1,413.4 tokens）", 19, DIM_C),
         ).arrange(DOWN, buff=0.16).to_edge(DOWN, buff=0.55)
         self.play(FadeIn(note), run_time=0.9)
         self.wait(2.4)
@@ -213,7 +213,7 @@ class OhCobidFilm(MovingCameraScene):
         self.reset_cam()
         bg = self.beat_grid_bg()
         self.add(bg)
-        items = [("24/24", "闭包审计全过", CYAN_C), ("709", "测试通过", LIME_C),
+        items = [("24/24", "闭包审计全过", CYAN_C), ("621", "测试通过", LIME_C),
                  ("808", "跨节点字节", VIOL_C), ("1/4.3", "token 更省", AMBER_C)]
         group = VGroup()
         for num, lab, c in items:
