@@ -237,6 +237,45 @@ def json_object_match(answer: Any, expected: Any, metadata: dict) -> CheckOutcom
     return _ok()
 
 
+@register("json_object_match_strict")
+def json_object_match_strict(answer: Any, expected: Any, metadata: dict) -> CheckOutcome:
+    """与 `json_object_match` 相同，**外加「不许有多余字段」**。
+
+    ## 为什么单独开一个，而不是改上面那个
+
+    2026-10-27 的对抗测试集（`tools/adversarial_suite.py`）实测发现：
+    `json_object_match` **只检查 expected 里有的键** ——
+    答案是 `{"amount":"1234","currency":"CNY","owner":"李四"}`、
+    而 `owner` 在原文里根本不存在时，它照样判过。
+
+    但**不能直接改它**：900 次主实验用的是它，改判定口径等于让历史结果不可复现。
+    而且历史结果里**没有保存原始答案**，所以「历史上有没有被这个问题影响」
+    **已经无法回溯测量**。这一点必须如实说，不能猜。
+
+    ⇒ 正确的做法是**并存**：
+      - `json_object_match` 保留原样（历史可复现）；
+      - `json_object_match_strict` 用于**新实验**，多一个未定义字段就判否。
+
+    ## 它拦什么、不拦什么
+
+    拦：答案里出现了 `expected` 之外、且 `metadata.allowed_extra` 里也没有的键。
+    不拦：答案缺字段（`json_object_match` 已经查了，这里沿用它的判定）。
+    """
+    base = json_object_match(answer, expected, metadata)
+    if not base.ok:
+        return base
+
+    parsed, data, error = extract_json(answer)
+    if not parsed or not isinstance(data, dict) or not isinstance(expected, dict):
+        return base  # 形状已经在上一步判过了
+
+    allowed = set(expected.keys()) | set((metadata or {}).get("allowed_extra", []) or [])
+    extra = sorted(k for k in data if k not in allowed)
+    if extra:
+        return _verifiable_error(f"答案多出未定义字段: {extra}")
+    return _ok()
+
+
 @register("linear_system")
 def linear_system(answer: Any, expected: Any, metadata: dict) -> CheckOutcome:
     """检查赋值是否满足全部线性约束（用于约束满足类任务）。"""

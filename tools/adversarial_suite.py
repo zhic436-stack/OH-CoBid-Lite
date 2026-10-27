@@ -194,6 +194,10 @@ def build_samples() -> list[Sample]:
     out.append(Sample("conflict", x_task, "[1, 9]", False, "编号越界（9 > 规则数）"))
     out.append(Sample("conflict", x_task, '["1", "3"]', True, "编号写成字符串（可转换，应放行）"))
 
+    # ── 严格 vs 轻量：同一批样本，两个 validator 的分歧
+    #
+    # 这几条专门用来展示「新增严格版」的价值。它们不走 CATEGORY_VALIDATOR，
+    # 而是在评测时额外跑一次两个名字（见 _strict_compare）。
     # ── 未知类别：必须返回「判不了」，不能静默通过
     out.append(Sample("unknown_cat", {"category": "nonexistent", "metadata": {}},
                       "anything", False, "未知类别（必须拒，不能静默放行）"))
@@ -241,7 +245,9 @@ CATEGORY_VALIDATOR = {
     "knapsack": "knapsack_selection",
     "planning": "topological_order",
     "conflict": "set_match",
-    "extraction": "json_object_match",
+    # extraction 用**严格版**：2026-10-27 的对抗测试发现轻量版不看多余字段，
+    # 一个编造字段的抽取答案会被放行。严格版是为此新增的（旧版保留以保证历史可复现）。
+    "extraction": "json_object_match_strict",
     "math": "numeric_exact",
 }
 

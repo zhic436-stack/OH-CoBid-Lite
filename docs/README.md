@@ -37,6 +37,7 @@
 | 创新点在哪一层 | [`INNOVATION-LAYER.md`](INNOVATION-LAYER.md) |
 | 异议闭环怎么工作 | [`VDR-GATE-AUDIT.md`](VDR-GATE-AUDIT.md) |
 | **异议闭环的形式化验证（TLA+/TLC）** | [`FORMAL-VERIFICATION.md`](FORMAL-VERIFICATION.md) —— 四条性质、1713 个状态穷尽检查 |
+| **两个独立校验器的对抗测试** | [`ADVERSARIAL-VALIDATION.md`](ADVERSARIAL-VALIDATION.md) —— 23 条受控缺陷、检出率/漏检率/误报率，抓到一个真漏检 |
 | 为什么不是「多问几个模型」 | [`SINGLE-AGENT-VS-MULTI-AGENT.md`](SINGLE-AGENT-VS-MULTI-AGENT.md) |
 | 异构模型实验 | [`HETEROGENEITY.md`](HETEROGENEITY.md) · [`HETEROGENEITY-RESULT.md`](HETEROGENEITY-RESULT.md) |
 
