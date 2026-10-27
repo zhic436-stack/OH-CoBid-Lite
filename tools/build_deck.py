@@ -81,11 +81,14 @@ def _text(slide, left, top, width, height, runs, *, size=18, color=INK,
         p = tf.paragraphs[0] if first else tf.add_paragraph()
         first = False
         p.line_spacing = spacing
-        run = p.add_run()
-        run.text = text
-        run.font.size = Pt(opts.get("size", size))
-        run.font.bold = opts.get("bold", bold)
-        run.font.color.rgb = opts.get("color", color)
+        # 同样要解析 `**粗体**` —— 否则正文里把星号印在纸上。
+        # （`_table` 那边 2026-10-28 修过一次，这里是同一类漏法。）
+        for seg_text, seg_bold in _split_bold(text):
+            run = p.add_run()
+            run.text = seg_text
+            run.font.size = Pt(opts.get("size", size))
+            run.font.bold = opts.get("bold", bold) or seg_bold
+            run.font.color.rgb = opts.get("color", color)
     return box
 
 
@@ -102,6 +105,32 @@ def _kicker(slide, text):
           text, size=11, color=MUTED)
 
 
+def _split_bold(text: str) -> list[tuple[str, bool]]:
+    """把 `a**b**c` 拆成 `[("a", False), ("b", True), ("c", False)]`。
+
+    成对的 `**` 才算粗体；落单的 `**` 原样保留（宁可显示星号，也不要吞字）。
+    """
+    chunks = text.split("**")
+    # `**` 出现奇数次 = 有落单的。**这时整段原样返回**，不要吞。
+    #
+    # 2026-10-28 踩到：第一版对落单的 `**` 是「丢掉标记、保留文字」，
+    # 于是「**不用等模型」会渲染成「不用等模型」—— **静默改了内容**。
+    # 静默改文本比印个星号更糟：印出来至少看得见，改了没人知道。
+    #
+    # 现在落单就原样留着，让 `check_deck_layout` 的字面量检查把它拦下来。
+    if len(chunks) % 2 == 0:
+        return [(text, False)]
+    parts: list[tuple[str, bool]] = []
+    for i, chunk in enumerate(chunks):
+        if chunk == "":
+            continue
+        # 偶数下标是普通文本，奇数下标是粗体
+        parts.append((chunk, i % 2 == 1))
+    if not parts:
+        return [("", False)]
+    return parts
+
+
 def _table(slide, left, top, width, rows, *, col_widths=None, size=14,
            header_fill=BG_SOFT):
     n_rows, n_cols = len(rows), len(rows[0])
@@ -115,12 +144,23 @@ def _table(slide, left, top, width, rows, *, col_widths=None, size=14,
     for r, row in enumerate(rows):
         for c, val in enumerate(row):
             cell = tbl.cell(r, c)
-            cell.text = str(val)
-            for p in cell.text_frame.paragraphs:
-                for run in p.runs:
-                    run.font.size = Pt(size)
-                    run.font.bold = (r == 0)
-                    run.font.color.rgb = INK
+            # **`**粗体**` 要真的变粗，不能把星号印在纸上。**
+            #
+            # 2026-10-28 发现：原来 `cell.text = str(val)` 直接把 markdown 原文写进去，
+            # 于是整份 PPT 的表格里**残留 34 处 `**` 字面量** —— 评审看到的是
+            # 「**没有替代**」而不是加粗的「没有替代」。
+            #
+            # 这个缺陷从第一版就在，谁也没看出来（因为它不影响任何闸门，
+            # `check_deck_layout` 只算字数与坐标）。是逐字读渲染文本才发现的。
+            segments = _split_bold(str(val))
+            cell.text = ""
+            para = cell.text_frame.paragraphs[0]
+            for text, is_bold in segments:
+                run = para.add_run()
+                run.text = text
+                run.font.size = Pt(size)
+                run.font.bold = (r == 0) or is_bold
+                run.font.color.rgb = INK
             if r == 0:
                 cell.fill.solid()
                 cell.fill.fore_color.rgb = header_fill
@@ -359,6 +399,28 @@ def build() -> Presentation:
         ["真机部署", "没有设备", "需要硬件"],
     ], col_widths=[1.2, 2, 1.3], size=13)
     _kicker(s, "docs/NATIVE-LAYER.md · docs/THREAT-MODEL.md")
+
+    # 12.5 真机会多验证什么
+    s = _blank(prs)
+    _title(s, "给一台真机，会多验证出什么？",
+           "8 条逐条对照：我们的替代证据 / 真机会额外带来什么 / 对结论的影响")
+    _table(s, Inches(0.7), Inches(1.9), Inches(11.9), [
+        ["", "真机会做的验证", "我们的替代证据", "对结论的影响"],
+        ["1", "App 能编能装能跑", "模拟器 + 6 入口真实触摸 + 5 张截图", "不影响"],
+        ["2", "原生 C 真在设备执行", "设备日志 22,599 帧/秒", "不影响"],
+        ["3", "DSoftBus 会话", "**没有替代**", "**改变结论**"],
+        ["4", "真实 deviceId", "占位符 PHONE-001", "**无法验证**"],
+        ["5", "HUKS 保存密钥", "内存 + 轮换与代次", "部署等级更低"],
+        ["6", "服务卡片渲染", "**做不了**", "**缺功能**"],
+        ["7", "耗电 / 发热", "没测", "**不主张**"],
+        ["8", "权限弹窗", "装机运行有记录", "不影响"],
+    ], col_widths=[0.4, 2.6, 3.6, 1.8], size=12)
+    _text(s, Inches(0.7), Inches(5.45), Inches(11.9), Inches(1.6),
+          [[("1 / 2 / 8 只把绝对值换成真实硬件上的数值，结论形状不变；"
+             "5 / 7 提高的是我们**没有主张**的指标；", {"size": 15})],
+           [("3 / 4 / 6 会改变结论 —— **这三条我们登记为缺口，不藏在「不重要」里**。",
+             {"size": 16, "color": ACCENT, "bold": True})]])
+    _kicker(s, "docs/DEVICE-GAP-LEDGER.md")
 
     # 13 现场能跑
     s = _blank(prs)

@@ -23,7 +23,7 @@ They must not be submitted or counted as a completed deliverable; the committed 
 |---|---|---|
 | **参赛作品简介** | `作品简介.md`（482 行）| ✅ 当前 |
 | **项目文档** | `项目文档.md` | ✅ 当前 |
-| **展示 PPT** | **`OH-CoBid-展示-当前版.pptx`**（16 页，本目录）| ✅ 当前（内容版）|
+| **展示 PPT** | **`OH-CoBid-展示-当前版.pptx`**（17 页，本目录）| ✅ 当前（内容版）|
 | **报名文案（多长度）** | `报名文案-多长度.md` | ✅ 当前 |
 | 开发设计文档 | `开发设计文档-赛道一.md` | ✅ 当前 |
 | 视频脚本 | `视频脚本.md` | ✅ 当前 |

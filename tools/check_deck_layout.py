@@ -129,6 +129,36 @@ def main(argv: list[str]) -> int:
                 )
 
     print(f"  检查了 {checked} 个文本框")
+
+    # ---- 字面量 `**`：markdown 粗体没被渲染，星号印在纸上 ----
+    #
+    # 2026-10-28 发现：`_table` 与 `_text` 都是直接 `run.text = str(val)`，
+    # 于是整份 PPT 的表格与正文里**残留 34 处 `**` 字面量**，
+    # 评审看到的是「**没有替代**」而不是加粗的「没有替代」。
+    #
+    # 这个缺陷从第一版就在，**没有任何闸门能发现** ——
+    # `check_deck_layout` 只算坐标与字数，`check_deck_coverage` 只查关键词。
+    # 是逐字读渲染文本才发现的。所以补这一条。
+    literal_bold: list[str] = []
+    for idx, slide in enumerate(prs.slides, 1):
+        for shape in slide.shapes:
+            if not shape.has_text_frame:
+                continue
+            txt = shape.text_frame.text
+            if "**" in txt:
+                first = txt[max(0, txt.find("**") - 24):txt.find("**") + 28]
+                literal_bold.append(f"第{idx}页 · {first.replace(chr(10), ' ')}")
+            if getattr(shape, "has_table", False) and shape.has_table:
+                for row in shape.table.rows:
+                    for cell in row.cells:
+                        if "**" in cell.text:
+                            literal_bold.append(f"第{idx}页 · 表格单元格 · {cell.text[:40]}")
+    if literal_bold:
+        print(f"\n  ✗ {len(literal_bold)} 处 markdown 粗体没被渲染（星号会印在纸上）：")
+        for b in literal_bold[:8]:
+            print(f"    · {b}")
+        problems.append(f"{len(literal_bold)} 处字面量 **")
+
     if problems:
         print(f"\n  ⚠️ {len(problems)} 处可能溢出：")
         for p in problems:
