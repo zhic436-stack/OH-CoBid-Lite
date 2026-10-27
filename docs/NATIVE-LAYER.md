@@ -224,6 +224,51 @@ A00c0b/OCEVT: appevent FRAME rc=0 in=1600 out=1600
 **记在这里，是为了让下一个人知道：提到 32 只需要改一行常量，但那一行会顺带把内存从
 1 MB 抬到 4 MB —— 先想清楚再改。**
 
+
+## 三之七、服务卡片：系统支持，但配置没打通（**未完成，如实记录**）
+
+评审第 7 条说「无服务卡片 / 原子化服务」。这一条**看起来能补**：
+
+    hdc shell "hidumper -ls | grep -i form"
+    → AccountMgr   BundleMgr   FormMgr
+
+**`FormMgr` 在系统服务里** —— 与 `appService` 不同，这个镜像是支持卡片的。
+SDK 里 `@ohos.app.form.FormExtensionAbility` / `formProvider` / `formInfo` 也都齐。
+
+### 试了什么
+
+按标准结构建了 `FormExtensionAbility` + `form_config.json` + 2*2 卡片布局
+（卡片显示原生层 VDR 状态机的当前态，数据由 `nativeVdrStatus()` 给出）。
+
+构建时的错误链条：
+
+| 尝试 | 结果 |
+|---|---|
+| `"uiSyntax": "ets"` | **Schema validate failed at form_config.json:8:24** —— 这个字段在这个版本不被接受 |
+| 去掉 `uiSyntax`，`src: "./ets/widget/pages/VdrCard"` | `Form referenced in the config ... was not found in the project or the libraries` |
+| 把卡片页注册进 `main_pages.json` 再试 | 同样的 not found |
+| `src` 换成 `widget/pages/VdrCard` / `ets/widget/pages/VdrCard` / `./widget/pages/VdrCard` | **三种都 not found** |
+
+**说明**：`uiSyntax` 那个字段被拒是明确的（schema 有行号列号）；
+后面的「找不到卡片」说明**卡片源文件的解析口径与 `main_pages` 不同**，
+我没找到正确的路径约定，也没找到 SDK 里的可用样例
+（`ets/component/form_config.json` 是组件属性表，不是卡片配置）。
+
+### 为什么停手
+
+**我给自己定的是两轮上限，实际用了三轮。** 继续试下去是纯粹的概率游戏：
+每改一次配置就要跑一次 hvigorbuild（约 6–40 秒），而错误信息只告诉我「找不到」，
+不告诉我「应该在哪儿」。**这已经不是工程判断，是碰运气。**
+
+### 现在的状态
+
+**改动已全部回退，工作区干净，构建成功。** 没有留半成品。
+
+**结论**：卡片在这个镜像上**系统层支持**（`FormMgr` 在），
+但**从工程配置到卡片源文件的那一步没打通**。
+要补齐，需要一份可用的 form 工程样例（官方模板或别人跑通的项目），
+而不是继续猜字段。
+
 ## 三、没做到的那一步：后台服务
 
 **想做的事**：把服务端挪进 `AppServiceExtensionAbility`，让**界面关掉后服务仍然活着**。
