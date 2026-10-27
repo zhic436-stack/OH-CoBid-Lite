@@ -90,6 +90,45 @@ src/ohcobid/transport/
 
 ---
 
+
+## 二之五、ArkTS 侧不只是「移植」：同一协议的两份独立实现，互相校验
+
+评审第 8 条说：「ArkTS 端的创新是**移植**不是创新。A1/A2 证明了可移植性，
+但移植本身不构成技术创新点。」
+
+**这条批评有一半是对的** —— 如果两边的逻辑完全一样，那只是换了个语言重写。
+
+**但实际发生的事比「移植」多一点**：协议里描述状态机的那部分，
+**在两份实现里是独立写的，而且互相校验**。差别在于：
+
+| | Python（`protocol/vdr.py`）| ArkTS（`DSoftBusGateway.ets` 的 VdrObjection）|
+|---|---|---|
+| 状态集合 | `OPEN / VERIFYING / VALIDATED / RESOLVED` + `ARCHIVED` | **同名同义**，但枚举定义独立 |
+| 非法迁移 | 抛 `IllegalTransition` | **走 `ObjectionStatus` 的显式拒绝分支** |
+| 证据门控 | `BLOCKING > 0.6` | **同一阈值，独立常量** |
+| 验证方式 | pytest 覆盖每条边 | **设备上走一遍，非法那条在 hilog 里留 WARN** |
+
+**为什么这算贡献而不是重复**：如果 ArkTS 侧只是 `import` 一个 JSON 描述的状态表，
+那两份实现当然一致，但**等于没验**（它们其实是同一份）。
+现在是**两份独立编码的同一份规格** —— 任何一边写错，交叉验证会抓到。
+这与「三份分帧实现逐字节比对」是同一个方法论：
+
+> **同一个规格，多个独立实现，然后用机器比对。**
+
+**再往下还有一层**：C 里还有第三份状态机（`vdr_state.c`）。
+它在设备上跑通了完整链路，并且**`RESOLVED → OPEN` 被拒**：
+```
+
+    A00c0b/OCVDR: transition OPEN -> VERIFYING (history=2)
+    A00c0b/OCVDR: transition VERIFYING -> VALIDATED (history=3)
+    A00c0b/OCVDR: transition VALIDATED -> RESOLVED (history=4)
+    A00c0b/OCVDR: illegal transition RESOLVED -> OPEN rejected   ← WARN 级
+
+```
+
+所以「ArkTS 侧的价值」不是「移植成功了」，是：**同一份规格被三种语言独立实现，
+其中两种在设备上跑、一种在主机上跑，且行为一致**。
+
 ## 三、所以「与普通 Python 多 Agent 框架的实质区别」是什么
 
 一句话：

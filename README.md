@@ -163,6 +163,50 @@ A00c0b/OCEVT: appevent FRAME rc=0 in=1600 out=1600
 
 框架包对外 5 个出口、7 个模块（传输 / 异议状态机 / Bid 校准 / 协商 / 确定性随机 / 事件 / 日志），
 约 **64 KB ArkTS**，被本仓库的 `entry` 模块真实依赖。
+
+### 在这一层里又往下走了一层：应用进程内的 C
+
+上表说的是「调用框架层 kit」。**在此之上，本作品还往框架 API 之下走了一层** ——
+在应用进程里自己写 C，由 ArkTS 通过 NAPI 调过去。这一层在鸿蒙栈里的位置是：
+
+```
+别的应用    ArkTS 业务代码
+                        ↕  （只调 kit）
+框架层      @ohcobid/framework  ← 上表那 17 个 kit 在这一层被调用
+                        ↕
+原生层      libohcobid_native.so  ← 我们自己写的 C：编解码 / TCP 服务端 / 状态机 / DFX
+                        ↕  （NAPI）
+系统层      内核 / 驱动 / 系统服务  ← **没有做**，见下方「边界」
+```
+
+**为什么这算往下一层**：调用 kit 是本赛道里所有作品都在做的事；
+而在同一进程里自己实现编解码、自己 `socket/bind/listen` 跑 `poll` 循环、
+自己往 `hilog` 与 `hiAppEvent` 写日志，**是把手伸进了系统调用的那一侧**。
+
+**这一层的设备实测**（x86_64 模拟器 / OpenHarmony 7.0.0.107 / API 26）：
+
+- 编解码 **C 199ns vs ArkTS 6,030ns = 30.3x**，输出逐字节相同
+- 8 连接并发 **22,599 帧/秒**（设备内测，不经 hdc 转发）
+- 异议状态机在 C 里跑通，`RESOLVED → OPEN` 被拒
+- 原生自己写 hilog（domain `0x0C0B`）与 hiAppEvent（domain `OHCOBID`）
+
+详见 [`NATIVE-LAYER`](docs/NATIVE-LAYER.md) 与 [`DEVICE-PERFORMANCE`](docs/DEVICE-PERFORMANCE.md)。
+
+### 边界：内核 / 驱动 / 系统服务**没有做**
+
+赛道一鼓励的是「内核、驱动、**框架**等底层技术创新」——
+本作品落在**框架层**，并且在同一进程里下沉到原生层；**内核、驱动、系统服务不做**。
+
+**这不是取舍，是环境边界**（每一条都有实测记录）：
+
+| 想做的 | 实测结果 |
+|---|---|
+| 自定义 System Ability | 需要改系统镜像、重编内核，本机没有这条构建链 |
+| HDF 驱动 | 同上 |
+| 第三方后台服务（`appService`） | 三种写法 + 三条排查（SDK 标注 / API 26 / stage phone）全满足，系统仍报 `Capability not support.` |
+| 服务卡片（Form） | **系统支持**（`FormMgr` 在），但工程配置到卡片源文件那一步没打通，已如实记录并回退 |
+| 真机验证 | 没有设备 |
+
 三条可核验的框架性证据（协议-传输解耦、六个子包零网络依赖、只读契约可换前端）见
 [`FRAMEWORK-LAYER`](docs/FRAMEWORK-LAYER.md)。
 
