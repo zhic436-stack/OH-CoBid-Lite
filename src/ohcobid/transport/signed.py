@@ -1,0 +1,242 @@
+# -*- coding: utf-8 -*-
+"""消息完整性与传输层防重放：HMAC 签名 + 时间窗 + nonce 去重。
+
+## 对应 `docs/THREAT-MODEL.md` 的两条
+
+**3.2 没有消息完整性** —— `hmac` / `signature` / `certificate` 在 `src/` 下零命中。
+中间人可以改任意字段：严重度、证据引用、异议归属，改了也没人知道。
+
+**3.3 没有传输层防重放** —— 一条**全新的、格式完全合法**的消息可以被无限次重放。
+协议层的状态机只拦得住「已归档的异议」，拦不住「换一条新的合法消息」。
+
+## 为什么做成包装层
+
+与 `ratelimit.py` 同一个理由：`Transport` 是 ABC，只有两个原语，
+包一层就能给任何后端加签名，且**不需要动受保护文件**。
+
+## 三个设计决定
+
+**① 签名覆盖「确定性序列化」的全部字节。**
+`Message.encode()` 已经有 `sort_keys=True` —— 同一内容必然同一字节串。
+所以签名不需要再定义一套规范序，**直接签它**。
+
+**② 复用了已有的 `message_id` 与 `timestamp`，没有给 `Message` 加字段。**
+`message_id` 天然唯一 → 就是 nonce；`timestamp` 已经在 → 就是时间窗的依据。
+加字段会动 `base.py`（虽然它没被冻结，但改数据结构的连带影响比改包装层大得多）。
+
+**③ 签名放在 `payload["_oc_auth"]` 里，验签前先剥掉。**
+这是唯一的妥协：`Message` 没有专门的签名字段。
+**这个妥协要写出来** —— 因为「签名放在 payload 里」意味着
+payload 的字段集合会被污染，下游如果有 `json_object_match` 之类的严格比较会受影响。
+所以 `_oc_auth` 用 `_oc_` 前缀，且本层负责**剥干净**再交给上层。
+
+## 它挡什么、不挡什么
+
+挡：
+  - **改内容**（任何字段被改 → 签名对不上）；
+  - **重放**（同 `message_id` 第二次到达 → 丢弃；超出时间窗 → 丢弃）；
+  - **伪造发送方**（签名用发送方的密钥，冒充者对不上）—— **前提是每对节点有独立密钥**。
+
+不挡：
+  - **持有密钥的节点作恶**（它能签任何东西）—— 这是对称密钥的固有限制；
+  - **密钥分发本身**（本层只负责「用密钥」，怎么安全地把密钥给对方不在范围内）；
+  - **拒绝服务**（签名验证要算 HMAC，洪泛仍能消耗 CPU —— 那是 `ratelimit.py` 的事）；
+  - **流量分析**（消息长度与频率仍然可见）。
+
+**第四条尤其要说**：本层与 `ratelimit.py` 是**互补**的，不是替代关系。
+"""
+from __future__ import annotations
+
+import hashlib
+import hmac
+import threading
+import time
+from dataclasses import dataclass, field, replace
+from typing import Any
+
+from .base import Message, Transport
+
+__all__ = ["SignedTransport", "SigningStats", "AUTH_KEY"]
+
+#: 承载签名的 payload 键。带 `_oc_` 前缀，便于识别与剥除。
+AUTH_KEY = "_oc_auth"
+
+
+@dataclass
+class SigningStats:
+    """签名层的可观测状态。**这些数必须能被读出来**。"""
+
+    #: 验签通过并放行的消息数
+    verified: int = 0
+    #: 签名不对（内容被改，或密钥不对）
+    bad_signature: int = 0
+    #: 同一个 message_id 第二次到达（重放）
+    replayed: int = 0
+    #: 时间戳超出允许窗口（太旧）
+    stale: int = 0
+    #: 时间戳在未来（时钟偏移或伪造）
+    from_future: int = 0
+    #: 完全没有签名块
+    unsigned: int = 0
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "signed_verified": self.verified,
+            "signed_bad_signature": self.bad_signature,
+            "signed_replayed": self.replayed,
+            "signed_stale": self.stale,
+            "signed_from_future": self.from_future,
+            "signed_unsigned": self.unsigned,
+        }
+
+    @property
+    def rejected(self) -> int:
+        """被拒的总数（不含 verified）。"""
+        return (self.bad_signature + self.replayed + self.stale
+                + self.from_future + self.unsigned)
+
+
+def _canonical(msg: Message) -> bytes:
+    """待签名字节串：`Message.encode()` 去掉 `_oc_auth` 之后的内容。
+
+    `encode()` 用 `sort_keys=True`，所以同一内容必然同一字节串 ——
+    **这就是不需要另定规范序的原因**。
+    """
+    if AUTH_KEY not in msg.payload:
+        return msg.encode()
+    clean = dict(msg.payload)
+    clean.pop(AUTH_KEY, None)
+    return replace(msg, payload=clean).encode()
+
+
+def _sign_bytes(key: bytes, raw: bytes) -> str:
+    return hmac.new(key, raw, hashlib.sha256).hexdigest()
+
+
+class SignedTransport(Transport):
+    """给任意 Transport 加 HMAC 签名、时间窗与重放去重。
+
+    参数
+    ----
+    inner
+        被包装的传输。
+    key
+        与**对端共享**的对称密钥（本层不做密钥分发）。
+    window_seconds
+        允许的时间戳偏差（双向）。超出的算「太旧」或「来自未来」。
+    max_seen
+        记住多少个已见过的 `message_id`（防重放的内存上界）。
+    """
+
+    def __init__(
+        self,
+        inner: Transport,
+        *,
+        key: bytes,
+        window_seconds: float = 30.0,
+        max_seen: int = 4096,
+    ) -> None:
+        if not key:
+            raise ValueError("key 不能为空")
+        if window_seconds <= 0:
+            raise ValueError("window_seconds 必须 > 0")
+        if max_seen < 1:
+            raise ValueError("max_seen 必须 >= 1")
+        super().__init__(inner.node_id, require_ack=False)
+        self._inner = inner
+        self._key = key
+        self._window = float(window_seconds)
+        self._max_seen = int(max_seen)
+        self._seen: dict[str, None] = {}   # 有序字典当 LRU 用
+        self._sig_lock = threading.Lock()
+        self.signing_stats = SigningStats()
+        # 时钟可注入，便于测试「太旧」与「来自未来」两条路径
+        self.now = time.time
+
+    # ------------------------------------------------------------------ 出站
+
+    def _wire_put(self, message: Message) -> bool | None:
+        """签名后投递。**每次投递都重算签名** —— 重传也不能复用旧签名块。"""
+        sig = _sign_bytes(self._key, _canonical(message))
+        payload = dict(message.payload)
+        payload[AUTH_KEY] = {"sig": sig, "alg": "hmac-sha256"}
+        return self._inner._wire_put(replace(message, payload=payload))
+
+    # ------------------------------------------------------------------ 入站
+
+    def _wire_get(self, timeout: float | None) -> Message | None:
+        """取一条消息；不合格的丢弃并**继续取**，不把空档当超时返回给上层。"""
+        deadline = None if timeout is None else time.monotonic() + timeout
+        while True:
+            remaining = None if deadline is None else max(0.0, deadline - time.monotonic())
+            if remaining is not None and remaining <= 0:
+                return None
+            raw = self._inner._wire_get(remaining)
+            if raw is None:
+                return None
+            verified = self._verify(raw)
+            if verified is not None:
+                return verified
+            # 不合格：记账后继续取（和 ratelimit.py 同一个理由 ——
+            # 返回 None 会被上层读成「超时/没有消息」，而实际是「有消息但被拒了」）
+
+    def _verify(self, msg: Message) -> Message | None:
+        """验签 + 时间窗 + 重放。通过返回**剥掉签名块**的消息，否则返回 None。"""
+        now = self.now()
+
+        # ① 时间窗（先查，最便宜）
+        skew = now - msg.timestamp
+        if abs(skew) > self._window:
+            with self._sig_lock:
+                if skew > 0:
+                    self.signing_stats.stale += 1
+                else:
+                    self.signing_stats.from_future += 1
+            return None
+
+        # ② 有没有签名块
+        auth = msg.payload.get(AUTH_KEY) if isinstance(msg.payload, dict) else None
+        if not isinstance(auth, dict) or not auth.get("sig"):
+            with self._sig_lock:
+                self.signing_stats.unsigned += 1
+            return None
+
+        # ③ 验签（**用剥掉 _oc_auth 的规范串**，与出站时一致）
+        expected = _sign_bytes(self._key, _canonical(msg))
+        if not hmac.compare_digest(str(auth["sig"]), expected):
+            with self._sig_lock:
+                self.signing_stats.bad_signature += 1
+            return None
+
+        # ④ 重放：同 message_id 只认第一次
+        with self._sig_lock:
+            if msg.message_id in self._seen:
+                self.signing_stats.replayed += 1
+                return None
+            self._seen[msg.message_id] = None
+            # LRU 上界：超了就丢最早的一条
+            while len(self._seen) > self._max_seen:
+                self._seen.pop(next(iter(self._seen)))
+            self.signing_stats.verified += 1
+
+        clean = dict(msg.payload)
+        clean.pop(AUTH_KEY, None)
+        return replace(msg, payload=clean)
+
+    # ------------------------------------------------------------------ 生命周期
+
+    def start(self) -> None:
+        """启动。
+
+        与 `RatelineTransport` 同一理由：**有意不调用 `self._inner.start()`** ——
+        那会起一个接收线程把消息抽进 `inner._inbox`，包装层就永远读不到。
+        """
+        self._running = True
+
+    def stop(self) -> None:
+        self._running = False
+        self._inner.stop()
+
+    @property
+    def inner(self) -> Transport:
+        return self._inner
