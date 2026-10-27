@@ -61,6 +61,7 @@ struct Index {
   @State frameText: string = '';
   @State liveServerText: string = '未启动';
   @State kvText: string = '未测';
+  @State llmNetText: string = '未测';
 
   /**
    * 原生层自检（NAPI → C）。
@@ -127,6 +128,7 @@ struct Index {
     // 长驻服务端默认不启动 —— 由用户点按钮，便于观察「启动前 / 运行中 / 停止后」三种状态。
     this.liveServerText = '未启动（点「启动服务端」）';
     this.kvSelfTest();
+    this.probeLlmEndpoint();
   }
 
   private base(): string {
@@ -304,6 +306,40 @@ struct Index {
     } catch (e) {
       // 失败也要显示出来 —— 这条自检的价值一部分就在于「它会不会失败」。
       this.kvText = `分布式 KV：调用失败 —— ${(e as Error).message}`;
+    }
+  }
+
+  /**
+   * 探一次真实 LLM 端点的 HTTPS 可达性。
+   *
+   * **这条不是「在设备侧跑真实模型」** —— 那需要 API key，
+   * 而把 key 打进 HAP 是安全事故（HAP 是分发的，反编译就能拿到）。
+   * 正确的做法是主机侧代理（本项目本来就是这么做的）。
+   *
+   * 这条探针回答的是一个更窄的问题：**设备能不能把请求真的发到 LLM 服务商那里。**
+   * 能，说明「设备侧直连模型」这条路在网络层是通的，缺的只是密钥与代理架构；
+   * 不能，说明连链路都不通，那讨论架构没意义。
+   *
+   * 用 `GET https://api.deepseek.com`（不带 key）：预期返回 4xx ——
+   * **拿到 4xx 就说明 TLS 握手、DNS、出网全通**，只是没凭据。
+   */
+  private async probeLlmEndpoint(): Promise<void> {
+    const req = http.createHttp();
+    const t0: number = Date.now();
+    try {
+      const res = await req.request('https://api.deepseek.com', {
+        method: http.RequestMethod.GET,
+        expectDataType: http.HttpDataType.STRING,
+        connectTimeout: 8000,
+        readTimeout: 8000
+      });
+      const ms: number = Date.now() - t0;
+      this.llmNetText = `LLM 端点可达：HTTPS ${res.responseCode}，${ms} ms`
+        + `（不带密钥，预期 4xx —— 说明 DNS/TLS/出网全通）`;
+    } catch (e) {
+      this.llmNetText = `LLM 端点不可达：${(e as Error).message}`;
+    } finally {
+      req.destroy();
     }
   }
 
@@ -488,6 +524,7 @@ struct Index {
           this.card({ title: '原生并发压测', body: this.benchText })
           this.card({ title: '产品路径分帧', body: this.frameText })
           this.card({ title: '分布式数据服务（ArkData）', body: this.kvText })
+          this.card({ title: 'LLM 端点连通性（网络层）', body: this.llmNetText })
           Column() {
             Text('长驻原生 TCP 服务端').fontSize(19).fontWeight(FontWeight.Bold).margin({ bottom: 8 })
             Text(this.liveServerText).fontSize(13).width('100%')
