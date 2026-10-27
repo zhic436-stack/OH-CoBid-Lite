@@ -38,6 +38,31 @@ def _check_file(root: Path, relative: str, required: bool = True) -> dict[str, A
     }
 
 
+#: PPT 里**必须出现**的关键词 —— 用于判断它是不是「重定位之前的旧稿」。
+#:
+#: 2026-10-27 发现仓库里 5 份 PPT **没有一份**含原生层/形式化/对抗测试的证据，
+#: 而 `_check_media` 只看文件后缀与修改时间，于是把一份 10-18 的旧 deck
+#: 判成了 `[OK] deliverables/video-or-slides`。**那是个假绿。**
+STALE_MARKERS = ("2,941", "2941", "30.3", "22,599", "22599")
+REQUIRED_IN_DECK = ("鸿蒙", "HarmonyOS", "OpenHarmony")
+
+
+def _ppt_text(path: Path) -> str:
+    """粗读 pptx 里的文字（够用于「这是不是旧稿」的判断）。"""
+    try:
+        import re
+        import zipfile
+        with zipfile.ZipFile(path) as z:
+            out = []
+            for n in z.namelist():
+                if n.startswith("ppt/slides/slide") and n.endswith(".xml"):
+                    x = z.read(n).decode("utf-8", "replace")
+                    out.extend(re.findall(r"<a:t>([^<]+)</a:t>", x))
+            return " ".join(out)
+    except Exception:  # noqa: BLE001 - 读不出就不判，别让它把整个检查搞崩
+        return ""
+
+
 def _check_media(root: Path) -> dict[str, Any]:
     suffixes = {".pptx", ".ppt", ".mp4", ".mov", ".pdf"}
     found = sorted(
@@ -57,8 +82,20 @@ def _check_media(root: Path) -> dict[str, Any]:
     detail = current or "no final PPT, video, or PDF; material creation deferred"
     if superseded:
         detail += f"; {superseded} older draft(s) present"
+
+    # **PPT 内容检查**：只看后缀与时间会放过「格式对但内容过期」的稿子。
+    stale = False
+    if current_path is not None and current_path.suffix.lower() in {".pptx", ".ppt"}:
+        text = _ppt_text(current_path)
+        has_new = sum(1 for k in STALE_MARKERS if k in text)
+        if has_new == 0:
+            stale = True
+            detail += (";  ⚠️ **这份 PPT 没有任何一项当前证据**"
+                       "（2,941 行 C / 30.3x / 22,599 fps 全无命中）——"
+                       "疑似重定位之前的旧稿，按 docs/PPT-TEMPLATE-CONTENT.md 重建")
     video_detail = _verify_video(current_path) if current_path and current_path.suffix.lower() in {".mp4", ".mov"} else None
-    ok = bool(found) and (video_detail is None or bool(video_detail["ok"]))
+    # 「有文件」不等于「文件能用」—— 旧稿不算过
+    ok = bool(found) and not stale and (video_detail is None or bool(video_detail["ok"]))
     if video_detail is not None:
         detail += "; " + video_detail["detail"]
     return {
