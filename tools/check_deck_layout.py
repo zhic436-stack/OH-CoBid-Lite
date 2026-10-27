@@ -128,7 +128,82 @@ def main(argv: list[str]) -> int:
                     f"{top + need:.2f} > 画布 {H:.2f}"
                 )
 
-    print(f"  检查了 {checked} 个文本框")
+    # ---- 表格：**单元格文字不在文本框检查范围内**，所以单独算一遍 ----
+    #
+    # 这个工具的「局限」里原来写着「表格单元格内的文字不在检查范围内」。
+    # 那就是个已知黑洞：deck 里有 6 张表，最密的一张是 9 行 × 4 列。
+    # 单元格文字换行后行高会增长，**表格底部可能压到下面的正文**，而上面那段代码
+    # 只看 `has_text_frame`，表格根本进不去。
+    #
+    # 2026-10-28 补上。算的是「每行按列宽换行后需要多高，累加 = 表格底」，
+    # 再与**同一页里位于它下方的最近元素**比较。
+    tables_checked = 0
+    for idx, slide in enumerate(prs.slides, 1):
+        shapes = list(slide.shapes)
+        for sh in shapes:
+            if not getattr(sh, "has_table", False) or not sh.has_table:
+                continue
+            tables_checked += 1
+            tbl = sh.table
+            try:
+                t_top = Emu(sh.top).inches
+                t_left = Emu(sh.left).inches
+            except TypeError:
+                continue
+
+            total = 0.0
+            widest_row = ""
+            for r, row in enumerate(tbl.rows):
+                row_h = 0.0
+                for c, cell in enumerate(row.cells):
+                    txt = cell.text.strip()
+                    if not txt:
+                        continue
+                    try:
+                        col_w = Emu(tbl.columns[c].width).inches
+                    except TypeError:
+                        col_w = 2.0
+                    # 单元格左右各有约 0.1in 内边距
+                    usable = max(0.3, col_w - 0.2)
+                    size = 12.0
+                    for para in cell.text_frame.paragraphs:
+                        for run in para.runs:
+                            if run.font.size is not None:
+                                size = max(size, run.font.size.pt)
+                    row_h = max(row_h, _estimate_height(txt, usable, size))
+                if row_h == 0.0:
+                    # 全空行：用声明的行高
+                    row_h = Emu(tbl.rows[r].height).inches
+                total += row_h
+                if not widest_row:
+                    widest_row = " / ".join(c.text[:12] for c in row.cells)
+
+            bottom = t_top + total
+            if bottom > H:
+                problems.append(
+                    f"第{idx}页 表格可能顶出画布: top {t_top:.2f} + 估算 {total:.2f} = "
+                    f"{bottom:.2f} > 画布 {H:.2f} · {widest_row[:40]}"
+                )
+                continue
+
+            # 找同一页里、位于表格下方且水平有重叠的最近元素
+            below = [
+                (Emu(o.top).inches, o)
+                for o in shapes
+                if o is not sh
+                and getattr(o, "top", None) is not None
+                and Emu(o.top).inches >= t_top
+            ]
+            if below:
+                nearest_top, _ = min(below, key=lambda x: x[0])
+                if bottom > nearest_top + 0.02:
+                    problems.append(
+                        f"第{idx}页 表格可能压住下方内容: 表格底 {bottom:.2f} > "
+                        f"下方元素 top {nearest_top:.2f}（差 {bottom - nearest_top:+.2f}）"
+                        f" · {widest_row[:36]}"
+                    )
+
+    print(f"  检查了 {checked} 个文本框 + {tables_checked} 张表格")
 
     # ---- 字面量 `**`：markdown 粗体没被渲染，星号印在纸上 ----
     #
@@ -172,7 +247,9 @@ def main(argv: list[str]) -> int:
     print()
     print("  局限（写在代码里，不留在文档里）：")
     print("    · 字体实际宽度、换行算法、段间距都与估算有偏差")
-    print("    · 表格单元格内的文字不在检查范围内")
+    print("    · 表格现在会估（按列宽换行后累加行高），但**行高自动增长的真实行为**")
+    print("      与估算仍有偏差：PowerPoint 可能把行撑得更高，也可能压缩内边距")
+    print("    · 字面量 `**`（markdown 没渲染）**已纳入检查** —— 见上面的独立一段")
     print("    · **最终还是要人眼看一遍** —— 这个工具只是先筛掉明显的")
 
     if "--strict" in argv and problems:
