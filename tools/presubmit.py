@@ -125,6 +125,9 @@ CHECKS = [
     # **说全了没有**：每条核心主张，作品简介与 PPT 里都得有。
     # 现有闸门查「说的对不对」，查不出「该说的没说」——第 56 轮就这么漏了三块内容。
     ("核心主张覆盖", [sys.executable, "tools/check_deck_coverage.py", "--strict"]),
+    # 真机缺口台账：引的路径要存在、引的数要有出处、缺口要与别处登记一致。
+    # **这份文档的全部价值是可核对 —— 引错了就等于没有。**
+    ("真机缺口台账", [sys.executable, "tools/check_device_gap_ledger.py", "--strict"]),
     # 不读标准答案的校验能力：把「结构性保证」与「检出能力」分开量。
     # 它会自检「不读答案的门不该比读答案的门更严」，逻辑反了就退出 1。
     ("不读答案的校验", [sys.executable, "tools/no_expected_baseline.py"]),
