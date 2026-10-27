@@ -293,17 +293,17 @@
     {
       "name": "括号配平 {}: entry/src/main/ets/pages/Index.ets",
       "ok": true,
-      "detail": "151/151"
+      "detail": "164/164"
     },
     {
       "name": "括号配平 (): entry/src/main/ets/pages/Index.ets",
       "ok": true,
-      "detail": "350/350"
+      "detail": "388/388"
     },
     {
       "name": "括号配平 []: entry/src/main/ets/pages/Index.ets",
       "ok": true,
-      "detail": "34/34"
+      "detail": "36/36"
     },
     {
       "name": "import 只用 @ohos.* 或相对路径: entry/src/main/ets/pages/Index.ets",

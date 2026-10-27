@@ -386,3 +386,17 @@ export function nativeEncodeJson(json: string): ArrayBuffer | null {
   }
 }
 
+/**
+ * 当前服务端的**实际**监听端口，没在跑返回 0。
+ *
+ * 为什么单独开一个：`nativeServerStats()` 返回的是一段人读的字符串（给界面显示用），
+ * 而这里要的是一个数。第 2 轮踩到过 —— 压测会 stop→start 换端口，
+ * 而界面上的端口是启动时写的，于是显示值过期，指着一个死端口。
+ */
+export function nativeServerPort(): number {
+  // serverStats() 返回的是整个统计对象，端口在 .port；
+  // 没在监听时 listening 为 0 —— 那种情况返回 0，别把 0 当端口用。
+  const st: ServerStatsResult = lib.serverStats();
+  return st.listening > 0 ? st.port : 0;
+}
+

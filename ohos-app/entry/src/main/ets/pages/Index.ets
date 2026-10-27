@@ -17,7 +17,7 @@ import util from '@ohos.util';
 import { base, runOncePath, parseOverview, overviewLines } from '../common/contract';
 import { nativeAvailable, nativeHello, nativeAdd, codecSelfTest, codecSpeedup,
   nativeServerStart, nativeServerStop, nativeServerStats, nativeVdrWalkthrough,
-  nativeServerBench, encodeFrame, ReplyFrame } from '@ohcobid/framework';
+  nativeServerBench, encodeFrame, ReplyFrame, nativeServerPort } from '@ohcobid/framework';
 
 const DEFAULT_HOST: string = '10.0.2.2';
 const DEFAULT_PORT: string = '8001';
@@ -93,6 +93,20 @@ struct Index {
     this.vdrText = nativeVdrWalkthrough();
     // 并发压测：8 连接 × 200 帧，全部在设备内完成
     this.benchText = nativeServerBench(8, 200);
+
+    /*
+     * ⚠️ 压测会 stop→start 一次服务端，**端口会变**。
+     * 第 2 轮实测踩到：界面写着 35317，真端口是 38515，而 netstat 里 35317 根本不在监听。
+     * 显示过期比不显示更糟 —— 它会让人去连一个死端口，然后误判「服务端挂了」。
+     * 所以压测之后再读一次真端口。
+     */
+    const livePort: number = nativeServerPort();
+    if (livePort > 0) {
+      this.serverText = `服务端口 ${livePort}（随界面存活）`;
+      this.liveServerText = `运行中 127.0.0.1:${livePort}\n`
+        + `hdc fport tcp:20001 tcp:${livePort} 之后可从宿主机连入\n`
+        + `发一帧 [4 字节大端长度][UTF-8] 即可，JSON 体会逐字节回显`;
+    }
 
     /*
      * 走一遍**产品路径的编码函数**（就是 DSoftBusGateway 里那 3 个调用点用的同一个）。
