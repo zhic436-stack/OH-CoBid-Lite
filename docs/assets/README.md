@@ -4,11 +4,16 @@
 
 ## 演示文稿
 
-| 文件 | 说明 |
+> ⚠️ **2026-10-27 更新**：下面三份 PPT **内容都已过期** ——
+> 它们是重定位之前的稿子，缺原生层（2,941 行 C）、形式化验证（TLA+）、对抗测试。
+> **当前版是** [`deliverables/OH-CoBid-展示-当前版.pptx`](../../deliverables/OH-CoBid-展示-当前版.pptx)
+> （由 `python tools/build_deck.py` 生成）。下面三份**仅留档，不要拿去提交**。
+
+| 文件 | 说明（**旧版，仅留档**）|
 |---|---|
-| [`OH-CoBid-展示-图片版.pptx`](OH-CoBid-展示-图片版.pptx) | **产品展示版 · 正式**（17 页，每页一整张渲染图）。版式设计由外部完成，用于现场演示。 |
-| [`OH-CoBid-deck.pptx`](OH-CoBid-deck.pptx) | **早期简版（14 页）**，`tools/make_deck.py` 的输出。**不是对外展示版**，仅作自动生成脚本的示例保留。 |
-| [`OH-CoBid-展示-文字版.pptx`](OH-CoBid-展示-文字版.pptx) | 同一套内容的**可检索文字版**（17 页，含可选中文本），便于检索与二次编辑。 |
+| [`OH-CoBid-展示-图片版.pptx`](OH-CoBid-展示-图片版.pptx) | 旧版（仅留档）· 17 页纯渲染图，版式由外部设计。 |
+| [`OH-CoBid-deck.pptx`](OH-CoBid-deck.pptx) | 旧版（仅留档）· 14 页早期简版，`tools/make_deck.py` 的输出。 |
+| [`OH-CoBid-展示-文字版.pptx`](OH-CoBid-展示-文字版.pptx) | 旧版（仅留档）· 17 页可检索文字版。 |
 
 ### 这两份是什么、不是什么
 

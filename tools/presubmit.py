@@ -81,6 +81,10 @@ CHECKS = [
     # 证据索引覆盖：docs/ 里的证据类文档有没有进 deliverables/。
     # 2026-10-27 连续发现三处「跑通了但没写」——现有闸门一条都抓不到。
     ("证据索引覆盖", [sys.executable, "tools/check_evidence_coverage.py", "--strict"]),
+    # 过期文件链接：改了材料不改链接 = 没改。
+    # 2026-10-27 栽了三次（PPT、版本号、证据），所以把「谁指向它」也变成可检查的：
+    # docs/superseded.json 登记被取代的文件，任何未标注为留档的链接都报。
+    ("过期链接", [sys.executable, "tools/check_superseded.py", "--strict"]),
     # PPT 文字溢出估算：本机没有 LibreOffice 渲染不了，只能按字号与框宽估。
     # 它抓到过东西（造一份小框塞长文的测试，需要 12.13in / 框高 0.40in，报出）。
     ("PPT 文字溢出", [sys.executable, "tools/check_deck_layout.py", "--strict"]),
