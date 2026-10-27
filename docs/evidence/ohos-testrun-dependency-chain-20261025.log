@@ -1,0 +1,153 @@
+> hvigor [33mWARN: The project has not explicitly set the 'targetSdkVersion' version at build-profile.json5. It is recommended to configure it. Reference: https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-build-profile-app#section45865492619[39m
+> hvigor [32mUP-TO-DATE :entry:ohosTest@PreBuild...  [39m
+> hvigor [32mUP-TO-DATE :ohcobid_framework:default@PreBuild...  [39m
+> hvigor [32mFinished :entry:ohosTest@CreateModuleInfo... after 1 ms [39m
+> hvigor [32mFinished :entry:ohosTest@PreCheckSyscap... after 1 ms [39m
+> hvigor [32mUP-TO-DATE :entry:ohosTest@GenerateUnitTestTemplate...  [39m
+> hvigor [32mFinished :entry:ohosTest@GeneratePkgContextInfo... after 6 ms [39m
+> hvigor [32mUP-TO-DATE :ohcobid_framework:default@CreateHarBuildProfile...  [39m
+> hvigor [32mUP-TO-DATE :ohcobid_framework:default@GenerateUnitTestTemplate...  [39m
+> hvigor [32mUP-TO-DATE :entry:ohosTest@ProcessRouterMap...  [39m
+> hvigor [32mUP-TO-DATE :entry:ohosTest@ProcessShareConfig...  [39m
+> hvigor [32mFinished :entry:ohosTest@ProcessStartupConfig... after 1 ms [39m
+> hvigor [32mUP-TO-DATE :entry:ohosTest@CreateBuildProfile...  [39m
+> hvigor [32mFinished :ohcobid_framework:default@MergeProfile... after 3 ms [39m
+> hvigor [32mUP-TO-DATE :entry:ohosTest@GenerateLoaderJson...  [39m
+> hvigor [32mFinished :entry:ohosTest@MergeProfile... after 2 ms [39m
+> hvigor [32mFinished :entry:ohosTest@ProcessProfile... after 86 ms [39m
+> hvigor [32mFinished :entry:ohosTest@UnitTestProcessProfile... after 1 ms [39m
+> hvigor [32mUP-TO-DATE :entry:ohosTest@ProcessResource...  [39m
+> hvigor [33mWARN: Warning: 'start_window_background' conflict, first declared.
+at D:\OH-CoBid-Lite\ohos-app\entry\src\ohosTest\resources\base\element\color.json
+but declared again.
+at D:\OH-CoBid-Lite\ohos-app\entry\src\main\resources\base\element\color.json
+[39m
+> hvigor [32mFinished :entry:ohosTest@CompileResource... after 156 ms [39m
+> hvigor [32mFinished :entry:ohosTest@ReplaceUnitTestIndexFile... after 2 ms [39m
+> hvigor [32mFinished :entry:ohosTest@BuildUnitTestHook... after 1 ms [39m
+> hvigor [91mERROR: Failed :entry:ohosTest@UnitTestArkTS... [39m
+> hvigor [33mWARN: 
+[33m1 WARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:106:51
+ 'encode' has been deprecated.
+[39m[39m
+[33m2 WARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:145:53
+ 'decode' has been deprecated.
+[39m[39m
+[33m3 WARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:165:18
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m4 WARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:180:18
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m5 WARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:208:18
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m6 WARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:213:19
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m7 WARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:255:19
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m8 WARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:256:19
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m9 WARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:292:31
+ The 'abilityConnectionManager' API is supported since SDK version 18. However, the current compatible SDK version is 5.0.0(12).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+[39m[39m
+[33m10 WARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:292:56
+ The 'createAbilityConnectionSession' API is supported since SDK version 18. However, the current compatible SDK version is 5.0.0(12).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+[39m[39m
+[33m11 WARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:292:56
+ To use this API, you need to apply for the permissions: ohos.permission.INTERNET and ohos.permission.GET_NETWORK_INFO and ohos.permission.SET_NETWORK_INFO and
+ohos.permission.DISTRIBUTED_DATASYNC
+[39m[39m
+[33m12 WARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:292:56
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m13 WARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:306:5
+ The 'abilityConnectionManager' API is supported since SDK version 18. However, the current compatible SDK version is 5.0.0(12).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+[39m[39m
+[33m14 WARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:306:30
+ The 'on' API is supported since SDK version 18. However, the current compatible SDK version is 5.0.0(12).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+[39m[39m
+[33m15 WARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:308:55
+ The 'data' API is supported since SDK version 18. However, the current compatible SDK version is 5.0.0(12).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+[39m[39m
+[33m16 WARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:313:5
+ The 'abilityConnectionManager' API is supported since SDK version 18. However, the current compatible SDK version is 5.0.0(12).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+[39m[39m
+[33m17 WARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:313:30
+ The 'on' API is supported since SDK version 18. However, the current compatible SDK version is 5.0.0(12).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+[39m[39m
+[33m18 WARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:317:11
+ The 'abilityConnectionManager' API is supported since SDK version 18. However, the current compatible SDK version is 5.0.0(12).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+[39m[39m
+[33m19 WARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:317:36
+ The 'connect' API is supported since SDK version 18. However, the current compatible SDK version is 5.0.0(12).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+[39m[39m
+[33m20 WARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:393:18
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m21 WARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/entry/src/ohosTest/ets/testrunner/OpenHarmonyTestRunner.ets:35:76
+ 'createModuleContext' has been deprecated.
+[39m[39m
+[33m22 WARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/entry/src/ohosTest/ets/testrunner/OpenHarmonyTestRunner.ets:65:81
+ 'decodeWithStream' has been deprecated.
+[39m[39m
+[33m23 WARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/entry/src/ohosTest/ets/pages/Index.ets:50:29
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33m24 WARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/entry/src/ohosTest/ets/pages/Index.ets:105:50
+ 'decodeWithStream' has been deprecated.
+[39m[39m
+[33m25 WARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/entry/src/ohosTest/ets/pages/Index.ets:149:10
+ 'decodeWithStream' has been deprecated.
+[39m[39m
+[33m26 WARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/entry/src/ohosTest/ets/pages/Index.ets:162:10
+ 'decodeWithStream' has been deprecated.
+[39m[39m
+[33m27 WARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/entry/src/ohosTest/ets/pages/Index.ets:262:15
+ 'AlertDialog' has been deprecated.
+[39m[39m
+[33m28 WARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/entry/src/ohosTest/ets/pages/Index.ets:262:27
+ 'show' has been deprecated.
+[39m[39m
+[33m29 WARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/entry/src/ohosTest/ets/pages/Index.ets:270:27
+ 'getContext' has been deprecated.
+[39m[39m
+[33m30 WARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/entry/src/ohosTest/ets/pages/Index.ets:278:22
+ 'pushUrl' has been deprecated.
+[39m[39m
+[33m31 WARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/entry/src/ohosTest/ets/pages/DistributedDemo.ets:51:19
+ 'getContext' has been deprecated.
+[39m[39m
+[33m32 WARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/entry/src/ohosTest/ets/pages/DistributedDemo.ets:90:38
+ 'getContext' has been deprecated.
+[39m[39m
+[33m33 WARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/entry/src/ohosTest/ets/pages/DistributedDemo.ets:123:46
+ 'getContext' has been deprecated.
+[39m[39m[39m
+> hvigor [91mERROR: 00305015 Rollup Error
+Error Message: Could not resolve "../common/contract" from "entry/src/ohosTest/ets/pages/Index.ets". At file: D:\OH-CoBid-Lite\ohos-app\entry\src\ohosTest\ets\pages\Index.ets
+[31m1 ERROR: [31m10505001 ArkTS Compiler Error
+[31mError Message: Cannot find module '../common/contract' or its corresponding type declarations. At File: D:/OH-CoBid-Lite/ohos-app/entry/src/ohosTest/ets/pages/Index.ets:16:65
+[31m[39m
+[39m
+[31mCOMPILE RESULT:FAIL {ERROR:2 WARN:33}[39m
+
+[31m* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --debug option to get more log output.
+[39m
+> hvigor [91mERROR: BUILD FAILED in 5 s 226 ms [39m
+
+21 tasks in total: 11 executed, 10 up-to-date

@@ -1,0 +1,38 @@
+> hvigor [33mWARN: The project has not explicitly set the 'targetSdkVersion' version at build-profile.json5. It is recommended to configure it. Reference: https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-build-profile-app#section45865492619[39m
+> hvigor [32mUP-TO-DATE :entry:ohosTest@PreBuild...  [39m
+> hvigor [32mUP-TO-DATE :ohcobid_framework:default@PreBuild...  [39m
+> hvigor [32mFinished :entry:ohosTest@CreateModuleInfo... after 3 ms [39m
+> hvigor [32mFinished :entry:ohosTest@PreCheckSyscap... after 1 ms [39m
+> hvigor [32mUP-TO-DATE :entry:ohosTest@GenerateUnitTestTemplate...  [39m
+> hvigor [32mFinished :entry:ohosTest@GeneratePkgContextInfo... after 6 ms [39m
+> hvigor [32mUP-TO-DATE :ohcobid_framework:default@CreateHarBuildProfile...  [39m
+> hvigor [32mUP-TO-DATE :ohcobid_framework:default@GenerateUnitTestTemplate...  [39m
+> hvigor [32mUP-TO-DATE :entry:ohosTest@ProcessRouterMap...  [39m
+> hvigor [32mUP-TO-DATE :entry:ohosTest@ProcessShareConfig...  [39m
+> hvigor [32mFinished :entry:ohosTest@ProcessStartupConfig... after 2 ms [39m
+> hvigor [32mUP-TO-DATE :entry:ohosTest@CreateBuildProfile...  [39m
+> hvigor [32mUP-TO-DATE :ohcobid_framework:default@MergeProfile...  [39m
+> hvigor [32mUP-TO-DATE :entry:ohosTest@GenerateLoaderJson...  [39m
+> hvigor [32mUP-TO-DATE :entry:ohosTest@MergeProfile...  [39m
+> hvigor [32mUP-TO-DATE :entry:ohosTest@ProcessProfile...  [39m
+> hvigor [32mFinished :entry:ohosTest@UnitTestProcessProfile... after 2 ms [39m
+> hvigor [32mUP-TO-DATE :entry:ohosTest@ProcessResource...  [39m
+> hvigor [33mWARN: Warning: 'start_window_background' conflict, first declared.
+at D:\OH-CoBid-Lite\ohos-app\entry\src\ohosTest\resources\base\element\color.json
+but declared again.
+at D:\OH-CoBid-Lite\ohos-app\entry\src\main\resources\base\element\color.json
+[39m
+> hvigor [32mFinished :entry:ohosTest@CompileResource... after 149 ms [39m
+> hvigor [32mFinished :entry:ohosTest@ReplaceUnitTestIndexFile... after 3 ms [39m
+> hvigor [32mFinished :entry:ohosTest@BuildUnitTestHook... after 1 ms [39m
+> hvigor [91mERROR: Failed :entry:ohosTest@UnitTestArkTS... [39m
+> hvigor [91mERROR: [31m10906403 ArkTS Compiler Error
+Error Message: Page 'D:/OH-CoBid-Lite/ohos-app/entry/src/ohosTest/ets/pages/DistributedDemo.ets' does not exist. [39m
+
+[31m* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --debug option to get more log output.
+[39m
+> hvigor [91mERROR: BUILD FAILED in 3 s 162 ms [39m
+
+21 tasks in total: 8 executed, 13 up-to-date

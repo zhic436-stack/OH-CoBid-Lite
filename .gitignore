@@ -70,6 +70,11 @@ id_ed25519*
 media/
 
 *.log
+# **证据日志要留**（2026-10-28 修）：`*.log` 曾经把 `docs/evidence/` 下的
+# 构建/测试日志一起排除了，而那 5 个文件是文档里点名的证据 ——
+# 本机看着在、评委 clone 下来没有，`check_doc_paths` 因此在干净 clone 里红。
+!docs/evidence/*.log
+!engine/EVIDENCE-RUNS/**/*.log
 ohos-app/BUILD.log
 ohos-app/.hvigor/
 ohos-app/**/build/

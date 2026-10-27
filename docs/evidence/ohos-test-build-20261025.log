@@ -1,0 +1,120 @@
+> hvigor [33mWARN: The project has not explicitly set the 'targetSdkVersion' version at build-profile.json5. It is recommended to configure it. Reference: https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-build-profile-app#section45865492619[39m
+> hvigor [32mUP-TO-DATE :entry:ohosTest@PreBuild...  [39m
+> hvigor [32mUP-TO-DATE :ohcobid_framework:default@PreBuild...  [39m
+> hvigor [32mFinished :entry:ohosTest@CreateModuleInfo... after 1 ms [39m
+> hvigor [32mUP-TO-DATE :entry:ohosTest@GenerateMetadata...  [39m
+> hvigor [32mFinished :entry:ohosTest@PreCheckSyscap... after 1 ms [39m
+> hvigor [32mUP-TO-DATE :entry:ohosTest@GenerateOhosTestTemplate...  [39m
+> hvigor [32mFinished :entry:ohosTest@GeneratePkgContextInfo... after 5 ms [39m
+> hvigor [32mUP-TO-DATE :entry:ohosTest@GeneratePkgSdkInfo...  [39m
+> hvigor [32mFinished :entry:ohosTest@ProcessIntegratedHsp... after 1 ms [39m
+> hvigor [32mUP-TO-DATE :ohcobid_framework:default@CreateHarBuildProfile...  [39m
+> hvigor [32mFinished :ohcobid_framework:default@ConfigureCmake... after 1 ms [39m
+> hvigor [32mUP-TO-DATE :ohcobid_framework:default@MergeProfile...  [39m
+> hvigor [32mFinished :entry:ohosTest@SyscapTransform... after 1 ms [39m
+> hvigor [32mUP-TO-DATE :entry:ohosTest@ProcessRouterMap...  [39m
+> hvigor [32mUP-TO-DATE :entry:ohosTest@ProcessShareConfig...  [39m
+> hvigor [32mFinished :entry:ohosTest@ProcessStartupConfig... after 1 ms [39m
+> hvigor [32mUP-TO-DATE :entry:ohosTest@CreateBuildProfile...  [39m
+> hvigor [32mFinished :ohcobid_framework:default@BuildNativeWithCmake... after 1 ms [39m
+> hvigor [32mUP-TO-DATE :entry:ohosTest@MergeProfile...  [39m
+> hvigor [32mUP-TO-DATE :entry:ohosTest@GenerateLoaderJson...  [39m
+> hvigor [32mFinished :entry:ohosTest@ConfigureCmake... after 1 ms [39m
+> hvigor [32mFinished :ohcobid_framework:default@BuildNativeWithNinja... after 1 ms [39m
+> hvigor [32mUP-TO-DATE :entry:ohosTest@MakePackInfo...  [39m
+> hvigor [32mUP-TO-DATE :entry:ohosTest@ProcessProfile...  [39m
+> hvigor [32mFinished :entry:ohosTest@BuildNativeWithCmake... after 1 ms [39m
+> hvigor [32mUP-TO-DATE :ohcobid_framework:default@ProcessLibs...  [39m
+> hvigor [32mUP-TO-DATE :entry:ohosTest@ProcessResource...  [39m
+> hvigor [32mUP-TO-DATE :ohcobid_framework:default@DoNativeStrip...  [39m
+> hvigor [32mUP-TO-DATE :entry:ohosTest@CompileResource...  [39m
+> hvigor [32mFinished :entry:ohosTest@BuildNativeWithNinja... after 1 ms [39m
+> hvigor [32mFinished :entry:ohosTest@OhosTestBuildJS... after 2 ms [39m
+> hvigor [32mUP-TO-DATE :entry:ohosTest@ProcessLibs...  [39m
+> hvigor [32mUP-TO-DATE :entry:ohosTest@DoNativeStrip...  [39m
+> hvigor [32mUP-TO-DATE :entry:ohosTest@CacheNativeLibs...  [39m
+> hvigor [33mWARN: [33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:106:51
+ 'encode' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:145:53
+ 'decode' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:165:18
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:180:18
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:208:18
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:213:19
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:255:19
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:256:19
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:292:31
+ The 'abilityConnectionManager' API is supported since SDK version 18. However, the current compatible SDK version is 5.0.0(12).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:292:56
+ The 'createAbilityConnectionSession' API is supported since SDK version 18. However, the current compatible SDK version is 5.0.0(12).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:292:56
+ To use this API, you need to apply for the permissions: ohos.permission.INTERNET and ohos.permission.GET_NETWORK_INFO and ohos.permission.SET_NETWORK_INFO and
+ohos.permission.DISTRIBUTED_DATASYNC
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:292:56
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:306:5
+ The 'abilityConnectionManager' API is supported since SDK version 18. However, the current compatible SDK version is 5.0.0(12).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:306:30
+ The 'on' API is supported since SDK version 18. However, the current compatible SDK version is 5.0.0(12).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:308:55
+ The 'data' API is supported since SDK version 18. However, the current compatible SDK version is 5.0.0(12).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:313:5
+ The 'abilityConnectionManager' API is supported since SDK version 18. However, the current compatible SDK version is 5.0.0(12).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:313:30
+ The 'on' API is supported since SDK version 18. However, the current compatible SDK version is 5.0.0(12).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:317:11
+ The 'abilityConnectionManager' API is supported since SDK version 18. However, the current compatible SDK version is 5.0.0(12).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:317:36
+ The 'connect' API is supported since SDK version 18. However, the current compatible SDK version is 5.0.0(12).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:393:18
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[39m
+> hvigor [32mFinished :entry:ohosTest@OhosTestCompileArkTS... after 2 s 447 ms [39m
+> hvigor [32mFinished :entry:ohosTest@OhosTestCopyMockConfigJson... after 1 ms [39m
+> hvigor [32mFinished :entry:ohosTest@GeneratePkgModuleJson... after 2 ms [39m
+> hvigor [32mFinished :entry:ohosTest@ProcessCompiledResources... after 1 ms [39m
+> hvigor [32mFinished :entry:ohosTest@PackageHap... after 328 ms [39m
+> hvigor [32mFinished :entry:ohosTest@PackingCheck... after 3 ms [39m
+> hvigor [33mWARN: Will skip sign 'hos_hap'. No signingConfigs profile is configured in current project.
+             If needed, configure the signingConfigs in D:\OH-CoBid-Lite\ohos-app\build-profile.json5.[39m
+> hvigor [32mFinished :entry:ohosTest@SignHap... after 1 ms [39m
+> hvigor [32mFinished :entry:ohosTest@CollectDebugSymbol... after 1 ms [39m
+> hvigor [32mFinished :entry:assembleHap... after 1 ms [39m
+> hvigor [32mBUILD SUCCESSFUL in 5 s 306 ms [39m
+
+43 tasks in total: 22 executed, 21 up-to-date

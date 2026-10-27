@@ -1,0 +1,178 @@
+> hvigor [33mWARN: The project has not explicitly set the 'targetSdkVersion' version at build-profile.json5. It is recommended to configure it. Reference: https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-build-profile-app#section45865492619[39m
+> hvigor [32mUP-TO-DATE :entry:default@PreBuild...  [39m
+> hvigor [32mUP-TO-DATE :ohcobid_framework:default@PreBuild...  [39m
+> hvigor [32mFinished :entry:default@CreateModuleInfo... after 1 ms [39m
+> hvigor [32mUP-TO-DATE :entry:default@GenerateMetadata...  [39m
+> hvigor [32mFinished :entry:default@PreCheckSyscap... after 1 ms [39m
+> hvigor [32mFinished :entry:default@GeneratePkgContextInfo... after 5 ms [39m
+> hvigor [32mUP-TO-DATE :entry:default@GeneratePkgSdkInfo...  [39m
+> hvigor [32mFinished :entry:default@ProcessIntegratedHsp... after 1 ms [39m
+> hvigor [32mUP-TO-DATE :ohcobid_framework:default@CreateHarBuildProfile...  [39m
+> hvigor [32mFinished :ohcobid_framework:default@ConfigureCmake... after 1 ms [39m
+> hvigor [32mUP-TO-DATE :ohcobid_framework:default@MergeProfile...  [39m
+> hvigor [32mFinished :entry:default@SyscapTransform... after 7 ms [39m
+> hvigor [32mUP-TO-DATE :entry:default@ProcessRouterMap...  [39m
+> hvigor [32mUP-TO-DATE :entry:default@ProcessShareConfig...  [39m
+> hvigor [32mFinished :entry:default@ProcessStartupConfig... after 1 ms [39m
+> hvigor [32mUP-TO-DATE :entry:default@CreateBuildProfile...  [39m
+> hvigor [32mFinished :ohcobid_framework:default@BuildNativeWithCmake... after 1 ms [39m
+> hvigor [32mUP-TO-DATE :entry:default@MergeProfile...  [39m
+> hvigor [32mUP-TO-DATE :entry:default@GenerateLoaderJson...  [39m
+> hvigor [32mFinished :entry:default@ConfigureCmake... after 1 ms [39m
+> hvigor [32mFinished :ohcobid_framework:default@BuildNativeWithNinja... after 1 ms [39m
+> hvigor [32mUP-TO-DATE :entry:default@MakePackInfo...  [39m
+> hvigor [32mUP-TO-DATE :entry:default@ProcessProfile...  [39m
+> hvigor [32mFinished :entry:default@BuildNativeWithCmake... after 1 ms [39m
+> hvigor [32mUP-TO-DATE :ohcobid_framework:default@ProcessLibs...  [39m
+> hvigor [32mUP-TO-DATE :entry:default@ProcessResource...  [39m
+> hvigor [32mUP-TO-DATE :ohcobid_framework:default@DoNativeStrip...  [39m
+> hvigor [32mUP-TO-DATE :entry:default@CompileResource...  [39m
+> hvigor [32mFinished :entry:default@BuildNativeWithNinja... after 1 ms [39m
+> hvigor [32mFinished :entry:default@BuildJS... after 3 ms [39m
+> hvigor [32mUP-TO-DATE :entry:default@ProcessLibs...  [39m
+> hvigor [32mUP-TO-DATE :entry:default@DoNativeStrip...  [39m
+> hvigor [32mUP-TO-DATE :entry:default@CacheNativeLibs...  [39m
+> hvigor [33mWARN: [33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/Mt19937.ets:23:50
+ The system capacity of this api 'createMd' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/Mt19937.ets:23:50
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/Mt19937.ets:25:36
+ 'encode' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/Mt19937.ets:27:6
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/Mt19937.ets:28:47
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:112:51
+ 'encode' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:151:53
+ 'decode' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:179:18
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:194:18
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:224:18
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:229:19
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:271:19
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:272:19
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:308:31
+ The 'abilityConnectionManager' API is supported since SDK version 18. However, the current compatible SDK version is 5.0.0(12).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:308:56
+ The 'createAbilityConnectionSession' API is supported since SDK version 18. However, the current compatible SDK version is 5.0.0(12).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:308:56
+ To use this API, you need to apply for the permissions: ohos.permission.INTERNET and ohos.permission.GET_NETWORK_INFO and ohos.permission.SET_NETWORK_INFO and
+ohos.permission.DISTRIBUTED_DATASYNC
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:308:56
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:322:5
+ The 'abilityConnectionManager' API is supported since SDK version 18. However, the current compatible SDK version is 5.0.0(12).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:322:30
+ The 'on' API is supported since SDK version 18. However, the current compatible SDK version is 5.0.0(12).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:324:55
+ The 'data' API is supported since SDK version 18. However, the current compatible SDK version is 5.0.0(12).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:329:5
+ The 'abilityConnectionManager' API is supported since SDK version 18. However, the current compatible SDK version is 5.0.0(12).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:329:30
+ The 'on' API is supported since SDK version 18. However, the current compatible SDK version is 5.0.0(12).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:333:11
+ The 'abilityConnectionManager' API is supported since SDK version 18. However, the current compatible SDK version is 5.0.0(12).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:333:36
+ The 'connect' API is supported since SDK version 18. However, the current compatible SDK version is 5.0.0(12).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:421:18
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:733:15
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:734:15
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:742:15
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:746:9
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/entry/src/main/ets/pages/Index.ets:50:29
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/entry/src/main/ets/pages/Index.ets:105:50
+ 'decodeWithStream' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/entry/src/main/ets/pages/Index.ets:149:10
+ 'decodeWithStream' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/entry/src/main/ets/pages/Index.ets:162:10
+ 'decodeWithStream' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/entry/src/main/ets/pages/Index.ets:262:15
+ 'AlertDialog' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/entry/src/main/ets/pages/Index.ets:262:27
+ 'show' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/entry/src/main/ets/pages/Index.ets:270:27
+ 'getContext' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/entry/src/main/ets/pages/Index.ets:278:22
+ 'pushUrl' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/entry/src/main/ets/pages/DistributedDemo.ets:51:19
+ 'getContext' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/entry/src/main/ets/pages/DistributedDemo.ets:90:38
+ 'getContext' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: D:/OH-CoBid-Lite/ohos-app/entry/src/main/ets/pages/DistributedDemo.ets:160:46
+ 'getContext' has been deprecated.
+[39m[39m
+[39m
+> hvigor [32mFinished :entry:default@CompileArkTS... after 2 s 800 ms [39m
+> hvigor [32mUP-TO-DATE :entry:default@GeneratePkgModuleJson...  [39m
+> hvigor [32mFinished :entry:default@ProcessCompiledResources... after 1 ms [39m
+> hvigor [32mFinished :entry:default@PackageHap... after 371 ms [39m
+> hvigor [32mFinished :entry:default@PackingCheck... after 5 ms [39m
+> hvigor [33mWARN: Will skip sign 'hos_hap'. No signingConfigs profile is configured in current project.
+             If needed, configure the signingConfigs in D:\OH-CoBid-Lite\ohos-app\build-profile.json5.[39m
+> hvigor [32mFinished :entry:default@SignHap... after 2 ms [39m
+> hvigor [32mFinished :entry:default@CollectDebugSymbol... after 1 ms [39m
+> hvigor [32mFinished :entry:assembleHap... after 1 ms [39m
+> hvigor [32mBUILD SUCCESSFUL in 5 s 967 ms [39m
+
+41 tasks in total: 20 executed, 21 up-to-date

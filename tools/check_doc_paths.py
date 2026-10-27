@@ -42,6 +42,8 @@ from __future__ import annotations
 
 import glob
 import os
+import shutil
+import subprocess
 import re
 import sys
 from pathlib import Path
@@ -118,8 +120,52 @@ def main(argv: list[str]) -> int:
             print(f"    · {p}")
             print(f"      理由：{ALLOW[p]}")
 
+    # ---- 存在但**没进仓库**：本机绿、评委 clone 下来红 ----
+    #
+    # 2026-10-28 干净 clone 验证时踩到的：`docs/evidence/ohos-build-20261025.log`
+    # 在磁盘上存在，`*.log` 却把它挡在仓库外。于是**本机闸门说 ✓，clone 里说 ✗** ——
+    # 这个闸门验的是我的工作区，不是我要交付的东西。
+    #
+    # 对照 `tests/test_code_scale_denominator.py::test_every_counted_file_is_git_tracked`
+    # （那个管规模数的分母）。这里是同一类守卫，管文档引用的路径。
+    untracked: dict[str, set[str]] = {}
+    if shutil.which("git") and (ROOT / ".git").exists():
+        proc = subprocess.run(
+            ["git", "ls-files"], cwd=ROOT, capture_output=True, text=True,
+            encoding="utf-8", errors="replace",
+        )
+        if proc.returncode == 0:
+            tracked = {ln.strip() for ln in proc.stdout.splitlines() if ln.strip()}
+            for fp in SCAN:
+                if not fp.is_file():
+                    continue
+                try:
+                    text = fp.read_text(encoding="utf-8")
+                except OSError:
+                    continue
+                rel = fp.relative_to(ROOT).as_posix()
+                for m in PATH_RE.finditer(text):
+                    cited = m.group(1)
+                    if "*" in cited or "..." in cited:
+                        continue
+                    if cited in ALLOW:
+                        continue
+                    if (ROOT / cited).exists() and cited not in tracked:
+                        untracked.setdefault(cited, set()).add(rel)
+
     print()
-    if bad:
+    if untracked:
+        print(f"  ✗ {len(untracked)} 条路径**存在但没进仓库**（本机绿、clone 红）：")
+        for pth in sorted(untracked):
+            print(f"    · {pth}")
+            for w in sorted(untracked[pth])[:2]:
+                print(f"        被 {w} 引用")
+        print()
+        print("  ⇒ 常见原因：`.gitignore` 把它挡了（比如 `*.log`）。")
+        print("     证据文件被静默排除，会出现「本机看着在、评委 clone 下来没有」。")
+
+    print()
+    if bad or untracked:
         print(f"  ✗ {len(bad)} 条路径不存在：")
         for p in sorted(bad):
             print(f"    · {p}")
