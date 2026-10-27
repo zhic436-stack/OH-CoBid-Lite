@@ -116,7 +116,8 @@ results/<name>.json + logs/<name>.{log,jsonl}
 
 **尚未实现 / 已知边界**：
 
-- **DSoftBus 端到端**：Python 侧桥接层已实现并测试；设备侧 ArkTS 网关
+- **「DSoftBus 端到端」尚未打通**（这是已知缺口，不是已完成项）：
+  Python 侧桥接层已实现并测试；设备侧 ArkTS 网关
   **已编译、已上机、真调到系统 API**（2026-10-25）。**但 DSoftBus 会话收发仍未跑通** ——
   双模拟器各自 NAT，`nStackX` 组播发现不通。**真实跨设备改走 TCP 桥**（设备发起的 A→B 连接，
   已与 Python 逐位一致）。详见 `docs/C14-C15-DUAL-EMULATOR-RESULT.md` 与 `docs/3B-DEVICE-INITIATED-P2P.md`；

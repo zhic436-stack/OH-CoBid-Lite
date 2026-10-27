@@ -341,7 +341,9 @@ python tools/dashboard_v2_server.py     # v2（展示层升级版）
 | **170.0 对 1413.4** | 平均 tokens，G3 约为 G2 Debate 的 **1/8** | 同上主结果表 |
 | **0.9333 提升到 1.0000** | 冷启动死锁修复前后：修复前 30 个任务、2 个种子共 60 次任务全被同一个 Agent 抢走，修完参与分布正常 | 同上 |
 | **鸿蒙端已实际运行** | **原生 ArkTS 应用**（ArkUI + `@ohos.net.http`，无 WebView）**依次真编、装机、前台运行**在 **OpenHarmony 7.0.0.105(26.0.0) 鸿蒙镜像**（`hdc list targets` = `127.0.0.1:5555`；`aa dump` = `state #FOREGROUND`）。功能：连接主机只读控制台、看 Transport / Agent 拓扑 / Consensus·Lock、一键拉**服务端访问留证**、**离线演示**（随包真实快照 + 六行真实对比条）、**发起一次协商**（需主机 `--allow-run`，二次确认，主机侧留审计）。工程自检：结构 **87** · 契约 **15** · 逻辑 **10** 全绿；`canonical pytest -q` **709 passed** | [`DEVICE-RUN-EVIDENCE.md`](deliverables/converged-submission-rc2/DEVICE-RUN-EVIDENCE.md) · [`evidence/harmonyos-offline-demo.png`](deliverables/converged-submission-rc2/evidence/harmonyos-offline-demo.png) · [`evidence/`](deliverables/converged-submission-rc2/evidence) |
-| **跨节点传输层已验证** | 冻结的桥 `bridge-channel-v1.0-verified` → **`ff9af2c`**（旧材料里的 `cb285c3` 是历史重写前的同一提交） + DSoftBus 正式 run：`G3_ohcobid_full` **实发 4 条 / 808 字节，`broadcast_drops = 0`**，`criteria_passed = true`；L3 双端另有 hichain 信任 + CoAP 发现 + 双向 17 字节定向载荷 | [`results/l4-dsoftbus-formal-20261006.json`](results/l4-dsoftbus-formal-20261006.json) · [`adapters/ohos/evidence/qemu-runs/`](adapters/ohos/evidence/qemu-runs) |
+| **跨设备证据 ①：原生双模拟器**（链路是 **TCP 桥**，**不是** DSoftBus） | 两个 OpenHarmony 模拟器各装一份原生 App，**设备 A 自己发起 `connect`** 到 B；对端结论与独立 Python 验算 **`diff_count = 0`** | [`results/cross-node-agent-result.json`](results/cross-node-agent-result.json) |
+| **跨设备证据 ②：QEMU 兼容栈**（链路是**真 DSoftBus**，但端点**不是**原生 App） | hichain 互信 + CoAP 发现 + 定向投递；**4 条 / 808 字节 / `broadcast_drops = 0`**，`criteria_passed = true` | [`results/l4-dsoftbus-formal-20261006.json`](results/l4-dsoftbus-formal-20261006.json) · [`adapters/ohos/evidence/qemu-runs/`](adapters/ohos/evidence/qemu-runs) |
+| **⚠️ 这两条拼不成一句话** | **没有任何一条同时满足「两端都是原生 App」且「链路是 DSoftBus」**。缺的正是这个交叉点。逐条边界见 [`CROSS-DEVICE-CLAIMS.md`](docs/CROSS-DEVICE-CLAIMS.md) | 同上 |
 
 主结果表：
 

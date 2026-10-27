@@ -116,6 +116,9 @@ CHECKS = [
     # 端侧协商逻辑：在 Node 里跑真的 .ets 源码。
     # 本机没有模拟器在跑，所以「能编译」是唯一的自动保证 —— 而编译通过不等于判得对。
     ("端侧逻辑", [sys.executable, "tools/check_device_logic.py"]),
+    # 跨设备两类证据不能拼成一句：端点与链路都不同（原生App+TCP桥 / 兼容栈+DSoftBus）。
+    # 这个仓库真的拼过一次（README 一格并排列了桥与 DSoftBus run），所以要有闸门。
+    ("跨设备不拼接", [sys.executable, "tools/check_cross_device_claims.py", "--strict"]),
     ("安全演示可跑", [sys.executable, "tools/demo_secure.py", "--brief"]),
 ]
 TESTS = ("全量测试", [sys.executable, "-m", "pytest", "tests/", "-q"])
