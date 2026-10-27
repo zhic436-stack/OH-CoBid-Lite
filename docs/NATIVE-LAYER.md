@@ -316,6 +316,69 @@ const back = String(await store.get('vdr_state'));  // → 逐字相同
 但同步需要第二台互信设备 —— 那个条件本环境不满足（见下方边界表）。
 **这两件事不能混说**，所以这条卡片显示的是「写与读回一致」，不是「已同步到对端」。
 
+
+## 三之九、权限申请顺序修好之后，软总线设备发现才真的跑起来
+
+评审第 7 条说「无软总线 API 直调」。查代码发现**直调是有的** ——
+`@kit.DistributedServiceKit` 的 `distributedDeviceManager.createDeviceManager()`
+和 `abilityConnectionManager` 都在 `DSoftBusGateway.ets` 里真调用。
+
+**但设备上看不到它生效**，日志是：
+
+    E A0c0b1/gateway: startDiscovering failed (继续启动桥): Permission verification failed
+
+### 根因：权限申请与使用顺序反了
+
+`ohos.permission.DISTRIBUTED_DATASYNC` 是 **user_grant** 权限 ——
+`module.json5` 里声明只代表「我要用」，**运行时还得让用户同意一次**。
+
+而那个运行时申请原先只写在 `DistributedDemo` 这个页面里（用户点进去才执行）。
+网关却在 `EntryAbility.onWindowStageCreate` 里**自动启动** ——
+早于任何页面。于是每次冷启动，网关调 `startDiscovering` 时权限都还没批，被系统直接拒。
+
+**顺序是：先申请，拿到结果，再起网关。**
+
+### 修好之后
+
+`EntryAbility.onWindowStageCreate` 现在是：
+
+```typescript
+const granted = await this.ensureDistributedPermission();   // ① 先要权限
+logI('ability', `DISTRIBUTED_DATASYNC granted=${granted}`);
+const server = new BridgeServer(this.context);              // ② 再起网关
+```
+
+设备实测（点「允许」之后）：
+
+    ability: DISTRIBUTED_DATASYNC granted=true
+    DiscCoap: coap start active discovery succ, filters=192
+    DiscBle: BleStartActiveDiscovery# start active discovery
+    gateway: startDiscovering issued (discoverTargetType=1)
+    nStackXCoAP: first time for device discover
+
+**`startDiscovering` 成功了，CoAP 与 BLE 两条发现栈都在扫。**
+
+截图：`docs/evidence/screens/16-discovery-unlocked.png`
+
+### 这条能说明什么，不能说明什么
+
+**能说明**：
+- `distributedDeviceManager` 的**直调是生效的**（不是纸面代码）
+- 软总线的**发现栈真的在跑**（CoAP + BLE 都有系统日志）
+- 之前「发现失败」是**项目自己的权限顺序 bug**，不是环境不支持
+
+**不能说明**：
+- **没有发现到对端设备** —— 本机是第一台，模拟器网络里没有第二台可被发现的鸿蒙设备
+- **没有建立会话** —— 会话需要 hichain 互信对端，那个条件仍不满足
+
+**这两件事必须分开**：发现栈在跑 ≠ 发现了设备 ≠ 建立了会话。
+
+### 这一条的性质
+
+**评审说「无软总线 API 直调」，我查完发现直调有、但被一个权限 bug 挡住了。**
+修好之后它才真的跑起来。**这属于「评审的观察对，但归因不准」** ——
+不是「没做」，是「做了但有个 bug 让它看起来没做」。
+
 ## 三、没做到的那一步：后台服务
 
 **想做的事**：把服务端挪进 `AppServiceExtensionAbility`，让**界面关掉后服务仍然活着**。
