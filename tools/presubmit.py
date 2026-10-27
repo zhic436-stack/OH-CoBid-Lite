@@ -140,6 +140,10 @@ CHECKS = [
     # 文档里反引号写的**仓库内路径**（results/ src/ docs/ ...）存在吗。
     # 这类路径 check_links 管不到 —— 2026-10-28 一次扫出 5 处真错。
     ("文档路径存在", [sys.executable, "tools/check_doc_paths.py", "--strict"]),
+    # **根因闸门**：三次「闸门验的是工作区」的坑（规模数 / 分母 / 文档路径），
+    # 不再逐个补 git 检查，而是一条盯着「有没有未跟踪的源文件」。
+    # 放在最后：前面都过了，才提醒你「先把这些提交了再来」。
+    ("工作区无未跟踪", [sys.executable, "tools/check_worktree_clean.py", "--strict"]),
     # 不读标准答案的校验能力：把「结构性保证」与「检出能力」分开量。
     # 它会自检「不读答案的门不该比读答案的门更严」，逻辑反了就退出 1。
     ("不读答案的校验", [sys.executable, "tools/no_expected_baseline.py"]),
