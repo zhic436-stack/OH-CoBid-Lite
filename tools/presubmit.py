@@ -81,6 +81,9 @@ CHECKS = [
     # 证据索引覆盖：docs/ 里的证据类文档有没有进 deliverables/。
     # 2026-10-27 连续发现三处「跑通了但没写」——现有闸门一条都抓不到。
     ("证据索引覆盖", [sys.executable, "tools/check_evidence_coverage.py", "--strict"]),
+    # PPT 文字溢出估算：本机没有 LibreOffice 渲染不了，只能按字号与框宽估。
+    # 它抓到过东西（造一份小框塞长文的测试，需要 12.13in / 框高 0.40in，报出）。
+    ("PPT 文字溢出", [sys.executable, "tools/check_deck_layout.py", "--strict"]),
     ("现场演示可跑", [sys.executable, "tools/demo_live.py"]),
     ("安全演示可跑", [sys.executable, "tools/demo_secure.py", "--brief"]),
 ]
