@@ -91,6 +91,10 @@ CHECKS = [
     # 文档自己声明的计量值（「实际 N 字符」）要用脚本真数一遍。
     # 2026-10-27 报名文案的字符数全是猜的，而正文还写着「给实际字符数」。
     ("声明的计量值", [sys.executable, "tools/check_declared_counts.py", "--strict"]),
+    # **闸门的闸门**：给每道闸门注入一个坏样本，确认它真的会红。
+    # 这个仓库栽过两次「闸门不可靠」（假绿 / 假红），两种都让人不再信任闸门。
+    # 它跑得快（< 2s），但要把注入的临时文件清干净 —— 脚本自己负责。
+    ("闸门的闸门", [sys.executable, "tools/meta_gate_check.py", "--brief"]),
     # PPT 文字溢出估算：本机没有 LibreOffice 渲染不了，只能按字号与框宽估。
     # 它抓到过东西（造一份小框塞长文的测试，需要 12.13in / 框高 0.40in，报出）。
     ("PPT 文字溢出", [sys.executable, "tools/check_deck_layout.py", "--strict"]),
