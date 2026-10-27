@@ -122,6 +122,7 @@ A00c0b/OCEVT: appevent FRAME rc=0 in=1600 out=1600
 | 用了哪些鸿蒙 API、到哪一层 | [`OHOS-SCOREBOARD`](docs/OHOS-SCOREBOARD.md) |
 | 原生层做过什么、踩过什么 | [`NATIVE-TIMELINE`](docs/NATIVE-TIMELINE.md)（总账）|
 | **设备侧性能与稳定性实测** | [`DEVICE-PERFORMANCE`](docs/DEVICE-PERFORMANCE.md)（启动 / 内存 / 吞吐 / 断连 / 长时运行）|
+| **实现难度具体难在哪** | [`IMPLEMENTATION-DIFFICULTY`](docs/IMPLEMENTATION-DIFFICULTY.md)（114,431 行怎么分布 / 四个真难点 / 四条边界实测）|
 | 某个数字怎么来的 | [`NUMBER-PROVENANCE`](docs/NUMBER-PROVENANCE.md) |
 | 十条主张的证据对照 | [`CLAIM-EVIDENCE-MATRIX`](docs/CLAIM-EVIDENCE-MATRIX.md) |
 | 消融与机制归因 | [`PER-TASK-MATRIX-AND-ABLATION`](docs/PER-TASK-MATRIX-AND-ABLATION.md) |
