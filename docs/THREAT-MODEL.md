@@ -176,7 +176,7 @@
 - 诚实路径下，`_send(..., sender=checker.agent_id, ..., result.to_payload())` 而
   `result = cross_check(checker.agent_id, selected_id, outcome)`，
   **载荷与信封由同一处构造**，五条绑定恒成立；全程 loopback、无伪造发送者；
-- 新增测试断言「诚实消息零拒绝」，全量 776 项测试通过。
+- 新增测试断言「诚实消息零拒绝」，全量 787 项测试通过。
 
 **⇒ 1926 个结果 json 一个字节没动**（本次未重跑实验，也未改 `results/`）。
 

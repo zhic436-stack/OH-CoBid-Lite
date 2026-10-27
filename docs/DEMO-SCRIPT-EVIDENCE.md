@@ -100,7 +100,7 @@
 ```bash
 python tools/demo_g3.py          # 一次协商，零凭据、零模型调用
 python tools/demo_vdr.py          # 一条异议的生命周期
-python -m pytest tests/ -q       # 776 项测试
+python -m pytest tests/ -q       # 787 项测试
 ```
 
 **为什么能离线**：`demo_g3.py` 用固定的任务与固定的 Agent 响应，走完整的协议路径，
