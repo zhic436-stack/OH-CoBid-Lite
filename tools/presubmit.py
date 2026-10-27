@@ -137,6 +137,9 @@ CHECKS = [
     # **文档里写的命令，对应的文件存在吗。** 查链接查不到这一层。
     # 2026-10-28 抓到一条 `python tools/run_e2e.py` —— 那个工具根本不存在。
     ("文档命令存在", [sys.executable, "tools/check_doc_commands.py", "--strict"]),
+    # 文档里反引号写的**仓库内路径**（results/ src/ docs/ ...）存在吗。
+    # 这类路径 check_links 管不到 —— 2026-10-28 一次扫出 5 处真错。
+    ("文档路径存在", [sys.executable, "tools/check_doc_paths.py", "--strict"]),
     # 不读标准答案的校验能力：把「结构性保证」与「检出能力」分开量。
     # 它会自检「不读答案的门不该比读答案的门更严」，逻辑反了就退出 1。
     ("不读答案的校验", [sys.executable, "tools/no_expected_baseline.py"]),

@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""文档里反引号写的**仓库内路径**，真的存在吗？
+
+## 这个闸门怎么来的（2026-10-28）
+
+`check_links.py` 查 `[文字](链接)` 形式；`check_doc_commands.py` 查 `python tools/*.py`。
+但文档里绝大多数路径是**反引号里的裸路径**：
+
+    `src/ohcobid/llm/openai_compatible.py`
+    `results/h20-13_16-s1/e2e_tasks/hard_lin_03_...json`
+
+这两类之前**没有任何闸门查**。手扫一遍抓到 5 处真错：
+
+| 文档写的 | 实际 |
+|---|---|
+| `src/ohcobid/clients/openai_compatible.py` | 在 `llm/` 不在 `clients/` |
+| `results/l4-dsoftbus-formal-20261006.json/l3-report.json` | 一个路径被拼成了两段 |
+| `results/h20-1_4-s1/.../hard_lin_03_...` | `hard_lin_03` 在 `13_16` 分片里 |
+| `ohos-app/entry/.../common/DSoftBusGateway.ets` | 后来移进框架模块 |
+| `results/family-dimension.json` | **从未产出过**（已改成明说） |
+
+**⇒ 文档让人去核，路径就得是对的。** 指错了比不指更糟 —— 读者点开是空的。
+
+## 豁免表（显式，不是静默忽略）
+
+有两类路径**故意不在本仓库**：
+
+1. **历史记录引用了别的代码树**（`converged-submission-rc2` 那次 run 产出的
+   `src/cli.py` / `tests/test_cli.py` / planner 记录）；
+2. **更正说明里引用「以前那个路径」**（为了说清「它现在不在这儿了」）。
+
+这两类写进 `ALLOW`，**每条都带理由**，并在输出里列出来 —— 豁免是可见的，不是偷偷跳过。
+
+## 用法
+
+    python tools/check_doc_paths.py
+    python tools/check_doc_paths.py --strict
+"""
+
+from __future__ import annotations
+
+import glob
+import os
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+#: 反引号里的仓库内路径（顶层目录白名单 + 扩展名）
+PATH_RE = re.compile(
+    r"`((?:results|datasets|adapters|engine|ohos-app|src|tests|docs|deliverables|tools)"
+    r"/[A-Za-z0-9_\-./]+\.[A-Za-z0-9]{1,6})`"
+)
+
+SCAN = [ROOT / "README.md"] + sorted((ROOT / "deliverables").glob("*.md")) + sorted(
+    (ROOT / "docs").glob("*.md")
+)
+
+#: 故意不在本仓库的路径 —— **每条都要写清为什么**。
+#: 输出里会把这张表列出来，免得「豁免」变成「不查」。
+ALLOW: dict[str, str] = {
+    "src/cli.py":
+        "历史记录：那是 converged-submission-rc2 那次 run 在另一棵树里产出的文件，"
+        "docs 引用的是当时的 git 日志，不是本仓库的路径",
+    "tests/test_cli.py":
+        "同上 —— converged-submission-rc2 那次 run 的交付物，不是本仓库的",
+    "results/phase3a-engineering-closure/planner-raw-persistence-proof.json":
+        "同上 —— planner 那次的运行记录，本仓库没有这个目录",
+    "results/family-dimension.json":
+        "更正说明里引用「这份文件从未产出」—— 指名道姓写它不存在，才是这个更正的意思",
+    "tools/run_e2e.py":
+        "更正说明里引用「这条命令以前写着、但它不存在」—— 引用本身就是内容",
+    "ohos-app/entry/src/main/ets/common/DSoftBusGateway.ets":
+        "更正说明里引用「它以前在这儿」—— 用它来说明「现在已经不在了」，"
+        "引用本身就是要点，不能删",
+}
+
+
+def main(argv: list[str]) -> int:
+    bad: dict[str, set[str]] = {}
+    allowed_hit: set[str] = set()
+
+    for fp in SCAN:
+        if not fp.is_file():
+            continue
+        try:
+            text = fp.read_text(encoding="utf-8")
+        except OSError:
+            continue
+        rel = fp.relative_to(ROOT).as_posix()
+        for m in PATH_RE.finditer(text):
+            p = m.group(1)
+            if "..." in p:
+                continue                      # 占位符，不是路径
+            exists = (
+                bool(list(glob.glob(str(ROOT / p)))) if "*" in p
+                else (ROOT / p.replace("/", os.sep)).exists()
+            )
+            if exists:
+                continue
+            if p in ALLOW:
+                allowed_hit.add(p)
+                continue
+            bad.setdefault(p, set()).add(rel)
+
+    print("=" * 76)
+    print("文档里反引号写的仓库内路径：存在吗")
+    print("=" * 76)
+    print(f"  扫了 {sum(1 for f in SCAN if f.is_file())} 份文档")
+    print(f"  豁免 {len(ALLOW)} 条（历史记录 / 更正引用，见下）")
+
+    if allowed_hit:
+        print()
+        print("  本次用到豁免的：")
+        for p in sorted(allowed_hit):
+            print(f"    · {p}")
+            print(f"      理由：{ALLOW[p]}")
+
+    print()
+    if bad:
+        print(f"  ✗ {len(bad)} 条路径不存在：")
+        for p in sorted(bad):
+            print(f"    · {p}")
+            for w in sorted(bad[p])[:2]:
+                print(f"        出现在 {w}")
+        print()
+        print("  ⇒ 两种改法：① 改成真实路径；② 如果那个东西**根本没产出过**，")
+        print("     就把话改成「从未产出」，并说明实际用什么替代。")
+        return 2 if "--strict" in argv else 0
+
+    print("  ✓ 所有反引号里写的仓库内路径都存在")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

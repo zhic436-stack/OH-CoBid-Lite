@@ -64,7 +64,7 @@
 | 应用启动与前台 | ✅ 成功 | `aa dump` → `state #FOREGROUND #ACTIVE` |
 | **设备发现（DSoftBus）** | ✅ 在兼容栈上成功 | L3 证据：`hichain` 信任 + CoAP 发现 |
 | **连接与数据交换（DSoftBus）** | ✅ 在兼容栈上成功 | L4：4 条 / 808 字节 / `broadcast_drops = 0` |
-| 平板参与 DSoftBus 联调 | ❌ **未做** | 缺第二台互信设备（见 `docs/adr/ADR-007-double-device-boundary.md`）|
+| 平板参与 DSoftBus 联调 | ❌ **未做** | 缺第二台互信设备（见 `docs/CROSS-DEVICE-CLAIMS.md`）|
 | 平板上的 App 走 DSoftBus | ❌ **未做** | App 只用 HTTP，不走软总线 |
 
 **注意**：设备发现与数据交换的成功是**兼容栈（QEMU + openEuler）**上的，**不是平板**。

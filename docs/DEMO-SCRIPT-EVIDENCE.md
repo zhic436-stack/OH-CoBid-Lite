@@ -42,7 +42,7 @@
 
 | 项 | 值 |
 |---|---|
-| 答案 | 见 `results/h20-1_4-s1/e2e_tasks/hard_lin_03_G3_ohcobid_full_seed1.json` |
+| 答案 | 见 `results/h20-13_16-s1/e2e_tasks/hard_lin_03_G3_ohcobid_full_seed1.json` |
 | **决策** | **`lock_disputed`** |
 | 判分 | `correct: false` |
 | 拒绝理由（原文）| **`约束不成立: eq2（左边 2.0，右边 1.0）`** |

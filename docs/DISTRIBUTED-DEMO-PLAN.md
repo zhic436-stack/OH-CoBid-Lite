@@ -32,7 +32,12 @@
 **已完成（静态可核验，全部检查通过）**：
 
 1. **补上了真正的断点**：`DSoftBusGateway.ets` 原来在 `adapters/ohos/`，**在 App 模块之外** —— ArkTS 不能跨模块 import，这才是"就差接线"的字面意思。现已复制一份到
-   `ohos-app/entry/src/main/ets/common/DSoftBusGateway.ets`（app 模块内，可 import）。
+   `ohos-app/entry/src/main/ets/common/DSoftBusGateway.ets`（当时放进 app 模块）。
+   **⚠️ 2026-10-28 更正**：后来它被**移进框架模块** ——
+   `ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets`，
+   app 侧改为 `import ... from '@ohcobid/framework'`。
+   现在 `entry/src/main/ets/common/` 里只剩 `contract.ets`；
+   上面那一行的路径**已经不存在**。
 2. **写好了演示页** `ohos-app/entry/src/main/ets/pages/DistributedDemo.ets`：
    - 接收端：`new BridgeServer()` → `start()`，收帧后回执；
    - 发送端：`new SessionHub()` → `open(peerDeviceId, ctx)` → `encodeFrame({...})` → `send(peer, frame)`；

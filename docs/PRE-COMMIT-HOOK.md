@@ -76,7 +76,8 @@ git commit --no-verify
 
 `python -m pytest tests/` 需要 **164 秒**。放进 pre-commit 会让每次提交都等三分钟，
 **实际结果是大家开始用 `--no-verify`** —— 那比没有 hook 更糟。
-测试放在提交前手动跑，或用 `tools/run-tests.ps1`（如后续添加）。
+测试放在提交前手动跑（`python -m pytest tests/ -q`）。**没有一个 `run-tests.ps1`** ——
+以前这里写着「如后续添加」，但给出一条路径就等于留了个假的。
 
 ---
 

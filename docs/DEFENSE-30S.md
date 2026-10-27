@@ -94,7 +94,7 @@
 | 900 次在 loopback | `docs/ATTRIBUTION.md` 第六节「不能核验什么」 |
 | 桥通道 4 条/808 字节 | `results/l4-dsoftbus-formal-20261006.json` |
 | L3/L4 兼容栈 | `adapters/ohos/evidence/qemu-runs/`（保留批次）|
-| 跨设备决策是 mock | `docs/DISTRIBUTION-DEMO-PLAN.md`（原文写明） |
+| 跨设备决策是 mock | `docs/DISTRIBUTED-DEMO-PLAN.md`（原文写明） |
 | 双机未联调 | 同上：缺第二台互信设备 |
 
 ---

@@ -98,7 +98,7 @@
 
 | 需要什么 | 在哪儿 |
 |---|---|
-| 鸿蒙栈图 | `docs/assets/openharmony-three-layer.svg` |
+| 鸿蒙栈图 | `docs/assets/architecture.svg`（原先写的 `openharmony-three-layer.svg` 不存在） |
 | 设备截图（前台运行）| `docs/assets/emulator-ohcobid.jpg` |
 | 原生层日志 | `docs/evidence/screens/11-native-hilog.png` |
 | 30.3x 对比图 | `docs/evidence/screens/08-native-speedup.png` |

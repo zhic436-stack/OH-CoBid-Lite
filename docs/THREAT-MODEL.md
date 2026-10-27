@@ -194,7 +194,7 @@
 
 ### ✅ 3.4 【2026-10-27 已修】入站限流
 
-原来 `rate_limit` 与 `_throttle` 只在 `src/ohcobid/clients/openai_compatible.py` ——
+原来 `rate_limit` 与 `_throttle` 只在 `src/ohcobid/llm/openai_compatible.py` ——
 **那是限制我们调 LLM 的速率，不是限制别人打我们。**
 
 2026-10-27 补了 `src/ohcobid/transport/ratelimit.py`（`RateLimitedTransport`，
