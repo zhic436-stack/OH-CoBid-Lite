@@ -55,6 +55,7 @@ from dataclasses import dataclass, field, replace
 from typing import Any
 
 from .base import Message, Transport
+from .keys import KeyRegistry, UnknownPeer
 
 __all__ = ["SignedTransport", "SigningStats", "AUTH_KEY"]
 
@@ -78,6 +79,8 @@ class SigningStats:
     from_future: int = 0
     #: 完全没有签名块
     unsigned: int = 0
+    #: 发送方不在密钥登记表里（与「签名算错」不是一回事）
+    unknown_peer: int = 0
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -87,13 +90,14 @@ class SigningStats:
             "signed_stale": self.stale,
             "signed_from_future": self.from_future,
             "signed_unsigned": self.unsigned,
+            "signed_unknown_peer": self.unknown_peer,
         }
 
     @property
     def rejected(self) -> int:
         """被拒的总数（不含 verified）。"""
         return (self.bad_signature + self.replayed + self.stale
-                + self.from_future + self.unsigned)
+                + self.from_future + self.unsigned + self.unknown_peer)
 
 
 def _canonical(msg: Message) -> bytes:
@@ -132,19 +136,38 @@ class SignedTransport(Transport):
         self,
         inner: Transport,
         *,
-        key: bytes,
+        key: bytes | None = None,
+        keys: "KeyRegistry | None" = None,
         window_seconds: float = 30.0,
         max_seen: int = 4096,
     ) -> None:
-        if not key:
-            raise ValueError("key 不能为空")
+        """两种模式，二选一：
+
+        **① 单密钥**（`key=`）—— 所有节点共用一把。简单，但有致命弱点：
+        A、B、C 共用一把 ⇒ **A 能签出「我是 B」的消息**。
+        共享密钥把「认证」退化成了「只要在圈子里就能冒充任何人」。
+
+        **② 密钥登记表**（`keys=KeyRegistry`）—— 按发送方取密钥。
+        这是**推荐用法**：A 签不出「我是 B」的消息，除非它还拿到了 B 的那把。
+
+        单密钥模式保留是为了让历史调用与测试不必全改，
+        但**新代码应该用 `keys=`**。
+        """
+        if keys is None:
+            if not key:
+                raise ValueError("必须提供 key 或 keys 之一")
+            if not isinstance(key, (bytes, bytearray)):
+                raise ValueError("key 必须是 bytes")
+            if not key:
+                raise ValueError("key 不能为空")
         if window_seconds <= 0:
             raise ValueError("window_seconds 必须 > 0")
         if max_seen < 1:
             raise ValueError("max_seen 必须 >= 1")
         super().__init__(inner.node_id, require_ack=False)
         self._inner = inner
-        self._key = key
+        self._key = bytes(key) if key else None
+        self._keys = keys
         self._window = float(window_seconds)
         self._max_seen = int(max_seen)
         self._seen: dict[str, None] = {}   # 有序字典当 LRU 用
@@ -153,11 +176,30 @@ class SignedTransport(Transport):
         # 时钟可注入，便于测试「太旧」与「来自未来」两条路径
         self.now = time.time
 
+    # ------------------------------------------------------------------ 密钥
+
+    def _key_for(self, sender: str) -> bytes | None:
+        """按发送方取密钥。未登记返回 None（**不抛异常**，由调用方记账）。"""
+        if self._keys is not None:
+            try:
+                return self._keys.key_for(sender)
+            except UnknownPeer:
+                return None
+        return self._key
+
     # ------------------------------------------------------------------ 出站
 
     def _wire_put(self, message: Message) -> bool | None:
         """签名后投递。**每次投递都重算签名** —— 重传也不能复用旧签名块。"""
-        sig = _sign_bytes(self._key, _canonical(message))
+        # 出站用**对端那把**密钥（对称密钥：A↔B 共用的那一把）。
+        # 单密钥模式下就是全局那把。
+        send_key = self._key_for(message.receiver) if self._keys is not None else self._key
+        if send_key is None:
+            # 对端没登记 —— 发不出去。这不是「静默失败」，是明确的配置错误。
+            raise UnknownPeer(
+                f"没有登记接收方 {message.receiver!r} 的密钥，无法签名投递"
+            )
+        sig = _sign_bytes(send_key, _canonical(message))
         payload = dict(message.payload)
         payload[AUTH_KEY] = {"sig": sig, "alg": "hmac-sha256"}
         return self._inner._wire_put(replace(message, payload=payload))
@@ -202,7 +244,14 @@ class SignedTransport(Transport):
             return None
 
         # ③ 验签（**用剥掉 _oc_auth 的规范串**，与出站时一致）
-        expected = _sign_bytes(self._key, _canonical(msg))
+        recv_key = self._key_for(msg.sender)
+        if recv_key is None:
+            # 未登记的对端：**不予认证**。会计入 bad_signature 还是单独一类？
+            # 单独一类更诚实 —— 它和「签名算错了」不是一回事。
+            with self._sig_lock:
+                self.signing_stats.unknown_peer += 1
+            return None
+        expected = _sign_bytes(recv_key, _canonical(msg))
         if not hmac.compare_digest(str(auth["sig"]), expected):
             with self._sig_lock:
                 self.signing_stats.bad_signature += 1
