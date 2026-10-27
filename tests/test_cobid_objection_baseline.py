@@ -101,24 +101,27 @@ def test_no_selected_agent_reuses_g3_decision():
 
 
 # ------------------------------------------------------------------ 有异议
-# 注意两件容易搞错的事（都是写这组测试时踩到的）：
+# 注意容易搞错的一件事：
 #
-# 1. **异议不能来自提议者本人**。CoBidObjectionMethod 只看 base.statuses 里 != "pass"
-#    的 agent，而 proposer 就是 base.selected_agent。让 agent_A 既当提议者又当异议者，
-#    会变成自说自话。所以下面都是：selected=agent_A，异议来自 agent_B。
+# **异议不能来自提议者本人**。CoBidObjectionMethod 只看 base.statuses 里 != "pass"
+# 的 agent，而 proposer 就是 base.selected_agent。让 agent_A 既当提议者又当异议者，
+# 会变成自说自话。所以下面都是：selected=agent_A，异议来自 agent_B。
 #
-# 2. **修正失败后仍然可以锁** —— 这是 `run_vdr` 当前的行为，不是笔误。
-#    vdr.py:464 在「修正没通过复验」时把异议 ARCHIVED，而 ARCHIVED 不算 blocking，
-#    于是 pending 为空、lock_allowed=True。这是冻结下来的旧语义
-#    （OPEN-ITEMS 第 9 条指的就是它：ARCHIVED 可能只是「超预算放弃」）。
-#    要改它就会动 G4 的实验结论，所以这里只把行为钉住，不改代码。
-#    严格语义有 is_genuinely_resolved 可用，但它不在 run_vdr 的判定路径上。
+# 2026-10-28 修复：原先这里写着「修正失败后仍然可以锁 —— 这是当前行为，不是笔误，
+# 要改它就会动 G4 的实验结论，所以只把行为钉住」。**那条理由经实测不成立：**
+#   扫了 results/ 下 1926 个 json、69 条含 lock_allowed 的记录，
+#   **没有任何一条**是被这个漏洞放行的。那些 case 恰好都还有第二条异议停在
+#   VALIDATED，是靠运气挡住锁的。
+# 所以 `blocks_lock` 修了进去，三条语义从「放弃可锁」改成「放弃仍然锁不上」。
+# 复现：tests/test_vdr_lock_gate.py。
 
 
-def test_objection_without_transport_archives_and_allows_lock():
-    """异议拿不到 transports ⇒ 修正不了 ⇒ 归档 ⇒ 按旧语义仍然可锁。
+def test_objection_without_transport_archives_and_forbids_lock():
+    """异议拿不到 transports ⇒ 修正不了 ⇒ 归档 ⇒ **仍然锁不上**。
 
-    **这不是我们想要的行为，但它是当前实现的行为。** 见上面的说明。
+    ⚠️ 2026-10-28 语义变更：这条以前叫 `..._and_allows_lock`，断言 `decision == "lock"`。
+    那是在钉住一个缺陷：**「放弃」被当成了「解决」**。
+    现在回归 `blocks_lock` 的正确语义 —— 成立过但没解决的异议继续挡住 Lock。
     """
     inner = _FakeInner(answer="40", statuses={"agent_A": "pass", "agent_B": "objection"})
     out = CoBidObjectionMethod(inner=inner).run(
@@ -126,12 +129,13 @@ def test_objection_without_transport_archives_and_allows_lock():
         [_agent("agent_A", answer="40"), _agent("agent_B", answer="40")],
         transports=None,
     )
-    assert out.decision == "lock", (
-        f"当前语义下应当可锁（异议被归档），实际 {out.decision}；"
-        "若这里开始返回 lock_disputed，说明 run_vdr 的语义变了，需要同步更新文档与实验口径"
+    assert out.decision == "lock_disputed", (
+        f"异议成立过却没被解决，不得锁定；实际 {out.decision}"
     )
     assert any("VDR detected=1" in t for t in out.trace)
-    assert any("unresolved=0" in t for t in out.trace), "归档后 unresolved 应为 0"
+    assert any("unresolved=1" in t for t in out.trace), (
+        "归档≠解决，锁定时仍有 1 条未解决"
+    )
 
 
 def test_objection_allows_lock_when_revision_validates():
@@ -149,11 +153,11 @@ def test_objection_allows_lock_when_revision_validates():
     assert any("再验证 -> 通过" in t for t in out.trace)
 
 
-def test_revision_failing_recheck_also_allows_lock():
-    """修正后复验**仍不通过** ⇒ 异议被归档 ⇒ 按旧语义也允许锁。
+def test_revision_failing_recheck_forbids_lock():
+    """修正后复验**仍不通过** ⇒ 异议被归档 ⇒ **仍然锁不上**。
 
-    这一条是整组测试里最不理想的地方：**答案还是错的，但可以锁**。
-    钉住它是为了：(a) 变更可被立刻发现；(b) 答辩被问到时能直接指出这是已知边界。
+    这一条原来是整组测试里最不理想的地方：**答案还是错的，但可以锁**。
+    2026-10-28 修好了 —— 答案仍然是错的，所以仍然不许锁。这才是正确的。
     """
     inner = _FakeInner(answer="40", statuses={"agent_A": "pass", "agent_B": "objection"})
     inner.recross_result = {"agent_B": "objection"}
@@ -163,9 +167,9 @@ def test_revision_failing_recheck_also_allows_lock():
         transports={"agent_B": object()},
     )
     assert any("再验证 -> 不通过" in t for t in out.trace)
-    assert out.decision == "lock", (
-        "旧语义：复验不通过也只是归档，不阻断。这一格是已知边界，"
-        "不是 bug —— 要改成阻断就必须重跑 G4 全部实验"
+    assert out.decision == "lock_disputed", (
+        "复验不通过 ⇒ 异议未解决 ⇒ 不得锁定。"
+        "旧语义（归档即放行）已被 blocks_lock 取代，见 tests/test_vdr_lock_gate.py"
     )
 
 

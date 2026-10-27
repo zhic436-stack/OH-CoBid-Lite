@@ -81,6 +81,12 @@ class ExitReason:
     UNVERIFIABLE = "unverifiable"            # 无法验证（校验器自身坏了 / 证据过期）
     BUDGET_EXHAUSTED = "budget_exhausted"    # 修正预算耗尽，放弃
     RISK_ACCEPTED = "risk_accepted"          # 人工接受风险
+    #: 修正被尝试了，但**没拿出更好的答案**（`revise` 返回 None）
+    #: 或拿出的答案**再验证仍不通过**。
+    #:
+    #: 为什么与 `BUDGET_EXHAUSTED` 分开：前者是「没预算了」，后者是「花了预算没成」。
+    #: 两者对审计的含义不同 —— 一个说明该加预算，一个说明该换方案。
+    REVISION_FAILED = "revision_failed"
 
 
 class IllegalTransition(RuntimeError):
@@ -196,8 +202,23 @@ class Objection:
 
     @property
     def is_genuinely_resolved(self) -> bool:
-        """**严格版**：只有 `RESOLVED` 且**写明了 exit_reason** 才算「真的解决了」。"""
-        return self.status == ObjectionStatus.RESOLVED and bool(self.exit_reason)
+        """**严格版**：曾经走到 `RESOLVED`，**且原因写明是「修正通过」**。
+
+        ⚠️ 2026-10-28 修正了两个缺陷（原实现是 `status == RESOLVED and bool(exit_reason)`）：
+
+        1. **它永远返回 False。** 状态机里 `RESOLVED` 之后必然 `ARCHIVED`
+           （`LEGAL_TRANSITIONS[RESOLVED] = {ARCHIVED}`），生成最终记录时
+           `status` 已经是 `ARCHIVED` —— 于是这个属性在完整生命周期结束后**恒为假**。
+        2. **它分不清「改好了」与「超预算放弃」。** 只看 `exit_reason` 非空，
+           而 `RISK_ACCEPTED` / `BUDGET_EXHAUSTED` 也是非空。
+
+        改为看历史 + 具体原因：**穿过 `RESOLVED` 且原因就是 `RESOLVED`**。
+        这样 `ARCHIVED` 既可能是解决后的归档（真），也可能是放弃（假），不再混同。
+        """
+        return (
+            ObjectionStatus.RESOLVED in self.history
+            and self.exit_reason == ExitReason.RESOLVED
+        )
 
     def to_payload(self) -> dict[str, Any]:
         return {
@@ -248,6 +269,51 @@ def is_blocking(
         return False
     if objection.category == F5_UNREACHABLE:
         # 基础设施故障不因 domain_match < 1 而减轻
+        return True
+    return effective_weight(objection, reliability, domain_match) >= threshold
+
+
+def blocks_lock(
+    objection: Objection,
+    threshold: float = BLOCKING_THRESHOLD,
+    reliability: float = 1.0,
+    domain_match: float = 1.0,
+) -> bool:
+    """**Lock 的唯一门槛**：这条异议是否构成一票否决。
+
+    与 :func:`is_blocking` 的分工（两者不能互相替代）
+    -------------------------------------------------
+    * ``is_blocking`` 回答的是「**此刻**它是否处于阻断态」——只看当前 `status == VALIDATED`。
+      适合展示「现在挂着几条」。
+    * ``blocks_lock`` 回答的是「**它有没有被真正解决**」——看**历史**，不看当前状态。
+
+    为什么必须有后者（2026-10-28 修复的缺陷）
+    ----------------------------------------
+    原来 `run_vdr` 用 `is_blocking` 算 `pending`，于是：
+
+        异议 VALIDATED（权重 0.8 > 阈值 0.6，挡住 Lock）
+          → 修正失败 / 复验不通过 → `transition(ARCHIVED)`
+          → 此刻 status 不再是 VALIDATED → `is_blocking` 返回 False
+          → `pending` 为空 → **`lock_allowed = True`**
+
+    **「放弃」被当成了「解决」。** 这直接否掉了本项目的核心主张
+    「有未解决的有效异议就锁不上」——因为只要修正失败一次就自动放行了。
+
+    判定
+    ----
+    1. 历史里**从来没有** `VALIDATED` ⇒ 不构成否决（无法验证的反对不算数，这是既有原则）；
+    2. 已经 `is_genuinely_resolved` ⇒ 不构成否决（真解决了）；
+    3. F5（对端不可达）⇒ **无条件否决**，与 :func:`is_blocking` 的例外一致；
+    4. 其余 ⇒ 权重达阈值才否决（与 :func:`is_blocking` 同一条权重规则）。
+
+    **注意 3、4 用的是「权重」，不是「当前状态」** —— 所以一条 VALIDATED 后被归档的
+    高权重异议，会继续挡住 Lock，直到它真的被解决。
+    """
+    if ObjectionStatus.VALIDATED not in objection.history:
+        return False
+    if objection.is_genuinely_resolved:
+        return False
+    if objection.category == F5_UNREACHABLE:
         return True
     return effective_weight(objection, reliability, domain_match) >= threshold
 
@@ -438,8 +504,12 @@ def run_vdr(
         target = max(blockers, key=lambda o: o.severity)
         candidate = revise(target, answer)
         if candidate is None:
-            # 修正失败：该异议归档，不再重开（保证有界）
-            target.transition(ObjectionStatus.ARCHIVED)
+            # 修正失败：该异议归档，不再重开（保证有界）。
+            # **必须写 exit_reason**：归档 ≠ 解决。不写原因，`is_genuinely_resolved`
+            # 就只能是假，而 `blocks_lock` 会据此继续否决 Lock —— 这正是我们想要的。
+            target.transition(
+                ObjectionStatus.ARCHIVED, exit_reason=ExitReason.REVISION_FAILED
+            )
             archived.add(target.objection_id)
             break
 
@@ -457,15 +527,35 @@ def run_vdr(
             # 将来若不同 checker 用不同规则，必须逐条按各自规则复验。
             for other in objections.values():
                 if other.status == ObjectionStatus.VALIDATED:
-                    other.transition(ObjectionStatus.RESOLVED)
+                    # **必须写 exit_reason=RESOLVED**：这是唯一能让
+                    # `is_genuinely_resolved` 为真、从而不再挡住 Lock 的路径。
+                    # 2026-10-28 之前这里没写原因 —— 于是 `is_genuinely_resolved`
+                    # 在整个项目里**恒为假**（死代码），而 Lock 判定又只看 `is_blocking`，
+                    # 两者合起来让「放弃」和「解决」在 Lock 眼里没有区别。
+                    other.transition(
+                        ObjectionStatus.RESOLVED, exit_reason=ExitReason.RESOLVED
+                    )
                     other.transition(ObjectionStatus.ARCHIVED)
                     archived.add(other.objection_id)
         else:
-            target.transition(ObjectionStatus.ARCHIVED)
+            target.transition(
+                ObjectionStatus.ARCHIVED, exit_reason=ExitReason.REVISION_FAILED
+            )
             archived.add(target.objection_id)
 
+    # **Lock 的门槛用 `blocks_lock`，不是 `is_blocking`。**
+    #
+    # 2026-10-28 修复：原来用 `is_blocking`，只认当前 `status == VALIDATED`。
+    # 而「修正失败 → ARCHIVED」的异议当前状态已经不是 VALIDATED，于是被排除在
+    # `pending` 之外，`lock_allowed` 变成 True —— **放弃被当成了解决**。
+    #
+    # 实测（1926 个结果 json / 69 条含 lock_allowed 的记录）：现有实验数据里
+    # **没有任何一条**是被这个漏洞放行的（那些 case 恰好都有第二条异议仍停在
+    # VALIDATED，靠运气挡住了锁）。所以这次修复**不改变任何已有实验结论**。
     pending = [
-        o for o in objections.values() if is_blocking(o, threshold, reliability, domain_match)
+        o
+        for o in objections.values()
+        if blocks_lock(o, threshold, reliability, domain_match)
     ]
     return VDRRecord(
         task_id=task_id,

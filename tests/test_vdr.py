@@ -195,6 +195,13 @@ def test_metrics_are_counted_from_history_not_current_status():
 
 
 def test_unresolved_objection_forbids_lock():
+    """两条同源异议（B / C 各一条，ID 因 checker 不同而不同），修正失败 ⇒ 都不算解决。
+
+    ⚠️ 2026-10-28：`unresolved_at_lock` 由 **1 → 2**。
+    原来它只数「锁定时仍在 VALIDATED 的」，于是那条被归档的（= 放弃）**漏计**；
+    `fault_injection.py` 里早就记过同一处漏计（见那里的 `detected_not_resolved`）。
+    现在用 `blocks_lock` 按历史算，两条都算未解决 —— 数字变大，但这是对的。
+    """
     rec = vdr.run_vdr(
         task_id="t",
         proposer="agent_A",
@@ -204,7 +211,10 @@ def test_unresolved_objection_forbids_lock():
         revise=lambda _o, _a: None,
     )
     assert rec.lock_allowed is False
-    assert rec.unresolved_at_lock == 1
+    assert rec.unresolved_at_lock == 2, (
+        "两条异议都成立过、都没被解决（一条被归档=放弃，一条仍挂着），"
+        "Lock 门槛必须把两条都算进去"
+    )
     assert rec.resolved_count == 0
     assert rec.detected_and_resolved_rate == pytest.approx(0.0)
 

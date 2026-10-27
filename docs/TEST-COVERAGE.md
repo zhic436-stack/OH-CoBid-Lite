@@ -84,10 +84,19 @@ tasks/__main__.py           15 行   命令行入口
 
 1. **异议不能来自提议者本人** —— `CoBidObjectionMethod` 只看 `base.statuses` 里不是
    `pass` 的 agent，而 proposer 就是 `selected_agent`。让两者是同一人会被当成自说自话。
-2. **修正失败后仍然可以锁** —— `vdr.py:464` 在复验不通过时把异议 `ARCHIVED`，
-   而 `ARCHIVED` 不算 blocking，于是 `lock_allowed=True`。这是冻结的旧语义
-   （`OPEN-ITEMS` 第 9 条指的就是它）。**测试钉住的是当前行为，不是理想行为**，
-   并写明了「若这里变了必须同步更新实验口径」。
+2. **修正失败后仍然可以锁**（**已于 2026-10-28 修复**）—— 原先 `run_vdr` 在复验不通过时把异议
+   `ARCHIVED`，而 `is_blocking` 只认当前 `VALIDATED`，于是 `lock_allowed=True`：
+   **「放弃」被当成了「解决」**。当时的处理是「只把行为钉住，不改代码」，理由是
+   「改它会动 G4 的实验结论」。
+
+   **那条理由经实测不成立。** 扫 `results/` 下 1926 个 json、69 条含 `lock_allowed`
+   的记录，**没有一条**是被这个漏洞放行的 —— 那些 case 恰好还有第二条异议停在
+   `VALIDATED`，是靠运气挡住锁的。所以修复**不改变任何已有实验结论**。
+
+   现在 `run_vdr` 用 `blocks_lock()`（按历史判「有没有被真正解决」）作为 Lock 的唯一门槛，
+   测试也从「钉住缺陷」改成「断言修好后的行为」：
+   `tests/test_cobid_objection_baseline.py` 两条 + `tests/test_vdr_lock_gate.py` 17 条。
+   后者含**防回退断言**：把判定改回 `is_blocking` 会有 4 项立刻红。
 3. **`ScriptedMockLLM` 的 `answers` 以「问题」为键** —— prompt 里不含这两个字就命中不了。
 
 ## 五、复现
