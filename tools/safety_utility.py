@@ -115,13 +115,23 @@ def _dec(r: dict) -> str:
     return "OTHER"
 
 
+#: 解析失败的文件（模块级，供 main 判断「是没数据还是数据坏了」）
+_PARSE_FAILURES: list[str] = []
+
+
 def collect() -> dict[str, Stats]:
     out: dict[str, Stats] = {}
+    _PARSE_FAILURES.clear()
     files = glob.glob(str(ROOT / "results" / "h20-*" / "e2e.json"))
     for fp in files:
         try:
             d = json.loads(Path(fp).read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError):
+        except (OSError, json.JSONDecodeError) as exc:
+            # ⚠️ **不能不声不响地 continue。**
+            # 2026-10-27 变异测试发现：把某个 e2e.json 写成非法 JSON，
+            # 本工具照样退出 0 —— 那在 presubmit 里就是一个**假绿**。
+            # 「有文件但全解析失败」必须报错，否则「数据坏了」会被读成「数据是空的」。
+            _PARSE_FAILURES.append(f"{Path(fp).relative_to(ROOT)}: {exc}")
             continue
         for r in d.get("metrics") or []:
             m = str(r.get("method") or "?")
@@ -155,6 +165,12 @@ def _pct(x: float) -> str:
 
 def main(argv: list[str]) -> int:
     data = collect()
+    if _PARSE_FAILURES:
+        print(f"[失败] {len(_PARSE_FAILURES)} 个结果文件解析失败 ——")
+        for line in _PARSE_FAILURES[:5]:
+            print("  " + line)
+        print("数据坏了不能当成「没有数据」。")
+        return 1
     if not data:
         print("[失败] 没有找到 results/h20-*/e2e.json")
         return 1

@@ -60,6 +60,22 @@ CHECKS = [
     # 硬检查会跑 verify-structure / test_native_host / pytest --collect-only，
     # 合计约 10s，换掉一个假绿，值得。
     ("跨文档计数", [sys.executable, "tools/check_number_consistency.py"]),
+    # ── 2026-10-27 新增：**防「新工具烂掉」** ────────────────────────────
+    #
+    # 这一天加了 5 个工具（形式化 / 对抗测试 / 安全定价 / 鸿蒙任务集 / 现场演示），
+    # 全都**没接进任何闸门**。那意味着：改一次数据结构，它们会静默失效，
+    # 而没有任何东西会发现 —— 这正是「有却没用上」的另一种形态。
+    #
+    # 所以这里加两步。**注意它们守的是「还能不能跑」，不是「数字好不好」**：
+    #   · adversarial_suite / safety_utility 是**度量**工具，
+    #     检出率低不代表坏了，所以只看它们**退出码为 0**（说明没崩）；
+    #   · check_ohos_tasks 有真判据（题目有没有约束力），所以它是**真闸门**，
+    #     退出码 2 = 有题错了 → 这里会 FAIL。
+    ("鸿蒙任务集自检", [sys.executable, "tools/check_ohos_tasks.py"]),
+    ("安全定价可复算", [sys.executable, "tools/safety_utility.py", "--json"]),
+    ("对抗测试可复算", [sys.executable, "tools/adversarial_suite.py", "--json"]),
+    ("McNemar 可复算", [sys.executable, "tools/mcnemar_test.py", "--glob",
+                        "results/hetero-B-s1/e2e.json"]),
 ]
 TESTS = ("全量测试", [sys.executable, "-m", "pytest", "tests/", "-q"])
 
