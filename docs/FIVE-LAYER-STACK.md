@@ -77,7 +77,7 @@
 | `tools/check_links.py` | 死链、必需媒体、提交包一致性 | **死链 0** |
 | `tools/check_evidence_citations.py` | 6 条证据断言全部核对 | **6/6 通过** |
 | `tools/check_claim_consistency.py` | 对外表述一致性（10 条规则）| **0 处冲突** |
-| `pytest tests/` | 810 项离线测试 | **全过** |
+| `pytest tests/` | 818 项离线测试 | **全过** |
 | `ohos-app/verify-structure.py` | 鸿蒙工程结构 | **87/0** |
 
 ---

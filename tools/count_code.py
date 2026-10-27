@@ -45,6 +45,13 @@ ROOT = Path(__file__).resolve().parents[1]
 SKIP_DIRS = {
     "__pycache__", "node_modules", "oh_modules", ".git",
     "build", ".hvigor", ".preview", ".codex-build",
+    # 2026-10-28 补（**只有干净 clone 才暴露**）：
+    #   `.cxx/`  —— CMake 的编译器探测工程，`CMakeCCompilerId.c` 单个就 880 行；
+    #   `.test/` —— DevEco 的测试中间件（`intermediates/src/...` 是生成的）。
+    # 之前没排掉，于是**文档里的规模数被构建产物灌了水**
+    # （工作区 664/112,323 vs 干净 clone 657/111,897 —— 差 7 个文件、426 行）。
+    # 注意：**真测试源码**在 `src/ohosTest/`，那不该排除。
+    ".cxx", ".test",
 }
 
 #: 排除的生成文件名
