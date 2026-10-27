@@ -122,6 +122,9 @@ CHECKS = [
     # 跨实现一致性：同一条规则、同一份答案，Python 与 ArkTS 必须同一个结论。
     # 「两边都有代码」不等于「两边行为一致」—— 这条一比就抓到过真分叉。
     ("跨实现一致", [sys.executable, "tools/check_conformance.py"]),
+    # **说全了没有**：每条核心主张，作品简介与 PPT 里都得有。
+    # 现有闸门查「说的对不对」，查不出「该说的没说」——第 56 轮就这么漏了三块内容。
+    ("核心主张覆盖", [sys.executable, "tools/check_deck_coverage.py", "--strict"]),
     # 不读标准答案的校验能力：把「结构性保证」与「检出能力」分开量。
     # 它会自检「不读答案的门不该比读答案的门更严」，逻辑反了就退出 1。
     ("不读答案的校验", [sys.executable, "tools/no_expected_baseline.py"]),

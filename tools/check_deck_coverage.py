@@ -1,0 +1,160 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""**说全了没有**：每条核心主张，作品简介与 PPT 里都得有。
+
+## 为什么需要这个（第 56 轮踩出来的）
+
+第 56 轮跑完 `submission_status`（23/23 全过）之后，
+按关键词查了一遍 PPT 的文本，发现：
+
+    含「贡献在哪四件事」  ✓
+    含「先说清边界」      ✓
+    **含「不读标准答案」  ✗**
+    **含「跨实现」        ✗**
+    **含「证据证书」      ✗**
+
+PPT 是上一次生成时冻结的，之后加的三块内容一个字都没进去。
+
+**⇒ 现有闸门覆盖的是「我说的对不对」（数字 / 链接 / 结构 / 表述一致），
+覆盖不到「我有没有把它说全」。**
+
+`check_submission` 的 `STALE_MARKERS` 只盯几个老关键词，盖不住新增的主张。
+本工具把「核心主张清单」变成一份**显式登记表**：
+加一条新能力，就得同时进作品简介与 PPT，否则闸门红。
+
+## 判定
+
+每条主张给一组**可接受的表述变体**（任一命中即算说到了）——
+不是要求用某个固定词，而是要求这件事**在两份材料里都能被读者遇到**。
+
+## 它不查什么
+
+- 不判断说得对不对（那是 `verify_headline_numbers` / `check_claim_consistency` 的事）；
+- 不判断说得好不好（那是人读的事）。
+
+## 用法
+
+    python tools/check_deck_coverage.py
+    python tools/check_deck_coverage.py --strict   # 有缺失就退出 2
+"""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+
+SUB_DOC = ROOT / "deliverables" / "作品简介.md"
+DECK = ROOT / "deliverables" / "OH-CoBid-展示-当前版.pptx"
+
+#: (主张名, 作品简介可接受写法, PPT 可接受写法)
+#:
+#: **加一条新能力就加一行** —— 这是这份登记表存在的意义。
+CLAIMS: list[tuple[str, tuple[str, ...], tuple[str, ...]]] = [
+    ("定位：谁有权决定可以执行",
+     ("谁有权决定可以执行",),
+     ("谁有权决定",)),
+    ("门：有未解决异议就锁不上",
+     ("锁不上",),
+     ("锁不上",)),
+    ("端侧自己判答案 + 证据证书",
+     ("规则校验器", "AnswerValidator"),
+     ("端侧", "判定")),
+    ("不读标准答案的校验（16→4）",
+     ("不读标准答案",),
+     ("不读标准答案",)),
+    ("跨实现判定一致",
+     ("跨实现",),
+     ("判定一致", "跨实现")),
+    ("形式化验证（TLA+ / TLC）",
+     ("TLC",),
+     ("TLC", "形式化")),
+    ("对抗测试（32 条受控缺陷）",
+     ("32 条受控缺陷",),
+     ("32 条", "对抗")),
+    ("安全 vs 可用的定价",
+     ("误拦率",),
+     ("误拦率", "可执行覆盖")),
+    ("原生层 C（下沉深度）",
+     ("2,941",),
+     ("2,941",)),
+    ("一行依赖复用",
+     ("file:` 依赖", "file: 依赖", "reuse-fixture"),
+     ("一行依赖", "复用")),
+    ("双设备：设备自己发起连接",
+     ("diff_count = 0", "diff_count=0"),
+     ("diff_count", "双设备")),
+    ("硬截止（§3.6）",
+     ("硬截止", "deadline"),
+     ("硬截止", "超过硬截止")),
+    ("边界：没有真机 / DSoftBus 不通",
+     ("真机部署", "没有设备", "不是真机"),
+     ("不是真机", "没做到")),
+]
+
+
+def _deck_text() -> str:
+    """读出 PPT 里所有可选中文本。"""
+    from check_submission import _ppt_text  # 复用已有实现，不重写
+
+    return _ppt_text(DECK)
+
+
+def main(argv: list[str]) -> int:
+    if not SUB_DOC.is_file():
+        print(f"  ✗ 找不到 {SUB_DOC}")
+        return 1
+    if not DECK.is_file():
+        print(f"  ✗ 找不到 {DECK}")
+        return 1
+
+    sub = SUB_DOC.read_text(encoding="utf-8")
+    deck = _deck_text()
+
+    missing_sub: list[str] = []
+    missing_deck: list[str] = []
+    rows: list[tuple[str, bool, bool]] = []
+
+    for name, sub_keys, deck_keys in CLAIMS:
+        in_sub = any(k in sub for k in sub_keys)
+        in_deck = any(k in deck for k in deck_keys)
+        rows.append((name, in_sub, in_deck))
+        if not in_sub:
+            missing_sub.append(f"{name}（任一：{' / '.join(sub_keys)}）")
+        if not in_deck:
+            missing_deck.append(f"{name}（任一：{' / '.join(deck_keys)}）")
+
+    print("=" * 76)
+    print("核心主张覆盖：作品简介 ↔ PPT")
+    print("=" * 76)
+    print(f"  {'主张':32} {'简介':>6} {'PPT':>6}")
+    print("  " + "-" * 52)
+    for name, in_sub, in_deck in rows:
+        print(f"  {name:32} {'✓' if in_sub else '✗':>6} {'✓' if in_deck else '✗':>6}")
+
+    print()
+    if missing_sub or missing_deck:
+        if missing_sub:
+            print(f"  ✗ 作品简介缺 {len(missing_sub)} 条：")
+            for m in missing_sub:
+                print(f"    · {m}")
+        if missing_deck:
+            print(f"  ✗ PPT 缺 {len(missing_deck)} 条：")
+            for m in missing_deck:
+                print(f"    · {m}")
+            print()
+            print("  ⇒ 改了材料忘了重新生成 PPT，是这个仓库反复出现的形状")
+            print("     （第 30 轮：README 还指着旧 PPT；第 56 轮：PPT 缺了三块新内容）。")
+            print("     跑 `python tools/build_deck.py` 重新生成，或在 build_deck.py 里补一页。")
+    else:
+        print(f"  ✓ {len(rows)} 条核心主张在简介与 PPT 里都能被读者遇到")
+
+    if "--strict" in argv and (missing_sub or missing_deck):
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
