@@ -60,7 +60,29 @@ def _estimate(text: str) -> tuple[int, float]:
     return cn, cn / CN_PER_SEC + en / EN_PER_SEC
 
 
-def _rows(title: str, items: list[tuple[str, int, str]]) -> tuple[list[str], float, float]:
+def _paragraphs(text: str) -> list[str]:
+    """把旁白按自然段（原文里的 `>` 空行）切开。这里已经拼成一整串，
+    所以退而求其次：按句号/问号切，单句太长的再按逗号切一次。"""
+    parts = [s.strip() for s in re.split(r"(?<=[。！？])", text) if s.strip()]
+    out: list[str] = []
+    for s in parts:
+        if len(s) > 80:
+            out.extend(x.strip() + "，" for x in s.split("，") if x.strip())
+        else:
+            out.append(s)
+    return out
+
+
+def _detail(name: str, text: str) -> None:
+    """超时段落的逐句明细 —— 让人一眼看出砍哪句。"""
+    print(f"     ↳ {name} 的句子（按字数，从长到短）：")
+    rows = [(len(re.findall(r"[\u4e00-\u9fff]", s)), s) for s in _paragraphs(text)]
+    rows.sort(key=lambda x: -x[0])
+    for cn, s in rows[:6]:
+        print(f"        {cn:>3} 字（≈{cn / CN_PER_SEC:.0f}s）  {s[:46]}")
+
+
+def _rows(title: str, items: list[tuple[str, int, str]], detail: bool = False) -> tuple[list[str], float, float]:
     """打印一张表，返回 (超时清单, 声明合计, 估算合计)。"""
     print("=" * 72)
     print(title)
@@ -78,6 +100,8 @@ def _rows(title: str, items: list[tuple[str, int, str]]) -> tuple[list[str], flo
         if est > decl + tol:
             judge = f"**超 {est - decl:+.0f}s**"
             over.append(f"{name}（声明 {decl}s，估算 {est:.0f}s）")
+            if detail:
+                _detail(name, text)
         elif est < decl - tol:
             judge = f"余 {est - decl:+.0f}s"
         else:
@@ -94,7 +118,7 @@ PITCH_SEC = re.compile(r"^##\s+(.+?)（(\d+)\s*秒")
 PITCH_SKIP = ("如果被问", "屏幕上放", "备用", "附录")
 
 
-def check_pitch() -> tuple[list[str], float, float]:
+def check_pitch(detail: bool = False) -> tuple[list[str], float, float]:
     lines = PITCH.read_text(encoding="utf-8").split("\n")
     marks = [(i, m.group(1), int(m.group(2)))
              for i, ln in enumerate(lines) if (m := PITCH_SEC.match(ln.strip()))]
@@ -119,14 +143,14 @@ def check_pitch() -> tuple[list[str], float, float]:
             if s:
                 speaking = False
         items.append((name, decl, "".join(keep)))
-    return _rows("五分钟讲述稿 · 每段说得完吗", items)
+    return _rows("五分钟讲述稿 · 每段说得完吗", items, detail)
 
 
 # ---------------------------------------------------------------- 视频脚本
 VID_SEC = re.compile(r"^##\s+第\s*(\d+)\s*段.*?（(\d+):(\d+)\s*[–-]\s*(\d+):(\d+)）")
 
 
-def check_video() -> tuple[list[str], float, float]:
+def check_video(detail: bool = False) -> tuple[list[str], float, float]:
     lines = VIDEO.read_text(encoding="utf-8").split("\n")
     marks: list[tuple[int, str, int]] = []
     for i, ln in enumerate(lines):
@@ -157,12 +181,14 @@ def check_video() -> tuple[list[str], float, float]:
             if s.startswith(">"):
                 keep.append(s.lstrip("> ").strip())
         items.append((name, window, "".join(keep)))
-    return _rows("视频脚本 · 每段说得完吗（3 分钟）", items)
+    return _rows("视频脚本 · 每段说得完吗（3 分钟）", items, detail)
 
 
 def main(argv: list[str]) -> int:
     results = []
-    for path, fn in ((PITCH, check_pitch), (VIDEO, check_video)):
+    want_detail = "--detail" in argv
+    for path, fn in ((PITCH, lambda: check_pitch(want_detail)),
+                     (VIDEO, lambda: check_video(want_detail))):
         if not path.is_file():
             print(f"  · 跳过（找不到 {path.relative_to(ROOT)}）")
             continue
