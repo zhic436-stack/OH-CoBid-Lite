@@ -49,6 +49,17 @@ sys.path.insert(0, str(ROOT / "tools"))
 SUB_DOC = ROOT / "deliverables" / "作品简介.md"
 DECK = ROOT / "deliverables" / "OH-CoBid-展示-当前版.pptx"
 PITCH = ROOT / "deliverables" / "报名文案-多长度.md"
+VIDEO = ROOT / "deliverables" / "视频脚本.md"
+
+#: **视频脚本里必须出现的**（3 分钟，只能带最核心的几条）。
+#: 2026-10-28：这个文件此前不在任何覆盖率闸门里，
+#: 于是最近五块工作（证据可重算 / 不读答案 / 跨实现 / 硬截止 / 真机台账）一个都没进去。
+VIDEO_REQUIRED = frozenset({
+    "定位：谁有权决定可以执行",
+    "门：有未解决异议就锁不上",
+    "不读标准答案的校验（16→4）",
+    "边界：没有真机 / DSoftBus 不通",
+})
 
 #: **报名文案里必须出现的**（短标最多一千多字符，装不下 13 条）。
 #: 只要求「评委只看到这一份时也必须知道」的那几条。
@@ -104,7 +115,7 @@ CLAIMS: list[tuple[str, tuple[str, ...], tuple[str, ...]]] = [
      ("DEVICE-GAP-LEDGER",),
      ("真机会多", "8 条逐条")),
     ("边界：没有真机 / DSoftBus 不通",
-     ("真机部署", "没有设备", "不是真机"),
+     ("真机部署", "没有设备", "不是真机", "不是 OpenHarmony 真机", "不是 openharmony 真机"),
      ("不是真机", "没做到")),
 ]
 
@@ -127,10 +138,12 @@ def main(argv: list[str]) -> int:
     sub = SUB_DOC.read_text(encoding="utf-8")
     deck = _deck_text()
     pitch = PITCH.read_text(encoding="utf-8") if PITCH.is_file() else ""
+    video = VIDEO.read_text(encoding="utf-8") if VIDEO.is_file() else ""
 
     missing_sub: list[str] = []
     missing_deck: list[str] = []
     missing_pitch: list[str] = []
+    missing_video: list[str] = []
     rows: list[tuple[str, bool, bool, bool]] = []
 
     for name, sub_keys, deck_keys in CLAIMS:
@@ -153,6 +166,12 @@ def main(argv: list[str]) -> int:
         if needs_pitch and not in_pitch:
             missing_pitch.append(name)
 
+        needs_video = name in VIDEO_REQUIRED
+        if needs_video:
+            in_video = any(k in video for k in (sub_keys + deck_keys))
+            if not in_video:
+                missing_video.append(name)
+
     print("=" * 76)
     print("核心主张覆盖：作品简介 ↔ PPT")
     print("=" * 76)
@@ -163,7 +182,7 @@ def main(argv: list[str]) -> int:
         print(f"  {name:32} {'✓' if in_sub else '✗':>6} {'✓' if in_deck else '✗':>6} {p_mark:>6}")
 
     print()
-    if missing_sub or missing_deck or missing_pitch:
+    if missing_sub or missing_deck or missing_pitch or missing_video:
         if missing_sub:
             print(f"  ✗ 作品简介缺 {len(missing_sub)} 条：")
             for m in missing_sub:
@@ -171,6 +190,10 @@ def main(argv: list[str]) -> int:
         if missing_pitch:
             print(f"  ✗ 报名文案缺 {len(missing_pitch)} 条（评委最早看到的就是它）：")
             for m in missing_pitch:
+                print(f"    · {m}")
+        if missing_video:
+            print(f"  ✗ 视频脚本缺 {len(missing_video)} 条（录出来就少这块）：")
+            for m in missing_video:
                 print(f"    · {m}")
         if missing_deck:
             print(f"  ✗ PPT 缺 {len(missing_deck)} 条：")
@@ -182,9 +205,10 @@ def main(argv: list[str]) -> int:
             print("     跑 `python tools/build_deck.py` 重新生成，或在 build_deck.py 里补一页。")
     else:
         print(f"  ✓ {len(rows)} 条核心主张在简介与 PPT 里都能被读者遇到；"
-              f"其中 {len(PITCH_REQUIRED)} 条在报名文案里也有")
+              f"{len(PITCH_REQUIRED)} 条在报名文案里也有，"
+              f"{len(VIDEO_REQUIRED)} 条在视频脚本里也有")
 
-    if "--strict" in argv and (missing_sub or missing_deck or missing_pitch):
+    if "--strict" in argv and (missing_sub or missing_deck or missing_pitch or missing_video):
         return 2
     return 0
 

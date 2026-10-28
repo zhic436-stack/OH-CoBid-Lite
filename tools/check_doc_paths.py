@@ -56,6 +56,11 @@ PATH_RE = re.compile(
     r"/[A-Za-z0-9_\-./]+\.[A-Za-z0-9]{1,6})`"
 )
 
+#: 过期的工作区绝对路径（仓库改名/搬家后最容易烂的一种）。
+#: 2026-10-28：视频脚本里写着 `cd D:\OH-CoBid`（少了 `-Lite`），
+#: 照着敲第一行就失败 —— 而 `check_doc_paths` 只查仓库内相对路径，管不到它。
+STALE_ABS = ("D:\\OH-CoBid",)   # 前缀匹配；`OH-CoBid-Lite` 不算
+
 SCAN = [ROOT / "README.md"] + sorted((ROOT / "deliverables").glob("*.md")) + sorted(
     (ROOT / "docs").glob("*.md")
 )
@@ -153,6 +158,29 @@ def main(argv: list[str]) -> int:
                     if (ROOT / cited).exists() and cited not in tracked:
                         untracked.setdefault(cited, set()).add(rel)
 
+    # ---- 过期的工作区绝对路径 ----
+    stale_abs: dict[str, set[str]] = {}
+    for fp in SCAN:
+        if not fp.is_file():
+            continue
+        try:
+            text = fp.read_text(encoding="utf-8")
+        except OSError:
+            continue
+        rel = fp.relative_to(ROOT).as_posix()
+        for line in text.splitlines():
+            # **不要把循环变量叫 `bad`** —— 外层那个 `bad` 是 dict，会被遮蔽。
+            # 2026-10-28 自己写出来、自己跑崩了一次（TypeError: string indices...）。
+            for stale in STALE_ABS:
+                # 命中前缀，但后面不能紧跟 `-`（`OH-CoBid-Lite` 是当前仓库）
+                idx = line.find(stale)
+                while idx >= 0:
+                    nxt = line[idx + len(stale):idx + len(stale) + 1]
+                    if nxt != "-":
+                        stale_abs.setdefault(stale, set()).add(rel)
+                        break
+                    idx = line.find(stale, idx + 1)
+
     print()
     if untracked:
         print(f"  ✗ {len(untracked)} 条路径**存在但没进仓库**（本机绿、clone 红）：")
@@ -165,7 +193,7 @@ def main(argv: list[str]) -> int:
         print("     证据文件被静默排除，会出现「本机看着在、评委 clone 下来没有」。")
 
     print()
-    if bad or untracked:
+    if bad or untracked or stale_abs:
         print(f"  ✗ {len(bad)} 条路径不存在：")
         for p in sorted(bad):
             print(f"    · {p}")
