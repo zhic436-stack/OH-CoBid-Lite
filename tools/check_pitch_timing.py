@@ -138,12 +138,22 @@ def check_video() -> tuple[list[str], float, float]:
     stops = [i for i, _, _ in marks] + [len(lines)]
 
     items: list[tuple[str, int, str]] = []
+    # **`###` 小节标题里带「3 分钟版」的整块跳过** —— 那是给短版的替代方案，
+    # 不是主脚本的一部分。2026-10-28 加了替代块之后，工具把原文与替代
+    # 都算进总时长，于是「加了更短的版本，报的时长反而更长」——
+    # 那是工具在自欺。跳过它，并在这里写明原因。
+    ALT_MARK = "3 分钟版"
     for k, (start, name, window) in enumerate(marks):
         end = stops[k + 1] if k + 1 < len(stops) else len(lines)
         keep: list[str] = []
+        in_alt = False
         for ln in lines[start + 1:end]:
             s = ln.strip()
-            # 旁白是 `> ` 开头的块；`> ⚠️` / `> **` 是提示与强调，也念
+            if s.startswith("###"):
+                in_alt = ALT_MARK in s
+                continue
+            if in_alt:
+                continue
             if s.startswith(">"):
                 keep.append(s.lstrip("> ").strip())
         items.append((name, window, "".join(keep)))
