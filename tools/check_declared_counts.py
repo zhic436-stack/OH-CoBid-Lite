@@ -42,9 +42,15 @@ ROOT = Path(__file__).resolve().parents[1]
 #: 扫哪些文件（只扫「会这么写」的）
 SCAN = [
     ROOT / "deliverables" / "报名文案-多长度.md",
+    # 2026-10-28：提交界面的「提交说明」也有一句「推荐这段（N 字）」——
+    # 上一版写着 238 字，实际是 436 字。手写的数字。
+    ROOT / "docs" / "SUBMISSION-FORM.md",
 ]
 
 #: 声明：实际 N 字符 / 实际 N 字
+# 两种写法都认：
+#   「## 500 字档（实际 603 字符）」  —— 报名文案的标题写法
+#   「推荐这段（**493 字**）」       —— 提交界面那种，字数在正文里
 DECL_RE = re.compile(r"实际\s*(\d+)\s*字符")
 
 #: 小节标题（## 开头）
@@ -95,6 +101,32 @@ def main(argv: list[str]) -> int:
                     f"{p.relative_to(ROOT).as_posix()}\n"
                     f"        「{title.strip()}」\n"
                     f"        声明 {declared} 字符 / 实测 {actual} 字符"
+                )
+
+    # ---- 第二种：**正文里**的声明（提交界面的「推荐这段（N 字）」）----
+    #
+    # 这类的结构是 `推荐这段（**N 字**）：` 后面跟一个 ``` 代码块，
+    # 所以标题级的 `DECL_RE` 抓不到。2026-10-28 加。
+    # 括号里可能还有别的说明（「，限 500」），所以 `**` 之后不要求立刻是 `）`。
+    FENCE_DECL = re.compile(r"推荐这段（\*\*(\d+)\s*字\*\*[^）]*）")
+    for p in files:
+        text = p.read_text(encoding="utf-8")
+        for m in FENCE_DECL.finditer(text):
+            declared = int(m.group(1))
+            rest = text[m.end():]
+            b = rest.find("```")
+            if b < 0:
+                continue
+            e = rest.find("```", b + 3)
+            if e < 0:
+                continue
+            actual = _count(rest[b + 3:e])
+            checked += 1
+            if declared != actual:
+                offenders.append(
+                    f"{p.relative_to(ROOT).as_posix()}\n"
+                    f"        「推荐这段」\n"
+                    f"        声明 {declared} 字 / 实测 {actual} 字"
                 )
 
     print("=" * 70)
