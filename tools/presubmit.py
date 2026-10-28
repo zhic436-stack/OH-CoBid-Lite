@@ -156,6 +156,9 @@ CHECKS = [
     # 2026-10-28 查出 Index.ets 读 `mean_tokens ?? m.tokens`，而快照里叫
     # `mean_total_tokens` —— 于是成本表**每一行 token 都显示 0.0**，还不报错。
     ("快照字段对得上", [sys.executable, "tools/check_snapshot_fields.py", "--strict"]),
+    # 五分钟讲述稿的时长估算。**不加 --strict**：超时是「要不要删字」的判断，
+    # 不是「代码坏了」—— 报出来让人自己决定，不挡提交。
+    ("讲述稿时长", [sys.executable, "tools/check_pitch_timing.py"]),
     ("工作区无未跟踪", [sys.executable, "tools/check_worktree_clean.py", "--strict"]),
     # 不读标准答案的校验能力：把「结构性保证」与「检出能力」分开量。
     # 它会自检「不读答案的门不该比读答案的门更严」，逻辑反了就退出 1。
