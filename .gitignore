@@ -100,3 +100,6 @@ docs/formal/tla2tools.jar
 # TLC 运行产物（每次模型检查都会生成）
 docs/formal/states/
 docs/formal/*.out
+
+# 签名中间产物（证书链 / p7b / 日志）。生成方式见 docs/HAP-SIGNING.md。
+.sign/
