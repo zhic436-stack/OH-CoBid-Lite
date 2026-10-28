@@ -316,7 +316,7 @@ python tools/build_external_benchmark.py --verify   # 校验 sha256
 ```
 
 **还差什么**：
-- ❌ 文件 `datasets/gsm8k-20.json` 尚未生成（`--verify` 会报「不存在」）
+- ✅ **文件已生成**：`datasets/gsm8k-20.json`（14,547 字节，2026-10-28 核）—— 原文写「尚未生成」，现已存在
 - ❌ 生成后要跑 G0 vs G3 并用同一套统计口径比较
 - ⚠️ 即使生成，判分仍由我们的 `numeric_exact` 执行，**不是第三方评测**
 
