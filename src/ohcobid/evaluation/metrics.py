@@ -47,6 +47,17 @@ class TaskMetrics:
     quality_reason: str | None = None
     error_detected: bool | None = None
 
+    # 独立自证（**不读 task.expected**）
+    #
+    # `correct` 走的是 `run_validator(..., expected)`，而评分器用的是同一个函数 ——
+    # 于是「错答进入执行 = 0」是**结构性**的，不是检出能力（外部评审第 1 条）。
+    #
+    # 这里并行再记一路：`self_prove()` 只看答案自身与任务元数据，**完全不碰 expected**。
+    # 两路都留在同一条记录里，才能把「流程保证」与「检出能力」分开量。
+    self_prove_ok: bool | None = None
+    self_prove_kind: str | None = None
+    self_prove_reason: str | None = None
+
     # 通信成本
     messages_sent: int = 0
     messages_received: int = 0
@@ -169,6 +180,29 @@ def collect_metrics(
     # 结果错误时，判断协作机制是否把它标了出来（修正后 H4 的直接度量）
     error_detected: bool | None = None if outcome.ok else objections > 0
 
+    # **并行再判一次，不读 expected。** 失败也不影响主判定 ——
+    # 自证规则抛异常只应记成 unprovable，不能让实验中断。
+    sp_ok: bool | None = None
+    sp_kind: str | None = None
+    sp_reason: str | None = None
+    try:
+        from ..validation.self_proving import self_prove
+
+        # ⚠️ `self_prove` 读的是 `task["metadata"]`（**嵌套**），不是顶层。
+        # 2026-10-29 第一版摊平了，于是 resource 类全部落 `unprovable` ——
+        # 表面上「接上了」，实际一路判不了。**是测试抓出来的。**
+        sp_ok, sp_kind, sp_reason = self_prove(
+            {
+                "metadata": dict(task.metadata or {}),
+                "category": task.category,
+                "task_id": task.task_id,
+                "prompt": getattr(task, "prompt", ""),
+            },
+            result.answer_text,
+        )
+    except Exception as exc:  # noqa: BLE001 - 自证器自身坏了不该中断实验
+        sp_kind, sp_reason = "unprovable", f"自证器异常: {exc}"
+
     return TaskMetrics(
         method=method_name,
         task_id=task.task_id,
@@ -178,6 +212,9 @@ def collect_metrics(
         error_kind=outcome.kind,
         quality_reason=outcome.reason,
         error_detected=error_detected,
+        self_prove_ok=sp_ok,
+        self_prove_kind=sp_kind,
+        self_prove_reason=sp_reason,
         selected_agent=result.selected_agent,
         decision=result.decision,
         objection_count=objections,
@@ -210,9 +247,23 @@ def summarize(metrics: Sequence[TaskMetrics]) -> dict[str, dict]:
         _EXEC_KINDS = (FatalErrorKind.F3_EXECUTION, F5_UNREACHABLE)
         exec_failures = [item for item in items if item.error_kind in _EXEC_KINDS]
         answer_errors = [item for item in errors if item.error_kind not in _EXEC_KINDS]
+        # 自证那一路的汇总：**可判的**才参与一致率；`unprovable` 单列。
+        # 不把「判不了」算成「判错」—— 那是两件事（见 self_proving.self_prove 的说明）。
+        sp_judged = [i for i in items if i.self_prove_kind in ("self_proved", "structure_only")]
+        sp_unprovable = [i for i in items if i.self_prove_kind == "unprovable"]
+        sp_agree = sum(1 for i in sp_judged if i.self_prove_ok == i.correct)
+        sp_false_kill = sum(1 for i in sp_judged if i.correct and i.self_prove_ok is False)
+        sp_miss = sum(1 for i in sp_judged if (not i.correct) and i.self_prove_ok)
+
         report[method] = {
             "runs": count,
             "task_success_rate": sum(1 for item in items if item.correct) / count,
+            # --- 独立自证（不读 expected）---
+            "self_prove_judged": len(sp_judged),
+            "self_prove_unprovable": len(sp_unprovable),
+            "self_prove_agreement": (sp_agree / len(sp_judged)) if sp_judged else None,
+            "self_prove_false_kill": sp_false_kill,
+            "self_prove_miss": sp_miss,
             "error_rate": mean(0.0 if item.correct else 1.0 for item in items),
             # ⚠️ 下面这个字段的名字与实现**不一致**，2026-10-25 审出来了：
             #

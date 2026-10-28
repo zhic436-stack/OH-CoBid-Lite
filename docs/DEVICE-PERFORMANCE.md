@@ -124,4 +124,4 @@
 |---|---|
 | **66.8x**（`ohos-app-reuse-fixture` 里显示的）| 20,000 轮、冷启动基线 30,100 ns —— 与主应用 100,000 轮预热后的 6,030 ns 不是同一测量条件。**可引用的是 30.3x**。|
 | **341 帧/秒** | 那是**经 hdc fport** 的端到端速率，瓶颈是转发。**服务端能力看 22,599**。|
-| **709 项测试 / 16 项工程硬点** | 更旧的数字。现在是 **828 项离线单测** 与 **105 项结构检查**（重算：`python tools/count_code.py --check` 与 `python tools/check_number_consistency.py`）。|
+| **709 项测试 / 16 项工程硬点** | 更旧的数字。现在是 **833 项离线单测** 与 **105 项结构检查**（重算：`python tools/count_code.py --check` 与 `python tools/check_number_consistency.py`）。|
