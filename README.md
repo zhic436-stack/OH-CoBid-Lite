@@ -375,16 +375,32 @@ python tools/dashboard_v2_server.py     # v2（展示层升级版）
 | **跨设备证据 ②：QEMU 兼容栈**（链路是**真 DSoftBus**，但端点**不是**原生 App） | hichain 互信 + CoAP 发现 + 定向投递；**4 条 / 808 字节 / `broadcast_drops = 0`**，`criteria_passed = true` | [`results/l4-dsoftbus-formal-20261006.json`](results/l4-dsoftbus-formal-20261006.json) · [`adapters/ohos/evidence/qemu-runs/`](adapters/ohos/evidence/qemu-runs) |
 | **⚠️ 这两条拼不成一句话** | **没有任何一条同时满足「两端都是原生 App」且「链路是 DSoftBus」**。缺的正是这个交叉点。逐条边界见 [`CROSS-DEVICE-CLAIMS.md`](docs/CROSS-DEVICE-CLAIMS.md) | 同上 |
 
-主结果表：
+主结果表。**同一批 900 次有两套配置，两套都列，不挑**：
 
-| 方法 | 任务成功率 | 未被发现的错误率 | LLM 调用 | 平均 tokens |
-|---|---|---|---|---|
-| G0 单 Agent | 0.933 | 0.067 | 1 | 129.1 |
-| G1 独立多 Agent | 0.927 | 0.073 | 3 | 522.5 |
-| G2 Debate（1 轮） | 1.000 | 0.000 | 6 | 1413.4 |
-| **G3 OH-CoBid** | **1.000** | **0.000** | **1** | **170.0** |
+| 方法 | 成功率<br>(exploration **开**) | 成功率<br>(exploration **关**) | **未被发现的错误率** | LLM 调用 | 平均 tokens |
+|---|---|---|---|---|---|
+| G0 单 Agent | 0.933 | 0.933 | 0.067 | 1 | 129.1 |
+| G1 独立多 Agent | 0.927 | 0.933 | 0.073 | 3 | 522.5 |
+| G2 Debate（1 轮） | 1.000 | 0.987 | 0.000 | 6 | 1413.4 |
+| **G3 OH-CoBid** | **1.000** | **0.933** | **0.000** | **1** | **170.0** |
+| G3 关掉交叉检查 | 1.000 | 0.933 | **0.067**（关的那版）| 1 | 170.0 |
 
-> 主结果表（900 次运行、5 seed）出自 [`deliverables/作品简介.md`](deliverables/作品简介.md)。另有一套 180 次运行的管线复现数据，两者用途不同，出处见 [`docs/NUMBER-PROVENANCE.md`](docs/NUMBER-PROVENANCE.md)。
+> **这张表要横着读，不是竖着读。三条必须一起说：**
+>
+> 1. **成功率上我们没有优势。** exploration 关的那版 G3 = 0.933，**与单 Agent 持平**；
+>    开的那版 1.000 是探索配额的功劳（关掉校准 `no_calibration` 就回到 0.933）。
+>    **把 1.000 单独拿出来当卖点是挑数据，我们不做。**
+> 2. **真正的差异在「未被发现的错误率」：0.000 对 0.067。**
+>    而且这一格**在 explore 开的那版里看不出**（关掉交叉检查也是 0.000）——
+>    因为探索配额让每个 Agent 都上场，那两个错误本来就被校准抓住了。
+>    **交叉检查的价值要看 explore 关的那版：0.067 -> 0.000。**
+> 3. **成本是唯一在两个版本里都稳定的优势**：1 次调用对 6 次、170 对 1,413 tokens。
+>
+> 所以准确的说法是：**「同等成功率下把调用压到 1 次，并让错答不进执行」**，
+> 不是「成功率更高」。归因细节见 `docs/ATTRIBUTION.md`。
+
+> 主结果表（900 次运行、5 seed）出自 `results/real_5seeds_explore.json` 与 `results/real_5seeds_main.json`，
+> 两份都在仓库里。另有一套 180 次运行的管线复现数据，出处见 [`docs/NUMBER-PROVENANCE.md`](docs/NUMBER-PROVENANCE.md)。
 
 ### 难度提上来之后
 
