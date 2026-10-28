@@ -184,7 +184,7 @@ python tools/presubmit.py                  # → 41 项全过（约 200 s）
 | 外部评审怎么回的 | [`外部评审意见汇总`](docs/外部评审意见汇总.md) |
 | 自己跑一遍 | [`REPRODUCE.md`](REPRODUCE.md)（三条命令，不需要 API 额度）|
 | 安装到设备 | [`ohos-app/README-BUILD.md`](ohos-app/README-BUILD.md) |
-| 工程与流程细节 | [`OPEN-ITEMS`](docs/OPEN-ITEMS.md)（14 条，每条写清现状与卡点）|
+| 工程与流程细节 | [`OPEN-ITEMS`](docs/OPEN-ITEMS.md)（20 条，每条写清现状与卡点）|
 | 术语（漏检 / 协商 / 软总线）| 本文末尾 [术语对照](#术语对照ctrl-f-用这个) |
 
 ## 参赛定位
@@ -891,6 +891,6 @@ python -m pytest -q --ignore=tests/test_bridge_channel_evidence.py --ignore=test
 
 ## 演进路线
 
-完整清单在 [`docs/OPEN-ITEMS.md`](docs/OPEN-ITEMS.md)：**14 条**，每条都写「谁发现、现状、卡在哪」。
+完整清单在 [`docs/OPEN-ITEMS.md`](docs/OPEN-ITEMS.md)：**20 条**，每条都写「谁发现、现状、卡在哪」。
 **这个文件本身是工程强度的一部分** —— 一份能列出自己 14 个缺口、并逐条写清卡在哪的清单，
 比一份「什么都没有问题」的清单更可信。
