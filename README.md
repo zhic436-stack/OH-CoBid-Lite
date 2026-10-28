@@ -43,6 +43,7 @@
 ## 项目展示
 
 - **演示短片（约 46 秒）**：[`ohcobid-demo.mp4`](docs/assets/ohcobid-demo.mp4) —— 六幕：① 让每一次反对都带上证据（105 项工程硬点 / 3 个机制创新 / 24 项闭包审计 / 828 项测试）→ ② 三个 AI 一起讨论，最后都说一样的话 → ③ 证据缺失就拦住 → ④ **把题变难之后，机制才现原形**（错答进入执行 0.60 → 0.00）→ ⑤ 关键数字（24/24 · 621 · 808 字节 · 1/8.3 token）→ ⑥ 把「谁有权决定可以执行」工程化
+  - ⚠️ **这一版不能当提交视频**：抽帧审计查出 **3 处画面缺陷 + 旧定位**，逐条在 [`VIDEO-FRAME-AUDIT.md`](docs/VIDEO-FRAME-AUDIT.md)（含秒数与帧）。**提交用按 [`视频脚本.md`](deliverables/视频脚本.md) 重录的那一版** —— 里面已备好 **3 分钟版**（约 129 秒）与逐段旁白。
 - **展示 PPT（17 页，当前版）**：[`deliverables/OH-CoBid-展示-当前版.pptx`](deliverables/OH-CoBid-展示-当前版.pptx) —— 内容与本文一致；视觉尚未套官方模板、未配图（见 [`deliverables/README.md`](deliverables/README.md)）
   - 旧版（内容过期，仅留档）：[图片版](docs/assets/OH-CoBid-展示-图片版.pptx) · [文字版](docs/assets/OH-CoBid-展示-文字版.pptx)
 
