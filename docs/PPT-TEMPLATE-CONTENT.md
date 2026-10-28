@@ -370,3 +370,36 @@
 3. **「不显著」「未做」「未验证」这三个词必须在页面上出现至少各一次**——主动写边界比藏起来可信
 4. 所有小数**保留四位**（`0.4833` 不写成 `0.48`）；百分比只在正文里用
 5. 图表只用一张：难题集 tokens 四组柱状图（157.7 / 567.6 / 1901.3 / 157.8）
+
+---
+
+
+## 四、配图清单：**哪张图放哪页**（这是「配图」那一步的全部内容）
+
+> ⚠️ **先说清楚为什么生成的 PPT 是纯文字**：
+> 本机**没有任何 SVG 渲染器**（没 LibreOffice、没 cairosvg、没 inkscape），
+> 而 `make_figures.py` 刻意输出纯标准库 SVG（不依赖 matplotlib）。
+> **所以 SVG 只能在官方模板里手工插图** —— 这一节就是那张对照表。
+>
+> `docs/assets/` 里那三份带图旧稿（`-图片版` / `-deck` / `-文字版`）都已在
+> `docs/superseded.json` 登记为过时，**内容不能用**（旧定位）。图的**手法**可以参考，**文字不要**。
+
+| 页（对应本文件章节）| 放什么 | 路径 |
+|---|---|---|
+| 1 背景 / 问题 | （无图，只要定位句）| —— |
+| 2 方案 / 创新点 | 异议状态机流程图 | `deliverables/figures/ppt_p4_vdr_flow.png`（**图可用，配文用本文 §2**）|
+| 3 技术实现 · 原生层 | 编码加速 30.3x | `docs/evidence/screens/08-native-speedup.png` |
+| 3 · 原生层 | 设备原生日志 | `docs/evidence/screens/11-native-hilog.png` |
+| 3 · 原生层 | 分帧编解码 | `docs/evidence/screens/07-native-codec.png` |
+| 3 · 双设备 | 两台模拟器协商 | `docs/evidence/screens/05-full-negotiation.png` |
+| 3 · 分布式数据 | 分布式 KV 自检 | `docs/evidence/screens/15-distributed-kv.png` |
+| 4 实验结果 · 主实验 | 六方法对比 | `deliverables/figures/fig1_main_comparison.svg` |
+| 4 · 轮数曲线 | 成本常数 vs 线性 | `deliverables/figures/fig2_round_curve.svg` |
+| 4 · 机制缺陷 | 死锁 | `deliverables/figures/fig3_deadlock.svg`（**只有 SVG**，需在模板里插）|
+| 4 · 没赢的那项 | H2 反转 | `deliverables/figures/fig4_h2_flip.svg` |
+| 5 作品演示 | App 首屏 | `docs/assets/emulator-ohcobid.jpg` |
+| 5 · 作品演示 | 端侧分布式页 | `docs/evidence/screens/04-distributed-demo-page.png` |
+| 6 价值 / 边界 | （无图，要那段「3 条会改结论」的表）| —— |
+
+**⇒ 四张 `fig*.svg` 是数据图（`make_figures.py` 从 `results/` 生成），
+其余都是设备截图 —— 都是真实运行留下的，不是画出来的示意图。**
