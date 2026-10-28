@@ -103,33 +103,80 @@ java -jar hap-sign-tool.jar sign-profile -mode localSign \
 
 ---
 
-## 三、卡在哪：`sign-app`
+## 三、**修好了**：根因是 `-appCertFile` 给错（2026-10-29 更正）
+
+> ⚠️ 本文原来这一节写的是「`sign-app` 被工具自己的验证器拒，这不是我能在这台机器上修好的」。
+> **那句话是错的。** 根因是我用错了证书：
+
+| 我做错的 | 正确的 |
+|---|---|
+| `keytool -exportcert -alias "openharmony application release"` 导出应用证书 | 那是**自签名**证书（`keytool -printcert` 实测 Owner == Issuer），拿它做 `-appCertFile` 时实测报 `verify certificate chain failed: Signature does not match` |
+| —— | 要用 profile 模板里那张 **`distribution-certificate`**：它是 **OpenHarmony Application CA 签发**的叶子证书，公钥与 keystore 里的私钥配对 |
+| `sign-app` 没给 `-compatibleVersion` | **必填**（HAP 要这个参数）|
+
+### 可复现的完整链条（实测通过）
 
 ```bash
-java -jar hap-sign-tool.jar sign-app -mode localSign \
+LIB="<DevEco>/sdk/default/openharmony/toolchains/lib"
+JAVA="<DevEco>/jbr/bin/java.exe"
+
+# 1) profile.json = UnsgnedReleasedProfileTemplate.json
+#    改 bundle-name = com.ohcobid.lite.terminal，validity 改成当前时间 ±10 年
+# 2) 签 profile
+"$JAVA" -jar "$LIB/hap-sign-tool.jar" sign-profile -mode localSign \
+  -keyAlias "openharmony application profile release" -keyPwd 123456 \
+  -profileCertFile "$LIB/OpenHarmonyProfileRelease.pem" \
+  -inFile profile.json -signAlg SHA256withECDSA \
+  -keystoreFile "$LIB/OpenHarmony.p12" -keystorePwd 123456 -outFile profile.p7b
+
+# 3) appCert2.pem = 三张证书按顺序拼接：
+#      profile.json 里的 distribution-certificate
+#      + "openharmony application ca"
+#      + "openharmony application root ca"
+#    （keytool -exportcert -rfc 导出后 cat 起来）
+
+# 4) 签 app —— **-compatibleVersion 必填**
+"$JAVA" -jar "$LIB/hap-sign-tool.jar" sign-app -mode localSign \
   -keyAlias "openharmony application release" -keyPwd 123456 \
-  -appCertFile app-cert.cer -profileFile profile.p7b \
-  -inFile OH-CoBid-Lite-terminal-unsigned.hap \
-  -signAlg SHA256withECDSA -keystoreFile OpenHarmony.p12 -keystorePwd 123456 \
-  -outFile out.hap -compatibleVersion 12
+  -appCertFile appCert2.pem -profileFile profile.p7b \
+  -inFile app-unsigned.hap -signAlg SHA256withECDSA \
+  -keystoreFile "$LIB/OpenHarmony.p12" -keystorePwd 123456 \
+  -outFile app-signed.hap -compatibleVersion 12
 ```
 
-试过的变体与结果（**都失败**）：
+### 产物与验证（2026-10-29 实测）
 
-| `-profileFile` 给什么 | 报什么 |
-|---|---|
-| `profile.p7b`（原始 DER，4096 B）| `Illegal base64 character 2b` —— 它**按文本 base64 解码**，DER 里的 `0x2B` 撞上了 |
-| 同一份内容的 base64 文本，扩展名 `.b64` | `Not support file`（按扩展名分派）|
-| base64 文本，扩展名 `.p7b` | `Verify profile pkcs7 failed! Profile is invalid` |
-| PKCS7 PEM 包裹，扩展名 `.p7b` | 同上 |
-| `-appCertFile` 换 `.pem` / 单张 / DER | 都一样（不是证书的问题）|
+| 文件 | 说明 | sha256 |
+|---|---|---|
+| `app-signed.hap` | release profile + 官方 release 证书 | `01b3565b…3eb058` |
+| `app-debug-signed.hap` | debug profile（device-ids 空）| `81299e8d…0963c1` |
 
-**⇒ `sign-profile` 产出的 p7b，`sign-app` 自己的验证器不认。**
-`verify-profile` 认，`sign-app` 不认 —— **同一个工具的两个子命令对同一个文件判断相反。**
+`verify-app` 实测输出：
 
-**这不是我能在这台机器上修好的**：它是工具内部行为，源码不在仓库里。
+```
+Find Hap Signing Block success, version: 3, block count: 3
+profile type is: release
+verify lib: libs/x86_64/libohcobid_native.so
+verify codesign success
+```
+
+**⇒ 签名这一步是通的。** 签好的 profile 已核：`bundle-name = com.ohcobid.lite.terminal`、`type = release`。
+
+### 没验证的只剩一步：**装机**
+
+`hdc list targets` 当时为空。模拟器起来后先试 `app-signed.hap`；
+如果 release profile 撞 debug 包被拒，换 `app-debug-signed.hap`，或重编 release。
 
 ---
+
+## 三之二、我之前为什么误判（留作记录）
+
+那份「`sign-profile` 产出的 p7b 工具自己都不认」的结论，来自错误的前提：
+用**自签名**的应用证书去签，实测链验证失败（`Signature does not match`），而错误信息指向的是 profile，
+于是我以为是 profile 的问题，还试了 base64 / PKCS7 PEM / DER 各种包法。
+
+**⇒ 症状指错了地方，根因在另一个输入上。**
+这一条值得记住：**报错说 A 坏了，先检查你交给它的 B 对不对。**
 
 ## 四、所以装了会怎样
 

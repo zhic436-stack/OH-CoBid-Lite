@@ -82,11 +82,20 @@ hdc shell "aa dump -a" | grep -A2 com.ohcobid
 > 逐条记在 `docs/HAP-SIGNING.md`。**结论是前三步（造证书链、造 profile、签 profile）都成了，
 > `sign-app` 被工具自己的验证器拒掉** —— 只缺一个能用的 profile 文件，不需要改代码。
 
-## 未签名说明
+## 三个包：两个**已签名**、一个未签名
 
-这是 **unsigned** 包，适用于**模拟器**（模拟器不校验签名）。
-真机需要先签名（见 [`../ohos-app/SIGNATURE.md`](../ohos-app/SIGNATURE.md)），
-且**真机部署未做**。
+> ⚠️ **2026-10-29 更正**：本节原来写「这是 unsigned 包」。**现在有签名版了。**
+
+| 文件 | 签名 | 用途 |
+|---|---|---|
+| `OH-CoBid-Lite-terminal-signed.hap` | ✅ **release profile** | 优先试这个 |
+| `OH-CoBid-Lite-terminal-debug-signed.hap` | ✅ debug profile（device-ids 空）| release 被拒时装这个 |
+| `OH-CoBid-Lite-terminal-unsigned.hap` | ❌ 未签名 | 只用于模拟器 |
+
+**签名过程与可复现命令**：[`../docs/HAP-SIGNING.md`](../docs/HAP-SIGNING.md)
+（`verify-app` 实测 `verify codesign success`，签名块 version 3 / block count 3）。
+
+**仍未验证的一步是「装机」** —— 当时 `hdc list targets` 为空。模拟器起来后按上表顺序试。
 
 ## 校验完整性
 

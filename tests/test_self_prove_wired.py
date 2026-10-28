@@ -128,3 +128,88 @@ def test_self_prove_does_not_read_expected() -> None:
     m_tampered = _metrics("7", expect_ok=False, expected="\u4e0d\u662f\u6570\u5b57")
     assert m_tampered.self_prove_ok == m_normal.self_prove_ok
     assert m_tampered.self_prove_kind == m_normal.self_prove_kind
+
+# ---------------------------------------------------------------- 回归（评审实测）
+def test_knapsack_item_names_with_digits_must_pass() -> None:
+    """**回归 1**：`["w1","w2","w3","w5"]` 必须判对。
+
+    外部评审 2026-10-29 用真实数据重放时发现：`_numeric` 抓「最后一个数字」，
+    于是从 `"w5"` 里读出 `5.0`，报「声明价值 5.0 ≠ 175」——
+    **43 条正确答案全部被判错（特异度 0）**。这条钉住它。
+    """
+    from ohcobid.validation.self_proving import self_prove
+
+    task = {
+        "category": "knapsack",
+        "metadata": {
+            "capacity": 10,
+            "items": [
+                {"name": "w1", "size": 2, "value": 30},
+                {"name": "w2", "size": 3, "value": 40},
+                {"name": "w3", "size": 4, "value": 55},
+                {"name": "w5", "size": 1, "value": 50},
+            ],
+        },
+    }
+    ok, kind, reason = self_prove(task, '["w1","w2","w3","w5"]')
+    assert kind == "self_proved", f"应可自证，实际 kind={kind} reason={reason}"
+    assert ok is True, f"这组选择总价值 175 = DP 最优，应判对，实际 {ok}: {reason}"
+
+
+def test_label_form_conflict_answer_is_unprovable_not_wrong() -> None:
+    """**回归 2**：`["甲","乙"]` 必须落 `unprovable`，**不能算判错**。
+
+    外部评审实测：`_prove_conflict` 把「元素不是规则编号」报成 `ok=False`，
+    而 `structure_only` 又被算进可判 —— 于是 36 条 label 形式的正确答案成了假杀。
+    """
+    from ohcobid.validation.self_proving import self_prove
+
+    task = {"category": "conflict", "metadata": {"note": "没有 rules 字段"}}
+    ok, kind, reason = self_prove(task, '["甲","乙"]')
+    assert kind == "unprovable", (
+        f"label 形式的答案判不了，必须落 unprovable，实际 kind={kind} reason={reason}"
+    )
+    assert ok is False
+
+
+def test_free_text_answer_is_unprovable_not_false_kill() -> None:
+    """**回归 3**：长自由文本里提到所有物品名，不能因此判错。
+
+    G2 的长答案会在推理里列出 alpha/beta/gamma/delta/eps，
+    原来的正则全命中 -> 总重 90 > 50 -> 假杀。
+    """
+    from ohcobid.validation.self_proving import self_prove
+
+    task = {
+        "category": "resource",
+        "metadata": {
+            "capacity": 50,
+            "items": [
+                {"name": "alpha", "size": 20, "value": 10},
+                {"name": "beta", "size": 20, "value": 10},
+                {"name": "gamma", "size": 20, "value": 10},
+                {"name": "delta", "size": 20, "value": 10},
+                {"name": "eps", "size": 10, "value": 5},
+            ],
+        },
+    }
+    prose = '我先比较 alpha、beta、gamma、delta、eps 的重量，最后选 ["alpha","beta"]。'
+    ok, kind, reason = self_prove(task, prose)
+    assert kind == "unprovable", (
+        f"自由文本形状判不了，必须落 unprovable（不能假杀），实际 kind={kind} reason={reason}"
+    )
+
+
+def test_structure_only_is_not_counted_as_judged() -> None:
+    """`structure_only` 不算可判 —— 它只验形状，没有任何语义判断。"""
+    from ohcobid.evaluation.metrics import TaskMetrics, summarize
+
+    m1 = TaskMetrics(method="G3", task_id="a", category="c", seed=0,
+                     correct=True, self_prove_kind="self_proved", self_prove_ok=True)
+    m2 = TaskMetrics(method="G3", task_id="b", category="c", seed=0,
+                     correct=True, self_prove_kind="structure_only", self_prove_ok=False)
+    rep = summarize([m1, m2])["G3"]
+    assert rep["self_prove_judged"] == 1, "只有 self_proved 算可判"
+    assert rep["self_prove_structure_only"] == 1, "structure_only 单列"
+    assert rep["self_prove_false_kill"] == 0, "structure_only 不能被算成假杀"
+

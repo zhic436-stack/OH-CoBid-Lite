@@ -249,7 +249,15 @@ def summarize(metrics: Sequence[TaskMetrics]) -> dict[str, dict]:
         answer_errors = [item for item in errors if item.error_kind not in _EXEC_KINDS]
         # 自证那一路的汇总：**可判的**才参与一致率；`unprovable` 单列。
         # 不把「判不了」算成「判错」—— 那是两件事（见 self_proving.self_prove 的说明）。
-        sp_judged = [i for i in items if i.self_prove_kind in ("self_proved", "structure_only")]
+        # **`structure_only` 不算「可判」。**
+        #
+        # 2026-10-29 修（外部评审离线重放实测）：原来把 structure_only 也算进可判，
+        # 而它只验证「形状/编号范围」，**没有任何语义判断** ——
+        # 于是 36 条 label 形式的正确答案被判成错，假杀率爆掉。
+        #
+        # 只把 `self_proved`（真的重算过）算作可判；structure_only 单列。
+        sp_judged = [i for i in items if i.self_prove_kind == "self_proved"]
+        sp_structure_only = [i for i in items if i.self_prove_kind == "structure_only"]
         sp_unprovable = [i for i in items if i.self_prove_kind == "unprovable"]
         sp_agree = sum(1 for i in sp_judged if i.self_prove_ok == i.correct)
         sp_false_kill = sum(1 for i in sp_judged if i.correct and i.self_prove_ok is False)
@@ -260,6 +268,7 @@ def summarize(metrics: Sequence[TaskMetrics]) -> dict[str, dict]:
             "task_success_rate": sum(1 for item in items if item.correct) / count,
             # --- 独立自证（不读 expected）---
             "self_prove_judged": len(sp_judged),
+            "self_prove_structure_only": len(sp_structure_only),
             "self_prove_unprovable": len(sp_unprovable),
             "self_prove_agreement": (sp_agree / len(sp_judged)) if sp_judged else None,
             "self_prove_false_kill": sp_false_kill,

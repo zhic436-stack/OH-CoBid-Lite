@@ -66,10 +66,36 @@ def _parse_json(text: str) -> Any:
 
 
 def _numeric(text: str) -> float | None:
-    """从输出里取最后一个数字。"""
+    """从输出里取**答案数值**。
+
+    ⚠️ 2026-10-29 修（外部评审实测）：原来直接抓「最后一个数字」，
+    会把**标识符里的数字**当成答案 ——
+    `["w1","w2","w3","w5"]`（正确，价值 175）会被读成 `5.0`，
+    于是报「声明价值 5.0 ≠ 175」，把 43 条正确答案全判错（特异度 0）。
+
+    现在的顺序：
+    1. 先看 JSON 对象里的 `value` / `answer` / `result` / `total` 字段；
+    2. 否则**剥掉引号内的标识符**（`"w5"`、`'R2'`）再抽数字；
+    3. 都没有就返回 None —— 由调用方报「无法核对」。
+    """
     if not isinstance(text, str):
         return None
-    nums = re.findall(r"-?\d+(?:\.\d+)?", text.replace(",", ""))
+
+    data = _parse_json(text)
+    if isinstance(data, dict):
+        for key in ("value", "answer", "result", "total"):
+            if key in data:
+                try:
+                    return float(data[key])
+                except (TypeError, ValueError):
+                    pass
+    if isinstance(data, (int, float)):
+        return float(data)
+
+    # 引号里的东西是**标识符**，不是答案
+    s = re.sub(r'"[^"]*"', " ", text)
+    s = re.sub(r"'[^']*'", " ", s)
+    nums = re.findall(r"-?\d+(?:\.\d+)?", s.replace(",", ""))
     if not nums:
         return None
     try:
@@ -142,7 +168,33 @@ def _prove_resource(task: dict, answer: str) -> tuple[bool, str]:
     cap = md.get("capacity")
     items_list = md.get("items") or []
     items = {it["name"]: it for it in items_list}
-    picked = [n for n in items if re.search(rf"\b{re.escape(n)}\b", answer or "")]
+
+    # ⚠️ 2026-10-29 重写（外部评审离线重放实测）。
+    #
+    # 原来用 `re.search` 在**整段自由文本**里找物品名 —— 于是 G2 的长答案
+    # 在推理里列出了 alpha/beta/gamma/delta/eps，正则全部命中，
+    # 总重 90 > 50，**把正确答案判成错**（43 条正确答案全灭，特异度 0）。
+    #
+    # **只认 JSON 数组**：答案形状不对就说「无法核对」，而不是猜。
+    # 这正是本模块 docstring 反复强调的那条：判不了要说判不了。
+    data = _parse_json(answer)
+
+    if isinstance(data, list):
+        picked = []
+        for raw in data:
+            name = raw if isinstance(raw, str) else str(raw)
+            if name not in items:
+                return False, f"答案里的物品 {name!r} 不在 items 里（未知物品）"
+            if name in picked:
+                return False, f"物品 {name!r} 重复选取"
+            picked.append(name)
+        if not picked:
+            return False, "答案给了空数组，什么都没选"
+    elif data is not None:
+        # 是个标量/对象而不是数组 —— 交给下面的「只给数字」分支
+        picked = []
+    else:
+        return False, "无法核对：答案不是 JSON 数组（也取不到数值），形状判不了"
 
     if picked:
         total_size = sum(items[n]["size"] for n in picked)
@@ -170,9 +222,9 @@ def _prove_resource(task: dict, answer: str) -> tuple[bool, str]:
     # 只有数字：DP 重算最优
     got = _numeric(answer)
     if got is None:
-        return False, "答案里既没有物品名也没有数字"
+        return False, "无法核对：答案里取不到物品数组，也取不到数值"
     if cap is None or not items_list:
-        return False, "metadata 缺 capacity/items，无法重算"
+        return False, "无法核对：metadata 缺 capacity/items"
     best = _best_knapsack(items_list, int(cap))
     return (abs(got - best) < 1e-9), f"DP 重算最优价值 = {best}（容量 {cap}），答案 {got}"
 
@@ -217,14 +269,24 @@ def _prove_conflict(task: dict, answer: str) -> tuple[bool, str]:
     md = task.get("metadata") or {}
     rules = md.get("rules") or []
     data = _parse_json(answer)
+
+    # ⚠️ 2026-10-29 修（外部评审实测）：原来「形状不对」一律返回 ok=False，
+    # 而 `sp_judged` 把 structure_only 当可判 —— 于是 hard_set_01 答 ["甲","乙"]、
+    # hard_set_02 答 ["R2"] 都被算成**判错**，36 条假杀。
+    #
+    # 按本模块的规矩：**形状判不了就说「无法核对」**，由 `self_prove` 降到 unprovable。
     if not isinstance(data, list):
-        return False, "答案不是 JSON 数组"
+        return False, "无法核对：答案不是 JSON 数组"
+    if not rules:
+        return False, "无法核对：metadata 缺 rules，没有编号可对照"
+
     ids = []
     for x in data:
         try:
             ids.append(int(x))
         except (TypeError, ValueError):
-            return False, f"元素不是规则编号：{x!r}"
+            # label 形式的答案（"甲"/"乙"/"R2"）不是编号 —— **判不了，不是判错**
+            return False, f"无法核对：元素 {x!r} 不是规则编号（label 形式的答案判不了）"
     if len(set(ids)) != 2:
         return False, f"应给出 2 个不同的规则编号，实际 {ids}"
     if any(not (1 <= i <= len(rules)) for i in ids):
