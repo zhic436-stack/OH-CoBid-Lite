@@ -292,7 +292,9 @@ python tools/presubmit.py                  # → 29 项全过（约 178 s）
 一次协商：单 Agent 5,244 ms，三个 Agent 各自跑 15,534 ms，**全机制 5,083 ms** ——
 比多 Agent 方案快约 3 倍，与单 Agent 相当。通信开销 1,475 字节/任务，广播零丢弃。
 
-故障注入实验（预注册判据）：3 类 × 5 次 × 每类 2 条异议 = **30 条异议全部检出**。
+故障注入实验（预注册判据）：3 类 × 3 次 × 每类 2 条异议 = **18 条异议全部检出**。
+（这个数从 `results/fault_injection_v1/verdict.json` 的 `aggregate_c1[*].detected` 求和得到 ——
+以前这里写的是「5 次 / 30 条」，与数据不符：那份数据里每类 `runs = 3`。）
 明细见 [`PERFORMANCE-STABILITY`](docs/PERFORMANCE-STABILITY.md)。
 
 ## 安装

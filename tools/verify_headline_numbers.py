@@ -72,6 +72,23 @@ if main:
         undet = round(v["undetected_error_rate"] * n)
         return wrong - undet, wrong      # 被标记 = 错误 - 未被检出
     mk, wr = marked("G3_ohcobid_full")
+    # ---- 故障注入：18 条异议全部检出 ----
+    #
+    # 2026-10-28 发现：README 第 295 行与检查报告写的是「3 类 x 5 次 x 2 条 = 30 条」，
+    # 而数据里 `aggregate_c1` 每类 `runs = 3`、`detected = 6`，三类合计 **18**。
+    # 同一个 README 的首屏写的是 18 —— **文件自己和自己矛盾**。
+    # 所以这个数必须从数据权重算一次。
+    _fi = load("results/fault_injection_v1/verdict.json")
+    if _fi:
+        _detected = sum(v.get("detected", 0) for v in _fi.get("aggregate_c1", {}).values())
+        _classes = len(_fi.get("aggregate_c1", {}))
+        check("故障注入检出异议数（aggregate_c1 求和）", f"{_detected} 条",
+              _detected == 18, f"{_classes} 类 / 合计 {_detected}")
+        # 「全部检出」这句话本身也要成立：每类的 detected 必须等于它的总异议数
+        _all = all(v.get("detected", 0) == v.get("runs", 0) * 2
+                   for v in _fi.get("aggregate_c1", {}).values())
+        check("故障注入「全部检出」成立（detected == runs x 2）", "成立" if _all else "不成立", _all)
+
     check("G3 错误答案被标记 10 / 10", f"{mk} / {wr}", (mk, wr) == (10, 10))
     mk0, wr0 = marked("G0_single")
     check("G0 错误答案被标记 0 / 10", f"{mk0} / {wr0}", (mk0, wr0) == (0, 10))
