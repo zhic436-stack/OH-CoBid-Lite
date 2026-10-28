@@ -248,7 +248,11 @@ struct Index {
       Object.keys(methods).forEach((k: string) => {
         const m = methods[k] as Record<string, Object>;
         const calls = Number(m.mean_llm_calls ?? m.calls ?? 0);
-        const toks = Number(m.mean_tokens ?? m.tokens ?? 0);
+        // **字段名要对上快照里的实际键。** 快照里叫 `mean_total_tokens`，
+        // 原来写的是 `mean_tokens ?? m.tokens` —— 两个都不存在，于是 **每一行都显示 0.0**。
+        // 2026-10-28 发现：没有闸门检查「App 读的字段在 JSON 里存在吗」，
+        // 而这类错误在设备上表现为「表格有行、数字全是 0」，看着不像崩，更像没数据。
+        const toks = Number(m.mean_total_tokens ?? m.mean_tokens ?? m.tokens ?? 0);
         rows.push([k, calls.toFixed(2) + ' 次', toks.toFixed(1)]);
       });
       this.costRows = rows;

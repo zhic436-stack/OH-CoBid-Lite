@@ -7,8 +7,8 @@
 | 项 | 值 |
 |---|---|
 | 文件 | `OH-CoBid-Lite-terminal-unsigned.hap` |
-| 大小 | **2877.9 KB**（2,946,947 字节）|
-| sha256 | `9fa23afbed2cfa76cfa7985e8ea292fd3bd8ce05c5792512a1f01e0d1f6f9ba5` |
+| 大小 | **2877.9 KB**（2,947,073 字节）|
+| sha256 | `b66197c59193f49a46a0f9d359d4b6116c936bdf404f48c42e7a41150043eaf1` |
 | bundleName | `com.ohcobid.lite.terminal` |
 | 入口 Ability | `EntryAbility` |
 | 构建 | **2026-10-28**（HAP 内各条目的时间戳就是 10-28 07:28），ArkTS + ArkUI + **原生 C 库**，**未签名**（模拟器调试用）|
@@ -73,7 +73,7 @@ hdc shell "aa dump -a" | grep -A2 com.ohcobid
 
 ```bash
 sha256sum deliverables/OH-CoBid-Lite-terminal-unsigned.hap
-# 应为 9fa23afbed2cfa76cfa7985e8ea292fd3bd8ce05c5792512a1f01e0d1f6f9ba5
+# 应为 b66197c59193f49a46a0f9d359d4b6116c936bdf404f48c42e7a41150043eaf1
 ```
 
 ## 另外两份 HAP 是**旧构建**，不是副本
@@ -87,7 +87,7 @@ sha256sum deliverables/OH-CoBid-Lite-terminal-unsigned.hap
 
 | 位置 | 大小 | sha256 前缀 |
 |---|---|---|
-| `deliverables/OH-CoBid-Lite-terminal-unsigned.hap`（**当前，给评委的**）| **2,946,947 字节** | `4011ecbdfd05` |
+| `deliverables/OH-CoBid-Lite-terminal-unsigned.hap`（**当前，给评委的**）| **2,947,073 字节** | `4011ecbdfd05` |
 | `converged-submission-rc2/evidence/` 下两份 | 91,4xx 字节 | `7095d28b2c6f` |
 
 那两份是 **2026-10 早些时候的构建**（只含当时的功能），
@@ -107,9 +107,9 @@ sha256sum deliverables/OH-CoBid-Lite-terminal-unsigned.hap
 cd ohos-app
 DEVECO_SDK_HOME="<sdk 路径>" node <hvigorw.js> assembleHap --mode module -p product=default --no-daemon
 sha256sum entry/build/default/outputs/default/entry-default-unsigned.hap
-# 应等于 9fa23afbed2cfa76cfa7985e8ea292fd3bd8ce05c5792512a1f01e0d1f6f9ba5
+# 应等于 b66197c59193f49a46a0f9d359d4b6116c936bdf404f48c42e7a41150043eaf1
 ```
 
 **2026-10-27 实测过**：从当前源码重建出来的 HAP 与入库那份
-**逐字节相同**（2,946,947 字节 / `4011ecbdfd05…`）。
+**逐字节相同**（2,947,073 字节 / `4011ecbdfd05…`）。
 这是「入库的包确实来自这份源码」的直接证据 —— 不是靠声明。

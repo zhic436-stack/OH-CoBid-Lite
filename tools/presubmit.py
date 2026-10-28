@@ -152,6 +152,10 @@ CHECKS = [
     # 文档里写的「N 项闸门」必须等于实际会跑的项数。
     # 2026-10-28 查出四个文档写了四个不同的数（27 / 29 / 36 / 37），真值是 37。
     ("闸门数一致", [sys.executable, "tools/check_gate_count.py", "--strict"]),
+    # App 从快照 JSON 里读的字段，在 JSON 里存在吗。
+    # 2026-10-28 查出 Index.ets 读 `mean_tokens ?? m.tokens`，而快照里叫
+    # `mean_total_tokens` —— 于是成本表**每一行 token 都显示 0.0**，还不报错。
+    ("快照字段对得上", [sys.executable, "tools/check_snapshot_fields.py", "--strict"]),
     ("工作区无未跟踪", [sys.executable, "tools/check_worktree_clean.py", "--strict"]),
     # 不读标准答案的校验能力：把「结构性保证」与「检出能力」分开量。
     # 它会自检「不读答案的门不该比读答案的门更严」，逻辑反了就退出 1。
