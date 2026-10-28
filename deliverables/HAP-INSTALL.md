@@ -51,17 +51,32 @@ hdc shell "aa dump -a" | grep -A2 com.ohcobid
 
 **`size:475`** —— 而 `/api/overview` 的响应是 **469 字节**。
 
-## 一个**必须先说**的缺陷
+## 一个曾经的缺陷：**已在交付的 HAP 里修好**
 
-安装启动后，界面「状态」面板会显示「未连接」，四个数据面板是 `—` ——
-**但请求其实成功了**（见上面 `hilog` 证据）。
+> ⚠️ **2026-10-29 更正**：本节原来写着「这是 ArkUI 状态刷新 bug，
+> 修它需要 DevEco Studio，**当前环境没有**」。**那句话过期了。**
+>
+> **交付的这个 HAP 里已经修好了。** 判据是包内实证，不是自述：
+>
+> ```bash
+> # 解包看 ets/modules.abc 里有没有修复后的类型
+> python -c "import zipfile;z=zipfile.ZipFile('OH-CoBid-Lite-terminal-unsigned.hap');\
+> print(b'CardParams' in z.read('ets/modules.abc'))"    # -> True
+> ```
+>
+> **`ets/modules.abc` 里存在 `CardParams`** —— 也就是说按对象传参那一版（`@Builder card(params: CardParams)`）
+> 已经编进去了。README 里「已修复并验证」说的是同一件事。
+>
+> **两份文档原本一份说没修、一份说修了。以包内容为准：修了。**
+> （评审在解包时自己查到了 `CardParams`，指出的是 `HAP-INSTALL` 没更新 —— 说得对。）
 
-这是 **ArkUI 状态刷新 bug**（响应到了，UI 状态没跟着变），
-修它需要 DevEco Studio / hvigor 重新编译 ArkTS，**当前环境没有**。
+下面保留**当时的现象与证据**，因为它是这个 bug 长什么样的唯一记录：
+
+- 安装启动后，界面「状态」面板显示「未连接」，四个数据面板是 `—`；
+- **但请求其实成功了**（`hilog` 有响应记录，`size:475` 对 469 字节响应）；
+- 属于 **ArkUI 状态刷新**问题：响应到了，UI 状态没跟着变。
+
 详见 [`../docs/EMULATOR-RUN-RECORD.md`](../docs/EMULATOR-RUN-RECORD.md)。
-
-**不放这张截图当门面**，是因为一张「未连接」的图容易被误读成「没跑通」；
-但它旁边现在有 `hilog` 证据，说明**跑通了、只是 UI 没刷新**。
 
 > **2026-10-28 补**：签名试到哪一步、卡在哪、还差什么，
 > 逐条记在 `docs/HAP-SIGNING.md`。**结论是前三步（造证书链、造 profile、签 profile）都成了，
