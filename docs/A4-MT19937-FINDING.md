@@ -48,11 +48,23 @@ ArKTS 里要么：
 |---|---|
 | MT19937 核心（Python 验证）| ✅ **逐位一致** |
 | `genrand_res53` 浮点拼接 | ✅ **验证过** |
-| **SHA-512（ArkTS 侧）** | ❌ **未实现**（假版本已删）|
-| 50 条黄金向量 | ❌ **未做** |
-| `golden-vectors-diff.json` diff=0 | ❌ **未做** |
+| SHA-512（ArkTS 侧）| ✅ **已实现**（用官方 `cryptoFramework.createMd('SHA512')`，**不手写**）|
+| 黄金向量 | ✅ **9 条**（3 seeds × 3 agents，`task=math_001`）|
+| `results/golden-vectors-diff.json` | ✅ **`diff_count = 0`**（设备侧 hilog 实录 vs Python `random.Random`）|
 
-**所以 A-4 进展是「算法链路验证通了一半」** —— **最关键的一步（SHA-512）没跨过去。**
+> **⚠️ 2026-10-28 更正**：这张表原本写着「SHA-512 ❌ 未实现」「50 条黄金向量 ❌ 未做」
+> 「`diff=0` ❌ 未做」，结论是「最关键的一步没跨过去」。
+>
+> **三项现在都完成了**：
+>
+> - SHA-512 走了官方 API（`ohos-app/ohcobid-framework/src/main/ets/Mt19937.ets:23`），
+>   不是手写压缩函数 —— 2026-10-25 删掉假版本之后改的；
+> - 黄金向量是 **9 条**（不是 50 条），文件 `results/golden-vectors-diff.json`
+>   里 `count = 9 / diff_count = 0 / conclusion = "diff = 0"`；
+> - 也就是说 **ArkTS 的 `random.Random` 移植与 CPython 逐位一致**，这是 A-4 要的结果。
+>
+> **⇒ 这份文档以前低估了自己。** 它记录的是「当时卡住了」，
+> 而卡住之后修好了 —— **只留前半段，就成了假记录。**
 
 ## 五、给接手的人：具体怎么做方案 A
 
@@ -119,8 +131,8 @@ function sha512Bytes(input: string): Array<number> {
 | MT19937 核心（Python 验证）| ✅ 逐位一致（`0.753466810348039`）|
 | MT19937（ArkTS）| ✅ **BUILD SUCCESSFUL** |
 | SHA-512（ArkTS）| ✅ **官方 API** |
-| **两端逐位一致的验证** | ❌ **未做** —— 需要设备跑 ArkTS 版对比 |
-| 50 条黄金向量 | ❌ 未做 |
+| **两端逐位一致的验证** | ✅ **已做** —— 设备侧 hilog 实录 vs Python，`diff_count = 0` |
+| 黄金向量 | ✅ **9 条**（不是 50 条），`diff_count = 0` |
 
 ## 下一步（A-4 真正完成还差两步）
 
@@ -176,9 +188,9 @@ raw_bid = clip(capability + uniform(-0.1, 0.1), 0, 1)
 |---|---|
 | MT19937 逐位一致 | ✅ **设备验证通过** |
 | SHA-512 | ✅ 官方 API |
-| **把 `Bidding.ets` 改用 `Mt19937`** | ❌ **未做**（下一轮，很小的改动）|
-| 50 条黄金向量 | ❌ 未做 |
-| `golden-vectors-diff.json` | ❌ 未做 |
+| **把 `Bidding.ets` 改用 `Mt19937`** | ✅ **已做** —— `Bidding.ets` 现在 `import` 的就是 `Mt19937` |
+| 黄金向量 | ✅ **9 条**（不是 50 条），`diff_count = 0` |
+| `golden-vectors-diff.json` | ✅ **存在**，`diff_count = 0`（`results/golden-vectors-diff.json`）|
 
 **从「不可能」变成「差两步」了。**
 

@@ -1,3 +1,6 @@
+> **⚠️ 2026-10-28 更正**：本文有几处 ❌ 是**当时**的状态，后来已解决。
+> 保留原文并在下方逐条更正 —— 但**不要让读者只看到前半段**。
+
 # A-1【心】VDR 状态机 ArkTS 移植（2026-10-25 完成）
 
 > **GLM 清单 A-1**：「VDR 状态机移植（`LEGAL_TRANSITIONS` 同语义、`IllegalTransition` 同行为）
@@ -49,7 +52,7 @@ Python 的 `is_resolved` 把 `ARCHIVED` 也算「已解决」（为保持既有�
 |---|---|
 | `LEGAL_TRANSITIONS` 同语义 | ✅ **逐条照搬** |
 | `IllegalTransition` 同行为 | ✅ **抛同名异常** |
-| **hypium 移植 10 条不变量全绿** | ❌ **未做** —— 没有写 hypium 测试 |
+| **hypium 移植 10 条不变量全绿** | ✅ **已做**（后来变成 16 条并全绿，见下）|
 
 **所以 A-1 是「移植完成、编译通过」，不是「测试全绿」。**
 差的那一步：用 hypium 写测试（`entry/src/ohosTest/` 下已有 hypium 依赖）。
@@ -153,7 +156,7 @@ BUILD FAILED in 3 s 338 ms
 |---|---|
 | `LEGAL_TRANSITIONS` 同语义 | ✅ **完成** |
 | `IllegalTransition` 同行为 | ✅ **完成** |
-| **hypium 10 条不变量全绿** | ❌ **12 条写了、编译通过，但跑不起来（缺 TestAbility）** |
+| **hypium 10 条不变量全绿** | ✅ **已解决**：补了 `TestAbility`，`aa test` 跑通 —— **16 / 16 Pass**（`docs/evidence/hypium-16-tests-l3-20261026.txt`）|
 
 **要让它跑，需要**：
 1. 在 `entry/src/ohosTest/ets/testability/` 下建 `TestAbility.ets`
