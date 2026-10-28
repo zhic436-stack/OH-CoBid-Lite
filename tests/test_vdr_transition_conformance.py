@@ -119,11 +119,12 @@ def arkts_table() -> dict[str, list[str]]:
 
 
 @pytest.fixture(scope="module")
-def c_table() -> dict[str, list[str]]:
+def c_table(tmp_path_factory) -> dict[str, list[str]]:
     cc = _find_compiler()
     if cc is None:
         pytest.skip("找不到 C 编译器（zig / gcc / clang）—— 跳过 C 侧的迁移表比对")
-    work = Path(tempfile.mkdtemp(prefix="ohcobid-vdr-"))
+    # 同样用 `tmp_path_factory`（`mkdtemp()` 不清理，会积目录）
+    work = tmp_path_factory.mktemp("ohcobid-vdr-")
     harness = work / "vdr_harness.c"
     harness.write_text(C_HARNESS, encoding="utf-8")
     exe = work / ("vdr_harness.exe" if os.name == "nt" else "vdr_harness")

@@ -106,6 +106,20 @@ def main(argv: list[str]) -> int:
         else:
             print("  · 文档里没写完整 sha256，跳过该项")
 
+        # 构建日期：HAP 的 zip 时间戳是**编进去的**，不随 checkout 变 —— 所以可查。
+        with zipfile.ZipFile(HAP) as z:
+            stamp = max(i.date_time for i in z.infolist())
+        built = f"{stamp[0]:04d}-{stamp[1]:02d}-{stamp[2]:02d}"
+        stated_build = re.search(r"构建 \|\s*\*\*(\d{4}-\d{2}-\d{2})\*\*", doc)
+        if stated_build and stated_build.group(1) != built:
+            problems.append(
+                f"{INSTALL_DOC.name} 说构建于 {stated_build.group(1)}，"
+                f"而 HAP 里条目的时间戳是 {built} —— **这份安装说明在描述另一个包**"
+            )
+            print(f"  ✗ 文档里的构建日期 {stated_build.group(1)} != 实测 {built}")
+        elif stated_build:
+            print(f"  ✓ 文档里的构建日期与 HAP 时间戳一致（{built}）")
+
         stated_size = re.search(r"([\d,]+)\s*字节", doc)
         if stated_size and stated_size.group(1).replace(",", "") != str(size):
             problems.append(

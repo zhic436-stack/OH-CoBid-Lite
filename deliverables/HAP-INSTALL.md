@@ -11,7 +11,8 @@
 | sha256 | `9fa23afbed2cfa76cfa7985e8ea292fd3bd8ce05c5792512a1f01e0d1f6f9ba5` |
 | bundleName | `com.ohcobid.lite.terminal` |
 | 入口 Ability | `EntryAbility` |
-| 构建 | 2026-10-25（含 VDR 状态机 / Bid·MT19937 / 跨设备 deliver 协商 / F5 不可达判定），ArkTS + ArkUI，**未签名**（模拟器调试用）|
+| 构建 | **2026-10-28**（HAP 内各条目的时间戳就是 10-28 07:28），ArkTS + ArkUI + **原生 C 库**，**未签名**（模拟器调试用）|
+| 这一版包含 | VDR 状态机 / Bid·MT19937 / 跨设备 deliver 协商 / F5 不可达判定 / **端侧规则校验器（`AnswerValidator`，第 13 条评审的修复）** / 判定与证书的日志输出 |
 | 目标系统 | OpenHarmony 7.0.0.105 / API 26 / x86_64（模拟器）|
 
 ## 安装与启动
@@ -24,6 +25,10 @@ hdc list targets
 # 2. 安装
 hdc install deliverables/OH-CoBid-Lite-terminal-unsigned.hap
 #    → install bundle successfully
+
+# （Windows PowerShell 里没有 `sha256sum` / `grep`，等价写法：
+#   Get-FileHash -Algorithm SHA256 deliverables\OH-CoBid-Lite-terminal-unsigned.hap
+#   hdc shell "aa dump -a" | Select-String -Pattern com.ohcobid -Context 0,2 ）
 
 # 3. 启动
 hdc shell aa start -a EntryAbility -b com.ohcobid.lite.terminal

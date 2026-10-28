@@ -28,6 +28,9 @@ const NEEDED = ['AnswerValidator.ets'];
 // ---- 把 .ets 复制成 .ts，供 Node 原生类型剥离执行 ----
 // `AnswerValidator.ets` 是纯 TS（无装饰器、无 enum、无平台 import），所以不需要桩。
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ohcobid-conf-'));
+// **用完删掉临时目录。** 2026-10-28 发现积了 229 个 `ohcobid-*` 目录 —— 
+// 每个 harness 都 `mkdtempSync` 却从不清理。
+process.on('exit', () => { try { fs.rmSync(tmp, { recursive: true, force: true }); } catch { /* 忽略 */ } });
 for (const f of NEEDED) {
   let src = fs.readFileSync(path.join(SRC, f), 'utf8');
   src = src.replace(/from '(\.[^']+)'/g, (_m, p) => `from '${p}.ts'`);

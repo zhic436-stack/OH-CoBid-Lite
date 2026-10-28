@@ -27,6 +27,9 @@ const SRC = path.join(HERE, 'ohcobid-framework', 'src', 'main', 'ets');
 
 // `VdrStateMachine.ets` 是纯 TS（无装饰器、无平台 import），可直接执行。
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ohcobid-vdr-'));
+// **用完删掉临时目录。** 2026-10-28 发现积了 229 个 `ohcobid-*` 目录 —— 
+// 每个 harness 都 `mkdtempSync` 却从不清理。
+process.on('exit', () => { try { fs.rmSync(tmp, { recursive: true, force: true }); } catch { /* 忽略 */ } });
 let src = fs.readFileSync(path.join(SRC, 'VdrStateMachine.ets'), 'utf8');
 src = src.replace(/from '(\.[^']+)'/g, (_m, p) => `from '${p}.ts'`);
 // 连带把它的相对依赖也复制过去（`unreachable` 那类）

@@ -62,16 +62,40 @@ def main() -> int:
         print("       跳过的是：端侧协商逻辑测试（它需要 Node 跑 .ets 里的纯 TS 逻辑）")
         return 2
 
-    proc = subprocess.run(
-        [node, "--experimental-strip-types", str(TEST)],
-        cwd=ROOT,
-        capture_output=True,
-        text=True,
-        encoding="utf-8",
-        errors="replace",
-        env={**os.environ, "NODE_NO_WARNINGS": "1"},
-    )
+    def _run():
+        return subprocess.run(
+            [node, "--experimental-strip-types", str(TEST)],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            env={**os.environ, "NODE_NO_WARNINGS": "1"},
+        )
+
+    proc = _run()
     out = ((proc.stdout or "") + (proc.stderr or "")).strip()
+
+    # **区分「跑出结论」与「Node 自己崩了」。**
+    #
+    # 2026-10-28 遇到一次：退出码 1，输出是
+    #   Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 76
+    # —— 那是 libuv 崩溃，不是断言失败。单独再跑三次都通过。
+    #
+    # 偶发崩溃如果被当成「测试失败」，会让人去查一个没坏的东西；
+    # 如果被静默吞掉，又会掩盖真问题。所以：**识别出来、重试一次、并且说出来。**
+    verdict_seen = ("条断言通过" in out) or ("条失败" in out)
+    if not verdict_seen:
+        print("  ⚠️ 第一次没跑出结论（Node 侧异常退出，退出码 %d），重试一次……" % proc.returncode)
+        proc = _run()
+        out = ((proc.stdout or "") + (proc.stderr or "")).strip()
+        verdict_seen = ("条断言通过" in out) or ("条失败" in out)
+        if not verdict_seen:
+            print("  ✗ 重试后仍然没有结论 —— 这不是断言失败，是 **Node/运行环境崩了**：")
+            print("    " + (out.splitlines()[-1] if out else "（无输出）"))
+            print("    ⇒ 不要据此修改端侧逻辑；先查 Node 版本 / 临时目录 / 杀软扫描。")
+            return 2
+
     print(out if out else "（无输出）")
     return proc.returncode
 

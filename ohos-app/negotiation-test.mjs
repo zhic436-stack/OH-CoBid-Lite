@@ -70,6 +70,9 @@ const PLATFORM_STUB = STUB_LINES.join('\n') + '\n';
 
 // ---- 把 .ets 复制成 .ts（改扩展名引用），供 Node 原生类型剥离执行 ----
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ohcobid-neg-'));
+// **用完删掉临时目录。** 2026-10-28 发现积了 229 个 `ohcobid-*` 目录 —— 
+// 每个 harness 都 `mkdtempSync` 却从不清理。
+process.on('exit', () => { try { fs.rmSync(tmp, { recursive: true, force: true }); } catch { /* 忽略 */ } });
 fs.writeFileSync(path.join(tmp, '_platform.ts'), PLATFORM_STUB);
 for (const f of NEEDED) {
   let src = fs.readFileSync(path.join(SRC, f), 'utf8');

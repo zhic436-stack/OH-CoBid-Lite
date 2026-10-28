@@ -102,7 +102,7 @@ def _find_compiler() -> list[str] | None:
 
 
 @pytest.fixture(scope="module")
-def c_encoder_hex() -> list[str]:
+def c_encoder_hex(tmp_path_factory) -> list[str]:
     """编译并运行 C harness，返回每个 payload 的十六进制编码。"""
     cc = _find_compiler()
     if cc is None:
@@ -112,9 +112,10 @@ def c_encoder_hex() -> list[str]:
     # 放进仓库会有两个后果：`count_code.py` 会把 harness 的 `.c` 数进「手写代码规模」，
     # 而 `test_every_counted_file_is_git_tracked` 会因为它是未跟踪文件而红。
     # 2026-10-28 第一版就是写成 `ROOT / ".pytest-native-frame"` 的。
-    import tempfile
-
-    work = Path(tempfile.mkdtemp(prefix="ohcobid-frame-"))
+    #
+    # 用 `tmp_path_factory` 而不是 `mkdtemp()` —— **后者不清理**。
+    # 同一天发现 `ohcobid-*` 临时目录积了 229 个，全部来自这种「用完不管」。
+    work = tmp_path_factory.mktemp("ohcobid-frame-")
     harness = work / "frame_harness.c"
     harness.write_text(HARNESS, encoding="utf-8")
     exe = work / ("frame_harness.exe" if os.name == "nt" else "frame_harness")
