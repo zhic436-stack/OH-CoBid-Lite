@@ -61,7 +61,7 @@ OH-CoBid
 
 ## 4. 添加提交说明（500 字以内）
 
-推荐这段（**455 字**，限 500）：
+推荐这段（**453 字**，限 500）：
 
 ```
 本次提交为 OH-CoBid 的完整版本。相较早期提交，变化如下。
@@ -83,7 +83,7 @@ OH-CoBid
 
 ### A. 仓库这边已经能验（`python tools/presubmit.py` 会跑）
 
-- [x] 提交说明 **455 字** ≤ 500（`check_declared_counts.py` 会复算，别手写）
+- [x] 提交说明 **453 字** ≤ 500（`check_declared_counts.py` 会复算，别手写）
 - [x] 41 项提交前检查全过；离线单测 833 项；死链 0
 - [x] 仓库有两个 remote（`origin` = gitcode / `atom` = atomgit），
       **`push.py` 推送后会逐个比对 main**，两边都等于 HEAD 才算推成功
