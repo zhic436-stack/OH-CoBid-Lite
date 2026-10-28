@@ -50,6 +50,9 @@ SUB_DOC = ROOT / "deliverables" / "作品简介.md"
 DECK = ROOT / "deliverables" / "OH-CoBid-展示-当前版.pptx"
 PITCH = ROOT / "deliverables" / "报名文案-多长度.md"
 VIDEO = ROOT / "deliverables" / "视频脚本.md"
+# 官方 PPT 模板的**内容源**。2026-10-28 发现它不在任何覆盖率闸门里，
+# 而加固阶段新增的六块工作一个都没进去 —— 那份内容是要搬进最终 PPT 的。
+TEMPLATE_DOC = ROOT / "docs" / "PPT-TEMPLATE-CONTENT.md"
 
 #: **视频脚本里必须出现的**（3 分钟，只能带最核心的几条）。
 #: 2026-10-28：这个文件此前不在任何覆盖率闸门里，
@@ -141,11 +144,13 @@ def main(argv: list[str]) -> int:
     deck = _deck_text()
     pitch = PITCH.read_text(encoding="utf-8") if PITCH.is_file() else ""
     video = VIDEO.read_text(encoding="utf-8") if VIDEO.is_file() else ""
+    tmpl = TEMPLATE_DOC.read_text(encoding="utf-8") if TEMPLATE_DOC.is_file() else ""
 
     missing_sub: list[str] = []
     missing_deck: list[str] = []
     missing_pitch: list[str] = []
     missing_video: list[str] = []
+    missing_tmpl: list[str] = []
     rows: list[tuple[str, bool, bool, bool]] = []
 
     for name, sub_keys, deck_keys in CLAIMS:
@@ -168,6 +173,12 @@ def main(argv: list[str]) -> int:
         if needs_pitch and not in_pitch:
             missing_pitch.append(name)
 
+        # 模板内容源：与 PPT 同一条口径（它就是要搬进 PPT 的东西）
+        if tmpl:
+            in_tmpl = any(k in tmpl for k in (sub_keys + deck_keys))
+            if not in_tmpl:
+                missing_tmpl.append(name)
+
         needs_video = name in VIDEO_REQUIRED
         if needs_video:
             in_video = any(k in video for k in (sub_keys + deck_keys))
@@ -184,7 +195,7 @@ def main(argv: list[str]) -> int:
         print(f"  {name:32} {'✓' if in_sub else '✗':>6} {'✓' if in_deck else '✗':>6} {p_mark:>6}")
 
     print()
-    if missing_sub or missing_deck or missing_pitch or missing_video:
+    if missing_sub or missing_deck or missing_pitch or missing_video or missing_tmpl:
         if missing_sub:
             print(f"  ✗ 作品简介缺 {len(missing_sub)} 条：")
             for m in missing_sub:
@@ -192,6 +203,10 @@ def main(argv: list[str]) -> int:
         if missing_pitch:
             print(f"  ✗ 报名文案缺 {len(missing_pitch)} 条（评委最早看到的就是它）：")
             for m in missing_pitch:
+                print(f"    · {m}")
+        if missing_tmpl:
+            print(f"  ✗ PPT 模板内容源缺 {len(missing_tmpl)} 条（搬进官方模板就少这块）：")
+            for m in missing_tmpl:
                 print(f"    · {m}")
         if missing_video:
             print(f"  ✗ 视频脚本缺 {len(missing_video)} 条（录出来就少这块）：")
@@ -206,11 +221,11 @@ def main(argv: list[str]) -> int:
             print("     （第 30 轮：README 还指着旧 PPT；第 56 轮：PPT 缺了三块新内容）。")
             print("     跑 `python tools/build_deck.py` 重新生成，或在 build_deck.py 里补一页。")
     else:
-        print(f"  ✓ {len(rows)} 条核心主张在简介与 PPT 里都能被读者遇到；"
+        print(f"  ✓ {len(rows)} 条核心主张在**简介 / PPT / 模板内容源**里都能被读者遇到；"
               f"{len(PITCH_REQUIRED)} 条在报名文案里也有，"
               f"{len(VIDEO_REQUIRED)} 条在视频脚本里也有")
 
-    if "--strict" in argv and (missing_sub or missing_deck or missing_pitch or missing_video):
+    if "--strict" in argv and (missing_sub or missing_deck or missing_pitch or missing_video or missing_tmpl):
         return 2
     return 0
 
