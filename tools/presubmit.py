@@ -146,6 +146,9 @@ CHECKS = [
     # 工程文档覆盖：`protocol/` 下每个模块都要写进 项目文档.md。
     # 加固阶段加的 6 个模块曾经一个都没写 —— 评委读到的架构是旧的。
     ("工程文档覆盖", [sys.executable, "tools/check_module_docs.py", "--strict"]),
+    # **同一指标在所有文档里必须同值。** 第 77/78 轮两次人工发现（18 vs 30、32 vs 23）
+    # 之后加的 —— 它们有同一个可自动化的形状，不该再靠读。
+    ("指标口径一致", [sys.executable, "tools/check_metric_uniformity.py", "--strict"]),
     ("工作区无未跟踪", [sys.executable, "tools/check_worktree_clean.py", "--strict"]),
     # 不读标准答案的校验能力：把「结构性保证」与「检出能力」分开量。
     # 它会自检「不读答案的门不该比读答案的门更严」，逻辑反了就退出 1。

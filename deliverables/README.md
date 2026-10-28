@@ -7,7 +7,7 @@
 | 项目视频或 PPT | `../docs/assets/ohcobid-demo.mp4`, `视频脚本.md`, `figures/*.svg` | Video committed; `check_submission.py` verifies 1280×720 / 45.9s and full decode |
 | 代码与复现说明 | repository `README.md`, `docs/`, `tests/` | Present; test count is verified in CI / local handoff rather than copied here |
 | OpenHarmony evidence（**QEMU 兼容栈**）| `adapters/ohos/` | L3 trust / discovery / directed chain；L4 mock-decision G3 artifact 见 `qemu-runs/20260921-223749-l4/` |
-| **OpenHarmony evidence（端侧 App，2026-10-25/26）** | `ohos-app/`、`docs/evidence/` | **OpenHarmony 7.0.0.105（API 26）x86_64 模拟器**上：HAP 装机并前台运行；网关真调系统 API（`StartDeviceDiscover`、桥监听 `127.0.0.1:9527`）；`hiAppEvent` 上机（`A0c0b1/appevent: reported OHCOBID_APP_START`）；**D-24 四条业务事件全部验证**；**hypium 单测 16 / 16 Pass**（`aa test`）；**两台模拟器之间跑通设备发起的 A→B 协商**（跨设备 VDR 闭环 `lock_disputed`、与 Python 独立验算 `diff_count = 0`）。证据：`docs/evidence/dual-device-vdr-d24-20261026.txt`、`docs/evidence/hypium-16-tests-l3-20261026.txt`。**用到 16 个 API 家族、17 处运行级验证**，逐项见 `docs/OHOS-SCOREBOARD.md` |
+| **OpenHarmony evidence（端侧 App，2026-10-25/26）** | `ohos-app/`、`docs/evidence/` | **OpenHarmony 7.0.0.105（API 26）x86_64 模拟器**上：HAP 装机并前台运行；网关真调系统 API（`StartDeviceDiscover`、桥监听 `127.0.0.1:9527`）；`hiAppEvent` 上机（`A0c0b1/appevent: reported OHCOBID_APP_START`）；**D-24 四条业务事件全部验证**；**hypium 单测 16 / 16 Pass**（`aa test`）；**两台模拟器之间跑通设备发起的 A→B 协商**（跨设备 VDR 闭环 `lock_disputed`、与 Python 独立验算 `diff_count = 0`）。证据：`docs/evidence/dual-device-vdr-d24-20261026.txt`、`docs/evidence/hypium-16-tests-l3-20261026.txt`。**用到 18 个 API 家族、17 处运行级验证**，逐项见 `docs/OHOS-SCOREBOARD.md` |
 | Repository submission | AtomGit / GitCode remote | Configured |
 
 The `OH-CoBid-Lite-答辩草稿-v*.pptx` files are internal sandbox drafts.
