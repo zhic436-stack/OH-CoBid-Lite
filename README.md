@@ -111,7 +111,7 @@
 
 | 做了什么 | 数字 | 证据 |
 |---|---|---|
-| **分帧编解码下沉到 C** | 同一帧 **C 199ns vs ArkTS 6,030ns = 30.3x**，输出**逐字节相同**（`identical:5:9`）| [`NATIVE-LAYER`](docs/NATIVE-LAYER.md) |
+| **分帧编解码下沉到 C** | 同一帧 **C 199ns vs ArkTS 6,030ns = 30.3x**（**纯分帧函数微基准**，不含 JSON/NAPI/socket），输出**逐字节相同**（`identical:5:9`）；**端到端 p99 未测**| [`NATIVE-LAYER`](docs/NATIVE-LAYER.md) |
 | **TCP 服务端在 C 里** | 自己 `socket/bind/listen`、自己跑 `poll` 循环；宿主 `hdc fport` 连进去，单帧 / 半包 / 三帧一次写 / 并发两条**全部跑通** | [`NATIVE-LAYER`](docs/NATIVE-LAYER.md) |
 | **异议状态机下沉到 C** | `OPEN→VERIFYING→VALIDATED→RESOLVED` 在原生层走通；**`RESOLVED→OPEN` 被拒**（不可复活）| [`NATIVE-LAYER`](docs/NATIVE-LAYER.md) |
 | **原生 DFX（两层）** | ①**hilog**：C 自己写，domain `0x0C0B`、标签 `OCSRV` / `OCVDR`；②**hiAppEvent**：结构化事件，domain `OHCOBID`（与 ArkTS 侧同域），启停/帧统计/非法迁移都报，**每行 rc=0** | 下方日志 |
@@ -272,7 +272,7 @@ python tools/presubmit.py                  # → 41 项全过（约 200 s）
 
 **这一层的设备实测**（x86_64 模拟器 / OpenHarmony 7.0.0.105 / API 26）：
 
-- 编解码 **C 199ns vs ArkTS 6,030ns = 30.3x**，输出逐字节相同
+- 编解码 **C 199ns vs ArkTS 6,030ns = 30.3x**（单函数微基准；**端到端 p99 未测**），输出逐字节相同
 - 8 连接并发 **22,599 帧/秒**（设备内测，不经 hdc 转发）
 - 异议状态机在 C 里跑通，`RESOLVED → OPEN` 被拒
 - 原生自己写 hilog（domain `0x0C0B`）与 hiAppEvent（domain `OHCOBID`）
