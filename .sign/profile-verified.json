@@ -1,0 +1,23 @@
+{
+  "verifiedPassed": true,
+  "message": "OK",
+  "content": {
+    "version-name": "2.0.0",
+    "version-code": 2,
+    "app-distribution-type": "os_integration",
+    "uuid": "b07172f7-351f-460f-80ff-28c71dbb6514",
+    "validity": {
+      "not-before": 1620000000,
+      "not-after": 2090000000
+    },
+    "bundle-info": {
+      "developer-id": "OpenHarmony",
+      "distribution-certificate": "MIICOjCCAcGgAwIBAgIFALUwfeUwCgYIKoZIzj0EAwIwYzELMAkGA1UEBhMCQ04xFDASBgNVBAoMC09wZW5IYXJtb255MRkwFwYDVQQLDBBPcGVuSGFybW9ueSBUZWFtMSMwIQYDVQQDDBpPcGVuSGFybW9ueSBBcHBsaWNhdGlvbiBDQTAeFw0yNjEwMjgxNTM2NDlaFw0zNjEwMjUxNTM2NDlaMFoxCzAJBgNVBAYTAkNOMRQwEgYDVQQKDAtPcGVuSGFybW9ueTEZMBcGA1UECwwQT3Blbkhhcm1vbnkgVGVhbTEaMBgGA1UEAwwRT0gtQ29CaWQgVGVybWluYWwwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAATbYOCQQpW5fdkYHN45v0X3AHax12jPBdEDosFRIZ1eXmxOYzSGJwMfsHhUU90E8lI0TXYZnNmgM1sovubeQqATo2swaTAdBgNVHQ4EFgQU+3Gu6GVxEFCwl3Bxmou72g1RWBowCQYDVR0TBAIwADAOBgNVHQ8BAf8EBAMCB4AwEwYDVR0lBAwwCgYIKwYBBQUHAwMwGAYMKwYBBAGPWwKCeAEDBAgwBgIBAQoBADAKBggqhkjOPQQDAgNnADBkAjBSx6ZF8+YrLYSlBrebzSW1MUaEUrF5ferALs0qqD/2pesnDnyJtaxrvEesqlAJ60gCMDSsvLIghrjceqIXxBXU3WsVm9qKp9XqO4zE9oaBF6ccO5wFZ6mFjJTFDOgaIxHyVw==",
+      "bundle-name": "com.ohcobid.lite.terminal",
+      "apl": "normal",
+      "app-feature": "hos_normal_app",
+      "development-certificate": "MIICOjCCAcGgAwIBAgIFALUwfeUwCgYIKoZIzj0EAwIwYzELMAkGA1UEBhMCQ04xFDASBgNVBAoMC09wZW5IYXJtb255MRkwFwYDVQQLDBBPcGVuSGFybW9ueSBUZWFtMSMwIQYDVQQDDBpPcGVuSGFybW9ueSBBcHBsaWNhdGlvbiBDQTAeFw0yNjEwMjgxNTM2NDlaFw0zNjEwMjUxNTM2NDlaMFoxCzAJBgNVBAYTAkNOMRQwEgYDVQQKDAtPcGVuSGFybW9ueTEZMBcGA1UECwwQT3Blbkhhcm1vbnkgVGVhbTEaMBgGA1UEAwwRT0gtQ29CaWQgVGVybWluYWwwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAATbYOCQQpW5fdkYHN45v0X3AHax12jPBdEDosFRIZ1eXmxOYzSGJwMfsHhUU90E8lI0TXYZnNmgM1sovubeQqATo2swaTAdBgNVHQ4EFgQU+3Gu6GVxEFCwl3Bxmou72g1RWBowCQYDVR0TBAIwADAOBgNVHQ8BAf8EBAMCB4AwEwYDVR0lBAwwCgYIKwYBBQUHAwMwGAYMKwYBBAGPWwKCeAEDBAgwBgIBAQoBADAKBggqhkjOPQQDAgNnADBkAjBSx6ZF8+YrLYSlBrebzSW1MUaEUrF5ferALs0qqD/2pesnDnyJtaxrvEesqlAJ60gCMDSsvLIghrjceqIXxBXU3WsVm9qKp9XqO4zE9oaBF6ccO5wFZ6mFjJTFDOgaIxHyVw=="
+    },
+    "type": "debug"
+  }
+}

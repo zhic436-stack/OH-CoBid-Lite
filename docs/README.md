@@ -72,6 +72,7 @@
 | DSoftBus API 用到什么程度 | [`DSOFTBUS-API-USAGE.md`](DSOFTBUS-API-USAGE.md) |
 | 边界：兼容栈 ≠ 分布式协商 | [`DISTRIBUTION-BOUNDARY.md`](DISTRIBUTION-BOUNDARY.md) |
 | 双模拟器为什么不通 | [`C14-C15-DUAL-EMULATOR-RESULT.md`](C14-C15-DUAL-EMULATOR-RESULT.md) |
+| **HAP 怎么签名、卡在哪** | [`HAP-SIGNING.md`](HAP-SIGNING.md) |
 | **交稿当天照着做什么** | [`SUBMISSION-HANDOFF.md`](SUBMISSION-HANDOFF.md) |
 | **赛题每条要求，我们满足到哪一步** | [`PROPOSITION-COMPLIANCE.md`](PROPOSITION-COMPLIANCE.md) |
 | **真机会多验证什么、我们有什么替代** | [`DEVICE-GAP-LEDGER.md`](DEVICE-GAP-LEDGER.md) |
