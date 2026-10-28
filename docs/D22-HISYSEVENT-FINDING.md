@@ -287,9 +287,9 @@ ArkTS 把这种类型不匹配报成了 `arkts-no-untyped-obj-literals`，**那�
 | 文件 | `ohos-app/ohcobid-framework/src/main/ets/AppEvent.ets` |
 | 编译 | ✅ **BUILD SUCCESSFUL** |
 | 深度 | **L2（编译通过）** |
-| **运行** | ❌ **未验证** —— 需要把 App 装到设备上看 hilog 有没有 `appevent reported` |
+| **运行** | ✅ **已上机**（2026-10-26）：hilog 有 `A0c0b1/appevent: reported OHCOBID_APP_START`（`docs/evidence/hilog-appevent-l3-20261026.txt:22`）|
 
-**L2 ≠ L3。** 这一项从「❌ 未实现」变成「✅ 编译通过、待上机」，不是「完成」。
+**L2 -> L3 已完成**（2026-10-28 更正）：不只是编译通过，设备上真的报了事件。**但四类事件只验到三类** —— 见下。
 
 ## 代码要点
 
@@ -343,7 +343,7 @@ if (decision === 'unverifiable') {
 |---|---|---|
 | 编译 | ✅ | ✅ |
 | **被调用** | ❌ 死代码 | ✅ **接在 negotiate 判定路径上** |
-| 运行 | ❌ | ❌ **仍未上机**（需要设备看 hilog 有没有 `appevent reported`）|
+| 运行 | ✅ **已上机** | **四类里三类有 hilog 实录**：`OHCOBID_DISCONNECT` / `OHCOBID_OBJECTION` / `OHCOBID_LOCK_DISPUTED`（`docs/evidence/dual-device-vdr-d24-20261026.txt`）。**`OHCOBID_TIMEOUT` 仍未见** —— 代码里有，未在设备上触发过 |
 
 **仍然是 L2 —— 「编译通过且被调用」不等于「运行过」。**
 
@@ -466,3 +466,24 @@ negotiate result ... peerBid=-1 ... decision=unverifiable
 回帧 `ok: false, evidence: "unverifiable"` ✓
 
 完整证据：`docs/evidence/dual-device-vdr-d24-20261026.txt`
+
+---
+
+## 十一、2026-10-28 更正：这一项已经从「未上机」变成「部分上机」
+
+本文多处写着「❌ 未实现 / ❌ 仍未上机」。**那些是当时的状态**，后来做到了：
+
+| 项 | 当时 | 现在 |
+|---|---|---|
+| `HiSysEvent` 上报四类事件 | ❌ 前提不成立（ArkTS 无此 API）| **改走 `hiAppEvent`** —— 这个前提仍然成立 ✓ |
+| `hiAppEvent.write()` 落地 | ❌ 三次失败，已回退 | ✅ **跑通了**，设备上真报了事件 |
+| 四类事件上报 | ❌ 未实现 | ⚠️ **三类已验**：`OHCOBID_DISCONNECT` / `OHCOBID_OBJECTION` / `OHCOBID_LOCK_DISPUTED`；**`OHCOBID_TIMEOUT` 代码有、设备上没触发过** |
+| 事件可查询回放 | ❌ 未实现 | ❌ **仍未做**（要订阅端与回放脚本，这一项真的没做）|
+
+**证据**（都在仓库里，可核对）：
+`docs/evidence/hilog-appevent-l3-20261026.txt`（APP_START）、
+`docs/evidence/dual-device-vdr-d24-20261026.txt`（OBJECTION / LOCK_DISPUTED / DISCONNECT）。
+
+**⇒ 「四类事件」这句话要带限定：三类实测、一类未触发、回放未做。**
+说「四类事件上报已实现」是超出证据的。
+
