@@ -63,7 +63,7 @@
 | 14 | **更难 / 信息不完整 / 误导性证据的任务缺失**（评审 03）| 评审 | **一半已做、一半刚补** | **① 陷阱题集已完成并跑过真模型**：`datasets/tasks_traps.json` 12 题（信息不完整但可倒推 4 / 误导性证据 4 / 多约束 4），deepseek-chat seed=1：**G0 0.75 / G1 0.75 / G3 0.8333**，G3 唯一高出的地方在「多约束」（3/4 vs 2/4），n=12 单 seed 只能当方向。详见 `docs/REVIEW-10-RESPONSE.md` 第 104 行起。**② 真·不可解题集刚补（2026-10-26）**：`datasets/tasks_unanswerable.json` 8 题，`expected` 为哨兵 `__UNANSWERABLE__`，新加 `unanswerable` validator —— 拒答判过、**硬编数字判 F4 可验证错误**、答非所问判 F1。**但这一组还没跑真模型**（跑 mock 没意义：mock 不会编造），所以没有任何成功率数字。设计与规则见 `docs/UNANSWERABLE-TASKSET.md`，边界守 `tests/test_unanswerable_tasks.py` |
 | 15 | **DSoftBus 会话本身没打通**（真机会改变结论）| 真机/环境中立 | **没有替代物**。双模拟器各自 NAT，组播跨不过去；现在跨设备走的是 **TCP 桥**。**说得清的区别**：设备发起的 A→B 协商*已跑通*（`diff_count = 0`），DSoftBus 会话*没有* | 见 `DEVICE-GAP-LEDGER.md` 第 3 条。**给两条互信设备就会暴露新问题，不预设能直接跑通** |
 | 16 | **真实 `deviceId` 无法验证**（真机会改变结论）| 真机 | 模拟器两台都报占位符 `PHONE-001` —— **同一台机器上跑的两个实例，ID 本来就该一样**，所以这条测不了 | `DEVICE-GAP-LEDGER.md` 第 4 条 |
-| 17 | **服务卡片（Form）做不了**（缺功能）| 真机/schema | `uiSyntax` 被当前 schema 拒；**不是不想做，是这套 SDK 上做不出来** | `DEVICE-GAP-LEDGER.md` 第 6 条 |
+| 17 | **服务卡片（Form）被 schema 拒**（缺功能）| 真机/schema | `uiSyntax` 与三条 `src` 路径都被当前 schema 拒 —— **这条经实测确实是 SDK 限制**，不是取舍 | `DEVICE-GAP-LEDGER.md` 第 6 条 |
 | 18 | **提交视频待重录** | 只能人做 | 现有 `docs/assets/ohcobid-demo.mp4`（46 秒）已被抽帧审计查出 **3 处画面缺陷 + 旧定位**；`deliverables/视频脚本.md` 已备好 **3 分钟版（约 129 秒）** 与逐段旁白 | `VIDEO-FRAME-AUDIT.md` |
 | 19 | **官方 PPT 模板待套用 + 配图** | 只能人做 | 内容源 `docs/PPT-TEMPLATE-CONTENT.md` 已补齐；**配图对照表**在同文件第四节（哪张图放哪页）。**本机没有 SVG 渲染器**，图只能手工插 | `PPT-TEMPLATE-CONTENT.md` 第四节 |
 | 20 | **报名系统里逐项确认格式** | 只能人做 | 字数限制、文件格式、命名要求 —— **以它为准**，不以本文档为准 | —— |
