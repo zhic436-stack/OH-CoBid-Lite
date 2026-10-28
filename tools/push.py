@@ -77,6 +77,37 @@ def main(argv: list[str]) -> int:
         print("[失败] push 返回非 0 —— 可能需要先 rebase origin/main")
         return 1
     print("[完成] 已推送")
+
+    # ---- **每个远程都要对得上** ----
+    #
+    # 2026-10-28 发现这个仓库有两个 remote：
+    #   origin -> gitcode.com/zhichen1024/OH-CoBid-Lite.git
+    #   atom   -> atomgit.com/zhichen1024/OH-CoBid-Lite.git
+    # 而**提交表单里填的是 atomgit**。
+    #
+    # 两个域名实测指向同一仓库（镜像），所以推 origin 就等于推 atom。但这件事
+    # **不能靠一次实测撑着** —— 镜像断了、或者哪天只推了一边，评委点开表单里的地址
+    # 会看到旧版本，而本机一切正常。
+    #
+    # 所以：**推完逐个远程核一遍**。
+    # 注意：`run()` 返回 CompletedProcess，要取 `.stdout`（不是直接当字符串）
+    head = run(["git", "rev-parse", "HEAD"], capture=True).stdout.strip()
+    remotes = run(["git", "remote"], capture=True).stdout.split()
+    print("[校验] 各远程的 main 是否等于本地 HEAD")
+    bad = []
+    for name in remotes:
+        out = run(["git", "ls-remote", name, f"refs/heads/{BRANCH}"], capture=True).stdout
+        sha = out.split()[0] if out.split() else "(空)"
+        mark = "✓" if sha == head else "✗"
+        print(f"  {mark} {name:8} {sha[:12]}")
+        if sha != head:
+            bad.append(name)
+    if bad:
+        print()
+        print(f"[警告] 这些远程的 main 与本地不一致：{bad}")
+        print("       提交表单里填的是 **atomgit** —— 如果它不在上面那些 ✓ 里，")
+        print("       评委点开会看到旧版本，而本机一切正常。")
+        return 1
     return 0
 
 
