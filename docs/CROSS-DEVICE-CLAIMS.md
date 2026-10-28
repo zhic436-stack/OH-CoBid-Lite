@@ -92,3 +92,52 @@
 | 或者：模拟器支持桥接网络 + 本机 ≥ 12 GB | 破 ①②③，但 ④ 仍在 |
 
 **⇒ 这不是「以后补一句」，是要换硬件。** 材料里写的是这个意思，不是拖延。
+
+---
+
+## 六、**DSoftBus 网关那一段：代码在，但它走不到成功分支**
+
+> 这一节是 2026-10-29 补的。**代码里一直写着，文档里一直没说。**
+> 外部评审第 7 条把它挑出来了 —— 挑得对。
+
+`ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:505-528` 里存的是：
+
+```typescript
+this.agentDevice.set(nodeId, '');       // 存空串
+```
+
+而 `:692` 处是：
+
+```typescript
+if (targetDevice !== undefined && this.hub.hasSession(targetDevice)) { ... }
+```
+
+**⇒ `hub.hasSession('')` → `false` → `ok = false`。
+也就是说：这条 DSoftBus 路径永远走不到成功分支。**
+
+### 为什么是空串，而不是「随便填个值让它跑起来」
+
+`:508-523` 的注释把原因写得很清楚，这里转述：
+
+- `agentDevice` 这个 Map 的用途是 **`targetDevice`**（**对端**的 device id），不是本机；
+- 而对端发来的 `hello` 帧（Python 侧 `dsoftbus.py:240`）**只有 node_id，没有 device id 字段**；
+- 所以这个 Map **无从填起真实值**；
+- **存假值会让 `hasSession` 静默返回 `true`，从而伪造出「发成功了」。**
+
+**⇒ 这是「如实失败」，不是 bug。**
+一个永远返回 false 的网关，比一个永远返回 true 的网关诚实。
+
+### 那真正的跨设备是怎么走通的
+
+**TCP 桥**（`results/device-initiated-p2p.json`，`diff_count = 0`）——
+它不经过 `hub`，也不依赖这个 Map。这就是 [`../docs/CROSS-DEVICE-CLAIMS.md`] 第一条证据。
+
+### 所以这一栏的正确说法
+
+| 不能说 | 能说 |
+|---|---|
+| 「DSoftBus 网关跑通了」 | 「网关的**编译与装机**跑通了（L3），**会话路径在代码里是刻意失败的**」|
+| 「跨设备走软总线」 | 「跨设备走 **TCP 桥**；DSoftBus 会话**没有建立过**」|
+
+**⇒ 这一条我们已经写进 `docs/DEVICE-GAP-LEDGER.md` 第 3 条（真机会改变结论）。
+现在再在跨设备这篇里单列一节 —— 因为它是**最容易被误读**的一处。**
