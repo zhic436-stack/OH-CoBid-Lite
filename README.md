@@ -339,11 +339,16 @@ python tools/demo_g3.py
 
 python tools/demo_vdr.py
 
-# 三模式离线演示：不联网、不调模型
-
-cd deliverables/converged-submission-rc2
-python demo/run_demo.py --mode A     # B / C 同理
 ```
+
+> **⚠️ RC2 那个包里的演示，别当当前状态读。**
+> `deliverables/converged-submission-rc2/demo/run_demo.py` 能跑，
+> 但它打印的 `BOUNDARY` 一行是 **RC2 冻结快照当时**的口径 ——
+> 里面写着「native 端到端执行尚未被证明 | 正式 L4 run 未启动」，**这两句今天已经不成立**。
+>
+> 那个包整体是**冻结快照**（`RC2-FROZEN.json` 里有哈希），所以**不去改它**；
+> 但**当前状态的演示用上面那两条**（`demo_g3.py` / `demo_vdr.py`）。
+> 想跑 RC2 的演示也可以：`cd deliverables/converged-submission-rc2 && python demo/run_demo.py --mode A`。
 
 只读控制台（数据来自仓库内已有 JSON，不重跑实验）：
 
@@ -649,7 +654,7 @@ OpenHarmony 的分布式能力只通过 ArkTS 暴露，没有 Python 绑定。�
 |---|---|
 | [`ENGINE-OVERVIEW.md`](ENGINE-OVERVIEW.md) | 引擎一页说明（机制、证据、边界） |
 | [`engine/`](engine) | 引擎全量：源码、测试、报告、[`competition-delivery/`](engine/competition-delivery)、[`competition-evidence-audit/`](engine/competition-evidence-audit)、[`results/`](engine/results) |
-| [`deliverables/converged-submission-rc2/`](deliverables/converged-submission-rc2) | 收敛后的提交包，单源口径见 [`SUBMISSION-INDEX.md`](deliverables/converged-submission-rc2/SUBMISSION-INDEX.md) |
+| [`deliverables/converged-submission-rc2/`](deliverables/converged-submission-rc2) | **RC2 冻结快照（历史，不是当前交付物）** —— 当前交付物是本目录下的 `*.md`。快照口径见 [`SUBMISSION-INDEX.md`](deliverables/converged-submission-rc2/SUBMISSION-INDEX.md) |
 | [`adapters/ohos/`](adapters/ohos) | OpenHarmony 侧适配层与 QEMU 证据 |
 | [`docs/使用手册.md`](docs/使用手册.md) | 完整操作手册 |
 | [`deliverables/开发设计文档-赛道一（脱敏）.docx`](deliverables/开发设计文档-赛道一（脱敏）.docx) | **赛事《开发设计文档》，按官方模板填写**（docx，模板结构完整保留；仅隐去学校与姓名）；同目录另有可在线浏览的 [`.md` 版](deliverables/开发设计文档-赛道一.md) |
