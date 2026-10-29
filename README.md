@@ -182,8 +182,8 @@ python tools/presubmit.py                  # → 41 项全过（约 200 s）
 
 | | |
 |---|---|
-| **安装包** | [`deliverables/OH-CoBid-Lite-terminal-unsigned.hap`](deliverables/OH-CoBid-Lite-terminal-unsigned.hap) · **2,947,073 字节** |
-| **sha256** | `b66197c59193f49a46a0f9d359d4b6116c936bdf404f48c42e7a41150043eaf1` |
+| **安装包** | [`deliverables/OH-CoBid-Lite-terminal-unsigned.hap`](deliverables/OH-CoBid-Lite-terminal-unsigned.hap) · **2,960,851 字节** |
+| **sha256** | `ea8b595fd658c5fcee690cd5604c6d0fc28f006a4d9159fce90ddeeb81572914` |
 | **环境** | OpenHarmony 7.0.0.105 / API 26 / x86_64 |
 | **装法** | `hdc install -r <hap>` → `aa start -a EntryAbility -b com.ohcobid.lite.terminal` |
 

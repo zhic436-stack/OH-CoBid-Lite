@@ -18,7 +18,9 @@ import util from '@ohos.util';
 import { base, runOncePath, parseOverview, overviewLines } from '../common/contract';
 import { nativeAvailable, nativeHello, nativeAdd, codecSelfTest, codecSpeedup,
   nativeServerStart, nativeServerStop, nativeServerStats, nativeVdrWalkthrough,
-  nativeServerBench, encodeFrame, ReplyFrame, nativeServerPort } from '@ohcobid/framework';
+  nativeServerBench, encodeFrame, ReplyFrame, nativeServerPort,
+  negotiate, defaultAgents, LocalAgent, AgentAnswer, TaskRule,
+  NegotiationOutcome, EvidenceCertificate } from '@ohcobid/framework';
 
 const DEFAULT_HOST: string = '10.0.2.2';
 const DEFAULT_PORT: string = '8001';
@@ -62,6 +64,9 @@ struct Index {
   @State liveServerText: string = '未启动';
   @State kvText: string = '未测';
   @State llmNetText: string = '未测';
+  /** 离线现场演示：整套协商在设备上跑完，**不联网、不接主机** */
+  @State offlineText: string = '';
+  @State offlineDecision: string = '未运行';
 
   /**
    * 原生层自检（NAPI → C）。
@@ -264,6 +269,81 @@ struct Index {
     } catch (e) {
       this.costRows = [];
       this.taskLine = `离线数据读取失败：${(e as Error).message}`;
+    }
+  }
+
+
+  /**
+   * **离线现场演示：整套协商在设备上跑完，不联网、不接主机。**
+   *
+   * 这是「装得上、断网能用」那道门的答案（外部评审 W1）：
+   *
+   *   三个确定性 Agent -> 端侧逐条判定答案 -> 一条异议带证据证书 -> lock_disputed
+   *
+   * **全部是设备内计算**：
+   * - 竞价：`proposeBid` + 本地 MT19937（与 Python 逐位一致，A-4 已验证）
+   * - 判定：`verifyAnswer`（规则在设备上跑，不读主机、不读 expected 以外的任何东西）
+   * - 异议：`VdrStateMachine` 的合法迁移 + `EvidenceCertificate`
+   * - 决策：`lock` / `lock_disputed` 由端侧规则决定
+   *
+   * **输入是固定常量**，所以每一次点都得到同一个结果 ——
+   * 评委在真机上点一下，看到的是**算出来的**，不是读快照。
+   */
+  private runOfflineNegotiation(): void {
+    try {
+      // ① 任务规则：一道能被端侧重算的题（22 + 89）
+      const rule = new TaskRule();
+      rule.taskId = 'offline-demo';
+      rule.ruleId = 'numeric_exact';
+      rule.ruleVersion = 'v1';
+      rule.expected = '111';
+
+      // ② 三台设备上的三个 Agent（能力值不同 —— 异构现场）
+      const agents: Array<LocalAgent> = defaultAgents(7);
+
+      // ③ 三份固定答案：A 对、B 对、C **错**（110，不是 111）
+      const answers: Array<AgentAnswer> = [];
+      // **赢家答错** —— `defaultAgents` 里 agent_A 能力 0.95 最高，它会赢。
+      // 赢家错、未胜者答对，才构成「有人有资格提异议」-> lock_disputed。
+      const a1 = new AgentAnswer();
+      a1.agentId = agents[0].agentId;
+      a1.text = '110';          // 赢家 agent_A：错（应为 111）
+      answers.push(a1);
+      const a2 = new AgentAnswer();
+      a2.agentId = agents[1].agentId;
+      a2.text = '111';          // 对
+      answers.push(a2);
+      const a3 = new AgentAnswer();
+      a3.agentId = agents[2].agentId;
+      a3.text = '111';          // 对
+      answers.push(a3);
+
+      // ④ 整套协商在设备上跑完
+      const out: NegotiationOutcome = negotiate('offline-demo', 7, agents, answers, rule);
+
+      // ⑤ 拼成能读的文本（每一条都来自 out，不是写死的）
+      const lines: Array<string> = [];
+      lines.push('获胜 Agent：' + out.winner + '（竞价 ' + out.winningBid.toFixed(3) + '）');
+      lines.push('端侧判定：' + (out.judged ? '是（规则在设备上跑）' : '否 —— ' + out.judgeNote));
+      lines.push('逐条判定：');
+      for (let i = 0; i < out.verdicts.length; i++) {
+        const v = out.verdicts[i];
+        lines.push('  · #' + (i + 1) + '  ' + (v.ok ? 'ok' : v.kind) + '  ' + v.reason);
+      }
+      lines.push('异议数：' + out.objectionCount + '（阻断权重合计 ' + out.blockingWeight.toFixed(2) + '）');
+      for (let i = 0; i < out.evidence.length; i++) {
+        const e: EvidenceCertificate = out.evidence[i];
+        lines.push('  证书#' + (i + 1) + '：task=' + e.taskId + ' tag=' + e.answerTag
+          + ' rule=' + e.ruleId + '@' + e.ruleVersion + ' verdict=' + e.verdict);
+        lines.push('          reason=' + e.reason);
+      }
+      lines.push('决策：' + out.decision + (out.blocked ? '（锁不上 —— 有未解决的阻断异议）' : ''));
+
+      this.offlineText = lines.join('\n');
+      this.offlineDecision = out.decision;
+    } catch (e) {
+      this.offlineText = '离线演示失败：' + (e as Error).message;
+      this.offlineDecision = '失败';
     }
   }
 
@@ -521,6 +601,29 @@ struct Index {
 
       Scroll() {
         Column() {
+      // **离线现场演示：装得上、断网能用**（外部评审 W1）
+      // 放在最前面 —— 它不需要主机，评委装完就能点。
+      Column() {
+        Text('离线现场演示（不联网、不接主机）')
+          .fontSize(14).fontColor('#12304A').fontWeight(FontWeight.Bold).width('100%')
+        Text('三个确定性 Agent → 端侧逐条判定 → 一条异议带证据证书 → lock_disputed')
+          .fontSize(11).fontColor('#4E6A82').width('100%').margin({ top: 4 })
+        Button('在设备上跑一次完整协商')
+          .fontSize(14).width('100%').height(42).margin({ top: 8 })
+          .onClick(() => { this.runOfflineNegotiation(); })
+        Text('决策：' + this.offlineDecision)
+          .fontSize(14).fontWeight(FontWeight.Bold).margin({ top: 8 })
+          .fontColor(this.offlineDecision === 'lock' ? '#1B7F3B' : '#B4232B')
+        if (this.offlineText.length > 0) {
+          Text(this.offlineText)
+            .fontSize(12).fontColor('#334E68').width('100%').margin({ top: 6 })
+        }
+      }
+      .width('100%').padding(14).margin({ top: 6, bottom: 6 })
+      .backgroundColor('#F5FAFF').borderRadius(10)
+      .border({ width: 1, color: '#D6E8F7' })
+
+
           this.card({ title: '状态', body: this.status })
           this.card({ title: '原生层（NAPI / C）', body: this.nativeText })
           this.card({ title: '原生 TCP 服务端', body: this.serverText })

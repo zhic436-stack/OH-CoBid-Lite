@@ -221,6 +221,46 @@ function answer(agentId, text) {
   ok(AV.answerTagOf('').length === 16, '标签长度固定 16 位十六进制');
 }
 
+// ================================================================ 7. 离线现场演示（App 按钮的固定输入）
+// 这一段钉住 App 里「在设备上跑一次完整协商」那个按钮：
+// 点下去必须得到 lock_disputed，而不是 lock、也不是什么都不发生。
+{
+  const rule7 = (() => {
+    const r = new AV.TaskRule();
+    r.taskId = 'offline-demo';
+    r.ruleId = 'numeric_exact';
+    r.ruleVersion = 'v1';
+    r.expected = '111';
+    return r;
+  })();
+  const agents7 = NG.defaultAgents(7);
+  const mk = (id, text) => {
+    const a = new NG.AgentAnswer();
+    a.agentId = id;
+    a.text = text;
+    return a;
+  };
+  // **要让赢家答错** —— `defaultAgents` 里 agent_A 能力 0.95 最高，它会赢。
+  // 赢家错 + 未胜者答对，才构成「有人有资格提异议」。
+  const answers7 = [
+    mk(agents7[0].agentId, '110'),   // 赢家 agent_A 答错
+    mk(agents7[1].agentId, '111'),
+    mk(agents7[2].agentId, '111'),
+  ];
+  const out7 = NG.negotiate('offline-demo', 7, agents7, answers7, rule7);
+
+  eq(out7.judged, true, '离线演示：端侧规则应可判');
+  eq(out7.verdicts.length, 3, '离线演示：三条判定');
+  const bad7 = out7.verdicts.filter((v) => v.ok === false);
+  eq(bad7.length, 1, '离线演示：恰好一条判错');
+  eq(bad7[0].kind, 'F4_verifiable', '离线演示：110 对 111 应判 F4_verifiable');
+  ok(out7.objectionCount >= 1, '离线演示：至少一条异议');
+  eq(out7.evidence.length, out7.objectionCount, '离线演示：异议与证书一一对应');
+  eq(out7.blocked, true, '离线演示：阻断级异议应让 blocked=true');
+  eq(out7.decision, 'lock_disputed', `离线演示：决策应为 lock_disputed，实际 ${out7.decision}`);
+  console.log(`     离线演示：decision=${out7.decision} 异议=${out7.objectionCount} 证书=${out7.evidence.length}`);
+}
+
 // ---------------------------------------------------------------- 结果
 const total = passed + failures.length;
 if (failures.length === 0) {

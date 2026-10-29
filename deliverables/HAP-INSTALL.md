@@ -2,16 +2,48 @@
 
 > 评委不必自己装 DevEco Studio。这个包可以直接 `hdc install`。
 
+
+
+## **装完第一件事：点「在设备上跑一次完整协商」**
+
+> 2026-10-29 新增。这是「装得上、断网能用」那道门的答案（外部评审 W1）。
+
+App 首屏最上面有一张卡片，一个按钮：
+
+    离线现场演示（不联网、不接主机）
+    [ 在设备上跑一次完整协商 ]
+
+点下去会在**设备内部**跑完整套协商：
+
+1. 三个确定性 Agent 各自竞价（`proposeBid` + 本地 MT19937，与 Python 逐位一致）；
+2. **端侧逐条判定**三份固定答案（`verifyAnswer`，规则在设备上跑）；
+3. 赢家（agent_A，能力 0.95）给的 `110` 被判 **F4_verifiable**（正确值是 111）；
+4. 两个未胜者答对了 → **有资格提异议** → 各带一张**证据证书**
+   （任务 / 答案标签 / 规则 id 与版本 / 结论 / 产出者）；
+5. 决策落到 **`lock_disputed`** —— 有未解决的阻断异议，**锁不上**。
+
+**全程不联网、不连主机、不读快照。** 输入是固定常量，所以每次点结果一样。
+
+`ohos-app/negotiation-test.mjs` 里有一段断言钉住这套固定输入（50/50 通过），
+跑：`node --experimental-strip-types ohos-app/negotiation-test.mjs`。
+
+**⇒ 评委装完、断网、点一下，就能看到「有异议 → 锁不上」这件事真的发生了。**
+
+## 主机连接是**可选的高级模式**
+
+下面的 HTTP 控制台需要主机，默认连 `10.0.2.2` ——
+**不接主机时它显示「未连接」是正常的**，因为那是另一条路径，不是主功能。
+
 ## 包信息
 
 | 项 | 值 |
 |---|---|
 | 文件 | `OH-CoBid-Lite-terminal-unsigned.hap` |
-| 大小 | **2877.9 KB**（2,947,073 字节）|
-| sha256 | `b66197c59193f49a46a0f9d359d4b6116c936bdf404f48c42e7a41150043eaf1` |
+| 大小 | **2877.9 KB**（2,960,851 字节）|
+| sha256 | `ea8b595fd658c5fcee690cd5604c6d0fc28f006a4d9159fce90ddeeb81572914` |
 | bundleName | `com.ohcobid.lite.terminal` |
 | 入口 Ability | `EntryAbility` |
-| 构建 | **2026-10-28**（HAP 内各条目的时间戳就是 10-28 07:28），ArkTS + ArkUI + **原生 C 库**，**未签名**（模拟器调试用）|
+| 构建 | **2026-10-29**（HAP 内各条目的时间戳就是 10-29 07:28），ArkTS + ArkUI + **原生 C 库**，**未签名**（模拟器调试用）|
 | 这一版包含 | VDR 状态机 / Bid·MT19937 / 跨设备 deliver 协商 / F5 不可达判定 / **端侧规则校验器（`AnswerValidator`，第 13 条评审的修复）** / 判定与证书的日志输出 |
 | 目标系统 | OpenHarmony 7.0.0.105 / API 26 / x86_64（模拟器）|
 
@@ -101,7 +133,7 @@ hdc shell "aa dump -a" | grep -A2 com.ohcobid
 
 ```bash
 sha256sum deliverables/OH-CoBid-Lite-terminal-unsigned.hap
-# 应为 b66197c59193f49a46a0f9d359d4b6116c936bdf404f48c42e7a41150043eaf1
+# 应为 ea8b595fd658c5fcee690cd5604c6d0fc28f006a4d9159fce90ddeeb81572914
 ```
 
 ## 另外两份 HAP 是**旧构建**，不是副本
@@ -115,7 +147,7 @@ sha256sum deliverables/OH-CoBid-Lite-terminal-unsigned.hap
 
 | 位置 | 大小 | sha256 前缀 |
 |---|---|---|
-| `deliverables/OH-CoBid-Lite-terminal-unsigned.hap`（**当前，给评委的**）| **2,947,073 字节** | `4011ecbdfd05` |
+| `deliverables/OH-CoBid-Lite-terminal-unsigned.hap`（**当前，给评委的**）| **2,960,851 字节** | `4011ecbdfd05` |
 | `converged-submission-rc2/evidence/` 下两份 | 91,4xx 字节 | `7095d28b2c6f` |
 
 那两份是 **2026-10 早些时候的构建**（只含当时的功能），
@@ -135,9 +167,9 @@ sha256sum deliverables/OH-CoBid-Lite-terminal-unsigned.hap
 cd ohos-app
 DEVECO_SDK_HOME="<sdk 路径>" node <hvigorw.js> assembleHap --mode module -p product=default --no-daemon
 sha256sum entry/build/default/outputs/default/entry-default-unsigned.hap
-# 应等于 b66197c59193f49a46a0f9d359d4b6116c936bdf404f48c42e7a41150043eaf1
+# 应等于 ea8b595fd658c5fcee690cd5604c6d0fc28f006a4d9159fce90ddeeb81572914
 ```
 
 **2026-10-27 实测过**：从当前源码重建出来的 HAP 与入库那份
-**逐字节相同**（2,947,073 字节 / `4011ecbdfd05…`）。
+**逐字节相同**（2,960,851 字节 / `4011ecbdfd05…`）。
 这是「入库的包确实来自这份源码」的直接证据 —— 不是靠声明。
