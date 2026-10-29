@@ -244,3 +244,60 @@ QEMU serial command marker was not observed within 12 seconds.
 **⇒ 准确表述：`#4` 的第一段（环境 + softbus 起来）已验证通过；
 第二段（对端发现）因测试方法错误未成立；第三段（hichain 配对）未开始。**
 **不声称「QEMU 里能配对」，也不声称「不能」。**
+
+
+---
+
+## 二十三、#4 结论：**并发下仍然 `found=0`**（2026-10-30 03:07）
+
+上一节的"不能算数"已经补测完了。**这次是有效的并发测试。**
+
+### 怎么做的（纠正了上次的两个错）
+
+| 上次的错 | 这次的做法 |
+|---|---|
+| 两端**先后**跑 | **两个独立串口通道同时跑**（`12346` / `12347` 各一条，互不抢） |
+| 用 `nohup &` 把串口占死 | 输出重定向到 `/tmp/pN.log`，串口只负责"启动"，不负责"读结果" |
+| 重启后没重新部署 probe | 先 `deploy_qemu_probe.ps1`，两端都 `Match : True` |
+
+### 实测结果
+
+```
+node1: RESULT found=0 joined=0 join_result=-1 session=-1 sent=0 received=0
+node2: RESULT found=0 joined=0 join_result=-1 session=-1 sent=0 received=0
+```
+
+**两端同时 publish + subscribe，仍然谁也没发现谁。**
+
+### 已排除的可能（都有原文）
+
+| 可能 | 是否排除 | 依据 |
+|---|---|---|
+| QEMU 里没有 softbus | **已排除** | `SOFTBUS_STARTED=True`（两端） |
+| session server 起不来 | **已排除** | `SESSION_SERVER result=0` |
+| publish 失败 | **已排除** | `PUBLISH_OK id=123`、`PUBLISH_REQUEST result=0` |
+| subscribe 失败 | **已排除** | `DISCOVERY_OK id=123`、`DISCOVERY_REQUEST result=0` |
+| 跑错时序 | **已排除** | 本次并发，两条独立通道 |
+
+### 剩下的可疑点（未验证）
+
+1. **DSoftBus 发现依赖的传输层没通** —— `softbus_probe` 日志里有
+   `[TRAN]init tcp direct channel success`、`[TRAN]trans udp channel manager init success`，
+   但**没有 `[CONN]` 层的对端连接**记录；
+2. **socket 二层网络不转发发现报文** —— `-NetworkMode Socket` 是 QEMU 的
+   socket L2，广播/组播可能没在两端之间通；
+3. **两端 networkId 不一致 / SN 未生效** —— `SN_OK=True` 只说明文件写了，
+   不说明 softbus 读到了。
+
+### ⇒ 对 11-15 那天意味着什么
+
+**这条线现在不是"已经通了"，也不是"确定死了"，而是"卡在发现层，原因未定位"。**
+
+**建议：把 #4 判为"下限未达成"。**
+理由：发现是整个 DSoftBus 链路的**第一环**，它不通，
+后面 hichain / session / 收发**全部无法开始**。而定位它需要看传输层日志、
+换网络模式（`Multicast` 而不是 `Socket`）重试 —— **这是小时级，不是天级**，
+但**不该挤占演示与文档的时间**。
+
+**⇒ 时间应该转给：演示、视频、答辩材料。** `#4` 留一张"环境已通、发现未通、
+原因待定位"的记录，比硬啃更值。
