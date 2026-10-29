@@ -182,3 +182,65 @@ G3 把「引用坏句子做删除指令」当强主张）。**它们不阻断交
 
 1. **跨设备协商**走的是 **TCP 桥** —— 实测 `diff_count = 0`，**这条路是通的**；
 2. **DSoftBus 会话**（软总线原生通道）**未打通** —— 卡在设备认证，与第 1 条不是一回事。
+
+
+---
+
+## 二十二、#4 实验实测（2026-10-30 02:25–02:43）：**基础设施全通，发现未成立**
+
+> 外部评审：「先花半天验 #4。它不通，这条线就是死的。」
+>
+> 下面是**真跑出来的**，不是推断。
+
+### 通的部分（每一步都有原文）
+
+| 步骤 | 命令 | 结果 |
+|---|---|---|
+| 起两个 QEMU 节点 | `run_qemu_pair.ps1 -NetworkMode Socket` | ✅ `pid=8004` / `pid=28388`，各 ~400MB |
+| 配置两端 | `provision_qemu_node.ps1` | ✅ 两端都是 `LOGIN_OK/ROOT_OK/IP_OK/SN_OK/SOFTBUS_STARTED = True` |
+| 部署 probe | `deploy_qemu_probe.ps1` | ✅ `Match : True`（SHA256 校验） |
+| **DSoftBus API 全链路** | `/root/softbus_probe` | ✅ `SESSION_SERVER result=0`、`PUBLISH_OK id=123`、`DISCOVERY_OK id=123`、`DISCOVERY_REQUEST result=0` |
+
+**⇒ softbus 服务、发布、订阅三件事在 QEMU 里都是通的。**
+
+### 没成立的部分
+
+```
+RESULT found=0 joined=0 join_result=-1 session=-1 sent=0 received=0
+```
+
+**`found=0` —— 对端没有被发现。** 因此 `join`/`session` 全部停在初始值。
+
+### ⚠️ 这次结论**不能算数**，原因是我自己的操作错
+
+两端是**先后**跑的。Discovery 要求对端在**同一时刻**也在 publish + subscribe ——
+先后跑时对端早已退出，所以这个 `found=0` **不能拿来判断网络**。
+（依据：`adapters/ohos/bcast_probe.c` 里 discover 是订阅式，需要在线的对端。）
+
+我试过并发重跑（节点 1 `nohup … &` 后台、节点 2 前台），
+但那条后台命令**把串口占住了**，`send_qemu_serial.ps1` 的 marker 再也等不到：
+
+```
+QEMU serial command marker was not observed within 12 seconds.
+```
+
+**⇒ 串口被我自己的操作卡死，#4 的并发验证没做成。**
+
+### 下一次怎么做（不留悬念）
+
+不要用 `nohup &`。正确做法是**两个独立的串口脚本进程同时跑**，
+或者给 `softbus_probe` 加一个 `--hold N` 参数（publish 后等 N 秒再退出），
+然后 `node1 --hold 30 &`、`node2` 依次进。**串口是独占的，这是硬约束。**
+
+### 所以 #4 现在的状态
+
+| 判断 | 依据 |
+|---|---|
+| **基础设施可用** | ✅ 五项全通，有原文 |
+| **softbus 服务在 QEMU 里能起** | ✅ `SOFTBUS_STARTED=True` + API 返回 0 |
+| **对端发现** | ⚠️ **未验证成立**（`found=0` 来自错误的串行测试） |
+| **hichain 配对** | ⚠️ **未测**（依赖发现，发现没成立就没往下走） |
+
+**⇒ 准确表述：`#4` 的第一段（环境 + softbus 起来）已验证通过；
+第二段（对端发现）因测试方法错误未成立；第三段（hichain 配对）未开始。**
+**不声称「QEMU 里能配对」，也不声称「不能」。**

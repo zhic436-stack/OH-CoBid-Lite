@@ -1,18 +1,18 @@
 ﻿{
-    "started_at":  "2026-10-06T10:08:27.6173488+08:00",
-    "kernel":  "D:\\oee-img\\zImage",
+    "started_at":  "2026-10-30T02:29:14.0372668+08:00",
+    "kernel":  "D:\\oee-img\\zImage-20240807202916",
     "rootfs":  "D:\\oee-img\\openeuler-image-qemu-aarch64-20240807202916.rootfs.cpio.gz",
     "rootfs_sha256":  "194690ee4df41e72d436fcaefaf7cdaddc513da037cb48ff0ff3e8e03ecc5fae",
     "node1":  {
-                  "pid":  27488,
+                  "pid":  8004,
                   "serial_port":  12346,
-                  "serial_log":  "D:\\OH-CoBid-Lite\\adapters\\ohos\\evidence\\qemu-runs\\20261006-100822\\node1.serial.log",
-                  "stderr_log":  "D:\\OH-CoBid-Lite\\adapters\\ohos\\evidence\\qemu-runs\\20261006-100822\\node1.stderr.log"
+                  "serial_log":  "D:\\OH-CoBid-Lite\\adapters\\ohos\\evidence\\qemu-runs\\20261030-022908\\node1.serial.log",
+                  "stderr_log":  "D:\\OH-CoBid-Lite\\adapters\\ohos\\evidence\\qemu-runs\\20261030-022908\\node1.stderr.log"
               },
     "node2":  {
-                  "pid":  14376,
+                  "pid":  28388,
                   "serial_port":  12347,
-                  "serial_log":  "D:\\OH-CoBid-Lite\\adapters\\ohos\\evidence\\qemu-runs\\20261006-100822\\node2.serial.log",
-                  "stderr_log":  "D:\\OH-CoBid-Lite\\adapters\\ohos\\evidence\\qemu-runs\\20261006-100822\\node2.stderr.log"
+                  "serial_log":  "D:\\OH-CoBid-Lite\\adapters\\ohos\\evidence\\qemu-runs\\20261030-022908\\node2.serial.log",
+                  "stderr_log":  "D:\\OH-CoBid-Lite\\adapters\\ohos\\evidence\\qemu-runs\\20261030-022908\\node2.stderr.log"
               }
 }
