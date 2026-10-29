@@ -173,3 +173,56 @@ sha256sum entry/build/default/outputs/default/entry-default-unsigned.hap
 **2026-10-27 实测过**：从当前源码重建出来的 HAP 与入库那份
 **逐字节相同**（2,960,851 字节 / `4011ecbdfd05…`）。
 这是「入库的包确实来自这份源码」的直接证据 —— 不是靠声明。
+
+
+## **装机实测（2026-10-29 23:50，模拟器 OpenHarmony-7.0.0.105）**
+
+这是**实际跑出来的**，不是预期：
+
+```
+$ hdc -t 127.0.0.1:15557 shell param get const.ohos.fullname
+OpenHarmony-7.0.0.105
+
+$ hdc -t 127.0.0.1:15557 install deliverables/OH-CoBid-Lite-terminal-signed.hap
+[Info]App install path:...\OH-CoBid-Lite-terminal-signed.hap msg:install bundle successfully.
+AppMod finish
+
+$ hdc -t 127.0.0.1:15557 shell aa start -a EntryAbility -b com.ohcobid.lite.terminal
+start ability successfully.
+
+$ hdc -t 127.0.0.1:15557 shell "ps -ef | grep -c '[o]hcobid'"
+1
+```
+
+**⇒ `install bundle successfully` + `start ability successfully` + 进程存在。**
+**「装得上、跑得起来」这一条，从主张变成了实测。**
+
+### ⚠️ 两个包**不能直接互换**
+
+先装 release 版之后再装 debug 版，会报：
+
+```
+error: failed to install bundle. code:9568286
+error: install provision type not same.
+```
+
+**这不是包坏了，是 provision 类型不能原地切换。** 正确做法：
+
+```bash
+# 先卸，再装另一个
+hdc uninstall com.ohcobid.lite.terminal
+hdc install deliverables/OH-CoBid-Lite-terminal-debug-signed.hap
+```
+
+**⇒ 答辩现场如果设备拒 release 版，记得先 `uninstall` 再装 debug 版。**
+
+### 模拟器本身的一个坑（顺带记下）
+
+实例配置里 `hw.hdc.port=5557` **低于工具允许的下限**，启动会直接退出，只留一句：
+
+```
+HDC端口范围有误。指定HDC端口范围需要在10000-16555之间。
+```
+
+改成 `15557`（`E:/huawei/<实例名>/config.ini`）之后正常启动。
+**⇒ 外部评审说「hdc 不在 PATH」不准确 —— 它在 SDK 目录里；真正的坑是这个端口。**
