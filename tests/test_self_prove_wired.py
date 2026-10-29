@@ -213,3 +213,74 @@ def test_structure_only_is_not_counted_as_judged() -> None:
     assert rep["self_prove_structure_only"] == 1, "structure_only 单列"
     assert rep["self_prove_false_kill"] == 0, "structure_only 不能被算成假杀"
 
+# ------------------------------------------------ 回归（评审第二轮实测）
+def _knap_task() -> dict:
+    return {
+        "category": "knapsack",
+        "metadata": {
+            "capacity": 100,
+            "items": [
+                {"name": "w1", "size": 10, "value": 45},
+                {"name": "w2", "size": 20, "value": 70},
+                {"name": "w6", "size": 60, "value": 60},
+            ],
+        },
+    }
+
+
+def test_dict_form_with_wrong_items_is_rejected() -> None:
+    """**回归 4（假放行，比假杀更难看）**。
+
+    外部评审构造的用例：`{"value": 175, "items": ["w1","w2"]}` ——
+    数字 175 是对的（最优值），但选的物品只值 115。
+    原来 dict 落进「只给数字」分支、**items 根本没查**，于是判对。
+
+    **答对了数字、选错了东西被放行** —— 一个卖「错答不上路」的项目被一行 JSON 打穿。
+    """
+    from ohcobid.validation.self_proving import self_prove
+
+    ok, kind, reason = self_prove(_knap_task(), '{"value": 175, "items": ["w1", "w2"]}')
+    assert kind == "self_proved", f"这道题应可自证，实际 kind={kind}"
+    assert ok is False, f"数值对但选择错，必须判错，实际 {ok}: {reason}"
+
+
+def test_dict_form_with_right_items_passes() -> None:
+    """对照组：同样的 dict 形态，选对了必须通过（不能一改就全杀）。"""
+    from ohcobid.validation.self_proving import self_prove
+
+    ok, _kind, reason = self_prove(
+        _knap_task(), '{"value": 175, "items": ["w1", "w2", "w6"]}'
+    )
+    assert ok is True, f"总价值 175 = DP 最优，应判对，实际 {ok}: {reason}"
+
+
+def test_fenced_array_with_prose_does_not_take_number_from_prose() -> None:
+    """**回归 5**：fenced JSON 数组 + 解释文字，不能从解释里抓数字当「声明价值」。
+
+    外部评审在 ablation 468 条上实测到 2 条假杀：
+    答案是「好的，我算一下……1. 只选 C……」，中间夹了 JSON 数组，
+    `picked` 走对了，但 `_numeric` 从**解释文字**里抓到 10.0，报「声明 10 ≠ 15」。
+    """
+    from ohcobid.validation.self_proving import self_prove
+
+    task = {
+        "category": "resource",
+        "metadata": {
+            "capacity": 100,
+            "items": [
+                {"name": "w1", "size": 10, "value": 45},
+                {"name": "w2", "size": 20, "value": 70},
+                {"name": "w6", "size": 60, "value": 60},
+            ],
+        },
+    }
+    answer = (
+        "好的，我算一下。\n1. 先看 w1 和 w2……\n2. 再加上 w6……\n"
+        '```json\n["w1", "w2", "w6"]\n```\n所以是 175。'
+    )
+    ok, kind, reason = self_prove(task, answer)
+    assert kind == "self_proved"
+    assert ok is True, (
+        f"数组形态没有「声明价值」，不该从解释文字里抓数判错，实际 {ok}: {reason}"
+    )
+

@@ -179,20 +179,51 @@ def _prove_resource(task: dict, answer: str) -> tuple[bool, str]:
     # 这正是本模块 docstring 反复强调的那条：判不了要说判不了。
     data = _parse_json(answer)
 
-    if isinstance(data, list):
-        picked = []
-        for raw in data:
+    def _validate_selection(names: list) -> tuple[list[str] | None, str | None]:
+        """物品名数组 -> (picked, 错误)。**未知/重复/空 都算判错。**"""
+        picked: list[str] = []
+        for raw in names:
             name = raw if isinstance(raw, str) else str(raw)
             if name not in items:
-                return False, f"答案里的物品 {name!r} 不在 items 里（未知物品）"
+                return None, f"答案里的物品 {name!r} 不在 items 里（未知物品）"
             if name in picked:
-                return False, f"物品 {name!r} 重复选取"
+                return None, f"物品 {name!r} 重复选取"
             picked.append(name)
         if not picked:
-            return False, "答案给了空数组，什么都没选"
+            return None, "答案给了空数组，什么都没选"
+        return picked, None
+
+    picked: list[str] = []
+    declared: float | None = None
+
+    if isinstance(data, list):
+        # 形态 ①：裸物品数组 `["w1","w2"]`
+        picked, err = _validate_selection(data)
+        if err:
+            return False, err
+        # **数组形态里没有「声明价值」这回事** —— 只有 dict 形态才有。
+        #
+        # 2026-10-29 修（外部评审在 ablation 468 条上实测）：这里原来无条件调
+        # `_numeric(answer)`，于是「fenced JSON 数组 + 解释文字」的答案
+        # 会从**解释文字**里抓到数字（比如 10.0），报「声明 10 ≠ 15」——
+        # 2 条正确答案因此被判错。
+        declared = None
+
+    elif isinstance(data, dict) and isinstance(data.get("items"), list):
+        # 形态 ②：`{"value": 175, "items": ["w1","w2"]}`
+        #
+        # 2026-10-29 修（外部评审构造用例查出的**假放行**）：
+        # 原来 dict 落进「只给数字」分支，**items 根本没查** ——
+        # `{"value": 175, "items": ["w1","w2"]}`（实际 115）会被判对。
+        # **答对了数字、选错了东西，直接放行** —— 比假杀更难看的漏洞。
+        picked, err = _validate_selection(data["items"])
+        if err:
+            return False, err
+        declared = _numeric(answer)   # 先取 dict 的 value/value 等字段
+
     elif data is not None:
-        # 是个标量/对象而不是数组 —— 交给下面的「只给数字」分支
         picked = []
+        declared = _numeric(answer)
     else:
         return False, "无法核对：答案不是 JSON 数组（也取不到数值），形状判不了"
 
@@ -201,7 +232,7 @@ def _prove_resource(task: dict, answer: str) -> tuple[bool, str]:
         total_value = sum(items[n]["value"] for n in picked)
         if cap is not None and total_size > cap:
             return False, f"超出容量：{total_size} > {cap}"
-        got = _numeric(answer)
+        got = declared
         if got is not None and abs(got - total_value) > 1e-9:
             return False, f"声明的价值 {got} 与所选物品之和 {total_value} 不符"
         # ⚠️ 检查**最优性**，不能只检查可行性。
