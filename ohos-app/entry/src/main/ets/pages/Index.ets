@@ -19,7 +19,7 @@ import { base, runOncePath, parseOverview, overviewLines } from '../common/contr
 import { nativeAvailable, nativeHello, nativeAdd, codecSelfTest, codecSpeedup,
   nativeServerStart, nativeServerStop, nativeServerStats, nativeVdrWalkthrough,
   nativeServerBench, encodeFrame, ReplyFrame, nativeServerPort,
-  negotiate, defaultAgents, LocalAgent, AgentAnswer, TaskRule,
+  negotiate, defaultAgents, LocalAgent, AgentAnswer, TaskRule, KnapsackItem,
   NegotiationOutcome, EvidenceCertificate } from '@ohcobid/framework';
 
 const DEFAULT_HOST: string = '10.0.2.2';
@@ -291,31 +291,52 @@ struct Index {
    */
   private runOfflineNegotiation(): void {
     try {
-      // ① 任务规则：一道能被端侧重算的题（22 + 89）
+      // ① 任务规则：**背包题 —— 设备用 DP 从 items + capacity 重算最优，不读 expected**
+      //
+      // 外部评审 P1：原来是 expected='111' + numeric_exact，那还是恒等式
+      // （设备读标准答案判标准答案）。现在 `expected` 故意留空，一行都不读。
       const rule = new TaskRule();
       rule.taskId = 'offline-demo';
-      rule.ruleId = 'numeric_exact';
+      rule.ruleId = 'knapsack_dp';
       rule.ruleVersion = 'v1';
-      rule.expected = '111';
+      rule.expected = '';              // **故意留空：它不该被读**
+      rule.capacity = 45;
+      const mkItem = (n: string, s: number, v: number): KnapsackItem => {
+        const it = new KnapsackItem();
+        it.name = n;
+        it.size = s;
+        it.value = v;
+        return it;
+      };
+      rule.items = [
+        mkItem('w1', 10, 45), mkItem('w2', 20, 70), mkItem('w3', 15, 30),
+        mkItem('w4', 25, 80), mkItem('w5', 5, 20), mkItem('w6', 15, 60),
+        mkItem('w7', 30, 90),
+      ];
 
       // ② 三台设备上的三个 Agent（能力值不同 —— 异构现场）
       const agents: Array<LocalAgent> = defaultAgents(7);
 
       // ③ 三份固定答案：A 对、B 对、C **错**（110，不是 111）
       const answers: Array<AgentAnswer> = [];
-      // **赢家答错** —— `defaultAgents` 里 agent_A 能力 0.95 最高，它会赢。
-      // 赢家错、未胜者答对，才构成「有人有资格提异议」-> lock_disputed。
+      // **三份固定答案：一份对、两份错（错法不同）。**
+      //
+      //   A（赢家，能力 0.95）：{"value":175,"items":["w1","w2"]}  —— 数值对、只选了 115
+      //   B：{"value":175,"items":["w1","w2","w6"]}                —— 175 = DP 最优，对
+      //   C：{"value":175,"items":["w4","w4"]}                     —— 重复选取
+      //
+      // 赢家错、B 答对 ⇒ B 有资格提异议 ⇒ lock_disputed。
       const a1 = new AgentAnswer();
       a1.agentId = agents[0].agentId;
-      a1.text = '110';          // 赢家 agent_A：错（应为 111）
+      a1.text = '{"value":175,"items":["w1","w2"]}';
       answers.push(a1);
       const a2 = new AgentAnswer();
       a2.agentId = agents[1].agentId;
-      a2.text = '111';          // 对
+      a2.text = '{"value":175,"items":["w1","w2","w6"]}';
       answers.push(a2);
       const a3 = new AgentAnswer();
       a3.agentId = agents[2].agentId;
-      a3.text = '111';          // 对
+      a3.text = '{"value":175,"items":["w4","w4"]}';
       answers.push(a3);
 
       // ④ 整套协商在设备上跑完
@@ -606,7 +627,7 @@ struct Index {
       Column() {
         Text('离线现场演示（不联网、不接主机）')
           .fontSize(14).fontColor('#12304A').fontWeight(FontWeight.Bold).width('100%')
-        Text('三个确定性 Agent → 端侧逐条判定 → 一条异议带证据证书 → lock_disputed')
+        Text('没有网络、没有 API、没有标准答案。设备自己用 DP 重算，抓出两份错答案，拒绝锁定。')
           .fontSize(11).fontColor('#4E6A82').width('100%').margin({ top: 4 })
         Button('在设备上跑一次完整协商')
           .fontSize(14).width('100%').height(42).margin({ top: 8 })

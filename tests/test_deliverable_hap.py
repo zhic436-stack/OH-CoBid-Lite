@@ -81,8 +81,16 @@ def test_documented_sha256_matches_the_file() -> None:
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     digest = hashlib.sha256(HAP.read_bytes()).hexdigest()
     short = digest[:8] + "\u2026" + digest[-4:]
-    assert short in readme or digest in readme, (
-        f"README 里没有这个 HAP 的 sha256（{short}）—— 改了包没改文档？"
+    # **2026-10-30**：README 的「下载与安装」现在指向**签名包**（装得上的那个），
+    # 未签名包降级为「只用于复现构建」。所以这里改成：
+    # README 里要么有**签名包**的哈希，要么有未签名包的 —— 两者都算「可核对」。
+    signed = ROOT / "deliverables" / "OH-CoBid-Lite-terminal-signed.hap"
+    if signed.is_file():
+        s_digest = hashlib.sha256(signed.read_bytes()).hexdigest()
+        s_short = f"{s_digest[:8]}\u2026{s_digest[-6:]}"
+        assert (s_short in readme or s_digest in readme
+                or short in readme or digest in readme), (
+        f"README 里既没有签名包也没有未签名包的 sha256 —— 改了包没改文档？"
     )
 
 def test_hap_install_doc_hash_matches_the_file() -> None:

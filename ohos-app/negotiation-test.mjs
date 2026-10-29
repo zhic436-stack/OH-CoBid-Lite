@@ -261,6 +261,58 @@ function answer(agentId, text) {
   console.log(`     离线演示：decision=${out7.decision} 异议=${out7.objectionCount} 证书=${out7.evidence.length}`);
 }
 
+// ================================================================ 8. DP 自证（**不读 expected**）
+// 外部评审 P1：离线演示原来是 expected='111' + numeric_exact —— 还是恒等式。
+// 改成：设备用 DP 从 items + capacity **重算最优**，一行 expected 都不读。
+{
+  const mk = (n, s, v) => Object.assign(new AV.KnapsackItem(), { name: n, size: s, value: v });
+  const r = new AV.TaskRule();
+  r.taskId = 'dp-demo';
+  r.ruleId = 'knapsack_dp';
+  r.ruleVersion = 'v1';
+  r.expected = '';                      // **故意留空 —— 它不该被读**
+  r.capacity = 45;
+  r.items = [
+    mk('w1', 10, 45), mk('w2', 20, 70), mk('w3', 15, 30),
+    mk('w4', 25, 80), mk('w5', 5, 20), mk('w6', 15, 60), mk('w7', 30, 90),
+  ];
+
+  eq(AV.canJudge(r), true, 'DP 规则应可判');
+
+  // ① 数值对、选择错 -> 判错
+  const a1 = AV.verifyAnswer(r, '{"value":175,"items":["w1","w2"]}');
+  eq(a1.ok, false, '数值 175 对但只选了 115，必须判错');
+  eq(a1.kind, 'F4_verifiable', '应判 F4_verifiable');
+  ok(a1.reason.indexOf('115') >= 0, `原因里应出现实际值 115，实际 ${a1.reason}`);
+
+  // ② 正确 -> 判对
+  const a2 = AV.verifyAnswer(r, '{"value":175,"items":["w1","w2","w6"]}');
+  eq(a2.ok, true, `w1+w2+w6 = 175 = DP 最优，应判对，实际 ${a2.reason}`);
+
+  // ③ 重复选取 -> 判错
+  const a3 = AV.verifyAnswer(r, '{"value":175,"items":["w4","w4"]}');
+  eq(a3.ok, false, '重复选取必须判错');
+  ok(a3.reason.indexOf('重复') >= 0, `原因里应说「重复」，实际 ${a3.reason}`);
+
+  // ④ 超容量 -> 判错
+  const a5 = AV.verifyAnswer(r, '{"value":300,"items":["w4","w3","w2"]}');
+  eq(a5.ok, false, '超容量必须判错');
+  ok(a5.reason.indexOf('容量') >= 0 || a5.reason.indexOf('51') >= 0,
+    `原因里应提到容量，实际 ${a5.reason}`);
+
+  // ⑤ 未知物品 -> 判错
+  const a6 = AV.verifyAnswer(r, '{"value":175,"items":["w1","w9"]}');
+  eq(a6.ok, false, '未知物品必须判错');
+  ok(a6.reason.indexOf('未知') >= 0, `原因里应说「未知」，实际 ${a6.reason}`);
+
+  // ⑥ 自由文本 -> 判不了（不能假杀）
+  const a4 = AV.verifyAnswer(r, '我觉得应该选 w1 和 w2 吧');
+  eq(a4.ok, false, '自由文本不该判对');
+  eq(a4.kind, 'unverifiable', '自由文本应落 unverifiable，不是判错');
+
+  console.log(`     DP 自证：175/175 判对、115 判错、重复判错、自由文本 unverifiable`);
+}
+
 // ---------------------------------------------------------------- 结果
 const total = passed + failures.length;
 if (failures.length === 0) {

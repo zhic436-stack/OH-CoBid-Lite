@@ -65,6 +65,13 @@ export class AnswerVerdict {
   answerTag: string = '';
 }
 
+/** `knapsack_dp` 的一件物品。 */
+export class KnapsackItem {
+  name: string = '';
+  size: number = 0;
+  value: number = 0;
+}
+
 /** 一条任务规则。端侧能判的就是这些。 */
 export class TaskRule {
   taskId: string = '';
@@ -76,6 +83,15 @@ export class TaskRule {
   expected: string = '';
   /** 必须出现的键（`json_keys` 用） */
   requiredKeys: Array<string> = [];
+  /**
+   * `knapsack_dp` 用的物品表。
+   *
+   * **这就是「不读标准答案」的载体**：最优价值由 `items` + `capacity`
+   * 在设备上 DP 重算，`expected` 一格都不用。
+   */
+  items: Array<KnapsackItem> = [];
+  /** `knapsack_dp` 用的容量 */
+  capacity: number = 0;
 }
 
 /**
@@ -193,6 +209,160 @@ function canonicalNumber(raw: string): string {
  * @param rule 任务规则
  * @param answer 待判的答案（原始文本）
  */
+/**
+ * **DP 重算背包最优价值 —— 不读 `expected`。**
+ *
+ * 与 Python 侧 `self_proving._best_knapsack` 同一算法：
+ * `dp[c] = max(dp[c], dp[c - size] + value)`，倒序遍历保证每件只用一次。
+ */
+function bestKnapsack(items: Array<KnapsackItem>, cap: number): number {
+  if (cap <= 0 || items.length === 0) {
+    return 0;
+  }
+  const dp: Array<number> = new Array<number>(cap + 1);
+  for (let i = 0; i <= cap; i++) {
+    dp[i] = 0;
+  }
+  for (let k = 0; k < items.length; k++) {
+    const size: number = Math.trunc(items[k].size);
+    const value: number = Math.trunc(items[k].value);
+    if (size <= 0) {
+      continue;
+    }
+    for (let c = cap; c >= size; c--) {
+      const cand: number = dp[c - size] + value;
+      if (cand > dp[c]) {
+        dp[c] = cand;
+      }
+    }
+  }
+  return dp[cap];
+}
+
+/** 从答案里取 JSON（容忍 ``` 围栏与前后废话）；取不到返回 null。 */
+function parseJsonAnswer(text: string): Object | null {
+  let s: string = text.trim();
+  const fence: RegExp = /```(?:json)?\s*([\s\S]*?)```/;
+  const m: RegExpMatchArray | null = s.match(fence);
+  if (m !== null && m.length > 1) {
+    s = m[1].trim();
+  }
+  try {
+    return JSON.parse(s) as Object;
+  } catch (e) {
+    return null;
+  }
+}
+
+/**
+ * `knapsack_dp`：**设备自己用 DP 重算，一行 `expected` 都不读。**
+ *
+ * 三种形态：
+ * - `["w1","w2"]`（裸物品数组）→ 校验未知/重复/超容/DP 非最优；
+ * - `{"value":175,"items":["w1","w2"]}` → 先校验 items，再核声明值；
+ * - 其余 → **判不了**（`unverifiable`），不猜。
+ */
+function verifyKnapsack(rule: TaskRule, text: string): AnswerVerdict {
+  const out = new AnswerVerdict();
+  const data: Object | null = parseJsonAnswer(text);
+  if (data === null) {
+    out.ok = false;
+    out.kind = AnswerFault.UNVERIFIABLE;
+    out.reason = '无法核对：答案不是 JSON';
+    return out;
+  }
+  const byName: Map<string, KnapsackItem> = new Map<string, KnapsackItem>();
+  for (let i = 0; i < rule.items.length; i++) {
+    byName.set(rule.items[i].name, rule.items[i]);
+  }
+
+  let names: Array<string> = [];
+  let declared: number | null = null;
+
+  if (Array.isArray(data)) {
+    const arr: Array<Object> = data as Array<Object>;
+    for (let i = 0; i < arr.length; i++) {
+      names.push(String(arr[i]));
+    }
+  } else {
+    const obj: Record<string, Object> = data as Record<string, Object>;
+    const itemsField: Object | undefined = obj['items'];
+    if (!Array.isArray(itemsField)) {
+      out.ok = false;
+      out.kind = AnswerFault.UNVERIFIABLE;
+      out.reason = '无法核对：既不是数组，也没有 items 数组';
+      return out;
+    }
+    const arr2: Array<Object> = itemsField as Array<Object>;
+    for (let i = 0; i < arr2.length; i++) {
+      names.push(String(arr2[i]));
+    }
+    const val: Object | undefined = obj['value'];
+    if (val !== undefined) {
+      const n: number = Number(val);
+      declared = isNaN(n) ? null : n;
+    }
+  }
+
+  // 逐件校验：未知 / 重复 / 空
+  const picked: Array<string> = [];
+  let totalSize: number = 0;
+  let totalValue: number = 0;
+  for (let i = 0; i < names.length; i++) {
+    const nm: string = names[i];
+    const it: KnapsackItem | undefined = byName.get(nm);
+    if (it === undefined) {
+      out.ok = false;
+      out.kind = AnswerFault.F4_VERIFIABLE;
+      out.reason = '答案里的物品 ' + nm + ' 不在 items 里（未知物品）';
+      return out;
+    }
+    if (picked.indexOf(nm) >= 0) {
+      out.ok = false;
+      out.kind = AnswerFault.F4_VERIFIABLE;
+      out.reason = '物品 ' + nm + ' 重复选取';
+      return out;
+    }
+    picked.push(nm);
+    totalSize += it.size;
+    totalValue += it.value;
+  }
+  if (picked.length === 0) {
+    out.ok = false;
+    out.kind = AnswerFault.F4_VERIFIABLE;
+    out.reason = '答案给了空数组，什么都没选';
+    return out;
+  }
+  if (rule.capacity > 0 && totalSize > rule.capacity) {
+    out.ok = false;
+    out.kind = AnswerFault.F4_VERIFIABLE;
+    out.reason = '超出容量：' + totalSize.toString() + ' > ' + rule.capacity.toString();
+    return out;
+  }
+  if (declared !== null && Math.abs(declared - totalValue) > 1e-9) {
+    out.ok = false;
+    out.kind = AnswerFault.F4_VERIFIABLE;
+    out.reason = '声明的价值 ' + declared.toString() + ' 与所选物品之和 '
+      + totalValue.toString() + ' 不符';
+    return out;
+  }
+
+  // **DP 重算最优 —— 这一步不读 expected**
+  const best: number = bestKnapsack(rule.items, rule.capacity);
+  if (Math.abs(totalValue - best) > 1e-9) {
+    out.ok = false;
+    out.kind = AnswerFault.F4_VERIFIABLE;
+    out.reason = '所选总价值 ' + totalValue.toString()
+      + '（总重 ' + totalSize.toString() + ' ≤ ' + rule.capacity.toString()
+      + '），但 DP 重算最优是 ' + best.toString() + ' —— 装得下不等于最优';
+    return out;
+  }
+  out.ok = true;
+  out.reason = '所选总重 ' + totalSize.toString() + ' ≤ ' + rule.capacity.toString()
+    + '，总价值 ' + totalValue.toString() + '（= DP 最优）';
+  return out;
+}
+
 export function verifyAnswer(rule: TaskRule, answer: string): AnswerVerdict {
   const out = new AnswerVerdict();
   const text: string = normalize(answer);
@@ -207,6 +377,14 @@ export function verifyAnswer(rule: TaskRule, answer: string): AnswerVerdict {
   }
 
   // ② 按规则判
+
+  // **`knapsack_dp`：设备用 DP 从 items + capacity 重算，不读 expected。**
+  if (rule.ruleId === 'knapsack_dp') {
+    const v: AnswerVerdict = verifyKnapsack(rule, text);
+    v.answerTag = out.answerTag;      // 标签来自答案本身，与判定无关
+    return v;
+  }
+
   if (rule.ruleId === 'numeric_exact') {
     // **语义与 Python `validators.py::numeric_exact` 逐条对齐**：
     //   期望值不是数字      → F4（「任务定义有误」也是可验证错误）
@@ -294,5 +472,6 @@ export function verifyAnswer(rule: TaskRule, answer: string): AnswerVerdict {
 export function canJudge(rule: TaskRule): boolean {
   return rule.ruleId === 'numeric_exact'
     || rule.ruleId === 'string_exact'
-    || rule.ruleId === 'json_keys';
+    || rule.ruleId === 'json_keys'
+    || rule.ruleId === 'knapsack_dp';
 }

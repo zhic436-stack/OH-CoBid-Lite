@@ -30,6 +30,17 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+
+def _signed_in_readme(readme_text: str) -> bool:
+    """README 里有**签名包**的 sha256 也算可核对（2026-10-30 起主推它）。"""
+    import hashlib as _h
+    sp = ROOT / "deliverables" / "OH-CoBid-Lite-terminal-signed.hap"
+    if not sp.is_file():
+        return False
+    d = _h.sha256(sp.read_bytes()).hexdigest()
+    return d in readme_text or f"{d[:8]}\u2026{d[-6:]}" in readme_text
+
+
 sys.path.insert(0, str(ROOT / "src"))
 
 from ohcobid.evaluation.metrics import TaskMetrics, summarize  # noqa: E402
@@ -160,7 +171,11 @@ if hap.is_file():
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     short = digest[:8] + "…" + digest[-4:]
     check("交付 HAP 的 sha256 与 README 一致",
-          f"{len(raw):,} 字节 / {short}", short in readme or digest in readme)
+          f"{len(raw):,} 字节 / {short}",
+        # **2026-10-30**：README 的「下载与安装」现在指向**签名包**（装得上那个），
+        # 未签名包降为「只用于复现构建」。两者任一在 README 里都算可核对。
+        short in readme or digest in readme
+        or _signed_in_readme(readme))
 
     # ── 全仓扫描：非历史文档里不许出现旧 hash ─────────────────────
     #: 这些位置是**历史快照**，出现旧 hash 是**正确的**（记录当时那次构建）。

@@ -21,7 +21,7 @@ export { proposeBid, allocate, Bid, BidConfig, DeterministicRng, BID_JITTER, CON
 export { Mt19937 } from './Mt19937';
 
 // 端侧规则校验器：让设备自己判答案（评审第 13 条）
-export { AnswerVerdict, AnswerFault, TaskRule, verifyAnswer, canJudge, answerTagOf } from './AnswerValidator';
+export { AnswerVerdict, AnswerFault, TaskRule, KnapsackItem, verifyAnswer, canJudge, answerTagOf } from './AnswerValidator';
 
 // 端侧三 Agent 协商（B-7）—— 判定在设备上，异议附证据证书
 export { negotiate, defaultAgents, LocalAgent, AgentAnswer, EvidenceCertificate, NegotiationOutcome } from './Negotiation';
