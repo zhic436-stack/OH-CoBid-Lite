@@ -146,10 +146,30 @@ JAVA="<DevEco>/jbr/bin/java.exe"
 
 ### 产物与验证（2026-10-29 实测）
 
-| 文件 | 说明 | sha256 |
-|---|---|---|
-| `app-signed.hap` | release profile + 官方 release 证书 | `01b3565b…3eb058` |
-| `app-debug-signed.hap` | debug profile（device-ids 空）| `81299e8d…0963c1` |
+| 交付文件 | 说明 | 大小 | sha256 |
+|---|---|---:|---|
+| `OH-CoBid-Lite-terminal-signed.hap` | release profile | 3,042,645 | `84666129d582…19ea15` |
+| `OH-CoBid-Lite-terminal-debug-signed.hap` | debug profile（device-ids 空）| 3,042,826 | `f1a39cb58bf4…4498a3` |
+
+> ⚠️ **这两份哈希的规矩：`verify-app success` 之前，任何哈希都不许写进文档。**
+> 2026-10-29 我违反了这条 —— 签完只验了一次就把哈希写进文档，
+> 而外部评审用**另一套 SDK 的 `hap-sign-tool.jar`** 验出来是
+> `verify-app failed: Invalid extensionNum of SignInfo`。
+
+### 为什么「验过」还不够：**两套工具结论相反**
+
+本机装着两套 `hap-sign-tool.jar`：
+
+| 位置 | 大小 |
+|---|---:|
+| `D:/ohos-sdk/sdk/toolchains/toolchains/lib/` | **12,321,688 B** |
+| `<DevEco>/sdk/default/openharmony/toolchains/lib/` | **12,660,750 B** |
+
+**用较新的那套签，较旧的那套验不过；用较旧那套签，两边都过。**
+
+**⇒ 规矩：签名必须用「两边都能过」的那套 jar（较旧那套），
+而且**每一套找得到的工具都要跑一遍 verify-app**。
+这条已经做成闸门 `tools/check_hap_signature.py`，进 `presubmit`。
 
 `verify-app` 实测输出：
 

@@ -162,6 +162,10 @@ CHECKS = [
     # 交付用的 docx 不能比同名 md 旧。2026-10-28 查出它旧了一天多 ——
     # 而仓库里**没有生成脚本**，只能手工维护，所以必然漂移。
     ("docx 不比 md 旧", [sys.executable, "tools/make_docx.py", "--check"]),
+    # **签名包必须先过 verify-app，每一套 hap-sign-tool 都要说 success。**
+    # 2026-10-29 踩过：我用较新的 jar 签，外部评审用较旧的 jar 验——验不过。
+    # 「只在签它的那套工具上验过」不算验过。
+    ("签名包验得过", [sys.executable, "tools/check_hap_signature.py", "--strict"]),
     ("工作区无未跟踪", [sys.executable, "tools/check_worktree_clean.py", "--strict"]),
     # 不读标准答案的校验能力：把「结构性保证」与「检出能力」分开量。
     # 它会自检「不读答案的门不该比读答案的门更严」，逻辑反了就退出 1。
