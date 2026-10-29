@@ -264,7 +264,7 @@ W A0c0b1/OCMAC: verify FAIL (reason=bad_signature, id=msg-1-1793296227909)
 
 ### 接进传输通道了吗？**接了一半**
 
-`DSoftBusGateway.ets` 的 `handleFrame()` 已经加了验签门 `authGate()`，`BUILD SUCCESSFUL`；默认 **`authEnforce = false`（观察模式）**，因为现有 Python 侧帧还没有 `sig` 字段，一上来强制会**打断跑通了的 TCP 桥**。
+`DSoftBusGateway.ets` 的 `handleFrame()` 已经加了验签门 `authGate()`，`BUILD SUCCESSFUL`；默认 **`authEnforce = false`（观察模式）**，因为现有 Python 侧帧还没有 `sig` 字段，一上来强制会打断**已经跑通的 TCP 桥**（那条路与 DSoftBus 不是一回事）。
 
 **⚠️ 但观察模式的 `OCSRV: drop-check: ...` 日志还没在真实帧上触发过** ——
 我发过 JSON 帧，`handleFrame` 没被走到（帧格式或端口不对）。
