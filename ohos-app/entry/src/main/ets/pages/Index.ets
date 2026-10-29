@@ -20,6 +20,7 @@ import { nativeAvailable, nativeHello, nativeAdd, codecSelfTest, codecSpeedup,
   nativeServerStart, nativeServerStop, nativeServerStats, nativeVdrWalkthrough,
   nativeServerBench, encodeFrame, ReplyFrame, nativeServerPort,
   negotiate, defaultAgents, LocalAgent, AgentAnswer, TaskRule, KnapsackItem,
+  demoRule, DEMO_ANSWERS, DEMO_TASK_ID,
   NegotiationOutcome, EvidenceCertificate } from '@ohcobid/framework';
 
 const DEFAULT_HOST: string = '10.0.2.2';
@@ -293,54 +294,24 @@ struct Index {
     try {
       // ① 任务规则：**背包题 —— 设备用 DP 从 items + capacity 重算最优，不读 expected**
       //
-      // 外部评审 P1：原来是 expected='111' + numeric_exact，那还是恒等式
-      // （设备读标准答案判标准答案）。现在 `expected` 故意留空，一行都不读。
-      const rule = new TaskRule();
-      rule.taskId = 'offline-demo';
-      rule.ruleId = 'knapsack_dp';
-      rule.ruleVersion = 'v1';
-      rule.expected = '';              // **故意留空：它不该被读**
-      rule.capacity = 45;
-      const mkItem = (n: string, s: number, v: number): KnapsackItem => {
-        const it = new KnapsackItem();
-        it.name = n;
-        it.size = s;
-        it.value = v;
-        return it;
-      };
-      rule.items = [
-        mkItem('w1', 10, 45), mkItem('w2', 20, 70), mkItem('w3', 15, 30),
-        mkItem('w4', 25, 80), mkItem('w5', 5, 20), mkItem('w6', 15, 60),
-        mkItem('w7', 30, 90),
-      ];
+      // **物品表来自 `DemoVectors.ets`，与 `negotiation-test.mjs` 是同一份。**
+      // 以前两边各写一套、碰巧都算出 175 —— 那是巧合，不是验证。
+      const rule: TaskRule = demoRule();
 
       // ② 三台设备上的三个 Agent（能力值不同 —— 异构现场）
       const agents: Array<LocalAgent> = defaultAgents(7);
 
-      // ③ 三份固定答案：A 对、B 对、C **错**（110，不是 111）
+      // ② 三份固定答案 —— **同样来自 DemoVectors**（赢家错、B 对、C 重复）
       const answers: Array<AgentAnswer> = [];
-      // **三份固定答案：一份对、两份错（错法不同）。**
-      //
-      //   A（赢家，能力 0.95）：{"value":175,"items":["w1","w2"]}  —— 数值对、只选了 115
-      //   B：{"value":175,"items":["w1","w2","w6"]}                —— 175 = DP 最优，对
-      //   C：{"value":175,"items":["w4","w4"]}                     —— 重复选取
-      //
-      // 赢家错、B 答对 ⇒ B 有资格提异议 ⇒ lock_disputed。
-      const a1 = new AgentAnswer();
-      a1.agentId = agents[0].agentId;
-      a1.text = '{"value":175,"items":["w1","w2"]}';
-      answers.push(a1);
-      const a2 = new AgentAnswer();
-      a2.agentId = agents[1].agentId;
-      a2.text = '{"value":175,"items":["w1","w2","w6"]}';
-      answers.push(a2);
-      const a3 = new AgentAnswer();
-      a3.agentId = agents[2].agentId;
-      a3.text = '{"value":175,"items":["w4","w4"]}';
-      answers.push(a3);
+      for (let k = 0; k < DEMO_ANSWERS.length; k++) {
+        const a = new AgentAnswer();
+        a.agentId = DEMO_ANSWERS[k][0];
+        a.text = DEMO_ANSWERS[k][1];
+        answers.push(a);
+      }
 
       // ④ 整套协商在设备上跑完
-      const out: NegotiationOutcome = negotiate('offline-demo', 7, agents, answers, rule);
+      const out: NegotiationOutcome = negotiate(DEMO_TASK_ID, 7, agents, answers, rule);
 
       // ⑤ 拼成能读的文本（每一条都来自 out，不是写死的）
       const lines: Array<string> = [];

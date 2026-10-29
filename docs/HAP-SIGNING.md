@@ -148,7 +148,7 @@ JAVA="<DevEco>/jbr/bin/java.exe"
 
 | 交付文件 | 说明 | 大小 | sha256 |
 |---|---|---:|---|
-| `OH-CoBid-Lite-terminal-signed.hap` | release profile | 3,042,645 | `cbbc2cac14db…4051e5` |
+| `OH-CoBid-Lite-terminal-signed.hap` | release profile | 3,059,229 | `cbbc2cac14db…4051e5` |
 | `OH-CoBid-Lite-terminal-debug-signed.hap` | debug profile（device-ids 空）| 3,042,831 | `d0c0882f40c8…7dc31e` |
 
 > **⚠️ 签名**不是确定性的**：同样输入、同样脚本，两次签出来的 sha256 不同

@@ -23,6 +23,9 @@ export { Mt19937 } from './Mt19937';
 // 端侧规则校验器：让设备自己判答案（评审第 13 条）
 export { AnswerVerdict, AnswerFault, TaskRule, KnapsackItem, verifyAnswer, canJudge, answerTagOf } from './AnswerValidator';
 
+// **演示向量 —— 只有这一份**：App 演示页与 Node 测试都从这里取
+export { DEMO_TASK_ID, DEMO_CAPACITY, DEMO_ITEMS, DEMO_OPTIMAL_VALUE, DEMO_ANSWERS, demoRule } from './DemoVectors';
+
 // 端侧三 Agent 协商（B-7）—— 判定在设备上，异议附证据证书
 export { negotiate, defaultAgents, LocalAgent, AgentAnswer, EvidenceCertificate, NegotiationOutcome } from './Negotiation';
 

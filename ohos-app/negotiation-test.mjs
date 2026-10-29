@@ -31,6 +31,7 @@ const HERE = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z
 const SRC = path.join(HERE, 'ohcobid-framework', 'src', 'main', 'ets');
 const NEEDED = [
   'Mt19937.ets', 'Bidding.ets', 'VdrStateMachine.ets', 'AnswerValidator.ets', 'Negotiation.ets',
+  'DemoVectors.ets',
 ];
 
 // **平台桩**：`Mt19937.ets` 用 `@kit.CryptoArchitectureKit` 的 SHA-512 与 `@ohos.util` 的
@@ -86,6 +87,8 @@ for (const f of NEEDED) {
 
 const AV = await import(pathToFileURL(path.join(tmp, 'AnswerValidator.ts')).href);
 const NG = await import(pathToFileURL(path.join(tmp, 'Negotiation.ts')).href);
+// **演示向量 —— 与 App 演示页同一份**（`Index.ets` 也调 `demoRule()`）
+const DV = await import(pathToFileURL(path.join(tmp, 'DemoVectors.ts')).href);
 
 // ---------------------------------------------------------------- 迷你断言
 let passed = 0;
@@ -261,57 +264,59 @@ function answer(agentId, text) {
   console.log(`     离线演示：decision=${out7.decision} 异议=${out7.objectionCount} 证书=${out7.evidence.length}`);
 }
 
-// ================================================================ 8. DP 自证（**不读 expected**）
-// 外部评审 P1：离线演示原来是 expected='111' + numeric_exact —— 还是恒等式。
-// 改成：设备用 DP 从 items + capacity **重算最优**，一行 expected 都不读。
+// ================================================================ 8. DP 自证（不读 expected，与 App 同一份表）
+// 两轮评审都指向同一个东西：
+//   第一轮：expected='111' —— 还是恒等式；
+//   第二轮：**演示页和测试各写一套物品表，碰巧都算出 175 —— 那是巧合，不是验证。**
+// ⇒ 现在两边都从 `DemoVectors.ets` 取，测试只断言**它**。
 {
-  const mk = (n, s, v) => Object.assign(new AV.KnapsackItem(), { name: n, size: s, value: v });
-  const r = new AV.TaskRule();
-  r.taskId = 'dp-demo';
-  r.ruleId = 'knapsack_dp';
-  r.ruleVersion = 'v1';
-  r.expected = '';                      // **故意留空 —— 它不该被读**
-  r.capacity = 45;
-  r.items = [
-    mk('w1', 10, 45), mk('w2', 20, 70), mk('w3', 15, 30),
-    mk('w4', 25, 80), mk('w5', 5, 20), mk('w6', 15, 60), mk('w7', 30, 90),
-  ];
+  const r = DV.demoRule();
 
+  // ① 规则自检
+  eq(r.expected, '', '演示规则必须不读标准答案（expected 应为空串）');
+  eq(r.ruleId, 'knapsack_dp', '演示规则应是 knapsack_dp');
+  eq(r.items.length, DV.DEMO_ITEMS.length, '物品数应与 DEMO_ITEMS 一致');
+  eq(r.capacity, DV.DEMO_CAPACITY, '容量应与 DEMO_CAPACITY 一致');
   eq(AV.canJudge(r), true, 'DP 规则应可判');
 
-  // ① 数值对、选择错 -> 判错
-  const a1 = AV.verifyAnswer(r, '{"value":175,"items":["w1","w2"]}');
-  eq(a1.ok, false, '数值 175 对但只选了 115，必须判错');
-  eq(a1.kind, 'F4_verifiable', '应判 F4_verifiable');
-  ok(a1.reason.indexOf('115') >= 0, `原因里应出现实际值 115，实际 ${a1.reason}`);
+  // ② **DP 最优必须等于 DEMO_OPTIMAL_VALUE** —— 把「碰巧 175」变成「必须是 175」
+  const dp = new Array(DV.DEMO_CAPACITY + 1).fill(0);
+  for (let i = 0; i < r.items.length; i++) {
+    const it = r.items[i];
+    for (let c = DV.DEMO_CAPACITY; c >= it.size; c--) {
+      dp[c] = Math.max(dp[c], dp[c - it.size] + it.value);
+    }
+  }
+  const best = dp[DV.DEMO_CAPACITY];
+  eq(best, DV.DEMO_OPTIMAL_VALUE, `DP 最优应是 ${DV.DEMO_OPTIMAL_VALUE}，实际 ${best}`);
 
-  // ② 正确 -> 判对
-  const a2 = AV.verifyAnswer(r, '{"value":175,"items":["w1","w2","w6"]}');
-  eq(a2.ok, true, `w1+w2+w6 = 175 = DP 最优，应判对，实际 ${a2.reason}`);
+  // ③ 演示答案（来自 DV）三条
+  const byAgent = new Map(DV.DEMO_ANSWERS);
+  const aA = AV.verifyAnswer(r, byAgent.get('agent_A'));
+  const aB = AV.verifyAnswer(r, byAgent.get('agent_B'));
+  const aC = AV.verifyAnswer(r, byAgent.get('agent_C'));
+  eq(aB.ok, true, `B（w1+w2+w6）应判对，实际 ${aB.reason}`);
+  eq(aA.ok, false, 'A（数值 175、只选了 115）必须判错');
+  eq(aA.kind, 'F4_verifiable', 'A 应判 F4_verifiable');
+  ok(aA.reason.indexOf('115') >= 0, `A 的原因里应出现 115，实际 ${aA.reason}`);
+  eq(aC.ok, false, 'C（w4 重复）必须判错');
+  ok(aC.reason.indexOf('重复') >= 0, `C 的原因里应说「重复」，实际 ${aC.reason}`);
 
-  // ③ 重复选取 -> 判错
-  const a3 = AV.verifyAnswer(r, '{"value":175,"items":["w4","w4"]}');
-  eq(a3.ok, false, '重复选取必须判错');
-  ok(a3.reason.indexOf('重复') >= 0, `原因里应说「重复」，实际 ${a3.reason}`);
+  // ④ 另外三条边界（就地构造，不属于演示答案）
+  const aD = AV.verifyAnswer(r, '{"value":300,"items":["w4","w3","w2"]}');
+  eq(aD.ok, false, '超容量必须判错');
+  ok(aD.reason.indexOf('容量') >= 0 || aD.reason.indexOf(String(r.capacity)) >= 0,
+    `原因里应提到容量，实际 ${aD.reason}`);
+  const aE = AV.verifyAnswer(r, '{"value":175,"items":["w1","w9"]}');
+  eq(aE.ok, false, '未知物品必须判错');
+  ok(aE.reason.indexOf('未知') >= 0, `原因里应说「未知」，实际 ${aE.reason}`);
+  const aF = AV.verifyAnswer(r, '我觉得应该选 w1 和 w2 吧');
+  eq(aF.ok, false, '自由文本不该判对');
+  eq(aF.kind, 'unverifiable', '自由文本应落 unverifiable，不是判错');
 
-  // ④ 超容量 -> 判错
-  const a5 = AV.verifyAnswer(r, '{"value":300,"items":["w4","w3","w2"]}');
-  eq(a5.ok, false, '超容量必须判错');
-  ok(a5.reason.indexOf('容量') >= 0 || a5.reason.indexOf('51') >= 0,
-    `原因里应提到容量，实际 ${a5.reason}`);
-
-  // ⑤ 未知物品 -> 判错
-  const a6 = AV.verifyAnswer(r, '{"value":175,"items":["w1","w9"]}');
-  eq(a6.ok, false, '未知物品必须判错');
-  ok(a6.reason.indexOf('未知') >= 0, `原因里应说「未知」，实际 ${a6.reason}`);
-
-  // ⑥ 自由文本 -> 判不了（不能假杀）
-  const a4 = AV.verifyAnswer(r, '我觉得应该选 w1 和 w2 吧');
-  eq(a4.ok, false, '自由文本不该判对');
-  eq(a4.kind, 'unverifiable', '自由文本应落 unverifiable，不是判错');
-
-  console.log(`     DP 自证：175/175 判对、115 判错、重复判错、自由文本 unverifiable`);
+  console.log(`     DP 自证（共用 DemoVectors）：最优=${best}，A/C/D/E 判错，F unverifiable`);
 }
+
 
 // ---------------------------------------------------------------- 结果
 const total = passed + failures.length;

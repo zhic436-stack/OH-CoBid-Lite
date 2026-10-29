@@ -226,3 +226,46 @@ HDC端口范围有误。指定HDC端口范围需要在10000-16555之间。
 
 改成 `15557`（`E:/huawei/<实例名>/config.ini`）之后正常启动。
 **⇒ 外部评审说「hdc 不在 PATH」不准确 —— 它在 SDK 目录里；真正的坑是这个端口。**
+
+
+## **离线演示实拍（2026-10-30 00:56，模拟器 OpenHarmony-7.0.0.105）**
+
+首屏那张卡片，点一下，设备内部跑完整套协商。**这是截图里的原文**：
+
+```
+决策：lock_disputed
+
+获胜 Agent：agent_A（竞价 0.900）
+端侧判定：是（规则在设备上跑）
+逐条判定：
+  · #1  F4_verifiable  声明的价值 175 与所选物品之和 115 不符
+  · #2  ok             所选总重 45 ≤ 45，总价值 175（= DP 最优）
+  · #3  F4_verifiable  物品 w4 重复选取
+异议数：1（阻断权重合计 0.80）
+  证书#1：task=offline-demo tag=8cfe7054ddf6a33a rule=knapsack_dp@v1 verdict=F4_verifiable
+          reason=声明的价值 175 与所选物品之和 115 不符
+决策：lock_disputed（锁不上 —— 有未解决的阻断异议）
+```
+
+**三条读法**：
+
+1. **`rule=knapsack_dp@v1`** —— 判定用的规则是 DP 重算，**`expected` 是空串**，
+   设备从 `capacity=45` + 7 件物品自己算出最优 175，一行标准答案都不读；
+2. **`#2 ok`** —— 唯一选对的那份（`w1+w2+w6`，总重 45、价值 175）被判对，
+   说明它**不是「一律拒绝」**；
+3. **`#1` 与 `#3` 两种错法都被抓住** —— 一个是「数值对、选择错」（175 vs 115），
+   一个是「重复选取」（两件 w4）。**这两种恰好是只比数字的校验器抓不到的。**
+
+截图：[`docs/evidence/offline-dp-demo-run.jpeg`](../docs/evidence/offline-dp-demo-run.jpeg)
+（点之前的初始状态：[`offline-dp-demo-form.jpeg`](../docs/evidence/offline-dp-demo-form.jpeg)）
+
+**复现**：
+
+```bash
+# 模拟器起来后
+hdc install deliverables/OH-CoBid-Lite-terminal-signed.hap
+hdc shell aa start -a EntryAbility -b com.ohcobid.lite.terminal
+hdc shell uitest uiInput click 636 1295      # 点那颗按钮
+hdc shell snapshot_display -f /data/local/tmp/x.jpeg
+hdc file recv /data/local/tmp/x.jpeg run.jpeg
+```
