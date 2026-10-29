@@ -14,6 +14,8 @@ from .cobid import CoBidMethod
 from .debate import DebateMethod
 from .independent import IndependentMultiAgentMethod, majority_vote
 from .single import SingleAgentMethod
+# G0 + 门：**把「多 Agent」拿掉，只留「门」** —— 用来隔离门控的贡献（外部评审 P1）
+from .single_validator_gate import SingleValidatorGateMethod
 
 DEBATE = "G2_debate"
 FULL = "G3_ohcobid_full"
@@ -34,6 +36,7 @@ def main_methods() -> list[BaseMethod]:
     """四组正式对照方法：G0 / G1 / G2 / G3。"""
     return [
         SingleAgentMethod(),
+        SingleValidatorGateMethod(),
         IndependentMultiAgentMethod(),
         DebateMethod(),
         CoBidMethod(name=FULL),
@@ -47,6 +50,7 @@ __all__ = [
     "DebateMethod",
     "IndependentMultiAgentMethod",
     "SingleAgentMethod",
+    "SingleValidatorGateMethod",
     "majority_vote",
     "cobid_variants",
     "main_methods",
