@@ -148,8 +148,12 @@ JAVA="<DevEco>/jbr/bin/java.exe"
 
 | 交付文件 | 说明 | 大小 | sha256 |
 |---|---|---:|---|
-| `OH-CoBid-Lite-terminal-signed.hap` | release profile | 3,042,645 | `84666129d582…19ea15` |
-| `OH-CoBid-Lite-terminal-debug-signed.hap` | debug profile（device-ids 空）| 3,042,826 | `f1a39cb58bf4…4498a3` |
+| `OH-CoBid-Lite-terminal-signed.hap` | release profile | 3,042,645 | `cbbc2cac14db…4051e5` |
+| `OH-CoBid-Lite-terminal-debug-signed.hap` | debug profile（device-ids 空）| 3,042,831 | `d0c0882f40c8…7dc31e` |
+
+> **⚠️ 签名**不是确定性的**：同样输入、同样脚本，两次签出来的 sha256 不同
+> （签名块里带时间戳）。**所以文档里的哈希必须来自「最终那一次」签名**，
+> 而不是任何一次跑出来的值。改包就要重新签、重新记。
 
 > ⚠️ **这两份哈希的规矩：`verify-app success` 之前，任何哈希都不许写进文档。**
 > 2026-10-29 我违反了这条 —— 签完只验了一次就把哈希写进文档，

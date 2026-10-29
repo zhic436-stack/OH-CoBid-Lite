@@ -24,7 +24,11 @@ from __future__ import annotations
 import pytest
 
 from ohcobid.agents import Agent
-from ohcobid.baselines import SingleValidatorGateMethod, main_methods
+from ohcobid.baselines import (
+    SingleValidatorGateMethod,
+    main_methods,
+    single_validator_gate_baselines,
+)
 from ohcobid.evaluation import build_answer_bank
 from ohcobid.llm import ScriptedMockLLM
 from ohcobid.tasks import build_dataset
@@ -47,10 +51,23 @@ def _run(skill: float):
     return SingleValidatorGateMethod().run(task, [make_agent(skill=skill)], seed=0)
 
 
-def test_registered_in_main_methods() -> None:
-    """它必须是**正式对照**，不是只在文档里提过的概念。"""
+def test_not_in_main_methods_until_it_has_data() -> None:
+    """**故意不在 `main_methods()` 里。**
+
+    外部评审 2026-10-30：它实现得对，但 **900 次主实验没有它的数据**。
+    挂进 `main_methods()` 等于暗示「门就够了」有数据支撑 —— 那是暗示，不是证据。
+    **撤出，等重跑后再挂。**
+    """
     names = [m.name for m in main_methods()]
-    assert "G0_single_gate" in names, f"没注册进 main_methods，实际 {names}"
+    assert "G0_single_gate" not in names, (
+        f"它不该在 main_methods 里（会暗示有数据），实际 {names}"
+    )
+
+
+def test_reachable_explicitly() -> None:
+    """但**必须能显式取到** —— 它是实现好、等重跑的，不是删掉。"""
+    names = [m.name for m in single_validator_gate_baselines()]
+    assert names == ["G0_single_gate"], f"显式取不到，实际 {names}"
 
 
 def test_correct_answer_locks() -> None:
