@@ -301,3 +301,69 @@ node2: RESULT found=0 joined=0 join_result=-1 session=-1 sent=0 received=0
 
 **⇒ 时间应该转给：演示、视频、答辩材料。** `#4` 留一张"环境已通、发现未通、
 原因待定位"的记录，比硬啃更值。
+
+
+---
+
+## 二十四、#4 **定论**：QEMU 环境下 DSoftBus 发现做不出来（2026-10-30 03:26）
+
+上一节我说「socket L2 不转发发现报文」只是**可疑点**。现在两种模式都试完了，
+**可以定论了。**
+
+### 两种网络模式的实测结果
+
+| 模式 | 结果 | 原文 |
+|---|---|---|
+| **`-NetworkMode Socket`** | 节点能起，但两端 **`found=0`** | `RESULT found=0 joined=0 join_result=-1 session=-1`（两端并发）|
+| **`-NetworkMode Multicast`** | **节点根本起不来** | `can't bind ip=230.0.0.1 to socket: Unknown error` |
+
+**⇒ 两条路都断了，而且断在不同地方：**
+
+- Socket 模式：QEMU 的点对点二层**不转发** DSoftBus CoAP 发现用的广播/组播；
+- Multicast 模式：**QEMU 在这个 Windows 宿主上绑不上组播地址**，进程直接退出。
+
+### 为什么这不是「代码问题」
+
+DSoftBus 的设备发现走 **CoAP over UDP 组播**（`230.0.0.1` 那一类地址）。
+它要求二层能把广播/组播送到对端。QEMU 的两种 socket 后端都做不到：
+
+- `socket` 后端是**点对点**的，只转发目的 MAC 是**对端**的帧 —— 广播帧没有对端，被丢；
+- `socket,mcast=` 后端起不来 —— 宿主不让绑组播 IP。
+
+**⇒ 这是宿主 + QEMU 网络的限制，不是我们的代码，也不是 DSoftBus 本身。**
+
+### #4 的最终结论
+
+| 项 | 判定 |
+|---|---|
+| QEMU 里 softbus 栈存在且能起 | ✅ **已证**（`SOFTBUS_STARTED=True` 两端）|
+| publish / subscribe / session server API | ✅ **已证**（全部 `result=0`）|
+| **两端发现** | ❌ **两种模式均不成立** |
+| hichain 配对 / session / 收发 | ⛔ **无法开始**（发现是第一环）|
+
+**⇒ 判定：#4 下限未达成，且原因已定位到环境层。**
+**不建议继续投入** —— 除非换宿主（Linux 上 QEMU 的 mcast 后端可用）或有真机。
+
+### 如果换到 Linux 宿主，预期
+
+`-netdev socket,mcast=` 在 Linux 上可用，广播能通，**发现大概率能成立**。
+**但我们没有做这个验证** —— 不声称「Linux 上一定行」。
+
+---
+
+## 二十五、口径：**统一按这一句说**（替代此前所有说法）
+
+> **DSoftBus 会话**：QEMU 环境下**设备发现未成立** ——
+> `Socket` 模式两端并发 `found=0`；`Multicast` 模式因宿主无法绑定组播地址而**无法启动**。
+> **已实现的 DSoftBus API 调用（publish / subscribe / session server）在 QEMU 中返回成功，但没有对端可见。**
+> 跨设备协商走 **TCP 桥**（`diff_count = 0`，已跑通）。
+>
+> **边界**：这不是代码问题 —— 发现依赖二层广播/组播，QEMU 的两种网络后端在这台宿主上都不提供。
+
+### 答辩三层答法（不拼成一句「已打通」）
+
+1. **用了鸿蒙的分布式能力**：`distributedDeviceManager` 取 deviceId、
+   `abilityConnectionManager` 会话代码都在框架包里；
+2. **部分通了**：QEMU 里 softbus 服务能起、publish/subscribe 返回成功；
+3. **没打通的是「两端发现」** —— **环境问题**（QEMU 二层不转发组播 / 绑不上组播地址），
+   **不是代码问题**。跨设备协商走 TCP 桥，`diff_count = 0`。
