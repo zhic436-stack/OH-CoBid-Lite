@@ -1,0 +1,6 @@
+﻿10-30 01:49:11.453  4968  4968 I A0c0b1/OCMAC: verify OK (id=msg-0-1793296151438, sig=fbc791874bc73f76…)
+10-30 01:49:11.455  4968  4968 W A0c0b1/OCMAC: verify FAIL (reason=replayed, id=msg-0-1793296151438)
+10-30 01:49:11.457  4968  4968 W A0c0b1/OCMAC: verify FAIL (reason=bad_signature, id=msg-1-1793296151438)
+10-30 01:50:27.922  6168  6168 I A0c0b1/OCMAC: verify OK (id=msg-0-1793296227909, sig=79479f2b92a9f51a…)
+10-30 01:50:27.924  6168  6168 W A0c0b1/OCMAC: verify FAIL (reason=replayed, id=msg-0-1793296227909)
+10-30 01:50:27.926  6168  6168 W A0c0b1/OCMAC: verify FAIL (reason=bad_signature, id=msg-1-1793296227909)

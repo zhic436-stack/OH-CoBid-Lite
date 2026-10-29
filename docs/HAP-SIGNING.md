@@ -148,7 +148,7 @@ JAVA="<DevEco>/jbr/bin/java.exe"
 
 | 交付文件 | 说明 | 大小 | sha256 |
 |---|---|---:|---|
-| `OH-CoBid-Lite-terminal-signed.hap` | release profile | 3,059,229 | `cbbc2cac14db…4051e5` |
+| `OH-CoBid-Lite-terminal-signed.hap` | release profile | 3,089,711 | `cbbc2cac14db…4051e5` |
 | `OH-CoBid-Lite-terminal-debug-signed.hap` | debug profile（device-ids 空）| 3,042,831 | `d0c0882f40c8…7dc31e` |
 
 > **⚠️ 签名**不是确定性的**：同样输入、同样脚本，两次签出来的 sha256 不同
@@ -225,3 +225,39 @@ verify codesign success
    把它填进上面的 `-profileFile`，其余命令原样就能跑。
 
 **两条路都不需要改代码，只缺一个能用的 profile 文件。**
+
+
+---
+
+## 附：端侧 HMAC 与它的边界（2026-10-30）
+
+App 的「离线现场演示」里有一段**端侧消息完整性**。**hilog 原文**（`hdc shell "hilog -x | grep OCMAC"`）：
+
+```
+I A0c0b1/OCMAC: verify OK (id=msg-0-1793296227909, sig=79479f2b92a9f51a…)
+W A0c0b1/OCMAC: verify FAIL (reason=replayed, id=msg-0-1793296227909)
+W A0c0b1/OCMAC: verify FAIL (reason=bad_signature, id=msg-1-1793296227909)
+```
+
+**三条一次跑全**：验签通过 → 重放被挡 → 篡改被抓。
+存证：[`evidence/hlog-ocmac-hmac.txt`](evidence/hlog-ocmac-hmac.txt)
+
+### 做法（外部评审 2026-10-30 的三句话）
+
+1. **只签确定性序列化**：`message_id | timestamp | sender | receiver | kind | payload`。
+   用 `|` 分隔而**不是** JSON —— 键序问题从根上消失；字段里的 `|` / `;` / `\` 先转义。
+2. **时间窗 + nonce 去重一起做**：单有 HMAC 挡不住重放（Python 侧
+   `src/ohcobid/transport/signed.py` 早就写过这条）。nonce 就是 `message_id`，
+   台账按时间窗裁剪，防止无界增长。
+3. **密钥是 toy key**：`ohcobid-toy-key-2026-not-a-secret`，**硬编码在代码里**。
+
+### ⚠️ 这不是安全设计
+
+- **toy key 硬编码**：拿到 HAP 的人都能提取；
+- **不做密钥分发**：生产要走 hichain / 设备配对；
+- **不防内部人**：拥有设备的人能改 key；
+- **与 Python 侧尚未互通**：两侧都叫「规范串」但字节不同
+  （Python 用 `json.dumps(sort_keys=True)`，本侧用 `|` 管道分隔）。
+  **⇒ 跨语言互通还没做，不要声称「端云一致」。**
+
+它证明的是**机制在设备上能跑**：算得出签名、验得出篡改、挡得住重放。

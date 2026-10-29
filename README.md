@@ -99,7 +99,7 @@
 |---|---|---|
 | **功能完整性（40）** | 原生鸿蒙应用真编译、真安装、真在前台跑；六个入口全部真实点过；另有一个独立鸿蒙工程只写一行 `file:` 依赖就接进框架包 | `install bundle successfully` → `#FOREGROUND`；点击后「未连接」→「已连接 · 469 字节」 |
 | **技术创新性（30）** | **一条「谁有权决定可以执行」的协议 + 它在鸿蒙应用进程里的原生实现 + 对它的形式化验证**。协议解决分布式协商里最难的一环：分歧无法判定 | **9 子系统 / 18 API** · **C 199ns vs ArkTS 6,030ns** · **TLA+/TLC 穷尽 1,713 状态、4 条性质成立** · 对抗测试检出 100% / 误报 0% |
-| **技术实现难度（20）** | 三套技术栈（Python / 原生 C / ArkTS）、**同一份协议三种独立实现**、TLA+ 形式化验证 | **116,243 行 / 681 文件**；**271 项宿主测试过 ASan+UBSan**；TLC 穷尽 440 个可达状态** |
+| **技术实现难度（20）** | 三套技术栈（Python / 原生 C / ArkTS）、**同一份协议三种独立实现**、TLA+ 形式化验证 | **116,524 行 / 682 文件**；**271 项宿主测试过 ASan+UBSan**；TLC 穷尽 440 个可达状态** |
 | **工程规范性（10）** | 数字不手写，全部从原始文件重算；缺工具链时明示跳过而不是假装通过 | **43 项提交前检查（含全量测试）+ 32 条头条数字复算 + 846 项测试 + 81% 覆盖**，全绿 |
 
 > 逐条证据：[`OHOS-SCOREBOARD`](docs/OHOS-SCOREBOARD.md)（鸿蒙含量 105 项）·
@@ -182,8 +182,8 @@ python tools/presubmit.py                  # → 43 项全过（约 215 s）
 
 | | |
 |---|---|
-| **安装包（已签名，装得上）** | [`deliverables/OH-CoBid-Lite-terminal-signed.hap`](deliverables/OH-CoBid-Lite-terminal-signed.hap) · **3,059,229 字节** |
-| **sha256** | `b781adb2b0b2a1e3c6da3f06aefb178da6fead8d1204597e747a60b57584261e` |
+| **安装包（已签名，装得上）** | [`deliverables/OH-CoBid-Lite-terminal-signed.hap`](deliverables/OH-CoBid-Lite-terminal-signed.hap) · **3,089,711 字节** |
+| **sha256** | `3dd45c29072fb4330b488775f27960ba8b3ebe2b7944d23c40fc248afe39e0a4` |
 | **环境** | OpenHarmony 7.0.0.105 / API 26 / x86_64 |
 | **装法** | `hdc install -r <hap>` → `aa start -a EntryAbility -b com.ohcobid.lite.terminal` |
 | **实测** | `install bundle successfully` + `start ability successfully`（2026-10-29）|

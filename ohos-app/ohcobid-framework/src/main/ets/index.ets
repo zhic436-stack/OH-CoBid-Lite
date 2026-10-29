@@ -26,6 +26,10 @@ export { AnswerVerdict, AnswerFault, TaskRule, KnapsackItem, verifyAnswer, canJu
 // **演示向量 —— 只有这一份**：App 演示页与 Node 测试都从这里取
 export { DEMO_TASK_ID, DEMO_CAPACITY, DEMO_ITEMS, DEMO_OPTIMAL_VALUE, DEMO_ANSWERS, demoRule } from './DemoVectors';
 
+// **端侧消息完整性：HMAC-SHA256 + 时间窗 + nonce 去重**（toy key，非安全设计）
+export { SignedEnvelope, AuthVerdict, NonceLedger, DEMO_TOY_KEY, WINDOW_SECONDS,
+  canonicalOf, canonicalPayload, signMessage, verifyMessage } from './MessageAuth';
+
 // 端侧三 Agent 协商（B-7）—— 判定在设备上，异议附证据证书
 export { negotiate, defaultAgents, LocalAgent, AgentAnswer, EvidenceCertificate, NegotiationOutcome } from './Negotiation';
 

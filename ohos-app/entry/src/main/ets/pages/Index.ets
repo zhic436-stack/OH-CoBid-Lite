@@ -5,7 +5,7 @@
  *       用原生 UI 显示协商总览与访问留证。
  *
  * 口径（与仓库一致，不得改写）：
- *   · 协商与实验运行在主机侧；本终端只做交互与展示，不承担 Agent 计算。
+ *   · 主机侧负责生成答案；判定、异议、门控全部在设备上完成。断网时用端侧自证（不读标准答案）。，不承担 Agent 计算。
  *   · 不声称 native OpenHarmony 端到端执行已验证。
  */
 import http from '@ohos.net.http';
@@ -21,6 +21,7 @@ import { nativeAvailable, nativeHello, nativeAdd, codecSelfTest, codecSpeedup,
   nativeServerBench, encodeFrame, ReplyFrame, nativeServerPort,
   negotiate, defaultAgents, LocalAgent, AgentAnswer, TaskRule, KnapsackItem,
   demoRule, DEMO_ANSWERS, DEMO_TASK_ID,
+  SignedEnvelope, NonceLedger, canonicalPayload, signMessage, verifyMessage,
   NegotiationOutcome, EvidenceCertificate } from '@ohcobid/framework';
 
 const DEFAULT_HOST: string = '10.0.2.2';
@@ -68,6 +69,8 @@ struct Index {
   /** 离线现场演示：整套协商在设备上跑完，**不联网、不接主机** */
   @State offlineText: string = '';
   @State offlineDecision: string = '未运行';
+  /** 端侧 HMAC 验签结果（`hilog | grep OCMAC` 也能看到同一批）*/
+  @State hmacText: string = '未运行';
 
   /**
    * 原生层自检（NAPI → C）。
@@ -290,7 +293,7 @@ struct Index {
    * **输入是固定常量**，所以每一次点都得到同一个结果 ——
    * 评委在真机上点一下，看到的是**算出来的**，不是读快照。
    */
-  private runOfflineNegotiation(): void {
+  private async runOfflineNegotiation(): Promise<void> {
     try {
       // ① 任务规则：**背包题 —— 设备用 DP 从 items + capacity 重算最优，不读 expected**
       //
@@ -330,6 +333,57 @@ struct Index {
         lines.push('          reason=' + e.reason);
       }
       lines.push('决策：' + out.decision + (out.blocked ? '（锁不上 —— 有未解决的阻断异议）' : ''));
+
+      // ⑤ **端侧消息完整性：签名 -> 验签 -> 重放检测**
+      //
+      // 每个 Agent 的答案当成一条消息，签名用规范串（`|` 分隔，不受 JSON 键序影响），
+      // 然后本机立刻验一遍；再拿**同一条**消息重放一次，看 nonce 台账能不能挡住。
+      const ledger: NonceLedger = new NonceLedger();
+      const now: number = Date.now();
+      const hmacLines: Array<string> = [];
+      let tamperedCaught: boolean = false;
+      let replayCaught: boolean = false;
+
+      for (let k = 0; k < answers.length; k++) {
+        const env = new SignedEnvelope();
+        env.messageId = 'msg-' + k.toString() + '-' + now.toString();
+        env.timestamp = now;
+        env.sender = answers[k].agentId;
+        env.receiver = 'gate';
+        env.kind = 'answer';
+        const fields: Map<string, string> = new Map<string, string>();
+        fields.set('text', answers[k].text);
+        fields.set('verdict', out.verdicts[k] ? (out.verdicts[k].ok ? 'ok' : out.verdicts[k].kind) : '?');
+        env.payload = canonicalPayload(fields);
+
+        const sig: string = await signMessage(env);
+        hmacLines.push('  · ' + env.sender + ' sig=' + sig.substring(0, 16) + '…');
+
+        // 首条：验签 + 重放检测（验过一次再验 = 重放）
+        if (k === 0) {
+          const v1 = await verifyMessage(env, ledger, now);
+          hmacLines.push('    第 1 次验：' + (v1.ok ? 'OK' : 'FAIL(' + v1.reason + ')'));
+          const v2 = await verifyMessage(env, ledger, now);
+          replayCaught = !v2.ok && v2.reason === 'replayed';
+          hmacLines.push('    重放同一条：' + (v2.ok ? 'OK（**挡不住**）' : 'FAIL(' + v2.reason + ')'));
+        }
+
+        // 篡改检测：改一个字段再验
+        if (k === 1) {
+          const before: string = env.payload;
+          env.payload = before + ';tampered=1';
+          const vt = await verifyMessage(env, ledger, now);
+          tamperedCaught = !vt.ok && vt.reason === 'bad_signature';
+          hmacLines.push('    篡改后验：' + (vt.ok ? 'OK（**挡不住**）' : 'FAIL(' + vt.reason + ')'));
+          env.payload = before;      // 还原
+        }
+      }
+
+      this.hmacText = hmacLines.join('\n')
+        + '\n  台账大小=' + ledger.size.toString()
+        + '，篡改被抓=' + (tamperedCaught ? '是' : '否')
+        + '，重放被抓=' + (replayCaught ? '是' : '否')
+        + '\n  （toy key，非安全设计；hilog 过滤 OCMAC 可见同一批）';
 
       this.offlineText = lines.join('\n');
       this.offlineDecision = out.decision;
@@ -465,7 +519,7 @@ struct Index {
       }.layoutWeight(1)
       Column() {
         Text('170.0 对 1413.4').fontSize(20).fontWeight(FontWeight.Bold).fontColor('#0077CC')
-        Text('平均 tokens').fontSize(11).fontColor('#4E6A82')
+        Text('平均 tokens（exploration 开/关两版见 README）').fontSize(11).fontColor('#4E6A82')
       }.layoutWeight(1)
     }
     .width('100%')
@@ -551,7 +605,7 @@ struct Index {
     Column() {
       Text('OH-CoBid-Lite · 交互终端').fontSize(20).fontWeight(FontWeight.Bold).fontColor('#12304A')
         .width('100%')
-      Text('协商与实验运行在主机侧；本终端只做交互与展示')
+      Text('主机侧负责生成答案；判定、异议、门控全部在设备上完成。断网时用端侧自证（不读标准答案）。')
         .fontSize(12).fontColor('#4E6A82').width('100%').margin({ top: 4 })
 
       this.headline()
@@ -609,6 +663,13 @@ struct Index {
         if (this.offlineText.length > 0) {
           Text(this.offlineText)
             .fontSize(12).fontColor('#334E68').width('100%').margin({ top: 6 })
+        }
+        if (this.hmacText !== '未运行') {
+          Divider().margin({ top: 8, bottom: 4 })
+          Text('端侧消息完整性（HMAC-SHA256）')
+            .fontSize(13).fontWeight(FontWeight.Bold).fontColor('#12304A').width('100%')
+          Text(this.hmacText)
+            .fontSize(11).fontColor('#4E6A82').width('100%').margin({ top: 4 })
         }
       }
       .width('100%').padding(14).margin({ top: 6, bottom: 6 })
