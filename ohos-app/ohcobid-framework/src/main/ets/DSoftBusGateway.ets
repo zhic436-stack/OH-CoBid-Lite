@@ -31,7 +31,8 @@
 
 import { abilityConnectionManager, distributedDeviceManager } from '@kit.DistributedServiceKit';
 import { nativeEncodeJson } from './NativeBridge';
-import { logE, logI } from './Log';
+import { logE, logI, logW } from './Log';
+import { SignedEnvelope, NonceLedger, verifyMessage } from './MessageAuth';
 import { socket } from '@kit.NetworkKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { util } from '@kit.ArkTS';
@@ -427,6 +428,23 @@ class BridgeServer {
   /** agent 节点名 -> 本机 TCP 连接（Python 侧 hello 时登记） */
   private clients: Map<string, socket.TCPSocketConnection> = new Map();
   private readers: Map<string, FrameReader> = new Map();
+
+  /**
+   * **是否强制验签**。默认 `false` = 观察模式。
+   *
+   * 2026-10-30：把 HMAC 接进真实收帧路径。原来它只在演示页里跑，
+   * 真实的跨设备帧、TCP 桥、DSoftBus 消息**全都不验签** ——
+   * 那种「信任」是演示里的信任，不是传输层上的。
+   *
+   * **为什么默认 false**：现有 Python 侧 `dsoftbus.py` 发的帧还没有 `sig` 字段，
+   * 一上来就强制会把**跑通了的 TCP 桥打断**。所以先观察：
+   * 每一帧都记 `OCSRV: ... unsigned`，让「还没签名」这件事**在日志里看得见**；
+   * 等 Python 侧也开始签，把这里改成 `true` 即可。
+   */
+  private authEnforce: boolean = false;
+
+  /** 收帧用的 nonce 台账（`message_id` 即 nonce）。 */
+  private authLedger: NonceLedger = new NonceLedger();
   /** 设备 id -> 运行在它上面的 agent 节点名（用于把 agent 路由到设备） */
   private agentDevice: Map<string, string> = new Map();
   private hub: SessionHub;
@@ -498,6 +516,14 @@ class BridgeServer {
     client: socket.TCPSocketConnection,
     frame: Record<string, ESObject>
   ): Promise<void> {
+    // **收帧验签 —— 这是「信任」落在传输层上的地方。**
+    //
+    // 2026-10-30：原来 `verifyMessage` 只在演示页里跑，真实的跨设备帧全都不验签。
+    // 现在每一帧都过这道门：观察模式记日志、强制模式直接丢。
+    if (!(await this.authGate(frame, String(frame.kind ?? '')))) {
+      return;
+    }
+
     const kind: string = String(frame.kind ?? '');
 
     if (kind === 'hello') {
@@ -734,6 +760,43 @@ class BridgeServer {
   }
 
   /** 处理来自对端设备（经 DSoftBus）的数据：解帧后投给本机对应 Python 连接。 */
+  /**
+   * 收帧验签门。
+   *
+   * 观察模式（`authEnforce=false`）**永远返回 true**，只记日志 ——
+   * 让「这一帧还没签名」在 hilog 里看得见，同时不打断跑通了的 TCP 桥。
+   * 强制模式（`true`）验不过就返回 false，调用方直接 `return`（丢弃）。
+   */
+  private async authGate(frame: Record<string, ESObject>, kind: string): Promise<boolean> {
+    const sig: string = String(frame.sig ?? '');
+    const mid: string = String(frame.message_id ?? '');
+
+    if (sig.length === 0) {
+      logW('OCSRV', 'drop-check: unsigned frame (enforced='
+        + this.authEnforce.toString() + ', kind=' + kind + ', id=' + mid + ')');
+      return !this.authEnforce;      // 观察模式放行，强制模式丢弃
+    }
+
+    const env = new SignedEnvelope();
+    env.messageId = mid;
+    env.timestamp = Number(frame.timestamp ?? 0);
+    env.sender = String(frame.sender ?? '');
+    env.receiver = String(frame.receiver ?? '');
+    env.kind = kind;
+    env.payload = String(frame.payload ?? '');
+    env.signature = sig;
+
+    const v = await verifyMessage(env, this.authLedger);
+    if (!v.ok) {
+      logW('OCSRV', 'drop-check: auth failed (reason=' + v.reason
+        + ', enforced=' + this.authEnforce.toString() + ', kind=' + kind + ')');
+      return !this.authEnforce;
+    }
+    logI('OCSRV', 'frame auth OK (kind=' + kind + ', id=' + mid + ')');
+    return true;
+  }
+
+
   private onInboundFromDevice(fromDeviceId: string, payload: Uint8Array): void {
     const reader: FrameReader | undefined = this.readers.get(`dev:${fromDeviceId}`);
     const activeReader: FrameReader = reader ?? new FrameReader();

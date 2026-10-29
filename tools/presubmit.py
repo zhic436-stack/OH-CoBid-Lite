@@ -169,6 +169,9 @@ CHECKS = [
     # **文档里的 HAP 哈希必须指向真实存在的包。**
     # 2026-10-29 一天里栽了两次：先写坏包的哈希，改完又漏了别处的旧哈希。
     ("HAP 哈希指向真包", [sys.executable, "tools/check_hap_hashes.py", "--strict"]),
+    # **产物里的关键文案必须在。** 防的是「改了源码没重编 / 重编了没重签」——
+    # 2026-10-30 副标题改了一行、BUILD SUCCESSFUL、装上去还是旧文案，编译没红。
+    ("产物文案没落后", [sys.executable, "tools/check_hap_strings.py", "--strict"]),
     ("工作区无未跟踪", [sys.executable, "tools/check_worktree_clean.py", "--strict"]),
     # 不读标准答案的校验能力：把「结构性保证」与「检出能力」分开量。
     # 它会自检「不读答案的门不该比读答案的门更严」，逻辑反了就退出 1。

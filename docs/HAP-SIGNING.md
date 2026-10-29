@@ -229,7 +229,7 @@ verify codesign success
 
 ---
 
-## 附：端侧 HMAC 与它的边界（2026-10-30）
+## 附：**ArkTS 层** HMAC（`cryptoFramework`）与它的边界（2026-10-30）
 
 App 的「离线现场演示」里有一段**端侧消息完整性**。**hilog 原文**（`hdc shell "hilog -x | grep OCMAC"`）：
 
@@ -259,5 +259,16 @@ W A0c0b1/OCMAC: verify FAIL (reason=bad_signature, id=msg-1-1793296227909)
 - **与 Python 侧尚未互通**：两侧都叫「规范串」但字节不同
   （Python 用 `json.dumps(sort_keys=True)`，本侧用 `|` 管道分隔）。
   **⇒ 跨语言互通还没做，不要声称「端云一致」。**
+
+**层级说清楚**：这是 **ArkTS 层**（`@kit.CryptoArchitectureKit` 的 `cryptoFramework.createMac`），**不是原生 C 层**。`OCMAC` 这个 tag 只出现在 `modules.abc` 里，`libohcobid_native.so` 里没有 —— **别写成「原生层 HMAC」。**
+
+### 接进传输通道了吗？**接了一半**
+
+`DSoftBusGateway.ets` 的 `handleFrame()` 已经加了验签门 `authGate()`，`BUILD SUCCESSFUL`；默认 **`authEnforce = false`（观察模式）**，因为现有 Python 侧帧还没有 `sig` 字段，一上来强制会**打断跑通了的 TCP 桥**。
+
+**⚠️ 但观察模式的 `OCSRV: drop-check: ...` 日志还没在真实帧上触发过** ——
+我发过 JSON 帧，`handleFrame` 没被走到（帧格式或端口不对）。
+**所以：不声称「传输层已签名」。** 能说的是：
+**验签逻辑已实现并单测通过；收帧门已接线且编译通过；尚未产生「真实帧被验/被丢」的日志证据。**
 
 它证明的是**机制在设备上能跑**：算得出签名、验得出篡改、挡得住重放。

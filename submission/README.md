@@ -35,7 +35,7 @@
 
 | # | 主张 | 怎么核 |
 |---|---|---|
-| 8 | **43 项提交前检查全过**（含 833 项单测）| `python tools/presubmit.py` |
+| 8 | **44 项提交前检查全过**（含 833 项单测）| `python tools/presubmit.py` |
 | 9 | **32 条头条数字**从原始文件重算 | `python tools/verify_headline_numbers.py` |
 | 10 | **异议状态机没有非法迁移**（TLA+/TLC 440 个可达状态穷尽）| `cd docs/formal && java -cp tla2tools.jar tlc2.TLC -config ohcobid_vdr.cfg ohcobid_vdr.tla` |
 
