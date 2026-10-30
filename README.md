@@ -93,13 +93,31 @@
 > 六个入口全部用**真实触摸**点过（`Emulator.exe -click <widgetId>`）：刷新、发起协商、
 > 离线演示、访问留证、端侧分布式、连接。5 张截图存档于 [`E2E-CLICK-EVIDENCE`](docs/evidence/E2E-CLICK-EVIDENCE.md)。
 
+## 「为什么非鸿蒙不可」
+
+被问得最多的一个问题。**答案不是「只有鸿蒙能做」** —— Web + 两个 Linux 进程能模拟这套协议；
+**而是只有鸿蒙能把它做成系统级组件**。
+
+八项能力逐条对照（每格指到一个截图或日志，含两格诚实的「没打通」）：
+
+**⇒ [`docs/WHY-HARMONY.md`](docs/WHY-HARMONY.md)**
+
+| | 能力 | 状态 | 证据 |
+|---|---|---|---|
+| 1 | 端侧判定（设备自己算、自己抓错） | ✅ | [`offline-dp-strategy.jpeg`](docs/evidence/offline-dp-strategy.jpeg) |
+| 2 | 一行依赖复用（另一个包名的 app） | ✅ | [`reuse-fixture-lock-disputed.jpeg`](docs/evidence/reuse-fixture-lock-disputed.jpeg) |
+| 3 | 系统 DFX（决策可追溯） | ✅ | [`hlog-ocvdr-fixture.txt`](docs/evidence/hlog-ocvdr-fixture.txt) |
+| 4 | 端侧签名（ArkTS 层） | ✅ | [`hlog-ocmac-hmac.txt`](docs/evidence/hlog-ocmac-hmac.txt) |
+| 5 | 设备身份 | ⚠️ 调用了未跨设备验证 | `docs/CROSS-DEVICE-CLAIMS.md` |
+| 6 | DSoftBus 会话 | ❌ 四种模式都试过，卡在 QEMU 网络 | `docs/OPEN-ITEMS.md` 第二十二~二十四节 |
+
 ## 对齐评分表
 
 | 分项 | 我们的主张 | 一个数字 |
 |---|---|---|
 | **功能完整性（40）** | 原生鸿蒙应用真编译、真安装、真在前台跑；六个入口全部真实点过；另有一个独立鸿蒙工程只写一行 `file:` 依赖就接进框架包 | `install bundle successfully` → `#FOREGROUND`；点击后「未连接」→「已连接 · 469 字节」 |
 | **技术创新性（30）** | **一条「谁有权决定可以执行」的协议 + 它在鸿蒙应用进程里的原生实现 + 对它的形式化验证**。协议解决分布式协商里最难的一环：分歧无法判定 | **9 子系统 / 18 API** · **C 199ns vs ArkTS 6,030ns** · **TLA+/TLC 穷尽 1,713 状态、4 条性质成立** · 对抗测试检出 100% / 误报 0% |
-| **技术实现难度（20）** | 三套技术栈（Python / 原生 C / ArkTS）、**同一份协议三种独立实现**、TLA+ 形式化验证 | **116,849 行 / 684 文件**；**271 项宿主测试过 ASan+UBSan**；TLC 穷尽 440 个可达状态** |
+| **技术实现难度（20）** | 三套技术栈（Python / 原生 C / ArkTS）、**同一份协议三种独立实现**、TLA+ 形式化验证 | **116,900 行 / 684 文件**；**271 项宿主测试过 ASan+UBSan**；TLC 穷尽 440 个可达状态** |
 | **工程规范性（10）** | 数字不手写，全部从原始文件重算；缺工具链时明示跳过而不是假装通过 | **44 项提交前检查（含全量测试）+ 32 条头条数字复算 + 846 项测试 + 81% 覆盖**，全绿 |
 
 > 逐条证据：[`OHOS-SCOREBOARD`](docs/OHOS-SCOREBOARD.md)（鸿蒙含量 105 项）·

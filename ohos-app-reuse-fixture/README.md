@@ -66,12 +66,37 @@ start ability successfully.
 
 截图：[`../docs/evidence/reuse-fixture-lock-disputed.jpeg`](../docs/evidence/reuse-fixture-lock-disputed.jpeg)
 
-## ⚠️ 一个必须说清的语义边界
+## ⚠️ 一个必须说清的语义边界：**这是「提案者有效性门控」，不是「投票聚合」**
 
-**本框架的异议只在「赢家的答案无效」时触发**（`Negotiation.ets:222`）。
-所以这个演示把**坏票放在主持评审（赢家）身上** —— 这在真实业务里也说得通：
+**本框架的异议只在「被锁定的那个结论无效」时进入门控**（`Negotiation.ets:222`）。
+所以这个演示把**坏票放在主持评审（赢家）身上** —— 真实业务里也说得通：
 主持评审引错变更单，这份审批就不该成立。
 
-但如果你的业务需要「**任何一票无效即阻断**」，那是**另一种聚合规则**，本框架不提供。
+**这是设计使然，不是缺失**：本框架的位置在**执行前**（「这个结论能不能被执行」），
+不在**表决中**（「这一票算不算数」）。
 
-**⇒ 我们有意识地留下这个边界，而不是假装它是通用的。**
+**⇒ 如果你的业务需要「任何一票无效即阻断」，那是多数表决的语义 ——
+请用 `G1_independent`（独立多 Agent + 多数票）基线**，
+那条在我们的主结果表里有数据，不是没有对照。
+
+
+## 证据：决策来自框架，不是 app 自己写的
+
+```bash
+hdc -t 127.0.0.1:15557 shell "hilog -x | grep OCVDR"
+```
+
+```
+I A0c0b1/OCVDR: negotiate task=release-approval decision=lock_disputed
+                winner=agent_A judged=true objections=2 blocked=true
+```
+
+**三件事同时出现**：
+
+- `task=release-approval` —— **fixture 自己的业务**（主 App 是 `offline-demo`）；
+- `decision=lock_disputed` —— 决策值；
+- `tag=OCVDR`、`domain=A0c0b1` —— **框架的日志标签与域**。
+
+**⇒ 这条日志由 `@ohcobid/framework` 的 `negotiate()` 打，
+不论调用方是主 App 还是 `com.ohcobid.consumer`，格式都一样。**
+存证：[`../docs/evidence/hlog-ocvdr-fixture.txt`](../docs/evidence/hlog-ocvdr-fixture.txt)

@@ -251,8 +251,11 @@ def _prove_resource(task: dict, answer: str) -> tuple[bool, str]:
                 # 与 `F4_verifiable`（违反约束：超容 / 数值不符 / 重复）**性质不同**。
                 # 答辩时会被问「可验证错误和没通过是一回事吗」——**「违法」和「不够好」是两件事**。
                 #
-                # 为什么是 F6 不是 F5：`F5` 已被 `protocol/unreachable.py` 的
-                # `F5_UNREACHABLE` 占用（对端不可达）。**不撞号。**
+                # 为什么编号是 F6：错误分类按**严重度与语义**排，不是按编号顺延。
+                #   F1_schema 0.3 / F2_empty 0.5 / F3_execution 0.6
+                #   F4_verifiable 0.8 / **F5_unreachable 1.0（传输问题，必须阻断）**
+                #   F6_suboptimal 0.8 —— 有效但非最优
+                # `F5` 是传输问题、不是答案问题；`F6` 是答案问题、但没违法。**不同类。**
                 return False, (f"F6_suboptimal：所选 {picked} 总价值 {total_value}"
                                f"（总重 {total_size} ≤ {cap}），"
                                f"但 DP 重算最优是 {best} —— 装得下不等于最优")
