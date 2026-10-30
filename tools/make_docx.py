@@ -95,6 +95,26 @@ def build() -> Document:
                         cells[k].text = r[k] if k < len(r) else ""
             continue
 
+        # **引用块：`> 内容`**（连续多行合成一段）
+        #
+        # 2026-10-30 加。原来 `>` 被当正文原样输出，docx 里会出现一堆 `> ` 开头 ——
+        # 作者意在两件事：强调 / 引用。这里用 Word 的「引用」样式，而不是把符号打印出来。
+        if s.startswith(">"):
+            quote = []
+            while i < len(lines) and lines[i].strip().startswith(">"):
+                quote.append(re.sub(r"^>\s?", "", lines[i].strip()))
+                i += 1
+            body = " ".join(q for q in quote if q).strip()
+            if body:
+                para = doc.add_paragraph(_plain(body))
+                try:
+                    para.style = doc.styles["Quote"]
+                except KeyError:
+                    para.style = doc.styles["Normal"]
+                    for r in para.runs:
+                        r.italic = True
+            continue
+
         # **图片：`![说明](相对路径)`**
         #
         # 2026-10-30 加。理由：评委会**只看 docx**，不翻仓库 ——

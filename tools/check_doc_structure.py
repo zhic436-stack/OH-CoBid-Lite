@@ -146,7 +146,20 @@ def check_file(p: Path) -> list[str]:
                 f"{rel}:{i+1}  编号 `{num}` 没有递增（前一节是 {major}.{int(prev)}）")
         last_minor_by_major[int(cur)] = minor
 
-    # ② 交叉引用
+    # ② **不许用「第N节」引用**（2026-10-30 加）
+    #
+    # 理由：节号是**硬编码坐标**。插一节，后面所有「见第七节」全错，
+    # 而没有任何东西会报警 —— 这与代码里写死数组下标是同一类错。
+    #
+    # 规矩：引用**节名**，不引用节号。例：「见「边界与未做」」。
+    for i, line in enumerate(text.splitlines()):
+        for m in re.finditer(r"第[一二三四五六七八九十]+节", line):
+            problems.append(
+                f"{rel}:{i+1}  用硬编码节号引用「{m.group(0)}」—— "
+                f"改成引用**节名**（节号会随插入漂移）"
+            )
+
+    # ③ 交叉引用
     valid = {n for _i, n, _t in h2 if n is not None}
     for i, ln in enumerate(lines):
         for m in XREF_RE.finditer(ln):
