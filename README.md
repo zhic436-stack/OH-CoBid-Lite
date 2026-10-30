@@ -40,7 +40,7 @@
 | 类别 | 我们做到了什么 | 数字与出处 |
 |---|---|---|
 | **① 安全机制有效性** | 有未解决的有效异议就锁不上；归档不可复活；收敛有界 | **TLA+/TLC 穷尽 440 个可达状态、4 条性质全部成立**（模型只覆盖异议生命周期，见 docs/FORMAL-VERIFICATION.md 的范围说明）（[`FORMAL-VERIFICATION`](docs/FORMAL-VERIFICATION.md)）；故障注入 18 条异议全部检出（[`VDR-GATE-AUDIT`](docs/VDR-GATE-AUDIT.md)）|
-| **② 形式化与工程性能** | 三套技术栈、同一份协议三种独立实现、native 层有消毒器与变异测试兜底 | **271 项宿主测试过 ASan+UBSan** · 变异测试**五处全改坏、五处全抓到** · C 编解码 **199 ns vs ArkTS 6,030 ns（30.3x）** |
+| **② 形式化与工程性能** | 三套技术栈、同一份协议三种独立实现、native 层有消毒器与变异测试兜底 | **270 项宿主测试过 ASan+UBSan** · 变异测试**五处全改坏、五处全抓到** · C 编解码 **199 ns vs ArkTS 6,030 ns（30.3x）** |
 | **③ 平台真实性** | 原生鸿蒙应用真编译、真安装、前台运行；框架包被独立工程用一行依赖接入 | `install bundle successfully` → `#FOREGROUND`；**9 个子系统 / 18 个 API 运行级验证** |
 
 > ⚠️ **平台真实性这一栏有明确边界，不能含糊**：
@@ -63,7 +63,7 @@
 
 ## 项目展示
 
-- **演示短片（约 46 秒）**：[`ohcobid-demo.mp4`](docs/assets/ohcobid-demo.mp4) —— 六幕：① 让每一次反对都带上证据（105 项工程硬点 / 3 个机制创新 / 24 项闭包审计 / 858 项测试）→ ② 三个 AI 一起讨论，最后都说一样的话 → ③ 证据缺失就拦住 → ④ **把题变难之后，机制才现原形**（错答进入执行 0.60 → 0.00）→ ⑤ 关键数字（24/24 · 621 · 808 字节 · 1/8.3 token）→ ⑥ 把「谁有权决定可以执行」工程化
+- **演示短片（约 46 秒）**：[`ohcobid-demo.mp4`](docs/assets/ohcobid-demo.mp4) —— 六幕：① 让每一次反对都带上证据（105 项工程硬点 / 3 个机制创新 / 24 项闭包审计 / 868 项测试）→ ② 三个 AI 一起讨论，最后都说一样的话 → ③ 证据缺失就拦住 → ④ **把题变难之后，机制才现原形**（错答进入执行 0.60 → 0.00）→ ⑤ 关键数字（24/24 · 621 · 808 字节 · 1/8.3 token）→ ⑥ 把「谁有权决定可以执行」工程化
   - ⚠️ **这一版不能当提交视频**：抽帧审计查出 **3 处画面缺陷 + 旧定位**，逐条在 [`VIDEO-FRAME-AUDIT.md`](docs/VIDEO-FRAME-AUDIT.md)（含秒数与帧）。**提交用按 [`视频脚本.md`](deliverables/视频脚本.md) 重录的那一版** —— 里面已备好 **3 分钟版**（约 129 秒）与逐段旁白。
 - **展示 PPT（17 页，当前版）**：[`deliverables/OH-CoBid-展示-当前版.pptx`](deliverables/OH-CoBid-展示-当前版.pptx) —— 内容与本文一致；视觉尚未套官方模板、未配图（见 [`deliverables/README.md`](deliverables/README.md)）
   - 旧版（内容过期，仅留档）：[图片版](docs/assets/OH-CoBid-展示-图片版.pptx) · [文字版](docs/assets/OH-CoBid-展示-文字版.pptx)
@@ -117,8 +117,8 @@
 |---|---|---|
 | **功能完整性（40）** | 原生鸿蒙应用真编译、真安装、真在前台跑；六个入口全部真实点过；另有一个独立鸿蒙工程只写一行 `file:` 依赖就接进框架包 | `install bundle successfully` → `#FOREGROUND`；点击后「未连接」→「已连接 · 469 字节」 |
 | **技术创新性（30）** | **一条「谁有权决定可以执行」的协议 + 它在鸿蒙应用进程里的原生实现 + 对它的形式化验证**。协议解决分布式协商里最难的一环：分歧无法判定 | **9 子系统 / 18 API** · **C 199ns vs ArkTS 6,030ns** · **TLA+/TLC 穷尽 1,713 状态、4 条性质成立** · 对抗测试检出 100% / 误报 0% |
-| **技术实现难度（20）** | 三套技术栈（Python / 原生 C / ArkTS）、**同一份协议三种独立实现**、TLA+ 形式化验证 | **117,936 行 / 687 文件**；**271 项宿主测试过 ASan+UBSan**；TLC 穷尽 440 个可达状态** |
-| **工程规范性（10）** | 数字不手写，全部从原始文件重算；缺工具链时明示跳过而不是假装通过 | **46 项提交前检查（含全量测试）+ 32 条头条数字复算 + 858 项测试 + 81% 覆盖**，全绿 |
+| **技术实现难度（20）** | 三套技术栈（Python / 原生 C / ArkTS）、**同一份协议三种独立实现**、TLA+ 形式化验证 | **118,296 行 / 688 文件**；**270 项宿主测试过 ASan+UBSan**；TLC 穷尽 440 个可达状态** |
+| **工程规范性（10）** | 数字不手写，全部从原始文件重算；缺工具链时明示跳过而不是假装通过 | **46 项提交前检查（含全量测试）+ 32 条头条数字复算 + 868 项测试 + 81% 覆盖**，全绿 |
 
 > 逐条证据：[`OHOS-SCOREBOARD`](docs/OHOS-SCOREBOARD.md)（鸿蒙含量 105 项）·
 > [`IMPLEMENTATION-DIFFICULTY`](docs/IMPLEMENTATION-DIFFICULTY.md) · [`FORMAL-VERIFICATION`](docs/FORMAL-VERIFICATION.md) ·
@@ -138,7 +138,7 @@
 | **原生 DFX（两层）** | ①**hilog**：C 自己写，domain `0x0C0B`、标签 `OCSRV` / `OCVDR`；②**hiAppEvent**：结构化事件，domain `OHCOBID`（与 ArkTS 侧同域），启停/帧统计/非法迁移都报，**每行 rc=0** | 下方日志 |
 | **并发吞吐** | 设备上 **8 连接 × 200 帧 = 1,600 帧 / 0.071s = 22,599 帧/秒**（全部在设备内完成，不经 hdc）| 
 | **产品路径已接上** | `DSoftBusGateway.encodeFrame` 的三个调用点（收帧回执 / TCP 桥 / 网关广播）**先走原生**；设备日志实测 `encodeFrame 走原生路径（产品路径第一帧）`，帧长 20 = 4 头 + 16 体 | 下方日志 |
-| **测试** | **271 项宿主测试**（不需要 SDK、不需要模拟器，秒级）+ **过 ASan/UBSan** | [`test_native_host.py`](tools/test_native_host.py) |
+| **测试** | **270 项宿主测试**（不需要 SDK、不需要模拟器，秒级）+ **过 ASan/UBSan** | [`test_native_host.py`](tools/test_native_host.py) |
 
 **设备上 `hilog -x | grep -E 'OCSRV|OCVDR'` 的原文**：
 
@@ -186,7 +186,7 @@ export OHCOBID_ZIG=/path/to/zig            # 或者系统里有 gcc / clang 就�
 python tools/presubmit.py                  # → 46 项全过（约 240 s）
 ```
 
-- **设了 `OHCOBID_ZIG`**：**29 / 29 全过**（含 271 项宿主测试 + ASan / UBSan）。
+- **设了 `OHCOBID_ZIG`**：**29 / 29 全过**（含 270 项宿主测试 + ASan / UBSan）。
 - **没有任何 C 编译器**：**27 通过 + 2 明确跳过**，结论行写明跳过原因。
 
 `OHCOBID_ZIG` 是 2026-10-28 加的 —— 在此之前 `find_compiler()` **只找仓库内的

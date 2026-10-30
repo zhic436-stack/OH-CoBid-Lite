@@ -45,6 +45,14 @@ export class ObjectionStatus {
   static readonly REJECTED: string = 'REJECTED';
   static readonly RESOLVED: string = 'RESOLVED';
   static readonly ARCHIVED: string = 'ARCHIVED';
+  /**
+   * **暂缓**：证据不足以判断，但潜在影响严重 —— 锁不上。
+   *
+   * 与 Python `ObjectionStatus.SUSPENDED` 同名同值。
+   * 出口只有一条：回到 `VERIFYING`（补充证据后重新验证）。
+   * **不能**迁到 `ARCHIVED` —— 不许用归档绕过暂缓。
+   */
+  static readonly SUSPENDED: string = 'SUSPENDED';
 }
 
 /** 异议「退出阻断状态」的五种原因（评审 09）。 */
@@ -87,13 +95,15 @@ export class IllegalTransition extends Error {
 export function legalTargets(status: string): Array<string> {
   if (status === ObjectionStatus.OPEN) { return [ObjectionStatus.VERIFYING]; }
   if (status === ObjectionStatus.VERIFYING) {
-    return [ObjectionStatus.VALIDATED, ObjectionStatus.REJECTED];
+    return [ObjectionStatus.VALIDATED, ObjectionStatus.REJECTED, ObjectionStatus.SUSPENDED];
   }
   if (status === ObjectionStatus.VALIDATED) {
     return [ObjectionStatus.RESOLVED, ObjectionStatus.ARCHIVED];
   }
   if (status === ObjectionStatus.REJECTED) { return [ObjectionStatus.ARCHIVED]; }
   if (status === ObjectionStatus.RESOLVED) { return [ObjectionStatus.ARCHIVED]; }
+  // **SUSPENDED 只有一条出口**：回到 VERIFYING。刻意不给 ARCHIVED。
+  if (status === ObjectionStatus.SUSPENDED) { return [ObjectionStatus.VERIFYING]; }
   if (status === ObjectionStatus.ARCHIVED) { return []; }
   return [];  // 未知状态：出度为 0，任何迁移都会被拒
 }

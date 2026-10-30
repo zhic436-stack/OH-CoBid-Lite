@@ -32,6 +32,7 @@ const char *oc_vdr_status_name(oc_vdr_status s) {
         case OC_VDR_REJECTED: return "REJECTED";
         case OC_VDR_RESOLVED: return "RESOLVED";
         case OC_VDR_ARCHIVED: return "ARCHIVED";
+    case OC_VDR_SUSPENDED: return "SUSPENDED";
         default: return "UNKNOWN";
     }
 }
@@ -48,6 +49,7 @@ oc_vdr_status oc_vdr_status_from_name(const char *name) {
         {"OPEN", OC_VDR_OPEN},       {"VERIFYING", OC_VDR_VERIFYING},
         {"VALIDATED", OC_VDR_VALIDATED}, {"REJECTED", OC_VDR_REJECTED},
         {"RESOLVED", OC_VDR_RESOLVED},   {"ARCHIVED", OC_VDR_ARCHIVED},
+    {"SUSPENDED", OC_VDR_SUSPENDED},
     };
     for (size_t k = 0; k < sizeof(TABLE) / sizeof(TABLE[0]); k++) {
         const char *a = TABLE[k].name;
@@ -75,6 +77,12 @@ size_t oc_vdr_legal_targets(oc_vdr_status from, oc_vdr_status *out, size_t cap) 
         case OC_VDR_VERIFYING:
             out[n++] = OC_VDR_VALIDATED;
             out[n++] = OC_VDR_REJECTED;
+            out[n++] = OC_VDR_SUSPENDED;    /* 验证不了但严重度高 -> 暂缓 */
+            break;
+        case OC_VDR_SUSPENDED:
+            /* **只有一条出口**：回到 VERIFYING（补充证据后重新验证）。
+             * 刻意不给 ARCHIVED —— 不许用归档绕过暂缓。 */
+            out[n++] = OC_VDR_VERIFYING;
             break;
         case OC_VDR_VALIDATED:
             out[n++] = OC_VDR_RESOLVED;

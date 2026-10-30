@@ -48,8 +48,12 @@ typedef enum {
     OC_VDR_REJECTED = 3,
     OC_VDR_RESOLVED = 4,
     OC_VDR_ARCHIVED = 5,
+    /* **暂缓**：证据不足以判断但潜在影响严重 —— 锁不上。
+     * 与 Python `ObjectionStatus.SUSPENDED` / ArkTS `ObjectionStatus.SUSPENDED` 同名同义。
+     * 出口只有一条：回到 VERIFYING（补充证据后重新验证）。 */
+    OC_VDR_SUSPENDED = 6,
     /* 未知状态：出度为 0，任何迁移都会被拒（与 ArkTS 的 `return []` 对应） */
-    OC_VDR_UNKNOWN = 6
+    OC_VDR_UNKNOWN = 7
 } oc_vdr_status;
 
 /** 阻断阈值：有效反对的严重度达到它才允许阻断 Lock。 */

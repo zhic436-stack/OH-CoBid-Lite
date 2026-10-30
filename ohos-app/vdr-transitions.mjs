@@ -46,7 +46,7 @@ fs.writeFileSync(path.join(tmp, 'VdrStateMachine.ts'), src);
 
 const M = await import(pathToFileURL(path.join(tmp, 'VdrStateMachine.ts')).href);
 
-const STATUSES = ['OPEN', 'VERIFYING', 'VALIDATED', 'REJECTED', 'RESOLVED', 'ARCHIVED'];
+const STATUSES = ['OPEN', 'VERIFYING', 'VALIDATED', 'REJECTED', 'RESOLVED', 'ARCHIVED', 'SUSPENDED'];
 const table = {};
 for (const s of STATUSES) {
   const targets = M.legalTargets ? M.legalTargets(s) : [];

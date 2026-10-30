@@ -48,7 +48,9 @@ ROOT = Path(__file__).resolve().parents[1]
 CPP = ROOT / "ohos-app" / "ohcobid-framework" / "src" / "main" / "cpp"
 ARKTS_RUNNER = ROOT / "ohos-app" / "vdr-transitions.mjs"
 
-STATUSES = ("OPEN", "VERIFYING", "VALIDATED", "REJECTED", "RESOLVED", "ARCHIVED")
+#: **七个状态**（2026-10-30 加 `SUSPENDED`：高严重度不可验证异议暂缓）。
+STATUSES = ("OPEN", "VERIFYING", "VALIDATED", "REJECTED", "RESOLVED", "ARCHIVED",
+             "SUSPENDED")
 
 ZIG_ENV_VARS = ("OHCOBID_ZIG", "ZIG")
 ZIG_GLOBS = (".codex-build/zig/*/zig.exe", ".codex-build/zig/*/zig")
@@ -61,6 +63,7 @@ int main(void) {
     const oc_vdr_status all[] = {
         OC_VDR_OPEN, OC_VDR_VERIFYING, OC_VDR_VALIDATED,
         OC_VDR_REJECTED, OC_VDR_RESOLVED, OC_VDR_ARCHIVED,
+        OC_VDR_SUSPENDED,
     };
     for (size_t i = 0; i < sizeof(all) / sizeof(all[0]); i++) {
         oc_vdr_status targets[8];
@@ -145,7 +148,7 @@ def c_table(tmp_path_factory) -> dict[str, list[str]]:
     return table
 
 
-def test_python_table_covers_all_six_states() -> None:
+def test_python_table_covers_all_seven_states() -> None:
     """穷举的前提：Python 那张表必须六态齐全 —— 少一个键，后面的比对就有空洞。"""
     assert set(_python_table()) == set(STATUSES), (
         f"Python 的 LEGAL_TRANSITIONS 缺状态：{set(STATUSES) - set(_python_table())}"

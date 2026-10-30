@@ -60,6 +60,18 @@ class ObjectionStatus:
     REJECTED = "REJECTED"
     RESOLVED = "RESOLVED"
     ARCHIVED = "ARCHIVED"
+    #: **暂缓**：证据不足以判断，但潜在影响严重 —— **锁不上，等人补证据或人工复核**。
+    #:
+    #: 外部评审第 3 条：原来 `DISPUTED`（不可验证）只记录不阻断，
+    #: 对「严重但说不清」的反对过于激进。`SUSPENDED` 是第三档。
+    #:
+    #: **与 ARCHIVED 的区别**：`ARCHIVED` 是「退出阻断」，`SUSPENDED` 是「仍然阻断」。
+    #: **与 RESOLVED 的区别**：`RESOLVED` 是「真解决了」。
+    #:
+    #: 两条硬约束（写进迁移表）：
+    #:   · `SUSPENDED` **不能**迁到 `ARCHIVED` —— 不许用「归档」绕过阻断；
+    #:   · `SUSPENDED` **只能**回到 `VERIFYING`（补充证据后重新验证）。
+    SUSPENDED = "SUSPENDED"
 
 
 #: F1–F4 的严重度规则表（规则判定，**不花模型调用**）。
@@ -104,10 +116,20 @@ class IllegalTransition(RuntimeError):
 #: 明确禁止：ARCHIVED → OPEN（不得复活）、OPEN → RESOLVED（跳过验证等于没有证据）。
 LEGAL_TRANSITIONS: dict[str, frozenset[str]] = {
     ObjectionStatus.OPEN: frozenset({ObjectionStatus.VERIFYING}),
-    ObjectionStatus.VERIFYING: frozenset({ObjectionStatus.VALIDATED, ObjectionStatus.REJECTED}),
+    ObjectionStatus.VERIFYING: frozenset({
+        ObjectionStatus.VALIDATED,
+        ObjectionStatus.REJECTED,
+        ObjectionStatus.SUSPENDED,          # 验证不了但严重度高 -> 暂缓
+    }),
     ObjectionStatus.VALIDATED: frozenset({ObjectionStatus.RESOLVED, ObjectionStatus.ARCHIVED}),
     ObjectionStatus.REJECTED: frozenset({ObjectionStatus.ARCHIVED}),
     ObjectionStatus.RESOLVED: frozenset({ObjectionStatus.ARCHIVED}),
+    #: **`SUSPENDED` 只能回到 `VERIFYING`** —— 补充证据后重新验证。
+    #:
+    #: 刻意**不允许** `SUSPENDED → ARCHIVED`：
+    #: 那样就能用「归档」绕过暂缓，等于第三档白加。
+    #: 也不允许 `SUSPENDED → VALIDATED`：跳过验证等于没有证据（与 OPEN → RESOLVED 同理）。
+    ObjectionStatus.SUSPENDED: frozenset({ObjectionStatus.VERIFYING}),
     ObjectionStatus.ARCHIVED: frozenset(),
 }
 
@@ -347,9 +369,32 @@ def blocks_lock(
     **注意 3、4 用的是「权重」，不是「当前状态」** —— 所以一条 VALIDATED 后被归档的
     高权重异议，会继续挡住 Lock，直到它真的被解决。
     """
-    if ObjectionStatus.VALIDATED not in objection.history:
-        return False
+    # **顺序很重要：先看「真解决了」，再看「暂缓过」。**
+    #
+    # 如果先查 SUSPENDED，就会出现一个坏结果：
+    # 一条暂缓的异议后来补充证据、真解决了（`SUSPENDED → VERIFYING → VALIDATED → RESOLVED`），
+    # 却永远挡着 —— 因为 history 里永远留有 SUSPENDED。
+    # **那等于「暂缓即永久封死」，与「补充证据后能进正常验证流程」矛盾。**
+    #
+    # 正确语义：
+    #   · 暂缓过 + **真解决** -> 放行；
+    #   · 暂缓过 + 没解决（含归档放弃） -> **继续挡**。
+    # 后者由下面的 SUSPENDED 分支兜住。
     if objection.is_genuinely_resolved:
+        return False
+
+    # **暂缓 = 无条件阻断**（外部评审第 3 条）。
+    #
+    # 为什么不用权重判定：`SUSPENDED` 的前提就是「我们算不出它的权重是否可信」——
+    # 拿一个说不清的严重度去比阈值，等于假装能判。
+    # **判不了的时候，方向应该是「先别锁」，不是「先锁了再说」。**
+    #
+    # 它**不能**被 `ARCHIVED` 绕过：迁移表里 `SUSPENDED -> ARCHIVED` 是非法的；
+    # 也不被预算耗尽绕过（`BUDGET_EXHAUSTED` 不满足 `is_genuinely_resolved`）。
+    if ObjectionStatus.SUSPENDED in objection.history:
+        return True
+
+    if ObjectionStatus.VALIDATED not in objection.history:
         return False
     if objection.category == F5_UNREACHABLE:
         return True
@@ -531,7 +576,46 @@ def run_vdr(
             if result.status == CheckStatus.PASS:
                 continue
             if result.status == CheckStatus.DISPUTED:
-                # 无法指回证据的反对：记录但不阻断（"我觉得不好"不算数）。
+                # **不可验证的反对：分两档**（外部评审第 3 条）。
+                #
+                # 原来一律「记录但不阻断」—— 对「严重但说不清」的反对过于激进。
+                # 现在：
+                #   · **低严重度** -> 只记录（"我觉得不好"仍然不算数，保持原语义）；
+                #   · **高严重度** -> 造一条 `SUSPENDED` 异议，**锁不上**，
+                #     等人补证据（补了就能 `SUSPENDED -> VERIFYING` 重新走正常验证）。
+                #
+                # 严重度用 `severity_of(kind)` —— 与可验证异议**同一个映射**，
+                # 不另立一套标准。
+                sev = severity_of(result.evidence)
+                if sev >= threshold:
+                    d_oid = _objection_id(
+                        task_id, checker, proposer, result.evidence or "",
+                        result.objection or "",
+                    )
+                    if d_oid in archived:
+                        continue
+                    d_obj = Objection(
+                        objection_id=d_oid,
+                        task_id=task_id,
+                        source_agent=checker,
+                        target_agent=proposer,
+                        round=rounds,
+                        category=result.evidence or "unverifiable",
+                        claim=result.objection or "无法用明确规则判定",
+                        severity=sev,
+                        verification_method="rule:suspended",
+                        evidence_ref=result.evidence or "unverifiable",
+                    )
+                    try:
+                        authz.check(d_obj.task_id, d_obj.source_agent, d_obj.category)
+                    except UnauthorizedObjection as exc:
+                        trace_unauthorized.append(f"暂缓异议 {d_oid} 未获授权：{exc}")
+                        continue
+                    d_obj.transition(ObjectionStatus.VERIFYING)
+                    d_obj.transition(ObjectionStatus.SUSPENDED)
+                    objections[d_oid] = d_obj
+                    continue
+                # 低严重度：保持原语义 —— 记录但不阻断
                 disputed += 1
                 continue
             oid = _objection_id(
