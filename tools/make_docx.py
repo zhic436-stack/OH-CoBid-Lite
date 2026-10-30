@@ -95,6 +95,15 @@ def build() -> Document:
                         cells[k].text = r[k] if k < len(r) else ""
             continue
 
+        # **分页：`<!-- pagebreak -->`**
+        #
+        # 2026-10-30 加。用途：**一页纸入口页必须是独立一页** ——
+        # 评委翻到第一页就看完了，翻页才是「简介」。
+        if s == "<!-- pagebreak -->":
+            doc.add_page_break()
+            i += 1
+            continue
+
         # **引用块：`> 内容`**（连续多行合成一段）
         #
         # 2026-10-30 加。原来 `>` 被当正文原样输出，docx 里会出现一堆 `> ` 开头 ——
