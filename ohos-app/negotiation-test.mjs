@@ -31,7 +31,7 @@ const HERE = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z
 const SRC = path.join(HERE, 'ohcobid-framework', 'src', 'main', 'ets');
 const NEEDED = [
   'Mt19937.ets', 'Bidding.ets', 'VdrStateMachine.ets', 'AnswerValidator.ets', 'Negotiation.ets',
-  'DemoVectors.ets', 'Strategy.ets',
+  'DemoVectors.ets', 'Strategy.ets', 'Log.ets',
 ];
 
 // **平台桩**：`Mt19937.ets` 用 `@kit.CryptoArchitectureKit` 的 SHA-512 与 `@ohos.util` 的
@@ -59,13 +59,22 @@ const STUB_LINES = [
   '    };',
   '  },',
   '};',
-  'const util = {',
+  // **一个对象同时当 util 与 hilog 用**（`Log.ets` 是 `import hilog from '@ohos.hilog'`，
+  // `Mt19937` 是 `import util from '@ohos.util'` —— 两者都吃 default import）。
+  'const _plat = {',
   '  TextEncoder: class {',
   "    encode(s) { return new Uint8Array(Buffer.from(s, 'utf8')); }",
   '  },',
+  '  // hilog 桩：只是不让 import 失败 —— 日志内容在 Node 里不验（设备上用 hilog 原文验）',
+  '  info: (..._a) => {},',
+  '  warn: (..._a) => {},',
+  '  error: (..._a) => {},',
+  '  debug: (..._a) => {},',
   '};',
-  'export { util };',
-  'export default util;',
+  'const util = _plat;',
+  'const hilog = _plat;',
+  'export { util, hilog };',
+  'export default _plat;',
 ];
 const PLATFORM_STUB = STUB_LINES.join('\n') + '\n';
 
@@ -80,6 +89,10 @@ for (const f of NEEDED) {
   // 平台 import 指向桩
   src = src.replace(/from '@kit\.CryptoArchitectureKit'/g, "from './_platform.ts'");
   src = src.replace(/from '@ohos\.util'/g, "from './_platform.ts'");
+  // **`Log.ets` 依赖 `@ohos.hilog`** —— Node 里没有，改走平台桩。
+  // 这一步是 2026-10-30 加 `negotiate()` 决策日志后必须的：
+  // 不加就会 `ERR_MODULE_NOT_FOUND ... Log.ts`，而那个报错看起来像「端侧逻辑崩了」。
+  src = src.replace(/from '@ohos\.hilog'/g, "from './_platform.ts'");
   // 相对 import 补 .ts 扩展名
   src = src.replace(/from '(\.[^']+)'/g, (_m, p) => (p.endsWith('.ts') ? _m : `from '${p}.ts'`));
   fs.writeFileSync(path.join(tmp, f.replace(/\.ets$/, '.ts')), src);
