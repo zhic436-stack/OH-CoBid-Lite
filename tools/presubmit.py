@@ -172,6 +172,10 @@ CHECKS = [
     # **产物里的关键文案必须在。** 防的是「改了源码没重编 / 重编了没重签」——
     # 2026-10-30 副标题改了一行、BUILD SUCCESSFUL、装上去还是旧文案，编译没红。
     ("产物文案没落后", [sys.executable, "tools/check_hap_strings.py", "--strict"]),
+    # **阻断阈值必须落在平台区内**（外部评审第 2 条）。
+    # 不是断言「等于 0.6」，而是断言「它不在断崖上」——
+    # 阈值一改、数据一变，这条会红，提醒重新看敏感性。
+    ("阻断阈值在平台区内", [sys.executable, "tools/threshold_sensitivity.py"]),
     ("工作区无未跟踪", [sys.executable, "tools/check_worktree_clean.py", "--strict"]),
     # 不读标准答案的校验能力：把「结构性保证」与「检出能力」分开量。
     # 它会自检「不读答案的门不该比读答案的门更严」，逻辑反了就退出 1。
