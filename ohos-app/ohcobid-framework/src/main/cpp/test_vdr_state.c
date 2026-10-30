@@ -48,8 +48,10 @@ static void test_legal_targets(void) {
     size_t n = oc_vdr_legal_targets(OC_VDR_OPEN, buf, 4);
     CHECK(n == 1 && buf[0] == OC_VDR_VERIFYING, "OPEN 出度应为 {VERIFYING}，实为 %zu", n);
 
+    /* VERIFYING 现在有 **3** 条出口（2026-10-30 加 SUSPENDED）：
+     *   VALIDATED / REJECTED / SUSPENDED */
     n = oc_vdr_legal_targets(OC_VDR_VERIFYING, buf, 4);
-    CHECK(n == 2, "VERIFYING 出度应为 2，实为 %zu", n);
+    CHECK(n == 3, "VERIFYING 出度应为 3，实为 %zu", n);
 
     n = oc_vdr_legal_targets(OC_VDR_VALIDATED, buf, 4);
     CHECK(n == 2, "VALIDATED 出度应为 2，实为 %zu", n);
@@ -59,6 +61,12 @@ static void test_legal_targets(void) {
 
     n = oc_vdr_legal_targets(OC_VDR_RESOLVED, buf, 4);
     CHECK(n == 1 && buf[0] == OC_VDR_ARCHIVED, "RESOLVED 只能到 ARCHIVED");
+
+    /* **SUSPENDED 只有一条出口**：回到 VERIFYING。
+     * 刻意**不给** ARCHIVED —— 不许用归档绕过暂缓。 */
+    n = oc_vdr_legal_targets(OC_VDR_SUSPENDED, buf, 4);
+    CHECK(n == 1 && buf[0] == OC_VDR_VERIFYING,
+          "SUSPENDED 只能到 VERIFYING（不能到 ARCHIVED）");
 
     /* 不变量 2：不可复活 */
     n = oc_vdr_legal_targets(OC_VDR_ARCHIVED, buf, 4);

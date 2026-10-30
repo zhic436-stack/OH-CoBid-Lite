@@ -12,7 +12,7 @@
 | `native_server.c/.h` | TCP 服务端：单线程 `poll` 循环、accept、切帧、回 `ACK:<body>` | **52 项** |
 | `napi_init.cpp` | NAPI 绑定：`encodeFrame` / `decodeFrames` / `codecBench` / `startServer` / `stopServer` / `serverStats` | 设备上验 |
 
-合计 **270 项宿主测试**，`python tools/test_native_host.py` 一条命令跑完，
+合计 **272 项宿主测试**，`python tools/test_native_host.py` 一条命令跑完，
 **不需要鸿蒙 SDK、不需要模拟器、几毫秒出结果**。
 
 ## 二、三个层次，一层比一层外
@@ -271,7 +271,7 @@ A00c0b/OCEVT: appevent FRAME rc=0 in=1600 out=1600
 这在本项目的语义里是对的：状态机被绕过是故障，不是统计。
 
 宿主测试里这些调用降级为空操作（`OC_HAS_HIAPPEVENT` 未定义），
-所以 270 项宿主测试不为了一个事件上报去链接 OHOS 的库。
+所以 272 项宿主测试不为了一个事件上报去链接 OHOS 的库。
 
 
 ### 为什么并发上限是 8，而不是更高
