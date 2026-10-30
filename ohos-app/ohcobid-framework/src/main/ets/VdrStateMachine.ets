@@ -167,15 +167,57 @@ export class VdrObjection {
       || this.status === ObjectionStatus.ARCHIVED;
   }
 
-  /** 严格版：只有 `RESOLVED` 且写明了 `exitReason` 才算真的解决。 */
+  /**
+   * 严格版：**曾经走到 `RESOLVED`，且原因写明是「修正通过」**。
+   *
+   * ⚠️ **2026-10-31 修正了一个与 Python 侧同源的缺陷。**
+   *
+   * 原实现是 `status === RESOLVED && exitReason.length > 0` —— 看**当前状态**。
+   * 但状态机里 `RESOLVED` 之后必然 `ARCHIVED`（`legalTargets(RESOLVED) = [ARCHIVED]`），
+   * 所以完整生命周期走完后 `status` 已经是 `ARCHIVED`，
+   * 这个函数**恒为 false**。
+   *
+   * **Python 侧 2026-10-28 修过同一个 bug**（`vdr.py` 的 `is_genuinely_resolved`：
+   * 「它永远返回 False」），但 **ArkTS 侧当时没同步** ——
+   * 直到 2026-10-31 的跨语言行为一致性测试才暴露出来
+   * （见 `tests/test_vdr_behavior_conformance.py`）。
+   *
+   * **改法：看 `history` 不看当前状态。**
+   */
   isGenuinelyResolved(): boolean {
-    return this.status === ObjectionStatus.RESOLVED && this.exitReason.length > 0;
+    return this.history.indexOf(ObjectionStatus.RESOLVED) >= 0
+      && this.exitReason === ExitReason.RESOLVED;
   }
 
-  /** 该异议是否应当阻断锁（`VALIDATED` 且严重度达到阈值）。 */
+  /**
+   * 该异议是否应当阻断锁 —— **与 Python `blocks_lock` 同语义**。
+   *
+   * ⚠️ **2026-10-31 修正（同一个缺陷的另一半）。**
+   *
+   * 原实现是 `status === VALIDATED && severity >= 阈值` —— 看当前状态。
+   * 后果：一条 **VALIDATED 之后被 ARCHIVED 的高权重异议**，
+   * `status` 不再是 `VALIDATED`，于是**不再阻断**。
+   *
+   * **那正是本项目核心不变量要挡的东西：「放弃」不等于「解决」。**
+   * 在 ArkTS 实现上，这条不变量之前**根本不成立**。
+   *
+   * 判定顺序与 Python 一致：
+   * 1. 真解决了 -> 放行；
+   * 2. 曾经 `SUSPENDED` -> **无条件阻断**；
+   * 3. 历史里没有 `VALIDATED` -> 不阻断；
+   * 4. 其余 -> 权重达阈值才阻断。
+   */
   blocksLock(): boolean {
-    return this.status === ObjectionStatus.VALIDATED
-      && this.severity >= BLOCKING_THRESHOLD;
+    if (this.isGenuinelyResolved()) {
+      return false;
+    }
+    if (this.history.indexOf(ObjectionStatus.SUSPENDED) >= 0) {
+      return true;
+    }
+    if (this.history.indexOf(ObjectionStatus.VALIDATED) < 0) {
+      return false;
+    }
+    return this.severity >= BLOCKING_THRESHOLD;
   }
 
   /** 导出为普通对象（供日志/网络传输）。用 class 是为了避开 ArkTS 字面量限制。 */

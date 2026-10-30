@@ -23,7 +23,7 @@
 | 10 | **阈值 0.6 在平台区** | `[0.4, 0.8]` 取任何值判据相同；断崖在 0.9（漏检 85.9%）| `tools/threshold_sensitivity.py` |
 | 11 | **三实现迁移表一致** | 穷举 7×7，Python/ArkTS/C 逐条比对 | `tests/test_vdr_transition_conformance.py` |
 | 12 | 框架本体开销**毫秒级、内存平坦** | 2/4/8 Agent：92–97% 单核当量、RSS 31.5MB、8 Agent P50 0.92ms | `tools/bench_resource.py` |
-| 13 | **172 项 C 宿主测试 / 874 项 Python 测试项 / 47 项闸门** | 三者口径不同、不可相加 | 见总表第一节 |
+| 13 | **172 项 C 宿主测试 / 889 项 Python 测试项 / 47 项闸门** | 三者口径不同、不可相加 | 见总表第一节 |
 
 ---
 

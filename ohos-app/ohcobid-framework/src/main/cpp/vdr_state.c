@@ -5,6 +5,7 @@
  * 详见 vdr_state.h 的文档注释。
  */
 #include "vdr_state.h"
+#include <string.h>
 
 #include "oc_appevent.h"
 #include "oc_dfx.h"
@@ -167,18 +168,64 @@ int oc_vdr_is_resolved(const oc_vdr_objection *o) {
     return o->status == OC_VDR_RESOLVED || o->status == OC_VDR_ARCHIVED;
 }
 
+/** 在 history 里找某个状态。**看历史，不看当前状态。** */
+static int history_contains(const oc_vdr_objection *o, oc_vdr_status s) {
+    for (size_t i = 0; i < o->history_len; i++) {
+        if (o->history[i] == s) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+/*
+ * **2026-10-31 修正（与 Python / ArkTS 同源的缺陷）。**
+ *
+ * 原实现是 `status == RESOLVED && exit_reason[0] != '\0'` —— 看**当前状态**。
+ * 但状态机里 RESOLVED 之后必然 ARCHIVED，所以完整生命周期走完后
+ * 这个函数**恒为 0**。
+ *
+ * Python 侧 2026-10-28 修过同一个 bug，ArkTS 与 C **当时都没同步** ——
+ * 直到 2026-10-31 的跨语言行为一致性测试暴露出来
+ * （`tests/test_vdr_behavior_conformance.py`）。
+ *
+ * **改法：看 history。**
+ */
 int oc_vdr_is_genuinely_resolved(const oc_vdr_objection *o) {
     if (o == NULL) {
         return 0;
     }
-    return o->status == OC_VDR_RESOLVED && o->exit_reason[0] != '\0';
+    return history_contains(o, OC_VDR_RESOLVED)
+        && strcmp(o->exit_reason, "resolved") == 0;
 }
 
+/*
+ * **2026-10-31 修正 —— 核心不变量在 C 实现上之前根本不成立。**
+ *
+ * 原实现是 `status == VALIDATED && severity >= 阈值`，看当前状态。
+ * 后果：一条 VALIDATED 之后被 ARCHIVED 的高权重异议**不再阻断** ——
+ * 那正是「放弃不等于解决」要挡的东西。
+ *
+ * 判定顺序与 Python `blocks_lock` 一致：
+ *   1. 真解决了 -> 放行；
+ *   2. 曾经 SUSPENDED -> **无条件阻断**；
+ *   3. 历史里没有 VALIDATED -> 不阻断；
+ *   4. 其余 -> 权重达阈值才阻断。
+ */
 int oc_vdr_blocks_lock(const oc_vdr_objection *o) {
     if (o == NULL) {
         return 0;
     }
-    return o->status == OC_VDR_VALIDATED && o->severity >= OC_VDR_BLOCKING_THRESHOLD;
+    if (oc_vdr_is_genuinely_resolved(o)) {
+        return 0;
+    }
+    if (history_contains(o, OC_VDR_SUSPENDED)) {
+        return 1;
+    }
+    if (!history_contains(o, OC_VDR_VALIDATED)) {
+        return 0;
+    }
+    return o->severity >= OC_VDR_BLOCKING_THRESHOLD;
 }
 
 /* ---------- 命令处理（供 TCP 服务端调用）---------- */
