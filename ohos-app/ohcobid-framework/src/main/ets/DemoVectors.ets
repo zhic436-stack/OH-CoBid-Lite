@@ -44,11 +44,23 @@ export const DEMO_ITEMS: Array<[string, number, number]> = [
 /** DP 最优值（写死在这里是为了让**测试和演示都引用同一个数**，不是两处各写 175）。 */
 export const DEMO_OPTIMAL_VALUE: number = 175;
 
-/** 三份固定答案：赢家错、另外两份一份对一份错。 */
+/**
+ * 三份答案的来源。
+ *
+ * **`agent_C` 不再是常量** —— 它由 `Strategy.ets` 的贪心策略**在设备上现算**。
+ * 这是外部评审 2026-10-30 的 P0：
+ * 「至少一个 Agent 的答案由设备上的策略生成，然后被 DP 自证判错」。
+ *
+ * **`__GREEDY__` 是一个哨兵**：`Index.ets` 见到它就调 `greedyKnapsack`，
+ * 把结果当答案。这样演示里有一个答案**真的来自计算**，不是抄来的。
+ */
+export const GREEDY_SENTINEL: string = '__GREEDY__';
+
+/** 三份答案：A 常量（赢家，数值对选择错）、B 常量（对）、C **策略现算（会算错）**。 */
 export const DEMO_ANSWERS: Array<[string, string]> = [
   ['agent_A', '{"value":175,"items":["w1","w2"]}'],            // 赢家：数值对、只选了 115
   ['agent_B', '{"value":175,"items":["w1","w2","w6"]}'],        // 对：175 = DP 最优
-  ['agent_C', '{"value":175,"items":["w4","w4"]}'],             // 错：重复选取
+  ['agent_C', GREEDY_SENTINEL],                                 // **设备现算的贪心答案**
 ];
 
 /**

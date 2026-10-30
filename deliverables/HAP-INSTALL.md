@@ -269,3 +269,35 @@ hdc shell uitest uiInput click 636 1295      # 点那颗按钮
 hdc shell snapshot_display -f /data/local/tmp/x.jpeg
 hdc file recv /data/local/tmp/x.jpeg run.jpeg
 ```
+
+
+### 端侧策略：**答案有一份是设备算出来的**（2026-10-30 新增）
+
+外部评审的 P0：「演示里三份答案是写死的，评委细看会问是不是又硬编码。」
+
+**⇒ 现在 `agent_C` 的答案是设备上现算的。**
+
+设备跑一个**贪心策略**（按单位价值降序），在 7 件物品 / 容量 45 上得到：
+
+    贪心：w1 + w5 + w6 + w3 = 重 45，价值 **155**
+    DP  ：w1 + w2 + w6      = 重 45，价值 **175**
+
+**贪心差 20** —— 0/1 背包上贪心本来就不保证最优。
+然后设备**自己的 DP 自证**判它错：
+
+```
+· #3  F4_verifiable  所选总价值 155（总重 45 ≤ 45），
+                     但 DP 重算最优是 175 —— 装得下不等于最优
+```
+
+**性质从「展示三个固定答案」变成「设备自己算、自己判、自己拒」。**
+界面上那行黄字就是这件事的说明：
+
+```
+端侧策略：agent_C 的答案是设备现算的：贪心（按单位价值降序）选了 4 件，
+          总重 45，总价值 155（策略 greedy-by-unit-value，不保证最优）
+```
+
+实现：`ohos-app/ohcobid-framework/src/main/ets/Strategy.ets`（约 110 行），
+`negotiation-test.mjs` 有 6 条断言钉住它（含「贪心必须不最优」和「必须确定性」）。
+截图：[`docs/evidence/offline-dp-strategy.jpeg`](../docs/evidence/offline-dp-strategy.jpeg)

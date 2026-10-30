@@ -20,7 +20,8 @@ import { nativeAvailable, nativeHello, nativeAdd, codecSelfTest, codecSpeedup,
   nativeServerStart, nativeServerStop, nativeServerStats, nativeVdrWalkthrough,
   nativeServerBench, encodeFrame, ReplyFrame, nativeServerPort,
   negotiate, defaultAgents, LocalAgent, AgentAnswer, TaskRule, KnapsackItem,
-  demoRule, DEMO_ANSWERS, DEMO_TASK_ID,
+  demoRule, DEMO_ANSWERS, DEMO_TASK_ID, GREEDY_SENTINEL,
+  greedyKnapsack, strategyAnswerText, StrategyResult,
   SignedEnvelope, NonceLedger, canonicalPayload, signMessage, verifyMessage,
   NegotiationOutcome, EvidenceCertificate } from '@ohcobid/framework';
 
@@ -71,6 +72,8 @@ struct Index {
   @State offlineDecision: string = '未运行';
   /** 端侧 HMAC 验签结果（`hilog | grep OCMAC` 也能看到同一批）*/
   @State hmacText: string = '未运行';
+  /** 端侧策略的说明（哪个 Agent 自己算了答案）*/
+  @State strategyText: string = '';
 
   /**
    * 原生层自检（NAPI → C）。
@@ -304,14 +307,27 @@ struct Index {
       // ② 三台设备上的三个 Agent（能力值不同 —— 异构现场）
       const agents: Array<LocalAgent> = defaultAgents(7);
 
-      // ② 三份固定答案 —— **同样来自 DemoVectors**（赢家错、B 对、C 重复）
+      // ② 三份答案：A/B 是常量，**C 由设备上的贪心策略现算**
+      //
+      // 外部评审 P0：「至少一个 Agent 的答案由设备上的策略生成，然后被 DP 自证判错」。
+      // 这样演示里有一份答案**真的来自计算** —— 不是抄来的常量。
       const answers: Array<AgentAnswer> = [];
+      let strategyNote: string = '';
       for (let k = 0; k < DEMO_ANSWERS.length; k++) {
         const a = new AgentAnswer();
         a.agentId = DEMO_ANSWERS[k][0];
-        a.text = DEMO_ANSWERS[k][1];
+        if (DEMO_ANSWERS[k][1] === GREEDY_SENTINEL) {
+          // **在设备上现算**
+          const sr: StrategyResult = greedyKnapsack(rule.items, rule.capacity);
+          a.text = strategyAnswerText(sr);
+          strategyNote = a.agentId + ' 的答案是**设备现算**的：' + sr.note
+            + '（策略 ' + sr.strategy + '，不保证最优）';
+        } else {
+          a.text = DEMO_ANSWERS[k][1];
+        }
         answers.push(a);
       }
+      this.strategyText = strategyNote;
 
       // ④ 整套协商在设备上跑完
       const out: NegotiationOutcome = negotiate(DEMO_TASK_ID, 7, agents, answers, rule);
@@ -660,6 +676,10 @@ struct Index {
         Text('决策：' + this.offlineDecision)
           .fontSize(14).fontWeight(FontWeight.Bold).margin({ top: 8 })
           .fontColor(this.offlineDecision === 'lock' ? '#1B7F3B' : '#B4232B')
+        if (this.strategyText.length > 0) {
+          Text('端侧策略：' + this.strategyText)
+            .fontSize(11).fontColor('#7A4C00').width('100%').margin({ top: 6 })
+        }
         if (this.offlineText.length > 0) {
           Text(this.offlineText)
             .fontSize(12).fontColor('#334E68').width('100%').margin({ top: 6 })

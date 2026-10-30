@@ -31,7 +31,7 @@ const HERE = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z
 const SRC = path.join(HERE, 'ohcobid-framework', 'src', 'main', 'ets');
 const NEEDED = [
   'Mt19937.ets', 'Bidding.ets', 'VdrStateMachine.ets', 'AnswerValidator.ets', 'Negotiation.ets',
-  'DemoVectors.ets',
+  'DemoVectors.ets', 'Strategy.ets',
 ];
 
 // **平台桩**：`Mt19937.ets` 用 `@kit.CryptoArchitectureKit` 的 SHA-512 与 `@ohos.util` 的
@@ -89,6 +89,8 @@ const AV = await import(pathToFileURL(path.join(tmp, 'AnswerValidator.ts')).href
 const NG = await import(pathToFileURL(path.join(tmp, 'Negotiation.ts')).href);
 // **演示向量 —— 与 App 演示页同一份**（`Index.ets` 也调 `demoRule()`）
 const DV = await import(pathToFileURL(path.join(tmp, 'DemoVectors.ts')).href);
+// **端侧策略 —— 设备现算答案**（贪心，故意不保证最优）
+const ST = await import(pathToFileURL(path.join(tmp, 'Strategy.ts')).href);
 
 // ---------------------------------------------------------------- 迷你断言
 let passed = 0;
@@ -294,13 +296,16 @@ function answer(agentId, text) {
   const byAgent = new Map(DV.DEMO_ANSWERS);
   const aA = AV.verifyAnswer(r, byAgent.get('agent_A'));
   const aB = AV.verifyAnswer(r, byAgent.get('agent_B'));
-  const aC = AV.verifyAnswer(r, byAgent.get('agent_C'));
   eq(aB.ok, true, `B（w1+w2+w6）应判对，实际 ${aB.reason}`);
   eq(aA.ok, false, 'A（数值 175、只选了 115）必须判错');
   eq(aA.kind, 'F4_verifiable', 'A 应判 F4_verifiable');
   ok(aA.reason.indexOf('115') >= 0, `A 的原因里应出现 115，实际 ${aA.reason}`);
-  eq(aC.ok, false, 'C（w4 重复）必须判错');
-  ok(aC.reason.indexOf('重复') >= 0, `C 的原因里应说「重复」，实际 ${aC.reason}`);
+
+  // **C 不再是常量** —— 它由端侧贪心策略现算（见下面第 ⑤ 组）。
+  // 「重复选取」这条边界改用字面量测，不依赖 DEMO_ANSWERS。
+  const aDup = AV.verifyAnswer(r, '{"value":175,"items":["w4","w4"]}');
+  eq(aDup.ok, false, '重复选取必须判错');
+  ok(aDup.reason.indexOf('重复') >= 0, `原因里应说「重复」，实际 ${aDup.reason}`);
 
   // ④ 另外三条边界（就地构造，不属于演示答案）
   const aD = AV.verifyAnswer(r, '{"value":300,"items":["w4","w3","w2"]}');
@@ -313,6 +318,27 @@ function answer(agentId, text) {
   const aF = AV.verifyAnswer(r, '我觉得应该选 w1 和 w2 吧');
   eq(aF.ok, false, '自由文本不该判对');
   eq(aF.kind, 'unverifiable', '自由文本应落 unverifiable，不是判错');
+
+  // ⑤ **端侧策略：设备算出来的答案必须是错的，且被 DP 抓出来**
+  //
+  // 外部评审 P0：「至少一个 Agent 的答案由设备上的策略生成，然后被 DP 自证判错」。
+  const g = ST.greedyKnapsack(r.items, r.capacity);
+  eq(g.strategy, 'greedy-by-unit-value', '策略名应固定');
+  ok(g.totalValue < best, `贪心必须**不最优**（${g.totalValue} < ${best}），否则这条演示没意义`);
+  ok(g.totalSize <= r.capacity, `贪心结果必须装得下（${g.totalSize} <= ${r.capacity}）`);
+
+  const gText = ST.strategyAnswerText(g);
+  const gVerdict = AV.verifyAnswer(r, gText);
+  eq(gVerdict.ok, false, `设备现算的贪心答案必须被 DP 判错，实际 ${gVerdict.ok}`);
+  eq(gVerdict.kind, 'F4_verifiable', '应判 F4_verifiable');
+  ok(gVerdict.reason.indexOf('DP 重算最优') >= 0 || gVerdict.reason.indexOf('不等于最优') >= 0,
+    `原因里应提到 DP 最优，实际 ${gVerdict.reason}`);
+
+  // 稳定性：同一份输入两次必须同一个答案（否则演示会漂移）
+  const g2 = ST.greedyKnapsack(r.items, r.capacity);
+  eq(g2.picked.join(','), g.picked.join(','), '贪心必须确定性（两次结果一致）');
+
+  console.log(`     端侧策略：贪心 ${g.picked.join('+')} = ${g.totalValue}（DP 最优 ${best}）-> 判错`);
 
   console.log(`     DP 自证（共用 DemoVectors）：最优=${best}，A/C/D/E 判错，F unverifiable`);
 }

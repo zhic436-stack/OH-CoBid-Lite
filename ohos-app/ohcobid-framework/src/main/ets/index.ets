@@ -25,6 +25,10 @@ export { AnswerVerdict, AnswerFault, TaskRule, KnapsackItem, verifyAnswer, canJu
 
 // **演示向量 —— 只有这一份**：App 演示页与 Node 测试都从这里取
 export { DEMO_TASK_ID, DEMO_CAPACITY, DEMO_ITEMS, DEMO_OPTIMAL_VALUE, DEMO_ANSWERS, demoRule } from './DemoVectors';
+export { GREEDY_SENTINEL } from './DemoVectors';
+
+// **端侧策略：设备自己算答案**（贪心，故意不保证最优）
+export { StrategyResult, greedyKnapsack, strategyAnswerText } from './Strategy';
 
 // **端侧消息完整性：HMAC-SHA256 + 时间窗 + nonce 去重**（toy key，非安全设计）
 export { SignedEnvelope, AuthVerdict, NonceLedger, DEMO_TOY_KEY, WINDOW_SECONDS,
