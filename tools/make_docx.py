@@ -39,7 +39,7 @@ import sys
 from pathlib import Path
 
 from docx import Document
-from docx.shared import Pt
+from docx.shared import Inches, Pt
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "deliverables" / "开发设计文档-赛道一.md"
@@ -93,6 +93,32 @@ def build() -> Document:
                     cells = table.add_row().cells
                     for k in range(cols):
                         cells[k].text = r[k] if k < len(r) else ""
+            continue
+
+        # **图片：`![说明](相对路径)`**
+        #
+        # 2026-10-30 加。理由：评委会**只看 docx**，不翻仓库 ——
+        # 关键证据（四张实拍）必须**画在文档里**，不能只写「见 docs/xxx.jpeg」。
+        m_img = re.match(r"^!\[(.*?)\]\((.+?)\)\s*$", s)
+        if m_img:
+            caption = _plain(m_img.group(1))
+            src = m_img.group(2).strip()
+            img_path = Path(src)
+            if not img_path.is_absolute():
+                img_path = (SRC.parent / src).resolve()
+            if img_path.is_file():
+                try:
+                    doc.add_picture(str(img_path), width=Inches(5.6))
+                except Exception as exc:      # 坏图不让整篇失败
+                    doc.add_paragraph(f"[图片无法嵌入：{src}（{exc}）]")
+            else:
+                doc.add_paragraph(f"[图片不存在：{src}]")
+            if caption:
+                cap = doc.add_paragraph(caption)
+                cap.style = doc.styles["Normal"]
+                for r in cap.runs:
+                    r.italic = True
+            i += 1
             continue
 
         # 标题
