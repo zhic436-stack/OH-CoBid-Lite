@@ -1,0 +1,122 @@
+{
+  "group": "A",
+  "desc": "框架本体开销：Mock validator，零模型调用、零网络",
+  "env": {
+    "python": "3.13.14",
+    "os": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "cpu_logical": 18,
+    "mem_total_gb": 15.37
+  },
+  "settings": {
+    "agents": [
+      2,
+      4,
+      8
+    ],
+    "rounds": 2000
+  },
+  "metrics_note": {
+    "cpu": "cpu_times 差值：单核当量百分比 = CPU 秒/墙钟秒×100（100%=占满一核）",
+    "rss": "进程 RSS，含 Python 解释器基线",
+    "latency": "墙钟，仅框架内计算，不含任何网络等待"
+  },
+  "results": [
+    {
+      "agents": 2,
+      "checkers": 1,
+      "validator_calls_total": 8000,
+      "validator_calls_per_round": 4.0,
+      "rounds": 2000,
+      "errors": 0,
+      "locked": 0,
+      "lock_rate": 0.0,
+      "cold_start_ms": 0.8502000127919018,
+      "latency_ms": {
+        "mean": 0.09302051069113375,
+        "p50": 0.08540000999346375,
+        "p95": 0.1314000110141933,
+        "p99": 0.24389999452978373,
+        "max": 0.5159999709576368
+      },
+      "cpu": {
+        "total_seconds": 0.1875,
+        "wall_seconds": 0.19881440000608563,
+        "single_core_percent": 94.30906412928877,
+        "per_round_ms": 0.09375
+      },
+      "rss_mb": {
+        "before": 31.5625,
+        "after": 31.9296875,
+        "mean": 31.775076171875,
+        "peak": 31.9296875,
+        "delta": 0.3671875
+      },
+      "per_agent_us": 46.510255345566875
+    },
+    {
+      "agents": 4,
+      "checkers": 3,
+      "validator_calls_total": 24000,
+      "validator_calls_per_round": 12.0,
+      "rounds": 2000,
+      "errors": 0,
+      "locked": 0,
+      "lock_rate": 0.0,
+      "cold_start_ms": 0.5706999800167978,
+      "latency_ms": {
+        "mean": 0.4338673342440022,
+        "p50": 0.3937000292353332,
+        "p95": 0.6431000074371696,
+        "p99": 0.7752000237815082,
+        "max": 1.304500037804246
+      },
+      "cpu": {
+        "total_seconds": 0.859375,
+        "wall_seconds": 0.8868522999691777,
+        "single_core_percent": 96.90170505617084,
+        "per_round_ms": 0.4296875
+      },
+      "rss_mb": {
+        "before": 31.93359375,
+        "after": 31.984375,
+        "mean": 31.963404296875,
+        "peak": 31.984375,
+        "delta": 0.05078125
+      },
+      "per_agent_us": 108.46683356100056
+    },
+    {
+      "agents": 8,
+      "checkers": 7,
+      "validator_calls_total": 56000,
+      "validator_calls_per_round": 28.0,
+      "rounds": 2000,
+      "errors": 0,
+      "locked": 0,
+      "lock_rate": 0.0,
+      "cold_start_ms": 1.2929000076837838,
+      "latency_ms": {
+        "mean": 1.075119508561744,
+        "p50": 1.006399979814887,
+        "p95": 1.3675999944098294,
+        "p99": 1.5758000081405044,
+        "max": 2.0472999894991517
+      },
+      "cpu": {
+        "total_seconds": 2.109375,
+        "wall_seconds": 2.177957499981858,
+        "single_core_percent": 96.85106343983163,
+        "per_round_ms": 1.0546875
+      },
+      "rss_mb": {
+        "before": 31.984375,
+        "after": 32.06640625,
+        "mean": 32.0040078125,
+        "peak": 32.06640625,
+        "delta": 0.08203125
+      },
+      "per_agent_us": 134.389938570218
+    }
+  ]
+}

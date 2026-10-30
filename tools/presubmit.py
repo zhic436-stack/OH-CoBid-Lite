@@ -176,6 +176,9 @@ CHECKS = [
     # 不是断言「等于 0.6」，而是断言「它不在断崖上」——
     # 阈值一改、数据一变，这条会红，提醒重新看敏感性。
     ("阻断阈值在平台区内", [sys.executable, "tools/threshold_sensitivity.py"]),
+    # **框架资源不退化**（外部评审第 10 条）。上限刻意宽松（实测 5–8 倍），
+    # 只抓**数量级**退化（比如某次改动把 O(n) 变成 O(n²)），不卡性能。
+    ("资源不退化", [sys.executable, "tools/bench_resource.py", "--check"]),
     ("工作区无未跟踪", [sys.executable, "tools/check_worktree_clean.py", "--strict"]),
     # 不读标准答案的校验能力：把「结构性保证」与「检出能力」分开量。
     # 它会自检「不读答案的门不该比读答案的门更严」，逻辑反了就退出 1。
