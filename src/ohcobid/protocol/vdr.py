@@ -31,6 +31,7 @@ G3 现在会"发现错误 → 标记 disputed → 照样锁定"。VDR 要补的�
 
 from __future__ import annotations
 
+import threading
 import hashlib
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
@@ -165,6 +166,23 @@ class Objection:
     #: `None` 表示这条异议是旧格式（例如 F5 由传输层注入，走的是另一条判定路径）。
     evidence_cert: dict[str, Any] | None = None
 
+    #: **迁移锁**（2026-10-30 加，外部评审第 11 条）。
+    #:
+    #: 没有它的时候，`transition()` 的「读 status → 查合法表 → 写 status」
+    #: 三步不是原子的。两个线程做**互斥**迁移（`VALIDATED` 与 `REJECTED`）
+    #: 时，可能**都通过检查再各自写**，于是 `history` 里同时出现两个互斥终态。
+    #:
+    #: 实测：`sys.setswitchinterval(1e-6)` 下 3,000 轮出现 **146 次**静默损坏（4.9%）。
+    #:
+    #: **这是唯一加锁的地方，而且没有改任何迁移规则** ——
+    #: 只是让「原来就该原子」的三步真的原子。
+    #:
+    #: `repr=False, compare=False`：锁不参与相等性与打印，
+    #: 否则同一内容的两条异议会因为「不是同一把锁」而不相等。
+    _lock: threading.Lock = field(
+        default_factory=threading.Lock, repr=False, compare=False
+    )
+
     def __post_init__(self) -> None:
         """把**初始状态**也写进 `history`。
 
@@ -190,17 +208,24 @@ class Objection:
             取值见 :class:`ExitReason`。**进终态却不给原因**，`is_genuinely_resolved`
             就会返回假 —— 这是刻意的：审计记录必须能说明「为什么退出阻断」。
         """
-        if status == self.status:
-            return
-        allowed = LEGAL_TRANSITIONS.get(self.status, frozenset())
-        if status not in allowed:
-            raise IllegalTransition(
-                "非法状态迁移 {0} → {1}（异议 {2}）".format(self.status, status, self.objection_id)
-            )
-        self.status = status
-        self.history.append(status)
-        if exit_reason is not None:
-            self.exit_reason = exit_reason
+        # **整段临界区**：读 status、查表、写 status、追加 history —— 一步不能少。
+        #
+        # 只锁「写」是不够的：两个线程都读到旧的 `VERIFYING`、都查到合法，
+        # 再各自写，仍然会双写。**必须从读到写整段原子。**
+        with self._lock:
+            if status == self.status:
+                return
+            allowed = LEGAL_TRANSITIONS.get(self.status, frozenset())
+            if status not in allowed:
+                raise IllegalTransition(
+                    "非法状态迁移 {0} → {1}（异议 {2}）".format(
+                        self.status, status, self.objection_id
+                    )
+                )
+            self.status = status
+            self.history.append(status)
+            if exit_reason is not None:
+                self.exit_reason = exit_reason
 
     @property
     def is_resolved(self) -> bool:
