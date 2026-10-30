@@ -162,6 +162,9 @@ CHECKS = [
     # 交付用的 docx 不能比同名 md 旧。2026-10-28 查出它旧了一天多 ——
     # 而仓库里**没有生成脚本**，只能手工维护，所以必然漂移。
     ("docx 不比 md 旧", [sys.executable, "tools/make_docx.py", "--check"]),
+    # **DOCX 正文里到底写了什么**（外部评审 2026-10-31 要求）。
+    # `make_docx --check` 只比对源 md 有没有变，不检查产物写的是什么。
+    ("DOCX 正文口径", [sys.executable, "tools/check_docx_content.py", "--strict"]),
     # **签名包必须先过 verify-app，每一套 hap-sign-tool 都要说 success。**
     # 2026-10-29 踩过：我用较新的 jar 签，外部评审用较旧的 jar 验——验不过。
     # 「只在签它的那套工具上验过」不算验过。

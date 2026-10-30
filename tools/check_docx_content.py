@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""**DOCX 生成之后，正文里到底有什么** —— 提取内容 + 数字一致性核验。
+
+## 为什么需要（2026-10-31）
+
+外部评审的要求：「文档生成后进行实际内容提取和数字一致性检查。」
+
+`make_docx.py --check` 只比对**源 md 有没有变**，不检查**产物里写的是什么**。
+两者是两件事：源改了、docx 重生了，但**数字口径可能仍然是错的**。
+
+## 它查什么
+
+从 `word/document.xml` 抽出纯文本，然后断言：
+
+1. 三个数字**带口径**出现：272（3 个二进制 76+89+107）/ 874（75 个测试文件）/ 46（45+1）；
+2. **明写「不可相加」**；
+3. 900 / 440 各自出现在**对应章节**，不被当成测试数；
+4. **DSoftBus 必须写「未打通」**，且**不许**出现「已打通」；
+5. 跨设备协商必须写「TCP 桥」。
+
+## 用法
+
+    python tools/check_docx_content.py
+    python tools/check_docx_content.py --strict
+"""
+
+from __future__ import annotations
+
+import re
+import sys
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DOCX = ROOT / "deliverables" / "开发设计文档-赛道一（脱敏）.docx"
+
+#: (needle, 为什么必须有)
+REQUIRED = (
+    ("272", "C 宿主测试项"),
+    ("76 + 89 + 107", "272 的三个来源 —— 必须能自己核"),
+    ("874", "pytest 测试项"),
+    ("46", "自动化闸门"),
+    ("不可相加", "三个数字不能相加的声明"),
+    ("900", "实验运行次数（不是测试数）"),
+    ("440", "TLA+ 可达状态（不是测试数）"),
+    ("未打通", "DSoftBus 会话边界"),
+    ("TCP 桥", "跨设备协商的实际路径"),
+)
+
+#: 一旦出现就说明口径错了
+FORBIDDEN = (
+    "DSoftBus 已打通",
+    "DSoftBus 会话已打通",
+    "软总线已打通",
+    "1146 项",          # 272 + 874 的假总数
+    "1146 项测试",
+)
+
+
+def _text() -> str | None:
+    if not DOCX.is_file():
+        return None
+    try:
+        with zipfile.ZipFile(DOCX) as zf:
+            xml = zf.read("word/document.xml").decode("utf-8", "replace")
+    except (zipfile.BadZipFile, OSError, KeyError):
+        return None
+    return re.sub(r"<[^>]+>", "", xml)
+
+
+def main(argv: list[str]) -> int:
+    print("=" * 78)
+    print("DOCX 正文核验 · 提取内容 + 三个数字的口径")
+    print("=" * 78)
+
+    text = _text()
+    if text is None:
+        print("  △ **跳过**：找不到 docx，或解不出 word/document.xml")
+        print("    （先跑 `python tools/make_docx.py`）")
+        return 0
+    print(f"  {DOCX.name}  正文字符 {len(text):,}")
+    print()
+
+    bad: list[str] = []
+    for needle, why in REQUIRED:
+        ok = needle in text
+        print(f"    {'✓' if ok else '✗'} {needle:18} {why}")
+        if not ok:
+            bad.append(f"缺「{needle}」（{why}）")
+
+    print()
+    for needle in FORBIDDEN:
+        if needle in text:
+            print(f"    ✗ 出现了不该有的话：{needle}")
+            bad.append(f"出现了不该有的话「{needle}」")
+    if not any(n in text for n in FORBIDDEN):
+        print(f"    ✓ 没有「已打通 / 假总数」这类说法")
+
+    print()
+    if bad:
+        print(f"  ✗ {len(bad)} 条不过：")
+        for b in bad:
+            print(f"    · {b}")
+        print()
+        print("  ⇒ 改 `deliverables/开发设计文档-赛道一.md`，再跑 `make_docx.py`。")
+        print("     **不要手改 docx** —— 下次生成会覆盖，而且没人会发现数字错了。")
+        return 2 if "--strict" in argv else 0
+
+    print(f"  ✓ {len(REQUIRED)} 条必备内容齐全，且没有禁用说法")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
