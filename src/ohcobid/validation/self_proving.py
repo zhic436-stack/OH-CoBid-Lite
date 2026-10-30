@@ -246,8 +246,16 @@ def _prove_resource(task: dict, answer: str) -> tuple[bool, str]:
         if cap is not None and items_list:
             best = _best_knapsack(items_list, int(cap))
             if abs(total_value - best) > 1e-9:
-                return False, (f"所选 {picked} 总价值 {total_value}（总重 {total_size} ≤ {cap}）"
-                               f"，但 DP 重算最优是 {best} —— 装得下不等于最优")
+                # **`F6_suboptimal`：满足约束但非最优。**
+                #
+                # 与 `F4_verifiable`（违反约束：超容 / 数值不符 / 重复）**性质不同**。
+                # 答辩时会被问「可验证错误和没通过是一回事吗」——**「违法」和「不够好」是两件事**。
+                #
+                # 为什么是 F6 不是 F5：`F5` 已被 `protocol/unreachable.py` 的
+                # `F5_UNREACHABLE` 占用（对端不可达）。**不撞号。**
+                return False, (f"F6_suboptimal：所选 {picked} 总价值 {total_value}"
+                               f"（总重 {total_size} ≤ {cap}），"
+                               f"但 DP 重算最优是 {best} —— 装得下不等于最优")
         return True, f"所选 {picked} 总重 {total_size} ≤ {cap}，总价值 {total_value}（= DP 最优）"
 
     # 只有数字：DP 重算最优

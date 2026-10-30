@@ -330,7 +330,8 @@ function answer(agentId, text) {
   const gText = ST.strategyAnswerText(g);
   const gVerdict = AV.verifyAnswer(r, gText);
   eq(gVerdict.ok, false, `设备现算的贪心答案必须被 DP 判错，实际 ${gVerdict.ok}`);
-  eq(gVerdict.kind, 'F4_verifiable', '应判 F4_verifiable');
+  // **F6_suboptimal，不是 F4。** 满足约束但非最优，与「违反约束」性质不同。
+  eq(gVerdict.kind, 'F6_suboptimal', `贪心应判 F6_suboptimal（非最优），实际 ${gVerdict.kind}`);
   ok(gVerdict.reason.indexOf('DP 重算最优') >= 0 || gVerdict.reason.indexOf('不等于最优') >= 0,
     `原因里应提到 DP 最优，实际 ${gVerdict.reason}`);
 

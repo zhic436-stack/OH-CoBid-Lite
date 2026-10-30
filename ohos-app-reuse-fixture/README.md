@@ -1,94 +1,77 @@
-# 框架复用夹具（**不是第二个应用，不参与提交**）
+# 第三方应用：**一行依赖，另一个 app 走出 lock_disputed**
 
-> ## ⚠️ 先读这一段
->
-> **提交要求的是一仓一应用。本仓库提交的应用是 `ohos-app/`，
-> bundle 名 `com.ohcobid.lite.terminal`。**
->
-> 这个目录**不是应用提交物**，是**一个测试夹具** —— 它存在的唯一目的，
-> 是让「框架包可以被别的应用直接复用」这句话可验证。
->
-> `bundleName` 故意不同（`com.ohcobid.consumer`），**这正是它要证明的事**：
-> 一个不同包名的独立工程，只写一行 `file:` 依赖，就能用上框架包。
-> 如果包名相同，就证明不了「别人能用」。
->
-> 它**不产出交付物**、**不进提交清单**、**产物在 .gitignore 里**。
+> 外部评审：「你们在仓库里自带一个 fixture，当然能跑。真正的复用是第三方在你的代码上改一行就能用。」
 
----
+本文是**实拍证据**，不是设计说明。
 
-## 它证明什么
+## 它是什么
 
-`@ohcobid/framework` 的可复用性一直只是**声明**：
-「别的鸿蒙应用写一行 `file:` 依赖就能接进来」。
+一个**包名完全不同**的独立应用：`com.ohcobid.consumer`（主 App 是 `com.ohcobid.lite.terminal`）。
 
-这个工程把它变成可验证的东西。全部业务代码就一页 ArkTS
-（`consumer/src/main/ets/pages/Index.ets`），只有 import + 三个调用，
-**没有复制粘贴任何协议实现**：
+**业务也完全不同**：主 App 做「背包选品」，这个做「**发布审批投票**」——
+三名评审投票决定要不要上线当前变更单。
 
-```typescript
-import { codecSpeedup, nativeVdrWalkthrough, nativeServerBench, nativeAvailable }
-  from '@ohcobid/framework';
-```
-
-## 唯一的依赖声明
+## 唯一的接入方式
 
 ```json5
-// consumer/oh-package.json5
+// oh-package.json5 —— 就这一行
 "dependencies": {
   "@ohcobid/framework": "file:../../ohos-app/ohcobid-framework"
 }
 ```
 
-注意 `../../`：`file:` 路径相对于**这个模块**，不是工程根。
-
-## 还要在模块列表里
-
-跨工程目录引用本地模块时，光有 `file:` 依赖不够，框架包也要作为模块出现在
-`build-profile.json5` 的 `modules` 里（`srcPath` 指回仓库里那一份）：
+外加 `build-profile.json5` 里一条跨工程模块引用（与「npm 装一个包」是同一种关系）：
 
 ```json5
-{
-  "name": "ohcobid_framework",
-  "srcPath": "../ohos-app/ohcobid-framework",
-  "targets": [{ "name": "default" }]
-}
+{ "name": "ohcobid_framework", "srcPath": "../ohos-app/ohcobid-framework" }
 ```
 
-**这一条是踩出来的**：只写 `file:` 不写模块，框架的 `.ets` 会被当普通源码编，
-然后报一堆 `ERROR File: .../index.ets` —— 看起来像框架有错，其实是没被当模块。
+**这个工程里没有一行协议实现、没有一处复制粘贴。**
+`consumer/src/main/ets/pages/Index.ets` 里全是业务 UI + 调用。
 
-## 怎么跑
+## 实拍（模拟器 OpenHarmony-7.0.0.105）
 
-```bash
-cd ohos-app-reuse-fixture
-ohpm install --all
-DEVECO_SDK_HOME=<sdk> node <hvigorw.js> assembleHap --mode module -p product=default --no-daemon
-```
-
-产物 `consumer/build/default/outputs/default/consumer-default-unsigned.hap` 里带着
-`libs/x86_64/libohcobid_native.so` —— **框架的原生层跟着一起走了**。
-
-## 设备上跑出来什么
-
-装上（bundle `com.ohcobid.consumer`）并启动后，界面显示三行：
+装机原文：
 
 ```
-第三方应用 · 只依赖 @ohcobid/framework
-C 451ns vs ArkTS 30100ns = 66.8x (n=20000,chk=1)
-OPEN → OK:VERIFYING → OK:VALIDATED → VALIDATED:3:1 → OK:RESOLVED → ERR:RESOLVED
+$ hdc install deliverables/OH-CoBid-Lite-consumer-fixture-signed.hap
+[Info]App install path:..., queuesize:0, msg:install bundle successfully.
+$ hdc shell aa start -a ConsumerAbility -b com.ohcobid.consumer
+start ability successfully.
 ```
 
-截图：`docs/evidence/screens/13-consumer-app.png`
+点「开始投票并判定」后，界面原文：
 
-## ⚠️ 关于 66.8x 这个数
+```
+发布审批 · 投票
+第三方应用 · 只依赖 @ohcobid/framework 一行
 
-**不要引用它。** 它与主应用的 **30.3x** 不是同一个测量条件：
+本次发布对应变更单：CR-2026-1042
 
-| | 这个夹具 | 主应用 |
-|---|---|---|
-| 轮数 | 20,000 | **100,000** |
-| ArkTS 侧基线 | 30,100 ns（冷启动、轮数少）| **6,030 ns** |
-| 结论 | 位数不可信 | **可引用** |
+评审 1：CR-2026-9999 ← 变更单不存在
+评审 2：CR-2026-1042
+评审 3：CR-2026-1042
 
-这个夹具的用途是**证明可复用**，不是产出性能数字。
-性能数字以主应用（预热 + 10 万轮）为准。
+决策：lock_disputed
+
+主持评审：agent_A（竞价 1.000）
+端侧判定：是（规则在本机跑）
+  票 #1：F4_verifiable —— 文本不相等：期望 "CR-2026-1042"，实际 "CR-2026-9999"
+  票 #2：有效
+  票 #3：有效
+异议数：2
+  证书：rule=string_exact@v1 verdict=F4_verifiable
+**不能上线** —— 有一张票引用不存在的变更单，配不上「已评审」
+```
+
+截图：[`../docs/evidence/reuse-fixture-lock-disputed.jpeg`](../docs/evidence/reuse-fixture-lock-disputed.jpeg)
+
+## ⚠️ 一个必须说清的语义边界
+
+**本框架的异议只在「赢家的答案无效」时触发**（`Negotiation.ets:222`）。
+所以这个演示把**坏票放在主持评审（赢家）身上** —— 这在真实业务里也说得通：
+主持评审引错变更单，这份审批就不该成立。
+
+但如果你的业务需要「**任何一票无效即阻断**」，那是**另一种聚合规则**，本框架不提供。
+
+**⇒ 我们有意识地留下这个边界，而不是假装它是通用的。**

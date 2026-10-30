@@ -41,6 +41,21 @@ export class AnswerFault {
   static readonly F1_SCHEMA: string = 'F1_schema';
   /** 空回答 */
   static readonly F2_EMPTY: string = 'F2_empty';
+  /**
+   * **满足约束但非最优** —— 与 `F4_VERIFIABLE` 性质不同。
+   *
+   * `F4` = **违反了约束**（超容量 / 声明值与实际不符 / 物品重复）；
+   * `F6` = **没违反任何约束，只是没找到最好的那个**。
+   *
+   * 分开的理由（外部评审 2026-10-30）：
+   * 答辩时会被问「你说的『可验证错误』和『没通过』是一回事吗」——
+   * **「违法」和「不够好」是两件事**，混成一个类型就答不清楚。
+   *
+   * **为什么是 F6 不是 F5**：`F5` 在 Python 侧已被
+   * `src/ohcobid/protocol/unreachable.py` 的 `F5_UNREACHABLE` 占用
+   * （对端不可达，严重度 1.0、必须阻断）。**不撞号。**
+   */
+  static readonly F6_SUBOPTIMAL: string = 'F6_suboptimal';
   /** 规则判不了（需要语义理解，端侧不做） */
   static readonly UNVERIFIABLE: string = 'unverifiable';
 }
@@ -351,7 +366,8 @@ function verifyKnapsack(rule: TaskRule, text: string): AnswerVerdict {
   const best: number = bestKnapsack(rule.items, rule.capacity);
   if (Math.abs(totalValue - best) > 1e-9) {
     out.ok = false;
-    out.kind = AnswerFault.F4_VERIFIABLE;
+    // **装得下但不是最优 -> F6，不是 F4。** 没有违反任何约束，只是不够好。
+    out.kind = AnswerFault.F6_SUBOPTIMAL;
     out.reason = '所选总价值 ' + totalValue.toString()
       + '（总重 ' + totalSize.toString() + ' ≤ ' + rule.capacity.toString()
       + '），但 DP 重算最优是 ' + best.toString() + ' —— 装得下不等于最优';

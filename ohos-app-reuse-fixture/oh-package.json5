@@ -1,7 +1,9 @@
 {
   "modelVersion": "5.0.0",
-  "description": "第三方应用最小示例：只依赖 @ohcobid/framework",
-  "dependencies": {},
+  "description": "第三方应用最小示例：**只有一行依赖** @ohcobid/framework，业务与主 App 完全不同（发布审批投票）",
+  "dependencies": {
+    "@ohcobid/framework": "file:../../ohos-app/ohcobid-framework"
+  },
   "devDependencies": {
     "@ohos/hypium": "1.0.19"
   }
