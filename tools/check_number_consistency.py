@@ -165,7 +165,9 @@ def truth_docs_count() -> int | None:
     d = ROOT / "docs"
     if not d.is_dir():
         return None
-    return len([p for p in d.glob("*.md") if p.is_file()]) or None
+    # **递归数**：2026-10-31 起 docs 分了 guide/review/architecture/evidence 四层，
+    # 索引里那句「本目录有 N 篇」指的是 **docs/ 下全部**，不是顶层。
+    return len([p for p in d.rglob("*.md") if p.is_file()]) or None
 
 
 def truth_l3() -> tuple[int | None, int | None]:

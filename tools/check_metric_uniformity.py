@@ -53,11 +53,16 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def _docs() -> list[Path]:
+    """**递归**扫 docs（2026-10-31 起 docs 分了 guide/review/architecture/evidence 四层）。
+
+    原来只 glob 顶层 —— 分层之后移进子目录的文档直接不被检查，
+    表面上「一致 = N 处」少了一处，但其实是**整个目录没被扫**。
+    """
     out = [ROOT / "README.md"]
     for d in ("docs", "deliverables"):
         p = ROOT / d
         if p.is_dir():
-            out.extend(sorted(p.glob("*.md")))
+            out.extend(sorted(p.rglob("*.md")))
     return [p for p in out if p.is_file()]
 
 

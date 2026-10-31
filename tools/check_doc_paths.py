@@ -61,8 +61,9 @@ PATH_RE = re.compile(
 #: 照着敲第一行就失败 —— 而 `check_doc_paths` 只查仓库内相对路径，管不到它。
 STALE_ABS = ("D:\\OH-CoBid",)   # 前缀匹配；`OH-CoBid-Lite` 不算
 
+# **递归**扫（2026-10-31 起 docs 分了四层）—— 只 glob 顶层会漏掉移进子目录的文档
 SCAN = [ROOT / "README.md"] + sorted((ROOT / "deliverables").glob("*.md")) + sorted(
-    (ROOT / "docs").glob("*.md")
+    (ROOT / "docs").rglob("*.md")
 )
 
 #: 故意不在本仓库的路径 —— **每条都要写清为什么**。
