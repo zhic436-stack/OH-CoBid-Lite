@@ -155,6 +155,19 @@ def truth_subsystems() -> int | None:
             seen.append(c)
     return len(seen) or None
 
+def truth_docs_count() -> int | None:
+    """`docs/` 下的 md 篇数 —— **现数**，不写死。
+
+    为什么要这一条：`docs/README.md` 开头的「本目录有 N 篇」**已经错过两次**
+    （写 36 时实际 120；写 120 时实际 149）。它自己在正文里写着
+    「索引自己过期，比没有索引更误导」—— 那就该机器守，不该靠自觉。
+    """
+    d = ROOT / "docs"
+    if not d.is_dir():
+        return None
+    return len([p for p in d.glob("*.md") if p.is_file()]) or None
+
+
 def truth_l3() -> tuple[int | None, int | None]:
     """L3 / L2 的处数 —— 从计分板现读（计分板本身由别的检查守着）。"""
     p = ROOT / "docs" / "OHOS-SCOREBOARD.md"
@@ -171,6 +184,8 @@ def truth_l3() -> tuple[int | None, int | None]:
 #: (名字, 正则, 取值组号, 真值函数)。正则要**只匹配指向总数的写法**，
 #: 否则会把「7 项测试」这种分套件的数也扫进来。
 HARD = (
+    # `docs/README.md` 的「本目录有 N 篇文档」—— 已经错过两次，机器守。
+    ("docs 篇数", r"本目录有\s*(\d+)\s*篇文档", 1, truth_docs_count),
     ("结构检查项数", r"(\d+)\s*项结构检查", 1, truth_structure),
     ("宿主测试项数", r"(\d+)\s*项宿主测试", 1, truth_native_host),
     # 「离线单测 N 项」—— 提交材料检查报告里的写法。同一份报告里出现过 0，是残留。
@@ -294,7 +309,7 @@ def main(argv: list[str]) -> int:
     if problems:
         print(f"[结论] ✗ {len(problems)} 处与真值不符 —— 改文档或改数据，别放着")
         return 1
-    print("[结论] ✓ 硬检查全过（含 4 条从原始文件现算的真值）")
+    print("[结论] ✓ 硬检查全过（含 5 条从原始文件现算的真值）")
     return 0
 
 
