@@ -50,13 +50,17 @@
 
 ### 30 秒版
 
-> **现在是「判定与门控」在设备上，「跨设备协商」还没打通。**
+> **要分三块说，不能合成一句：**
 >
-> 设备里真正跑的是：应用进程内的 `negotiate()` ——
-> **端侧逐条判定**（`verifyAnswer`）、**异议产出**（`EvidenceCertificate`）、
-> **门控决策**（`lock` / `lock_disputed`）、**端侧密码学**（`cryptoFramework`）。
+> 1. **原生 App 侧跑的是「判定 + 异议 + 门控」** —— 应用进程内的 `negotiate()`：
+>    端侧逐条判定（`verifyAnswer`）、异议产出（`EvidenceCertificate`）、
+>    门控决策（`lock` / `lock_disputed`）、端侧密码学（`cryptoFramework`）。**真实运行。**
+> 2. **DSoftBus 跨节点会话已经打通** —— hichain 配对、会话两端建立、
+>    双向收发 payload 完整，机器可读报告全部 `ok: true`。
+>    **但环境是 `openEuler Embedded + DSoftBus 3.1` 的两个 QEMU 节点，不是 OpenHarmony 硬件。**
+> 3. **缺的是那个交叉点** —— **原生 App 之间**的端到端协商没做成（这一条与上面两条**不是同一件事**）。
 >
-> **跨设备那一段走 TCP 桥，对端是主机侧进程** —— 不是 DSoftBus 会话。
+> **⇒ 准确说法：链路通了、App 也跑了，但两者没接上。**
 
 ### 追问「那你们到底算不算做了 OpenHarmony？」
 
@@ -65,25 +69,39 @@
 | 层级 | 状态 | 证据 |
 |---|---|---|
 | **原生 OpenHarmony App（模拟器）** | ✅ 真编译、真安装、真前台 | `install bundle successfully` → `#FOREGROUND` |
-| **QEMU + DSoftBus 兼容栈** | ✅ softbus 服务能起，publish/subscribe 返回 0 | `docs/OPEN-ITEMS.md` 第二十二节 |
-| **DSoftBus 会话（跨节点）** | ✅ **兼容评估环境已打通**（配对+会话+双向收发 `ok:true`）；⚠️ 硬件未验证 | `adapters/ohos/evidence/qemu-runs/run-20260916-092052/l3-report.json` |
-| **跨设备协商** | ✅ 走 TCP 桥，`diff_count = 0` | `docs/3B-DEVICE-INITIATED-P2P.md` |
+| **DSoftBus 兼容栈（QEMU）** | ✅ 服务能起，pair/会话/收发全链路成功 | [`../adapters/ohos/evidence/qemu-runs/run-20260916-092052/l3-report.json`](../adapters/ohos/evidence/qemu-runs/run-20260916-092052/l3-report.json)（全 `ok:true`）|
+| **原生 App 之间的 DSoftBus** | ❌ **没做成**（交叉点缺失）| 见下 |
+| **跨设备协商（另一条路）** | ✅ 走 TCP 桥，`diff_count = 0` —— **与 DSoftBus 不是同一件事** | [`3B-DEVICE-INITIATED-P2P.md`](3B-DEVICE-INITIATED-P2P.md) |
 
-### 根因（这一段的依据在 [`OPEN-ITEMS.md`](OPEN-ITEMS.md) 第二十二~二十四节）
+### 那个「交叉点」到底是什么（这条要说清，否则像狡辩）
 
-> DSoftBus 发现走 **CoAP over UDP 组播**，要求二层能转发广播/组播。
-> QEMU 的 `socket` 后端是**点对点**的（广播帧没有对端，被丢）；
-> `socket,mcast=` 后端在这台 Windows 宿主上**绑不上组播地址**。
+```
+① 原生 App ↔ 原生 App    端点对，但走 TCP 桥     → 链路不是 DSoftBus
+② 兼容栈节点 ↔ 兼容栈节点  链路对（真 DSoftBus）  → 端点不是原生 App
+③ 原生 App ↔ 原生 App 走 DSoftBus   ← 缺的是这个
+```
+
+**⇒ 两条各自成立，但拼不成③。** 这正是我们**不声称**的东西。
+
+### 追问「那 2026-10 为什么又 `found=0`？」
+
+> **因为换了网络模式。**
+>
+> 09-16 那次两个节点在 `192.168.10.0/24` 上能互相 ping 通（`0% packet loss`），
+> 所以 CoAP 发现能跨过去；10-30 改成 `Socket` 模式后对端不可达，`found=0`。
 >
 > **⇒ 这是宿主 + QEMU 网络的限制，不是代码问题，也不是 DSoftBus 本身。**
 
 ### 边界
 
 > **我们不说「原生 OpenHarmony 分布式协商已完成」。**
+>
+> 说法限定为两条 —— **这两条不是同一件事**：**「DSoftBus 链路在兼容评估环境打通」**，
+> **「原生 App 的端到端协商走 TCP 桥」**；**两者的交叉点未做。**
+>
 > 有真机时代码路径已就绪、预期可突破 —— **但我们没有真机，所以不声称它一定能行。**
 
 ---
-
 ## Q3：你的可靠性证据是否支撑「可信锁定」？
 
 ### 30 秒版
