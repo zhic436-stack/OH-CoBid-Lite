@@ -1,5 +1,7 @@
 # 1-1 仪器标定：A-G1 FAIL（按裁定立即停）
 
+> 原名：`1-1-仪器标定-A-G1-FAIL.md`（2026-11-01 改名为 ASCII，内容未变）
+
 > 2026-09-25。零成本、未调用任何模型。**未进入 structural readiness 基线** ， 因为 A-G1 未通过。
 > 裁定原文：「如果 A-G1 不能逐字节复现历史 prompt_prefix_hashes，立即停。」
 > 交付：`context_metrics.py`（只读仪器）、`context_manager.py`（增 layout + 角色感知哈希）、`worker_runtime.py`（抽 `build_brief` 纯函数）。

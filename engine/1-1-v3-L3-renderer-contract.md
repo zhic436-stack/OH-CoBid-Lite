@@ -2,7 +2,7 @@
 
 > 状态：**待评审**。评审通过前**不写** `context_manager.py`。
 > 本文件只定义输入/输出与不变量，**不改变任何行为**（零代码改动）。
-> 上游：`1-1-v3-L3-epoch-segment-方案设计.md`（§1–§15）；机制层实现 `epoch_state.py`（V1–V5 已全过）。
+> 上游：`1-1-v3-l3-epoch-segment-design.md`（§1–§15）；机制层实现 `epoch_state.py`（V1–V5 已全过）。
 
 ---
 

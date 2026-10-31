@@ -1,6 +1,6 @@
 """L3 / epoch-segment：State Segment 的确定性实现（纯函数层）。
 
-内部不变式（用户 2026-09-25 裁定，见 1-1-v3-L3-epoch-segment-方案设计.md 第 13 节）：
+内部不变式（用户 2026-09-25 裁定，见 1-1-v3-l3-epoch-segment-design.md 第 13 节）：
   I-A 只有 Snapshot 有权压缩历史状态：段内 delta 只准追加最小差分，禁止折叠；
   I-B Snapshot 是 state，不是 compressed log：只存"当前是什么样"，
       不存"这期间都发生过什么"；完整审计历史留在 Event Log；

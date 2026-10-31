@@ -1,5 +1,7 @@
 # P0 · 可恢复的 Run 持久化（run_store）
 
+> 原名：`P0-可恢复Run.md`（2026-11-01 改名为 ASCII，内容未变）
+
 > 2026-09-23 实施。**范围严格限定在 P0**：只做"可恢复的 Run 持久化"。
 > 没有做 planner_dispatch / workboard / resource_locks / workspace ， 那些是 P1。
 > 零新增第三方依赖（纯标准库；判据 8 由 AST 扫描自动验证）。

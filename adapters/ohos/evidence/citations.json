@@ -88,7 +88,7 @@
     {
       "id": "bridge-six-criteria",
       "claim": "桥通道现行验收判据：六项跑前预登记判据全部 PASS",
-      "doc": "docs/通信底座冻结-v1.0.md",
+      "doc": "docs/transport-base-freeze-v1.0.md",
       "dir": "adapters/ohos/evidence/qemu-runs/20260916-200336-bridge",
       "expect": [
         {

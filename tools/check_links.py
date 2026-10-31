@@ -85,7 +85,7 @@ def scan_links(mds):
 
 #: 反引号里写成文件名的路径：`src/ohcobid/validation/self_proving.py`
 #:
-#: **为什么加这一条**：2026-10-26 核对 外部评审意见汇总.md 的引用时，
+#: **为什么加这一条**：2026-10-26 核对 external-review-summary.md 的引用时，
 #: 手工跑了一遍「文档提到 39 个文件路径，它们真的存在吗」—— 结果全在。
 #: 但那是**临时写脚本跑的**，下次没人跑就不知道了。
 #: 现有的 LINK_RE 只查 markdown 链接 `[x](y)`，查不到反引号里写的路径，
@@ -107,9 +107,9 @@ BACKTICK_PATH_RE = re.compile(
 #: 这些文档里提到某个文件，就是在说「证据在这儿」，写错就是真问题。
 PATH_CHECKED_DOCS = (
     "docs/evidence/",
-    "docs/外部评审意见汇总.md",
-    "docs/外部评审意见汇总.md",
-    "docs/鸿蒙适配意见索引.md",
+    "docs/external-review-summary.md",
+    "docs/external-review-summary.md",
+    "docs/harmony-adaptation-index.md",
     "docs/OPEN-ITEMS.md",
     "docs/evidence/SELF-PROVING-EXPERIMENT.md",
 )
@@ -170,7 +170,7 @@ def scan_backtick_paths(mds):
             if os.path.basename(raw).lower() in index:
                 continue
             # **占位符模式（`_fire_rNNN.py` 这种）不是文件名，放过。**
-            # 2026-10-27：`外部评审意见汇总.md` 有一句「会看到很多 `_fire_rNNN.py`」——
+            # 2026-10-27：`external-review-summary.md` 有一句「会看到很多 `_fire_rNNN.py`」——
             # 那是在描述**一类**文件，不是引用某一个。
             if any(ch.isupper() and raw.upper() == raw for ch in ()) or "*" in raw \
                     or any(p in raw for p in ("NNN", "XXX", "nnn", "xxx")):

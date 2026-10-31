@@ -155,7 +155,7 @@ def _sha_role(role, content):
 
     ★ 2026-09-25 裁定：**前缀不变量只能定义在 (role, content) 消息序列上，
       不能定义在"拼接后的正文"上**——Chat API 的 role 与消息边界由 provider 的
-      chat template 序列化，其 token 形态我们无法观测（见 1-1-v2-方案设计.md §11.0）。
+      chat template 序列化，其 token 形态我们无法观测（见 1-1-v2-design.md §11.0）。
       仅哈希 content 会把 system/user 的同文本误判成同一条消息。
     v1 的 prefix_hashes（仅 content）**保持不动**，用于历史逐字节复现。
     """

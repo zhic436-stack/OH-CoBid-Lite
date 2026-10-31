@@ -1,5 +1,7 @@
 # 使用手册（本项目怎么用）
 
+> 原名：`使用手册.md`（2026-11-01 改名为 ASCII，内容未变）
+
 > 环境：Windows + PowerShell（本手册命令均按 PowerShell 写；bash 等价写法见 §7）。
 > 需要 Python **3.10+**。运行时序：先设 `PYTHONPATH`，再执行。
 >
@@ -252,4 +254,4 @@ QEMU DSoftBus 桥，生成新名称的 `results/l4-dsoftbus-*.json`、中继元�
 
 ---
 
-相关：[文档导航](README.md) ｜ [演示剧本](../review/demo_plan.md) ｜ [Phase 2-A 报告](../phase2A-report.md) ｜ [通信底座冻结](../通信底座冻结-v1.0.md)
+相关：[文档导航](README.md) ｜ [演示剧本](../review/demo_plan.md) ｜ [Phase 2-A 报告](../phase2A-report.md) ｜ [通信底座冻结](../transport-base-freeze-v1.0.md)

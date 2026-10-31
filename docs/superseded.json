@@ -4,13 +4,13 @@
   "_why": "2026-10-27 连续栽了三次：改了 PPT 但 README 首屏还指着旧的；改了版本号但两份材料不一致；证据没搬进交付物。前两次都是「改了 A 忘了指向 A 的 B」。",
   "superseded": [
     {
-      "file": "docs/assets/OH-CoBid-展示-文字版.pptx",
+      "file": "docs/assets/ohcobid-deck-text.pptx",
       "superseded_by": "deliverables/OH-CoBid-展示-当前版.pptx",
       "reason": "内容过期：重定位之前的稿子，缺原生层 / 形式化 / 对抗测试",
       "marked_at": "2026-10-27"
     },
     {
-      "file": "docs/assets/OH-CoBid-展示-图片版.pptx",
+      "file": "docs/assets/ohcobid-deck-image.pptx",
       "superseded_by": "deliverables/OH-CoBid-展示-当前版.pptx",
       "reason": "内容过期：纯图版，文字内容同样是旧定位",
       "marked_at": "2026-10-27"

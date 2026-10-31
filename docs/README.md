@@ -151,14 +151,14 @@
 | **C** | `C12-GATEWAY-RUN-RESULT.md` · `C13-DEVICE-LIST-VERIFIED.md` · `C13-REALTIME-REFRESH-BLOCKER.md` · `C14-C15-DUAL-EMULATOR-RESULT.md` · `C17-DUAL-EMULATOR-PROBE.md` | 网关与双模拟器排查 |
 | **D** | `D20-HILOG-MIGRATION.md` · `D22-HISYSEVENT-FINDING.md` | 日志系统迁移 |
 | **F** | `F5-UNREACHABLE-VS-F3.md` · `F4-…` | 不可达性分析 |
-| **P** | `P1A-Plan-Lock-DAG.md` · `P1B-…` · `P1C-Worker-Runtime.md` · `P1D-交叉验收.md` | 编排引擎分阶段 |
+| **P** | `P1A-Plan-Lock-DAG.md` · `P1B-…` · `P1C-Worker-Runtime.md` · `p1d-cross-acceptance.md` | 编排引擎分阶段 |
 
 **这些不是「正文」，是证据链的一部分** —— 每条对外主张都要指得到「当时是怎么验的」。
 
 ### 评审往返
 
-`REVIEW-10-RESPONSE.md` · `REVIEW-RESPONSE.md` · `外部评审意见汇总.md` ·
-`鸿蒙适配意见索引.md` · `CORRECTION-UNDETECTED-RATE.md` · `DEFENSE-QA-15.md`
+`REVIEW-10-RESPONSE.md` · `REVIEW-RESPONSE.md` · `external-review-summary.md` ·
+`harmony-adaptation-index.md` · `CORRECTION-UNDETECTED-RATE.md` · `DEFENSE-QA-15.md`
 
 **「被指出问题 → 怎么改的」的记录。** 想核对某条改了没有时再翻。
 
@@ -176,7 +176,7 @@
 `AI-COMPANY-VISION.md` · `ROADMAP.md` · `DISTRIBUTED-DEMO-PLAN.md` ·
 `PPT-TEMPLATE-CONTENT.md` · `PPT-TEXT-FIX.md` · `demo_plan.md` · `experiment_spec.md` ·
 `protocol.md` · `architecture.md` · `ohos_native_design.md` · `openharmony-base-plan.md` ·
-`使用手册.md` · `实验元数据自证.md` · `通信底座冻结-v1.0.md` · `ATOMGIT-REPO-SETTINGS.md` ·
+`user-manual.md` · `experiment-metadata-selfproof.md` · `transport-base-freeze-v1.0.md` · `ATOMGIT-REPO-SETTINGS.md` ·
 `DELIVERABLE-HAP-SYNCED.md` · `IMPLEMENTATION-NOTES.md` · `3B-CROSS-NODE-AGENT-REAL.md` ·
 `3B-DEVICE-INITIATED-P2P.md` · `EVIDENCE-FIELD-EXPLAINERS.md` · `MAIN-EXPERIMENT-TWO-RUNS.md` ·
 `PER-CATEGORY-BREAKDOWN.md` · `UNANSWERABLE-TASKSET.md` · `VDR-THRESHOLD-SENSITIVITY.md` ·

@@ -1,5 +1,7 @@
 # CoBid-Desk 借鉴矩阵 · 总矩阵与 Build/Borrow/Adapt/Reject 决策图
 
+> 原名：`00-总矩阵与决策图.md`（2026-11-01 改名为 ASCII，内容未变）
+
 > 研究轮（2026-09-23）。**只研究不写代码**；未改动 `D:\CoBid-Desk` 现有任何文件，未触碰冻结的 `D:\OH-CoBid-Lite`。
 > 单项目原文卡片在 `cards/`。证据强度定义：`SOURCE VERIFIED` = 真读到实现该机制的源码文件；`DOC VERIFIED` = 只读到官方文档；`README ONLY` = 只有 README；`UNVERIFIED` = 未能核实。
 > **硬规定：`README ONLY` 及以下的条目，采用方式不得判为「直接再用」。**

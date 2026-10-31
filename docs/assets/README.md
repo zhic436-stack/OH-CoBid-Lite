@@ -11,9 +11,9 @@
 
 | 文件 | 说明（**旧版，仅留档**）|
 |---|---|
-| [`OH-CoBid-展示-图片版.pptx`](OH-CoBid-展示-图片版.pptx) | 旧版（仅留档）· 17 页纯渲染图，版式由外部设计。 |
+| [`ohcobid-deck-image.pptx`](ohcobid-deck-image.pptx) | 旧版（仅留档）· 17 页纯渲染图，版式由外部设计。 |
 | [`OH-CoBid-deck.pptx`](OH-CoBid-deck.pptx) | 旧版（仅留档）· 14 页早期简版，`tools/make_deck.py` 的输出。 |
-| [`OH-CoBid-展示-文字版.pptx`](OH-CoBid-展示-文字版.pptx) | 旧版（仅留档）· 17 页可检索文字版。 |
+| [`ohcobid-deck-text.pptx`](ohcobid-deck-text.pptx) | 旧版（仅留档）· 17 页可检索文字版。 |
 
 ### 这两份是什么、不是什么
 

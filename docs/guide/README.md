@@ -7,4 +7,4 @@
 - [`DEMO-SCRIPT.md`](DEMO-SCRIPT.md)
 - [`DEVICE-RUNBOOK.md`](DEVICE-RUNBOOK.md)
 - [`REAL-DEVICE-RUNBOOK.md`](REAL-DEVICE-RUNBOOK.md)
-- [`使用手册.md`](使用手册.md)
+- [`user-manual.md`](user-manual.md)

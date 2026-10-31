@@ -1,5 +1,7 @@
 # 1-1 v3 方案设计：L3 / epoch-segment 上下文布局
 
+> 原名：`1-1-v3-L3-epoch-segment-方案设计.md`（2026-11-01 改名为 ASCII，内容未变）
+
 > 状态：**设计稿，待裁定**。本文只设计，不含施工授权。
 > v1 的 dry-run 一脉永久降级为 historical approximate analysis only；
 > 精确 structural readiness baseline **只从 event schema v2 之后的新真实运行开始积累**。

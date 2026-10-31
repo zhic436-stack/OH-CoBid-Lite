@@ -1,5 +1,7 @@
 # P1-D · 交叉验收（程序预验收 → 异构独立 Reviewer → Objection/Evidence → 有界 Repair → Evidence 重验 → 程序裁决）
 
+> 原名：`P1D-交叉验收.md`（2026-11-01 改名为 ASCII，内容未变）
+
 > 2026-09-23 实施。**范围按用户发令卡死**：不碰 P1-A 的 EMPTY、不扩 provider、不做 UI、不做历史评分。
 
 ## 一、流程与权力结构

@@ -109,7 +109,7 @@ importlib.reload(pd)
 cases = [
     ("CLI 入口文件", False), ("ProjectRunner 调用点", False), ("相关源文件", False),
     ("tests/test_cli.py", True), ("tests/", True), (".", False),
-    ("cli.py", True), ("1-1-v1-冻结结果.md", True), ("**/*.py", False),
+    ("cli.py", True), ("1-1-v1-freeze-result.md", True), ("**/*.py", False),
     ("tests/*.py", False),
 ]
 for tok, want in cases:

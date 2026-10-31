@@ -37,7 +37,7 @@
 - **环境**：openEuler Embedded 22.03-LTS-SP4 + DSoftBus 3.1 兼容栈 + QEMU + LD_PRELOAD shim。
   **不是 OpenHarmony 真机。**
 - **通信底座**：tag `bridge-channel-v1.0-verified`（commit `cb285c3`），六项预登记判据全 PASS，
-  见 `docs/通信底座冻结-v1.0.md`。
+  见 `docs/transport-base-freeze-v1.0.md`。
 - **完整性**：180 / 180 逐运行记录；覆盖 30 个 task_id；每方法各 30 次；
   180 / 180 条记录带 `actual_llm_calls` 与 `llm_calls_source="runtime_log"`。
 

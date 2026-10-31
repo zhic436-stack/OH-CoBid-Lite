@@ -20,9 +20,9 @@
 | `D:/OH-CoBid-Lite/docs/README.md` | **REWRITE** | 需按 registry 重写 |
 | `D:/OH-CoBid-Lite/docs/retrospective.md` | **REWRITE** | 需按 registry 重写 |
 | `D:/OH-CoBid-Lite/docs/retrospective.md` | **REWRITE** | 需按 registry 重写 |
-| `D:/OH-CoBid-Lite/docs/guide/使用手册.md` | **REWRITE** | 需按 registry 重写 |
+| `D:/OH-CoBid-Lite/docs/guide/user-manual.md` | **REWRITE** | 需按 registry 重写 |
 | `D:/OH-CoBid-Lite/docs/合规缺口清单.md` | **REWRITE** | 需按 registry 重写 |
-| `D:/OH-CoBid-Lite/docs/通信底座冻结-v1.0.md` | **REWRITE** | 需按 registry 重写 |
+| `D:/OH-CoBid-Lite/docs/transport-base-freeze-v1.0.md` | **REWRITE** | 需按 registry 重写 |
 | `D:/OH-CoBid-Lite/docs/HARMONYOS-EVIDENCE.md` | **REWRITE** | 需按 registry 重写 |
 | `D:/OH-CoBid-Lite/docs/assets/README.md` | **REWRITE** | 需按 registry 重写 |
 | `D:/OH-CoBid-Lite/deliverables/README.md` | **REWRITE** | 需按 registry 重写 |

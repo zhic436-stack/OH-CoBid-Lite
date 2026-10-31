@@ -1,5 +1,7 @@
 # P1-B · workboard + resource_locks（原子认领 + lease + 资源锁 + 防死锁 + 故障接管）
 
+> 原名：`P1B-认领与资源锁.md`（2026-11-01 改名为 ASCII，内容未变）
+
 > 2026-09-23 实施。**范围卡死**：不碰 Worker、不碰模型资格、不碰 P1-A。
 > 用标准库 `sqlite3` 做唯一权威状态源。**全程 0 次模型调用、0 token、0 新增第三方依赖。**
 
@@ -10,7 +12,7 @@
 | `workboard.py` | Task 状态机 + 原子认领 + lease + 过期接管 + 依赖门禁（CLI：init/load/claim/move/release/expired/state） |
 | `resource_locks.py` | 资源占用权：规范化 + 排序 + 单事务 all-or-nothing + lease 接管（CLI：acquire/release/holders/expired/reap） |
 | `test_p1b.py` | 13 项离线验收（覆盖用户预登记的 10 条判据，含真子进程并发） |
-| `demo_p1b.py` / `P1B-演示.txt` | 答辩用并发演示 |
+| `demo_p1b.py` / `p1b-demo.txt` | 答辩用并发演示 |
 
 ## 二、两个概念、一个权威
 

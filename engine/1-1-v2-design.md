@@ -1,5 +1,7 @@
 # 1-1 v2 方案设计：Stable Prefix / Dynamic Suffix
 
+> 原名：`1-1-v2-方案设计.md`（2026-11-01 改名为 ASCII，内容未变）
+
 > 状态：**D1–D4 已裁定（2026-09-25）；v2a 已取消；下一步 = 零成本仪器标定。**
 > §11.0 = 对本报告一处论证的**更正**（一条结论降级为 UNVERIFIED）；§13 = L3 方向性约束；§14 = 记忆分层规则。
 > 发令原文要点（2026-09-24）：只研究 Stable Prefix / Dynamic Suffix；不调 W/N、不改 Worker 行为目标、不修 unrelated bug；

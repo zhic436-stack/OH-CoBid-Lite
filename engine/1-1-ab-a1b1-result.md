@@ -1,5 +1,7 @@
 # 1-1 A/B 第一批结果（A1 / B1）
 
+> 原名：`1-1-AB-A1B1-结果.md`（2026-11-01 改名为 ASCII，内容未变）
+
 **预登记配置**：layered-context@2 / estimated_token_budget=600 / max_items=6。**跑完未做任何调参。**
 **两臂**：A1 = legacy-full-history@1，B1 = layered-context@2。同任务、同模型（deepseek-chat）、同 seed、同上限 12 步。
 

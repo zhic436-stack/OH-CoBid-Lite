@@ -1,5 +1,7 @@
 # 第一条真实跑通：两次真实运行 vs 预登记判据
 
+> 原名：`闭环验证-第一轮结论.md`（2026-11-01 改名为 ASCII，内容未变）
+
 判据见 `bug_run1_criteria.md`（跑之前写死）。原始结果：`bug_run1.json` / `bug_run2.json`。
 机器核查器：`sandbox/check_port_fix.py`；命令证据：`python sandbox/check_port_fix.py`。
 

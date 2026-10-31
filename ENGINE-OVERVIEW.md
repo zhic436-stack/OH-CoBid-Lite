@@ -79,7 +79,7 @@ Critic 必须与 Planner 不同模型家族，Critic 之间也两两不同。同
 **3. 权限分离：模型管认知，程序管权限。**
 规划阶段与验收阶段分开跑。模型说「完成」不算完成，验收器独立判断，而且有上限，每个任务最多问它 4 次，
 实测 `[1,1,1,1]`（`engine/EVIDENCE-RUNS/r191/closure-24of24.log`）。
-`engine/review_gate.py`、`engine/docs/P1A-Plan-Lock到DAG.md`、`engine/docs/P1D-交叉验收.md`
+`engine/review_gate.py`、`engine/docs/P1A-Plan-Lock到DAG.md`、`engine/docs/p1d-cross-acceptance.md`
 
 **4. 终态只提交一次，而且有测试守着。**
 终态写入的权威只有一条路径，状态机是传递的，不允许两个地方各自宣布「完成」。
@@ -88,10 +88,10 @@ Critic 必须与 Planner 不同模型家族，Critic 之间也两两不同。同
 **5. 跑挂了的 run 能续，且不许悄悄续错。**
 恢复走 `workflow_fingerprint`：代码变了，旧 run 会被拒绝静默恢复，逼你显式处理。
 这条很硬，也最容易被人忽略。
-`engine/vdc_resumable.py`、`engine/docs/P0-可恢复Run.md`、`engine/docs/P0-真实恢复验收.md`
+`engine/vdc_resumable.py`、`engine/docs/p0-resumable-run.md`、`engine/docs/p0-real-recovery-acceptance.md`
 
 **6. 认领与资源锁串行化，多 Worker 抢不到同一份东西。**
-`engine/resource_locks.py`、`engine/docs/P1B-认领与资源锁.md`
+`engine/resource_locks.py`、`engine/docs/p1b-claim-and-resource-lock.md`
 
 **7. 回放保真：同一轨迹重跑，结果可统一。**
 不是「大概一样」，是有专门的保真测试与轨迹规范化层。
@@ -123,7 +123,7 @@ CLI 入口形态唯一、每条已解决的异议都要有 `coverage` 指派。
 **14. 规模摆在这：414 个 Python 文件 / 55,302 行；84 个测试文件；159 篇文档。**
 `engine/` 目录，自己数。没算 `_fire_r*.py` 那些一次性的驱动脚本。
 
-**15. 失败也留在仓库里。** 一份 15.3KB 的自曝报告 `engine/1-1-仪器标定-A-G1-FAIL.md`，
+**15. 失败也留在仓库里。** 一份 15.3KB 的自曝报告 `engine/1-1-calibration-a-g1-fail.md`，
 加上冷启动死锁的修复记录（0.9333 → 1.0000）。把翻车过程写清楚，后面的人少走一遍。
 
 **16. 发布前扫凭据，命中就替换并留痕。** 这次装载的时候扫出一个真实 provider key，

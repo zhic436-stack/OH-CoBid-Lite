@@ -5468,7 +5468,7 @@
     },
     {
       "claim_id": "CLAIM-191",
-      "exact_claim": "见 `docs/通信底座冻结-v1.0.md`。",
+      "exact_claim": "见 `docs/transport-base-freeze-v1.0.md`。",
       "normalized_claim": null,
       "source": "document_line",
       "source_path": ".codex-build/clone-audit/docs/phase2A-report.md",
@@ -5972,7 +5972,7 @@
     },
     {
       "claim_id": "CLAIM-209",
-      "exact_claim": "| [`通信底座冻结-v1.0.md`](通信底座冻结-v1.0.md) | **主入口**：冻结范围 7 项 / 六项预登记判据 / 实测数字链 / 四层根因分类 / 遗留项 / 引用规则 |",
+      "exact_claim": "| [`transport-base-freeze-v1.0.md`](transport-base-freeze-v1.0.md) | **主入口**：冻结范围 7 项 / 六项预登记判据 / 实测数字链 / 四层根因分类 / 遗留项 / 引用规则 |",
       "normalized_claim": null,
       "source": "document_line",
       "source_path": ".codex-build/clone-audit/docs/README.md",
@@ -6028,7 +6028,7 @@
     },
     {
       "claim_id": "CLAIM-211",
-      "exact_claim": "| [`通信底座冻结-v1.0.md`](通信底座冻结-v1.0.md) | 工程故事主线：四层根因 + 两次观测层假象 |",
+      "exact_claim": "| [`transport-base-freeze-v1.0.md`](transport-base-freeze-v1.0.md) | 工程故事主线：四层根因 + 两次观测层假象 |",
       "normalized_claim": null,
       "source": "document_line",
       "source_path": ".codex-build/clone-audit/docs/README.md",
@@ -6056,7 +6056,7 @@
     },
     {
       "claim_id": "CLAIM-212",
-      "exact_claim": "├── 通信底座冻结-v1.0.md          通信底座冻结清单与验收证据",
+      "exact_claim": "├── transport-base-freeze-v1.0.md          通信底座冻结清单与验收证据",
       "normalized_claim": null,
       "source": "document_line",
       "source_path": ".codex-build/clone-audit/docs/README.md",
@@ -11544,7 +11544,7 @@
     },
     {
       "claim_id": "CLAIM-408",
-      "exact_claim": "见 `docs/通信底座冻结-v1.0.md`。",
+      "exact_claim": "见 `docs/transport-base-freeze-v1.0.md`。",
       "normalized_claim": null,
       "source": "document_line",
       "source_path": ".codex-build/clone-final/docs/phase2A-report.md",
@@ -12048,7 +12048,7 @@
     },
     {
       "claim_id": "CLAIM-426",
-      "exact_claim": "| [`通信底座冻结-v1.0.md`](通信底座冻结-v1.0.md) | **主入口**：冻结范围 7 项 / 六项预登记判据 / 实测数字链 / 四层根因分类 / 遗留项 / 引用规则 |",
+      "exact_claim": "| [`transport-base-freeze-v1.0.md`](transport-base-freeze-v1.0.md) | **主入口**：冻结范围 7 项 / 六项预登记判据 / 实测数字链 / 四层根因分类 / 遗留项 / 引用规则 |",
       "normalized_claim": null,
       "source": "document_line",
       "source_path": ".codex-build/clone-final/docs/README.md",
@@ -12104,7 +12104,7 @@
     },
     {
       "claim_id": "CLAIM-428",
-      "exact_claim": "| [`通信底座冻结-v1.0.md`](通信底座冻结-v1.0.md) | 工程故事主线：四层根因 + 两次观测层假象 |",
+      "exact_claim": "| [`transport-base-freeze-v1.0.md`](transport-base-freeze-v1.0.md) | 工程故事主线：四层根因 + 两次观测层假象 |",
       "normalized_claim": null,
       "source": "document_line",
       "source_path": ".codex-build/clone-final/docs/README.md",
@@ -12132,7 +12132,7 @@
     },
     {
       "claim_id": "CLAIM-429",
-      "exact_claim": "├── 通信底座冻结-v1.0.md          通信底座冻结清单与验收证据",
+      "exact_claim": "├── transport-base-freeze-v1.0.md          通信底座冻结清单与验收证据",
       "normalized_claim": null,
       "source": "document_line",
       "source_path": ".codex-build/clone-final/docs/README.md",
@@ -17648,7 +17648,7 @@
     },
     {
       "claim_id": "CLAIM-626",
-      "exact_claim": "见 `docs/通信底座冻结-v1.0.md`。",
+      "exact_claim": "见 `docs/transport-base-freeze-v1.0.md`。",
       "normalized_claim": null,
       "source": "document_line",
       "source_path": ".codex-build/clone-fixed/docs/phase2A-report.md",
@@ -18152,7 +18152,7 @@
     },
     {
       "claim_id": "CLAIM-644",
-      "exact_claim": "| [`通信底座冻结-v1.0.md`](通信底座冻结-v1.0.md) | **主入口**：冻结范围 7 项 / 六项预登记判据 / 实测数字链 / 四层根因分类 / 遗留项 / 引用规则 |",
+      "exact_claim": "| [`transport-base-freeze-v1.0.md`](transport-base-freeze-v1.0.md) | **主入口**：冻结范围 7 项 / 六项预登记判据 / 实测数字链 / 四层根因分类 / 遗留项 / 引用规则 |",
       "normalized_claim": null,
       "source": "document_line",
       "source_path": ".codex-build/clone-fixed/docs/README.md",
@@ -18208,7 +18208,7 @@
     },
     {
       "claim_id": "CLAIM-646",
-      "exact_claim": "| [`通信底座冻结-v1.0.md`](通信底座冻结-v1.0.md) | 工程故事主线：四层根因 + 两次观测层假象 |",
+      "exact_claim": "| [`transport-base-freeze-v1.0.md`](transport-base-freeze-v1.0.md) | 工程故事主线：四层根因 + 两次观测层假象 |",
       "normalized_claim": null,
       "source": "document_line",
       "source_path": ".codex-build/clone-fixed/docs/README.md",
@@ -18236,7 +18236,7 @@
     },
     {
       "claim_id": "CLAIM-647",
-      "exact_claim": "├── 通信底座冻结-v1.0.md          通信底座冻结清单与验收证据",
+      "exact_claim": "├── transport-base-freeze-v1.0.md          通信底座冻结清单与验收证据",
       "normalized_claim": null,
       "source": "document_line",
       "source_path": ".codex-build/clone-fixed/docs/README.md",
@@ -22296,7 +22296,7 @@
     },
     {
       "claim_id": "CLAIM-792",
-      "exact_claim": "**docs/**：`README.md`（文档导航 98 行）、`architecture.md`（130 行）、`通信底座冻结-v1.0.md`（113 行）、`鸿蒙终端接入证据.md`（140 行）等",
+      "exact_claim": "**docs/**：`README.md`（文档导航 98 行）、`architecture.md`（130 行）、`transport-base-freeze-v1.0.md`（113 行）、`鸿蒙终端接入证据.md`（140 行）等",
       "normalized_claim": null,
       "source": "document_line",
       "source_path": ".project_memory/知识移交总纲.md",
@@ -27252,7 +27252,7 @@
     },
     {
       "claim_id": "CLAIM-969",
-      "exact_claim": "见 `docs/通信底座冻结-v1.0.md`。",
+      "exact_claim": "见 `docs/transport-base-freeze-v1.0.md`。",
       "normalized_claim": null,
       "source": "document_line",
       "source_path": "docs/phase2A-report.md",
@@ -27756,7 +27756,7 @@
     },
     {
       "claim_id": "CLAIM-987",
-      "exact_claim": "| [`通信底座冻结-v1.0.md`](通信底座冻结-v1.0.md) | **主入口**：冻结范围 7 项 / 六项预登记判据 / 实测数字链 / 四层根因分类 / 遗留项 / 引用规则 |",
+      "exact_claim": "| [`transport-base-freeze-v1.0.md`](transport-base-freeze-v1.0.md) | **主入口**：冻结范围 7 项 / 六项预登记判据 / 实测数字链 / 四层根因分类 / 遗留项 / 引用规则 |",
       "normalized_claim": null,
       "source": "document_line",
       "source_path": "docs/README.md",
@@ -27812,7 +27812,7 @@
     },
     {
       "claim_id": "CLAIM-989",
-      "exact_claim": "| [`通信底座冻结-v1.0.md`](通信底座冻结-v1.0.md) | 工程故事主线：四层根因 + 两次观测层假象 |",
+      "exact_claim": "| [`transport-base-freeze-v1.0.md`](transport-base-freeze-v1.0.md) | 工程故事主线：四层根因 + 两次观测层假象 |",
       "normalized_claim": null,
       "source": "document_line",
       "source_path": "docs/README.md",
@@ -27840,7 +27840,7 @@
     },
     {
       "claim_id": "CLAIM-990",
-      "exact_claim": "├── 通信底座冻结-v1.0.md          通信底座冻结清单与验收证据",
+      "exact_claim": "├── transport-base-freeze-v1.0.md          通信底座冻结清单与验收证据",
       "normalized_claim": null,
       "source": "document_line",
       "source_path": "docs/README.md",
