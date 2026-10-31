@@ -80,7 +80,7 @@
 
 | 不能写 | 准确说法 |
 |---|---|
-| 「OpenHarmony 原生分布式协商验证通过」| **跨设备协商走 TCP 桥**；DSoftBus 会话**未打通** |
+| 「OpenHarmony 原生分布式协商验证通过」| **跨设备协商走 TCP 桥**（不是同一件事）；DSoftBus 会话**未打通** |
 | 「设备间通过 DSoftBus 通信」| 同上 |
 | 「真机验证」| 全部实测在**模拟器**（OpenHarmony 7.0.0.105 / API 26 / x86_64）|
 
@@ -116,8 +116,8 @@ D_suspended_then_resolved: ArkTS isGenuinelyResolved()=False, Python=True
 
 | # | 缺陷 | 后果 |
 |---|---|---|
-| 1 | ArkTS / C 的 `is_genuinely_resolved` 看 `status == RESOLVED` | `RESOLVED` 后必然 `ARCHIVED` ⇒ **恒为 false** |
-| 2 | ArkTS / C 的 `blocks_lock` 看 `status == VALIDATED` | **归档后不再阻断** ⇒ **核心不变量在设备端失效** |
+| 1 | ArkTS / C 的 `is_genuinely_resolved` 用 `status == RESOLVED` 判定 | 完整生命周期走完后 `status` 已是 `ARCHIVED`，判定取值为假。复现见 `tests/test_vdr_behavior_conformance.py` 场景 A |
+| 2 | ArkTS / C 的 `blocks_lock` 用 `status == VALIDATED` 判定 | 异议归档后判定取值为假，核心不变量在设备端不成立。复现见同文件场景 B / C |
 
 **根因**：Python 在 2026-10-28 修过缺陷 1（注释里写着「它永远返回 False」），
 **ArkTS 与 C 当时都没同步**。
@@ -148,7 +148,7 @@ D_suspended_then_resolved: ArkTS isGenuinelyResolved()=False, Python=True
 ### 边界
 
 **15 条全过 = 这五种场景下三套实现行为一致。**
-**不等于所有输入组合都已形式化证明等价。**
+**不等于所有输入组合都已形式化证明等价**（本次覆盖 5 组输入，见 `tests/test_vdr_behavior_conformance.py` 的 `SCENARIOS`）。
 
 ---
 
