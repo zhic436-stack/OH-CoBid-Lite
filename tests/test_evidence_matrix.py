@@ -89,9 +89,30 @@ def test_matrix_keeps_the_freeze_boundary() -> None:
 
 
 def test_matrix_does_not_claim_dsoftbus_is_working() -> None:
-    """**不许**把 DSoftBus 说成已打通 —— 这是全项目最容易被误读的一条。"""
+    """DSoftBus 必须写成「兼容评估环境已打通、OpenHarmony 硬件未验证」。
+
+    ⚠️ **2026-10-31 修正了这条断言本身。**
+
+    原来它要求「必须明写未打通」，并禁止出现「已打通」——
+    但 `adapters/ohos/evidence/qemu-runs/run-20260916-092052/` 里有一份
+    **机器可读的成功记录**（`l3-report.json` 全部 `ok: true`：
+    hichain 配对成功、会话两端建立、双向收发 payload 完整）。
+
+    **⇒ 那条断言在强制一个假话，而且它挡住了纠正。**
+    正确的边界不是「未打通」，是「**打通了，但不在 OpenHarmony 硬件上**」。
+    """
     text = MATRIX.read_text(encoding="utf-8")
-    # 允许出现「未打通」，但一旦出现「已打通 / 已完成」而没有「未」就是错的
-    assert "未打通" in text, "总表必须明写 DSoftBus 会话未打通"
-    for bad in ("DSoftBus 已打通", "DSoftBus 会话已打通", "软总线已打通"):
+    # ① 必须写清「兼容环境已打通」这件事
+    assert "DSoftBus" in text, "总表没提 DSoftBus"
+    assert ("兼容" in text) or ("评估环境" in text), (
+        "总表必须写明 DSoftBus 那次的运行环境是**兼容 / 评估环境**，不是官方硬件"
+    )
+    # ② **不许**把它说成 OpenHarmony 硬件上打通
+    for bad in ("OpenHarmony 硬件上打通", "真机上打通", "鸿蒙真机已打通"):
         assert bad not in text, f"总表出现不能声明的说法：{bad}"
+    # ③ 也不许反过来继续写「会话未打通」—— 那是低报
+    assert "会话未打通" not in text, (
+        "总表还在写「DSoftBus 会话未打通」，但 2026-09-16 那次是成功的"
+        "（run-20260916-092052/l3-report.json 全部 ok:true）。"
+        "⇒ 改成「兼容评估环境已打通、OpenHarmony 硬件未验证」。"
+    )

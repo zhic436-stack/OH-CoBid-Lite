@@ -66,7 +66,7 @@
 |---|---|---|
 | **原生 OpenHarmony App（模拟器）** | ✅ 真编译、真安装、真前台 | `install bundle successfully` → `#FOREGROUND` |
 | **QEMU + DSoftBus 兼容栈** | ✅ softbus 服务能起，publish/subscribe 返回 0 | `docs/OPEN-ITEMS.md` 第二十二节 |
-| **DSoftBus 会话（跨设备）** | ❌ **未打通** —— 四种网络模式都试过 | 同上，第二十二~二十四节 |
+| **DSoftBus 会话（跨节点）** | ✅ **兼容评估环境已打通**（配对+会话+双向收发 `ok:true`）；⚠️ 硬件未验证 | `adapters/ohos/evidence/qemu-runs/run-20260916-092052/l3-report.json` |
 | **跨设备协商** | ✅ 走 TCP 桥，`diff_count = 0` | `docs/3B-DEVICE-INITIATED-P2P.md` |
 
 ### 根因（这一段的依据在 [`OPEN-ITEMS.md`](OPEN-ITEMS.md) 第二十二~二十四节）

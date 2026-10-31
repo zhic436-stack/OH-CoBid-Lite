@@ -20,12 +20,15 @@ OH-CoBid-Lite 面向多设备协同场景，研究多 Agent 在分布式环境�
 
 **系统实现边界**
 
-项目已完成**原生 OpenHarmony App 在模拟器中**的编译、安装和前台运行验证；
-QEMU 环境已验证 **DSoftBus 兼容栈启动**（服务能起、publish/subscribe 返回成功）。
+项目已完成**原生 OpenHarmony App 在模拟器中**的编译、安装和前台运行验证。
 
-**跨设备协商目前通过 TCP 桥实现，DSoftBus 会话尚未打通 —— 这是两条不同的东西，不合成一句。**
+**DSoftBus 跨节点会话已打通** —— openEuler Embedded 22.03 + DSoftBus 3.1 的两个 QEMU 节点
+（私网 `192.168.10.0/24` 互通）：hichain 配对成功、会话两端建立、双向收发 payload 完整，
+机器可读报告全部 `ok: true`。**但这是兼容评估环境，不是 OpenHarmony 硬件。**
 
-> **上述结果不等同于「原生 OpenHarmony 分布式协商已经完成」。**
+跨设备协商另有一条路走 **TCP 桥**（`diff_count = 0`）—— **与 DSoftBus 不是同一件事**。
+
+> **边界要说准：DSoftBus 在兼容评估环境里通了，在 OpenHarmony 硬件上没验证过。**
 
 **评审入口**
 

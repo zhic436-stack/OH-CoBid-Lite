@@ -17,12 +17,12 @@
 | **端侧签名** | 自己引 OpenSSL、自己管密钥 | `cryptoFramework.createMac('SHA256')` | ✅ **已完成**（ArkTS 层）—— 验签 / 重放 / 篡改三态 | [`hlog-ocmac-hmac.txt`](evidence/hlog-ocmac-hmac.txt) |
 | **应用接入** | 改代码 / 引 SDK / 复制实现 | 系统级包管理 + HAR | ✅ **已完成** —— 见「可复用性」那行 | 同上 |
 | **设备身份** | 自建账号体系 / 自签证书 | `distributedDeviceManager` 拿**系统级 `deviceId`** | ⚠️ **调用了但未跨设备验证** —— 同一宿主上的两个模拟器实例报**同一个** `deviceId`（**同机实例本就该一致**），因此无法用它区分「跨设备」与「同机」。真机上预期不同，但**未验证** | `docs/CROSS-DEVICE-CLAIMS.md` |
-| **跨设备通道** | WebSocket / gRPC / 自建 NAT 穿透 | **DSoftBus 会话** | ❌ **未打通** —— 卡在设备发现，根因是 QEMU 网络 | `docs/OPEN-ITEMS.md` 第二十二~二十四节 |
-| **设备互信** | 自签 TLS 证书（应用级信任） | **hichain 分布式信任链**（系统级信任） | ❌ **未开始** —— 依赖发现 | 同上 |
+| **跨设备通道** | WebSocket / gRPC / 自建 NAT 穿透 | **DSoftBus 会话** | ✅ **在兼容评估环境已打通**（配对 + 会话 + 双向收发，`ok:true`）；⚠️ **OpenHarmony 硬件未验证** | `docs/OPEN-ITEMS.md` 第二十二~二十四节 |
+| **设备互信** | 自签 TLS 证书（应用级信任） | **hichain 分布式信任链**（系统级信任） | ✅ **配对成功**（双向 `add_id` 互相可见，`device_trust.ok=true`）；⚠️ 仅兼容评估环境 | 同上 |
 
 ## 二、这张表怎么读
 
-**四行是 ✅、两行 ⚠️、两行 ❌。**
+**六行 ✅、两行 ⚠️（硬件未验证）、零行 ❌。**
 
 - **✅ 四行**是「**这些能力在鸿蒙上是系统提供的**（DFX、身份、包管理、密码学），
   **通用方案上只能由应用各自实现一份**」——

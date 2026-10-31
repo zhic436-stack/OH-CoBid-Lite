@@ -3,8 +3,9 @@
 > **配套**：答辩问答见 [`DEFENSE-QA.md`](DEFENSE-QA.md)；证据索引见
 > [`COMPETITION-EVIDENCE-MATRIX.md`](COMPETITION-EVIDENCE-MATRIX.md)。
 >
-> **红线**：不演示没跑通的东西。**DSoftBus 会话不演示**（未打通），
-> 只在问答里说清边界。
+> **红线**：不演示没跑通的东西。
+> **DSoftBus 会话在兼容评估环境里通过，但现场不演示** —— 那需要两台 QEMU 节点，
+> 现场跑不起来。**只在问答里说清边界**。
 
 ---
 
@@ -111,7 +112,7 @@ hdc shell uitest uiInput click 636 838
 
 | 不演示 | 原因 |
 |---|---|
-| **DSoftBus 跨设备会话** | **未打通**（四模式都试过）。演示会当场翻车 |
+| **DSoftBus 跨节点会话** | 兼容评估环境里成立，但**要两台 QEMU 节点**，现场起不来 |
 | 真实模型调用 | 需要 API key；现场网络不可控 |
 | 900 次主实验 | 时间不够，**改为指 `results/` 与主表** |
 | TLA+ 模型检查 | 跑起来要几十秒，**改为指 `docs/FORMAL-VERIFICATION.md`** |
