@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""按 `docs/PPT-TEMPLATE-CONTENT.md` 生成一份内容完整的展示 PPT。
+"""按 `docs/review/PPT-TEMPLATE-CONTENT.md` 生成一份内容完整的展示 PPT。
 
 ## 这个脚本干什么
 
 生成 `deliverables/OH-CoBid-展示-当前版.pptx`（14 页），内容来自
-`docs/PPT-TEMPLATE-CONTENT.md`（2026-10-27 更新）。
+`docs/review/PPT-TEMPLATE-CONTENT.md`（2026-10-27 更新）。
 
 ## 为什么需要它
 
@@ -218,7 +218,7 @@ def build() -> Presentation:
              {"size": 16, "color": MUTED})],
            [("「什么都没发生」看起来和「一切顺利」一模一样。",
              {"size": 16, "color": MUTED})]])
-    _kicker(s, "来源：src/ohcobid/protocol/vdr.py · docs/VDR-GATE-AUDIT.md")
+    _kicker(s, "来源：src/ohcobid/protocol/vdr.py · docs/evidence/VDR-GATE-AUDIT.md")
 
     # 4 两个数字
     s = _blank(prs)
@@ -229,7 +229,7 @@ def build() -> Presentation:
         ["平均 tokens", "170.0", "1,413.4"],
         ["错误答案进入执行（难题集）", "0 / 20", "约 10 / 20"],
     ], col_widths=[3, 1, 1])
-    _kicker(s, "来源：docs/NUMBER-PROVENANCE.md · python tools/verify_headline_numbers.py")
+    _kicker(s, "来源：docs/evidence/NUMBER-PROVENANCE.md · python tools/verify_headline_numbers.py")
 
     # 4.5 四件可核对的贡献（**论证先行**：先讲贡献，再讲载体）
     s = _blank(prs)
@@ -284,7 +284,7 @@ def build() -> Presentation:
         ["自己写 TCP 服务端", "socket/bind/listen + poll 循环；8 连接 × 200 帧 = 22,599 帧/秒"],
         ["异议状态机下沉到 C", "RESOLVED → OPEN 被拒（不可复活）"],
     ], col_widths=[1, 2], size=15)
-    _kicker(s, "来源：docs/DEVICE-PERFORMANCE.md · 设备日志 docs/evidence/screens/")
+    _kicker(s, "来源：docs/evidence/DEVICE-PERFORMANCE.md · 设备日志 docs/evidence/screens/")
 
     # 7 形式化
     s = _blank(prs)
@@ -401,7 +401,7 @@ def build() -> Presentation:
         ["设备侧跑真实 LLM", "网络通（HTTPS 401/170ms），缺密钥；密钥不能进 HAP", "代理架构 + 密钥托管"],
         ["真机部署", "没有设备", "需要硬件"],
     ], col_widths=[1.2, 2, 1.3], size=13)
-    _kicker(s, "docs/NATIVE-LAYER.md · docs/THREAT-MODEL.md")
+    _kicker(s, "docs/architecture/NATIVE-LAYER.md · docs/THREAT-MODEL.md")
 
     # 12.5 真机会多验证什么
     s = _blank(prs)
@@ -435,7 +435,7 @@ def build() -> Presentation:
            [("python tools/demo_secure.py", {"size": 20, "bold": True})],
            [("篡改 / 重放 / 冒充 / 洪泛 —— 四种攻击在开启安全层之后被挡住。",
              {"size": 16, "color": MUTED})]])
-    _kicker(s, "docs/LIVE-DEMO.md")
+    _kicker(s, "docs/review/LIVE-DEMO.md")
 
     # 14 收尾
     s = _blank(prs)

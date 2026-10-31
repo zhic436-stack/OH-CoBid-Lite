@@ -9,7 +9,7 @@
 | `const.ohos.fullname` | **OpenHarmony-7.0.0.105** |
 | `const.ohos.apiversion` | **26** |
 | `const.product.software.version` | emulator 7.0.0.107(SP8DEVC00E16R1P1) |
-> ⚠️ `7.0.0.107` 是**模拟器产品软件版本**（`const.product.software.version`），与 **OpenHarmony OS 版本 `7.0.0.105`**（`const.ohos.fullname`）是两个不同字段。同一台设备上两个值就是这样。详见 `docs/ADAPTATION-EVIDENCE.md` 的版本澄清段。
+> ⚠️ `7.0.0.107` 是**模拟器产品软件版本**（`const.product.software.version`），与 **OpenHarmony OS 版本 `7.0.0.105`**（`const.ohos.fullname`）是两个不同字段。同一台设备上两个值就是这样。详见 `docs/evidence/ADAPTATION-EVIDENCE.md` 的版本澄清段。
 | `const.product.brand` | HUAWEI |
 | `const.product.cpu.abilist` | **x86_64** |
 | `const.ohos.version.security_patch` | 2026/07/01 |

@@ -1,7 +1,7 @@
 # 更正：『未被发现的错误率 = 0』是恒等式，不是实验发现
 
 > 本条更正由外部评审指出，我核实后**确认评审是对的**，之前的表述有严重问题。
-> 涉及文件：`README.md` 首屏与难题集段、`docs/ATTRIBUTION.md`、`docs/WHY-THIS-WORKS.md`、`docs/CLAIM-EVIDENCE-MATRIX.md`。
+> 涉及文件：`README.md` 首屏与难题集段、`docs/ATTRIBUTION.md`、`docs/architecture/WHY-THIS-WORKS.md`、`docs/evidence/CLAIM-EVIDENCE-MATRIX.md`。
 
 ## 一、问题是什么
 
@@ -59,8 +59,8 @@ src/ohcobid/evaluation/metrics.py:156    漏检的定义
 |---|---|---|
 | `README.md` 首屏 | 「漏检率 0.60 → 0.00」作为机制收益 | 改为「有错即 `lock_disputed` 的流程保证」+ 明确指向本文 |
 | `docs/ATTRIBUTION.md` | 「被拉开的是错误有没有被发现」 | 加一节「这条是恒等式」，并把 A3 提到主位 |
-| `docs/WHY-THIS-WORKS.md` | 用案例说明"机制抓住错误" | 保留案例（流程成立），补一句：检测能力来自校验器，不是来自多 Agent |
-| `docs/CLAIM-EVIDENCE-MATRIX.md` | 主张 2 写"漏检率 0.60→0.00" | 改为「评分器在环检出率」+ 指向 A3 |
+| `docs/architecture/WHY-THIS-WORKS.md` | 用案例说明"机制抓住错误" | 保留案例（流程成立），补一句：检测能力来自校验器，不是来自多 Agent |
+| `docs/evidence/CLAIM-EVIDENCE-MATRIX.md` | 主张 2 写"漏检率 0.60→0.00" | 改为「评分器在环检出率」+ 指向 A3 |
 
 ## 五、这件事本身的教训
 

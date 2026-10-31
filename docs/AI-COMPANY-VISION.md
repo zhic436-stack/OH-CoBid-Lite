@@ -16,7 +16,7 @@
 （`src/ohcobid/agents/agent.py` 的 `build_prompt`）。
 
 但「输入不同」不等于「判断不同」。后者需要实验，见
-[`HETEROGENEITY-RESULT.md`](HETEROGENEITY-RESULT.md)（n 很小，只到方向性强度）。
+[`HETEROGENEITY-RESULT.md`](architecture/HETEROGENEITY-RESULT.md)（n 很小，只到方向性强度）。
 
 **同质化为什么致命，一句话**：
 **一个模型分饰多角，等于把同一个错误复制三份，再让它们互相复核。**
@@ -45,11 +45,11 @@
   **没有共识环节，就没有假共识。**
 
 **这些约束不是纸面设计**：协商消息已在真实跨节点链路双向跑通。
-证据见 [`CROSS-NODE-EVIDENCE.md`](CROSS-NODE-EVIDENCE.md)。
+证据见 [`CROSS-NODE-EVIDENCE.md`](evidence/CROSS-NODE-EVIDENCE.md)。
 
 ⚠️ **边界**：跑通的是**传输层**（两个 QEMU 节点之间的桥级收发）。
 **Agent 级跨节点没有做** —— 两个节点上没有 Agent，Agent 消息全程 loopback。
-见 [`ADAPTATION-EVIDENCE.md`](ADAPTATION-EVIDENCE.md) 第 3a / 3b 格。
+见 [`ADAPTATION-EVIDENCE.md`](evidence/ADAPTATION-EVIDENCE.md) 第 3a / 3b 格。
 
 ## 3 错误发生时为什么不停线
 
@@ -101,12 +101,12 @@
 | 要什么 | 去哪里 |
 |---|---|
 | 六组方法对比（成功率/tokens/调用/耗时）| [`HARD20-FIVE-ARM.md`](HARD20-FIVE-ARM.md) |
-| 异构实验（分歧度、成功率、执行且错误）| [`HETEROGENEITY-RESULT.md`](HETEROGENEITY-RESULT.md) |
+| 异构实验（分歧度、成功率、执行且错误）| [`HETEROGENEITY-RESULT.md`](architecture/HETEROGENEITY-RESULT.md) |
 | 成本与延迟 | [`COST-LATENCY.md`](COST-LATENCY.md) |
 | 按任务类别拆分 / 置信区间 | [`PER-CATEGORY-BREAKDOWN.md`](PER-CATEGORY-BREAKDOWN.md) |
 | 逐题矩阵与消融 | [`PER-TASK-MATRIX-AND-ABLATION.md`](PER-TASK-MATRIX-AND-ABLATION.md) |
-| 鸿蒙适配五列表 | [`ADAPTATION-EVIDENCE.md`](ADAPTATION-EVIDENCE.md) |
-| 跨节点传输证据 | [`CROSS-NODE-EVIDENCE.md`](CROSS-NODE-EVIDENCE.md) |
+| 鸿蒙适配五列表 | [`ADAPTATION-EVIDENCE.md`](evidence/ADAPTATION-EVIDENCE.md) |
+| 跨节点传输证据 | [`CROSS-NODE-EVIDENCE.md`](evidence/CROSS-NODE-EVIDENCE.md) |
 | 恒等式更正 | [`CORRECTION-UNDETECTED-RATE.md`](CORRECTION-UNDETECTED-RATE.md) |
 
 ## 附二：本文与 v1 的差异

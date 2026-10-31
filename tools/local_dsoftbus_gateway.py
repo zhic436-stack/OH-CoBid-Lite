@@ -8,7 +8,7 @@
 
 于是「Agent 消息能不能跨进程按桥接协议正确路由」这件事**可以在没有 C 桥、
 没有 QEMU、没有真机的情况下被验证**。真正的 DSoftBus 段仍然只到传输层
-（见 docs/CROSS-NODE-EVIDENCE.md），这里是**协议层**。
+（见 docs/evidence/CROSS-NODE-EVIDENCE.md），这里是**协议层**。
 
 桥接协议（与 dsoftbus.py 的 TcpGatewayClient 一致）：
   hello    {"kind":"hello","node_id":"agent_A"}

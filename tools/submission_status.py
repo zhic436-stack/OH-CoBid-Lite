@@ -52,12 +52,12 @@ REQUIRED_FILES = [
     ("开发设计文档", "deliverables/开发设计文档-赛道一.md"),
     ("视频脚本", "deliverables/视频脚本.md"),
     ("复现说明", "README.md"),
-    ("框架层文档", "docs/NATIVE-LAYER.md"),
-    ("形式化验证", "docs/FORMAL-VERIFICATION.md"),
+    ("框架层文档", "docs/architecture/NATIVE-LAYER.md"),
+    ("形式化验证", "docs/architecture/FORMAL-VERIFICATION.md"),
     ("对抗测试", "docs/ADVERSARIAL-VALIDATION.md"),
     ("安全/可用定价", "docs/SAFETY-UTILITY.md"),
     ("威胁模型", "docs/THREAT-MODEL.md"),
-    ("现场演示说明", "docs/LIVE-DEMO.md"),
+    ("现场演示说明", "docs/review/LIVE-DEMO.md"),
 ]
 
 #: (名称, 命令, 判定说明)
@@ -77,7 +77,7 @@ CHECKS = [
 
 #: **只有人能做的**（脚本验不了，但必须提醒）
 HUMAN_TASKS = [
-    ("把官方模板套上", "模板在腾讯文档；`docs/PPT-TEMPLATE-CONTENT.md` 有可抄的内容"),
+    ("把官方模板套上", "模板在腾讯文档；`docs/review/PPT-TEMPLATE-CONTENT.md` 有可抄的内容"),
     ("给 PPT 配图", "图在 `docs/assets/` 与 `docs/evidence/`；放哪张是设计决定"),
     ("录演示视频", "5 张点击截图与分镜脚本都有（`deliverables/视频脚本.md`）"),
     ("练一遍 PITCH-5MIN", "`docs/PITCH-5MIN.md`，285 秒，含 5 个预设问题"),

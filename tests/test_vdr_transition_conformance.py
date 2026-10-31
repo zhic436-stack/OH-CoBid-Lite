@@ -28,7 +28,7 @@
 - 比的是**迁移表**，不是完整的运行时行为（异议的生命周期还涉及 severity、evidence、
   代次上限，那些各自有测试）；
 - 表一致**不代表**语义一致（比如「同状态幂等」是三份各自的行为）。这一点写在
-  `docs/NATIVE-LAYER.md`，不要混着说。
+  `docs/architecture/NATIVE-LAYER.md`，不要混着说。
 """
 
 from __future__ import annotations

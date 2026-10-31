@@ -135,7 +135,7 @@ Text 主机未开放运行端点（需以 --allow-run 启动控制台） [id:27]
 Text 端侧分布式协商（实验页） [id:4]
 Text 未连接 [id:5]
 Text 已发 0 [id:12] / 已收 0 [id:13]
-Text 未在双机环境验证：本页需要两台已完成互信的设备，详见 docs/DISTRIBUTED-DEMO-PLAN.md [id:14]
+Text 未在双机环境验证：本页需要两台已完成互信的设备，详见 docs/review/DISTRIBUTED-DEMO-PLAN.md [id:14]
 ```
 
 **路由通了，页面内容也是诚实的** —— 它自己就说「未在双机环境验证」。

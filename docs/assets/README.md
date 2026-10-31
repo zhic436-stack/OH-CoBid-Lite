@@ -18,7 +18,7 @@
 ### 这两份是什么、不是什么
 
 **是**：产品展示 PPT，不是比赛答辩模板。答辩用模板另做（内容稿见
-[`../PPT-TEMPLATE-CONTENT.md`](../PPT-TEMPLATE-CONTENT.md)）。
+[`../PPT-TEMPLATE-CONTENT.md`](../review/PPT-TEMPLATE-CONTENT.md)）。
 
 **不是**：不是本项目所有数字的权威来源。PPT 里的每个数字都能追到
 [`../../results/`](../../results/)，以仓库数据为准。
@@ -32,7 +32,7 @@
 `engine/team_builder.py` 里确实有 Critic/Planner 家族分离约束，但**它没跑过**；
 我们跑的异构实验是 `agent_A=deepseek / agent_B=glm / agent_C=gpt`，**不是 Critic/Planner 分家**。
 
-正确说法见 [`../PPT-TEMPLATE-CONTENT.md`](../PPT-TEMPLATE-CONTENT.md) 第一节。
+正确说法见 [`../PPT-TEMPLATE-CONTENT.md`](../review/PPT-TEMPLATE-CONTENT.md) 第一节。
 **本次上传保留了现状图，因为这是外部设计交付的成品；修正版在模板版里做。**
 
 ## 其他文件

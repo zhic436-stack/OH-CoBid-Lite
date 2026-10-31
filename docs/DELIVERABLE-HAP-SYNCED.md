@@ -18,7 +18,7 @@
 ## 二、修法
 
 1. **用当前构建覆盖** `deliverables/OH-CoBid-Lite-terminal-unsigned.hap`
-2. 三处文档同步：`README.md` / `deliverables/HAP-INSTALL.md` / `docs/ADAPTATION-EVIDENCE.md`
+2. 三处文档同步：`README.md` / `deliverables/HAP-INSTALL.md` / `docs/evidence/ADAPTATION-EVIDENCE.md`
 3. `HAP-INSTALL.md` 的「构建日期」也从 `2026-10-08` 改成 `2026-10-25`，并列出这一周新增的内容
 
 **新值**：

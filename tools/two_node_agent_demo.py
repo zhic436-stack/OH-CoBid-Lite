@@ -13,7 +13,7 @@
   - 不是「两个 OpenHarmony 设备各自跑 Agent」。真机/模拟器上没有跑 Agent。
 
 即：本脚本证明的是**协议层可跨节点**，不是**OpenHarmony 层的跨设备 Agent**。
-后者见 docs/ADAPTATION-EVIDENCE.md 第 3a / 3b 格的边界说明。
+后者见 docs/evidence/ADAPTATION-EVIDENCE.md 第 3a / 3b 格的边界说明。
 
 用法：
     python tools/two_node_agent_demo.py

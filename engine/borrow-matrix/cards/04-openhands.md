@@ -16,7 +16,7 @@
 - **持久化**：`agent_server/persistence/store.py`（_atomic_write_json + fcntl/msvcrt 文件锁）；事件广播 `pub_sub.py`（PubSub / MaxSubscribersError）
 
 ## 3 实际抓取的 URL
-https://github.com/OpenHands/OpenHands ｜ https://raw.githubusercontent.com/OpenHands/OpenHands/main/docs/architecture.md ｜ https://github.com/OpenHands/software-agent-sdk/releases ｜ https://raw.githubusercontent.com/OpenHands/software-agent-sdk/main/openhands-sdk/pyproject.toml ｜ https://raw.githubusercontent.com/OpenHands/OpenHands/main/LICENSE
+https://github.com/OpenHands/OpenHands ｜ https://raw.githubusercontent.com/OpenHands/OpenHands/main/docs/architecture/architecture.md ｜ https://github.com/OpenHands/software-agent-sdk/releases ｜ https://raw.githubusercontent.com/OpenHands/software-agent-sdk/main/openhands-sdk/pyproject.toml ｜ https://raw.githubusercontent.com/OpenHands/OpenHands/main/LICENSE
 
 ## 4 我们已有
 gateway.py（模型调用层 ↔ 它的 LiteLLM 封装位）；vdc_run.py（↔ 其会话编排位）；异构/异议/Lock，**无对应**。

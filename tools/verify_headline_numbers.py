@@ -213,13 +213,13 @@ if hap.is_file():
           "；".join(stale[:3]))
 
 # ── 6. 计分板总览数字与 API 表逐行自洽 ──────────────────────────
-#: `docs/OHOS-SCOREBOARD.md` 顶部写了「N 处 L3 / M 处 L2 / K 处未实现」，
+#: `docs/evidence/OHOS-SCOREBOARD.md` 顶部写了「N 处 L3 / M 处 L2 / K 处未实现」，
 #: 这些数字会和下面的 API 表逐行脱节（2026-10-26 就发现写成 15/1/0，
 #: 实际是 16/2/0 —— 因为 hiAppEvent 从 L2 升到 L3 时只改了大标题没改计数）。
 #: 这里直接数表，不信任手写的汇总。
 import re as _re
 
-_score = ROOT / "docs" / "OHOS-SCOREBOARD.md"
+_score = ROOT / "docs" / "evidence" / "OHOS-SCOREBOARD.md"
 if _score.is_file():
     _lines = _score.read_text(encoding="utf-8").split("\n")
     _l3 = _l2 = _none = 0
@@ -290,7 +290,7 @@ if _score.is_file():
 #: 2026-10-30 那一轮的教训：计分板顶部写 15/1/0 而 API 表是 16/2/0。
 #: 汇总与明细都在同一个文件里，看起来自洽，只有真去数才发现不一致。
 #: 下面把另外四处「共 N 项 / 共 N 个文件 / 共 N 条」也钉住。
-_cne = ROOT / "docs" / "CROSS-NODE-EVIDENCE.md"
+_cne = ROOT / "docs" / "evidence" / "CROSS-NODE-EVIDENCE.md"
 _qemu = ROOT / "adapters" / "ohos" / "evidence" / "qemu-runs" / "run-20260916-092052"
 if _cne.is_file() and _qemu.is_dir():
     _m = _re.search(r"\*\*共 (\d+) 个文件，全部在仓库里。?\*\*", _cne.read_text(encoding="utf-8"))
@@ -300,7 +300,7 @@ if _cne.is_file() and _qemu.is_dir():
           f"声明 {_declared} / 实际 {_actual}", _declared == _actual)
 
 _grm = ROOT / "docs" / "外部评审意见汇总.md"
-_cem = ROOT / "docs" / "CLAIM-EVIDENCE-MATRIX.md"
+_cem = ROOT / "docs" / "evidence" / "CLAIM-EVIDENCE-MATRIX.md"
 if _grm.is_file() and _cem.is_file():
     _g = _re.search(r"口径声明[^（]*（共 (\d+) 条）", _grm.read_text(encoding="utf-8"))
     _declared = int(_g.group(1)) if _g else -1
@@ -376,7 +376,7 @@ if _md.is_file() and _docx.is_file():
         # 写死过一次的教训：把 window 从 L2 改成 L3 之后，计分板与 md 都是 17，
         # 这里还写着 16，于是检查报「md 缺 16 处运行级」—— 它指责文档，
         # 而真正过期的是检查自己。**检查里不该出现它要检查的那个值。**
-        _scoreboard = ROOT / "docs" / "OHOS-SCOREBOARD.md"
+        _scoreboard = ROOT / "docs" / "evidence" / "OHOS-SCOREBOARD.md"
         _l3 = "N 处运行级"
         if _scoreboard.is_file():
             # 计分板的写法是「17 处 L3」；设计文档的写法是「17 处运行级」。
@@ -585,7 +585,7 @@ if _report.is_file() and _ver.is_file():
     #
     # **为什么加这条**：2026-10-27 发现两份交付文档里写着被拼坏的哈希 ——
     #   deliverables/HAP-INSTALL.md:11    102 个字符
-    #   docs/OHOS-SCOREBOARD.md:116       109 个字符
+    #   docs/evidence/OHOS-SCOREBOARD.md:116       109 个字符
     # 两次都是我早前批量替换哈希的脚本留下的（替换了前缀，尾巴没删）。
     # 因为它不是 64 位，所有 64 位正则都匹配不上，于是它一直躺着，
     # 而原来那条「报告里的 sha256 == 文件实际值」只查 README，查不到这两处。

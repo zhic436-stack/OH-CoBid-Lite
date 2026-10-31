@@ -44,7 +44,7 @@ flowchart TB
 | 6 种校验器（纯规则） | ✅ **已实现** | `tasks/validators.py` |
 | loopback 传输 | ✅ **已实现** | 900 次主实验全部用它 |
 | DSoftBus 桥 | ✅ **已实现**（兼容栈上验证）| `adapters/ohos/` + L3/L4 证据 |
-| 鸿蒙端 ArkTS 应用 | ✅ **已实现**（API 26 模拟器真装真跑）| `docs/ADAPTATION-EVIDENCE.md` |
+| 鸿蒙端 ArkTS 应用 | ✅ **已实现**（API 26 模拟器真装真跑）| `docs/evidence/ADAPTATION-EVIDENCE.md` |
 | HAR 共享包 | ✅ **已实现**（`entry` 真实依赖）| `ohos-app/ohcobid-framework/` |
 | **鸿蒙端跑 Agent** | ❌ **未做**（也不打算做）| 边界见 `REPO-LAYOUT.md` |
 
@@ -68,7 +68,7 @@ stateDiagram-v2
 
 **代码位置**：`src/ohcobid/protocol/vdr.py` 的 `LEGAL_TRANSITIONS`（白名单，非法迁移抛 `IllegalTransition`）。
 
-**关键不变量**（在 `docs/VDR-GATE-AUDIT.md` 里详述）：
+**关键不变量**（在 `docs/evidence/VDR-GATE-AUDIT.md` 里详述）：
 
 > **在 G4 上，凡是仍未 `RESOLVED` 的 `VALIDATED` 异议，都不能进入最终锁定状态。**
 
@@ -103,7 +103,7 @@ flowchart LR
 | `h20-ATTRIBUTION.json` | 归因表的机器可读版 | 复算 |
 | `h20-COST.json` | 记录数 | — |
 
-**为什么任务级文件重要**：`docs/WHY-THIS-WORKS.md` 那个案例就是直接打开四个 `e2e_tasks/*.json` 做的，
+**为什么任务级文件重要**：`docs/architecture/WHY-THIS-WORKS.md` 那个案例就是直接打开四个 `e2e_tasks/*.json` 做的，
 不是从汇总表转述的。
 
 ## 这三张图不能核验什么

@@ -122,7 +122,7 @@ def main(argv: list[str]) -> int:
         print()
         print("  ⇒ 两条证据的端点和链路都不同，拼起来会读成「原生 App 的 DSoftBus 闭环」。")
         print("     要么拆成两行，要么在这一行里写明它们**不是**一回事。")
-        print("     权威口径见 docs/CROSS-DEVICE-CLAIMS.md。")
+        print("     权威口径见 docs/architecture/CROSS-DEVICE-CLAIMS.md。")
     else:
         print("  ✓ 没有发现「把两条拼成一句」的写法")
         print("     （两类证据要么分行写，要么同处一句时明确标注了区别）")

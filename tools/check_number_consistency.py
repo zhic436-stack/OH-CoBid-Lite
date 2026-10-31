@@ -22,7 +22,7 @@
     结构检查数   —— 跑 ohos-app/verify-structure.py
     宿主测试数   —— 跑 tools/test_native_host.py
     全量测试数   —— 跑 pytest --collect-only
-    L3 / L2 数   —— 从 docs/OHOS-SCOREBOARD.md 现读
+    L3 / L2 数   —— 从 docs/evidence/OHOS-SCOREBOARD.md 现读
 
 **文档里的值与现算值不同就报红。**
 
@@ -133,7 +133,7 @@ def truth_subsystems() -> int | None:
 
     不写死：写死过一次的教训（检查里不该出现它要检查的那个值）。
     """
-    p = ROOT / "docs" / "OHOS-SCOREBOARD.md"
+    p = ROOT / "docs" / "evidence" / "OHOS-SCOREBOARD.md"
     if not p.is_file():
         return None
     try:
@@ -170,7 +170,7 @@ def truth_docs_count() -> int | None:
 
 def truth_l3() -> tuple[int | None, int | None]:
     """L3 / L2 的处数 —— 从计分板现读（计分板本身由别的检查守着）。"""
-    p = ROOT / "docs" / "OHOS-SCOREBOARD.md"
+    p = ROOT / "docs" / "evidence" / "OHOS-SCOREBOARD.md"
     if not p.is_file():
         return None, None
     t = p.read_text(encoding="utf-8", errors="replace")

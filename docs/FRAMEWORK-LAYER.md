@@ -22,7 +22,7 @@
 
 > `abilityConnectionManager`（会话创建）的实现在框架包里（`SessionHub`），但它需要 hichain 互信对端，
 > 本轮环境跑不起来 —— **不列入主张**。逐项深度（声明 / 编译 / 运行）见
-[`OHOS-SCOREBOARD.md`](OHOS-SCOREBOARD.md)：**9 个子系统家族 / 18 个 API，17 处运行级、1 处仅编译、0 处未实现**。
+[`OHOS-SCOREBOARD.md`](evidence/OHOS-SCOREBOARD.md)：**9 个子系统家族 / 18 个 API，17 处运行级、1 处仅编译、0 处未实现**。
 
 ## 一、这一层解决什么问题
 

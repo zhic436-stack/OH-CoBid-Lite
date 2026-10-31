@@ -52,7 +52,7 @@ PITCH = ROOT / "deliverables" / "报名文案-多长度.md"
 VIDEO = ROOT / "deliverables" / "视频脚本.md"
 # 官方 PPT 模板的**内容源**。2026-10-28 发现它不在任何覆盖率闸门里，
 # 而加固阶段新增的六块工作一个都没进去 —— 那份内容是要搬进最终 PPT 的。
-TEMPLATE_DOC = ROOT / "docs" / "PPT-TEMPLATE-CONTENT.md"
+TEMPLATE_DOC = ROOT / "docs" / "review" / "PPT-TEMPLATE-CONTENT.md"
 
 #: **视频脚本里必须出现的**（3 分钟，只能带最核心的几条）。
 #: 2026-10-28：这个文件此前不在任何覆盖率闸门里，

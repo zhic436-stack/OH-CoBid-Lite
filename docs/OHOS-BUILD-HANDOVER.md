@@ -105,4 +105,4 @@ function on(type: 'receiveData', sessionId: number, callback: Callback<EventCall
 - 所以 `DSoftBusGateway.ets` **从未被类型检查过**
 - 所以那 5 处 `【待核对】` 注释**一直留着**
 
-**HAP 编出来的那一刻，`docs/OHOS-SCOREBOARD.md` 里「编译通过 = 0」就能改成 23。**
+**HAP 编出来的那一刻，`docs/evidence/OHOS-SCOREBOARD.md` 里「编译通过 = 0」就能改成 23。**

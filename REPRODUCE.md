@@ -111,7 +111,7 @@ PYTHONPATH=src python -m ohcobid.experiments --real --env-file .env \
 | **失败任务的单独清单** | ⚠️ 部分：失败的 run 保留原始记录，但没有汇总成 `failures.json` |
 | **API 调用失败 / 超时 / 额度的分类统计** | ⚠️ 有 `error.kind` 字段，但没有汇总成独立表 |
 
-上表四项是**这条评分项的真实缺口**，已在 `docs/CLAIM-EVIDENCE-MATRIX.md` 与本文并列写明，不美化。
+上表四项是**这条评分项的真实缺口**，已在 `docs/evidence/CLAIM-EVIDENCE-MATRIX.md` 与本文并列写明，不美化。
 
 ## 七、核对「汇总与原始一致」的方法
 

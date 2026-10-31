@@ -77,7 +77,7 @@ python ohos-app/contract-test.py       # App 与主机的接口契约：15 项�
 powershell -ExecutionPolicy Bypass -File ohos-app\demo-tablet.ps1
 ```
 然后：DevEco 打开 `ohos-app/` → 自动签名 → 运行；App 里主机地址填脚本打印的那个 IP。
-详见 [`DEVICE-RUNBOOK.md`](DEVICE-RUNBOOK.md) 与 [`../ohos-app/README-BUILD.md`](../ohos-app/README-BUILD.md)。
+详见 [`DEVICE-RUNBOOK.md`](guide/DEVICE-RUNBOOK.md) 与 [`../ohos-app/README-BUILD.md`](../ohos-app/README-BUILD.md)。
 
 
 - 本项目使用 HarmonyOS 终端作为**用户侧交互入口**，展示分布式 Agent 协商过程；

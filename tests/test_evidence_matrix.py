@@ -2,7 +2,7 @@
 
 ## 为什么值得单独一条
 
-`docs/COMPETITION-EVIDENCE-MATRIX.md` 是给评委当索引用的一张表 ——
+`docs/review/COMPETITION-EVIDENCE-MATRIX.md` 是给评委当索引用的一张表 ——
 **它指错一个路径，整张表的可信度就归零**。
 
 2026-10-31 建表时实际写错过一次：写了 `src/ohcobid/protocol/bidding.py`，
@@ -27,7 +27,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MATRIX = ROOT / "docs" / "COMPETITION-EVIDENCE-MATRIX.md"
+MATRIX = ROOT / "docs" / "review" / "COMPETITION-EVIDENCE-MATRIX.md"
 
 #: 反引号里、含 `/`、带这些扩展名 —— 才当成「仓库路径」
 PATH_RE = re.compile(r"`([A-Za-z0-9_./\-]+\.(?:py|md|ets|c|h|json|jpeg|png|docx|xlsx))`")

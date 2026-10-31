@@ -10,7 +10,7 @@
 | 闭包审计 24/24 | `engine/EVIDENCE-RUNS/r191/closure-24of24.log` | ✅ |
 | L3 verified / L4 `criteria_passed`（mock 决策） | `adapters/ohos/evidence/qemu-runs/…`、`results/l4-dsoftbus-formal-20261006.json` | ✅ |
 
-完整版：`docs/NUMBER-PROVENANCE.md`、`docs/DATA-COVERAGE-AUDIT.md`、`docs/CLAIM-EVIDENCE-MATRIX.md`。
+完整版：`docs/evidence/NUMBER-PROVENANCE.md`、`docs/DATA-COVERAGE-AUDIT.md`、`docs/evidence/CLAIM-EVIDENCE-MATRIX.md`。
 
 ## 2. 两套数据不是矛盾，是角色不同（已用仓库原文查证）
 

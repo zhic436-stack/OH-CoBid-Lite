@@ -44,11 +44,11 @@
 - **未在 OpenHarmony 真机部署**；L4 的 agent 决策为 mock；缓存命中率 `unknown`；不给 token 百分比；UA **不能**证明 Agent 在该设备上运行。
 
 ## P10 工程纪律（我们敢写不能说什么）
-- 三份审计：`docs/NUMBER-PROVENANCE.md`（数字出处）· `docs/DATA-COVERAGE-AUDIT.md`（数据覆盖）· `docs/CLAIM-EVIDENCE-MATRIX.md`（断言-证据矩阵）。
+- 三份审计：`docs/evidence/NUMBER-PROVENANCE.md`（数字出处）· `docs/DATA-COVERAGE-AUDIT.md`（数据覆盖）· `docs/evidence/CLAIM-EVIDENCE-MATRIX.md`（断言-证据矩阵）。
 - 一句话：**说出来的每一句，都能在仓库里点到出处；点不到的，我们标成"设计意图"。**
 
 ## P11 现场演示（5 步）
-- 见 `docs/DEVICE-DEMO-SCRIPT.md`：主机起控制台 → 鸿蒙 App 连接 → 看异议 → **鸿蒙发起协商** → 断网离线演示 → 留证。
+- 见 `docs/review/DEVICE-DEMO-SCRIPT.md`：主机起控制台 → 鸿蒙 App 连接 → 看异议 → **鸿蒙发起协商** → 断网离线演示 → 留证。
 
 ## P12 收尾
 - 待办与边界：2×2 补跑（210–420 次，命令与判据已就位）· 真机部署未做 · PPT 像素级 QA 人工。

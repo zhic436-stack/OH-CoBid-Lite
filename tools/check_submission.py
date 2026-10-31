@@ -18,7 +18,7 @@ REQUIRED_FILES = (
     "deliverables/作品简介.md",
     "deliverables/项目文档.md",
     "deliverables/视频脚本.md",
-    "docs/architecture.md",
+    "docs/architecture/architecture.md",
     "docs/execution_status.md",
     "docs/protocol.md",
     "docs/experiment_spec.md",
@@ -92,7 +92,7 @@ def _check_media(root: Path) -> dict[str, Any]:
             stale = True
             detail += (";  ⚠️ **这份 PPT 没有任何一项当前证据**"
                        "（2,941 行 C / 30.3x / 22,599 fps 全无命中）——"
-                       "疑似重定位之前的旧稿，按 docs/PPT-TEMPLATE-CONTENT.md 重建")
+                       "疑似重定位之前的旧稿，按 docs/review/PPT-TEMPLATE-CONTENT.md 重建")
     video_detail = _verify_video(current_path) if current_path and current_path.suffix.lower() in {".mp4", ".mov"} else None
     # 「有文件」不等于「文件能用」—— 旧稿不算过
     ok = bool(found) and not stale and (video_detail is None or bool(video_detail["ok"]))

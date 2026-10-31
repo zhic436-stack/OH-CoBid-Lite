@@ -111,7 +111,7 @@ PATH_CHECKED_DOCS = (
     "docs/外部评审意见汇总.md",
     "docs/鸿蒙适配意见索引.md",
     "docs/OPEN-ITEMS.md",
-    "docs/SELF-PROVING-EXPERIMENT.md",
+    "docs/evidence/SELF-PROVING-EXPERIMENT.md",
 )
 
 

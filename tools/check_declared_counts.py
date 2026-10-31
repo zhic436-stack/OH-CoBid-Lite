@@ -44,7 +44,7 @@ SCAN = [
     ROOT / "deliverables" / "报名文案-多长度.md",
     # 2026-10-28：提交界面的「提交说明」也有一句「推荐这段（N 字）」——
     # 上一版写着 238 字，实际是 436 字。手写的数字。
-    ROOT / "docs" / "SUBMISSION-FORM.md",
+    ROOT / "docs" / "review" / "SUBMISSION-FORM.md",
 ]
 
 #: 声明：实际 N 字符 / 实际 N 字

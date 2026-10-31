@@ -14,7 +14,7 @@
 | 干净 clone 复现 | ✅ | `git clone → python -m pytest -q`，exit=0 |
 | 过时口径加注 | ✅ | 8 处（含 pptx） |
 | OpenHarmony 正式 L4 | ✅ | `criteria_passed=true`、`problems=[]`（mock 决策）|
-| 边界句保持 | ✅ | 见 docs/DEFENSE-CLAIMS.md（主张与边界同页） |
+| 边界句保持 | ✅ | 见 docs/review/DEFENSE-CLAIMS.md（主张与边界同页） |
 | PDF 导出 | ⏳ | 需外部 renderer（沿用 rc1 挂账）|
 | PPT 像素级视觉 QA | ⏳ | 人工 |
 

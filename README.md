@@ -36,7 +36,7 @@
 | **2** | **证据驱动的异议治理** | VDR 管理异议生命周期；**「放弃」≠「解决」**；高严重度不可验证 ⇒ `SUSPENDED` 暂缓 | `src/ohcobid/protocol/vdr.py` |
 | **3** | **跨实现行为一致性** | Python / ArkTS / C 三套状态机，**迁移规则 + 行为语义**两层一致 | `vdr.py` · `VdrStateMachine.ets` · `vdr_state.c` |
 
-<sub>与常见多 Agent 协商方式的逐维机制差异（含**「这个机制没有带来什么」**）→ [`docs/INNOVATION-COMPARISON.md`](docs/INNOVATION-COMPARISON.md)</sub>
+<sub>与常见多 Agent 协商方式的逐维机制差异（含**「这个机制没有带来什么」**）→ [`docs/architecture/INNOVATION-COMPARISON.md`](docs/architecture/INNOVATION-COMPARISON.md)</sub>
 
 ---
 
@@ -176,7 +176,7 @@ python tools/replay_self_prove.py     # 零 API 调用、零凭据
 
 | 做了什么 | 数字 | 证据 |
 |---|---|---|
-| **分帧编解码下沉到 C** | 同一帧 **C 199 ns vs ArkTS 6,030 ns = 30.3x**（纯分帧微基准，不含 JSON/NAPI/socket）| [`docs/NATIVE-LAYER.md`](docs/NATIVE-LAYER.md) |
+| **分帧编解码下沉到 C** | 同一帧 **C 199 ns vs ArkTS 6,030 ns = 30.3x**（纯分帧微基准，不含 JSON/NAPI/socket）| [`docs/architecture/NATIVE-LAYER.md`](docs/architecture/NATIVE-LAYER.md) |
 | **TCP 服务端在 C 里** | 自己 `socket/bind/listen` + `poll` 循环 | 同上 |
 | **异议状态机下沉到 C** | `OPEN→…→RESOLVED` 在原生层走通；`RESOLVED→OPEN` 被拒 | 同上 |
 | **并发吞吐** | 设备上 8 连接 × 200 帧 = **22,599 帧/秒** | 同上 |
@@ -240,11 +240,11 @@ python tools/replay_self_prove.py     # 零 API 调用、零凭据
 
 | 你是 | 打开这个 | 里面有什么 |
 |---|---|---|
-| **评委 · 五分钟走查** | [`docs/FINAL-JUDGE-REVIEW.md`](docs/FINAL-JUDGE-REVIEW.md) | 按时间轴的自我压力测试 + 打分 + 问题清单 |
-| **要核每个数** | [`docs/COMPETITION-EVIDENCE-MATRIX.md`](docs/COMPETITION-EVIDENCE-MATRIX.md) | 七个评审维度，每格指到文件 / 命令 / 原始数据 |
-| **现场演示** | [`docs/DEMO-SCRIPT.md`](docs/DEMO-SCRIPT.md) | 30 秒版 + 三分钟四幕 + 翻车降级预案 |
-| **答辩追问** | [`docs/DEFENSE-QA.md`](docs/DEFENSE-QA.md) | 八个高频问题，每题「结论 / 证据 / 边界」三层 |
-| **怕我们夸大** | [`docs/FINAL-CLAIMS-CHECK.md`](docs/FINAL-CLAIMS-CHECK.md) | 可声称 / 必须带限定 / **绝对不能声称** |
+| **评委 · 五分钟走查** | [`docs/review/FINAL-JUDGE-REVIEW.md`](docs/review/FINAL-JUDGE-REVIEW.md) | 按时间轴的自我压力测试 + 打分 + 问题清单 |
+| **要核每个数** | [`docs/review/COMPETITION-EVIDENCE-MATRIX.md`](docs/review/COMPETITION-EVIDENCE-MATRIX.md) | 七个评审维度，每格指到文件 / 命令 / 原始数据 |
+| **现场演示** | [`docs/guide/DEMO-SCRIPT.md`](docs/guide/DEMO-SCRIPT.md) | 30 秒版 + 三分钟四幕 + 翻车降级预案 |
+| **答辩追问** | [`docs/review/DEFENSE-QA.md`](docs/review/DEFENSE-QA.md) | 八个高频问题，每题「结论 / 证据 / 边界」三层 |
+| **怕我们夸大** | [`docs/review/FINAL-CLAIMS-CHECK.md`](docs/review/FINAL-CLAIMS-CHECK.md) | 可声称 / 必须带限定 / **绝对不能声称** |
 
 **只想看要点？** → [`submission/README.md`](submission/README.md)（十个文件看完这个项目）
 
@@ -335,9 +335,9 @@ hdc file recv /data/local/tmp/x.jpeg shot.jpeg
 | 272 项宿主测试 | `python tools/test_native_host.py`（76 + 89 + 107）|
 | 889 项测试项 | `pytest tests/ --collect-only -q` 逐文件求和 |
 | 48 项闸门 | `python tools/check_gate_count.py` |
-| 440 个可达状态 | TLA+/TLC 穷尽枚举，见 [`docs/FORMAL-VERIFICATION.md`](docs/FORMAL-VERIFICATION.md) |
+| 440 个可达状态 | TLA+/TLC 穷尽枚举，见 [`docs/architecture/FORMAL-VERIFICATION.md`](docs/architecture/FORMAL-VERIFICATION.md) |
 
-**每个数的完整溯源** → [`docs/NUMBER-PROVENANCE.md`](docs/NUMBER-PROVENANCE.md)
+**每个数的完整溯源** → [`docs/evidence/NUMBER-PROVENANCE.md`](docs/evidence/NUMBER-PROVENANCE.md)
 
 </details>
 
@@ -353,6 +353,6 @@ hdc file recv /data/local/tmp/x.jpeg shot.jpeg
 [1024111787@qq.com](mailto:1024111787@qq.com) · 更多见 [`CONTACT.md`](CONTACT.md)
 
 <sub>README 精简自 1,043 行的旧版（`git show 3309751:README.md`）。旧版里的引擎级细节
-已分别归入 `docs/`：创新对比 → [`INNOVATION-COMPARISON`](docs/INNOVATION-COMPARISON.md)、
-架构 → [`architecture`](docs/architecture.md)、异构 → [`HETEROGENEITY`](docs/HETEROGENEITY.md)、
-成本 → [`COST-LATENCY`](docs/COST-LATENCY.md)、自证 → [`SELF-PROVING-EXPERIMENT`](docs/SELF-PROVING-EXPERIMENT.md)。</sub>
+已分别归入 `docs/`：创新对比 → [`INNOVATION-COMPARISON`](docs/architecture/INNOVATION-COMPARISON.md)、
+架构 → [`architecture`](docs/architecture/architecture.md)、异构 → [`HETEROGENEITY`](docs/architecture/HETEROGENEITY.md)、
+成本 → [`COST-LATENCY`](docs/COST-LATENCY.md)、自证 → [`SELF-PROVING-EXPERIMENT`](docs/evidence/SELF-PROVING-EXPERIMENT.md)。</sub>

@@ -12,7 +12,7 @@
 | # | 看什么 | 文件 | 一句话 |
 |---|---|---|---|
 | 1 | **项目是什么** | [`../README.md`](../README.md) | **面向 OpenHarmony 分布式环境的可信多 Agent 自主协商系统** |
-| 2 | **赛题每条要求满足到哪一步** | [`../docs/PROPOSITION-COMPLIANCE.md`](../docs/PROPOSITION-COMPLIANCE.md) | 逐条摊开，**先认没满足的** |
+| 2 | **赛题每条要求满足到哪一步** | [`../docs/review/PROPOSITION-COMPLIANCE.md`](../docs/review/PROPOSITION-COMPLIANCE.md) | 逐条摊开，**先认没满足的** |
 | 3 | **适用范围与边界** | [`../README.md`](../README.md) 首屏「系统实现边界」节 | 可验证任务上的决策门控；**DSoftBus 兼容评估环境已打通、OpenHarmony 硬件未验证** |
 
 ---
@@ -55,7 +55,7 @@
 **我们选择「仓库大一点、每个数都能追」，而不是「仓库漂亮、数字靠信」。**
 
 **但入口只在这一页。** 你不需要翻 `results/` 和 `engine/` ——
-除非你要核对某一个具体数字，那时 `docs/NUMBER-PROVENANCE.md` 会告诉你它在哪个文件第几行。
+除非你要核对某一个具体数字，那时 `docs/evidence/NUMBER-PROVENANCE.md` 会告诉你它在哪个文件第几行。
 
 ---
 

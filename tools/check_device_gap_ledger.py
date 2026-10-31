@@ -33,12 +33,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LEDGER = ROOT / "docs" / "DEVICE-GAP-LEDGER.md"
-PERF = ROOT / "docs" / "DEVICE-PERFORMANCE.md"
+PERF = ROOT / "docs" / "evidence" / "DEVICE-PERFORMANCE.md"
 INPUTS = [
     ROOT / "docs" / "THREAT-MODEL.md",
     ROOT / "docs" / "OPEN-ITEMS.md",
     # 服务卡片的尝试记录在 NATIVE-LAYER 第三节之七，不在 OPEN-ITEMS
-    ROOT / "docs" / "NATIVE-LAYER.md",
+    ROOT / "docs" / "architecture" / "NATIVE-LAYER.md",
 ]
 
 #: 反引号里像路径的东西：含 `/` 且有扩展名，或以常见顶层目录开头

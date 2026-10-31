@@ -21,9 +21,9 @@
 
 **我们的动作**
 1. **开篇重写**为事实版：只讲"单次模型调用 + 程序侧质量门"，并给出 `mean_llm_calls = 1` 的出处；
-2. **数字出处表** [`NUMBER-PROVENANCE.md`](NUMBER-PROVENANCE.md)：每个对外数字声明来源文件；
+2. **数字出处表** [`NUMBER-PROVENANCE.md`](evidence/NUMBER-PROVENANCE.md)：每个对外数字声明来源文件；
    并说明仓库内**两套数据角色不同**（180 次＝Phase 2A 单 seed 管线复现轮，其预登记原文写着"不是重新发表统计结论"；900 次＝主实验）；
-3. **断言–证据矩阵** [`CLAIM-EVIDENCE-MATRIX.md`](CLAIM-EVIDENCE-MATRIX.md)：每条公开主张 → 证据 → **不证明什么**；
+3. **断言–证据矩阵** [`CLAIM-EVIDENCE-MATRIX.md`](evidence/CLAIM-EVIDENCE-MATRIX.md)：每条公开主张 → 证据 → **不证明什么**；
 4. **成本归因实测**：`G3_full` 与 `G0` 的**输入 tokens 完全相同（102.3）**，+8.2 tokens 全在输出侧 ⇒ 成本优势**不靠改写输入提示**。
    （`results/ablation-2x2-seed0-analysis/objections-and-token-attribution.md`）
 
@@ -81,7 +81,7 @@
 5. **手工编译链推进到 2/4**（不依赖 DevEco）：`restool` 产出 **`resources.index`**；`es2abc` 产出 **`contract.abc` / `EntryAbility.abc`**（见 `ohos-app/MANUAL-BUILD-CHAIN.md`、`MANUAL-BUILD-PATH-ROLLUP.md`）；
 6. **边界写死**（`HARMONYOS-EVIDENCE.md`）：HarmonyOS 终端是**用户侧交互入口**；核心协商与通信验证跑在 QEMU + openEuler Embedded 的 DSoftBus 兼容栈上；**未在 OpenHarmony 真机部署**；L4 决策为 mock；访问记录不作为 Agent 在设备上运行的证据。
 
-鸿蒙端已真编、真装、前台运行（OpenHarmony 7.0.0.105 / API 26 模拟器，`hdc install` 与 `aa dump` 均有记录，见 docs/ADAPTATION-EVIDENCE.md）；**未在 OpenHarmony 真机上验证**。
+鸿蒙端已真编、真装、前台运行（OpenHarmony 7.0.0.105 / API 26 模拟器，`hdc install` 与 `aa dump` 均有记录，见 docs/evidence/ADAPTATION-EVIDENCE.md）；**未在 OpenHarmony 真机上验证**。
 阻塞条件有两路独立证据：
 - **HDB 驱动**只随 DevEco 分发（本机驱动库只有扩展驱动 `hdbusext.inf`，实测被绑到 Intel PCI 设备 `PCI\VEN_8086&DEV_7F50`；OpenHarmony 官方 `developtools_hdc` 仓库无 Windows 驱动目录，gitee API 实测 `[]`）；
 - **`hvigor`/`ohpm`/签名材料**同样只随 DevEco（npmjs/npmmirror/华为云 npm 镜像全 **404**，`repo.harmonyos.com`/`ohpm` **401**，`developer.huawei.com` **403**）。

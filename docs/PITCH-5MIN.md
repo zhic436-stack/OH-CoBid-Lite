@@ -249,7 +249,7 @@
 > 不读标准答案，只用任务自身的约束重推一遍。
 > 在本项目的合成任务上，它给出的判断与评分器 100% 一致；
 > 把答案故意改坏之后，**985 个全抓到、0 个漏掉**。
-> 这条在 `docs/SELF-PROVING-EXPERIMENT.md` 里。
+> 这条在 `docs/evidence/SELF-PROVING-EXPERIMENT.md` 里。
 
 **Q：为什么不做内核 / 驱动？**
 

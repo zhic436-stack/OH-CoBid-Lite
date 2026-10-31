@@ -16,8 +16,8 @@
 |---|---|---|
 | 1 | [`../README.md`](../README.md) | 首屏：三个数字、对齐评分表、原生层证据 |
 | 2 | [`PITCH-5MIN.md`](PITCH-5MIN.md) | **五分钟讲述稿**，现场可直接念，每段标了放哪张图 |
-| 3 | [`NATIVE-LAYER.md`](NATIVE-LAYER.md) | 原生层做了什么、设备实测数字、**没做到的四件事及原因** |
-| 4 | [`DEVICE-PERFORMANCE.md`](DEVICE-PERFORMANCE.md) | 设备侧启动 / 内存 / 吞吐 / 断连 / 长时运行实测 |
+| 3 | [`NATIVE-LAYER.md`](architecture/NATIVE-LAYER.md) | 原生层做了什么、设备实测数字、**没做到的四件事及原因** |
+| 4 | [`DEVICE-PERFORMANCE.md`](evidence/DEVICE-PERFORMANCE.md) | 设备侧启动 / 内存 / 吞吐 / 断连 / 长时运行实测 |
 | 5 | [`IMPLEMENTATION-DIFFICULTY.md`](IMPLEMENTATION-DIFFICULTY.md) | 114,431 行怎么分布、四个真难点、四条边界实测 |
 
 **读完这五篇，能回答「这是什么、凭什么、难在哪、哪里做不到」。**
@@ -34,10 +34,10 @@
 
 | 场合 | 读这一份 | 里面有什么 |
 |---|---|---|
-| **五分钟评委走查** | [`FINAL-JUDGE-REVIEW.md`](FINAL-JUDGE-REVIEW.md) | 按时间轴的自我压力测试 + 打分 + 问题清单（**含 63→75 的重算说明**）|
-| **现场演示** | [`DEMO-SCRIPT.md`](DEMO-SCRIPT.md) | 30 秒版 + 三分钟四幕 + 翻车降级预案 |
-| **答辩问答** | [`DEFENSE-QA.md`](DEFENSE-QA.md) | 八个高频问题，每题「结论 / 证据 / 边界」三层 |
-| **声明核对** | [`FINAL-CLAIMS-CHECK.md`](FINAL-CLAIMS-CHECK.md) | 可声称 / 必须带限定 / **绝对不能声称** |
+| **五分钟评委走查** | [`FINAL-JUDGE-REVIEW.md`](review/FINAL-JUDGE-REVIEW.md) | 按时间轴的自我压力测试 + 打分 + 问题清单（**含 63→75 的重算说明**）|
+| **现场演示** | [`DEMO-SCRIPT.md`](guide/DEMO-SCRIPT.md) | 30 秒版 + 三分钟四幕 + 翻车降级预案 |
+| **答辩问答** | [`DEFENSE-QA.md`](review/DEFENSE-QA.md) | 八个高频问题，每题「结论 / 证据 / 边界」三层 |
+| **声明核对** | [`FINAL-CLAIMS-CHECK.md`](review/FINAL-CLAIMS-CHECK.md) | 可声称 / 必须带限定 / **绝对不能声称** |
 
 **已被上述四份取代的（留作历史底稿，不要拿去讲）**：
 
@@ -56,27 +56,27 @@
 
 | 想知道 | 看这里 |
 |---|---|
-| 核心机制到底在做什么 | [`WHY-THIS-WORKS.md`](WHY-THIS-WORKS.md) |
-| 创新点在哪一层 | [`INNOVATION-LAYER.md`](INNOVATION-LAYER.md) |
-| 异议闭环怎么工作 | [`VDR-GATE-AUDIT.md`](VDR-GATE-AUDIT.md) |
-| **异议闭环的形式化验证（TLA+/TLC）** | [`FORMAL-VERIFICATION.md`](FORMAL-VERIFICATION.md) —— 四条性质、1713 个状态穷尽检查 |
+| 核心机制到底在做什么 | [`WHY-THIS-WORKS.md`](architecture/WHY-THIS-WORKS.md) |
+| 创新点在哪一层 | [`INNOVATION-LAYER.md`](architecture/INNOVATION-LAYER.md) |
+| 异议闭环怎么工作 | [`VDR-GATE-AUDIT.md`](evidence/VDR-GATE-AUDIT.md) |
+| **异议闭环的形式化验证（TLA+/TLC）** | [`FORMAL-VERIFICATION.md`](architecture/FORMAL-VERIFICATION.md) —— 四条性质、1713 个状态穷尽检查 |
 | **鸿蒙多设备任务集（20 题，贴近命题场景）** | [`OHOS-TASK-SET.md`](OHOS-TASK-SET.md) —— 12 题可自证、约束力实测 12/12；**注意：没跑过模型** |
 | **两个独立校验器的对抗测试** | [`ADVERSARIAL-VALIDATION.md`](ADVERSARIAL-VALIDATION.md) —— 23 条受控缺陷、检出率/漏检率/误报率，抓到一个真漏检 |
 | 为什么不是「多问几个模型」 | [`SINGLE-AGENT-VS-MULTI-AGENT.md`](SINGLE-AGENT-VS-MULTI-AGENT.md) |
-| 异构模型实验 | [`HETEROGENEITY.md`](HETEROGENEITY.md) · [`HETEROGENEITY-RESULT.md`](HETEROGENEITY-RESULT.md) |
+| 异构模型实验 | [`HETEROGENEITY.md`](architecture/HETEROGENEITY.md) · [`HETEROGENEITY-RESULT.md`](architecture/HETEROGENEITY-RESULT.md) |
 
 ### 数据与实验
 
 | 想知道 | 看这里 |
 |---|---|
 | 主实验怎么跑的 | [`MAIN-EXPERIMENT-TWO-RUNS.md`](MAIN-EXPERIMENT-TWO-RUNS.md) |
-| **每个数从哪来** | [`NUMBER-PROVENANCE.md`](NUMBER-PROVENANCE.md) ← **对外引用前必读** |
-| 断言与证据的对应 | [`CLAIM-EVIDENCE-MATRIX.md`](CLAIM-EVIDENCE-MATRIX.md) |
+| **每个数从哪来** | [`NUMBER-PROVENANCE.md`](evidence/NUMBER-PROVENANCE.md) ← **对外引用前必读** |
+| 断言与证据的对应 | [`CLAIM-EVIDENCE-MATRIX.md`](evidence/CLAIM-EVIDENCE-MATRIX.md) |
 | **「未被发现」有两个口径** | [`UNDETECTED-ERROR-TWO-DENOMINATORS.md`](UNDETECTED-ERROR-TWO-DENOMINATORS.md) ← **不读会误读所有相关数字**。<br>口径警告：这个 0 是**恒等式**的结果 —— 判定与评分用的是同一个 `run_validator`，所以「被标记」与「答错」必然重合；**它不构成检测能力证据**。要检验检测能力，看独立校验器那两篇（它不读标准答案，只用任务约束重推）。 |
-| 独立校验器（不读标准答案） | [`SELF-PROVING-EXPERIMENT.md`](SELF-PROVING-EXPERIMENT.md) · [`SELF-PROVING-VALIDATOR.md`](SELF-PROVING-VALIDATOR.md) |
+| 独立校验器（不读标准答案） | [`SELF-PROVING-EXPERIMENT.md`](evidence/SELF-PROVING-EXPERIMENT.md) · [`SELF-PROVING-VALIDATOR.md`](evidence/SELF-PROVING-VALIDATOR.md) |
 | 成本与延迟 | [`COST-LATENCY.md`](COST-LATENCY.md) |
 | **演示视频逐帧检查（3 处缺陷 + 重录建议）** | [`VIDEO-FRAME-AUDIT.md`](VIDEO-FRAME-AUDIT.md) —— 标题叠加 / 文字被切 / 落款压住数字 |
-| **现场演示（评委改输入即时跑）** | [`LIVE-DEMO.md`](LIVE-DEMO.md) —— `python tools/demo_live.py --answer '<你的答案>'`，秒级、不联网 |
+| **现场演示（评委改输入即时跑）** | [`LIVE-DEMO.md`](review/LIVE-DEMO.md) —— `python tools/demo_live.py --answer '<你的答案>'`，秒级、不联网 |
 | **结果口径的三层分级** | [`RESULT-SCOPES.md`](RESULT-SCOPES.md) —— 全局 / 类别切片 / 高难子集，提数字必须带层号 |
 | **安全 vs 可用的量化权衡** | [`SAFETY-UTILITY.md`](SAFETY-UTILITY.md) —— 错误执行率 / 拦截率 / **误拦截率** / 覆盖率，六个方法并排 |
 | 消融 | [`PER-TASK-MATRIX-AND-ABLATION.md`](PER-TASK-MATRIX-AND-ABLATION.md) |
@@ -87,20 +87,20 @@
 
 | 想知道 | 看这里 |
 |---|---|
-| 用了哪些鸿蒙 API、到哪一层 | [`OHOS-SCOREBOARD.md`](OHOS-SCOREBOARD.md) |
-| 原生层做了什么、踩过什么 | [`NATIVE-TIMELINE.md`](NATIVE-TIMELINE.md) |
-| 设备侧性能与稳定性实测 | [`DEVICE-PERFORMANCE.md`](DEVICE-PERFORMANCE.md) |
+| 用了哪些鸿蒙 API、到哪一层 | [`OHOS-SCOREBOARD.md`](evidence/OHOS-SCOREBOARD.md) |
+| 原生层做了什么、踩过什么 | [`NATIVE-TIMELINE.md`](evidence/NATIVE-TIMELINE.md) |
+| 设备侧性能与稳定性实测 | [`DEVICE-PERFORMANCE.md`](evidence/DEVICE-PERFORMANCE.md) |
 | 鸿蒙构建怎么交接 | [`OHOS-BUILD-HANDOVER.md`](OHOS-BUILD-HANDOVER.md) |
-| 鸿蒙运行手册 | [`DEVICE-RUNBOOK.md`](DEVICE-RUNBOOK.md) |
+| 鸿蒙运行手册 | [`DEVICE-RUNBOOK.md`](guide/DEVICE-RUNBOOK.md) |
 | DSoftBus API 用到什么程度 | [`DSOFTBUS-API-USAGE.md`](DSOFTBUS-API-USAGE.md) |
-| 边界：兼容栈 ≠ 分布式协商 | [`DISTRIBUTION-BOUNDARY.md`](DISTRIBUTION-BOUNDARY.md) |
+| 边界：兼容栈 ≠ 分布式协商 | [`DISTRIBUTION-BOUNDARY.md`](architecture/DISTRIBUTION-BOUNDARY.md) |
 | 双模拟器为什么不通 | [`C14-C15-DUAL-EMULATOR-RESULT.md`](C14-C15-DUAL-EMULATOR-RESULT.md) |
 | **编译 SDK 与运行时镜像是两回事** | [`SDK-AND-RUNTIME.md`](SDK-AND-RUNTIME.md) |
 | **HAP 怎么签名、卡在哪** | [`HAP-SIGNING.md`](HAP-SIGNING.md) |
-| **交稿当天照着做什么** | [`SUBMISSION-HANDOFF.md`](SUBMISSION-HANDOFF.md) |
-| **赛题每条要求，我们满足到哪一步** | [`PROPOSITION-COMPLIANCE.md`](PROPOSITION-COMPLIANCE.md) |
+| **交稿当天照着做什么** | [`SUBMISSION-HANDOFF.md`](review/SUBMISSION-HANDOFF.md) |
+| **赛题每条要求，我们满足到哪一步** | [`PROPOSITION-COMPLIANCE.md`](review/PROPOSITION-COMPLIANCE.md) |
 | **真机会多验证什么、我们有什么替代** | [`DEVICE-GAP-LEDGER.md`](DEVICE-GAP-LEDGER.md) |
-| 跨设备两类证据为什么不能拼成一句 | [`CROSS-DEVICE-CLAIMS.md`](CROSS-DEVICE-CLAIMS.md) |
+| 跨设备两类证据为什么不能拼成一句 | [`CROSS-DEVICE-CLAIMS.md`](architecture/CROSS-DEVICE-CLAIMS.md) |
 | 端侧与主机侧的判定规则是否一致 | [`CROSS-IMPLEMENTATION-CONFORMANCE.md`](CROSS-IMPLEMENTATION-CONFORMANCE.md) |
 
 ### 工程与合规
@@ -120,9 +120,9 @@
 | 想知道 | 看这里 |
 |---|---|
 | 五分钟怎么讲 | [`PITCH-5MIN.md`](PITCH-5MIN.md) |
-| 现场演示脚本 | [`DEVICE-DEMO-SCRIPT.md`](DEVICE-DEMO-SCRIPT.md) · [`DEMO-FLOW-5MIN.md`](DEMO-FLOW-5MIN.md) |
-| 提交材料 | [`SUBMISSION-FORM.md`](SUBMISSION-FORM.md) · [`SUBMISSION-INTRO-2000.md`](SUBMISSION-INTRO-2000.md) |
-| 答辩主张（收敛版） | [`DEFENSE-CLAIMS.md`](DEFENSE-CLAIMS.md) |
+| 现场演示脚本 | [`DEVICE-DEMO-SCRIPT.md`](review/DEVICE-DEMO-SCRIPT.md) · [`DEMO-FLOW-5MIN.md`](review/DEMO-FLOW-5MIN.md) |
+| 提交材料 | [`SUBMISSION-FORM.md`](review/SUBMISSION-FORM.md) · [`SUBMISSION-INTRO-2000.md`](SUBMISSION-INTRO-2000.md) |
+| 答辩主张（收敛版） | [`DEFENSE-CLAIMS.md`](review/DEFENSE-CLAIMS.md) |
 
 ---
 

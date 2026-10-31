@@ -5,11 +5,11 @@
 > 下面第一节写的是 **2026-10 上旬**的状态：那时我们确实只用了两项能力（软总线 + 设备发现），
 > 「把鸿蒙当成一根网线」这个批评在当时是对的。
 >
-> **现在不一样了**：到 2026-10-26，鸿蒙侧已经用到 **18 个 API 家族**（逐行口径，见 `docs/OHOS-SCOREBOARD.md`）、**17 处运行级（L3）验证**，
+> **现在不一样了**：到 2026-10-26，鸿蒙侧已经用到 **18 个 API 家族**（逐行口径，见 `docs/evidence/OHOS-SCOREBOARD.md`）、**17 处运行级（L3）验证**，
 > 包括 `@ohos.net.socket`（TCP 桥 server + client）、`@ohos.distributedDeviceManager`、
 > `@kit.CryptoArchitectureKit`（SHA-512 驱动 MT19937）、`@ohos.abilityAccessCtrl`（权限）、
 > `hiLog` / `hiTraceChain` / `hiTraceMeter` / `hiAppEvent` 等。逐项证据见
-> `docs/OHOS-SCOREBOARD.md`。
+> `docs/evidence/OHOS-SCOREBOARD.md`。
 >
 > **但第五节提的那三项确实仍未落地**（设备画像进 Bid、分布式任务调度、分布式数据管理），
 > 这一点没有变，所以本文作为「下一步该往哪走」的设计文档仍然有效。

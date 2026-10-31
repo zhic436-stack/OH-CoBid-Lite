@@ -34,7 +34,7 @@
 所以它必须是一次**显式**动作（`rebind_device=True`），而不是顺手覆盖。
 
 ⚠️ **这是配置级绑定，不是硬件证明。** 我们拿不到可信的 `deviceId`
-（模拟器里是占位符 `PHONE-001`，见 `docs/ADAPTATION-EVIDENCE.md`）。
+（模拟器里是占位符 `PHONE-001`，见 `docs/evidence/ADAPTATION-EVIDENCE.md`）。
 它能防「同一个名字被悄悄搬走」，防不了「一开始就登记了假 device_id」。
 
 ### ③ 代次可协商（`kid`）

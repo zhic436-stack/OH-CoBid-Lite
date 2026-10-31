@@ -32,7 +32,7 @@
 
 **结论**：**创新在「协作协议 + 异议门控」层，不在 OpenHarmony 内核/驱动层。**
 
-**完整答案见专门一页 → [`INNOVATION-LAYER.md`](INNOVATION-LAYER.md)**（本轮新增）
+**完整答案见专门一页 → [`INNOVATION-LAYER.md`](architecture/INNOVATION-LAYER.md)**（本轮新增）
 
 那一页先列**不在哪一层**（内核/驱动/软总线/框架/模型——四项都没有），
 再列**在哪一层**（四条：异议是传输层一等消息、锁定由程序判定、状态机单向不可回退、传输可替换），
@@ -42,7 +42,7 @@
 
 | OpenHarmony 在项目里承担什么 | 证据 |
 |---|---|
-| 提供设备发现与组网（hichain 信任 + CoAP） | QEMU 双节点 run：`docs/CROSS-NODE-EVIDENCE.md`（两节点 networkId、join 返回码、sessionId=1） |
+| 提供设备发现与组网（hichain 信任 + CoAP） | QEMU 双节点 run：`docs/evidence/CROSS-NODE-EVIDENCE.md`（两节点 networkId、join 返回码、sessionId=1） |
 | 提供字节传输通道（DSoftBus session） | 同上：双向 **17 字节**，`SEND_OK` / `RECEIVED` 双端记录 |
 | 承载原生 ArkTS 应用 | 模拟器实测：`install bundle successfully`、`state #FOREGROUND`、两张界面截图（`docs/EMULATOR-RUN-RECORD.md`） |
 | 提供 ArkTS 侧网关（把桥接协议接到 DSoftBus） | `ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets`—— **2026-10-25 已从「仅编译」升到「编译 + 装机 + 运行」**，且跨设备 A→B 协商跑通（`lock_disputed`，`diff_count=0`）；**DSoftBus 会话本身仍未通**（双模拟器 NAT） |
@@ -175,7 +175,7 @@ mock 模式下真实 skill：`A=0.50, B=0.90, C=0.70`（`factory.py:12-16`）
 
 ## 04 · 不同实验的指标必须分开
 
-**结论：已在 `docs/CLAIM-EVIDENCE-MATRIX.md` 与各实验文档里分开，但缺一张「实验清单」总表。**
+**结论：已在 `docs/evidence/CLAIM-EVIDENCE-MATRIX.md` 与各实验文档里分开，但缺一张「实验清单」总表。**
 
 **已有的分离**（四个指标，四处不同含义）：
 
@@ -265,7 +265,7 @@ NEEDS_ATTENTION = (OBJ_OPEN, OBJ_VALIDATED, OBJ_CONFLICTED, OBJ_UNRESOLVED)
 
 ## 06 · 异构模型完整结果
 
-**结论：已跑完并公开，数据在 `docs/HETEROGENEITY-RESULT.md`。**
+**结论：已跑完并公开，数据在 `docs/architecture/HETEROGENEITY-RESULT.md`。**
 
 | 项 | 内容 |
 |---|---|

@@ -40,7 +40,7 @@
 
 ```
 1. README 首屏三段（问题 → 一次调用加规则校验 → 反直觉结论）
-2. docs/WHY-THIS-WORKS.md 的真实案例（四个方法答案都错、决策不同）
+2. docs/architecture/WHY-THIS-WORKS.md 的真实案例（四个方法答案都错、决策不同）
 3. REPRODUCE.md 的三条命令（不需要 API 额度）
 ```
 

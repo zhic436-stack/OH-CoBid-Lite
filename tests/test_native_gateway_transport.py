@@ -11,7 +11,7 @@
 
 所以这里用一个**照同一规格写的 Python 回声服务端**当对端 ——
 规格来自 `frame_codec.c` 与 `DSoftBusGateway.ets`，三处必须一致。
-真的设备联调另有一条（见 `docs/NATIVE-LAYER.md`），那条不在单元测试里跑，
+真的设备联调另有一条（见 `docs/architecture/NATIVE-LAYER.md`），那条不在单元测试里跑，
 因为单元测试不该要求模拟器开着。
 """
 from __future__ import annotations

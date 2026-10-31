@@ -19,7 +19,7 @@
 ## 它不证明什么
 
 不证明自证器的**准确率**。准确率要拿真实运行数据量
-（`docs/SELF-PROVING-EXPERIMENT.md` 有 978 个文件的复评结果）。
+（`docs/evidence/SELF-PROVING-EXPERIMENT.md` 有 978 个文件的复评结果）。
 这里只钉住「接上了、而且判不了与判错分开」这两件事。
 """
 

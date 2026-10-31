@@ -15,7 +15,7 @@
 |---|---|
 | 软总线网关怎么写 | [`ohos/DSoftBusGateway.ets`](ohos/DSoftBusGateway.ets) |
 | 设备侧跑过什么 | [`ohos/evidence/`](ohos/evidence)（L3 报告、桥接报告、qemu-runs 保留清单）|
-| 为什么 App 不直接调分布式能力 | [`../docs/DISTRIBUTED-DEMO-PLAN.md`](../docs/DISTRIBUTED-DEMO-PLAN.md) |
+| 为什么 App 不直接调分布式能力 | [`../docs/review/DISTRIBUTED-DEMO-PLAN.md`](../docs/review/DISTRIBUTED-DEMO-PLAN.md) |
 
 ## 口径
 
