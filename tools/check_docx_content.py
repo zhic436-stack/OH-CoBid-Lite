@@ -58,6 +58,43 @@ FORBIDDEN = (
 )
 
 
+#: **首屏必须出现的结构**（2026-10-31 加）。
+#:
+#: 起因：一页纸是在 README 改成「定位优先」**之前**写的，之后没同步 ——
+#: 结果评委先看 docx 得到旧的信息架构（问题陈述开头、token 数在首屏）。
+#: 这条闸门把「一页纸和 README 同结构」钉死。
+FIRST_SCREEN_REQUIRED = (
+    ("面向 OpenHarmony 分布式环境的可信多 Agent 自主协商系统", "定位（第一行）"),
+    ("三项核心技术创新", "三项创新"),
+    ("系统实现边界", "四层边界"),
+)
+
+#: **首屏不许出现的**：成本数字要先讲机制再讲成本。
+#: 起因：外部评审第 9 条 —— 五个数字堆在一起会稀释工程质量证据。
+FIRST_SCREEN_FORBIDDEN = (
+    ("1413", "Debate 的 token 数 —— 成本不该在首屏"),
+    ("平均 tokens", "成本行 —— 移到正文「性能与成本量化」"),
+)
+
+
+def _paragraphs() -> list[str] | None:
+    """按段落切出纯文本 —— 首屏检查要按段落看，不能整篇搜。"""
+    if not DOCX.is_file():
+        return None
+    try:
+        with zipfile.ZipFile(DOCX) as zf:
+            xml = zf.read("word/document.xml").decode("utf-8", "replace")
+    except (zipfile.BadZipFile, OSError, KeyError):
+        return None
+    paras = re.findall(r"<w:p[ >].*?</w:p>", xml, re.S)
+    out = []
+    for para in paras:
+        txt = re.sub(r"<[^>]+>", "", para).strip()
+        if txt:
+            out.append(txt)
+    return out
+
+
 def _text() -> str | None:
     if not DOCX.is_file():
         return None
@@ -96,6 +133,24 @@ def main(argv: list[str]) -> int:
             bad.append(f"出现了不该有的话「{needle}」")
     if not any(n in text for n in FORBIDDEN):
         print(f"    ✓ 没有「已打通 / 假总数」这类说法")
+
+    # ── 首屏结构（一页纸必须与 README 同结构）─────────────────
+    paras = _paragraphs()
+    if paras is not None:
+        # 一页纸在 pagebreak 之前；取前 40 段足够覆盖
+        head = "\n".join(paras[:40])
+        print()
+        print("  ── 首屏结构（前 40 段）─────────────────")
+        for needle, why in FIRST_SCREEN_REQUIRED:
+            ok = needle in head
+            print(f"    {'✓' if ok else '✗'} {why}")
+            if not ok:
+                bad.append(f"首屏缺「{why}」（{needle}）")
+        for needle, why in FIRST_SCREEN_FORBIDDEN:
+            hit = needle in head
+            print(f"    {'✗ 出现了' if hit else '✓ 未出现'} {why}")
+            if hit:
+                bad.append(f"首屏出现了不该有的内容：{why}")
 
     print()
     if bad:
