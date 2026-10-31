@@ -316,7 +316,16 @@ if _oi.is_file():
     # 只要 README 里提到 OPEN-ITEMS 并在同一行给出「N 条」就算数 ——
     # 原来要求紧跟 `)` + `（`，于是换个标点（`：`）检查就失效了。
     # 检查不该依赖标点：它要核的是「声明的条数」与「表里的条数」是否一致。
-    _r = _re.search(r"OPEN-ITEMS[^\n]{0,80}?\*\*(\d+) 条\*\*", _readme_txt)
+    # **2026-10-31**：去掉「必须加粗」的要求。
+    #
+    # 这条检查的目的是核「README 声明的条数 == 表里实际条数」，
+    # 与是否加粗无关。而 README 去 AI 味之后数字不再加粗，
+    # 于是这条闸门强制了一种**与格式规范冲突**的写法。
+    #
+    # 改成两种写法都认（加粗 / 不加粗）。
+    _r = _re.search(
+        r"OPEN-ITEMS[^\n]{0,80}?(?:\*\*)?(\d+) 条(?:\*\*)?", _readme_txt
+    )
     _declared = int(_r.group(1)) if _r else -1
     _oi_txt = _oi.read_text(encoding="utf-8")
     _blk = _re.search(r"## 未修(.*?)(?=\n## )", _oi_txt, _re.S)
