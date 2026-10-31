@@ -1,6 +1,6 @@
 # 从这里开始：**十个文件看完这个项目**
 
-> 仓库里有 **4,872 个文件 / 78.4 MB**。**其中大部分是证据**（`engine/` 1,845 个、`results/` 1,937 个），
+> 仓库里有 **4,919 个跟踪文件**（clone 约 212 MB）。**其中大部分是证据**（`engine/` 1,845 个、`results/` 1,938 个），
 > 不是为了堆量 —— 每一个数字都能被追到那里面去。
 >
 > **但你不需要翻它们。** 下面十项就是全部要点，每项都指向真正该读的那一个文件。
@@ -11,9 +11,9 @@
 
 | # | 看什么 | 文件 | 一句话 |
 |---|---|---|---|
-| 1 | **项目是什么** | [`../README.md`](../README.md) | 多台鸿蒙设备一起决定一件事时，「谁有权决定可以执行」 |
+| 1 | **项目是什么** | [`../README.md`](../README.md) | **面向 OpenHarmony 分布式环境的可信多 Agent 自主协商系统** |
 | 2 | **赛题每条要求满足到哪一步** | [`../docs/PROPOSITION-COMPLIANCE.md`](../docs/PROPOSITION-COMPLIANCE.md) | 逐条摊开，**先认没满足的** |
-| 3 | **适用范围与边界** | [`../README.md`](../README.md) 开头「适用范围」节 | 可验证任务上的决策门控；三处边界带数据 |
+| 3 | **适用范围与边界** | [`../README.md`](../README.md) 首屏「系统实现边界」节 | 可验证任务上的决策门控；**DSoftBus 兼容评估环境已打通、OpenHarmony 硬件未验证** |
 
 ---
 
@@ -35,8 +35,9 @@
 
 | # | 主张 | 怎么核 |
 |---|---|---|
-| 8 | **48 项提交前检查全过**（含 833 项单测）| `python tools/presubmit.py` |
+| 8 | **48 项提交前检查全过**（含 889 项单测）| `python tools/presubmit.py` |
 | 9 | **32 条头条数字**从原始文件重算 | `python tools/verify_headline_numbers.py` |
+| 9.5 | **三套实现的锁定判定行为一致**（5 组生命周期 × 3 实现 = 15 条）| `pytest tests/test_vdr_behavior_conformance.py -q` |
 | 10 | **异议状态机没有非法迁移**（TLA+/TLC 440 个可达状态穷尽）| `cd docs/formal && java -cp tla2tools.jar tlc2.TLC -config ohcobid_vdr.cfg ohcobid_vdr.tla` |
 
 ---
