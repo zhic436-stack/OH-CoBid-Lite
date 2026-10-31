@@ -165,6 +165,12 @@ CHECKS = [
     # **DOCX 正文里到底写了什么**（外部评审 2026-10-31 要求）。
     # `make_docx --check` 只比对源 md 有没有变，不检查产物写的是什么。
     ("DOCX 正文口径", [sys.executable, "tools/check_docx_content.py", "--strict"]),
+    # **端侧判定不许读标准答案**（2026-10-31 加）。
+    # 原来的自查是 `grep expected AnswerValidator.ets` —— 返回 10 处，
+    # 其中 2 处在 `numeric_exact` / `string_exact` 分支里（本来就该读），
+    # 而它们离 `knapsack_dp` 只有十几行。**评委会读成「你说的不对」。**
+    # 改成精确数 `verifyKnapsack` 里的 `rule.expected`，输出一个数。
+    ("判定不读标准答案", [sys.executable, "tools/check_no_expected_read.py", "--strict"]),
     # **签名包必须先过 verify-app，每一套 hap-sign-tool 都要说 success。**
     # 2026-10-29 踩过：我用较新的 jar 签，外部评审用较旧的 jar 验——验不过。
     # 「只在签它的那套工具上验过」不算验过。

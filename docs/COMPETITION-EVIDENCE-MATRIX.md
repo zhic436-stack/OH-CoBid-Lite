@@ -15,7 +15,7 @@
 |---|---:|---|---|
 | **272** | ✅ | **原生 C 宿主测试**：三个测试二进制 76 + 89 + 107 | `python tools/test_native_host.py` |
 | **868** | ✅ | **pytest 收集的测试项**：75 个测试文件求和 | `pytest tests/ --collect-only -q` 逐文件求和 |
-| **47** | ✅ | **自动化闸门**：46 项检查 + 1 次全量测试 | `python tools/check_gate_count.py` |
+| **48** | ✅ | **自动化闸门**：46 项检查 + 1 次全量测试 | `python tools/check_gate_count.py` |
 
 ### ⚠️ 不能说的话
 

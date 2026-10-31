@@ -13,7 +13,7 @@
 |---|---|---|---|
 | 1 | 原生 OpenHarmony App **真编译、真安装、真前台**（模拟器）| `install bundle successfully` → `start ability successfully` → `#FOREGROUND` | `hdc install` + `aa start` |
 | 2 | 设备**自己算出答案并自己判错** | `docs/evidence/offline-dp-strategy.jpeg`（贪心 155 / DP 最优 175 / `lock_disputed`）| 点按钮 |
-| 3 | 判定**不读标准答案** | `AnswerValidator.ets` 的 `knapsack_dp` 分支里无 `expected` | `grep expected` |
+| 3 | 判定**不读标准答案**（`verifyKnapsack` 里 `rule.expected` 出现 **0** 次）| `AnswerValidator.ets` 的 `knapsack_dp` 分支 | `python tools/check_no_expected_read.py` |xpected` |
 | 4 | **另一个包名的 app** 一行依赖、走出同一门控 | `docs/evidence/reuse-fixture-lock-disputed.jpeg` + `hlog-ocvdr-fixture.txt` | `hdc install` consumer fixture |
 | 5 | 决策**来自框架**不是应用自己写的 | `hilog` 里 `OCVDR` + `task=release-approval` + `decision=lock_disputed` **同一行** | `hilog -x \| grep OCVDR` |
 | 6 | 端侧密码学**真的在跑** | `hilog` 三态：`verify OK` / `replayed` / `bad_signature` | `hilog -x \| grep OCMAC` |
@@ -88,7 +88,7 @@ pytest tests/test_evidence_matrix.py -q     # 总表里每个路径必须存在
 | 签名包有效吗 | `java -jar hap-sign-tool.jar verify-app -inFile ...` | `verify-app success` |
 | 装得上吗 | `hdc install deliverables/OH-CoBid-Lite-terminal-signed.hap` | `install bundle successfully` |
 | 离线演示是真的吗 | 点「在设备上跑一次完整协商」 | `lock_disputed`，`#3` 行是 155 vs 175 |
-| 自证不读 expected 吗 | `grep -n expected AnswerValidator.ets` | 只在 `TaskRule` 定义处 |
+| 自证不读 expected 吗 | `sed -n '/^function verifyKnapsack/,/^}/p' ohos-app/ohcobid-framework/src/main/ets/AnswerValidator.ets | grep -c 'rule\.expected'` | **输出 0** |
 | 决策来自框架吗 | `hdc shell "hilog -x \| grep OCVDR"` | 有 `task=` + `decision=` |
 | 阈值是不是拍的 | `python tools/threshold_sensitivity.py` | 平台区 `[0.4, 0.8]` |
 | 并发是真的吗 | `pytest tests/test_concurrency_consistency.py -q -s` | 静默损坏 0 |
