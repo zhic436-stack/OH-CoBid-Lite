@@ -132,13 +132,28 @@ def _collect_numbers(data, prefix: str, source: str, path: str = "") -> dict:
     return out
 
 
+#: **不参与 G1/G3 扫描的文档**。
+#:
+#: 目前只有存档：`ARCHIVE-*.md` 是**历史快照**，它保留当时的原话与原数字。
+#: 对它检查「数字必须在 claims.json 里」是错的 —— 那会逼人**篡改历史**去迎合今天的表。
+#: 正确的做法是让存档里明确写「数字是当时快照」。
+ARCHIVE_GLOB = "ARCHIVE-*.md"
+
+
+def scan_docs() -> list:
+    """G1 / G3 要扫的文档：`docs/*.md` + 根 README，**排除存档**。"""
+    docs = [p for p in (ROOT / "docs").glob("*.md") if not p.match(ARCHIVE_GLOB)]
+    docs.append(ROOT / "README.md")
+    return docs
+
+
 def gate_1_digits(claims: dict, verbose: bool) -> list[str]:
     """G1：文档里的关键数字必须能在 claims.json 找到同值条目。"""
     red: list[str] = []
     values = {round(float(c["value"]), 6) for c in claims.values()}
     # 只检查「看起来像实验结果」的四位小数（0.xxxx），减少误报
     pat = re.compile(r"(?<![\d.])(0\.\d{4})(?![\d])")
-    docs = list((ROOT / "docs").glob("*.md")) + [ROOT / "README.md"]
+    docs = scan_docs()
     for doc in docs:
         if not doc.is_file():
             continue
@@ -195,7 +210,7 @@ def gate_2_independence(verbose: bool) -> list[str]:
 def gate_3_claims(verbose: bool) -> list[str]:
     """G3：强主张词必须带出处或「未测试」标记。"""
     red: list[str] = []
-    docs = list((ROOT / "docs").glob("*.md")) + [ROOT / "README.md"]
+    docs = scan_docs()
     for doc in docs:
         if not doc.is_file():
             continue
