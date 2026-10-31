@@ -65,6 +65,8 @@ def _start(port: int):
 
     threading.Thread(target=serve, daemon=True).start()
     assert ready.wait(5), "网关未在 5 秒内就绪"
+    # **把实际端口记进 box**：传 0 时由 OS 分配，避免写死端口撞车。
+    box["port"] = box["srv"].getsockname()[1]
     return gw, box
 
 
@@ -79,42 +81,60 @@ def _kill(gw: Gateway, box: dict) -> None:
 
 
 def test_reconnect_after_gateway_restart() -> None:
-    """断线重启后应自动重连，重连计数加一，发送恢复。"""
-    port = 9621
-    gw1, box1 = _start(port)
+    """断线重启后应自动重连，重连计数加一，发送恢复。
+
+    ⚠️ **2026-10-31 修了偶发失败**（全量跑时挂过一次，单独跑 2 次都过）。
+
+    两处原因，都是这个文件**自己已经写过正确做法**却没应用：
+
+    1. **端口写死 `9621`** —— 端口被占就 `bind` 失败。改成传 0 让 OS 分配；
+    2. **四处 `time.sleep`（0.4 / 0.5 / 0.3 / 1.0）** ——
+       文件头（`_wait_until` 的 docstring）明明写着
+       「sleep 不是保证，只是『希望它已经好了』。轮询才是」，
+       但这三条测试里仍在用 sleep。改成 `_wait_until`。
+
+    **不是放宽断言，是把「等」换成确定的等。**
+    """
+    gw1, box1 = _start(0)                       # 0 = 由 OS 分配端口
+    port = box1["port"]
     b = TcpGatewayClient(node_id="node_b", host="127.0.0.1", port=port, timeout=2.0)
     a = TcpGatewayClient(node_id="node_a", host="127.0.0.1", port=port, timeout=2.0)
     b.connect()
     a.connect()
-    time.sleep(0.4)
+
+    # 等两边都注册上，而不是 sleep 0.4 秒后祈祷
+    assert _wait_until(lambda: "node_b" in gw1._peers and "node_a" in gw1._peers), \
+        f"客户端未注册到网关：peers={list(gw1._peers)}"
 
     assert a.send_message(Message(kind="bid", sender="node_a", receiver="node_b", task_id="t1"))
     assert a.reconnect_count == 0
 
     _kill(gw1, box1)
-    time.sleep(0.5)
-    _start(port)
-    time.sleep(0.3)
+
+    # 同一端口重启（此时应已释放；_start 里设了 SO_REUSEADDR）
+    gw2, box2 = _start(port)
 
     # 两边各触发一次重连
     b.send_message(Message(kind="ping", sender="node_b", receiver="node_a", task_id="w"))
-    time.sleep(1.0)
     ok = a.send_message(Message(kind="bid", sender="node_a", receiver="node_b", task_id="t2"))
     assert ok is True, "重连后发送应成功"
-    assert a.reconnect_count >= 1
-    assert b.reconnect_count >= 1
+
+    assert _wait_until(lambda: a.reconnect_count >= 1), "a 应已重连"
+    assert _wait_until(lambda: b.reconnect_count >= 1), "b 应已重连"
     a.close()
     b.close()
+    box2["srv"].close()
 
 
 def test_auto_reconnect_can_be_disabled() -> None:
     """关掉 auto_reconnect 后行为应回到「断线即失效」。"""
-    port = 9622
-    gw1, box1 = _start(port)
+    gw1, box1 = _start(0)
+    port = box1["port"]
     c = TcpGatewayClient(node_id="node_x", host="127.0.0.1", port=port, timeout=1.0)
     c.auto_reconnect = False
     c.connect()
-    time.sleep(0.3)
+    assert _wait_until(lambda: "node_x" in gw1._peers), \
+        f"客户端未注册：peers={list(gw1._peers)}"
     _kill(gw1, box1)
     time.sleep(0.4)
     ok = c.send_message(Message(kind="bid", sender="node_x", receiver="node_y", task_id="t"))
@@ -125,8 +145,8 @@ def test_auto_reconnect_can_be_disabled() -> None:
 
 def test_hello_is_sent_again_after_reconnect() -> None:
     """重连时必须重发 hello，否则网关不认这个 node_id。"""
-    port = 9623
-    gw1, box1 = _start(port)
+    gw1, box1 = _start(0)
+    port = box1["port"]
     c = TcpGatewayClient(node_id="node_y", host="127.0.0.1", port=port, timeout=1.0)
     c.connect()
     assert _wait_until(lambda: "node_y" in gw1._peers), \
