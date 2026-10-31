@@ -103,3 +103,23 @@ docs/formal/*.out
 
 # 签名中间产物（证书链 / p7b / 日志）。生成方式见 docs/HAP-SIGNING.md。
 .sign/
+
+# ── 2026-11-01 · 仓库瘦身（按外部整理方案 Phase 1）────────────────
+# 什么不进来
+*.tmp
+*.bak
+*.bak-*
+*.orig
+.DS_Store
+engine/_tmp*/
+docs/formal/states/
+
+# 图片压缩工具的临时产物
+*_compressed.png
+*_compressed.jpg
+
+# **刻意不忽略的**（写在这里是为了下次有人想加规则时看见）：
+#   *.hap        —— 交付物，评委要下
+#   *.log        —— docs/evidence 与 adapters 下的日志是证据
+#   *.db         —— engine 的运行库是证据
+#   .pptx        —— 展示材料
