@@ -55,6 +55,9 @@
 
 **只讲三个核心创新，其余作支撑。**
 
+**⇒ 与常见多 Agent 协商方式的逐维机制差异，以及「这个机制没有带来什么」，
+见 [`INNOVATION-COMPARISON.md`](INNOVATION-COMPARISON.md)。**
+
 #### 创新 1：面向分布式环境的多 Agent 自主协商
 
 | 项 | 内容 |

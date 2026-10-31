@@ -26,8 +26,12 @@ QEMU 环境已验证 **DSoftBus 兼容栈启动**（服务能起、publish/subsc
 
 > **上述结果不等同于「原生 OpenHarmony 分布式协商已经完成」。**
 
-**评审入口**：[`docs/COMPETITION-EVIDENCE-MATRIX.md`](docs/COMPETITION-EVIDENCE-MATRIX.md)
-—— 七个评审维度，每格指到一个能打开的文件、能跑的命令、能看到的原始数据。
+**评审入口**
+
+- [`docs/COMPETITION-EVIDENCE-MATRIX.md`](docs/COMPETITION-EVIDENCE-MATRIX.md)
+  —— 七个评审维度，每格指到一个能打开的文件、能跑的命令、能看到的原始数据；
+- [`docs/INNOVATION-COMPARISON.md`](docs/INNOVATION-COMPARISON.md)
+  —— 与常见多 Agent 协商方式的**机制差异**对照（含「这个机制没有带来什么」）。
 
 ---
 
@@ -163,7 +167,7 @@ QEMU 环境已验证 **DSoftBus 兼容栈启动**（服务能起、publish/subsc
 |---|---|---|
 | **功能完整性（40）** | 原生鸿蒙应用真编译、真安装、真在前台跑；六个入口全部真实点过；另有一个独立鸿蒙工程只写一行 `file:` 依赖就接进框架包 | `install bundle successfully` → `#FOREGROUND`；点击后「未连接」→「已连接 · 469 字节」 |
 | **技术创新性（30）** | **一条「谁有权决定可以执行」的协议 + 它在鸿蒙应用进程里的原生实现 + 对它的形式化验证**。协议解决分布式协商里最难的一环：分歧无法判定 | **9 子系统 / 18 API** · **C 199ns vs ArkTS 6,030ns** · **TLA+/TLC 穷尽 1,713 状态、4 条性质成立** · 对抗测试检出 100% / 误报 0% |
-| **技术实现难度（20）** | 三套技术栈（Python / 原生 C / ArkTS）、**同一份协议三种独立实现**、TLA+ 形式化验证 | **118,950 行 / 691 文件**；**272 项宿主测试过 ASan+UBSan**；TLC 穷尽 440 个可达状态** |
+| **技术实现难度（20）** | 三套技术栈（Python / 原生 C / ArkTS）、**同一份协议三种独立实现**、TLA+ 形式化验证 | **118,927 行 / 691 文件**；**272 项宿主测试过 ASan+UBSan**；TLC 穷尽 440 个可达状态** |
 | **工程规范性（10）** | 数字不手写，全部从原始文件重算；缺工具链时明示跳过而不是假装通过 | **47 项提交前检查（含全量测试）+ 32 条头条数字复算 + 889 项测试 + 81% 覆盖**，全绿 |
 
 > 逐条证据：[`OHOS-SCOREBOARD`](docs/OHOS-SCOREBOARD.md)（鸿蒙含量 105 项）·
