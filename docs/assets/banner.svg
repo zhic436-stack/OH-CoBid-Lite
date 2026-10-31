@@ -1,36 +1,74 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="330" viewBox="0 0 1400 330" role="img" aria-label="OH-CoBid-Lite">
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="380" viewBox="0 0 1400 380" role="img" aria-label="OH-CoBid-Lite">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0B1F33"/><stop offset="55%" stop-color="#12304A"/><stop offset="100%" stop-color="#0A2B45"/>
+      <stop offset="0%" stop-color="#08182A"/>
+      <stop offset="55%" stop-color="#0E2A45"/>
+      <stop offset="100%" stop-color="#123A5C"/>
     </linearGradient>
     <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#00D1FF"/><stop offset="100%" stop-color="#7C5CFF"/>
+      <stop offset="0%" stop-color="#00D1FF"/>
+      <stop offset="100%" stop-color="#7C5CFF"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#10314F"/>
+      <stop offset="100%" stop-color="#0B2137"/>
     </linearGradient>
   </defs>
-  <rect width="1400" height="330" fill="url(#bg)"/>
-  <rect x="0" y="0" width="1400" height="6" fill="url(#accent)"/>
-  <text x="64" y="96" fill="#F2F7FF" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="58" font-weight="700">OH-CoBid-Lite</text>
-  <text x="64" y="142" fill="#9FC2DE" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="25">让 AI 保持独立判断，仍然给出可执行的共同决策</text>
-  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
-    <g transform="translate(64,196)">
-      <rect width="292" height="96" rx="14" fill="#0E2740" stroke="#1E5A82"/>
-      <text x="24" y="42" fill="#00D1FF" font-size="34" font-weight="700">24 / 24</text>
-      <text x="24" y="72" fill="#9FC2DE" font-size="17">闭包审计 R1–R11 全过</text>
+
+  <rect width="1400" height="380" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1400" height="5" fill="url(#accent)"/>
+
+  <g opacity="0.13" fill="none" stroke="#00D1FF">
+    <circle cx="1250" cy="120" r="70"/>
+    <circle cx="1250" cy="120" r="110"/>
+    <circle cx="1250" cy="120" r="150"/>
+  </g>
+
+  <text x="64" y="88" fill="#F2F7FF"
+        font-family="Segoe UI, Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif"
+        font-size="52" font-weight="700" letter-spacing="-0.5">OH-CoBid-Lite</text>
+
+  <text x="64" y="130" fill="#7FD4F5"
+        font-family="Segoe UI, Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif"
+        font-size="23" font-weight="600">面向 OpenHarmony 分布式环境的可信多 Agent 自主协商系统</text>
+
+  <text x="64" y="163" fill="#9FC2DE"
+        font-family="Segoe UI, Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif"
+        font-size="16">多个 Agent 容易达成一致。我们关心的是：达成一致之后，凭什么敢执行。</text>
+
+  <g font-family="Segoe UI, Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <g transform="translate(64,205)">
+      <rect width="300" height="118" rx="16" fill="url(#card)" stroke="#1E5A82"/>
+      <text x="26" y="52" fill="#00D1FF" font-size="38" font-weight="700">0</text>
+      <text x="26" y="84" fill="#C6DCEF" font-size="16">错答进入执行</text>
+      <text x="26" y="106" fill="#6E90AB" font-size="13">难集 3 个种子全为 0.0000</text>
     </g>
-    <g transform="translate(376,196)">
-      <rect width="292" height="96" rx="14" fill="#0E2740" stroke="#1E5A82"/>
-      <text x="24" y="42" fill="#00D1FF" font-size="34" font-weight="700">900 次</text>
-      <text x="24" y="72" fill="#9FC2DE" font-size="17">真实模型主实验（30×5×6）</text>
+
+    <g transform="translate(388,205)">
+      <rect width="300" height="118" rx="16" fill="url(#card)" stroke="#1E5A82"/>
+      <text x="26" y="52" fill="#00D1FF" font-size="38" font-weight="700">10,000</text>
+      <text x="26" y="84" fill="#C6DCEF" font-size="16">轮并发状态迁移</text>
+      <text x="26" y="106" fill="#6E90AB" font-size="13">去掉锁后出现 298 次损坏</text>
     </g>
-    <g transform="translate(688,196)">
-      <rect width="292" height="96" rx="14" fill="#0E2740" stroke="#1E5A82"/>
-      <text x="24" y="42" fill="#00D1FF" font-size="34" font-weight="700">1 次 对 6 次</text>
-      <text x="24" y="72" fill="#9FC2DE" font-size="17">同成功率下的模型调用</text>
+
+    <g transform="translate(712,205)">
+      <rect width="300" height="118" rx="16" fill="url(#card)" stroke="#1E5A82"/>
+      <text x="26" y="52" fill="#00D1FF" font-size="38" font-weight="700">15</text>
+      <text x="26" y="84" fill="#C6DCEF" font-size="16">条跨语言行为对照</text>
+      <text x="26" y="106" fill="#6E90AB" font-size="13">修复前两套实现各红 4 条</text>
     </g>
-    <g transform="translate(1000,196)">
-      <rect width="336" height="96" rx="14" fill="#0E2740" stroke="#1E5A82"/>
-      <text x="24" y="42" fill="#00D1FF" font-size="34" font-weight="700">170.0 对 1413.4</text>
-      <text x="24" y="72" fill="#9FC2DE" font-size="17">平均 tokens（G3 对 G2 Debate）</text>
+
+    <g transform="translate(1036,205)">
+      <rect width="300" height="118" rx="16" fill="url(#card)" stroke="#1E5A82"/>
+      <text x="26" y="52" fill="#00D1FF" font-size="38" font-weight="700">48</text>
+      <text x="26" y="84" fill="#C6DCEF" font-size="16">项自动化闸门</text>
+      <text x="26" y="106" fill="#6E90AB" font-size="13">零 API 调用，约 200 秒</text>
     </g>
+  </g>
+
+  <g font-family="Segoe UI, Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif"
+     font-size="13" fill="#6E90AB">
+    <text x="64" y="356">OpenHarmony 7.0.0.105 · ArkTS · Python · C 2,941 行</text>
+    <text x="1336" y="356" text-anchor="end">Apache-2.0</text>
   </g>
 </svg>

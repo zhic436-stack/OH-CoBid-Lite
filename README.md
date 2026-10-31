@@ -1,5 +1,5 @@
 <div align="center">
-<img src="docs/assets/banner.png" alt="OH-CoBid" width="72%">
+<img src="docs/assets/banner.svg" alt="OH-CoBid-Lite" width="100%">
 
 # OH-CoBid-Lite
 
@@ -25,6 +25,11 @@
 
 所以这个项目做的不是让 Agent 多讨论几轮，而是给异议一条完整生命周期：
 它要有可验证、可追踪的性质，能约束最终执行。
+
+![异议生命周期](docs/assets/vdr-lifecycle.svg)
+
+右边那三条硬约束不是注释，是写进迁移表的：
+`SUSPENDED` 的出度只有 `VERIFYING` 一条，所以归档绕不过去。
 
 ## 快速开始
 
@@ -113,10 +118,13 @@ hdc file recv /data/local/tmp/x.jpeg shot.jpeg
 易集覆盖 99.6%，406 条正确样本零假杀；难集只覆盖 39.4%，剩下 60% 诚实标 `unprovable`，
 判不了就不判。两个数据集假杀都是 0，而假杀比漏检致命，它会把正确答案判成错。
 
-| 离线现场演示 | 复用：另一个包名的 app |
+| 设备内的交互终端 | 另一个包名的 app，一行依赖 |
 |---|---|
-| ![设备自己算出 155、自己的 DP 判非最优](docs/assets/device-offline-demo.png) | ![另一个包名、一行依赖、走出 lock_disputed](docs/evidence/reuse-fixture-lock-disputed.jpeg) |
-| 判定在设备内完成，不是读常量 | 可复用，不是定制 |
+| ![设备上的交互终端，协商在主机侧、判定在设备内](docs/evidence/screens/05-full-negotiation.png) | ![发布审批应用走出 lock_disputed](docs/evidence/reuse-fixture-lock-disputed.jpeg) |
+| 已连接，服务端访问记录可取证 | 决策 `lock_disputed`，票与证据证书逐条列出 |
+
+右边那张是整个项目最直接的证据：**那个工程没有一行协议实现**，
+门控、判定、异议、证据证书全部来自 `@ohcobid/framework`。
 
 ## 机制与证据
 
