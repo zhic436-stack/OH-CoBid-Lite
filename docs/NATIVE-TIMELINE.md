@@ -31,7 +31,7 @@ hvigor 的 `ConfigureCmake` / `BuildNativeWithCmake` 任务也一直在跑（只
 | 6 | **VDR 状态机下沉**：`RESOLVED→OPEN` 被拒（不可复活） | 服务端要 `ACK:` 前缀，与协商协议的 JSON 冲突 | 按帧体首字节分流：`{` 开头原样回显，其余 ACK |
 | 7 | **原生 DFX**：C 自己写 hilog（domain `0A0CB`、标签 `OCSRV`/`OCVDR`） | `%{public}` 是 OHOS 专有格式，宿主编译器报 `-Wformat` | 本层先 `vsnprintf`，再用固定 `%{public}s` 交给 hilog；**格式规则不外泄** |
 | 8 | **并发压测上设备**：8 连接 × 200 帧 = **22,599 帧/秒** | 装包静默失败（老问题） | 重启模拟器 |
-| 9 | **消毒器**：271 项过 ASan+UBSan，且注入三类错误验证过能抓 | —— | —— |
+| 9 | **消毒器**：272 项过 ASan+UBSan，且注入三类错误验证过能抓 | —— | —— |
 | 10 | **第三条传输后端** `native_gateway.py`：协商报文走设备上的 C 服务端 | `require_ack=True` 会死锁（接收线程等自己发的 ACK 的回显）；`MAX_FRAME_BYTES` 在 `dsoftbus.py` 不在 `base.py` | 默认 `require_ack=False`（回显即确认）；改 import |
 | 11 | **第三方应用**：独立工程、bundle 名不同、只用 `@ohcobid/framework` | `file:` 路径相对**模块**不是工程根；光有 `file:` 依赖不够，框架包还要作为模块出现在 `build-profiles.json5` | `../../`；加 `modules` 条目 |
 | 12 | **产品路径接上原生**：`encodeFrame` 先试原生再回落 | ArkTS 不允许无类型字面量、不支持结构化类型 | 用框架导出的 `ReplyFrame` 接口本身 |

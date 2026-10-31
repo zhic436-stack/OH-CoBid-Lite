@@ -66,7 +66,7 @@ ArkTS 侧**只有毫秒时钟**（`systemDateTime.TimeType` 只有 `STARTUP`/`AC
 python tools/test_native_host.py --sanitize
 ```
 
-同一批 **271 项**测试再过一遍 **ASan + UBSan**（`-fsanitize=address,undefined
+同一批 **272 项**测试再过一遍 **ASan + UBSan**（`-fsanitize=address,undefined
 -fno-sanitize-recover=all`）：越界、use-after-free、未定义行为。
 
 **验证过它真能抓** —— 往 C 代码里注入三类经典错误：
