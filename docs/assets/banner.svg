@@ -30,7 +30,7 @@
 
   <text x="64" y="130" fill="#7FD4F5"
         font-family="Segoe UI, Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif"
-        font-size="23" font-weight="600">面向 OpenHarmony 分布式环境的可信多 Agent 自主协商系统</text>
+        font-size="23" font-weight="600">面向 OpenHarmony 的多 Agent 自主协商系统</text>
 
   <text x="64" y="163" fill="#9FC2DE"
         font-family="Segoe UI, Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif"

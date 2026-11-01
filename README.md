@@ -3,7 +3,7 @@
 
 # OH-CoBid-Lite
 
-基于 OpenHarmony 分布式环境的可信多 Agent 协商系统
+面向 OpenHarmony 的多 Agent 自主协商系统<br><sub>信任来自「有未解决的异议就锁不上」</sub>
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%2B-green)]()
@@ -23,7 +23,7 @@
 展示 [PPT](deliverables/OH-CoBid-展示-当前版.pptx)。可安装的应用也在那里，
 装机与验签见 [`HAP-INSTALL.md`](deliverables/HAP-INSTALL.md)。
 
-仓库：`https://atomgit.com/zhichen1024/OH-CoBid-Lite`
+仓库：`https://atomgit.com/zhichen1024/OH-CoBid-Lite`（账号 `zhichen1024`）
 
 ---
 

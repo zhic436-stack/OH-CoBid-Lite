@@ -13,7 +13,7 @@
     "record_scope": "in-memory, last 200 requests, since process start",
     "per_request_timestamp": "NOT RECORDED BY SERVER"
   },
-  "host": "倾城似海",
+  "host": "(脱敏)", "_desensitized": "host 字段已脱敏：原始值是设备主机名",
   "total_entries": 21,
   "tablet_entry_count": 8,
   "tablet_page_loads": [
