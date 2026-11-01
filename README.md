@@ -15,6 +15,18 @@
 
 </div>
 
+## 提交材料
+
+赛事要求的三件都在 [`deliverables/`](deliverables/README.md)：参赛作品简介
+[`.md`](deliverables/作品简介.md) / [`.docx`](deliverables/作品简介.docx)、项目文档
+[`.md`](deliverables/开发设计文档-赛道一.md) / [`.docx`](deliverables/开发设计文档-赛道一（脱敏）.docx)、
+展示 [PPT](deliverables/OH-CoBid-展示-当前版.pptx)。可安装的应用也在那里，
+装机与验签见 [`HAP-INSTALL.md`](deliverables/HAP-INSTALL.md)。
+
+仓库：`https://atomgit.com/zhichen1024/OH-CoBid-Lite`
+
+---
+
 ## 这是什么
 
 多个大模型 Agent 共享上下文讨论同一问题时，会迅速收敛到同一个答案。
@@ -77,7 +89,6 @@ hdc file recv /data/local/tmp/x.jpeg shot.jpeg
 | G2 Debate（1 轮） | 1.000 | 0.987 | 0.000 | 6 / 1,413.4 |
 | **G3 OH-CoBid** | 1.000 | 0.933 | **0.000** | 1 / 170.0 |
 | G3 关掉交叉检查 | 1.000 | 0.933 | 0.067 | 1 / 170.0 |
-
 这张表的正确读法是横向对比 G3 与 G1。成功率上 G3 没有优势：exploration 关的那版是 0.933，
 与单 Agent 持平；开的那版 1.000 来自探索配额，关掉校准就回到 0.933，
 所以不能只拿 1.000 当卖点。真正的差异在未被发现的错误率，0.000 对 0.067，
@@ -99,8 +110,8 @@ hdc file recv /data/local/tmp/x.jpeg shot.jpeg
 | **`G3_ohcobid_full`** | 0.40 | **0.0000 / 0.0000 / 0.0000** | 157.8 / 1.00 | 5,083 ms |
 | `G3_no_cross_check` | 0.40 | 0.60 / 0.55 / 0.65 | 157.8 / 1.00 | 5,018 ms |
 
-全机制的定位是最便宜加错不上路：157.8 tokens、1.00 次调用、5,083 ms，
-与单 Agent 持平；而 Debate 要 1,901 tokens、6 次调用、31.6 秒，成本是它的 1/12。
+全机制的定位是最便宜加错不上路：157.8 tokens、1.00 次调用、5,083 ms，与单 Agent 持平；
+而 Debate 要 1,901 tokens、6 次调用、31.6 秒，成本是它的 1/12。
 错误拦截是流程保证，三个种子都是 0.0000，有错即 `lock_disputed`。
 
 ### 端侧自证：校验器不读标准答案
@@ -146,7 +157,6 @@ hdc file recv /data/local/tmp/x.jpeg shot.jpeg
 | DSoftBus 兼容栈（QEMU 双节点） | ✅ 配对、会话、双向收发全链路 `ok: true` —— [`l3-report.json`](adapters/ohos/evidence/qemu-runs/run-20260916-092052/l3-report.json) |
 | 原生 App 之间的 DSoftBus | ❌ 没做成，缺的就是这个交叉点 |
 | 跨设备协商（另一条路） | ✅ 走 TCP 桥，`diff_count = 0`，与 DSoftBus 不是同一件事 |
-
 ```
 原生 App ↔ 原生 App      端点对，但走 TCP 桥      → 链路不是 DSoftBus
 兼容栈节点 ↔ 兼容栈节点   链路对（真 DSoftBus）    → 端点不是原生 App
@@ -166,7 +176,6 @@ DSoftBus 那次的环境是 `openEuler Embedded 22.03 + DSoftBus 3.1` 的两个 
 | 异构没有显著性 | n=20，McNemar p = 0.2188，只能说可行，不能说更好 |
 
 说小了是诚实；说大了，上面三行会当场把它打回来。
-
 逐条边界与四种网络模式的原始日志见 [`docs/OPEN-ITEMS.md`](docs/OPEN-ITEMS.md)，未修表 20 条。
 
 ## 实现
@@ -200,12 +209,9 @@ LLM 生成答案在主机侧，端侧没有 API key，密钥不该进 HAP。
 <details>
 <summary>异构实验：先让参与者真的不同</summary>
 
-认知差异是真实的。三个 Agent 的回答里，异构组（deepseek + glm + gpt）三家全同 3 题、
-全不同 9 题；同构组（3 × deepseek）分别是 10 题和 4 题。
-
-正确率上异构 G3 是 0.6000（12/20），同构 G3 是 0.4000（8/20），净 +4 题，
-但 McNemar p = 0.2188，n=20，不显著。
-
+认知差异是真实的：异构组（deepseek + glm + gpt）三家全同 3 题、全不同 9 题；
+同构组（3 × deepseek）分别是 10 题和 4 题。正确率上异构 G3 是 0.6000（12/20），
+同构 G3 是 0.4000（8/20），净 +4 题，但 McNemar p = 0.2188，n=20，不显著。
 换成执行且错误这个口径，价差出来了：
 
 | 指标 | G1 三模型投票 | G3 我们的机制 |
