@@ -12,7 +12,7 @@
 | # | 看什么 | 文件 | 一句话 |
 |---|---|---|---|
 | 1 | **项目是什么** | [`../README.md`](../README.md) | **面向 OpenHarmony 分布式环境的可信多 Agent 自主协商系统** |
-| 2 | **赛题每条要求满足到哪一步** | [`../docs/review/PROPOSITION-COMPLIANCE.md`](../docs/review/PROPOSITION-COMPLIANCE.md) | 逐条摊开，**先认没满足的** |
+| 2 | **赛题每条要求满足到哪一步** | [`../docs/review/PROPOSITION-COMPLIANCE.md`](PROPOSITION-COMPLIANCE.md) | 逐条摊开，**先认没满足的** |
 | 3 | **适用范围与边界** | [`../README.md`](../README.md) 首屏「系统实现边界」节 | 可验证任务上的决策门控；**DSoftBus 兼容评估环境已打通、OpenHarmony 硬件未验证** |
 
 ---
@@ -21,13 +21,13 @@
 
 | # | 交付物 | 文件 |
 |---|---|---|
-| 4 | 作品简介 | [`../deliverables/作品简介.md`](../deliverables/作品简介.md) |
-| 5 | 开发设计文档 | [`../deliverables/开发设计文档-赛道一（脱敏）.docx`](../deliverables/开发设计文档-赛道一（脱敏）.docx) |
-| 6 | 展示 PPT（17 页）| [`../deliverables/OH-CoBid-展示-当前版.pptx`](../deliverables/OH-CoBid-展示-当前版.pptx) |
-| 7 | 终端应用（未签名）| [`../deliverables/OH-CoBid-Lite-terminal-unsigned.hap`](../deliverables/OH-CoBid-Lite-terminal-unsigned.hap) |
+| 4 | 作品简介 | [`../deliverables/作品简介.md`](../../deliverables/作品简介.md) |
+| 5 | 开发设计文档 | [`../deliverables/开发设计文档-赛道一（脱敏）.docx`](../../deliverables/开发设计文档-赛道一（脱敏）.docx) |
+| 6 | 展示 PPT（17 页）| [`../deliverables/OH-CoBid-展示-当前版.pptx`](../../deliverables/OH-CoBid-展示-当前版.pptx) |
+| 7 | 终端应用（未签名）| [`../deliverables/OH-CoBid-Lite-terminal-unsigned.hap`](../../deliverables/OH-CoBid-Lite-terminal-unsigned.hap) |
 
-> **HAP 未签名** —— 签名试到哪一步、卡在哪： [`../docs/HAP-SIGNING.md`](../docs/HAP-SIGNING.md)
-> **演示视频待重录** —— 现有一版已被抽帧审计查出 3 处缺陷： [`../docs/VIDEO-FRAME-AUDIT.md`](../docs/VIDEO-FRAME-AUDIT.md)
+> **HAP 未签名** —— 签名试到哪一步、卡在哪： [`../docs/HAP-SIGNING.md`](../HAP-SIGNING.md)
+> **演示视频待重录** —— 现有一版已被抽帧审计查出 3 处缺陷： [`../docs/VIDEO-FRAME-AUDIT.md`](../VIDEO-FRAME-AUDIT.md)
 
 ---
 

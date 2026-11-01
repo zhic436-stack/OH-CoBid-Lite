@@ -42,8 +42,19 @@ from docx import Document
 from docx.shared import Inches, Pt
 
 ROOT = Path(__file__).resolve().parents[1]
-SRC = ROOT / "deliverables" / "开发设计文档-赛道一.md"
-OUT = ROOT / "deliverables" / "开发设计文档-赛道一（脱敏）.docx"
+#: **两份提交物都出 docx**（2026-11-01）：
+#:
+#: 赛事通知要求「仓库内放置参赛作品简介、项目文档、PPT」。
+#: 项目文档一直有 docx，作品简介只有 md —— 补上，格式统一。
+JOBS = [
+    (ROOT / "deliverables" / "开发设计文档-赛道一.md",
+     ROOT / "deliverables" / "开发设计文档-赛道一（脱敏）.docx"),
+    (ROOT / "deliverables" / "作品简介.md",
+     ROOT / "deliverables" / "作品简介.docx"),
+]
+
+SRC = JOBS[0][0]
+OUT = JOBS[0][1]
 
 INLINE = re.compile(r"\*\*(.+?)\*\*|`(.+?)`|\[(.+?)\]\([^)]*\)")
 
@@ -57,8 +68,8 @@ def _plain(s: str) -> str:
     return s.replace("**", "")
 
 
-def build() -> Document:
-    lines = SRC.read_text(encoding="utf-8").split("\n")
+def build(src: Path | None = None) -> Document:
+    lines = (src or SRC).read_text(encoding="utf-8").split("\n")
     doc = Document()
     style = doc.styles["Normal"]
     style.font.name = "宋体"
@@ -177,23 +188,34 @@ def main(argv: list[str]) -> int:
         return 1
 
     if "--check" in argv:
-        if not OUT.is_file():
-            print(f"  ✗ 交付用的 docx 不存在：{OUT.relative_to(ROOT)}")
+        # **两份都查**（2026-11-01）：原来只查项目文档，作品简介的 docx 没人守。
+        bad = 0
+        for src, out in JOBS:
+            if not src.is_file():
+                continue
+            if not out.is_file():
+                print(f"  ✗ 交付用的 docx 不存在：{out.relative_to(ROOT)}")
+                bad += 1
+                continue
+            md_m, dx_m = src.stat().st_mtime, out.stat().st_mtime
+            if md_m > dx_m + 1:
+                print(f"  ✗ {out.name} 比 md 旧（md 新 {int(md_m - dx_m)} 秒）——重新生成它")
+                bad += 1
+        if bad:
+            print("      python tools/make_docx.py")
             return 2
-        md_m = SRC.stat().st_mtime
-        dx_m = OUT.stat().st_mtime
-        if md_m > dx_m + 1:
-            print(f"  ✗ docx 比 md 旧（md {int(md_m - dx_m)} 秒更新）——重新生成它")
-            print(f"      python tools/make_docx.py")
-            return 2
-        print("  ✓ docx 不比 md 旧")
+        print(f"  ✓ {len(JOBS)} 份 docx 都不比 md 旧")
         return 0
 
-    doc = build()
-    doc.save(OUT)
-    print(f"  ✓ 已生成 {OUT.relative_to(ROOT)}")
-    print(f"    {OUT.stat().st_size:,} 字节")
-    return 0
+    rc = 0
+    for src, out in JOBS:
+        if not src.is_file():
+            print(f"  ? 跳过（源不存在）：{src.relative_to(ROOT)}")
+            continue
+        build(src).save(out)
+        print(f"  ✓ 已生成 {out.relative_to(ROOT)}")
+        print(f"    {out.stat().st_size:,} 字节")
+    return rc
 
 
 if __name__ == "__main__":

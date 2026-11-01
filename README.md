@@ -233,7 +233,7 @@ G1 更会答对，G3 更会拦住错答。哪个更好取决于错误被执行�
 | 答辩追问 | [`docs/review/DEFENSE-QA.md`](docs/review/DEFENSE-QA.md)：八个高频问题，每题结论、证据、边界三层 |
 | 怕我们夸大 | [`docs/review/FINAL-CLAIMS-CHECK.md`](docs/review/FINAL-CLAIMS-CHECK.md)：可声称、必须带限定、绝对不能声称 |
 
-只想看要点的话，[`submission/README.md`](submission/README.md) 用十个文件讲完这个项目。
+只想看要点的话，[`docs/review/TEN-FILE-TOUR.md`](docs/review/TEN-FILE-TOUR.md) 用十个文件讲完这个项目。
 
 ### 仓库地图
 

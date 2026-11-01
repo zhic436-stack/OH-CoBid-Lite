@@ -16,7 +16,7 @@
 | 2026-10-31 | 新增 `docs/review/COMPETITION-EVIDENCE-MATRIX.md`（七维证据总表）、`INNOVATION-COMPARISON.md`（机制差异 + 「这个机制没有带来什么」）、`FINAL-JUDGE-REVIEW.md`、`DEMO-SCRIPT.md`、`DEFENSE-QA.md`、`FINAL-CLAIMS-CHECK.md`、`CROSS-LANGUAGE-BEHAVIOR.md`、`SUSPENDED-OBJECTION.md`、`RESOURCE-BENCHMARK-2026-10-30.md` |
 | 2026-10-31 | **数字口径**：宿主测试 **272**（76+89+107 三个二进制）；pytest 测试项 **889**；自动化闸门 **48**（47 项检查 + 1 次全量测试）。**三者统计对象不同，不可相加**。全局审计修掉 6 处过时/错误数字（含一处把 272 写成 172）|
 | 2026-10-31 | 闸门：数字一致性检查扩了宿主测试的三种句式（原只认「N 项宿主测试」，漏掉「N 项测试同批过 ASan」「消毒器 N 项」）；`docs/` 篇数进真值检查（索引曾两次过期）；新增 `check_no_expected_read.py` 取代会误导评委的 `grep expected` 自查 |
-| 2026-10-31 | 材料一致性：一页纸按 README 重写（定位优先，成本数字移出首屏）；`submission/README.md` 修 5 处过时；`docs/README.md` 索引 120 → 149 并对十几份演示文档做「读哪一份」归一 |
+| 2026-10-31 | 材料一致性：一页纸按 README 重写（定位优先，成本数字移出首屏）；`docs/review/TEN-FILE-TOUR.md` 修 5 处过时；`docs/README.md` 索引 120 → 149 并对十几份演示文档做「读哪一份」归一 |
 | 2026-10-31 | 真机结论：现有设备为**华为 MatePad 11（`DBY-W09`，HarmonyOS 4.2 / API 11）**，装不了 API 26 的包、也没有 `abilityConnectionManager`（需 API 12+）。**未做真机验证**，runbook 留存供 NEXT 设备使用 |
 
 ## 2026-10 早期修订
