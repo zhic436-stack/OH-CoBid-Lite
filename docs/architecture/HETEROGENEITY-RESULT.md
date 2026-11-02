@@ -1,4 +1,4 @@
-# 异构 Agent 实验：结果与一个对我们不利的发现
+# 异构 Agent 实验：结果与适用条件
 
 > 2026-10-25 00:26 实跑完成。任务集 `datasets/tasks_hard_v2.json`（20 题），seed=1，
 > 异构组 = `agent_A=deepseek-chat, agent_B=glm-5.3-flash, agent_C=gpt-6-sol`。
