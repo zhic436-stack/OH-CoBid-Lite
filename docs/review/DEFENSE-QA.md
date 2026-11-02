@@ -71,7 +71,7 @@
 | **原生 OpenHarmony App（模拟器）** | 真编译、真安装、真前台 | `install bundle successfully` → `#FOREGROUND` |
 | **DSoftBus 兼容栈（QEMU）** | 服务能起，pair/会话/收发全链路成功 | [`../adapters/ohos/evidence/qemu-runs/run-20260916-092052/l3-report.json`](../../adapters/ohos/evidence/qemu-runs/l3-report.json)（全 `ok:true`） |
 | **原生 App 之间的 DSoftBus** | **没做成**（交叉点缺失） | 见下 |
-| **跨设备协商（另一条路）** | 走 TCP 桥，`diff_count = 0` —— **与 DSoftBus 不是同一件事** | [`3B-DEVICE-INITIATED-P2P.md`](../3B-DEVICE-INITIATED-P2P.md) |
+| **跨设备协商（另一条路）** | 走 TCP 桥，`diff_count = 0` —— **与 DSoftBus 不是同一件事** | [`3B-DEVICE-INITIATED-P2P.md`](../process/3B-DEVICE-INITIATED-P2P.md) |
 
 ### 那个「交叉点」到底是什么（这条要说清，否则像狡辩）
 

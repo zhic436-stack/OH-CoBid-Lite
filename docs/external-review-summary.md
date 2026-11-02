@@ -141,8 +141,8 @@ seeds: [0, 1, 2, 3, 4]
 | 补上 `build-profile.json5` + `hvigorfile.ts`，框架**第一次进入构建图** | `BUILD SUCCESSFUL` |
 | ArkTS **14 个类型错误清到 0**（含两个编造的类型名、4 处对象字面量、2 处解构） | `docs/OHOS-BUILD-HANDOVER.md` |
 | **HAP 编出来，装进模拟器，`state #FOREGROUND`** | `docs/evidence/` 的 hilog 实录 |
-| **网关真调到系统 API**：`StartDeviceDiscover` 执行、`devices=` 业务日志、桥监听 `127.0.0.1:9527` | `docs/C12-GATEWAY-RUN-RESULT.md` |
-| **两台模拟器**（MatePad Pro 13 @5555 / Mate X7 @5557），App 都装都跑都授权 | `docs/C14-C15-DUAL-EMULATOR-RESULT.md` |
+| **网关真调到系统 API**：`StartDeviceDiscover` 执行、`devices=` 业务日志、桥监听 `127.0.0.1:9527` | `docs/process/C12-GATEWAY-RUN-RESULT.md` |
+| **两台模拟器**（MatePad Pro 13 @5555 / Mate X7 @5557），App 都装都跑都授权 | `docs/process/C14-C15-DUAL-EMULATOR-RESULT.md` |
 | **设备发起 A→B 连接**：A 主动 `connect` B 的桥，B 用本地 MT19937 算 Bid 回传 | `results/device-initiated-p2p.json`（`diff_count=0`） |
 | **跨设备 VDR 闭环**：Bid → allocate → 输家提异议 → `lock_disputed` | `results/cross-device-vdr.json`（`diff_count=0`） |
 | **断连/重连实测**：对端 `force-stop` → `unverifiable`；恢复后同一进程回到 `lock_disputed` | `results/disconnect-reconnect.json` |
@@ -315,7 +315,7 @@ ArkUI 才会在渲染时追踪属性访问。5 处调用全部改掉。
 | **OpenHarmony 6.0.0.1 未验证** | 本机只有 7.0.0.105 镜像；6.0.0.1 的 QEMU 需自行编译，工具链不在 PATH |
 | **arm64 真机未验证** | 没有设备 |
 | ~~**DSoftBus 网关未编译上机**~~ | **2026-10-25 已解决**：补了 `build-profile.json5` + `hvigorfile.ts`，框架进入构建图，`BUILD SUCCESSFUL`，装进模拟器并 `state #FOREGROUND`（见第三节的更新表） |
-| ~~**UI 状态刷新 bug**~~ | **已修**：`DeviceRoster` 触发 → `BridgeServer` 转发 → Demo 刷新，设备上注册无崩溃（见 `docs/C13-REALTIME-REFRESH-BLOCKER.md`）。**但「真实上下线触发」仍无法验证**（双模拟器 NAT 发现不到对端） |
+| ~~**UI 状态刷新 bug**~~ | **已修**：`DeviceRoster` 触发 → `BridgeServer` 转发 → Demo 刷新，设备上注册无崩溃（见 `docs/process/C13-REALTIME-REFRESH-BLOCKER.md`）。**但「真实上下线触发」仍无法验证**（双模拟器 NAT 发现不到对端） |
 | ~~**主实验逐任务 trace 缺失**~~ | **部分已补（2026-10-26）**：`results/main-with-meta/e2e_tasks/` 有 90 个逐任务文件（30 题 × 3 方法，含 `answer_text`）；但 **900 次那批仍然只有 `metrics` 汇总**，没有逐任务文件 —— 重跑要重花钱 |
 | **在线 checker 换 `self_proving`** | **已实测（2026-10-26）**：主实验那 90 条里可判的 **60 条 100% 一致、0 误杀 0 漏过**；消融 468 条 **98.3%**（6 误杀 2 漏过 ⇒ 两套判别不是同一判定）；全批次可判 744 条一致率 **95.7%**。**仍然只有一套判别的部分**：`extraction` / `conflict` / `gsm8k-s1`。**900 次那批没有逐任务文件，所以没法这样重评** |
 | **真实网络性能（时延/丢包/并发/长稳）** | 主实验 loopback；DSoftBus 只有桥级验证 |

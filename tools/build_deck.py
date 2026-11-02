@@ -389,7 +389,7 @@ def build() -> Presentation:
              {"size": 16, "color": MUTED})],
            [("不是「鸿蒙分布式软总线跨设备」—— 两台模拟器各自 NAT（都 10.0.2.15），"
              "组播过不去。", {"size": 16, "color": MUTED})]])
-    _kicker(s, "docs/3B-DEVICE-INITIATED-P2P.md · results/device-initiated-p2p.json")
+    _kicker(s, "docs/process/3B-DEVICE-INITIATED-P2P.md · results/device-initiated-p2p.json")
 
     # 12 边界
     s = _blank(prs)

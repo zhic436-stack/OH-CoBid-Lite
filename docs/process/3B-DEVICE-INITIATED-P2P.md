@@ -94,5 +94,5 @@ await tcp.connect({ address: { address: host, port: port, family: 1 }, timeout: 
 | --- | --- |
 | `results/device-initiated-p2p.json` | 机器可读（含 Python 验算 + diff_count=0） |
 | `docs/evidence/hilog-device-initiated-p2p-20261025.txt` | 两台 hilog |
-| `docs/3B-CROSS-NODE-AGENT-REAL.md` | 上一轮：主机中继版 |
-| `docs/C14-C15-DUAL-EMULATOR-RESULT.md` | DSoftBus 走不通的证明 |
+| `docs/process/3B-CROSS-NODE-AGENT-REAL.md` | 上一轮：主机中继版 |
+| `docs/process/C14-C15-DUAL-EMULATOR-RESULT.md` | DSoftBus 走不通的证明 |

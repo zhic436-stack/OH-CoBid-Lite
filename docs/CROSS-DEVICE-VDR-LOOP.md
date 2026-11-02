@@ -108,5 +108,5 @@ startReceiver failed: Failed to execute the function.
 | --- | --- |
 | `results/cross-device-vdr.json` | 机器可读（含 diff_count=0） |
 | `docs/evidence/hilog-cross-device-vdr-20261025.txt` | 两台 hilog |
-| `docs/3B-DEVICE-INITIATED-P2P.md` | 上一轮：A→B 直连 |
-| `docs/B7-THREE-AGENT-NEGOTIATION.md` | 同机的三 Agent 版 |
+| `docs/process/3B-DEVICE-INITIATED-P2P.md` | 上一轮：A→B 直连 |
+| `docs/process/B7-THREE-AGENT-NEGOTIATION.md` | 同机的三 Agent 版 |

@@ -4,7 +4,7 @@
 GLM A-5：「contract-test.py 契约测试移植 hypium → 全绿」
 
 **为什么是 pytest 而不是 hypium**：
-hypium 的测试宿主在本项目里跑不起来（`hvigor test` 依赖 4+ 层，见 `docs/A1-VDR-ARKTS-PORT.md`）。
+hypium 的测试宿主在本项目里跑不起来（`hvigor test` 依赖 4+ 层，见 `docs/process/A1-VDR-ARKTS-PORT.md`）。
 **但契约测试要验的是「两端的字节规则是否同构」** —— 这在 Python 侧就能力验证，
 不需要设备、不需要 ArkTS 运行时。
 

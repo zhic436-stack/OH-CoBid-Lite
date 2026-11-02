@@ -146,7 +146,7 @@ Lock（有异议则标记 disputed，仍然锁定）
 不用「严重度 × 可靠性 × 领域匹配」的乘积，因为三项里任何一项为 0 都会把它算没。
 对端探测失败时返回哨兵 `peerBid = -1`（不是 `0`），决策为 `unverifiable`。
 
-详见 `docs/F5-UNREACHABLE-VS-F3.md`。
+详见 `docs/process/F5-UNREACHABLE-VS-F3.md`。
 
 ### 执行层失败的归属
 

@@ -64,7 +64,7 @@
 | --- | --- |
 | 论点 | 多 Agent 围绕**能力/成本**协商，而不是把多个模型串起来 |
 | 代码 | `src/ohcobid/agents/agent.py::propose_bid`（规则竞价）、`src/ohcobid/agents/llm_bid.py::propose_bid`（模型竞价）、`src/ohcobid/protocol/allocator.py::allocate`；端侧对应 `ohos-app/ohcobid-framework/src/main/ets/Bidding.ets` |
-| 证据 | 主实验 G0/G1/G2/G3 四臂对照（`results/`）；Bid 由 MT19937 确定性生成，与 CPython 逐位一致（`docs/A4-BID-VECTORS-REFERENCE.md`，9 条向量 diff=0） |
+| 证据 | 主实验 G0/G1/G2/G3 四臂对照（`results/`）；Bid 由 MT19937 确定性生成，与 CPython 逐位一致（`docs/process/A4-BID-VECTORS-REFERENCE.md`，9 条向量 diff=0） |
 | 边界 | **主实验的三个 Agent 用同一个模型**；异构实验 n=20、McNemar **p=0.2188 不显著** |
 
 #### 创新 2：证据驱动的异议治理与可信锁定

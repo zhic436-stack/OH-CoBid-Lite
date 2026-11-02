@@ -127,4 +127,4 @@ clip(0.999559... + 0.00990678097287552) = 1.0 → conf 1.0
 | --- | --- |
 | `results/cross-node-agent-result.json` | 机器可读对照（含 diff_count=0） |
 | `docs/evidence/hilog-cross-node-agent-20261025.txt` | 两台设备 hilog 实录 |
-| `docs/C14-C15-DUAL-EMULATOR-RESULT.md` | 上一轮：DSoftBus 走不通的证明 |
+| `docs/process/C14-C15-DUAL-EMULATOR-RESULT.md` | 上一轮：DSoftBus 走不通的证明 |

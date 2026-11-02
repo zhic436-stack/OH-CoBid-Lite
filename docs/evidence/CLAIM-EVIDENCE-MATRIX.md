@@ -49,7 +49,7 @@ error_rate = answer_error_rate（跑成了但答错）+ execution_failure_rate�
 `F3_execution`（对端在、执行失败）严重度低、不阻断 —— 合理，因为我们知道它没答案。
 **`F5_unreachable`（对端完全联系不上）必须阻断** —— 我们**不知道**它有没有异议。
 
-把 F5 记成 F3 会让**一次网络故障伪造出「一致同意」**。见 `docs/F5-UNREACHABLE-VS-F3.md`。
+把 F5 记成 F3 会让**一次网络故障伪造出「一致同意」**。见 `docs/process/F5-UNREACHABLE-VS-F3.md`。
 
 ---
 
