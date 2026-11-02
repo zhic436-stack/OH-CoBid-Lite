@@ -1,6 +1,6 @@
 # 鸿蒙现场演示脚本（HarmonyOS 终端 · 5 步）
 
-> ### ⚠️ 关于「未被发现的错误率」的一条口径（必读）
+> ### 关于「未被发现的错误率」的一条口径（必读）
 >
 > 本项目的 checker 与评分器调用**同一个** `run_validator`、同一份 `task.expected`。
 > 所以「评分器判错 ⇒ checker 必然反对」是**结构保证** —— **「0 漏检」是恒等式，不构成检测能力证据**。
@@ -36,7 +36,7 @@ powershell -ExecutionPolicy Bypass -File ohos-app\demo-tablet.ps1
 **预期画面**（把鸿蒙转向评委）：
 - 状态卡：`已连接 http://<IP>:8001 · 只读`
 - `Transport / 指标`：`transport: loopback`
-- `Agent 拓扑`：`agents: 3  [agent_A, agent_B, agent_C]`
+- `Agent 拓扑`：`agents: 3 [agent_A, agent_B, agent_C]`
 - `Consensus / Lock`：`decision=lock · selected_agent=…`
 
 > 一句话解释：**三个 Agent 的报价、校准、分配、交叉核验都在主机侧完成，鸿蒙只是控制台。**
@@ -72,7 +72,7 @@ powershell -ExecutionPolicy Bypass -File ohos-app\demo-tablet.ps1
 ## 可能的追问与标准回答
 
 | 追问 | 回答 |
-|---|---|
+| --- | --- |
 | 这是鸿蒙原生应用吗？ | 是。原生 ArkTS（ArkUI + `@ohos.net.http`），不含 Web 组件，`python ohos-app/verify-structure.py` 会断言这一点。 |
 | Agent 跑在鸿蒙上吗？ | **分两层说**：①**Bid 计算已经跑在设备上**（`proposeBid` + MT19937，设备 hilog 有 `bid vector seed=... bid=...` 与 `mt19937 check: random=0.753466810348039`，与 Python 逐位一致）；②**LLM 执行不在设备上** —— 模型调用仍在主机侧。所以不能说「Agent 完全在设备上」，也不能说「Agent 完全不在设备上」。见 `docs/3B-DEVICE-INITIATED-P2P.md` 与 `docs/evidence/OHOS-SCOREBOARD.md` 的「六点五」节。 |
 | 能在 OpenHarmony 真机上跑吗？ | 未验证。项目的通信验证跑在 QEMU + openEuler Embedded 的 DSoftBus 兼容栈上。 |

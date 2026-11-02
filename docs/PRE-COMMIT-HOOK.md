@@ -10,7 +10,7 @@
 `tools/git-hooks/pre-commit` —— 每次 `git commit` 前依次跑：
 
 | 顺序 | 检查 | 失败时 |
-|---|---|---|
+| --- | --- | --- |
 | 1/3 | `python tools/preflight.py --strict` | 拒绝提交，打印末 20 行 |
 | 2/3 | `python tools/check_links.py` | 拒绝提交 |
 | 3/3 | `python tools/check_claim_consistency.py` | 拒绝提交 |
@@ -32,7 +32,7 @@ sh tools/git-hooks/install.sh
 
 ```
 [pre-commit] 2/3 死链
-[pre-commit] ✗ 有死链
+[pre-commit] 有死链
   修完再提交；确实要跳过：git commit --no-verify
 → 提交被拒绝（exit != 0）
 ```
@@ -92,15 +92,15 @@ git commit --no-verify
 所以拆成两道：
 
 | 闸 | 何时 | 跑什么 | 耗时 |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `.git/hooks/pre-commit` | 每次提交 | preflight / 死链 / 表述一致性 | **~0.6 s** |
 | **`tools/presubmit.py`** | **推送前** | 上面三样 **+ 全量测试** | **~165 s** |
 
 ### 用法
 
 ```bash
-python tools/presubmit.py          # 全跑（推送前用这个）
-python tools/presubmit.py --fast   # 只跑快检查（等同 pre-commit）
+python tools/presubmit.py # 全跑（推送前用这个）
+python tools/presubmit.py --fast # 只跑快检查（等同 pre-commit）
 ```
 
 退出码 0 = 全绿；非 0 会打印「**不要推送**」。
@@ -117,7 +117,7 @@ $ python tools/presubmit.py
   [表述一致性] ... OK (0.1s)
   [全量测试] ... OK (165.0s)
 ----------------------------------------------------------------------
-[结论] ✓ 全部通过（4 项，共 165.5s）
+[结论] 全部通过（4 项，共 165.5s）
        现在可以推：git push origin HEAD:main
 ```
 
@@ -125,7 +125,7 @@ $ python tools/presubmit.py
 
 ```
   [死链] ... FAIL (2.7s)
-[结论] ✗ 1 项未过：死链
+[结论] 1 项未过：死链
        **不要推送。**
 → exit=1
 ```

@@ -11,12 +11,12 @@
 ## 一、三组数字
 
 | 数字 | 值 | 它是什么 | 从哪读 |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **磁盘上的 SDK** | `26.0.0.105` / **apiVersion 26** | **编译**用的 SDK。目录是 `sdk/default/openharmony/` | `sdk/default/openharmony/ets/oh-uni-package.json` |
 | `compatibleSdkVersion` | `5.0.0(12)` | **兼容下限**（最小可运行的 API 等级），不是编译版本 | `ohos-app/build-profile.json5` |
 | `runtimeOS` | `HarmonyOS` | **构建管线走哪一条**（DevEco 的字段），不是「目标操作系统」 | 同上 |
-| HAP 里的 `minAPIVersion` | `50000012`（= API 12）| 由 `compatibleSdkVersion` 决定 | 解包 `module.json` |
-| HAP 里的 `targetAPIVersion` | `260000026`（= API 26）| 目标 API，与磁盘 SDK 一致 | 同上 |
+| HAP 里的 `minAPIVersion` | `50000012`（= API 12） | 由 `compatibleSdkVersion` 决定 | 解包 `module.json` |
+| HAP 里的 `targetAPIVersion` | `260000026`（= API 26） | 目标 API，与磁盘 SDK 一致 | 同上 |
 | HAP 里的 `compileSdkVersion` | `26.0.0.105` | **实际编译用的 SDK 版本** | 同上 |
 | **运行它的设备** | **OpenHarmony 7.0.0.105 / API 26** | 模拟器的系统镜像 | `const.ohos.fullname` |
 
@@ -68,9 +68,9 @@ ERROR: Error Code: 00308018 Unknown Error
 ## 四、这一条我们不应该再含糊
 
 | 不能写 | 应该写 |
-|---|---|
-| 「OpenHarmony 应用」（不说编译 SDK）| 「用 OpenHarmony API 26 的 SDK 编的，跑在 OpenHarmony 7.0.0.105 上」|
-| 「兼容 HarmonyOS」 | 「兼容下限 API 12，目标 API 26」（`minAPIVersion` / `targetAPIVersion` 可核）|
+| --- | --- |
+| 「OpenHarmony 应用」（不说编译 SDK） | 「用 OpenHarmony API 26 的 SDK 编的，跑在 OpenHarmony 7.0.0.105 上」 |
+| 「兼容 HarmonyOS」 | 「兼容下限 API 12，目标 API 26」（`minAPIVersion` / `targetAPIVersion` 可核） |
 
 **⇒ 三组数字**（编译 SDK / 兼容下限 / 运行时镜像）**分开写，比合成一句「鸿蒙应用」更可信** ——
 因为合成一句之后，任何一个数字被追问都会显得像在遮掩。

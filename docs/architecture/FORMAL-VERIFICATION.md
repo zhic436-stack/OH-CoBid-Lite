@@ -11,8 +11,7 @@
 
 ---
 
-
-> ## ⚠️ 先说清这个模型**有多大**（2026-10-29 补）
+> ## 先说清这个模型**有多大**（2026-10-29 补）
 
 > 评审第 5 条：「TLA+ 只建模了 6 状态 VDR，不含节点、消息、故障；1,713 个状态是玩具规模。
 > 搞过形式化的评委看到『穷尽 1,713 状态』第一反应是『这么点？』，反而扣印象分。」
@@ -20,9 +19,9 @@
 **说得对，而且我们原来把这两个数说混了。**
 
 | 数字 | 值 | 是什么 |
-|---|---|---|
+| --- | --- | --- |
 | 状态**生成**次数 | 1,713 | TLC 展开过程中一共生成了多少状态 |
-| **可达状态**（去重后）| **440** | 真正不同的状态数 |
+| **可达状态**（去重后） | **440** | 真正不同的状态数 |
 | 覆盖的性质 | **4 条** | 有在途异议就锁不上 / 许可不重复 / 归档不可复活 / 预算耗尽必收敛 |
 
 **⇒ 准确说法是「穷尽 440 个可达状态」，不是「1,713 个状态」** ——
@@ -32,10 +31,10 @@
 
 `docs/formal/ohcobid_vdr.tla` 共 **201 行**，只建模**一条异议的状态生命周期**：
 
-- ❌ **不建模节点**（没有多台设备、没有身份）
-- ❌ **不建模消息传输**（没有发送、接收、丢包、乱序）
-- ❌ **不建模证据内容**（严重度、证据链是抽象符号）
-- ❌ **不建模多任务并发**（一次只有一条异议在走）
+- **不建模节点**（没有多台设备、没有身份）
+- **不建模消息传输**（没有发送、接收、丢包、乱序）
+- **不建模证据内容**（严重度、证据链是抽象符号）
+- **不建模多任务并发**（一次只有一条异议在走）
 
 **⇒ 它就是一个小模型。小模型 + 穷尽 = 对一个**窄**性质是**完整**的检查，
 不是「对系统做了形式化验证」。**
@@ -82,22 +81,22 @@ java -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -config ohcobid_vdr.cfg ohcob
 ### 抽象与本体的对应
 
 | 模型里 | 本体里 |
-|---|---|
-| `Objections` | 一次协商里的若干条异议（各自独立状态机）|
-| `state[o]` | `ObjectionStatus`（6 个状态，与 `vdr.py` 同名）|
+| --- | --- |
+| `Objections` | 一次协商里的若干条异议（各自独立状态机） |
+| `state[o]` | `ObjectionStatus`（6 个状态，与 `vdr.py` 同名） |
 | `Blocking` | 权重 `>= BLOCKING_THRESHOLD(0.6)` 的那些 |
 | `locked` | 任务被锁定、进入可执行 |
-| `rounds` / `MaxRounds` | 已消耗 / 允许的解决轮次（`RESOLUTION_BUDGET = 1`）|
+| `rounds` / `MaxRounds` | 已消耗 / 允许的解决轮次（`RESOLUTION_BUDGET = 1`） |
 
 ### 迁移表逐条对着代码抄
 
 ```
-OPEN      → VERIFYING
+OPEN → VERIFYING
 VERIFYING → VALIDATED | REJECTED
 VALIDATED → RESOLVED  | ARCHIVED
-REJECTED  → ARCHIVED
-RESOLVED  → ARCHIVED
-ARCHIVED  → （无出边）
+REJECTED → ARCHIVED
+RESOLVED → ARCHIVED
+ARCHIVED → （无出边）
 ```
 
 与 `vdr.py:95 LEGAL_TRANSITIONS` 一字不差。
@@ -200,7 +199,7 @@ TLC 立刻给出反例：
 
 ```
 State 4: o1=ARCHIVED, o2=OPEN, o3=OPEN
-State 5: <SpendRound>  →  o1=OPEN    ← 归档的被改回 OPEN
+State 5: <SpendRound> → o1=OPEN ← 归档的被改回 OPEN
 ```
 
 **改成 `IF/THEN/ELSE`** 之后才正确。

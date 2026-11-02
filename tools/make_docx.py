@@ -68,12 +68,94 @@ def _plain(s: str) -> str:
     return s.replace("**", "")
 
 
+#: **官方模板**（2026-11-03 起以它为基底生成 docx）
+#:
+#: 在它之前，`build()` 用的是 `Document()` —— 从**空白文档**创建，
+#: 所以出来的 docx 没有官方封面、没有目录、标题样式也不是模板那套。
+#: 赛事明确要求「基于模版完成」，空白文档即使章节名对齐也不算。
+TEMPLATE = ROOT / "deliverables" / "templates" / "赛道一-开发设计文档-官方模板.docx"
+
+
+def _load_template_base() -> Document:
+    """读官方模板，保留封面与目录，清掉模板正文。
+
+    模板正文是空的占位章节（简介 / 背景 / 目的 …），
+    我们的 markdown 里本来就有一模一样的章节，所以整段换成我们的。
+    """
+    doc = Document(str(TEMPLATE))
+
+    # 找到第一个正文标题（Heading 1 且非空），从它开始删
+    start = None
+    for idx, para in enumerate(doc.paragraphs):
+        if para.style.name == "Heading 1" and para.text.strip():
+            start = idx
+            break
+
+    if start is not None:
+        for para in doc.paragraphs[start:]:
+            para._element.getparent().remove(para._element)
+
+    return doc
+
+
+#: 封面要填的值。**学校与真实姓名不写进公开仓库**，写「见报名信息」占位。
+COVER = {
+    "学校名称": "见报名信息",
+    "团队名称": "倾城似海",
+    "队长": "见报名信息",
+    "队员1": "见报名信息",
+    "队员2": "——",
+}
+
+#: 赛题（官方赛题名，与 README 一致）
+TOPIC = "面向 OpenHarmony 的多 Agent 自主协商系统"
+
+
+def _fill_cover(doc: Document) -> None:
+    """把模板封面的占位符换成本项目的信息。
+
+    模板封面是一张 2 列表格（`***大学` / `******团队` / `***`），
+    另外有一行 `赛题：______`。两处都要填，否则交上去是模板原样。
+    """
+    for table in doc.tables:
+        for row in table.rows:
+            if len(row.cells) < 2:
+                continue
+            label = row.cells[0].text.strip().rstrip("：:")
+            if label in COVER:
+                cell = row.cells[1]
+                # 保留第一个 run 的字体，换掉文字
+                para = cell.paragraphs[0]
+                if para.runs:
+                    para.runs[0].text = COVER[label]
+                    for r in para.runs[1:]:
+                        r._r.getparent().remove(r._r)
+                else:
+                    para.text = COVER[label]
+
+    for para in doc.paragraphs:
+        if para.text.strip().startswith("赛题"):
+            if para.runs:
+                para.runs[0].text = "赛题：" + TOPIC
+                for r in para.runs[1:]:
+                    r._r.getparent().remove(r._r)
+            else:
+                para.text = "赛题：" + TOPIC
+            break
+
+
 def build(src: Path | None = None) -> Document:
     lines = (src or SRC).read_text(encoding="utf-8").split("\n")
-    doc = Document()
-    style = doc.styles["Normal"]
-    style.font.name = "宋体"
-    style.font.size = Pt(10.5)
+
+    if TEMPLATE.is_file():
+        doc = _load_template_base()
+        _fill_cover(doc)
+    else:                                  # 模板缺失时退回空白文档，不静默产出假模板件
+        print(f"  ⚠ 找不到模板 {TEMPLATE.relative_to(ROOT)} —— 退回空白文档（不是官方格式）")
+        doc = Document()
+        style = doc.styles["Normal"]
+        style.font.name = "宋体"
+        style.font.size = Pt(10.5)
 
     i = 0
     while i < len(lines):

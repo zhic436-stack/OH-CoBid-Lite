@@ -38,7 +38,7 @@ gemini 当时的原话是「`NETSTACK: size:475` vs 响应 469 字节」，**469
 OHCOBID-B1 refresh entered, host=10.0.2.2:8001
 OHCOBID-B2 status set to 连接中
 OHCOBID-B3 got raw len=473
-OHCOBID-B4 code=200 bodyLen=469          ← 与 gemini 说的 469 一致
+OHCOBID-B4 code=200 bodyLen=469 ← 与 gemini 说的 469 一致
 OHCOBID-B6 已连接 status set, len=469
 OHCOBID-B8 refresh done, status=已连接 · 469 字节
 ```
@@ -54,12 +54,12 @@ OHCOBID-B8 refresh done, status=已连接 · 469 字节
 **⇒ 根因：`@Builder` 的值为参数时，父组件 `@State` 变化不会重新执行 builder。**
 
 ```typescript
-// ❌ 不重绘
+// 不重绘
 @Builder
 card(title: string, body: string) { ... }
 this.card('状态', this.status)
 
-// ✅ 重绘（传对象，ArkUI 才会在渲染时追踪属性访问）
+// 重绘（传对象，ArkUI 才会在渲染时追踪属性访问）
 interface CardParams { title: string; body: string; }
 @Builder
 card(params: CardParams) { ... }
@@ -79,7 +79,7 @@ this.card({ title: '状态', body: this.status })
 **设备验证（Mate X7，`127.0.0.1:5557`）**：
 
 | | 按 Enter 之前 | 按 Enter 之后 |
-|---|---|---|
+| --- | --- | --- |
 | 界面文本 | 「未连接」 | **「已连接」** |
 | 含 `469` | 否 | **是** |
 | 含 `transport` | 否 | **是** |

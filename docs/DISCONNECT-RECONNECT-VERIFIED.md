@@ -1,6 +1,6 @@
 # 断连 / 重连 / 节点退出：真实双设备实测（2026-10-25 18:15）
 
-> 证据表第 4 行「异常与恢复」原本有三格是 ❌ 未验证。**这一轮补齐了。**
+> 证据表第 4 行「异常与恢复」原本有三格是 未验证。**这一轮补齐了。**
 
 ## 一、先发现了一个真 bug：网络故障下的假共识
 
@@ -16,8 +16,8 @@
 **根因**：
 ```
 probePeerAsync 收不到帧 → 返回空字符串 ''
-Number('') === 0        → 看起来像一个合法的 peerBid = 0
-→ A 的 0.988736 > 0     → A 赢
+Number('') === 0 → 看起来像一个合法的 peerBid = 0
+→ A 的 0.988736 > 0 → A 赢
 → 对端没有异议（因为它不存在）→ 判 lock
 ```
 
@@ -27,7 +27,7 @@ Number('') === 0        → 看起来像一个合法的 peerBid = 0
 ## 二、修法（三处）
 
 | 处 | 改法 |
-|---|---|
+| --- | --- |
 | `probePeerAsync` 返回点 | 收不到帧返回哨兵 **`-1`**，不返回空串 |
 | 探测逻辑 | **重试 3 次**（间隔 800ms），每次失败留日志 |
 | 判定逻辑 | `peerBidValue < 0` → **`decision = 'unverifiable'`**，绝不 `lock` |
@@ -72,7 +72,7 @@ B hilog:
 
 **Python 独立验算**：
 ```
-bidA=0.85129  bidB=1.0  winner=agent_B  severity=0.65129  decision=lock_disputed
+bidA=0.85129 bidB=1.0 winner=agent_B severity=0.65129 decision=lock_disputed
 ```
 **完全一致。**
 
@@ -81,9 +81,9 @@ bidA=0.85129  bidB=1.0  winner=agent_B  severity=0.65129  decision=lock_disputed
 **同一个 A 进程（pid 32324）**：
 
 | 时间 | 判定 |
-|---|---|
+| --- | --- |
 | 18:14:47 | `peerBid=-1` → **`unverifiable`** |
-| 18:15:24 | `peerBid=1` → **`lock_disputed`**（winner 从 A 变成 B）|
+| 18:15:24 | `peerBid=1` → **`lock_disputed`**（winner 从 A 变成 B） |
 
 **这是「恢复」，不是「另一个进程碰巧成功」。**
 
@@ -93,16 +93,16 @@ bidA=0.85129  bidB=1.0  winner=agent_B  severity=0.65129  decision=lock_disputed
 ## 六、证据表第 4 行现在的状态
 
 | 项 | 之前 | 现在 |
-|---|---|---|
-| 超时 | ✅ | ✅ |
-| **断连** | ❌ 未验证 | ✅ **实测：`unverifiable`** |
-| **重连** | ❌ 未实现 | ✅ **已实现并实测** |
-| **节点退出** | ❌ 未验证 | ✅ **实测：桥随进程消失** |
+| --- | --- | --- |
+| 超时 | 是 | 是 |
+| **断连** | 未验证 | **实测：`unverifiable`** |
+| **重连** | 未实现 | **已实现并实测** |
+| **节点退出** | 未验证 | **实测：桥随进程消失** |
 
 ## 七、证据
 
 | 文件 | 内容 |
-|---|---|
+| --- | --- |
 | `results/disconnect-reconnect.json` | 两个场景的机器可读结果 + bug 记录 |
 | `docs/evidence/hilog-disconnect-reconnect-20261025.txt` | 两台 hilog |
 | `docs/CROSS-DEVICE-VDR-LOOP.md` | 上一轮：正常路径的闭环 |

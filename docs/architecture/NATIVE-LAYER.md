@@ -7,7 +7,7 @@
 ## 一、三块东西
 
 | 文件 | 是什么 | 宿主测试 |
-|---|---|---|
+| --- | --- | --- |
 | `frame_codec.c/.h` | 分帧编解码：`[4 字节大端长度][UTF-8 body]`，`MAX_FRAME_BYTES = 1<<20` | **76 项** |
 | `native_server.c/.h` | TCP 服务端：单线程 `poll` 循环、accept、切帧、回 `ACK:<body>` | **52 项** |
 | `napi_init.cpp` | NAPI 绑定：`encodeFrame` / `decodeFrames` / `codecBench` / `startServer` / `stopServer` / `serverStats` | 设备上验 |
@@ -39,10 +39,10 @@ ArkTS 侧**只有毫秒时钟**（`systemDateTime.TimeType` 只有 `STARTUP`/`AC
 设备上启动后界面显示「服务端口 39481」。宿主 `hdc fport tcp:19999 tcp:39481` 之后：
 
 ```
-发送 '[1,4]'  →  收到 'ACK:[1,4]'
-半包发送      →  收到 'ACK:hello-half'      ← 拆两次发，服务端自己拼回
-三帧一次写    →  ['ACK:a', 'ACK:bb', 'ACK:ccc']
-并发两条      →  'ACK:from-one' / 'ACK:from-two'
+发送 '[1,4]' → 收到 'ACK:[1,4]'
+半包发送 → 收到 'ACK:hello-half' ← 拆两次发，服务端自己拼回
+三帧一次写 → ['ACK:a', 'ACK:bb', 'ACK:ccc']
+并发两条 → 'ACK:from-one' / 'ACK:from-two'
 ```
 
 ⇒ **一个 emulator 外面的进程，穿过端口转发，连进设备里我们写的 C 服务端，
@@ -59,7 +59,6 @@ ArkTS 侧**只有毫秒时钟**（`systemDateTime.TimeType` 只有 `STARTUP`/`AC
 **变异测试**：把 C 代码改坏五处（大端写成小端、半包判断 `<` 改 `<=`、三处检查删掉），
 **五个变异全部被抓**。能不过的测试才有意义。
 
-
 ## 三之二、消毒器：真系统代码要过这一关
 
 ```bash
@@ -72,14 +71,13 @@ python tools/test_native_host.py --sanitize
 **验证过它真能抓** —— 往 C 代码里注入三类经典错误：
 
 | 注入 | 结果 |
-|---|---|
-| 堆越界写（`history[CAP+3]`）| ✓ 被抓，exit=1 |
-| 整数溢出（`severity * 2147483647³`）| ✓ 被抓，exit=1 |
-| 空指针解引用（去掉 `if (o == NULL)` 判）| ✓ 被抓，exit=1 |
+| --- | --- |
+| 堆越界写（`history[CAP+3]`） | 被抓，exit=1 |
+| 整数溢出（`severity * 2147483647³`） | 被抓，exit=1 |
+| 空指针解引用（去掉 `if (o == NULL)` 判） | 被抓，exit=1 |
 | 全部恢复 | exit=0 |
 
 能不过的检查才有意义 —— 这一条用来确认消毒器不是摆设（上表就是实测记录）。
-
 
 ## 三之三、原生 DFX：日志由 C 自己写
 
@@ -114,7 +112,7 @@ OHOS 的 `OH_LOG_Print` 要求格式串写 `%{public}s` 才打印内容，否则
 加日志之后测试变慢，之前「重跑就过」的偶发失败变成**常驻可复现**：
 
 ```
-FAIL test_native_server.c:135  frames_out 应 >=1，实为 0
+FAIL test_native_server.c:135 frames_out 应 >=1，实为 0
 ```
 
 **根因是竞态**：服务端的 `frames_out` 在 write 返回**之后**才自增；
@@ -123,7 +121,6 @@ FAIL test_native_server.c:135  frames_out 应 >=1，实为 0
 
 **修法不是放宽断言，是等**：加了 `wait_frames_out()`（与 `frames_in` 对称），
 统计是异步更新的，就该按异步的方式验。修完 `OC_DFX_VERBOSE=1` 连跑 15 轮，0 失败。
-
 
 ## 三之四、并发吞吐：设备上的数字
 
@@ -147,7 +144,6 @@ FAIL test_native_server.c:135  frames_out 应 >=1，实为 0
 **口径**：loopback 上的完整往返（发帧 + 服务端切帧 + 回 ACK + 客户端读回），
 包含帧编解码与 poll 循环，不含网络与 hdc。
 
-
 ## 三之五、产品路径：那一帧真的走原生
 
 之前那个 30.3x 只是**基准测试**的数字 —— `DSoftBusGateway.ets` 的 `encodeFrame`
@@ -157,7 +153,7 @@ FAIL test_native_server.c:135  frames_out 应 >=1，实为 0
 
     function encodeFrame(payload: ReplyFrame): ArrayBuffer {
       const json = JSON.stringify(payload);
-      const viaNative = nativeEncodeJson(json);   // ① 先试原生
+      const viaNative = nativeEncodeJson(json); // ① 先试原生
       if (viaNative !== null) return viaNative;
       ... 回落 ArkTS 实现（逐字节等价）
     }
@@ -179,8 +175,6 @@ A0c0b1/native: encodeFrame 走原生路径（产品路径第一帧）
 这一版把这段写成单元自检（主页面 `aboutToAppear` 直接调 `encodeFrame`），
 所以每次启动都会验证一次接线，而不是靠一次性的手工检查。
 
-
-
 ---
 
 ## 三之六、那个 **30.3x 到底是什么、不是什么**（2026-10-29 补）
@@ -199,10 +193,10 @@ A0c0b1/native: encodeFrame 走原生路径（产品路径第一帧）
 
 **它测的是「把一段字节切成帧」这一个函数，不含**：
 
-- ❌ **JSON 序列化**（两边都不含，所以对比公平，但也不代表端到端）
-- ❌ **NAPI 跨界成本**（每次调用进出一次 JS/C 边界）
-- ❌ **socket 收发**（真链路的 syscall 与内核拷贝）
-- ❌ **端到端 p99**
+- **JSON 序列化**（两边都不含，所以对比公平，但也不代表端到端）
+- **NAPI 跨界成本**（每次调用进出一次 JS/C 边界）
+- **socket 收发**（真链路的 syscall 与内核拷贝）
+- **端到端 p99**
 
 **`body_size` 是入参，默认 300 字节**（`napi_init.cpp:163`）。
 所以准确说法是「**在固定小载荷上的纯函数微基准**」，
@@ -214,7 +208,7 @@ A0c0b1/native: encodeFrame 走原生路径（产品路径第一帧）
 
     function encodeFrame(payload: ReplyFrame): ArrayBuffer {
       const json = JSON.stringify(payload);
-      const viaNative = nativeEncodeJson(json);   // ① 先试原生
+      const viaNative = nativeEncodeJson(json); // ① 先试原生
       if (viaNative !== null) return viaNative;
       ... 回落 ArkTS 实现（逐字节等价）
     }
@@ -227,9 +221,9 @@ A0c0b1/native: encodeFrame 走原生路径（产品路径第一帧）
 ### ③ 真正的缺口：**端到端 p99 没测**
 
 | 有 | 没有 |
-|---|---|
-| 同一帧两种实现的**单函数耗时比**（30.3x）| **端到端**那一帧从进到出的 p50 / p99 |
-| 输出**逐字节相同**（`identical:5:9`）| 在**真实回环 + 真实帧流**下的收益 |
+| --- | --- |
+| 同一帧两种实现的**单函数耗时比**（30.3x） | **端到端**那一帧从进到出的 p50 / p99 |
+| 输出**逐字节相同**（`identical:5:9`） | 在**真实回环 + 真实帧流**下的收益 |
 
 **⇒ 所以正确的说法是**：
 
@@ -273,7 +267,6 @@ A00c0b/OCEVT: appevent FRAME rc=0 in=1600 out=1600
 宿主测试里这些调用降级为空操作（`OC_HAS_HIAPPEVENT` 未定义），
 所以 272 项宿主测试不为了一个事件上报去链接 OHOS 的库。
 
-
 ### 为什么并发上限是 8，而不是更高
 
 `OC_SERVER_MAX_PEERS = 8` 是**刻意压低的**，不是没调。
@@ -291,13 +284,12 @@ A00c0b/OCEVT: appevent FRAME rc=0 in=1600 out=1600
 **记在这里，是为了让下一个人知道：提到 32 只需要改一行常量，但那一行会顺带把内存从
 1 MB 抬到 4 MB —— 先想清楚再改。**
 
-
 ## 三之七、服务卡片：系统支持，但配置没打通（**未完成，如实记录**）
 
 评审第 7 条说「无服务卡片 / 原子化服务」。这一条**看起来能补**：
 
     hdc shell "hidumper -ls | grep -i form"
-    → AccountMgr   BundleMgr   FormMgr
+    → AccountMgr BundleMgr FormMgr
 
 **`FormMgr` 在系统服务里** —— 与 `appService` 不同，这个镜像是支持卡片的。
 SDK 里 `@ohos.app.form.FormExtensionAbility` / `formProvider` / `formInfo` 也都齐。
@@ -310,7 +302,7 @@ SDK 里 `@ohos.app.form.FormExtensionAbility` / `formProvider` / `formInfo` 也�
 构建时的错误链条：
 
 | 尝试 | 结果 |
-|---|---|
+| --- | --- |
 | `"uiSyntax": "ets"` | **Schema validate failed at form_config.json:8:24** —— 这个字段在这个版本不被接受 |
 | 去掉 `uiSyntax`，`src: "./ets/widget/pages/VdrCard"` | `Form referenced in the config ... was not found in the project or the libraries` |
 | 把卡片页注册进 `main_pages.json` 再试 | 同样的 not found |
@@ -336,7 +328,6 @@ SDK 里 `@ohos.app.form.FormExtensionAbility` / `formProvider` / `formInfo` 也�
 要补齐，需要一份可用的 form 工程样例（官方模板或别人跑通的项目），
 而不是继续猜字段。
 
-
 ## 三之八、分布式数据服务：补上了，而且是真调用
 
 评审第 7 条点名四样缺失：**分布式数据服务 / 软总线 API 直调 / 端侧推理 / 服务卡片**。
@@ -350,12 +341,12 @@ SDK 里 `@ohos.app.form.FormExtensionAbility` / `formProvider` / `formInfo` 也�
 const mgr = distributedKVStore.createKVManager({ context, bundleName });
 const store = await mgr.getKVStore('ohcobid_vdr', {
   createIfMissing: true, encrypt: false, backup: false,
-  autoSync: true,                                  // 分布式同步开关
+  autoSync: true, // 分布式同步开关
   kvStoreType: distributedKVStore.KVStoreType.SINGLE_VERSION,
   securityLevel: distributedKVStore.SecurityLevel.S1
 });
 await store.put('vdr_state', 'OPEN->VALIDATED');
-const back = String(await store.get('vdr_state'));  // → 逐字相同
+const back = String(await store.get('vdr_state')); // → 逐字相同
 ```
 
 ### 设备上的结果
@@ -383,7 +374,6 @@ const back = String(await store.get('vdr_state'));  // → 逐字相同
 但同步需要第二台互信设备 —— 那个条件本环境不满足（见下方边界表）。
 **这两件事不能混说**，所以这条卡片显示的是「写与读回一致」，不是「已同步到对端」。
 
-
 ## 三之九、权限申请顺序修好之后，软总线设备发现才真的跑起来
 
 评审第 7 条说「无软总线 API 直调」。查代码发现**直调是有的** ——
@@ -410,9 +400,9 @@ const back = String(await store.get('vdr_state'));  // → 逐字相同
 `EntryAbility.onWindowStageCreate` 现在是：
 
 ```typescript
-const granted = await this.ensureDistributedPermission();   // ① 先要权限
+const granted = await this.ensureDistributedPermission(); // ① 先要权限
 logI('ability', `DISTRIBUTED_DATASYNC granted=${granted}`);
-const server = new BridgeServer(this.context);              // ② 再起网关
+const server = new BridgeServer(this.context); // ② 再起网关
 ```
 
 设备实测（点「允许」之后）：
@@ -446,7 +436,6 @@ const server = new BridgeServer(this.context);              // ② 再起网关
 修好之后它才真的跑起来。**这属于「评审的观察对，但归因不准」** ——
 不是「没做」，是「做了但有个 bug 让它看起来没做」。
 
-
 ## 三之十、设备侧能不能连真实模型：网络层通了，缺的是密钥与架构
 
 评审第 3 条：「L4 决策仍是 mock。设备侧跑的是 ArkTS 移植的规则版，不是真实 LLM Agent ——
@@ -478,7 +467,7 @@ LLM 端点可达：HTTPS 401，170 ms（不带密钥，预期 4xx —— 说明 
 **② 正确的架构是代理。** 密钥留在主机侧，设备通过协议把「任务」发出去、
 拿回结构化的「结论 + 证据」。**本项目本来就是这么做的** ——
 模型调用在主机侧 Python 里（`engine/`）。设备侧负责协商协议、状态机，
-**以及（2026-10-28 起）用规则校验器判定答案并产出带证据证书的异议** —— 
+**以及（2026-10-28 起）用规则校验器判定答案并产出带证据证书的异议** ——
 所以「判定」在设备上，「答案的生成」在主机上。这两件事不要混着说。
 
 ### 这条能说明什么，不能说明什么
@@ -496,7 +485,6 @@ LLM 端点可达：HTTPS 401，170 ms（不带密钥，预期 4xx —— 说明 
 **即使环境完全具备（有 key、有网），按安全与架构考虑也不该那么做。**
 把它归到「环境限制」会误导人以为「换个地方就能做」。
 
-
 ## 三之十一、双设备组网：三个独立原因，逐一实测过
 
 评审第 2 条与第 4 条都指向同一件事：**核心分布式链路不是真机/真 DSoftBus**。
@@ -506,10 +494,10 @@ LLM 端点可达：HTTPS 401，170 ms（不带密钥，预期 4xx —— 说明 
 
 2026-10-26 的双机实验（`C14-C15-DUAL-EMULATOR-RESULT.md`）：
 
-    两台 App 安装      ✅ ✅
-    两台权限授权        ✅ ✅
-    两台发现调用        都执行了，都返回空
-    两台 IP            都是 10.0.2.15（各自 NAT）
+    两台 App 安装
+    两台权限授权
+    两台发现调用 都执行了，都返回空
+    两台 IP 都是 10.0.2.15（各自 NAT）
 
 DSoftBus 的 `nStackX` 发现基于**局域网组播**，两个各自 NAT 的实例无法互发组播。
 **不是没跑，是跑了看不见。**
@@ -557,7 +545,7 @@ DSoftBus 的 `nStackX` 发现基于**局域网组播**，两个各自 NAT 的实
 **不是推脱，是让人知道「换什么条件能突破」**：
 
 | 原因 | 突破条件 |
-|---|---|
+| --- | --- |
 | 各 NAT + 组播 | 真实局域网里的两台设备，或带桥接的模拟器 |
 | 无桥接选项 | 换模拟器版本 / 用真机 |
 | 内存放不下 | 关掉别的东西，或换 16 GB 以上的机器 |
@@ -584,7 +572,7 @@ startAppServiceExtensionAbility(want)
 两种写法都试过：
 
 | 写法 | 结果 |
-|---|---|
+| --- | --- |
 | `ctx.startAbility(want)` | `Incorrect ability type.` |
 | `ctx.startAppServiceExtensionAbility(want)`，`exported: false` | `Capability not support.` |
 | 同上，`exported: true` | `Capability not support.` |
@@ -595,16 +583,15 @@ startAppServiceExtensionAbility(want)
 代码里保留了注释说明这一点，`module.json5` 里的 `extensionAbilities` 已移除 ——
 **留一个跑不起来的声明在交付物里比没有更糟。**
 
-
 ### 第 17 轮补的排查：把「也许下次就行」变成定论
 
 第 3 轮试了三种写法都报 `Capability not support.`，但当时没查清**为什么**。
 第 17 轮补了三条：
 
 | 查什么 | 结果 |
-|---|---|
+| --- | --- |
 | SDK 里这个接口有没有额外限制 | 只有 `@stagemodelonly` + `@since 20`，**没有 `@atomicservice`、没有 `@systemapi`** |
-| 设备 API 版本 | **26**（> 20）|
+| 设备 API 版本 | **26**（> 20） |
 | 设备模型 | **stage 模型 · phone** |
 
 **三条都满足，系统仍报 `Capability not support.`**
@@ -620,7 +607,7 @@ startAppServiceExtensionAbility(want)
 因为它和「多调几个框架 API」不是一回事：
 
 | | 调框架 API | 这一层 |
-|---|---|---|
+| --- | --- | --- |
 | 代码在哪跑 | ArkTS 运行时里 | **应用进程里的原生线程** |
 | 谁持有 socket | 框架 | **我们** |
 | 出错怎么查 | 看 ArkTS 异常 | **看 `errno` 与 `poll` 返回值** |
@@ -643,5 +630,5 @@ hdc shell "aa start -a EntryAbility -b com.ohcobid.lite.terminal"
 
 # ④ 从宿主连进去（端口换成界面上显示的那个）
 hdc fport tcp:19999 tcp:<界面上的端口>
-python tools/test_native_host.py --remote 19999   # 见脚本说明
+python tools/test_native_host.py --remote 19999 # 见脚本说明
 ```

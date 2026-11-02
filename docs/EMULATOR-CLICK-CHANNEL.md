@@ -12,25 +12,25 @@
 ```bat
 :: 读控件树（含 widget id、bounds、文本）
 Emulator.exe -instance "Mate X7" -uiLayout
-::   输出两行：Scenario simulation success. / Analysis saved to: E:/huawei/Mate X7/uiLayout/analysis.md
-::   analysis.md 里每个控件一行，形如：
-::   - Button 刷新 [id:38] [top: 1758, left: 376, width: 188, height: 125]
+:: 输出两行：Scenario simulation success. / Analysis saved to: E:/huawei/Mate X7/uiLayout/analysis.md
+:: analysis.md 里每个控件一行，形如：
+:: - Button 刷新 [id:38] [top: 1758, left: 376, width: 188, height: 125]
 
 :: 按控件 id 点击（也可按坐标 toX toY）
 Emulator.exe -instance "Mate X7" -click 38
-::   输出：Click performed successfully
+:: 输出：Click performed successfully
 ```
 
 还有这些（`-instance <name>` 后面可以接）：
 
 | 参数 | 作用 |
-|---|---|
+| --- | --- |
 | `-uiLayout [-i] [-a]` | 控件树；`-i` 不合并窗口、`-a` 带字体属性 |
 | `-click <widgetId>` / `-click <toX> <toY>` | 点击 |
 | `-slide "<widgetId> <direction>"` / `-slide "<x1> <y1> <x2> <y2>"` | 滑动 |
-| `-fill "<widgetId> <text>"` | 向输入框写文本（**这条没验过**）|
+| `-fill "<widgetId> <text>"` | 向输入框写文本（**这条没验过**） |
 | `-power` | 电源键 |
-| `-screenshot [-screenshotPath <path>]` | 截图（**这条没验过**）|
+| `-screenshot [-screenshotPath <path>]` | 截图（**这条没验过**） |
 
 **注意**：`-slide` 在熄屏时会失败并明确报 `Device screen is off (powered down)` —— 那就先 `-power`。
 
@@ -40,8 +40,8 @@ Emulator.exe -instance "Mate X7" -click 38
 
 ```
 点击前： Text 未连接 [id:27]
-执行：   Emulator.exe -instance "Mate X7" -click 38
-输出：   Click performed successfully
+执行： Emulator.exe -instance "Mate X7" -click 38
+输出： Click performed successfully
 点击后： Text 已连接 · 469 字节 [id:27]
 NETSTACK：2
 ```
@@ -77,7 +77,7 @@ Button 刷新 [id:38] [top: 1758, left: 376, width: 188, height: 125]
 ## 三、和之前两条结论的关系
 
 | 之前的结论 | 现在怎么看 |
-|---|---|
+| --- | --- |
 | [`INPUT-INJECTION-AND-IME-BLOCKER.md`](INPUT-INJECTION-AND-IME-BLOCKER.md)：`uinput -T -c` 与 `uitest uiInput click` 点不动系统弹窗，`uinput -K` 键盘有效 | **那条观察本身没错** —— 它验的是 hdc 那套。但由此推出的「在这台机器上没法验 UI」**是错的**，因为还有 `Emulator.exe` 这条通道 |
 | [`UI-REFRESH-ROOT-CAUSE-AND-FIX.md`](UI-REFRESH-ROOT-CAUSE-AND-FIX.md)：结论是修 `@Builder` 值参数 | **结论成立**，而且现在**证据更强**：当时靠键盘 Enter + 内联 Text 对照，现在有真实点击的完整链路 |
 | 第 60 轮「连接按钮撑满屏是布局缺陷」 | **错的**，已撤回 |

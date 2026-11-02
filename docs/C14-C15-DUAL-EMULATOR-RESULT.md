@@ -7,16 +7,16 @@
 `Mate 90 Pro` 起不来（CPU 0.5s / crash-service），**换 `Mate X7` 成功**：
 
 ```
-127.0.0.1:5555    ← MatePad Pro 13（原有）
-127.0.0.1:5557    ← Mate X7（新起）
+127.0.0.1:5555 ← MatePad Pro 13（原有）
+127.0.0.1:5557 ← Mate X7（新起）
 ```
 
 | 项 | 5555 | 5557 |
-|---|---|---|
+| --- | --- | --- |
 | 系统 | OpenHarmony-7.0.0.105 | OpenHarmony-7.0.0.105 |
-| App 安装 | ✅ | ✅ `install bundle successfully` |
-| App 启动 | ✅ | ✅ `start ability successfully` |
-| 权限授权 | ✅ | ✅ |
+| App 安装 | 是 | `install bundle successfully` |
+| App 启动 | 是 | `start ability successfully` |
+| 权限授权 | 是 | 是 |
 
 **两台设备都跑起来，App 都装好、都授权了。**
 
@@ -32,8 +32,8 @@
 ### 根因：**两台在各自独立的 NAT 里**
 
 ```
-[5555] inet addr:10.0.2.15  Bcast:10.0.2.255  Mask:255.255.255.0
-[5557] inet addr:10.0.2.15  Bcast:10.0.2.255  Mask:255.255.255.0
+[5555] inet addr:10.0.2.15 Bcast:10.0.2.255 Mask:255.255.255.0
+[5557] inet addr:10.0.2.15 Bcast:10.0.2.255 Mask:255.255.255.0
 ```
 
 **两台 IP 完全相同（`10.0.2.15`）** —— QEMU 用户态网络的标准分配。
@@ -50,22 +50,22 @@ DSoftBus 的 `nStackX` 设备发现基于**局域网组播**，**两个各自 NA
 ## 三、C-14~C-19 的最终答案
 
 | 项 | 结论 |
-|---|---|
-| C-17 双模拟器组网 | ❌ **技术上不可行** —— 两个独立 NAT 无法互相发现 |
-| C-14 信任绑定 | ❌ 前提不成立 |
-| C-15 分布式数据对象 | ❌ 同上 |
-| C-16~C-19 | ❌ 同上 |
+| --- | --- |
+| C-17 双模拟器组网 | **技术上不可行** —— 两个独立 NAT 无法互相发现 |
+| C-14 信任绑定 | 前提不成立 |
+| C-15 分布式数据对象 | 同上 |
+| C-16~C-19 | 同上 |
 
 **这不是「我们没做」，是「模拟器环境不支持」。**
 
 ## 四、要让它通，需要什么
 
 | 方案 | 可行性 |
-|---|---|
-| A. 两台真机 | ✅ 唯一正路（项目没有 OpenHarmony 真机）|
-| B. QEMU 桥接网络（host-only / tap）| ⚠️ 需改 DevEco 模拟器网络配置 |
-| C. `hdc rforward` + 本地 TCP 桥 | ⚠️ **绕过 DSoftBus**，等于放弃 C-14/C-15 的意义 |
-| **D. 接受边界，如实记录** | ✅ **本文选 D** |
+| --- | --- |
+| A. 两台真机 | 唯一正路（项目没有 OpenHarmony 真机） |
+| B. QEMU 桥接网络（host-only / tap） | 需改 DevEco 模拟器网络配置 |
+| C. `hdc rforward` + 本地 TCP 桥 | **绕过 DSoftBus**，等于放弃 C-14/C-15 的意义 |
+| **D. 接受边界，如实记录** | **本文选 D** |
 
 ## 五、这一项真正验证了什么
 
@@ -86,9 +86,9 @@ DSoftBus 的 `nStackX` 设备发现基于**局域网组播**，**两个各自 NA
 **查了两处，都拿不到**：
 
 | 命令 | 输出 |
-|---|---|
-| `ifconfig` | `inet addr:10.0.2.15`（确认是 QEMU user-mode NAT 的固定地址，两台模拟器**同一个 IP**）|
-| `hidumper -ls` | `DSoftbus` 这个 system ability **存在** ✓ |
+| --- | --- |
+| `ifconfig` | `inet addr:10.0.2.15`（确认是 QEMU user-mode NAT 的固定地址，两台模拟器**同一个 IP**） |
+| `hidumper -ls` | `DSoftbus` 这个 system ability **存在** |
 | `hidumper -s DSoftbus` | **只有标题行，没有任何内容** |
 | `hidumper -s DSoftbus -a '-n'` | **同样只有标题行** |
 
@@ -113,7 +113,7 @@ DSoftBus 的 `nStackX` 设备发现基于**局域网组播**，**两个各自 NA
 **模拟器实例的两个配置文件都不含任何网络设置**：
 
 | 文件 | 内容 |
-|---|---|
+| --- | --- |
 | `E:\huawei\Mate X7\config.ini` | 设备型号、屏幕、内存、CPU 核数、SDK 路径、`hw.hdc.port` —— **没有任何 `net.*`** |
 | `E:\huawei\Mate X7\hardware-qemu.ini` | `[General]` 里只有 CPU/内存/磁盘镜像/分辨率 —— **没有任何网络项** |
 
@@ -125,10 +125,10 @@ DSoftBus 的 `nStackX` 设备发现基于**局域网组播**，**两个各自 NA
 ## 八、所以 C 组的结论是：三条路都堵死，而且每条都试过
 
 | 路径 | 结果 | 依据 |
-|---|---|---|
-| ① 组播发现（正常路径）| ❌ 不通 | 两台 IP 都是 `10.0.2.15`（user-mode NAT）|
-| ② 手工 `bindTarget(networkId)` | ❌ 做不到 | `hidumper -s DSoftbus` / `-a '-n'` 都只有标题行，拿不到 networkId |
-| ③ QEMU 桥接网络（host-only / tap）| ❌ 没有配置入口 | `config.ini` 与 `hardware-qemu.ini` 均无网络项，`Emulator.exe` 也无网络参数 |
+| --- | --- | --- |
+| ① 组播发现（正常路径） | 不通 | 两台 IP 都是 `10.0.2.15`（user-mode NAT） |
+| ② 手工 `bindTarget(networkId)` | 做不到 | `hidumper -s DSoftbus` / `-a '-n'` 都只有标题行，拿不到 networkId |
+| ③ QEMU 桥接网络（host-only / tap） | 没有配置入口 | `config.ini` 与 `hardware-qemu.ini` 均无网络项，`Emulator.exe` 也无网络参数 |
 
 **这不是「我们没试」，是三条都试过了。**
 要推进 C-14~C-19，**只能换两台真机**。
@@ -157,11 +157,11 @@ DSoftBus 的 `nStackX` 设备发现基于**局域网组播**，**两个各自 NA
 **不会。** 因为本文第二节那次双机实验，**权限是授过的**：
 
 | 检查项 | 结果 |
-|---|---|
-| 两台 App 安装 | ✅ ✅ |
-| 两台权限授权 | ✅ ✅ |
+| --- | --- |
+| 两台 App 安装 |   |
+| 两台权限授权 |   |
 | 两台发现调用 | **都执行了，都返回空** |
-| 两台 IP | 都是 `10.0.2.15`（各自 NAT）|
+| 两台 IP | 都是 `10.0.2.15`（各自 NAT） |
 | `deviceId` | `PHONE-001` —— **占位符，不是真实 udid-hash** |
 
 **发现跑了、权限有了、还是空** —— 所以归因（各自 NAT + 组播过不去）成立，

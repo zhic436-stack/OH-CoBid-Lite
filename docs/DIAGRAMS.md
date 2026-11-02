@@ -39,14 +39,14 @@ flowchart TB
 **图例**：
 
 | 模块 | 状态 | 证据 |
-|---|---|---|
-| 三个 Agent、投标评分、交叉检查、锁定、指标 | ✅ **已实现** | `src/ohcobid/` 全部代码 + 889 项测试 |
-| 6 种校验器（纯规则） | ✅ **已实现** | `tasks/validators.py` |
-| loopback 传输 | ✅ **已实现** | 900 次主实验全部用它 |
-| DSoftBus 桥 | ✅ **已实现**（兼容栈上验证）| `adapters/ohos/` + L3/L4 证据 |
-| 鸿蒙端 ArkTS 应用 | ✅ **已实现**（API 26 模拟器真装真跑）| `docs/evidence/ADAPTATION-EVIDENCE.md` |
-| HAR 共享包 | ✅ **已实现**（`entry` 真实依赖）| `ohos-app/ohcobid-framework/` |
-| **鸿蒙端跑 Agent** | ❌ **未做**（也不打算做）| 边界见 `REPO-LAYOUT.md` |
+| --- | --- | --- |
+| 三个 Agent、投标评分、交叉检查、锁定、指标 | **已实现** | `src/ohcobid/` 全部代码 + 889 项测试 |
+| 6 种校验器（纯规则） | **已实现** | `tasks/validators.py` |
+| loopback 传输 | **已实现** | 900 次主实验全部用它 |
+| DSoftBus 桥 | **已实现**（兼容栈上验证） | `adapters/ohos/` + L3/L4 证据 |
+| 鸿蒙端 ArkTS 应用 | **已实现**（API 26 模拟器真装真跑） | `docs/evidence/ADAPTATION-EVIDENCE.md` |
+| HAR 共享包 | **已实现**（`entry` 真实依赖） | `ohos-app/ohcobid-framework/` |
+| **鸿蒙端跑 Agent** | **未做**（也不打算做） | 边界见 `REPO-LAYOUT.md` |
 
 **这张图想说明的一件事**：**鸿蒙端是查询终端，不是计算节点**。Agent 在主机侧，鸿蒙端通过 HTTP 只读查询主机状态。
 
@@ -72,7 +72,7 @@ stateDiagram-v2
 
 > **在 G4 上，凡是仍未 `RESOLVED` 的 `VALIDATED` 异议，都不能进入最终锁定状态。**
 
-⚠️ **注意 G3 与 G4 的区别**：G3（主实验方法）的 `lock_disputed` 表示「有异议但照样锁定」，
+ **注意 G3 与 G4 的区别**：G3（主实验方法）的 `lock_disputed` 表示「有异议但照样锁定」，
 **G4**（VDR 闭环）的 `lock_disputed` 才表示「VDR 判定不允许锁定」。同名不同义，见审计文档第二节。
 
 ## 图三：实验数据流
@@ -97,7 +97,7 @@ flowchart LR
 **每个产物里有什么**：
 
 | 文件 | 内容 | 用它算什么 |
-|---|---|---|
+| --- | --- | --- |
 | `e2e.json` | 汇总（`summary`）+ 元信息（`experiment_meta`）+ 300 条 `metrics` | 主表、成本表 |
 | `e2e_tasks/*.json` | **每个 (任务 × 方法 × 种子) 一个文件** | 任务级核对、案例研究 |
 | `h20-ATTRIBUTION.json` | 归因表的机器可读版 | 复算 |

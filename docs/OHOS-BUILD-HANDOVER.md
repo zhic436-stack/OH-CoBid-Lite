@@ -32,10 +32,10 @@ Pop-Location
 ## 二、已经修好的 12 条（别回退）
 
 | 类 | 修法 |
-|---|---|
+| --- | --- |
 | **编造的类型名** `DeviceStateChangeEvent` / `DiscoverSuccessEvent` | 换成 `.d.ts` 里的真内联形状；`DeviceStateChangeEvent` 拆成 `IDeviceStateEvent` 接口 |
-| **`arkts-no-destruct-decls`**（2 处）| `for (const [k,v] of map)` → `map.forEach((v, k) => {...})` |
-| **`arkts-no-untyped-obj-literals`**（4 处）| 加 `ReplyFrame` 接口，`reply()` / `encodeFrame()` 签名改用它 |
+| **`arkts-no-destruct-decls`**（2 处） | `for (const [k,v] of map)` → `map.forEach((v, k) => {...})` |
+| **`arkts-no-untyped-obj-literals`**（4 处） | 加 `ReplyFrame` 接口，`reply()` / `encodeFrame()` 签名改用它 |
 | **`arkts-no-obj-literals-as-types`** | 不用内联对象类型，必须显式 `interface` |
 | **`arkts-no-indexed-signatures`** | `MessageBody` 去掉 `[key: string]: ESObject` |
 | **声明顺序** | `DeviceSnapshot` → `MessageBody` → `ReplyFrame` 按依赖排 |
@@ -62,7 +62,7 @@ abilityConnectionManager.on('receiveData', sessionId,
 function on(type: 'receiveData', sessionId: number, callback: Callback<EventCallbackInfo>): void;
 ```
 
-**已确认**：`sessionId` 是 `number` ✓
+**已确认**：`sessionId` 是 `number`
 
 **未确认（这是根因候选）**：
 `EventCallbackInfo` 的字段里**有没有 `data`**？

@@ -10,7 +10,7 @@
 ### 现象
 
 | 环境 | python -m pytest |
-|---|---|
+| --- | --- |
 | 本机工作树（Windows，CRLF 检出） | 通过 |
 | **干净 clone（LF 检出）** | **tests/test_frozen_config.py 三个测试失败（FrozenViolation）** |
 
@@ -21,7 +21,7 @@
 同一份 JSON 内容字节数不同，于是 dataset.sha256 校验必然失败，进程按纪律拒绝启动。
 
 | 数据集位置 | 字节数 | sha256（前 16 位） |
-|---|---|---|
+| --- | --- | --- |
 | Windows 工作树（CRLF） | 22147 | e2502ef08a3c59e2 |
 | git clone（LF） | 21377 | 240dcf746f0094c6 |
 

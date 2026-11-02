@@ -31,7 +31,7 @@ A 收到后：
 ```
 
 ```
-Python 期望: bidA=0.977282 bidB=0.934738 winner=agent_A severity=0.734738 → lock_disputed  ✅
+Python 期望: bidA=0.977282 bidB=0.934738 winner=agent_A severity=0.734738 → lock_disputed
 ```
 
 ### seed = 11
@@ -42,7 +42,7 @@ Python 期望: bidA=0.977282 bidB=0.934738 winner=agent_A severity=0.734738 → 
 ```
 
 ```
-Python 期望: bidA=1.0 bidB=0.896309 winner=agent_A severity=0.696309 → lock_disputed  ✅
+Python 期望: bidA=1.0 bidB=0.896309 winner=agent_A severity=0.696309 → lock_disputed
 ```
 
 ## 三、两端的 hilog（这是最硬的证据）
@@ -63,7 +63,7 @@ Python 期望: bidA=1.0 bidB=0.896309 winner=agent_A severity=0.696309 → lock_
 ## 四、这验证了什么
 
 | 项 | 证据 |
-|---|---|
+| --- | --- |
 | **两台真实设备各自跑 Agent** | 两个进程、两份 hilog |
 | **设备发起的 A→B 连接** | 5555 主动 connect 5557 |
 | **Bid 计算逐位一致** | 两例 my_bid/peer_bid 与 Python 全等 |
@@ -77,10 +77,10 @@ Python 期望: bidA=1.0 bidB=0.896309 winner=agent_A severity=0.696309 → lock_
 ## 五、没验证什么（必须说清）
 
 | 项 | 状态 |
-|---|---|
-| **传输层是 DSoftBus** | ❌ 是 `hdc fport` + TCP |
-| **跨两台物理主机** | ❌ 同一台主机上的两台模拟器 |
-| **赢家答案质量是真的** | ❌ 假设值 0.2（端侧不算答案质量）|
+| --- | --- |
+| **传输层是 DSoftBus** | 是 `hdc fport` + TCP |
+| **跨两台物理主机** | 同一台主机上的两台模拟器 |
+| **赢家答案质量是真的** | 假设值 0.2（端侧不算答案质量） |
 
 **深度记 L3（真实双设备 + 设备发起 + VDR 闭环），不是 L4。**
 
@@ -105,8 +105,8 @@ startReceiver failed: Failed to execute the function.
 ## 七、证据
 
 | 文件 | 内容 |
-|---|---|
-| `results/cross-device-vdr.json` | 机器可读（含 diff_count=0）|
+| --- | --- |
+| `results/cross-device-vdr.json` | 机器可读（含 diff_count=0） |
 | `docs/evidence/hilog-cross-device-vdr-20261025.txt` | 两台 hilog |
 | `docs/3B-DEVICE-INITIATED-P2P.md` | 上一轮：A→B 直连 |
 | `docs/B7-THREE-AGENT-NEGOTIATION.md` | 同机的三 Agent 版 |

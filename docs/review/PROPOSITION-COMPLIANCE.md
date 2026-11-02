@@ -14,9 +14,9 @@
 ## 一、没满足的（2 条）
 
 | # | 要求 | 状态 | 实情 |
-|---|---|---|---|
-| **1** | 赛题底座是 **OpenHarmony 6.0.0.1 Release** | ❌ **没满足** | 我们的设备侧证据来自 **OpenHarmony 7.0.0.105 / API 26 模拟器**（`const.ohos.fullname` 报的值），**不是 6.0.0.1**。见下面「为什么没换底座」 |
-| **2** | 需使用 **OH 设备或 QEMU** 环境 | ⚠️ **部分满足** | **QEMU 用了**，但跑的是 **openEuler Embedded 22.03-LTS-SP4 + 同源 DSoftBus 兼容栈**，**不是 OpenHarmony 的 QEMU 镜像**。「用了 QEMU」和「用了 OH 的 QEMU」不是一回事 —— 这一点我们不含糊 |
+| --- | --- | --- | --- |
+| **1** | 赛题底座是 **OpenHarmony 6.0.0.1 Release** | **没满足** | 我们的设备侧证据来自 **OpenHarmony 7.0.0.105 / API 26 模拟器**（`const.ohos.fullname` 报的值），**不是 6.0.0.1**。见下面「为什么没换底座」 |
+| **2** | 需使用 **OH 设备或 QEMU** 环境 | **部分满足** | **QEMU 用了**，但跑的是 **openEuler Embedded 22.03-LTS-SP4 + 同源 DSoftBus 兼容栈**，**不是 OpenHarmony 的 QEMU 镜像**。「用了 QEMU」和「用了 OH 的 QEMU」不是一回事 —— 这一点我们不含糊 |
 
 ### 为什么没换到底座上（一手记录）
 
@@ -40,8 +40,8 @@
 ## 二、部分满足的（1 条）
 
 | # | 要求 | 状态 | 实情 |
-|---|---|---|---|
-| **3** | 赛道一鼓励 **内核、驱动、框架** 等底层技术创新 | ⚠️ **部分**（框架层）| **内核和驱动我们没做** —— 这一点不回避。我们做的是**框架层**：协议打包成 HarmonyOS 共享包 `@ohcobid/framework`（9 个子系统 / 18 个 API 家族），应用进程内另有 **2,941 行原生 C**（NAPI 之下） |
+| --- | --- | --- | --- |
+| **3** | 赛道一鼓励 **内核、驱动、框架** 等底层技术创新 | **部分**（框架层） | **内核和驱动我们没做** —— 这一点不回避。我们做的是**框架层**：协议打包成 HarmonyOS 共享包 `@ohcobid/framework`（9 个子系统 / 18 个 API 家族），应用进程内另有 **2,941 行原生 C**（NAPI 之下） |
 
 ### 为什么算「框架层」而不是「一个 App」
 
@@ -62,10 +62,10 @@
 ## 三、满足的（3 条）
 
 | # | 要求 | 状态 | 证据 |
-|---|---|---|---|
-| **4** | **形式化建模**（命题点名要求）| ✅ | 异议状态机写成 **TLA+**，TLC **穷尽 **440 个可达状态****，四条性质成立。`docs/architecture/FORMAL-VERIFICATION.md`（含 TLC 2.19 的原始输出与`java -cp tla2tools.jar tlc2.TLC ...` 命令；**`tla2tools.jar` 不进仓库**，需自行下载约 2.2 MB） |
-| **5** | 交付物：作品简介 / 开发设计文档 / PPT / 演示视频 | ✅ 前 3 项 | 作品简介 `deliverables/作品简介.md` · 开发设计文档 `deliverables/开发设计文档-赛道一.md` · PPT `deliverables/OH-CoBid-展示PPT-17页.pptx`（17 页）。**演示视频待录** —— 脚本已就绪：`deliverables/视频脚本.md` |
-| **6** | 可复现 | ✅ | 干净 clone + 一条命令：`python tools/presubmit.py` → **48 项全过**。`README.md` 写了完整配方（含 `OHCOBID_ZIG`） |
+| --- | --- | --- | --- |
+| **4** | **形式化建模**（命题点名要求） | 是 | 异议状态机写成 **TLA+**，TLC **穷尽 **440 个可达状态****，四条性质成立。`docs/architecture/FORMAL-VERIFICATION.md`（含 TLC 2.19 的原始输出与`java -cp tla2tools.jar tlc2.TLC ...` 命令；**`tla2tools.jar` 不进仓库**，需自行下载约 2.2 MB） |
+| **5** | 交付物：作品简介 / 开发设计文档 / PPT / 演示视频 | 前 3 项 | 作品简介 `deliverables/作品简介.md` · 开发设计文档 `deliverables/开发设计文档-赛道一.md` · PPT `deliverables/OH-CoBid-展示PPT.pptx`（17 页）。**演示视频待录** —— 脚本已就绪：`deliverables/视频脚本.md` |
+| **6** | 可复现 | 是 | 干净 clone + 一条命令：`python tools/presubmit.py` → **48 项全过**。`README.md` 写了完整配方（含 `OHCOBID_ZIG`） |
 
 ---
 

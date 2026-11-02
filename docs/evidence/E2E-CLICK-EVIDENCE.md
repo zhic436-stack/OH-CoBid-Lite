@@ -53,11 +53,11 @@
 **真实控件树**（`Emulator.exe -uiLayout`）：
 
 ```
-Button 连接      [id:22] [top: 601,  left: 1860, width: 300, height: 125]
-Button 刷新      [id:38] [top: 1758, left: 376,  width: 188, height: 125]
-Button 发起协商  [id:39] [top: 1758, left: 595,  width: 276, height: 125]
-Button 离线演示  [id:40] [top: 1758, left: 902,  width: 276, height: 125]
-Button 访问留证  [id:41] [top: 1758, left: 1209, width: 276, height: 125]
+Button 连接 [id:22] [top: 601, left: 1860, width: 300, height: 125]
+Button 刷新 [id:38] [top: 1758, left: 376, width: 188, height: 125]
+Button 发起协商 [id:39] [top: 1758, left: 595, width: 276, height: 125]
+Button 离线演示 [id:40] [top: 1758, left: 902, width: 276, height: 125]
+Button 访问留证 [id:41] [top: 1758, left: 1209, width: 276, height: 125]
 Button 端侧分布式 [id:42] [top: 1758, left: 1516, width: 319, height: 125]
 ```
 
@@ -143,13 +143,13 @@ Text 未在双机环境验证：本页需要两台已完成互信的设备，详
 ## 汇总：六个按钮全部点过
 
 | 按钮 | widget id | 结果 |
-|---|---|---|
-| 连接 | 22 | ✅ 与「刷新」共用 `refresh()` |
-| 刷新 | 38 | ✅ `未连接` → `已连接 · 469 字节`，NETSTACK=2 |
-| 发起协商 | 39 | ✅ 弹确认框 → 确认后报「主机未开放运行端点」，NETSTACK=2 |
-| 离线演示 | 40 | ✅ 出现 `方法对比` 与 `任务清单`（验证 `bars()`） |
-| 访问留证 | 41 | ✅ 读到真实 UA 访问记录 |
-| 端侧分布式 | 42 | ✅ 跳转到实验页，页面自述「未在双机环境验证」 |
+| --- | --- | --- |
+| 连接 | 22 | 与「刷新」共用 `refresh()` |
+| 刷新 | 38 | `未连接` → `已连接 · 469 字节`，NETSTACK=2 |
+| 发起协商 | 39 | 弹确认框 → 确认后报「主机未开放运行端点」，NETSTACK=2 |
+| 离线演示 | 40 | 出现 `方法对比` 与 `任务清单`（验证 `bars()`） |
+| 访问留证 | 41 | 读到真实 UA 访问记录 |
+| 端侧分布式 | 42 | 跳转到实验页，页面自述「未在双机环境验证」 |
 
 **六个按钮、六条路径、全部真实点击。**
 
@@ -171,21 +171,21 @@ python tools/dashboard_v2_server.py --host 0.0.0.0 --port 8001 --allow-run
 控件树里四张卡片全部填充：
 
 | 卡片 | 内容 |
-|---|---|
+| --- | --- |
 | 状态 | `已连接 · 469 字节` |
 | Transport / 指标 | `transport: loopback` |
-| Agent 拓扑 | `agents: 3  [agent_A, agent_B, agent_C]` |
-| Consensus / Lock | `decision=lock  ·  selected_agent=agent_A  ·  passed=2  ·  total=2` |
+| Agent 拓扑 | `agents: 3 [agent_A, agent_B, agent_C]` |
+| Consensus / Lock | `decision=lock · selected_agent=agent_A · passed=2 · total=2` |
 
 服务端访问记录里是**主机真实的执行回执**：
 
 ```json
 {"started_at":"2026-10-26T09:23:49","remote":"127.0.0.1","user_agent":"libcurl-agent/1.0",
  "path":"/api/run-once","command":"python tools/demo_g3.py","exit_code":0,
- "output_tail":"策=None  选中=None  答案=111\n  判定=正确\n
+ "output_tail":"策=None 选中=None 答案=111\n 判定=正确\n
    本次消耗：LLM 调用 6 次 / tokens 84 / 协商消息 3 条 / 字节 503\n
-   G3_ohcobid_full    1    6    4    802\n
-   G2_debate          6   84    3    503"}
+   G3_ohcobid_full 1 6 4 802\n
+   G2_debate 6 84 3 503"}
 ```
 
 **这串东西的意义**：App 只发了一个请求，**主机侧真的把 `tools/demo_g3.py` 跑起来了**
@@ -194,8 +194,6 @@ python tools/dashboard_v2_server.py --host 0.0.0.0 --port 8001 --allow-run
 
 **这是「设备发起 → 主机执行 → 结果回显」的完整闭环**，
 不是 mock、不是预置数据 —— `started_at` 就是点击那一刻的时间。
-
-
 
 ## 边界
 

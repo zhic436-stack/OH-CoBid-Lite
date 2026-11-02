@@ -10,7 +10,7 @@
 ## 0. 前置准备（演示前 5 分钟）
 
 | 项 | 命令 / 检查 |
-|---|---|
+| --- | --- |
 | 离线保险 | `python tools/demo_g3.py` ， 无需凭据，秒级，**先确认能跑通** |
 | 真实模型（可选） | `python tools/demo_g3.py --real --task resource_001` ， 需 `.env`；先试一次确认可用 |
 | 终端 | 字号调大；窗口高度够（单屏约 60 行）；关掉无关侧边栏 |
@@ -44,11 +44,11 @@ Bid agent_A = 1.0000 / agent_B = 0.6791 / agent_C = 0.7869
 
 
 ```
-Bid  →  Score（按能力×历史校准打分）
-Allocation -> agent_A        （把任务分配给最合适的）
-Cross-check agent_B -> pass  （其余 Agent 必须表态，不能默认同意）
+Bid → Score（按能力×历史校准打分）
+Allocation -> agent_A （把任务分配给最合适的）
+Cross-check agent_B -> pass （其余 Agent 必须表态，不能默认同意）
 Cross-check agent_C -> pass
-Lock -> lock                 （锁定并出答案）
+Lock -> lock （锁定并出答案）
 ```
 
 > 注意 Cross-check：**每个 Agent 都必须给出通过或异议**，系统不要求达成共识，
@@ -59,8 +59,8 @@ Lock -> lock                 （锁定并出答案）
 指第 [4/4] 段与最后的成本表：
 
 ```
-G3_ohcobid_full   1 call   141 tok    4 msg
-G2_debate         6 call  4136 tok    3 msg
+G3_ohcobid_full 1 call 141 tok 4 msg
+G2_debate 6 call 4136 tok 3 msg
 ```
 
 > **同一个任务**：辩论要 6 次模型调用、4136 token；OH-CoBid 只要 1 次、141 token。
@@ -80,7 +80,7 @@ G2_debate         6 call  4136 tok    3 msg
 ## 2. 现场必问与回答
 
 | 提问 | 回答 |
-|---|---|
+| --- | --- |
 | 是不是减少通信？ | 不是。看数字：消息条数 G3 反而更多（4 vs 3）。优化目标是最小化**大模型调用**，不是消息条数。 |
 | 这 1 vs 6 是跑出来的还是配置写的？ | 跑出来的。`llm_calls` 取自 LLM 客户端运行期用量计数器，数据文件里带 `actual_llm_calls` 与 `llm_calls_source="runtime_log"`。 |
 | 跑在 OpenHarmony 真机上吗？ | **不是**。实验环境是 openEuler Embedded 22.03-LTS-SP4 + DSoftBus 3.1 兼容栈 + QEMU。跨设备通信能力另行验证（tag `bridge-channel-v1.0-verified`）。 |
@@ -122,11 +122,11 @@ OpenHarmony 提供分布式设备基础设施
 > 这一节原来标的是「可选，时间充裕再做」。**现在有了两条可用的路径**：
 >
 > - **路径 A（推荐，最简单）**：两台模拟器 + 设备发起的 A→B 协商。
->   `Emulator.exe -start "MatePad Pro 13"` 与 `-start "Mate X7"`，各装一份 App，
->   `hdc -t 127.0.0.1:5557 fport tcp:29527 tcp:9527`，
->   再从 5555 的桥发一帧 `negotiate_peer`（`claim = 10.0.2.2`、`session_port = 29527`），
->   就能看到 A 本地 Bid → B 本地 MT19937 算 Bid 回传 → 跨设备 VDR 闭环判 `lock_disputed`。
->   完整命令与原文输出：`docs/evidence/dual-device-vdr-d24-20261026.txt`。
+> `Emulator.exe -start "MatePad Pro 13"` 与 `-start "Mate X7"`，各装一份 App，
+> `hdc -t 127.0.0.1:5557 fport tcp:29527 tcp:9527`，
+> 再从 5555 的桥发一帧 `negotiate_peer`（`claim = 10.0.2.2`、`session_port = 29527`），
+> 就能看到 A 本地 Bid → B 本地 MT19937 算 Bid 回传 → 跨设备 VDR 闭环判 `lock_disputed`。
+> 完整命令与原文输出：`docs/evidence/dual-device-vdr-d24-20261026.txt`。
 > - **路径 B**：QEMU 双节点（下面原文的流程，是通信底座那条线）。
 >
 > **口径不变**：无论哪条路径，**跨设备传输走的都不是 DSoftBus 会话**

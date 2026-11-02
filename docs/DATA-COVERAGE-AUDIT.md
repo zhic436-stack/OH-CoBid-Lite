@@ -5,7 +5,7 @@
 ## 1. per-task 产物的臂 × seed 矩阵（实测）
 
 | 臂 | seed | 文件数 | 位置 |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `G0_single` | **0** | 42 | `results/**/*_seed0.json` |
 | `G1_independent` | **0** | 42 | 同上 |
 | `G2_debate` | **0** | 42 | 同上 |
@@ -31,7 +31,7 @@
 评审指出的"缺一格"**成立**：
 
 | 格 | exploration = off | exploration = on |
-|---|---|---|
+| --- | --- | --- |
 | cross_check = **on** | `G3_ohcobid_full`（seed 0，有 per-task） | **只有 `results/mock_expl_on.json` 顶层汇总，无 per-task** |
 | cross_check = **off** | `G3_ohcobid_no_cross_check`（seed 0，有 per-task） | **缺失（连汇总都没有匹配的一份）** |
 
@@ -49,10 +49,10 @@
 - 每次调用**额外记录**：`family`、`model`、`llm_calls`、`tokens`、`objection_count`、`undecided/disputed`；
 - 跑完产出 `results/ablation-2x2-seed0/`（含 per-task + 汇总 + 一张 2×2 表）；
   原计划**另出一份** `results/family-dimension.json` 做家族维度切分 ——
-  **⚠️ 2026-10-28 更正：这份文件从未产出。** 家族（异质性）维度实际由
+  ** 2026-10-28 更正：这份文件从未产出。** 家族（异质性）维度实际由
   `results/hetero-B-s1/` 那组对照覆盖，`family-dimension.json` 不存在。；
 - **预登记判据**（跑前写死）：主判据 =「未被发现的错误率」；机制有效 = cross_check=on 把未被发现的错误压到 0；
-  ⚠️ **事后更正**：该主判据事后被证明是**恒等式**（checker 与评分器同函数），不能作为机制有效性的证据——见 `docs/CORRECTION-UNDETECTED-RATE.md`。此处保留跑前的原始判据，因为「预登记了什么」本身是审计对象。
+   **事后更正**：该主判据事后被证明是**恒等式**（checker 与评分器同函数），不能作为机制有效性的证据——见 `docs/CORRECTION-UNDETECTED-RATE.md`。此处保留跑前的原始判据，因为「预登记了什么」本身是审计对象。
   若 exploration=on 时四格全 1.000（天花板效应），则**必须**换更难题集，否则结论只能写成"该题集上无法区分"。
 
 ## 4. 对外的引用纪律（与 `NUMBER-PROVENANCE.md` 一致）
@@ -85,7 +85,7 @@
 cd D:\OH-CoBid-Lite; $env:PYTHONPATH='src'
 python -m ohcobid.experiments --real --env-file .env --seeds 0 --output-dir results\ablation-2x2-seed0
 python -m ohcobid.experiments --real --env-file .env --seeds 0 --no-exploration --output-dir results\ablation-2x2-seed0
-python -m ohcobid.experiments --real --env-file .env --seeds 0 --no-ablation  --output-dir results\ablation-2x2-seed0
+python -m ohcobid.experiments --real --env-file .env --seeds 0 --no-ablation --output-dir results\ablation-2x2-seed0
 python -m ohcobid.experiments --real --env-file .env --seeds 0 --no-exploration --no-ablation --output-dir results\ablation-2x2-seed0
 python tools\ablation_2x2.py --analyze-existing
 ```
@@ -100,7 +100,7 @@ python tools\ablation_2x2.py --analyze-existing
 > 两个口径的完整说明见 [`UNDETECTED-ERROR-TWO-DENOMINATORS.md`](UNDETECTED-ERROR-TWO-DENOMINATORS.md)。
 
 | 臂 | exploration=ON | exploration=OFF |
-|---|---|---|
+| --- | --- | --- |
 | `G0_single` | 0.8667 / 未发现 0.1333 / 1 次 / 109.0 tk | 0.8667 / 0.1333 / 1 / 108.8 |
 | `G3_full` | 0.8667 / **0.0000** / 1 / 117.2 | 0.8667 / **0.0000** / 1 / 117.3 |
 | `G3_no_cross_check` | 0.8667 / **0.1333** / 1 / 109.1 | 0.8667 / **0.1333** / 1 / 109.1 |
@@ -124,7 +124,6 @@ python tools\ablation_2x2.py --analyze-existing
 
 **结论**：补跑不是"新增实验能力"，而是"把仓库自带 harness 的两个开关跑全、产物入库"，
 这比另写实验代码更可辩护。规模约 **120 次调用**（4 格 × 30 题 × seed0）。
-
 
 ## 更正（2026-10-07）
 

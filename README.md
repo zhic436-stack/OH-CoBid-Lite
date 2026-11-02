@@ -20,11 +20,11 @@
 **按赛事给定模板完成的两份：**
 
 | 材料 | 文件 |
-|---|---|
-| **项目文档**（官方模板 · 六章结构）| [`开发设计文档-赛道一（脱敏）.docx`](deliverables/开发设计文档-赛道一（脱敏）.docx) · [`.md` 源](deliverables/开发设计文档-赛道一.md) |
-| **答辩 PPT**（官方模板 · OpenAtom / OpenHarmony 版式）| [`OH-CoBid-答辩PPT-赛道一官方模板.pptx`](deliverables/OH-CoBid-答辩PPT-赛道一官方模板.pptx) |
+| --- | --- |
+| **项目文档**（官方模板 · 六章结构） | [`开发设计文档-赛道一（脱敏）.docx`](deliverables/开发设计文档-赛道一（脱敏）.docx) · [`.md` 源](deliverables/开发设计文档-赛道一.md) |
+| **答辩 PPT**（官方模板 · OpenAtom / OpenHarmony 版式） | [`OH-CoBid-答辩PPT-赛道一官方模板.pptx`](deliverables/OH-CoBid-答辩PPT-赛道一官方模板.pptx) |
 其余：参赛作品简介 [`作品简介.md`](deliverables/作品简介.md) / [`作品简介.docx`](deliverables/作品简介.docx)；
-展示 PPT [`OH-CoBid-展示PPT-17页.pptx`](deliverables/OH-CoBid-展示PPT-17页.pptx)（17 页，视觉设计版）；
+展示 PPT [`OH-CoBid-展示PPT.pptx`](deliverables/OH-CoBid-展示PPT.pptx)（17 页，视觉设计版）；
 可安装应用 [`terminal-signed.hap`](deliverables/OH-CoBid-Lite-terminal-signed.hap)（装机与验签见 [`HAP-INSTALL.md`](deliverables/HAP-INSTALL.md)）。
 取舍说明见 [`deliverables/README.md`](deliverables/README.md)。
 
@@ -51,16 +51,16 @@
 ## 快速开始
 
 ```bash
-python tools/presubmit.py                          # 48 项闸门，约 200 秒，零 API
-python tools/demo_vdr.py                           # 一条异议的生命周期，离线
-python tools/replay_self_prove.py                   # 端侧自证重放，零凭据
-pytest tests/test_vdr_behavior_conformance.py -q    # 跨语言行为一致性（需 node / zig）
+python tools/presubmit.py # 48 项闸门，约 200 秒，零 API
+python tools/demo_vdr.py # 一条异议的生命周期，离线
+python tools/replay_self_prove.py # 端侧自证重放，零凭据
+pytest tests/test_vdr_behavior_conformance.py -q # 跨语言行为一致性（需 node / zig）
 ```
 
 可安装的包：
 
 | 文件 | 大小 | sha256（前 8 / 后 4） |
-|---|---:|---|
+| --- | ---: | --- |
 | [`OH-CoBid-Lite-terminal-signed.hap`](deliverables/OH-CoBid-Lite-terminal-signed.hap) | 3,102,301 字节 | `7ebf0a41…3b9a` |
 | [`OH-CoBid-Lite-terminal-unsigned.hap`](deliverables/OH-CoBid-Lite-terminal-unsigned.hap)（仅复现构建） | 2,960,851 字节 | `ea8b595f…2914` |
 
@@ -85,7 +85,7 @@ hdc file recv /data/local/tmp/x.jpeg shot.jpeg
 赛事四个维度、四个分值。每一格都指到能核的东西，不靠形容词。
 
 | 维度 | 分值 | 我们拿什么回应 |
-|---|---:|---|
+| --- | ---: | --- |
 | **功能完整性与实现难度** | **40** | 696 个文件 / 119,930 行，六层各自跑通：协议核心、编排引擎（414 个文件）、原生 C 2,941 行、ArkTS 3,896 行、闸门工具 49 个、测试 54 个。四个真难点与四条环境边界的实测见 [`IMPLEMENTATION-DIFFICULTY.md`](docs/IMPLEMENTATION-DIFFICULTY.md) |
 | **技术创新性** | **30** | 三项核心创新（见上），外加与常见多 Agent 协商方式的逐维机制差异、以及「这个机制没有带来什么」的主动披露：[`INNOVATION-COMPARISON.md`](docs/architecture/INNOVATION-COMPARISON.md) |
 | **性能优化与稳定性** | **20** | 编解码下沉 C 后同一帧 199 ns 对 6,030 ns（30.3x）；设备内 22,599 帧每秒；并发状态迁移 10,000 轮零损坏（去掉锁则 298 次）；框架本体单核当量 92~97%、RSS 恒定 31.5 MB、8 Agent P50 0.92 ms；同任务下 157.8 tokens、1 次调用，是 Debate 的 1/12 |
@@ -103,7 +103,7 @@ hdc file recv /data/local/tmp/x.jpeg shot.jpeg
 同一批 900 次有两套配置，两套都列。
 
 | 方法 | 成功率（exploration 开） | 成功率（关） | 未被发现的错误率 | 调用 / tokens |
-|---|---:|---:|---:|---:|
+| --- | ---: | ---: | ---: | ---: |
 | G0 单 Agent | 0.933 | 0.933 | 0.067 | 1 / 129.1 |
 | G1 独立多 Agent | 0.927 | 0.933 | 0.073 | 3 / 522.5 |
 | G2 Debate（1 轮） | 1.000 | 0.987 | 0.000 | 6 / 1,413.4 |
@@ -123,7 +123,7 @@ hdc file recv /data/local/tmp/x.jpeg shot.jpeg
 ### 难集：20 道多步推理题，300 次运行
 
 | 方法 | 成功率 | 未被发现的错误率（s1 / s2 / s3） | tokens / 调用 | 单任务耗时 |
-|---|---:|---|---:|---:|
+| --- | ---: | --- | ---: | ---: |
 | `G0_single` | 0.40 | 0.65 / 0.55 / 0.60 | 157.7 / 1.00 | 5,244 ms |
 | `G1_independent` | 0.40 | 0.60 / 0.60 / 0.60 | 567.6 / 3.00 | 15,534 ms |
 | `G2_debate` | 0.483 | 0.517 | 1,901.3 / 6.00 | 31,603 ms |
@@ -142,7 +142,7 @@ hdc file recv /data/local/tmp/x.jpeg shot.jpeg
 只用题目自带的约束重算一遍再比。
 
 | 数据集 | 覆盖率 | 其中错误 | 抓住 | 假杀 | 正确样本 |
-|---|---|---:|---:|---:|---:|
+| --- | --- | ---: | ---: | ---: | ---: |
 | 15 题易集（468 条） | **99.6%**（466/468） | 60 | 60/60 | **0** | 406 |
 | 20 题难集（360 条） | **39.4%**（142/360） | 137 | 136/137 | **0** | 5 |
 
@@ -150,7 +150,7 @@ hdc file recv /data/local/tmp/x.jpeg shot.jpeg
 判不了就不判。两个数据集假杀都是 0，而假杀比漏检致命，它会把正确答案判成错。
 
 | 设备内的交互终端 | 另一个包名的 app，一行依赖 |
-|---|---|
+| --- | --- |
 | ![设备上的交互终端，协商在主机侧、判定在设备内](docs/evidence/screens/05-full-negotiation.png) | ![发布审批应用走出 lock_disputed](docs/evidence/reuse-fixture-lock-disputed.jpeg) |
 | 已连接，服务端访问记录可取证 | 决策 `lock_disputed`，票与证据证书逐条列出 |
 
@@ -162,7 +162,7 @@ hdc file recv /data/local/tmp/x.jpeg shot.jpeg
 ### 机制证据
 
 | 证据 | 结论 | 复现 |
-|---|---|---|
+| --- | --- | --- |
 | 跨语言行为一致性 | 5 组生命周期输入 × 3 套实现，15 条全过。修复前 ArkTS 与 C 各 4 条红，它们的锁判定看当前状态而非历史，导致归档后绕过锁定 | [`tests/test_vdr_behavior_conformance.py`](tests/test_vdr_behavior_conformance.py) |
 | 并发原子性 | 10,000 轮零静默损坏。变异测试去掉锁后，10,000 轮出现 298 次损坏 | [`tests/test_concurrency_consistency.py`](tests/test_concurrency_consistency.py) |
 | 异议不可绕过 | 归档不解除阻断，只有 `exit_reason == resolved` 才放行；`SUSPENDED` 不能被归档绕过，也不能被预算耗尽解除 | [`tests/test_vdr_lock_gate.py`](tests/test_vdr_lock_gate.py) · [`tests/test_suspended_objection.py`](tests/test_suspended_objection.py) |
@@ -172,15 +172,15 @@ hdc file recv /data/local/tmp/x.jpeg shot.jpeg
 四层，状态各不相同，不能合成一句话。
 
 | 层级 | 状态 |
-|---|---|
+| --- | --- |
 | 原生 OpenHarmony App（模拟器） | ✅ 真实编译、安装并以前台运行（`install bundle successfully` → `#FOREGROUND`） |
 | DSoftBus 兼容栈（QEMU 双节点） | ✅ 配对、会话、双向收发全链路 `ok: true` —— [`l3-report.json`](adapters/ohos/evidence/qemu-runs/run-20260916-092052/l3-report.json) |
 | 原生 App 之间的 DSoftBus | ❌ 没做成，缺的就是这个交叉点 |
 | 跨设备协商（另一条路） | ✅ 走 TCP 桥，`diff_count = 0`，与 DSoftBus 不是同一件事 |
 ```
-原生 App ↔ 原生 App      端点对，但走 TCP 桥      → 链路不是 DSoftBus
-兼容栈节点 ↔ 兼容栈节点   链路对（真 DSoftBus）    → 端点不是原生 App
-原生 App ↔ 原生 App 走 DSoftBus   ← 缺的是这个
+原生 App ↔ 原生 App 端点对，但走 TCP 桥 → 链路不是 DSoftBus
+兼容栈节点 ↔ 兼容栈节点 链路对（真 DSoftBus） → 端点不是原生 App
+原生 App ↔ 原生 App 走 DSoftBus ← 缺的是这个
 ```
 
 两条各自成立，但拼不成第三行那个形状。
@@ -190,7 +190,7 @@ DSoftBus 那次的环境是 `openEuler Embedded 22.03 + DSoftBus 3.1` 的两个 
 ### 三处边界
 
 | 边界 | 实测 |
-|---|---|
+| --- | --- |
 | 外部基准上不赢 | GSM8K n=20 单 seed，G3 0.75 低于 G1 0.80 |
 | 难题集上成功率不占优 | G3 成功率 0.40 与单 Agent 持平，赢的是错答不进执行（0.0000 对 0.60 / 0.55 / 0.65） |
 | 异构没有显著性 | n=20，McNemar p = 0.2188，只能说可行，不能说更好 |
@@ -205,7 +205,7 @@ DSoftBus 那次的环境是 `openEuler Embedded 22.03 + DSoftBus 3.1` 的两个 
 应用进程里写了 2,941 行 C，在 NAPI 之下承担通信数据面与安全门控状态机。
 
 | 做了什么 | 数字 |
-|---|---|
+| --- | --- |
 | 分帧编解码下沉到 C | 同一帧 C 199 ns，ArkTS 6,030 ns，30.3x。纯分帧微基准，不含 JSON/NAPI/socket |
 | TCP 服务端在 C 里 | 自己 `socket/bind/listen` 加 `poll` 循环 |
 | 异议状态机下沉到 C | `OPEN` 到 `RESOLVED` 在原生层走通，`RESOLVED` 到 `OPEN` 被拒 |
@@ -235,7 +235,7 @@ LLM 生成答案在主机侧，端侧没有 API key，密钥不该进 HAP。
 换成执行且错误这个口径，价差出来了：
 
 | 指标 | G1 三模型投票 | G3 我们的机制 |
-|---|---|---|
+| --- | --- | --- |
 | 答案正确 | 15/20 = 0.75 | 12/20 = 0.60 |
 | 执行且错误 | 5/20 = 0.25 | 0/20 = 0.00 |
 | 被拦下（无决策） | 0/20 | 8/20 = 0.40 |
@@ -252,7 +252,7 @@ G1 更会答对，G3 更会拦住错答。哪个更好取决于错误被执行�
 ### 文档入口
 
 | 文档 | 内容 |
-|---|---|
+| --- | --- |
 | [`COMPETITION-EVIDENCE-MATRIX`](docs/review/COMPETITION-EVIDENCE-MATRIX.md) | 七个评审维度，每格指到文件、命令、原始数据 |
 | [`FINAL-JUDGE-REVIEW`](docs/review/FINAL-JUDGE-REVIEW.md) | 按时间轴的自我压力测试与打分 |
 | [`FINAL-CLAIMS-CHECK`](docs/review/FINAL-CLAIMS-CHECK.md) | 可声称 / 必须带限定 / 不能声称，三张清单 |
@@ -264,7 +264,7 @@ G1 更会答对，G3 更会拦住错答。哪个更好取决于错误被执行�
 ### 仓库地图
 
 | 目录 | 是什么 |
-|---|---|
+| --- | --- |
 | `src/ohcobid/` | 协议层（VDR 状态机、锁定、交叉检查）加 Agent 与评测 |
 | `ohos-app/` | 原生鸿蒙应用与 `@ohcobid/framework` 共享包（ArkTS 加 2,941 行 C） |
 | `engine/` | 协商内核实现与运行证据 |
@@ -288,11 +288,11 @@ G1 更会答对，G3 更会拦住错答。哪个更好取决于错误被执行�
 <summary>口径与算法：六个数字怎么算出来的</summary>
 
 | 数字 | 出处 |
-|---|---|
+| --- | --- |
 | 900 次运行 | `results/real_5seeds_explore.json` 与 `results/real_5seeds_main.json` |
 | 主结果表成功率 | 按任务聚合，配对 bootstrap 加 Bonferroni 校正，n = 30 |
 | 272 项宿主测试 | `python tools/test_native_host.py`，76 + 89 + 107 |
-| 889 项测试项 | `pytest tests/ --collect-only -q` 逐文件求和（75 个测试文件）|
+| 889 项测试项 | `pytest tests/ --collect-only -q` 逐文件求和（75 个测试文件） |
 | 48 项闸门 | `python tools/check_gate_count.py`，47 项检查加 1 次全量测试 |
 | 440 个可达状态 | TLA+/TLC 穷尽枚举，见 [`docs/architecture/FORMAL-VERIFICATION.md`](docs/architecture/FORMAL-VERIFICATION.md) |
 

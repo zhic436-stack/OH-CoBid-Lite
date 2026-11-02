@@ -2,8 +2,6 @@
 
 > 评委不必自己装 DevEco Studio。这个包可以直接 `hdc install`。
 
-
-
 ## **装完第一件事：点「在设备上跑一次完整协商」**
 
 > 2026-10-29 新增。这是「装得上、断网能用」那道门的答案（外部评审 W1）。
@@ -37,38 +35,38 @@ App 首屏最上面有一张卡片，一个按钮：
 ## 包信息
 
 | 项 | 值 |
-|---|---|
+| --- | --- |
 | 文件 | `OH-CoBid-Lite-terminal-unsigned.hap` |
-| 大小 | **2877.9 KB**（2,960,851 字节）|
+| 大小 | **2877.9 KB**（2,960,851 字节） |
 | sha256 | `ea8b595fd658c5fcee690cd5604c6d0fc28f006a4d9159fce90ddeeb81572914` |
 | bundleName | `com.ohcobid.lite.terminal` |
 | 入口 Ability | `EntryAbility` |
-| 构建 | **2026-10-29**（HAP 内各条目的时间戳就是 10-29 07:28），ArkTS + ArkUI + **原生 C 库**，**未签名**（模拟器调试用）|
+| 构建 | **2026-10-29**（HAP 内各条目的时间戳就是 10-29 07:28），ArkTS + ArkUI + **原生 C 库**，**未签名**（模拟器调试用） |
 | 这一版包含 | VDR 状态机 / Bid·MT19937 / 跨设备 deliver 协商 / F5 不可达判定 / **端侧规则校验器（`AnswerValidator`，第 13 条评审的修复）** / 判定与证书的日志输出 |
-| 目标系统 | OpenHarmony 7.0.0.105 / API 26 / x86_64（模拟器）|
+| 目标系统 | OpenHarmony 7.0.0.105 / API 26 / x86_64（模拟器） |
 
 ## 安装与启动
 
 ```bash
 # 1. 确认设备
 hdc list targets
-#    → 127.0.0.1:5555
+# → 127.0.0.1:5555
 
 # 2. 安装
 hdc install deliverables/OH-CoBid-Lite-terminal-unsigned.hap
-#    → install bundle successfully
+# → install bundle successfully
 
 # （Windows PowerShell 里没有 `sha256sum` / `grep`，等价写法：
-#   Get-FileHash -Algorithm SHA256 deliverables\OH-CoBid-Lite-terminal-unsigned.hap
-#   hdc shell "aa dump -a" | Select-String -Pattern com.ohcobid -Context 0,2 ）
+# Get-FileHash -Algorithm SHA256 deliverables\OH-CoBid-Lite-terminal-unsigned.hap
+# hdc shell "aa dump -a" | Select-String -Pattern com.ohcobid -Context 0,2 ）
 
 # 3. 启动
 hdc shell aa start -a EntryAbility -b com.ohcobid.lite.terminal
-#    → start ability successfully
+# → start ability successfully
 
 # 4. 确认在前台
 hdc shell "aa dump -a" | grep -A2 com.ohcobid
-#    → state #FOREGROUND
+# → state #FOREGROUND
 ```
 
 ## 已验证的记录
@@ -77,7 +75,7 @@ hdc shell "aa dump -a" | grep -A2 com.ohcobid
 含 `hilog` 里 App 真实发出 HTTP 请求的证据：
 
 ```
-10-25 13:00:31.769  NETSTACK: [http_exec.cpp:882]
+10-25 13:00:31.769 NETSTACK: [http_exec.cpp:882]
   taskid=-2147483644, size:475, dns:0.053, connect:1.384, tls:0.000
 ```
 
@@ -85,7 +83,7 @@ hdc shell "aa dump -a" | grep -A2 com.ohcobid
 
 ## 一个曾经的缺陷：**已在交付的 HAP 里修好**
 
-> ⚠️ **2026-10-29 更正**：本节原来写着「这是 ArkUI 状态刷新 bug，
+> **2026-10-29 更正**：本节原来写着「这是 ArkUI 状态刷新 bug，
 > 修它需要 DevEco Studio，**当前环境没有**」。**那句话过期了。**
 >
 > **交付的这个 HAP 里已经修好了。** 判据是包内实证，不是自述：
@@ -93,7 +91,7 @@ hdc shell "aa dump -a" | grep -A2 com.ohcobid
 > ```bash
 > # 解包看 ets/modules.abc 里有没有修复后的类型
 > python -c "import zipfile;z=zipfile.ZipFile('OH-CoBid-Lite-terminal-unsigned.hap');\
-> print(b'CardParams' in z.read('ets/modules.abc'))"    # -> True
+> print(b'CardParams' in z.read('ets/modules.abc'))" # -> True
 > ```
 >
 > **`ets/modules.abc` 里存在 `CardParams`** —— 也就是说按对象传参那一版（`@Builder card(params: CardParams)`）
@@ -116,13 +114,13 @@ hdc shell "aa dump -a" | grep -A2 com.ohcobid
 
 ## 三个包：两个**已签名**、一个未签名
 
-> ⚠️ **2026-10-29 更正**：本节原来写「这是 unsigned 包」。**现在有签名版了。**
+> **2026-10-29 更正**：本节原来写「这是 unsigned 包」。**现在有签名版了。**
 
 | 文件 | 签名 | 用途 |
-|---|---|---|
-| `OH-CoBid-Lite-terminal-signed.hap` | ✅ **release profile** | 优先试这个 |
-| `OH-CoBid-Lite-terminal-debug-signed.hap` | ✅ debug profile（device-ids 空）| release 被拒时装这个 |
-| `OH-CoBid-Lite-terminal-unsigned.hap` | ❌ 未签名 | 只用于模拟器 |
+| --- | --- | --- |
+| `OH-CoBid-Lite-terminal-signed.hap` | **release profile** | 优先试这个 |
+| `OH-CoBid-Lite-terminal-debug-signed.hap` | debug profile（device-ids 空） | release 被拒时装这个 |
+| `OH-CoBid-Lite-terminal-unsigned.hap` | 未签名 | 只用于模拟器 |
 
 **签名过程与可复现命令**：[`../docs/HAP-SIGNING.md`](../docs/HAP-SIGNING.md)
 （`verify-app` 实测 `verify codesign success`，签名块 version 3 / block count 3）。
@@ -146,15 +144,15 @@ sha256sum deliverables/OH-CoBid-Lite-terminal-unsigned.hap
 **它们与顶层这份不同**：
 
 | 位置 | 大小 | sha256 前缀 |
-|---|---|---|
-| `deliverables/OH-CoBid-Lite-terminal-unsigned.hap`（**当前，给评委的**）| **2,960,851 字节** | `4011ecbdfd05` |
+| --- | --- | --- |
+| `deliverables/OH-CoBid-Lite-terminal-unsigned.hap`（**当前，给评委的**） | **2,960,851 字节** | `4011ecbdfd05` |
 | `converged-submission-rc2/evidence/` 下两份 | 91,4xx 字节 | `7095d28b2c6f` |
 
 那两份是 **2026-10 早些时候的构建**（只含当时的功能），
 所在的 `converged-submission-rc2/` 是**冻结的提交包快照**，
 **故意没有跟着更新**（改它会让那个包的 MANIFEST 校验失效）。
 
-> ⚠️ **装哪个？装顶层的 `deliverables/OH-CoBid-Lite-terminal-unsigned.hap`。**
+> **装哪个？装顶层的 `deliverables/OH-CoBid-Lite-terminal-unsigned.hap`。**
 > 它才是与当前源码一致的（见下面「可复现」一节）。
 
 > **核对口径**：顶层这份随每次重建更新 sha256；`converged-submission-rc2/evidence/`
@@ -173,7 +171,6 @@ sha256sum entry/build/default/outputs/default/entry-default-unsigned.hap
 **2026-10-27 实测过**：从当前源码重建出来的 HAP 与入库那份
 **逐字节相同**（2,960,851 字节 / `4011ecbdfd05…`）。
 这是「入库的包确实来自这份源码」的直接证据 —— 不是靠声明。
-
 
 ## **装机实测（2026-10-29 23:50，模拟器 OpenHarmony-7.0.0.105）**
 
@@ -197,7 +194,7 @@ $ hdc -t 127.0.0.1:15557 shell "ps -ef | grep -c '[o]hcobid'"
 **⇒ `install bundle successfully` + `start ability successfully` + 进程存在。**
 **「装得上、跑得起来」这一条，从主张变成了实测。**
 
-### ⚠️ 两个包**不能直接互换**
+### 两个包**不能直接互换**
 
 先装 release 版之后再装 debug 版，会报：
 
@@ -227,7 +224,6 @@ HDC端口范围有误。指定HDC端口范围需要在10000-16555之间。
 改成 `15557`（`E:/huawei/<实例名>/config.ini`）之后正常启动。
 **⇒ 外部评审说「hdc 不在 PATH」不准确 —— 它在 SDK 目录里；真正的坑是这个端口。**
 
-
 ## **离线演示实拍（2026-10-30 00:56，模拟器 OpenHarmony-7.0.0.105）**
 
 首屏那张卡片，点一下，设备内部跑完整套协商。**这是截图里的原文**：
@@ -238,9 +234,9 @@ HDC端口范围有误。指定HDC端口范围需要在10000-16555之间。
 获胜 Agent：agent_A（竞价 0.900）
 端侧判定：是（规则在设备上跑）
 逐条判定：
-  · #1  F4_verifiable  声明的价值 175 与所选物品之和 115 不符
-  · #2  ok             所选总重 45 ≤ 45，总价值 175（= DP 最优）
-  · #3  F4_verifiable  物品 w4 重复选取
+  · #1 F4_verifiable 声明的价值 175 与所选物品之和 115 不符
+  · #2 ok 所选总重 45 ≤ 45，总价值 175（= DP 最优）
+  · #3 F4_verifiable 物品 w4 重复选取
 异议数：1（阻断权重合计 0.80）
   证书#1：task=offline-demo tag=8cfe7054ddf6a33a rule=knapsack_dp@v1 verdict=F4_verifiable
           reason=声明的价值 175 与所选物品之和 115 不符
@@ -265,11 +261,10 @@ HDC端口范围有误。指定HDC端口范围需要在10000-16555之间。
 # 模拟器起来后
 hdc install deliverables/OH-CoBid-Lite-terminal-signed.hap
 hdc shell aa start -a EntryAbility -b com.ohcobid.lite.terminal
-hdc shell uitest uiInput click 636 1295      # 点那颗按钮
+hdc shell uitest uiInput click 636 1295 # 点那颗按钮
 hdc shell snapshot_display -f /data/local/tmp/x.jpeg
 hdc file recv /data/local/tmp/x.jpeg run.jpeg
 ```
-
 
 ### 端侧策略：**答案有一份是设备算出来的**（2026-10-30 新增）
 
@@ -280,13 +275,13 @@ hdc file recv /data/local/tmp/x.jpeg run.jpeg
 设备跑一个**贪心策略**（按单位价值降序），在 7 件物品 / 容量 45 上得到：
 
     贪心：w1 + w5 + w6 + w3 = 重 45，价值 **155**
-    DP  ：w1 + w2 + w6      = 重 45，价值 **175**
+    DP ：w1 + w2 + w6 = 重 45，价值 **175**
 
 **贪心差 20** —— 0/1 背包上贪心本来就不保证最优。
 然后设备**自己的 DP 自证**判它错：
 
 ```
-· #3  F4_verifiable  所选总价值 155（总重 45 ≤ 45），
+· #3 F4_verifiable 所选总价值 155（总重 45 ≤ 45），
                      但 DP 重算最优是 175 —— 装得下不等于最优
 ```
 

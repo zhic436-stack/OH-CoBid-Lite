@@ -4,10 +4,10 @@
 >
 > **2026-10-26 的答案**：
 > - **接线做了、也跑通了**：两台模拟器上，设备 A 主动发起 TCP 连接、设备 B 用本地
->   MT19937 算出 Bid 回传，跨设备 VDR 闭环判出 `lock_disputed`，与 Python 独立验算 `diff_count = 0`
->   （`docs/evidence/dual-device-vdr-d24-20261026.txt`）。
+> MT19937 算出 Bid 回传，跨设备 VDR 闭环判出 `lock_disputed`，与 Python 独立验算 `diff_count = 0`
+> （`docs/evidence/dual-device-vdr-d24-20261026.txt`）。
 > - **但用的不是 DSoftBus**：双模拟器各自 NAT（都 `10.0.2.15`），`nStackX` 组播发现不通，
->   DSoftBus 会话建立不起来、hichain 也无从绑定。**跨设备实际走 TCP 桥**（`hdc fport` + 设备发起连接）。
+> DSoftBus 会话建立不起来、hichain 也无从绑定。**跨设备实际走 TCP 桥**（`hdc fport` + 设备发起连接）。
 > - **仍未做到**：真机（只有 x86_64 模拟器）、跨两台物理主机、DSoftBus 会话本身。
 >
 > 下面是完整细节。**第二~七节保留的是 2026-10-21 的状态**（那时确实还没接线），
@@ -16,10 +16,10 @@
 ## 一、已经有的东西（可核验）
 
 `ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets` —— 四个可直接用的部件：
-> ⚠️ 2026-10-26 更正：原指向 `adapters/ohos/DSoftBusGateway.ets`（469 行，早期版本，**不是实际编译的那个**）。真正进构建图、装机运行、并跑通跨设备 A→B 的是 framework 里这份。
+> 2026-10-26 更正：原指向 `adapters/ohos/DSoftBusGateway.ets`（469 行，早期版本，**不是实际编译的那个**）。真正进构建图、装机运行、并跑通跨设备 A→B 的是 framework 里这份。
 
 | 部件 | 作用 |
-|---|---|
+| --- | --- |
 | `encodeFrame(payload)` / `FrameReader` | 帧编解码（带长度前缀，流式拼包） |
 | `DeviceRoster` | 可信设备名单与在线状态 |
 | `SessionHub.open(deviceId, context)` / `send(deviceId, frame)` | 按 deviceId 打开会话、发帧 |
@@ -33,7 +33,7 @@
 
 1. **补上了真正的断点**：`DSoftBusGateway.ets` 原来在 `adapters/ohos/`，**在 App 模块之外** —— ArkTS 不能跨模块 import，这才是"就差接线"的字面意思。现已复制一份到
    `ohos-app/entry/src/main/ets/common/DSoftBusGateway.ets`（当时放进 app 模块）。
-   **⚠️ 2026-10-28 更正**：后来它被**移进框架模块** ——
+   ** 2026-10-28 更正**：后来它被**移进框架模块** ——
    `ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets`，
    app 侧改为 `import ... from '@ohcobid/framework'`。
    现在 `entry/src/main/ets/common/` 里只剩 `contract.ets`；
@@ -47,7 +47,7 @@
 **验证结果**（本机实测）：
 
 | 检查 | 结果 |
-|---|---|
+| --- | --- |
 | `python ohos-app/verify-structure.py` | **87 项 / 0 失败**（原 87 项，逐步增加到 87 项） |
 | `python ohos-app/contract-test.py` | **15 项 / 0 失败** |
 | `python tools/check_links.py` | 死链 **0**，结论 △ 通过 |
@@ -82,7 +82,7 @@
 > 装了两份 App，并跑通了设备发起的 A→B 协商。保留原文是为了说明当时的判断依据。
 
 | 阻塞 | 证据 |
-|---|---|
+| --- | --- |
 | **没有第二台设备** | 项目里唯一真机是华为 MatePad 11（HarmonyOS 商业版） |
 | **当前环境没有设备连接** | `hdc` 不在 PATH，`hdc list targets` 无从执行 |
 | **设备是 HarmonyOS 商用版，不是 OpenHarmony** | 项目 aarch64 C 桥依赖 openEuler Embedded 的 libsoftbus 与 root shell，无法部署在该平板上 |
@@ -99,7 +99,7 @@
 
 ## 七、答辩时的口径（**2026-10-21 版，已不适用**）
 
-> ⚠️ 下面这段里「双机接线因为手上只有一台设备还没完成」**已经不成立**。
+> 下面这段里「双机接线因为手上只有一台设备还没完成」**已经不成立**。
 > 现在的口径请用开头那三条（接线做了、用的不是 DSoftBus、真机与 DSoftBus 会话仍未做到）。
 
 > 「鸿蒙的分布式能力只经 ArkTS 暴露、没有 Python 绑定。我们把**协议与传输解耦**：
@@ -117,15 +117,15 @@
 D:\DevEco Studio\tools\emulator\Emulator.exe -start "MatePad Pro 13"
 
 # 设备
-hdc list targets        →  127.0.0.1:5555   TCP Connected
+hdc list targets → 127.0.0.1:5555 TCP Connected
 
 # 装机（未签名 HAP 被模拟器接受）
 hdc install -r ohos-app/entry/build/default/outputs/default/entry-default-unsigned.hap
-                        →  install bundle successfully
+                        → install bundle successfully
 
 # 启动
 hdc shell aa start -a entry -b com.ohcobid.lite.terminal
-                        →  start ability successfully
+                        → start ability successfully
 
 # 留证
 hdc shell snapshot_display -f /data/local/tmp/ohcobid.jpeg
@@ -139,9 +139,9 @@ hdc file recv /data/local/tmp/ohcobid.jpeg docs/assets/emulator-ohcobid.jpg
 **运行态证据**（`docs/evidence/emulator-run-20261021.txt`）：
 
 ```
-机型: emulator           API: 26
+机型: emulator API: 26
 软件版本: emulator 7.0.0.107(SP8DEVC00E16R1P1)
-com.ohcobid.lite.terminal / entry / EntryAbility   state #FOREGROUND   #ACTIVE
+com.ohcobid.lite.terminal / entry / EntryAbility state #FOREGROUND #ACTIVE
 ```
 
 **仍未完成**：**双设备**软总线收发。（注意：下面「宿主是单例」这个结论**2026-10-26 已被推翻**——

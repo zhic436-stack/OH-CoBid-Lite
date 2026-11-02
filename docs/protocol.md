@@ -1,6 +1,6 @@
 # 协议说明
 
-> ### ⚠️ 关于「未被发现的错误率」的一条口径（必读）
+> ### 关于「未被发现的错误率」的一条口径（必读）
 >
 > 本项目的 checker 与评分器调用**同一个** `run_validator`、同一份 `task.expected`。
 > 所以「评分器判错 ⇒ checker 必然反对」是**结构保证** —— **「0 漏检」是恒等式，不构成检测能力证据**。
@@ -40,15 +40,15 @@
 ```
 任务输入
    ↓
-各 Agent 生成 Bid + Confidence       （经 Transport 广播）
+各 Agent 生成 Bid + Confidence （经 Transport 广播）
    ↓
-Bid Calibration                      （按各节点本地 profile 修正）
+Bid Calibration （按各节点本地 profile 修正）
    ↓
-Rule-based Allocation                （确定性规则，选出负责 Agent）
+Rule-based Allocation （确定性规则，选出负责 Agent）
    ↓
-被选中者作答                          （本流程中唯一一次 LLM 调用）
+被选中者作答 （本流程中唯一一次 LLM 调用）
    ↓
-其他 Agent 各做一次 Cross-check       （经 Transport 回传结论）
+其他 Agent 各做一次 Cross-check （经 Transport 回传结论）
    ↓
 Lock（有异议则标记 disputed，仍然锁定）
 ```
@@ -75,7 +75,7 @@ Lock（有异议则标记 disputed，仍然锁定）
 **Bid 的两种来源（成本差异巨大，答辩必须交代）**：
 
 | 来源 | 说明 | G3 单任务 LLM 调用数 |
-|---|---|---|
+| --- | --- | --- |
 | **程序生成**（默认） | 由 Agent 本地 `capability` 直接生成，**不调用 LLM** | 1 |
 | **LLM 生成**（`--llm-bid`） | 模型输出 `capability` / `confidence` / `cost` 三字段，系统按 `BidWeights` 合成 | 4 |
 
@@ -98,7 +98,7 @@ Lock（有异议则标记 disputed，仍然锁定）
 `status` 三态：
 
 | 状态 | 含义 | 触发条件 |
-|---|---|---|
+| --- | --- | --- |
 | `pass` | 通过 | validator 判定正确 |
 | `objection` | 异议 | 命中**可验证**错误（F1/F2/F4），异议必须能指回证据 |
 | `disputed` | 存疑 | 无法用明确规则判定（如 validator 自身异常） |
@@ -124,7 +124,7 @@ Lock（有异议则标记 disputed，仍然锁定）
 ## 四、Fatal Error 分类（F1–F5）
 
 | 类别 | 名称 | 例子 | 严重度 |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | F1 | Schema Error | 缺 `agent_id`、`bid` 不是数字、JSON 无法解析 | 0.9 |
 | F2 | Empty / Invalid | 空回答、placeholder、明显未完成 | 1.0 |
 | F3 | Execution Error | timeout、程序异常、**对端在但执行失败** | 0.3 |
@@ -168,7 +168,7 @@ Allocation 恰好一次、Lock 恰好一次。任何让轮数随结果变化的�
 ## 六、确定性设计
 
 | 环节 | 保证 |
-|---|---|
+| --- | --- |
 | Allocation | 无随机；分数相同则按 `agent_id` 字典序 |
 | Bid | 由 `(seed, agent_id, task_id)` 唯一决定 |
 | 分配 | 各节点用同一份规则**本地独立**计算，无需中心协调者，结论必然一致 |
@@ -180,7 +180,6 @@ Allocation 恰好一次、Lock 恰好一次。任何让轮数随结果变化的�
 Bid → Allocation 在形式上与 1980 年 Reid Smith 的 **Contract Net Protocol（合同网）**
 同源：都是"招标 — 投标 — 授予"。
 
-
 1. **校准机制**：合同网默认投标者自评可信，本项目用历史成功率归一化 LLM 自报的置信度
    （`CalibratedBid = RawBid * (SuccessRate + eps) / (MeanBid + eps)`）；
 2. **质量–成本联合评价**：不比较"谁更聪明"，而是比较在相同质量下的通信与推理开销；
@@ -189,7 +188,7 @@ Bid → Allocation 在形式上与 1980 年 Reid Smith 的 **Contract Net Protoc
 **与主要基线的差异定位**：
 
 | 对照 | 差异 |
-|---|---|
+| --- | --- |
 | **合同网（Contract Net）** | 合同网默认投标者自评可信；本项目用历史成功率**校准**自评 |
 | **Voting（G1）** | 投票只汇总答案、不做分配，也没有能力评估环节 |
 | **Debate（G2）** | Debate 交换完整推理并多轮迭代；本项目只交换结构化结论且**一轮定案** |
@@ -206,7 +205,7 @@ Bid → Allocation 在形式上与 1980 年 Reid Smith 的 **Contract Net Protoc
 G2 Debate 的轮数**不是无关紧要的实现细节**，它直接决定 H2（通信开销）是否成立：
 
 | Debate 配置 | 调用数/task | G2 消息数 | G3 消息数 | H2 |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | **1 轮**（= 方案第十九节的 6 calls） | 6 | 3.00 | 4.00 | **不成立**（+1.00） |
 | 2 轮 | 9 | 6.00 | 4.00 | 成立（−2.00） |
 | 3 轮 | 12 | 9.00 | 4.00 | 成立（−5.00） |
@@ -229,7 +228,7 @@ G3 稳固的贡献与此无关：**AI 成本**（1 轮约 1/8、2 轮约 1/13、
 在真实数据上形成死锁：
 
 | 机制 | 门槛 | 后果 |
-|---|---|---|
+| --- | --- | --- |
 | 校准 | `history_size >= min_history(5)` 才生效 | 历史不足者**完全不校准** |
 | 探索配额 | 默认只探索 `history_size == 0` 的 Agent | 有 1 次历史者**也不被探索选中** |
 

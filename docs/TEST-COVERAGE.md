@@ -5,46 +5,46 @@
 ## 一、总数
 
 | 指标 | 值 |
-|---|---|
+| --- | --- |
 | 测试用例 | **541** |
-| 断言覆盖（`src/ohcobid`，语句口径）| **81%**（4626 语句 / 881 未覆盖）|
+| 断言覆盖（`src/ohcobid`，语句口径） | **81%**（4626 语句 / 881 未覆盖） |
 | 完全覆盖（100%）的文件 | **24 个** |
-| 一行未覆盖（0%）的文件 | **8 个**（全是实验入口脚本，见第三节）|
+| 一行未覆盖（0%）的文件 | **8 个**（全是实验入口脚本，见第三节） |
 
 ## 二、关键模块
 
 | 模块 | 覆盖率 |
-|---|---|
-| `protocol/vdr.py`（异议生命周期）| **99%** |
+| --- | --- |
+| `protocol/vdr.py`（异议生命周期） | **99%** |
 | `protocol/cross_check.py` | **96%** |
 | `protocol/allocator.py` | **98%** |
 | `tasks/generators.py` | **99%** |
-| `baselines/cobid.py`（G3 主体）| **90%** |
-| `baselines/cobid_objection.py`（G4）| **100%** |
+| `baselines/cobid.py`（G3 主体） | **90%** |
+| `baselines/cobid_objection.py`（G4） | **100%** |
 | `transport/base.py` | **95%** |
 | `agents/bid.py` | **94%** |
 | `evaluation/power.py` | **96%** |
-| `experiments/recover.py`（断点恢复）| **98%** |
+| `experiments/recover.py`（断点恢复） | **98%** |
 
 ## 三、曾经 8 个 0% 的文件，现在只剩 3 个
 
 2026-10-26 之前 `experiments/` 下这 8 个文件是 0%：
 
 ```
-experiments/__main__.py                 命令行入口
-experiments/fault_injection.py          A 轮故障注入
-experiments/objection.py                G4 小规模真实实验
+experiments/__main__.py 命令行入口
+experiments/fault_injection.py A 轮故障注入
+experiments/objection.py G4 小规模真实实验
 experiments/objection_expressiveness.py A2 轮
-experiments/validator_strength.py       A3 轮
-experiments/power_report.py             功效分析报告
-experiments/smoke_llm.py                真模型冒烟
-tasks/__main__.py                       命令行入口
+experiments/validator_strength.py A3 轮
+experiments/power_report.py 功效分析报告
+experiments/smoke_llm.py 真模型冒烟
+tasks/__main__.py 命令行入口
 ```
 
 **其中 5 个的纯逻辑部分已经补上单测**（不调模型也能测的那些）：
 
 | 文件 | 之前 | 现在 | 测了什么 |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `fault_injection.py` | 0% | **42%** | 三个检查器（F1/F4/F2 分类）、按 `fault_class` 聚合、离线孪生对照、分母为 0 时返回 `None` |
 | `power_report.py` | 0% | **45%** | `load_metrics`、`format_verdict` 的四种组合（不能让任何组合说出「建议 ≥ None」） |
 | `objection.py` | 0% | **48%** | **预登记判据不许漂移**、六条判据一条不少、`rate=None` 必须判失败、成本上限 1.20 的边界 |
@@ -54,9 +54,9 @@ tasks/__main__.py                       命令行入口
 ## 三之二、剩下 3 个 0% 的，为什么不测
 
 ```
-experiments/__main__.py    107 行   命令行入口：解析参数 → 组装 runner → 打印
-experiments/smoke_llm.py    42 行   真模型冒烟：连真实 API 走一遍完整链路
-tasks/__main__.py           15 行   命令行入口
+experiments/__main__.py 107 行 命令行入口：解析参数 → 组装 runner → 打印
+experiments/smoke_llm.py 42 行 真模型冒烟：连真实 API 走一遍完整链路
+tasks/__main__.py 15 行 命令行入口
 ```
 
 **不是遗漏，是这三类东西不适合单测**：
@@ -103,9 +103,9 @@ tasks/__main__.py           15 行   命令行入口
 
 ```powershell
 $env:PYTHONPATH = "src"
-& D:\python\python.exe -m pip install coverage          # 一次性
+& D:\python\python.exe -m pip install coverage # 一次性
 & D:\python\python.exe -m coverage run --source=src/ohcobid -m pytest tests/ -q
-& D:\python\python.exe -m coverage report --sort=cover   # 逐文件
+& D:\python\python.exe -m coverage report --sort=cover # 逐文件
 & D:\python\python.exe -m coverage report --format=total # 只要那个总数
 ```
 

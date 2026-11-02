@@ -4,24 +4,24 @@
 
 ```
 ┌──────────────────────────────────────────────┐
-│ Research Layer                               │
-│ G0 / G1 / G2 / G3 + 消融                     │
-│ Task Quality · Communication Cost · AI Cost  │
+│ Research Layer │
+│ G0 / G1 / G2 / G3 + 消融 │
+│ Task Quality · Communication Cost · AI Cost │
 ├──────────────────────────────────────────────┤
-│ OH-CoBid Layer                               │
-│ Bid → Calibration → Allocation               │
-│     → Cross-check → Lock                     │
+│ OH-CoBid Layer │
+│ Bid → Calibration → Allocation │
+│ → Cross-check → Lock │
 ├──────────────────────────────────────────────┤
-│ OpenHarmony Layer                            │
-│ Device Discovery · Trusted Devices           │
-│ DSoftBus · Cross-device Communication        │
+│ OpenHarmony Layer │
+│ Device Discovery · Trusted Devices │
+│ DSoftBus · Cross-device Communication │
 └──────────────────────────────────────────────┘
 ```
 
 三层各自回答一个问题：
 
 | 层 | 回答的问题 |
-|---|---|
+| --- | --- |
 | OpenHarmony Layer | 多个 Agent 如何真正在分布式设备上连接起来？ |
 | OH-CoBid Layer | 多个 Agent 如何以低开销协商、分工并达成一致？ |
 | Research Layer | 这种协作到底有没有价值？ |
@@ -31,7 +31,7 @@
 协商协议**只依赖 `Transport` 抽象接口**，不关心底层通道：
 
 | 后端 | 用途 | 状态 |
-|---|---|---|
+| --- | --- | --- |
 | `loopback` | 开发与实验：进程内多节点，离线、确定性、可注入延迟与丢包 | 已实现 |
 | `dsoftbus` | 设备侧：设备发现 + 信任绑定 + 分布式软总线传输 | 桥接层已实现并离线测试；设备侧 ArkTS 网关待上设备验证 |
 
@@ -51,14 +51,14 @@ DSoftBus 侧的硬约束（已在调研中确认）也会被记录在这层，�
 
 ```
 src/ohcobid/
-├── transport/     通信原语：Message、Transport 抽象、loopback / dsoftbus 后端
-├── agents/        Agent 实体（绑定 device_id）、Bid、CalibrationProfile、LLMBidAgent
-├── protocol/      Allocation（含探索配额）、Cross-check（含 F1–F5 分类）、Lock
-├── tasks/         6 类可验证任务模板、validator 注册表、数据集构建
-├── llm/           LLMClient 抽象、离线确定性 mock、OpenAI 兼容客户端
-├── baselines/     G0 / G1 / G2 / G3 与消融变体
-├── evaluation/    指标、聚合、trace 日志、答案库、统计检验、功效分析
-└── experiments/   runner、Agent 组装、命令行入口、断点恢复
+├── transport/ 通信原语：Message、Transport 抽象、loopback / dsoftbus 后端
+├── agents/ Agent 实体（绑定 device_id）、Bid、CalibrationProfile、LLMBidAgent
+├── protocol/ Allocation（含探索配额）、Cross-check（含 F1–F5 分类）、Lock
+├── tasks/ 6 类可验证任务模板、validator 注册表、数据集构建
+├── llm/ LLMClient 抽象、离线确定性 mock、OpenAI 兼容客户端
+├── baselines/ G0 / G1 / G2 / G3 与消融变体
+├── evaluation/ 指标、聚合、trace 日志、答案库、统计检验、功效分析
+└── experiments/ runner、Agent 组装、命令行入口、断点恢复
 ```
 
 依赖方向是单向的：`transport` / `llm` ← `agents` / `tasks` ← `protocol` ← `baselines` ← `evaluation` ← `experiments`。
@@ -68,20 +68,20 @@ src/ohcobid/
 
 ```
 runner
-  │  ① 重置/冻结校准档案、清空 LLM 计量、建立 loopback 网络
+  │ ① 重置/冻结校准档案、清空 LLM 计量、建立 loopback 网络
   ▼
 CoBidMethod.run
-  │  ② 每个 Agent 生成 Bid → 经 Transport 广播给其他节点
-  │  ③ 各节点收齐全网 Bid（消息真的过传输层）
-  │  ④ Calibration（按各节点 profile 修正 RawBid）
-  │  ⑤ Allocation（确定性规则，各节点独立算出同一结论）
-  │  ⑥ 被选中者作答（唯一一次 LLM 调用）
-  │  ⑦ 结果经 Transport 广播 → 其他节点各做一次 Cross-check → 回传结论
-  │  ⑧ Lock（有异议则标记 lock_disputed，仍然锁定，不 rebid）
+  │ ② 每个 Agent 生成 Bid → 经 Transport 广播给其他节点
+  │ ③ 各节点收齐全网 Bid（消息真的过传输层）
+  │ ④ Calibration（按各节点 profile 修正 RawBid）
+  │ ⑤ Allocation（确定性规则，各节点独立算出同一结论）
+  │ ⑥ 被选中者作答（唯一一次 LLM 调用）
+  │ ⑦ 结果经 Transport 广播 → 其他节点各做一次 Cross-check → 回传结论
+  │ ⑧ Lock（有异议则标记 lock_disputed，仍然锁定，不 rebid）
   ▼
 evaluation
-  │  ⑨ judge：用 validator 自动判定 Correct / Incorrect
-  │  ⑩ collect_metrics：通信 / AI / 执行成本 + 协议痕迹
+  │ ⑨ judge：用 validator 自动判定 Correct / Incorrect
+  │ ⑩ collect_metrics：通信 / AI / 执行成本 + 协议痕迹
   ▼
 results/<name>.json + logs/<name>.{log,jsonl}
 ```
@@ -89,7 +89,7 @@ results/<name>.json + logs/<name>.{log,jsonl}
 ## 五、确定性与可复现
 
 | 环节 | 保证方式 |
-|---|---|
+| --- | --- |
 | 任务集 | 单一线程 `random.Random(seed)` 顺序生成；同 seed 必得同数据集 |
 | 分配 | 完全无随机；平局按 `agent_id` 字典序 |
 | Bid | 由 `(seed, agent_id, task_id)` 唯一决定 |

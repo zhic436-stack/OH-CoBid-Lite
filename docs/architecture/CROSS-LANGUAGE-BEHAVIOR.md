@@ -20,9 +20,9 @@
 第一次跑，**ArkTS 与 C 各 4 条红**：
 
 ```
-A_resolved:         ArkTS isGenuinelyResolved()=False, Python=True
-B_budget_exhausted: ArkTS blocksLock()=False,  Python blocks_lock=True
-C_suspended:        ArkTS blocksLock()=False,  Python blocks_lock=True
+A_resolved: ArkTS isGenuinelyResolved()=False, Python=True
+B_budget_exhausted: ArkTS blocksLock()=False, Python blocks_lock=True
+C_suspended: ArkTS blocksLock()=False, Python blocks_lock=True
 D_suspended_then_resolved: ArkTS isGenuinelyResolved()=False, Python=True
 （C 侧同样的四条）
 ```
@@ -30,10 +30,10 @@ D_suspended_then_resolved: ArkTS isGenuinelyResolved()=False, Python=True
 ### 根因：两套实现看 `status`，Python 看 `history`
 
 | 实现 | `is_genuinely_resolved` 原实现 | 问题 |
-|---|---|---|
-| **Python** | `RESOLVED in history and exit_reason == RESOLVED` | ✅ 2026-10-28 已修 |
-| **ArkTS** | `status == RESOLVED && exitReason.length > 0` | ❌ **恒为 false** |
-| **C** | `status == RESOLVED && exit_reason[0] != '\0'` | ❌ **恒为 false** |
+| --- | --- | --- |
+| **Python** | `RESOLVED in history and exit_reason == RESOLVED` | 2026-10-28 已修 |
+| **ArkTS** | `status == RESOLVED && exitReason.length > 0` | **恒为 false** |
+| **C** | `status == RESOLVED && exit_reason[0] != '\0'` | **恒为 false** |
 
 **恒为 false 的原因**：`LEGAL_TRANSITIONS[RESOLVED] = {ARCHIVED}`（见 `src/ohcobid/protocol/vdr.py`），
 所以完整生命周期走完后 `status` 已是 `ARCHIVED`，不等于 `RESOLVED`。
@@ -46,10 +46,10 @@ D_suspended_then_resolved: ArkTS isGenuinelyResolved()=False, Python=True
 ### 更严重的：核心不变量在 ArkTS 与 C 上根本不成立
 
 | 实现 | `blocks_lock` 原实现 | 后果 |
-|---|---|---|
-| **Python** | 看 `history`：SUSPENDED→挡、VALIDATED+权重→挡、真解决→放行 | ✅ |
-| **ArkTS** | `status == VALIDATED && severity >= 0.6` | ❌ **归档后不再阻断** |
-| **C** | `status == VALIDATED && severity >= 0.6` | ❌ **归档后不再阻断** |
+| --- | --- | --- |
+| **Python** | 看 `history`：SUSPENDED→挡、VALIDATED+权重→挡、真解决→放行 | 是 |
+| **ArkTS** | `status == VALIDATED && severity >= 0.6` | **归档后不再阻断** |
+| **C** | `status == VALIDATED && severity >= 0.6` | **归档后不再阻断** |
 
 **⇒ 那正是本项目核心不变量要挡的东西：「放弃」不等于「解决」。**
 **在 ArkTS 与 C 的实现上，这条不变量之前根本不成立 —— 一条 VALIDATED 后被归档的
@@ -63,25 +63,25 @@ D_suspended_then_resolved: ArkTS isGenuinelyResolved()=False, Python=True
 
 ```
 1. 真解决了（RESOLVED in history && exit_reason == "resolved"） -> 放行
-2. 曾经 SUSPENDED（在 history 里）                            -> 无条件阻断
-3. 历史里没有 VALIDATED                                       -> 不阻断
-4. 其余                                                       -> 权重达阈值才阻断
+2. 曾经 SUSPENDED（在 history 里） -> 无条件阻断
+3. 历史里没有 VALIDATED -> 不阻断
+4. 其余 -> 权重达阈值才阻断
 ```
 
 | 实现 | 改动 |
-|---|---|
+| --- | --- |
 | **ArkTS** | `isGenuinelyResolved()` / `blocksLock()` 改成看 `history`，顺序同上 |
 | **C** | 加 `history_contains()` 静态函数；两个判定改成同上；补 `#include <string.h>` |
 
 ## 四、五组输入（判据写死在测试里）
 
 | # | 输入序列 | 期望 `blocks_lock` | 验的性质 |
-|---|---|---|---|
-| A | OPEN→VERIFYING→VALIDATED→RESOLVED→ARCHIVED（exit=resolved）| **False** | 真解决 ⇒ 放行 |
-| B | OPEN→VERIFYING→VALIDATED→ARCHIVED（exit=budget_exhausted）| **True** | **放弃 ⇒ 仍然挡住** |
+| --- | --- | --- | --- |
+| A | OPEN→VERIFYING→VALIDATED→RESOLVED→ARCHIVED（exit=resolved） | **False** | 真解决 ⇒ 放行 |
+| B | OPEN→VERIFYING→VALIDATED→ARCHIVED（exit=budget_exhausted） | **True** | **放弃 ⇒ 仍然挡住** |
 | C | OPEN→VERIFYING→SUSPENDED | **True** | **暂缓 ⇒ 挡住** |
-| D | OPEN→VERIFYING→SUSPENDED→VERIFYING→VALIDATED→RESOLVED→ARCHIVED（exit=resolved）| **False** | 暂缓后补证据真解决 ⇒ 放行 |
-| E | OPEN→VERIFYING→REJECTED→ARCHIVED（exit=evidence_rejected）| **False** | 证据不成立 ⇒ 放行 |
+| D | OPEN→VERIFYING→SUSPENDED→VERIFYING→VALIDATED→RESOLVED→ARCHIVED（exit=resolved） | **False** | 暂缓后补证据真解决 ⇒ 放行 |
+| E | OPEN→VERIFYING→REJECTED→ARCHIVED（exit=evidence_rejected） | **False** | 证据不成立 ⇒ 放行 |
 
 **场景 D 是最重要的一组** —— 它同时钉住两件事：
 **暂缓不能永久封死**（补证据后能真解决），**但也不能靠「重开一次」就解除**（必须真解决）。
@@ -90,7 +90,7 @@ D_suspended_then_resolved: ArkTS isGenuinelyResolved()=False, Python=True
 
 ```
 pytest tests/test_vdr_behavior_conformance.py -q
-...............  (15 passed)
+............... (15 passed)
 ```
 
 15 条 = 5 场景 × 3 实现（Python 对判据 / ArkTS 对 Python / C 对 Python）。

@@ -8,12 +8,12 @@
 ## 1. 两条真实流程（不要混为一谈）
 
 | 流程 | 起点 | 传输 | Agent 决策位置 | 设备侧 |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | **A. 引擎自主生命周期（r191）** | 一条人类 objective | 进程内（宿主机） | **宿主机** | 无 |
 | **B. 兼容栈跨节点（L4 正式 run）** | 同题集实验 | **DSoftBus**（QEMU 桥 + openEuler Embedded 兼容栈） | **宿主机**（Python Agent） | 兼容栈节点收发包 |
 | **C. 鸿蒙端交互终端（App）** | 用户点按 | HTTP 到宿主机控制台 | **宿主机** | HarmonyOS 鸿蒙设备/鸿蒙 |
 
-> ⚠️ **口径（与仓库内既有表述一致）**：`results/l4-dsoftbus-formal-20261006.json → transport_run.scope` 原文为
+> **口径（与仓库内既有表述一致）**：`results/l4-dsoftbus-formal-20261006.json → transport_run.scope` 原文为
 > 「**OpenHarmony 兼容栈（openEuler Embedded + DSoftBus）经 QEMU 桥；Python Agent 决策仍在宿主机，不是 OpenHarmony 真机侧 Agent 执行**」。
 > 任何"Agent 运行在鸿蒙设备上"的表述都**不成立**。
 
@@ -24,7 +24,7 @@
 运行身份：`PHASE4B-R191-REAL-PROJECT-001`，`run_dir = D:\CoBid-ProjectRuns\phase4b-r191\PHASE4B-R191-REAL-PROJECT-001`
 
 | # | 步骤 | 跑在哪里 | 可复核证据 |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | A1 | **用户发起**：一条 objective（为 Project Runner 实现正式 CLI；`AUTO_APPLY_TO_SOURCE=false`） | 宿主机（CLI 调用） | `engine/EVIDENCE-RUNS/r191/pipeline-result.json → objective` |
 | A2 | **Planner 真实生成 + dispatch admission** | 宿主机 | 同上（`planner_received_vdc_output=true`）+ `engine/planner_dispatch.py` |
 | A3 | **VDC 控制门**（候选竞争 → lock） | 宿主机 | `vdc_run_dir`、`vdc_result_digest=1290b656…`、`vdc_lock_state=LOCK_RESOLVED`、`vdc_execution_allowed=true` |
@@ -44,7 +44,7 @@
 来源：`results/l4-dsoftbus-formal-20261006.json`（`criteria_passed: true`）
 
 | # | 项 | 值 | 说明 |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | B1 | transport | `dsoftbus` | 与登记一致（`criteria_results` 全部 `ok`） |
 | B2 | bridge | tag `bridge-channel-v1.0-verified` · build `cb285c3` | 冻结的桥 |
 | B3 | 规模 | 3 题 × 6 方法 = **18 runs**，seed 0 | `task_count=3`、`runs=18` |
@@ -53,14 +53,14 @@
 | B6 | 异议 | `objection_rate`：`full=0.0`、`no_calibration=0.6667` | 同上 |
 | B7 | **执行位置** | Python Agent 决策在**宿主机**；兼容栈节点只承担传输 | `transport_run.scope`（原文见 §1） |
 
-> ⚠️ **诚实标注**：本文件的 `reproducibility.git_dirty = true`（工作区非干净）与 `task_count=3`（题量小）都应随数字一起引用。
+> **诚实标注**：本文件的 `reproducibility.git_dirty = true`（工作区非干净）与 `task_count=3`（题量小）都应随数字一起引用。
 
 ---
 
 ## 4. 流程 C：鸿蒙端交互终端
 
 | # | 步骤 | 跑在哪里 | 证据 |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | C1 | App 真编 | 宿主机（DevEco hvigor） | `hvigor BUILD SUCCESSFUL`（全量 36 s 29 ms / 增量 1 s 306 ms） |
 | C2 | 装机 | 鸿蒙设备（OpenHarmony 7.0.0.105 镜像） | `hdc install -r … → msg:install bundle successfully.` |
 | C3 | 启动/前台 | 同上 | `aa dump -l → com.ohcobid.lite.terminal:entry:EntryAbility · state #FOREGROUND` |
@@ -76,7 +76,7 @@
 
 ### 5.1 预算类字段**只**界定了轮数/次数，**不蕴含**任何一致性或安全性结论
 
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `MAX_ROUNDS=2`（及 `budget=3` repair / `budget=4` replan） | **允许**的重试/重规划**轮数上限** | 过程**有界**、且**有留痕**（`0 repair_attempt steps（budget=3）`、`replan attempts=1（budget=4）`） | ~~最终一致~~、~~无冲突~~、~~安全执行~~ |
 | `reviewer ≤ 4/task`（实测 `[1,1,1,1]`） | 审查调用**次数上限** | 审查**有界** | 审查**结果正确** |
 | `单一 terminal 提交（恰一次）` | 终态**只提交一次** | 终态**唯一** | 中间过程**无分歧** |

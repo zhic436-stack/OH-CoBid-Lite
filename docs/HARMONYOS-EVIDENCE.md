@@ -6,8 +6,8 @@
 ## 1. 30 秒复核（无需连接设备、不需要 DevEco）
 
 ```bash
-python ohos-app/verify-structure.py    # 工程完整性：87 项
-python ohos-app/contract-test.py       # App 与主机的接口契约：15 项（含端点两态 + 审计落盘）
+python ohos-app/verify-structure.py # 工程完整性：87 项
+python ohos-app/contract-test.py # App 与主机的接口契约：15 项（含端点两态 + 审计落盘）
 ```
 
 当前结果：**87 / 87 通过**、**87 / 87 通过**。
@@ -15,7 +15,7 @@ python ohos-app/contract-test.py       # App 与主机的接口契约：15 项�
 ## 2. 工程实体（`ohos-app/`，Stage 模型）
 
 | 必需件 | 文件 |
-|---|---|
+| --- | --- |
 | 工程级 | `build-profile.json5`、`oh-package.json5`、`hvigorfile.ts`、`hvigor/hvigor-config.json5` |
 | 应用级 | `AppScope/app.json5`（bundleName / 版本 / 图标 / 名称）、`AppScope/resources/base/media/app_icon.png` |
 | 模块级 | `entry/build-profile.json5`、`entry/oh-package.json5`、`entry/hvigorfile.ts` |
@@ -29,7 +29,7 @@ python ohos-app/contract-test.py       # App 与主机的接口契约：15 项�
 `Index.ets` 使用 **ArkUI 原生组件 + `@ohos.net.http`**，校验器**断言**了它不含 `Web(` 组件。五个能力：
 
 | 能力 | 说明 |
-|---|---|
+| --- | --- |
 | 连接主机 | 输入主机 IP/端口，拉 `/api/overview`，原生渲染 Transport / Agent 拓扑 / Consensus·Lock |
 | 刷新 | 重新拉取 |
 | **访问留证** | 拉 `/api/access-log`，显示服务端记录的访问者（服务端证据，不靠前端自述） |
@@ -39,7 +39,7 @@ python ohos-app/contract-test.py       # App 与主机的接口契约：15 项�
 ## 4. 主机侧受控端点（安全设计）
 
 | 项 | 事实 |
-|---|---|
+| --- | --- |
 | 默认状态 | **关闭**：未加 `--allow-run` 启动 ⇒ `403 {"error":"run endpoint disabled"}`（有测试断言） |
 | 开启方式 | `python tools/dashboard_v2_server.py --host 0.0.0.0 --port 8001 --allow-run` |
 | 二次确认 | 缺 `?confirm=yes` ⇒ `400` |
@@ -49,7 +49,7 @@ python ohos-app/contract-test.py       # App 与主机的接口契约：15 项�
 ## 5. 到 HAP 的路
 
 | 步骤 | 状态 |
-|---|---|
+| --- | --- |
 | 构建脚本 | `ohos-app/build-hap.ps1`：有工具链就 `hvigorw assembleHap` 并落 `BUILD.log` + 打印 HAP 的 sha256；没有就打印精确指引 |
 | SDK 来源（实测） | **公开可下、无需登录**：`https://repo.huaweicloud.com/openharmony/os/5.0.0-Release/ohos-sdk-windows_linux-public.tar.gz`（HTTP 200，约 2.48 GB） |
 | DevEco / 命令行工具 | `developer.huawei.com` 直连 **403**（需浏览器/登录）、ohpm 仓库 **401** ⇒ `hvigorw`/`ohpm`/`hdc` 走 DevEco |

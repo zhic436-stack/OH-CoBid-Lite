@@ -15,7 +15,7 @@ A0c0b1/demo: stage=total ms=52252
 A0c0b1/demo: hitrace end, chainId=761859426077506929
 ```
 
-> ⚠️ **这里的 `stage=bridge ms=131` 是「桥启动」耗时**，与 `COST-LATENCY.md` 的 `stage=bridge ms=95`
+> **这里的 `stage=bridge ms=131` 是「桥启动」耗时**，与 `COST-LATENCY.md` 的 `stage=bridge ms=95`
 > （「一次中转」耗时）**不是同一件事**。
 > 同一标签两个含义。今后引用用带后缀的名字：
 > **`bridge_relay`**（一次中转）· **`bridge_start`**（桥启动）。
@@ -27,17 +27,17 @@ A0c0b1/demo: hitrace end, chainId=761859426077506929
 `BridgeServer` 新增 `devicesSummary(): string`：
 - 读 `this.roster.snapshot()`（`DeviceRoster` 的 `DeviceSnapshot[]`）
 - 空列表返回 **「（当前未发现其他设备）」** —— **这是正确结果，不是失败**
-- 非空时拍平成 `device_name[device_id 前8位] ✓ ` 一行
+- 非空时拍平成 `device_name[device_id 前8位] ` 一行
 
 `DistributedDemo` 在桥启动成功后调用并写日志。
 
 ## C-13 的完成度
 
 | GLM 要求 | 状态 |
-|---|---|
-| 设备发现 → 周边设备列表进 UI | ✅ **接口已通、真实调用、返回真实结果** |
-| **上线/下线实时刷新** | ⚠️ **未做** —— `deviceStateChange` 事件已订阅（`BridgeServer` 里），但**没接到 UI 刷新** |
-| 双机环境下看到对端 | ❌ **无第二台设备**（C-17 探测过）|
+| --- | --- |
+| 设备发现 → 周边设备列表进 UI | **接口已通、真实调用、返回真实结果** |
+| **上线/下线实时刷新** | **未做** —— `deviceStateChange` 事件已订阅（`BridgeServer` 里），但**没接到 UI 刷新** |
+| 双机环境下看到对端 | **无第二台设备**（C-17 探测过） |
 
 **所以 C-13 是「一半」**：**列表机制通了，实时刷新和真实对端没有。**
 

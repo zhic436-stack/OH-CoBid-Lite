@@ -18,9 +18,9 @@
 ### 2. 两个「未检出」口径，分母不同
 
 | 字段 | 分母 | 含义 |
-|---|---|---|
+| --- | --- | --- |
 | `undetected_error_rate` | **全部运行数** | 未检出错误占全部运行的比例 |
-| **`undetected_error_ratio`** | **错误数** | **错误中**未检出的比例（与「漏检率」三个字相符）|
+| **`undetected_error_ratio`** | **错误数** | **错误中**未检出的比例（与「漏检率」三个字相符） |
 
 **两者在错误率低时差别很大。** 完整性说明见 `docs/UNDETECTED-ERROR-TWO-DENOMINATORS.md`。
 
@@ -56,7 +56,7 @@ error_rate = answer_error_rate（跑成了但答错）+ execution_failure_rate�
 ## 一、五条核心主张
 
 | # | 技术主张 | 证据 | 不证明什么 |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 1 | **未解决的有效异议会阻断锁定** | `docs/evidence/VDR-GATE-AUDIT.md`（G3/G4 两条路径的区别）；`tests/test_vdr.py` 40 项 + `tests/test_vdr_isolation.py` 11 项，全过；状态白名单在 `src/ohcobid/protocol/vdr.py:71` | **G3 主实验方法本身不设 VDR 门控**（设计如此），只有 G4 强制 |
 | 2 | **交叉检查让「错误中未检出」从 1.00 压到 0.00**（按「全部运行」分母是 0.60 → 0.00） | `docs/ATTRIBUTION.md` 第一节表；原始数据 `results/h20-*/e2e.json`；复算 `tools/merge_h20.py`；机器可读 `results/h20-ATTRIBUTION.json` | 成功率**不变**（0.40，五个方法全一样）；不证明换模型成立 |
 | 3 | **鸿蒙端应用真编、真装、真运行** | `docs/evidence/ADAPTATION-EVIDENCE.md`；原始记录 `docs/evidence/emulator-run-20261021.txt`（**OS 版本 `OpenHarmony-7.0.0.105` / API 26**；证据文件里的 `emulator 7.0.0.107` 是`const.product.software.version`，属另一个字段，见 `ADAPTATION-EVIDENCE.md` 版本澄清段。`install bundle successfully`、`state #FOREGROUND`）；截图 `docs/assets/emulator-ohcobid.jpg` | **不是 OpenHarmony 6.0.0.1 真机**；架构是 x86_64 模拟器，非 arm64 真机 |
@@ -66,7 +66,7 @@ error_rate = answer_error_rate（跑成了但答错）+ execution_failure_rate�
 ## 二、支撑性主张
 
 | 技术主张 | 证据 | 不证明什么 |
-|---|---|---|
+| --- | --- | --- |
 | **异构 Agent 的认知差异是真实的** | 三家全同：异构 3 题 vs 同构 10 题；三家全不同：异构 9 题 vs 同构 4 题（`docs/architecture/HETEROGENEITY-RESULT.md`，n=20 单 seed） | 不依赖显著性，但 n=20 只能当方向 |
 | **异构提升正确率但不显著** | 0.40 → 0.60（+4 题），McNemar **p=0.2188** | **不显著**，不能当结论 |
 | **异构下「错不上路」有价差** | 执行且错误：G1 5/20=0.25 vs G3 0/20=0.00；G3 另有 8/20 被拦为 `lock_disputed` | n=20 单 seed；G3 的代价是 40% 无决策 |
@@ -89,18 +89,18 @@ python tools/merge_h20.py
 cat results/h20-ATTRIBUTION.json
 
 # 主张 3：鸿蒙端
-python ohos-app/verify-structure.py        # 104/0
-python ohos-app/contract-test.py           # 15/0
-node ohos-app/logic-test.mjs               # 10/0
+python ohos-app/verify-structure.py # 104/0
+python ohos-app/contract-test.py # 15/0
+node ohos-app/logic-test.mjs # 10/0
 cat docs/evidence/emulator-run-20261021.txt
 
 # 主张 4：通信
-python tools/check_evidence_citations.py   # evidence_citations_ok=True
+python tools/check_evidence_citations.py # evidence_citations_ok=True
 
 # 主张 5：可复现
-python -m pytest tests/ -q                 # 477 passed
-python tools/check_links.py                # 死链 0
-python tools/verify_headline_numbers.py    # 12 条头条数字逐条重算
+python -m pytest tests/ -q # 477 passed
+python tools/check_links.py # 死链 0
+python tools/verify_headline_numbers.py # 12 条头条数字逐条重算
 ```
 
 ## 四、明确不主张的事（一条都不写进材料）

@@ -47,7 +47,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 SUB_DOC = ROOT / "deliverables" / "作品简介.md"
-DECK = ROOT / "deliverables" / "OH-CoBid-展示PPT-17页.pptx"
+DECK = ROOT / "deliverables" / "OH-CoBid-展示PPT.pptx"
 PITCH = ROOT / "deliverables" / "报名文案-多长度.md"
 VIDEO = ROOT / "deliverables" / "视频脚本.md"
 # 官方 PPT 模板的**内容源**。2026-10-28 发现它不在任何覆盖率闸门里，
@@ -133,7 +133,7 @@ CLAIMS: list[tuple[str, tuple[str, ...], tuple[str, ...]]] = [
 def _deck_text() -> str:
     """读出 PPT 里所有可选中文本。
 
-    **2026-11-03 加兜底**：`OH-CoBid-展示PPT-17页.pptx` 是纯图片导出
+    **2026-11-03 加兜底**：`OH-CoBid-展示PPT.pptx` 是纯图片导出
     （每页一张位图，没有可选中文本），`_ppt_text` 读回来是空字符串，
     于是 15 条主张全判「缺」—— 那是假阳性，不是真的没写。
 

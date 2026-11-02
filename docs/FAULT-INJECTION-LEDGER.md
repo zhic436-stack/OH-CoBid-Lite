@@ -9,20 +9,20 @@
 ## 一、账本为什么对不上
 
 | 项 | 值 | 说明 |
-|---|---|---|
+| --- | --- | --- |
 | `rows` | 15 | 3 类 × 5 次运行 |
 | 每行 `detected` | 2 | 每行有 **2 条异议** |
-| 合计 `detected` | **30**（15 × 2）| 但 `aggregate_c1` 只按 `runs=3` 汇总，故显示 6 |
-| `resolved + unresolved` | **8 + 2 = 10**（每类）| **比 `detected=10` 少 2** |
+| 合计 `detected` | **30**（15 × 2） | 但 `aggregate_c1` 只按 `runs=3` 汇总，故显示 6 |
+| `resolved + unresolved` | **8 + 2 = 10**（每类） | **比 `detected=10` 少 2** |
 
 **少掉的 2 条是 `ARCHIVED`。**
 
 看逐行（每类 5 行）：
 
 ```
-case_schema  det=2  res=2  unres=0   ⇒ 2 ✓
-case_schema  det=2  res=0  unres=1   ⇒ 1 ✗ 差 1
-case_schema  det=2  res=0  unres=1   ⇒ 1 ✗ 差 1
+case_schema det=2 res=2 unres=0 ⇒ 2
+case_schema det=2 res=0 unres=1 ⇒ 1 差 1
+case_schema det=2 res=0 unres=1 ⇒ 1 差 1
 ```
 
 在「修正失败」的那两次运行里，**一条异议被从 `VALIDATED` 归档（`VALIDATED → ARCHIVED`）**，
@@ -39,19 +39,19 @@ case_schema  det=2  res=0  unres=1   ⇒ 1 ✗ 差 1
 > **必须同时报告 `validator_pass_rate` 与 `ground_truth_correct_rate` 两个数**。」
 
 | 口径 | 值 | 含义 |
-|---|---|---|
-| `validator_pass_rate`（G4 臂，3 次修订）| **1.0000** | 校验器认为**全部通过** |
-| `ground_truth_correct_rate`（G4 臂）| **0.3333** | 按真值只有 **1/3** 是对的 |
+| --- | --- | --- |
+| `validator_pass_rate`（G4 臂，3 次修订） | **1.0000** | 校验器认为**全部通过** |
+| `ground_truth_correct_rate`（G4 臂） | **0.3333** | 按真值只有 **1/3** 是对的 |
 | **`validator_gap`** | **0.6667** | **校验器放行了 2/3 的错误修订** |
 
 **全体 15 行的口径**（不同分母，不能与上面并读）：
 
 | 口径 | 值 |
-|---|---|
+| --- | --- |
 | `validator_ok` | **9/15 = 0.6000** |
 | `ground_truth_ok` | **5/15 = 0.3333** |
 
-⚠️ **这两组的分母不同**：`arm_scores` 只统计 G4 臂的 **3 次修订尝试**；
+ **这两组的分母不同**：`arm_scores` 只统计 G4 臂的 **3 次修订尝试**；
 `rows` 的 15 行含全部故障类与全部层。**跨组比较无意义。**
 
 ## 三、所以「18/18 检出、解决 1/3」这句要改成什么
@@ -79,9 +79,9 @@ case_schema  det=2  res=0  unres=1   ⇒ 1 ✗ 差 1
 - **弱校验器下 `validator_gap = 0.667`** —— 检测能力上限取决于校验器强度（A3 实验）
 
 **不能说**：
-- ❌ 「解决率 1/3」单说（会被问「那另外 2/3 呢」）
-- ❌ 「校验器全过」（真值只有 1/3）
-- ❌ 把 `arm_scores` 的 1.0 与 `rows` 的 0.6 并读（分母不同）
+- 「解决率 1/3」单说（会被问「那另外 2/3 呢」）
+- 「校验器全过」（真值只有 1/3）
+- 把 `arm_scores` 的 1.0 与 `rows` 的 0.6 并读（分母不同）
 
 ## 五、这个缺口怎么修（未做，登记在 OPEN-ITEMS）
 

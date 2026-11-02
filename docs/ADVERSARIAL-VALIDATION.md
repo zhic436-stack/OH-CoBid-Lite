@@ -14,7 +14,7 @@
 ## 一、三个环节分别在哪儿
 
 | 环节 | 实现 | 读 `task["expected"]` 吗 |
-|---|---|---|
+| --- | --- | --- |
 | **被测检查器** | `src/ohcobid/validation/self_proving.py` 的 `self_prove()` | **不读** —— 只用 `metadata` 里的约束重算 |
 | **独立评判器** | `src/ohcobid/tasks/validators.py` 的 `run_validator()` | 读 —— 这是它的职责 |
 | **对抗测试集** | `tools/adversarial_suite.py` | 不含标准答案，只含「应被拒 / 应被放行」的标注 |
@@ -30,7 +30,7 @@
 不看两个校验器分别怎么实现，只问「面对这类错，抓不抓得住」。
 
 | 类别 | 受控缺陷 |
-|---|---|
+| --- | --- |
 | `constraint` | 改变量值、缺变量、非 JSON、metadata 缺约束 |
 | `resource` | 漏更优组合、只取一件、编造值、超过最优、空物品集 |
 | `extraction` | 数字改一位、币种编造、**多编字段**、缺原文 |
@@ -47,11 +47,11 @@
 ```
 自证校验器 self_prove（不读 expected）
   受控缺陷 23 条：检出 23（100.0%）· 漏检 0（0.0%）
-  正确答案 9 条：  误报 0（0.0%）· 弃权 2 次
+  正确答案 9 条： 误报 0（0.0%）· 弃权 2 次
 
 正式评分器 run_validator（严格版）
   受控缺陷 23 条：检出 23（100.0%）· 漏检 0（0.0%）
-  正确答案 9 条：  误报 0（0.0%）
+  正确答案 9 条： 误报 0（0.0%）
 ```
 
 ### 「弃权」为什么不等于「误报」
@@ -66,9 +66,9 @@
 ### 剩下 2 条判定不一致，都可解释
 
 | 样本 | 自证 | 评分器 | 谁对 |
-|---|---|---|---|
-| `resource/空物品集` | False（判不了）| True | **两者都对** —— 自证保守：没有物品就没有可重算的最优 |
-| `extraction/KEEP` | False（**unprovable**）| True | **自证守规矩**：它不假装能判 extraction |
+| --- | --- | --- | --- |
+| `resource/空物品集` | False（判不了） | True | **两者都对** —— 自证保守：没有物品就没有可重算的最优 |
+| `extraction/KEEP` | False（**unprovable**） | True | **自证守规矩**：它不假装能判 extraction |
 
 ---
 
@@ -77,9 +77,9 @@
 ### 漏检：`json_object_match` 不看多余字段
 
 ```
-答案  {"amount":"1234","currency":"CNY","owner":"李四"}
+答案 {"amount":"1234","currency":"CNY","owner":"李四"}
                                      ↑ 原文里没有 owner
-旧判定：通过 ✗
+旧判定：通过
 ```
 
 实现里只查了 `expected` 的键缺不缺、值对不对，
@@ -103,11 +103,11 @@
 ### 修完的效果
 
 | 样本 | 旧 `json_object_match` | 新 `_strict` | 期望 |
-|---|---|---|---|
-| 干净答案 | 通过 | 通过 | ✓ |
-| **多编字段** | **通过** ✗ | **拒绝** ✓ | ✓ |
-| 缺字段 | 拒绝 | 拒绝 | ✓ |
-| 值错 | 拒绝 | 拒绝 | ✓ |
+| --- | --- | --- | --- |
+| 干净答案 | 通过 | 通过 | 是 |
+| **多编字段** | **通过** | **拒绝** | 是 |
+| 缺字段 | 拒绝 | 拒绝 | 是 |
+| 值错 | 拒绝 | 拒绝 | 是 |
 
 **⇒ 对抗测试集的检出率从 95.7% 回到 100%。**
 
@@ -167,9 +167,9 @@
 ## 七、怎么跑
 
 ```bash
-python tools/adversarial_suite.py            # 摘要
-python tools/adversarial_suite.py --verbose  # 逐条列出
-python tools/adversarial_suite.py --json     # 机读
+python tools/adversarial_suite.py # 摘要
+python tools/adversarial_suite.py --verbose # 逐条列出
+python tools/adversarial_suite.py --json # 机读
 ```
 
 **它是度量工具，不是门禁。** 检出率低不等于系统坏了 ——

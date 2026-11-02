@@ -23,7 +23,7 @@
 ### `numeric_exact` 对自由文本的处理
 
 | 输入 | Python | ArkTS（原来） |
-|---|---|---|
+| --- | --- | --- |
 | `"答案是 42"` | 抽出 `42` → **通过** | `Number("答案是 42")` = NaN → **F4「数值不相等」** |
 
 **同一条规则、两个实现、两个结论。**
@@ -54,8 +54,8 @@
 
 第一版矩阵拿 Python 的 **`run_validator`** 去对 ArkTS 的 **`verifyAnswer`** —— 结果空答案那两条报分歧：
 
-    num-empty   Python=F1_schema  /  ArkTS=F2_empty   ✗
-    num-blank   Python=F1_schema  /  ArkTS=F2_empty   ✗
+    num-empty Python=F1_schema / ArkTS=F2_empty
+    num-blank Python=F1_schema / ArkTS=F2_empty
 
 **但这是假分歧。** ArkTS 的 `verifyAnswer` 会先判空答再进规则 ——
 它对应的不是裸的 `run_validator`，而是 Python 的 **`evaluate_answer(answer, validator)`**
@@ -70,10 +70,10 @@
 ## 四、现在的矩阵（`tools/check_conformance.py`）
 
 | 项 | 数 |
-|---|---:|
+| --- | ---: |
 | 有对应规则的用例 | **17** |
-| 一致 | **17**（全部）|
-| 未映射（另一边没有对应规则）| 4 —— `string_exact` / `json_keys` |
+| 一致 | **17**（全部） |
+| 未映射（另一边没有对应规则） | 4 —— `string_exact` / `json_keys` |
 
 **覆盖什么**：
 
@@ -88,7 +88,7 @@
 
     退出码 2
     num-free-text / num-colon / num-equals-tail / num-last-line / num-result-marker
-    ✗ 5 条不一致
+     5 条不一致
 
 **⇒ 矩阵抓得到实现分叉。** 这是它作为闸门存在的前提。
 
@@ -97,9 +97,9 @@
 ## 五、这份结果对「三种独立实现」这个主张的影响
 
 | 主张 | 现在能说到哪一步 |
-|---|---|
-| Bid / Allocation 两实现一致 | **成立**（`diff=0`，更早就有）|
-| 判定规则两实现一致 | **成立**，但**只对 `numeric_exact`**（17 条用例）|
+| --- | --- |
+| Bid / Allocation 两实现一致 | **成立**（`diff=0`，更早就有） |
+| 判定规则两实现一致 | **成立**，但**只对 `numeric_exact`**（17 条用例） |
 | 全部规则两实现一致 | **不能说** —— `string_exact` / `json_keys` 在 Python 侧没有同名规则 |
 
 **⇒ 把主张收窄到「已被测量覆盖的那部分」，比说「我们有三种实现」更结实。**

@@ -9,8 +9,8 @@
 VDR 的状态定义在 `src/ohcobid/protocol/vdr.py`，**只允许**这些迁移，其余一律抛 `IllegalTransition`：
 
 ```
-OPEN  →  VERIFYING  →  VALIDATED  →  RESOLVED
-                    ↘  ARCHIVED
+OPEN → VERIFYING → VALIDATED → RESOLVED
+                    ↘ ARCHIVED
 ```
 
 `LEGAL_TRANSITIONS`（`vdr.py:71`）是白名单，非法迁移直接抛错——**审计链断了要立刻可见**，不允许悄悄改状态。
@@ -26,7 +26,7 @@ OPEN  →  VERIFYING  →  VALIDATED  →  RESOLVED
 `src/ohcobid/baselines/cobid.py:170`：
 
 ```python
-decision = lock(task.task_id, selected_id, checks)   # checks 只来自交叉检查
+decision = lock(task.task_id, selected_id, checks) # checks 只来自交叉检查
 ```
 
 `lock()`（`locking.py:46`）的判据是：
@@ -55,7 +55,7 @@ decision = DECISION_LOCK if not objections and not disputed else DECISION_LOCK_D
 ## 三、异常路径逐条核对
 
 | 异常路径 | 处理方式 | 是否可能绕过门控 |
-|---|---|---|
+| --- | --- | --- |
 | **超时**（接收端 2.0s） | `recv_timeout` 返回空，`_schema_error` → 不影响 VDR 状态 | 不会（超时不会把 VALIDATED 变 RESOLVED） |
 | **模型报错** | `gateway.call()` 返回带 `error.kind` 的 envelope，不抛异常 | 不会 |
 | **预算耗尽**（`RESOLUTION_BUDGET=1`） | 修正预算用完 → 异议保持未解决 | 不会（反而更可能阻断） |
@@ -76,14 +76,14 @@ decision = DECISION_LOCK if not objections and not disputed else DECISION_LOCK_D
 ## 五、测试覆盖
 
 | 测试文件 | 用例数 | 覆盖 |
-|---|---|---|
+| --- | --- | --- |
 | `tests/test_vdr.py` | 40 | 状态机、迁移合法性、阻断阈值、预算 |
 | `tests/test_vdr_isolation.py` | 11 | G3 侧字节一致性（保证加 G4 没动 G3） |
 | `tests/test_numeric_final_answer.py` | 7 | 校验器取最终答案（本轮新增） |
 
 ```
-python -m pytest tests/test_vdr.py tests/test_vdr_isolation.py -q   -> 51 passed
-python -m pytest tests/ -q                                          -> 363 passed
+python -m pytest tests/test_vdr.py tests/test_vdr_isolation.py -q -> 51 passed
+python -m pytest tests/ -q -> 363 passed
 ```
 
 ## 六、遗留与边界

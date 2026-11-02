@@ -10,7 +10,7 @@ This is the compact status board for the competition execution plan. It
 separates completed engineering work from unverified environment claims.
 
 | Phase | Status | Authoritative evidence | Next gate |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 1. QEMU environment | **COMPLETED** | QEMU 11.1.0 installed; official openEuler Embedded 22.03 LTS SP4 image SHA256-verified; both nodes boot and ping each other | Keep the environment reproducible |
 | 2. L3 two-node DSoftBus | **PASSED — TRUST + DISCOVERY + DIRECTED CHAIN** | `qemu-runs/run-20260916-092052/l3-report.json` has `ok=true`: hichain trust, bidirectional `DEVICE_FOUND`, session open, and directed payload all come from one run | Re-establish trust after a reboot before L4 |
 | 3. Bridge and observability | **PASSED FOR L4 MOCK** | `qemu-runs/20260921-223749-l4/l4-verdict.json` is `ok=true`; the device bridge serialises concurrent callback writes before they enter the virtio stream | Keep the runtime artifact and its source/binary revision together |

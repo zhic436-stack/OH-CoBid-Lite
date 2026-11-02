@@ -9,7 +9,7 @@
 ## 一、两条证据
 
 | | **A · 原生双模拟器** | **B · QEMU 兼容栈双节点** |
-|---|---|---|
+| --- | --- | --- |
 | **跑的是什么** | 两个 OpenHarmony 模拟器上**各装一份原生 App**（ArkTS + 原生 C） | openEuler Embedded 22.03 的**软总线兼容栈**（适配层，不是 OpenHarmony App） |
 | **链路** | **TCP 桥**：`hdc fport` 转发 + 设备 A **主动 `connect`** 到设备 B 的 `BridgeServer` | **真 DSoftBus 会话**：hichain 互信 + CoAP 发现 + 定向消息 |
 | **谁发起** | **设备 A 自己**（不是主机中继） | 节点侧脚本驱动 |
@@ -29,7 +29,7 @@
 ### 各自**不**支持什么
 
 | 不能说 | 为什么 |
-|---|---|
+| --- | --- |
 | **「原生鸿蒙应用之间跑通了 DSoftBus 会话」** | A 的链路是 TCP 桥，**不是** DSoftBus；B 的一端**不是** OpenHarmony App。**没有任何一条同时满足「两端都是原生 App」和「链路是 DSoftBus」。** |
 | 「A 的 `diff_count = 0` 说明 DSoftBus 通」 | `diff_count` 量的是**结论一致性**，与链路类型无关。换任何能传字节的链路都能量。 |
 | 「B 的 808 字节说明 App 之间能协商」 | B 投的是**兼容栈**上的定向载荷，不经过 App 的协商逻辑。 |
@@ -43,7 +43,7 @@
 `docs/evidence/ADAPTATION-EVIDENCE.md` 与 `docs/OPEN-ITEMS.md`）：
 
 | # | 成因 | 换什么能破 |
-|---|---|---|
+| --- | --- | --- |
 | ① | 两台模拟器各自 NAT，**都报 `10.0.2.15`**，组播过不去 | 桥接网络 |
 | ② | 模拟器**没有桥接网络选项**（`--help` 与 `config.ini` 均无该开关） | 模拟器版本支持，或真机 |
 | ③ | 每个实例约 4 GB，两台 8 GB，**本机内存不够** | 更大内存 |
@@ -87,7 +87,7 @@
 ## 五、要破这一条，需要什么
 
 | 需要 | 说明 |
-|---|---|
+| --- | --- |
 | **两台真机**，`deviceId` 不同 | 破 ④，这是最关键的一步 |
 | 或者：模拟器支持桥接网络 + 本机 ≥ 12 GB | 破 ①②③，但 ④ 仍在 |
 
@@ -103,7 +103,7 @@
 `ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:505-528` 里存的是：
 
 ```typescript
-this.agentDevice.set(nodeId, '');       // 存空串
+this.agentDevice.set(nodeId, ''); // 存空串
 ```
 
 而 `:692` 处是：
@@ -135,9 +135,9 @@ if (targetDevice !== undefined && this.hub.hasSession(targetDevice)) { ... }
 ### 所以这一栏的正确说法
 
 | 不能说 | 能说 |
-|---|---|
-| 「DSoftBus 网关跑通了」 | 「网关的**编译与装机**跑通了（L3），**会话路径在代码里是刻意失败的**」|
-| 「跨设备走软总线」 | 「跨设备走 **TCP 桥**；DSoftBus 会话**没有建立过**」|
+| --- | --- |
+| 「DSoftBus 网关跑通了」 | 「网关的**编译与装机**跑通了（L3），**会话路径在代码里是刻意失败的**」 |
+| 「跨设备走软总线」 | 「跨设备走 **TCP 桥**；DSoftBus 会话**没有建立过**」 |
 
 **⇒ 这一条我们已经写进 `docs/DEVICE-GAP-LEDGER.md` 第 3 条（真机会改变结论）。
 现在再在跨设备这篇里单列一节 —— 因为它是**最容易被误读**的一处。**

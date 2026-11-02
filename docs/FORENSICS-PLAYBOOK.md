@@ -6,7 +6,7 @@
 > **规矩**：下面每个命令**都是我在本机模拟器上真跑过的**，
 > 输出片段是**真实输出**（去掉 ANSI 颜色码），不是示例。
 >
-> ⚠️ **一条硬教训（2026-10-25 16:26 实测）**：`hilog` 的缓冲区**会轮转**。
+> **一条硬教训（2026-10-25 16:26 实测）**：`hilog` 的缓冲区**会轮转**。
 > 我在 13:00 抓到的 `NETSTACK` 记录，到 16:26 再查**已经没了**。
 > ⇒ **取证必须当场做**，不能等答辩前再抓；
 > ⇒ 抓完立刻 `hdc file recv` 落盘（本项目的 `evidence/emulator-live-20261025-1300.txt` 就是这么来的）。
@@ -39,10 +39,10 @@ hdc shell "aa dump -a"
 ### 真实输出（节选）
 
 ```
-Mission ID #36  mission name #[#com.ohcobid.lite.terminal:entry:EntryAbility]
+Mission ID #36 mission name #[#com.ohcobid.lite.terminal:entry:EntryAbility]
 app name [com.ohcobid.lite.terminal]
 bundle name [com.ohcobid.lite.terminal]
-state #FOREGROUND  start time [92128]
+state #FOREGROUND start time [92128]
 ```
 
 ### 现场怎么说
@@ -81,7 +81,7 @@ hdc shell "hilog -x" | grep NETSTACK
 > 但我们现在界面还显示「未连接」—— 那是 ArkUI 状态没刷新的 bug，
 > **不是没连上**。我把这两件事分开说，是因为它们经常被混为一谈。」
 
-**⚠️ 讲的时候必须主动说 UI bug** —— 评委会看到屏幕上的「未连接」，
+** 讲的时候必须主动说 UI bug** —— 评委会看到屏幕上的「未连接」，
 你不说，他会以为你在狡辩；你说了，他知道你诚实。
 
 ---
@@ -161,9 +161,9 @@ aa3d5a6d218adcdb279e22aa9e88dd1ed2af1f13da920af1bfa06901507680ac
 ## 六、三条命令的速查卡（打印出来贴桌上）
 
 | 想取证什么 | 一条命令 | 看什么 |
-|---|---|---|
+| --- | --- | --- |
 | **App 在前台** | `hdc shell "aa dump -a"` | `state #FOREGROUND` |
-| **请求真发了** | `hdc shell "hilog -x" \| grep NETSTACK` | `size:475` |
+| **请求真发了** | `hdc shell "hilog -x" \ | grep NETSTACK` | `size:475` |
 | **UI 真实状态** | `hdc shell "snapshot_display -f /data/local/tmp/s.jpeg"` | 截图 |
 
 **三条命令，30 秒，全部是设备自己的输出。**
@@ -195,9 +195,9 @@ hdc shell "hilog -x" | grep -E "NETSTACK|ACE|ArkTS" | head -20
 ## 八、做不到的取证（必须提前说，不能被抓）
 
 | 想取证 | 为什么做不到 |
-|---|---|
+| --- | --- |
 | **DSoftBus 跨设备收发** | 网关**已编译并上机**（2026-10-25），`StartDeviceDiscover` 真执行；**但双模拟器各自 NAT，本机发现不到对端** —— `devices=` 恒为空，见 `C14-C15-DUAL-EMULATOR-RESULT.md` |
-| **分布式设备发现** | `deviceManager` 已是 **L3**（API 真调用 + `devices=` 业务日志），**但「发现到对端」做不到**（NAT 边界）|
+| **分布式设备发现** | `deviceManager` 已是 **L3**（API 真调用 + `devices=` 业务日志），**但「发现到对端」做不到**（NAT 边界） |
 | **arm64 真机** | 只有 x86_64 模拟器，无真机 |
 | **OpenHarmony 6.0.0.1** | 只有 7.0.0.105 镜像 |
 

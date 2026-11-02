@@ -6,12 +6,12 @@
 ## 场景顺序（约 4 分钟）
 
 | # | 场景 | 时长 | 展示什么 |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 1 | 正常成功 | 40s | 答对时锁定，审计记录完整 |
-| 2 | **安全失败** | 60s | 答错时**拒绝放行**（`lock_disputed`）|
+| 2 | **安全失败** | 60s | 答错时**拒绝放行**（`lock_disputed`） |
 | 3 | 对比：没有门控 | 40s | 同一道题，单 Agent 直接执行错答案 |
 | 4 | 故障注入 | 40s | 三类故障**检出 18/18**；解决 1/3、阻断 1/3 |
-| 5 | 离线兜底 | 40s | 断网也能演（零模型调用）|
+| 5 | 离线兜底 | 40s | 断网也能演（零模型调用） |
 
 ---
 
@@ -41,11 +41,11 @@
 **真实案例（`hard_lin_03`，seed 1）**：
 
 | 项 | 值 |
-|---|---|
+| --- | --- |
 | 答案 | 见 `results/h20-13_16-s1/e2e_tasks/hard_lin_03_G3_ohcobid_full_seed1.json` |
 | **决策** | **`lock_disputed`** |
 | 判分 | `correct: false` |
-| 拒绝理由（原文）| **`约束不成立: eq2（左边 2.0，右边 1.0）`** |
+| 拒绝理由（原文） | **`约束不成立: eq2（左边 2.0，右边 1.0）`** |
 
 **画面上要说清的三点**：
 1. 答案**是错的**（`correct: false`）
@@ -65,11 +65,11 @@
 **对比表**（同一题的四个方法）：
 
 | 方法 | 决策 | 结果 |
-|---|---|---|
-| `G0_single` | `None` | ❌ 错答案进入执行 |
-| `G1_independent`（3 Agent 投票）| `None` | ❌ 同上，投票没纠正 |
-| **`G3_ohcobid_full`** | **`lock_disputed`** | ✅ **拒绝放行** |
-| `G3_no_cross_check` | `lock` | ❌ 错误答案被锁定 |
+| --- | --- | --- |
+| `G0_single` | `None` | 错答案进入执行 |
+| `G1_independent`（3 Agent 投票） | `None` | 同上，投票没纠正 |
+| **`G3_ohcobid_full`** | **`lock_disputed`** | **拒绝放行** |
+| `G3_no_cross_check` | `lock` | 错误答案被锁定 |
 
 **证据位置**：`results/h20-1_4-s1/e2e_tasks/hard_lin_03_*_seed1.json` 四个文件。
 
@@ -98,9 +98,9 @@
 **命令**：
 
 ```bash
-python tools/demo_g3.py          # 一次协商，零凭据、零模型调用
-python tools/demo_vdr.py          # 一条异议的生命周期
-python -m pytest tests/ -q       # 889 项测试
+python tools/demo_g3.py # 一次协商，零凭据、零模型调用
+python tools/demo_vdr.py # 一条异议的生命周期
+python -m pytest tests/ -q # 889 项测试
 ```
 
 **为什么能离线**：`demo_g3.py` 用固定的任务与固定的 Agent 响应，走完整的协议路径，
@@ -133,10 +133,10 @@ python -m pytest tests/ -q       # 889 项测试
 ## 演示前的 30 秒自检
 
 ```bash
-python -m pytest tests/ -q                    # 应 363 passed
-python tools/check_links.py                   # 应 死链 0
-python tools/check_evidence_citations.py      # 应 evidence_citations_ok=True
-python tools/demo_g3.py                       # 应秒级出结果
+python -m pytest tests/ -q # 应 363 passed
+python tools/check_links.py # 应 死链 0
+python tools/check_evidence_citations.py # 应 evidence_citations_ok=True
+python tools/demo_g3.py # 应秒级出结果
 ```
 
 四条全绿再上台。**任何一条红了就先别演**。
@@ -146,10 +146,10 @@ python tools/demo_g3.py                       # 应秒级出结果
 ## 所有画面与证据的对应
 
 | 画面 | 证据文件 | 存在？ |
-|---|---|---|
-| 场景 1 `lock` | `results/h20-*/e2e_tasks/*G3_ohcobid_full*.json` | ✅ |
-| **场景 2 `lock_disputed`** | 同上（36 条）| ✅ |
-| 场景 3 四方法对比 | `results/h20-1_4-s1/e2e_tasks/hard_lin_03_*_seed1.json` | ✅ |
-| 场景 4 故障注入 | `results/fault_injection_v1/verdict.json` | ✅ |
-| 场景 5 离线 | `tools/demo_g3.py` / `tools/demo_vdr.py` | ✅ |
-| 鸿蒙端 | `docs/evidence/emulator-run-20261021.txt` + 4 张截图 | ✅ |
+| --- | --- | --- |
+| 场景 1 `lock` | `results/h20-*/e2e_tasks/*G3_ohcobid_full*.json` | 是 |
+| **场景 2 `lock_disputed`** | 同上（36 条） | 是 |
+| 场景 3 四方法对比 | `results/h20-1_4-s1/e2e_tasks/hard_lin_03_*_seed1.json` | 是 |
+| 场景 4 故障注入 | `results/fault_injection_v1/verdict.json` | 是 |
+| 场景 5 离线 | `tools/demo_g3.py` / `tools/demo_vdr.py` | 是 |
+| 鸿蒙端 | `docs/evidence/emulator-run-20261021.txt` + 4 张截图 | 是 |

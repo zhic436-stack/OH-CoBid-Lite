@@ -6,7 +6,7 @@
 ## 一、环境依赖
 
 | 项 | 版本 / 说明 |
-|---|---|
+| --- | --- |
 | Python | **3.12.14**（本仓库测试用此版本） |
 | 依赖 | 见 `pyproject.toml`；测试相关：python-docx==1.2.0、python-pptx==1.0.2 |
 | 模型 | `deepseek-chat`（OpenAI 兼容 HTTP，`temperature = 0`） |
@@ -21,10 +21,10 @@ pip install -e ".[dev]"
 ## 二、一条命令验证核心结论（不需要 API 额度）
 
 ```bash
-python -m pytest tests/ -q          # 477 项，全过
-python tools/check_links.py         # 死链 0
-python tools/check_evidence_citations.py   # 证据引用 6/6
-python tools/check_claim_consistency.py    # 对外表述一致性（0 处冲突）
+python -m pytest tests/ -q # 477 项，全过
+python tools/check_links.py # 死链 0
+python tools/check_evidence_citations.py # 证据引用 6/6
+python tools/check_claim_consistency.py # 对外表述一致性（0 处冲突）
 ```
 
 这四条覆盖：协议判定、异议状态机、校验器、实验编排、传输层、文档一致性。
@@ -43,15 +43,15 @@ cat results/h20-ATTRIBUTION.json
 这两个命令从**已有的任务级原始结果**重算，不调用模型。跑出来应与 `docs/ATTRIBUTION.md` 第一节完全一致：
 
 ```
-G0_single                      成功率 0.3500 / 0.4500 / 0.4000   未发现(全量分母) 0.6500 / 0.5500 / 0.6000   一致=否
+G0_single 成功率 0.3500 / 0.4500 / 0.4000 未发现(全量分母) 0.6500 / 0.5500 / 0.6000 一致=否
                                未检出/错误数 1.0000 / 1.0000 / 1.0000
-G1_independent                 成功率 0.4000 / 0.4000 / 0.4000   未发现(全量分母) 0.6000 / 0.6000 / 0.6000   一致=是
+G1_independent 成功率 0.4000 / 0.4000 / 0.4000 未发现(全量分母) 0.6000 / 0.6000 / 0.6000 一致=是
                                未检出/错误数 1.0000 / 1.0000 / 1.0000
-G3_ohcobid_full                成功率 0.4000 / 0.4000 / 0.4000   未发现(全量分母) 0.0000 / 0.0000 / 0.0000   一致=是
+G3_ohcobid_full 成功率 0.4000 / 0.4000 / 0.4000 未发现(全量分母) 0.0000 / 0.0000 / 0.0000 一致=是
                                未检出/错误数 0.0000 / 0.0000 / 0.0000
-G3_ohcobid_no_calibration      成功率 0.4000 / 0.4000 / 0.4000   未发现(全量分母) 0.0000 / 0.0000 / 0.0000   一致=是
+G3_ohcobid_no_calibration 成功率 0.4000 / 0.4000 / 0.4000 未发现(全量分母) 0.0000 / 0.0000 / 0.0000 一致=是
                                未检出/错误数 0.0000 / 0.0000 / 0.0000
-G3_ohcobid_no_cross_check      成功率 0.4000 / 0.4500 / 0.3500   未发现(全量分母) 0.6000 / 0.5500 / 0.6500   一致=否
+G3_ohcobid_no_cross_check 成功率 0.4000 / 0.4500 / 0.3500 未发现(全量分母) 0.6000 / 0.5500 / 0.6500 一致=否
                                未检出/错误数 1.0000 / 1.0000 / 1.0000
 ```
 
@@ -71,7 +71,7 @@ G3_ohcobid_no_cross_check      成功率 0.4000 / 0.4500 / 0.3500   未发现(�
 
 ```bash
 # 1) 配置凭据（只读环境变量，不入库）
-cp .env.example .env      # 填入 OHCOBID_LLM_API_KEY
+cp .env.example .env # 填入 OHCOBID_LLM_API_KEY
 
 # 2) 单段示例：第 1-4 题，种子 1，20 次运行
 PYTHONPATH=src python -m ohcobid.experiments --real --env-file .env \
@@ -79,7 +79,7 @@ PYTHONPATH=src python -m ohcobid.experiments --real --env-file .env \
   --output-dir results/repro-1_4-s1
 
 # 3) 全部 15 段（5 段 × 3 种子，约 300 次模型调用，1.5~2 小时）
-#    见 tools/ 下的跑批脚本；或按上面的命令改 --tasks 与 --seeds 逐段跑
+# 见 tools/ 下的跑批脚本；或按上面的命令改 --tasks 与 --seeds 逐段跑
 ```
 
 **判断跑完的依据**：输出目录里出现 `e2e.json`，不是进程还在不在。
@@ -89,7 +89,7 @@ PYTHONPATH=src python -m ohcobid.experiments --real --env-file .env \
 `results/<批次>/e2e.json` 的顶层字段：
 
 | 字段 | 内容 | 示例 |
-|---|---|---|
+| --- | --- | --- |
 | `name` | 实验名 | `e2e` |
 | `seeds` | 种子列表 | `[1]` |
 | `task_count` | 任务数 | `4` |
@@ -105,7 +105,7 @@ PYTHONPATH=src python -m ohcobid.experiments --real --env-file .env \
 ## 六、没有记录的东西（照实说）
 
 | 项 | 现状 |
-|---|---|
+| --- | --- |
 | **提示词版本号** | ❌ **没有独立版本号** —— 提示词在 `src/ohcobid/agents/` 与 `baselines/` 里，靠 `git_commit` 定位 |
 | **运行起止时间戳** | ❌ **没写入 e2e.json** —— 只有文件系统时间（`LastWriteTime`） |
 | **失败任务的单独清单** | ⚠️ 部分：失败的 run 保留原始记录，但没有汇总成 `failures.json` |

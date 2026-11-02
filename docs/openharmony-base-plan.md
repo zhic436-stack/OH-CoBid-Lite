@@ -42,7 +42,7 @@
 用**官方 Ubuntu 云镜像 + cloud-init 种子盘**在 QEMU/WHPX 上搭一台无人值守的构建机：
 
 | 项 | 值 |
-|---|---|
+| --- | --- |
 | 基础镜像 | `jammy-server-cloudimg-amd64.img`（735388672 字节，官方站点，已核对尺寸） |
 | 加速 | `-accel whpx`（**必须 `-cpu qemu64`**；`-cpu host` 会触发 `WHPX: Unexpected VP exit code 4` 且控制台零输出） |
 | 机型 | `-M q35` |

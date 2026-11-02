@@ -15,9 +15,9 @@
 已经备好两版：
 
 | 版本 | 时长 | 状态 |
-|---|---|---|
-| 长版（原文） | **372 秒** | ❌ 说不完，别用 |
-| **3 分钟版** | **约 129 秒** | ✅ **用这个** |
+| --- | --- | --- |
+| 长版（原文） | **372 秒** | 说不完，别用 |
+| **3 分钟版** | **约 129 秒** | **用这个** |
 
 **怎么用**：把文里 `2a` / `3a` / `4a` 三块旁白，替换第 2 / 3 / 4 段的 `**旁白**`，
 其余（第 1、5 段）已经压过了。
@@ -43,7 +43,7 @@
 （没 LibreOffice、没 cairosvg、没 inkscape），而图是纯标准库 SVG。
 **所以图只能手工插。**
 
-**可以直接用的一版**：`deliverables/OH-CoBid-展示PPT-17页.pptx`（17 页，纯文字，内容与说明一致）。
+**可以直接用的一版**：`deliverables/OH-CoBid-展示PPT.pptx`（17 页，纯文字，内容与说明一致）。
 如果模板允许，**在它上面套版比从零重排快**。
 
 **别用**：`docs/assets/` 下那三份旧 pptx —— 都已在 `docs/superseded.json` 登记为**内容过期**。
@@ -69,11 +69,11 @@
 ## 四、决定交哪套材料
 
 | 交什么 | 从哪拿 |
-|---|---|
+| --- | --- |
 | 作品简介 | `deliverables/作品简介.md` |
-| 开发设计文档 | `deliverables/开发设计文档-赛道一（脱敏）.docx`（**由 `python tools/make_docx.py` 从同名 md 生成**）|
-| 展示 PPT | 套好模板的那一份（见第二节）|
-| 演示视频 | 重录的那一份（见第一节）|
+| 开发设计文档 | `deliverables/开发设计文档-赛道一（脱敏）.docx`（**由 `python tools/make_docx.py` 从同名 md 生成**） |
+| 展示 PPT | 套好模板的那一份（见第二节） |
+| 演示视频 | 重录的那一份（见第一节） |
 
 **`deliverables/converged-submission-rc2/` 不要交** —— 那是 RC2 冻结快照，
 状态提示里写的是「旧包」，README 里也标了「历史，不是当前交付物」。
@@ -106,9 +106,9 @@
 ```bash
 git clone https://atomgit.com/zhichen1024/OH-CoBid-Lite.git
 cd OH-CoBid-Lite
-export OHCOBID_ZIG=/path/to/zig      # 仅原生测试需要，没有会自动 SKIP
+export OHCOBID_ZIG=/path/to/zig # 仅原生测试需要，没有会自动 SKIP
 python tools/presubmit.py
-# -> [结论] ✓ 全部通过（41 项）
+# -> [结论] 全部通过（41 项）
 ```
 
 **如果这条在你自己的机器上红了，先别交** —— 那说明评委也会红。
@@ -120,17 +120,17 @@ python tools/presubmit.py
 `docs/DEVICE-GAP-LEDGER.md` 的 8 条里，**3 条会改变结论**：
 
 | # | 缺什么 | 有替代吗 |
-|---|---|---|
+| --- | --- | --- |
 | 3 | **DSoftBus 会话** | **没有替代物**。见下面第 3 条的完整说明 |
 | 4 | **真实 `deviceId`** | 模拟器两台都报占位符 `PHONE-001` |
-| 6 | **服务卡片（Form）** | **做不了**（`uiSyntax` 被 schema 拒）|
+| 6 | **服务卡片（Form）** | **做不了**（`uiSyntax` 被 schema 拒） |
 
 ### 第 3 条要分开说 —— 两件事，不是一个
 
 很多人会把这两件事读成一句，所以单列：
 
 | 已经跑通的 | 没有的 |
-|---|---|
+| --- | --- |
 | **设备发起的 A→B 协商**：两台模拟器各跑一份原生 App，设备 A 自己发起 `connect`，对端结论与独立 Python 验算 `diff_count = 0` | **DSoftBus 会话本身**：双模拟器各自 NAT，组播跨不过去，这条链路从来没建立过 |
 
 **⇒ 这两件事的端点和链路都不同，不是一回事。**

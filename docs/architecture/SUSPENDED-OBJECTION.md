@@ -15,7 +15,7 @@
 ## 二、三档
 
 | 类型 | 处理 | 状态 |
-|---|---|---|
+| --- | --- | --- |
 | 已验证且达到阻断条件 | 阻止锁定 | `VALIDATED` + 权重 ≥ 阈值 |
 | **无法验证但潜在影响严重** | **暂缓锁定 / 人工复核** | **`SUSPENDED`** ← 新增 |
 | 已证明不成立 | 解除阻断 | `REJECTED` → `ARCHIVED` |
@@ -26,14 +26,14 @@
 
 ```
 OPEN → VERIFYING → VALIDATED → RESOLVED → ARCHIVED
-                 ↘ REJECTED  → ARCHIVED
-                 ↘ SUSPENDED →（只能）→ VERIFYING     ← 新增
+                 ↘ REJECTED → ARCHIVED
+                 ↘ SUSPENDED →（只能）→ VERIFYING ← 新增
 ```
 
 ### 两条硬约束（写进迁移表，不是注释）
 
 | 约束 | 实现 |
-|---|---|
+| --- | --- |
 | **`SUSPENDED → ARCHIVED` 必须非法** | 迁移表里 `SUSPENDED` 出度**只有** `{VERIFYING}` |
 | **预算耗尽不能解缓** | `BUDGET_EXHAUSTED` 不满足 `is_genuinely_resolved` ⇒ 继续挡 |
 
@@ -45,9 +45,9 @@ OPEN → VERIFYING → VALIDATED → RESOLVED → ARCHIVED
 
 ```python
 sev = severity_of(result.evidence)
-if sev >= threshold:          # 高严重度 -> SUSPENDED（锁不上）
+if sev >= threshold: # 高严重度 -> SUSPENDED（锁不上）
     ...造 SUSPENDED 异议...
-else:                         # 低严重度 -> 保持原语义：记录不阻断
+else: # 低严重度 -> 保持原语义：记录不阻断
     disputed += 1
 ```
 
@@ -66,8 +66,8 @@ else:                         # 低严重度 -> 保持原语义：记录不阻�
 **正确顺序**：
 
 ```
-is_genuinely_resolved  -> 放行
-SUSPENDED in history   -> 挡住（没解决，含归档放弃）
+is_genuinely_resolved -> 放行
+SUSPENDED in history -> 挡住（没解决，含归档放弃）
 ```
 
 ## 五、三实现一致性：**测试立刻抓到了**
@@ -82,7 +82,7 @@ SUSPENDED in history   -> 挡住（没解决，含归档放弃）
 补齐三份：
 
 | 实现 | 改动 |
-|---|---|
+| --- | --- |
 | Python | `ObjectionStatus.SUSPENDED` + 迁移表 + `blocks_lock` + `run_vdr` 分支 |
 | ArkTS | `VdrStateMachine.ets` 常量 + `legalTargets` 两条 |
 | C | `vdr_state.h` 枚举 + `vdr_state.c` 名字表 + 迁移表 |
@@ -100,13 +100,13 @@ error: duplicate case value: 'OC_VDR_ARCHIVED' and 'OC_VDR_SUSPENDED' both equal
 ## 六、六条验收（外部评审原文）
 
 | # | 验收 | 测试 |
-|---|---|---|
+| --- | --- | --- |
 | 1 | 高严重度、不可验证异议确实会暂缓锁定 | `test_high_severity_unverifiable_suspends_lock` |
 | 2 | 低严重度、不可验证异议不会无差别阻断 | `test_low_severity_unverifiable_does_not_block` |
 | 3 | 补充证据后能够进入正常验证流程 | `test_suspended_can_reenter_verification` |
 | 4 | **暂缓不能通过 ARCHIVED 或预算耗尽绕过** | `test_suspended_cannot_be_archived` / `test_suspended_always_blocks_regardless_of_budget` / `test_suspended_blocks_even_after_transitions` |
 | 5 | 并发、重复、异常不破坏状态约束 | `test_suspended_transition_is_atomic_under_contention`（500 轮）、`test_duplicate_suspended_is_idempotent` |
-| 6 | 原有闸门全部通过 | 46 项 ✓ |
+| 6 | 原有闸门全部通过 | 46 项 |
 
 **另加两条防退化**：
 

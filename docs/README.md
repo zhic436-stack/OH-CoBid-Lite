@@ -14,7 +14,7 @@
 > | [`evidence/`](evidence/README.md) | 16 | 证据报告：每个结论的出处 |
 > | 顶层 | 99 | 研究笔记与过程记录（保留原文件名，便于追溯）|
 >
-> ⚠️ 这份索引**已经错过三次**：写「36 篇」时实际 120；写「120 篇」时实际 149；
+> 这份索引**已经错过三次**：写「36 篇」时实际 120；写「120 篇」时实际 149；
 > 写「149 篇」时实际 156（分层时新生成的子目录索引没算进去）。
 > **索引自己过期，比没有索引更误导** —— 所以这条数字现在由
 > `tools/check_number_consistency.py` 按磁盘现数校验，不靠自觉。
@@ -24,7 +24,7 @@
 ## 一、必读（5 篇，约 15 分钟）
 
 | # | 文档 | 讲什么 |
-|---|---|---|
+| --- | --- | --- |
 | 1 | [`../README.md`](../README.md) | 首屏：三个数字、对齐评分表、原生层证据 |
 | 2 | [`PITCH-5MIN.md`](PITCH-5MIN.md) | **五分钟讲述稿**，现场可直接念，每段标了放哪张图 |
 | 3 | [`NATIVE-LAYER.md`](architecture/NATIVE-LAYER.md) | 原生层做了什么、设备实测数字、**没做到的四件事及原因** |
@@ -44,8 +44,8 @@
 内容有重叠。**对外只需要这四份**，其余是历史底稿。
 
 | 场合 | 读这一份 | 里面有什么 |
-|---|---|---|
-| **五分钟评委走查** | [`FINAL-JUDGE-REVIEW.md`](review/FINAL-JUDGE-REVIEW.md) | 按时间轴的自我压力测试 + 打分 + 问题清单（**含 63→75 的重算说明**）|
+| --- | --- | --- |
+| **五分钟评委走查** | [`FINAL-JUDGE-REVIEW.md`](review/FINAL-JUDGE-REVIEW.md) | 按时间轴的自我压力测试 + 打分 + 问题清单（**含 63→75 的重算说明**） |
 | **现场演示** | [`DEMO-SCRIPT.md`](guide/DEMO-SCRIPT.md) | 30 秒版 + 三分钟四幕 + 翻车降级预案 |
 | **答辩问答** | [`DEFENSE-QA.md`](review/DEFENSE-QA.md) | 八个高频问题，每题「结论 / 证据 / 边界」三层 |
 | **声明核对** | [`FINAL-CLAIMS-CHECK.md`](review/FINAL-CLAIMS-CHECK.md) | 可声称 / 必须带限定 / **绝对不能声称** |
@@ -66,7 +66,7 @@
 ### 机制与创新
 
 | 想知道 | 看这里 |
-|---|---|
+| --- | --- |
 | 核心机制到底在做什么 | [`WHY-THIS-WORKS.md`](architecture/WHY-THIS-WORKS.md) |
 | 创新点在哪一层 | [`INNOVATION-LAYER.md`](architecture/INNOVATION-LAYER.md) |
 | 异议闭环怎么工作 | [`VDR-GATE-AUDIT.md`](evidence/VDR-GATE-AUDIT.md) |
@@ -79,7 +79,7 @@
 ### 数据与实验
 
 | 想知道 | 看这里 |
-|---|---|
+| --- | --- |
 | 主实验怎么跑的 | [`MAIN-EXPERIMENT-TWO-RUNS.md`](MAIN-EXPERIMENT-TWO-RUNS.md) |
 | **每个数从哪来** | [`NUMBER-PROVENANCE.md`](evidence/NUMBER-PROVENANCE.md) ← **对外引用前必读** |
 | 断言与证据的对应 | [`CLAIM-EVIDENCE-MATRIX.md`](evidence/CLAIM-EVIDENCE-MATRIX.md) |
@@ -97,7 +97,7 @@
 ### 鸿蒙与原生层
 
 | 想知道 | 看这里 |
-|---|---|
+| --- | --- |
 | 用了哪些鸿蒙 API、到哪一层 | [`OHOS-SCOREBOARD.md`](evidence/OHOS-SCOREBOARD.md) |
 | 原生层做了什么、踩过什么 | [`NATIVE-TIMELINE.md`](evidence/NATIVE-TIMELINE.md) |
 | 设备侧性能与稳定性实测 | [`DEVICE-PERFORMANCE.md`](evidence/DEVICE-PERFORMANCE.md) |
@@ -117,19 +117,19 @@
 ### 工程与合规
 
 | 想知道 | 看这里 |
-|---|---|
+| --- | --- |
 | 仓库怎么组织 | [`REPO-LAYOUT.md`](REPO-LAYOUT.md) |
 | 测试覆盖 | [`TEST-COVERAGE.md`](TEST-COVERAGE.md) |
 | 推送前有哪些闸门 | [`PRE-COMMIT-HOOK.md`](PRE-COMMIT-HOOK.md) |
 | 还没做完的事 | [`OPEN-ITEMS.md`](OPEN-ITEMS.md) |
 | 复现缺口 | [`REPRO-GAPS.md`](REPRO-GAPS.md) |
 | 安全 | [`SECURITY.md`](SECURITY.md) |
-| **威胁模型：哪些攻击防住了、哪些没有** | [`THREAT-MODEL.md`](THREAT-MODEL.md) —— 四条防住（有测试）· 七条没防住（每条指出缺什么）|
+| **威胁模型：哪些攻击防住了、哪些没有** | [`THREAT-MODEL.md`](THREAT-MODEL.md) —— 四条防住（有测试）· 七条没防住（每条指出缺什么） |
 
 ### 演示与提交
 
 | 想知道 | 看这里 |
-|---|---|
+| --- | --- |
 | 五分钟怎么讲 | [`PITCH-5MIN.md`](PITCH-5MIN.md) |
 | 现场演示脚本 | [`DEVICE-DEMO-SCRIPT.md`](review/DEVICE-DEMO-SCRIPT.md) · [`DEMO-FLOW-5MIN.md`](review/DEMO-FLOW-5MIN.md) |
 | 提交材料 | [`SUBMISSION-FORM.md`](review/SUBMISSION-FORM.md) · [`SUBMISSION-INTRO-2000.md`](SUBMISSION-INTRO-2000.md) |
@@ -145,7 +145,7 @@
 ### 任务代号文档（A / B / C / D / F / P 系列）
 
 | 系列 | 文件 | 是什么 |
-|---|---|---|
+| --- | --- | --- |
 | **A** | `A1-VDR-ARKTS-PORT.md` · `A2-BIDDING-ARKTS-PORT.md` · `A3-MESSAGE-CONTRACT.md` · `A4-BID-VECTORS-REFERENCE.md` · `A4-MT19937-FINDING.md` | ArkTS 移植与契约核对 |
 | **B** | `B7-THREE-AGENT-NEGOTIATION.md` | 三方协商 |
 | **C** | `C12-GATEWAY-RUN-RESULT.md` · `C13-DEVICE-LIST-VERIFIED.md` · `C13-REALTIME-REFRESH-BLOCKER.md` · `C14-C15-DUAL-EMULATOR-RESULT.md` · `C17-DUAL-EMULATOR-PROBE.md` | 网关与双模拟器排查 |

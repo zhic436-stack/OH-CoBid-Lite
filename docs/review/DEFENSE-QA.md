@@ -26,17 +26,17 @@
 > VDR 只是**载体**，创新在**它的语义约束**：
 >
 > - `ARCHIVED`（归档）**不解除阻断** —— 只有 `exit_reason == RESOLVED` 才放行。
->   这条挡住了一个具体漏洞：「修正失败 → 归档 → 自动放行」；
+> 这条挡住了一个具体漏洞：「修正失败 → 归档 → 自动放行」；
 > - `SUSPENDED`（暂缓）**不能被归档绕过、不能被预算耗尽解除** ——
->   迁移表里它的出度**只有** `{VERIFYING}`；
+> 迁移表里它的出度**只有** `{VERIFYING}`；
 > - 异议的判定**不读标准答案**（`self_prove` 从题目约束重算）。
 
 ### 证据
 
 | 主张 | 去哪看 |
-|---|---|
-| 归档不解除阻断 | `src/ohcobid/protocol/vdr.py:216`（`is_genuinely_resolved`）、`tests/test_vdr_lock_gate.py`（17 条）|
-| 暂缓不可绕过 | `tests/test_suspended_objection.py`（10 条）|
+| --- | --- |
+| 归档不解除阻断 | `src/ohcobid/protocol/vdr.py:216`（`is_genuinely_resolved`）、`tests/test_vdr_lock_gate.py`（17 条） |
+| 暂缓不可绕过 | `tests/test_suspended_objection.py`（10 条） |
 | 故障注入 18 条全部检出 | `docs/evidence/VDR-GATE-AUDIT.md` |
 
 ### 边界（主动说，别等问）
@@ -53,11 +53,11 @@
 > **要分三块说，不能合成一句：**
 >
 > 1. **原生 App 侧跑的是「判定 + 异议 + 门控」** —— 应用进程内的 `negotiate()`：
->    端侧逐条判定（`verifyAnswer`）、异议产出（`EvidenceCertificate`）、
->    门控决策（`lock` / `lock_disputed`）、端侧密码学（`cryptoFramework`）。**真实运行。**
+> 端侧逐条判定（`verifyAnswer`）、异议产出（`EvidenceCertificate`）、
+> 门控决策（`lock` / `lock_disputed`）、端侧密码学（`cryptoFramework`）。**真实运行。**
 > 2. **DSoftBus 跨节点会话已经打通** —— hichain 配对、会话两端建立、
->    双向收发 payload 完整，机器可读报告全部 `ok: true`。
->    **但环境是 `openEuler Embedded + DSoftBus 3.1` 的两个 QEMU 节点，不是 OpenHarmony 硬件。**
+> 双向收发 payload 完整，机器可读报告全部 `ok: true`。
+> **但环境是 `openEuler Embedded + DSoftBus 3.1` 的两个 QEMU 节点，不是 OpenHarmony 硬件。**
 > 3. **缺的是那个交叉点** —— **原生 App 之间**的端到端协商没做成（这一条与上面两条**不是同一件事**）。
 >
 > **⇒ 准确说法：链路通了、App 也跑了，但两者没接上。**
@@ -67,18 +67,18 @@
 > 分四层，逐层说：
 
 | 层级 | 状态 | 证据 |
-|---|---|---|
-| **原生 OpenHarmony App（模拟器）** | ✅ 真编译、真安装、真前台 | `install bundle successfully` → `#FOREGROUND` |
-| **DSoftBus 兼容栈（QEMU）** | ✅ 服务能起，pair/会话/收发全链路成功 | [`../adapters/ohos/evidence/qemu-runs/run-20260916-092052/l3-report.json`](../../adapters/ohos/evidence/qemu-runs/l3-report.json)（全 `ok:true`）|
-| **原生 App 之间的 DSoftBus** | ❌ **没做成**（交叉点缺失）| 见下 |
-| **跨设备协商（另一条路）** | ✅ 走 TCP 桥，`diff_count = 0` —— **与 DSoftBus 不是同一件事** | [`3B-DEVICE-INITIATED-P2P.md`](../3B-DEVICE-INITIATED-P2P.md) |
+| --- | --- | --- |
+| **原生 OpenHarmony App（模拟器）** | 真编译、真安装、真前台 | `install bundle successfully` → `#FOREGROUND` |
+| **DSoftBus 兼容栈（QEMU）** | 服务能起，pair/会话/收发全链路成功 | [`../adapters/ohos/evidence/qemu-runs/run-20260916-092052/l3-report.json`](../../adapters/ohos/evidence/qemu-runs/l3-report.json)（全 `ok:true`） |
+| **原生 App 之间的 DSoftBus** | **没做成**（交叉点缺失） | 见下 |
+| **跨设备协商（另一条路）** | 走 TCP 桥，`diff_count = 0` —— **与 DSoftBus 不是同一件事** | [`3B-DEVICE-INITIATED-P2P.md`](../3B-DEVICE-INITIATED-P2P.md) |
 
 ### 那个「交叉点」到底是什么（这条要说清，否则像狡辩）
 
 ```
-① 原生 App ↔ 原生 App    端点对，但走 TCP 桥     → 链路不是 DSoftBus
-② 兼容栈节点 ↔ 兼容栈节点  链路对（真 DSoftBus）  → 端点不是原生 App
-③ 原生 App ↔ 原生 App 走 DSoftBus   ← 缺的是这个
+① 原生 App ↔ 原生 App 端点对，但走 TCP 桥 → 链路不是 DSoftBus
+② 兼容栈节点 ↔ 兼容栈节点 链路对（真 DSoftBus） → 端点不是原生 App
+③ 原生 App ↔ 原生 App 走 DSoftBus ← 缺的是这个
 ```
 
 **⇒ 两条各自成立，但拼不成③。** 这正是我们**不声称**的东西。
@@ -117,7 +117,7 @@
 ### 三类证据不能互相替代（这条要主动摆出来）
 
 | 证据类型 | 证明了什么 | 不能证明什么 |
-|---|---|---|
+| --- | --- | --- |
 | **合成 validator 测试** | 状态机规则正确 | 真实模型会不会产出这类错误 |
 | **并发测试（10,000 轮）** | 指定并发场景下的原子性 | 分布式一致性 |
 | **真实模型实验（900 次）** | 实际任务上的表现 | 门控在真实错误类型上的拦截率 |
@@ -125,9 +125,9 @@
 ### 我们实际有的三块
 
 | 证据 | 数字 | 路径 |
-|---|---|---|
-| 并发一致性 | 10,000 轮 0 静默损坏（**变异测试：去掉锁 → 298/10000 损坏**）| `tests/test_concurrency_consistency.py` |
-| 阈值敏感性 | 平台区 `[0.4, 0.8]`，断崖在 0.9（漏检 85.9%）| `docs/evidence/THRESHOLD-SENSITIVITY.md` |
+| --- | --- | --- |
+| 并发一致性 | 10,000 轮 0 静默损坏（**变异测试：去掉锁 → 298/10000 损坏**） | `tests/test_concurrency_consistency.py` |
+| 阈值敏感性 | 平台区 `[0.4, 0.8]`，断崖在 0.9（漏检 85.9%） | `docs/evidence/THRESHOLD-SENSITIVITY.md` |
 | 真实模型实验 | 900 次运行，`results/` 1,264 条 per-task | `README.md` 主表 |
 
 ### 缺口（必须承认）

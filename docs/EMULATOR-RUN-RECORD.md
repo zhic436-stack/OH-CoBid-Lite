@@ -5,11 +5,11 @@
 ## 一、设备与系统（hdc shell param get 原样输出）
 
 | 参数 | 值 |
-|---|---|
+| --- | --- |
 | `const.ohos.fullname` | **OpenHarmony-7.0.0.105** |
 | `const.ohos.apiversion` | **26** |
 | `const.product.software.version` | emulator 7.0.0.107(SP8DEVC00E16R1P1) |
-> ⚠️ `7.0.0.107` 是**模拟器产品软件版本**（`const.product.software.version`），与 **OpenHarmony OS 版本 `7.0.0.105`**（`const.ohos.fullname`）是两个不同字段。同一台设备上两个值就是这样。详见 `docs/evidence/ADAPTATION-EVIDENCE.md` 的版本澄清段。
+> `7.0.0.107` 是**模拟器产品软件版本**（`const.product.software.version`），与 **OpenHarmony OS 版本 `7.0.0.105`**（`const.ohos.fullname`）是两个不同字段。同一台设备上两个值就是这样。详见 `docs/evidence/ADAPTATION-EVIDENCE.md` 的版本澄清段。
 | `const.product.brand` | HUAWEI |
 | `const.product.cpu.abilist` | **x86_64** |
 | `const.ohos.version.security_patch` | 2026/07/01 |
@@ -24,23 +24,23 @@
 # 实例名必须是 MatePad Pro 13（Mate 90 Pro 实例起不来，见第五节）
 Emulator.exe -start "MatePad Pro 13"
 # 约 50 秒后
-hdc list targets     # -> 127.0.0.1:5555
+hdc list targets # -> 127.0.0.1:5555
 ```
 
 ## 三、安装与运行
 
 ```
 hdc install -r ohos-app/entry/build/default/outputs/default/entry-default-unsigned.hap
--> msg:install bundle successfully.  AppMod finish
+-> msg:install bundle successfully. AppMod finish
 
 hdc shell aa start -a EntryAbility -b com.ohcobid.lite.terminal
 -> start ability successfully.
 
 hdc shell aa dump -a
--> Mission ID #36  mission name #[#com.ohcobid.lite.terminal:entry:EntryAbility]
+-> Mission ID #36 mission name #[#com.ohcobid.lite.terminal:entry:EntryAbility]
 -> app name [com.ohcobid.lite.terminal]
 -> main name [EntryAbility]
--> state #FOREGROUND  start time [92128]
+-> state #FOREGROUND start time [92128]
 ```
 
 HAP：**217.9 KB**（223,120 字节）**（当时那次构建的包；当前包见 `deliverables/HAP-INSTALL.md`）**，sha256 `932ba8685a44c6a11155863f66d9501217c4aa0a65ce24996a535ed13424985f`
@@ -82,12 +82,12 @@ HAP：**217.9 KB**（223,120 字节）**（当时那次构建的包；当前包�
 ### 5.3 `aa start -a entry` 会失败
 
 必须用 `-a EntryAbility`。`entry` 是 module 名不是 ability 名，报错为
-`Error Code:10104001  The specified ability does not exist`。
+`Error Code:10104001 The specified ability does not exist`。
 
 ## 六、与比赛目标版本的差距
 
 | 项 | 比赛要求 | 我们实测 | 结论 |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 系统 | OpenHarmony 6.0.0.1 Release | **OpenHarmony 7.0.0.105** | **版本不同** |
 | API | 目标版本 API | **26** | 未在 6.0.0.1 对应 API 上验证 |
 | 架构 | arm64 真机 | **x86_64 模拟器** | 未验证 |
@@ -100,7 +100,7 @@ HAP：**217.9 KB**（223,120 字节）**（当时那次构建的包；当前包�
 ## 七、原始文件
 
 | 文件 | 内容 |
-|---|---|
+| --- | --- |
 | `docs/evidence/emulator-verify-20261024-231117.txt` | 系统参数全集 |
 | `docs/evidence/emulator-run-20261024-231148.txt` | 安装 / 启动 / aa dump |
 | `docs/evidence/emulator-screen-20261024-231148.jpeg` | App 界面实截（初始） |
@@ -116,7 +116,7 @@ HAP：**217.9 KB**（223,120 字节）**（当时那次构建的包；当前包�
 ### 关键日志
 
 ```
-10-25 13:00:31.769  NETSTACK: [http_exec.cpp:882]
+10-25 13:00:31.769 NETSTACK: [http_exec.cpp:882]
   taskid=-2147483644, size:475, dns:0.053, connect:1.384, tls:0.000
 ```
 
@@ -132,7 +132,7 @@ HAP：**217.9 KB**（223,120 字节）**（当时那次构建的包；当前包�
 
 ### 当时为什么修不了（**已过期，2026-10-29 更正**）
 
-> ⚠️ **这一节描述的是当时的状态，现在已经不成立。**
+> **这一节描述的是当时的状态，现在已经不成立。**
 >
 > 当时：需要 DevEco Studio / hvigor 重编 ArkTS 才能改 UI 逻辑，本机 hvigor 不可用，
 > 所以登记为已知缺陷，不做假装修好。

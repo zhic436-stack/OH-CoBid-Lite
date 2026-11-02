@@ -11,8 +11,8 @@
 拆成两句可辩护的子主张：
 
 | # | 子主张 | 支撑证据（可复核） |
-|---|---|---|
-| **C1** | **可审计的协作与异议处理机制已实现**：不要求达成共识，只要求**每条有效反对被处理**；终态由确定性程序裁决，模型不能自行宣布完成 | `engine/EVIDENCE-RUNS/r191/closure-24of24.log`：`ALL required tasks DONE {T1..T4}`、`ReviewGate 真实裁决`、`reviewer 调用有界（≤4/task）=[1,1,1,1]`、`单一 terminal 提交（恰一次）`、`strict dispute-verifier audit 14 passed`、`canonical pytest -q → 709 passed`；异议机制的效果见 `docs/SINGLE-AGENT-VS-MULTI-AGENT.md`（未发现错误率 0.1333 → 0.0000，**可定位到交叉检查的**决策语义**（是否拦成 `lock_disputed`）——⚠️「未被发现的错误率」是恒等式，不能说明检测能力**） |
+| --- | --- | --- |
+| **C1** | **可审计的协作与异议处理机制已实现**：不要求达成共识，只要求**每条有效反对被处理**；终态由确定性程序裁决，模型不能自行宣布完成 | `engine/EVIDENCE-RUNS/r191/closure-24of24.log`：`ALL required tasks DONE {T1..T4}`、`ReviewGate 真实裁决`、`reviewer 调用有界（≤4/task）=[1,1,1,1]`、`单一 terminal 提交（恰一次）`、`strict dispute-verifier audit 14 passed`、`canonical pytest -q → 709 passed`；异议机制的效果见 `docs/SINGLE-AGENT-VS-MULTI-AGENT.md`（未发现错误率 0.1333 → 0.0000，**可定位到交叉检查的**决策语义**（是否拦成 `lock_disputed`）——「未被发现的错误率」是恒等式，不能说明检测能力**） |
 | **C2** | **兼容栈通信验证已完成** | `results/l4-dsoftbus-formal-20261006.json`：`transport=dsoftbus`、`bridge tag=bridge-channel-v1.0-verified`、`build=cb285c3`、`runs=18`、`G3_ohcobid_full` 实发 **4 条 / 808 字节**、`broadcast_drops=0`、`criteria_passed=true`；执行位置以 `transport_run.scope` 原文为准（**Agent 决策在宿主机**） |
 
 **三条链的执行位置**见 `docs/END-TO-END-TRACE.md`（引擎 r191 / 兼容栈 L4 / 鸿蒙端 App，逐步标注）。
@@ -32,7 +32,7 @@
 ## 三、「逐项补齐后再加入」的更强主张（现在**不得**使用）
 
 | 暂不主张 | 现状（如实） | 补齐条件 |
-|---|---|---|
+| --- | --- | --- |
 | **native OpenHarmony 端到端执行** | 未验证；已完成的是**适配层工程探索**（DSoftBus / AARCH64 / shim）与**兼容栈通信验证** | 需在原生 OH 环境跑通并留下同等强度的记录 |
 | **真机侧 Agent 执行** | 未发生（Agent 决策在宿主机；鸿蒙定位为用户侧交互终端） | 需真机侧执行体 + 同口径证据 |
 | **安全性/一致性形式化结论** | 未提供定义/假设/证明范围 | 按 `END-TO-END-TRACE.md` §5.2 补齐四项 |
@@ -48,7 +48,7 @@
 > **就是** DSoftBus 的投递路径（不是「桥 + DSoftBus 两样东西拼起来」），
 > 正式 run 里真实发出 4 条消息 / 808 字节、零丢包。
 >
-> ⚠️ **这条证明的是「兼容栈上的软总线能投递」—— 它不是「两个原生鸿蒙 App 之间的 DSoftBus 会话」。**
+> **这条证明的是「兼容栈上的软总线能投递」—— 它不是「两个原生鸿蒙 App 之间的 DSoftBus 会话」。**
 > 原生 App 那条路走的是 **TCP 桥**，两条证据的端点与链路都不同，不能拼成一条。
 > 逐条边界见 [`CROSS-DEVICE-CLAIMS.md`](../architecture/CROSS-DEVICE-CLAIMS.md)。
 > 我们要主动说明边界：**成功率上单 Agent 与我们相同（0.8667）**，我们的可测差异在**未被发现的错误率（0.1333 → 0.0000）**，且该差异**可定位到交叉检查的决策语义**（是否拦成 `lock_disputed`）——**注意「未被发现的错误率」是恒等式，不能用来说明检测能力**这一机制；

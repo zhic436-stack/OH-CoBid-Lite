@@ -6,12 +6,12 @@
 ## 一、镜像版本
 
 | 项 | 值 | 出处 |
-|---|---|---|
+| --- | --- | --- |
 | 发行版 | **openEuler Embedded 22.03-LTS-SP4** | `adapters/ohos/evidence/L3-REPORT.md:5` |
 | 内核 | **5.10.0** | 同上 |
 | DSoftBus | **3.1** | 同上 |
 | 架构 | **aarch64** | `qemu-aarch64` 镜像 |
-| 内核文件 | `D:\oee-img\zImage-20240807202916`（另一次跑用 `D:\oee-img\zImage`）| `L3-REPORT.md:59`、`qemu-session.json` |
+| 内核文件 | `D:\oee-img\zImage-20240807202916`（另一次跑用 `D:\oee-img\zImage`） | `L3-REPORT.md:59`、`qemu-session.json` |
 | 根文件系统 | `openeuler-image-qemu-aarch64-20240807202916.rootfs.cpio.gz` | 同上 |
 | **rootfs SHA256** | **`194690ee4df41e72d436fcaefaf7cdaddc513da037cb48ff0ff3e8e03ecc5fae`** | `qemu-session.json` |
 
@@ -20,7 +20,8 @@
 ### 2.1 起两个节点（socket 二层网络）
 
 ```powershell
-.dapters\ohosun_qemu_pair.ps1 -ImageDir D:\oee-img `
+.dapters\ohos
+un_qemu_pair.ps1 -ImageDir D:\oee-img `
   -Kernel D:\oee-img\zImage-20240807202916 `
   -Rootfs D:\oee-img\openeuler-image-qemu-aarch64-20240807202916.rootfs.cpio.gz `
   -NetworkMode Socket
@@ -36,10 +37,10 @@
 ### 2.3 部署交叉编译产物（带 SHA256 校验）
 
 ```powershell
-.dapters\ohos\deploy_qemu_probe.ps1 -Port 12346 -Binary .dapters\ohosin\hichain_pair   -RemoteName hichain_pair
-.dapters\ohos\deploy_qemu_probe.ps1 -Port 12347 -Binary .dapters\ohosin\hichain_pair   -RemoteName hichain_pair
-.dapters\ohos\deploy_qemu_probe.ps1 -Port 12346 -Binary .dapters\ohosin\softbus_probe  -RemoteName softbus_probe
-.dapters\ohos\deploy_qemu_probe.ps1 -Port 12347 -Binary .dapters\ohosin\softbus_probe  -RemoteName softbus_probe
+.dapters\ohos\deploy_qemu_probe.ps1 -Port 12346 -Binary .dapters\ohosin\hichain_pair -RemoteName hichain_pair
+.dapters\ohos\deploy_qemu_probe.ps1 -Port 12347 -Binary .dapters\ohosin\hichain_pair -RemoteName hichain_pair
+.dapters\ohos\deploy_qemu_probe.ps1 -Port 12346 -Binary .dapters\ohosin\softbus_probe -RemoteName softbus_probe
+.dapters\ohos\deploy_qemu_probe.ps1 -Port 12347 -Binary .dapters\ohosin\softbus_probe -RemoteName softbus_probe
 ```
 
 **脚本位置**：`adapters/ohos/run_qemu_pair.ps1`、`provision_qemu_node.ps1`、`deploy_qemu_probe.ps1`（均已核实存在）
@@ -51,8 +52,8 @@
 ```json
 {
   "started_at": "2026-09-21T22:37:55.2886857+08:00",
-  "kernel":  "D:\\oee-img\\zImage",
-  "rootfs":  "D:\\oee-img\\openeuler-image-qemu-aarch64-20240807202916.rootfs.cpio.gz",
+  "kernel": "D:\\oee-img\\zImage",
+  "rootfs": "D:\\oee-img\\openeuler-image-qemu-aarch64-20240807202916.rootfs.cpio.gz",
   "rootfs_sha256": "194690ee4df41e72d436fcaefaf7cdaddc513da037cb48ff0ff3e8e03ecc5fae",
   "node1": { "pid": 50976, "serial_port": 12346, "serial_log": "...node1.serial.log", "stderr_log": "...node1.stderr.log" },
   "node2": { "pid": 35596, "serial_port": 12347, "serial_log": "...node2.serial.log", "stderr_log": "...node2.stderr.log" }
@@ -75,18 +76,18 @@ adapters/ohos/evidence/qemu-runs/<时间戳>/node2.stderr.log
 ### 3.3 判定产物
 
 | 文件 | 内容 |
-|---|---|
-| `run-20260916-092052/l3-report.json` | L3 判定（`boundary`: openEuler Embedded 22.03 LTS SP4 / DSoftBus 3.1 / 两 QEMU 节点）|
-| `20260921-223749-l4/l4-relay.json` | L4 转述记录（`scope`: Python Agents 在主机、QEMU + DSoftBus 桥只承载报文）|
-| `results/l4-dsoftbus-formal-20261006.json` | 正式 L4 判定（4 条 / 808 字节 / `broadcast_drops=0`）|
+| --- | --- |
+| `run-20260916-092052/l3-report.json` | L3 判定（`boundary`: openEuler Embedded 22.03 LTS SP4 / DSoftBus 3.1 / 两 QEMU 节点） |
+| `20260921-223749-l4/l4-relay.json` | L4 转述记录（`scope`: Python Agents 在主机、QEMU + DSoftBus 桥只承载报文） |
+| `results/l4-dsoftbus-formal-20261006.json` | 正式 L4 判定（4 条 / 808 字节 / `broadcast_drops=0`） |
 
 ## 四、这一格的真实状态
 
 | 必须留下的证据 | 状态 |
-|---|---|
-| 镜像版本 | ✅ **有**（发行版 + 内核 + DSoftBus 版本 + rootfs sha256）|
-| 启动命令 | ✅ **有**（三组 PowerShell 命令，脚本在仓库里）|
-| 运行日志 | ✅ **有**（串口日志 + stderr 日志 + 会话元信息）|
+| --- | --- |
+| 镜像版本 | **有**（发行版 + 内核 + DSoftBus 版本 + rootfs sha256） |
+| 启动命令 | **有**（三组 PowerShell 命令，脚本在仓库里） |
+| 运行日志 | **有**（串口日志 + stderr 日志 + 会话元信息） |
 
 ⇒ **这一格可以标「已完成」。**
 

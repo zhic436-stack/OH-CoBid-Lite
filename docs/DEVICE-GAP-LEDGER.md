@@ -16,9 +16,9 @@
 ## 一、逐条对照（8 条）
 
 | # | 真机会做的验证 | 我们已经有的替代证据 | 真机**会额外**带来什么 | 对结论的影响 |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | 1 | **App 能编译、能安装、能前台运行** | 模拟器（OpenHarmony 7.0.0.105 / API 26）三件都做到；6 个入口**真实触摸**点过；5 张截图存档<br>`docs/evidence/emulator-*.jpeg` · `docs/evidence/E2E-CLICK-EVIDENCE.md` | 真实 SoC 上的启动耗时、真实分辨率下的布局 | **不影响**。我们主张的是「能跑」，不是「跑多快」 |
-| 2 | **原生 C 真的在设备上执行** | 设备日志实测：设备内吞入 **22,599 帧/秒**（8 条连接打满）；复用夹具上 20,000 轮、冷启动基线 **30,100 ns**<br>`docs/evidence/DEVICE-PERFORMANCE.md` | 真实 CPU 频率下的绝对值会变（模拟器是 x86_64 + 翻译层）| **不影响**。我们**不主张**「比 TCP 快」，只主张「经过了原生层」—— 这由日志而非速度证明 |
+| 2 | **原生 C 真的在设备上执行** | 设备日志实测：设备内吞入 **22,599 帧/秒**（8 条连接打满）；复用夹具上 20,000 轮、冷启动基线 **30,100 ns**<br>`docs/evidence/DEVICE-PERFORMANCE.md` | 真实 CPU 频率下的绝对值会变（模拟器是 x86_64 + 翻译层） | **不影响**。我们**不主张**「比 TCP 快」，只主张「经过了原生层」—— 这由日志而非速度证明 |
 | 3 | **DSoftBus 会话能在两台设备间建立** | **没有等价替代。** QEMU 兼容栈那次是**软总线兼容栈**，端点不是原生 App<br>`docs/architecture/CROSS-DEVICE-CLAIMS.md` | 这是唯一能补上「原生 App ⇄ 原生 App 且走 DSoftBus」的东西 | **改变结论** —— 所以它是**明确登记的缺口**，不是可以忽略的那类 |
 | 4 | **真实设备身份（`deviceId` 唯一）** | 模拟器两台都报占位符 `PHONE-001`；设计上 `KeyRecord.device_id` 已留位，`register(rebind_device=...)` 有重绑语义与测试 | 真实的设备身份唯一性 | **不影响设计**，但**无法验证**。我们在威胁模型里把它列为「未防住」 |
 | 5 | **系统密钥库（HUKS）保存密钥** | 当前密钥在内存（`src/ohcobid/transport/keys.py`），支持轮换与代次 | 密钥的硬件保护等级 | **不影响协议结论**，但**部署安全等级更低** —— 明说 |
@@ -77,21 +77,21 @@
 > 只是没人把它列成一张表。**现在列。**
 
 | 面板 | 数据从哪来 | 是不是实时 |
-|---|---|---|
-| 发起一次协商 | 调主机 `/api/run-once` | **实时**（需主机开放该端点）|
+| --- | --- | --- |
+| 发起一次协商 | 调主机 `/api/run-once` | **实时**（需主机开放该端点） |
 | 状态 | 访问结果 / 快照读取结果 | **实时** |
-| 原生层（NAPI / C）| `nativeHello` + `nativeAdd`（设备内调用 C）| **实时** |
-| 原生 TCP 服务端 | `nativeServerStart` 等（设备内起服务端）| **实时** |
+| 原生层（NAPI / C） | `nativeHello` + `nativeAdd`（设备内调用 C） | **实时** |
+| 原生 TCP 服务端 | `nativeServerStart` 等（设备内起服务端） | **实时** |
 | 原生 VDR 状态机 | 设备内跑 C 状态机迁移 | **实时** |
 | 原生并发压测 | `nativeServerBench(8, 200)` —— 8 连接 × 200 帧 | **实时** |
 | 产品路径分帧 | `encodeFrame` 走原生，结果当场比对 | **实时** |
-| 分布式数据服务（ArkData）| `kvSelfTest()`：建库 → 写 → 读回 → 比对 | **实时** |
-| LLM 端点连通性 | 真发一次 HTTPS 请求（401 也算通）| **实时** |
-| 服务端访问记录（取证）| 服务端日志尾部 | **实时** |
+| 分布式数据服务（ArkData） | `kvSelfTest()`：建库 → 写 → 读回 → 比对 | **实时** |
+| LLM 端点连通性 | 真发一次 HTTPS 请求（401 也算通） | **实时** |
+| 服务端访问记录（取证） | 服务端日志尾部 | **实时** |
 | **Transport / 指标** | `ohos-app/entry/src/main/resources/rawfile/overview-snapshot.json` | **随包快照** |
 | **Agent 拓扑** | 同上 | **随包快照** |
 | **Consensus / Lock** | 同上 | **随包快照** |
-| **方法对比（调用次数 / tokens）** | `ohos-app/entry/src/main/resources/rawfile/cost-snapshot.json`（phase2A 管线复现轮）| **随包快照** |
+| **方法对比（调用次数 / tokens）** | `ohos-app/entry/src/main/resources/rawfile/cost-snapshot.json`（phase2A 管线复现轮） | **随包快照** |
 | **任务清单** | `ohos-app/entry/src/main/resources/rawfile/tasks-snapshot.json` | **随包快照** |
 
 **⇒ 界面上每一块的标题就写着来源**：
@@ -124,7 +124,7 @@
 > 这两者的区别很重要：前者是取舍，后者是事实判断，**而我的事实判断错了**。
 
 | 项 | 我原来写的 | 实际可行路径 | 我的误判 |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **端侧 HMAC** | 「不可为」 | `cryptoFramework.createMac('SHA256')` **模拟器就能跑** | 半天工作量，不是不行 |
 | **端侧模型** | 「需要真机」 | **MindSpore Lite 在 x86_64 模拟器能跑** | 工作量大，但不是不能做 |
 | **真实 `deviceId`** | 「无从验证」 | **QEMU 两节点能拿到真 deviceId** | 本机没配 QEMU 双节点，不等于做不到 |

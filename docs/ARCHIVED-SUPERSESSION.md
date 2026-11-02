@@ -22,9 +22,9 @@
 ## 二、解法：不复活，派生
 
 ```
-O_a  (ARCHIVED, exit_reason=budget_exhausted)      ← 永远留在这里，一个字不改
+O_a (ARCHIVED, exit_reason=budget_exhausted) ← 永远留在这里，一个字不改
       ↑ supersedes
-O_b  (OPEN, round=2, 新的 claim + 新的 evidence_ref)  ← 独立的一条异议
+O_b (OPEN, round=2, 新的 claim + 新的 evidence_ref) ← 独立的一条异议
 ```
 
 三件事同时成立：
@@ -37,7 +37,7 @@ O_b  (OPEN, round=2, 新的 claim + 新的 evidence_ref)  ← 独立的一条异
 ## 三、防滥用（四条，都在代码里）
 
 | 规则 | 拒绝的情形 |
-|---|---|
+| --- | --- |
 | 只能从 `ARCHIVED` 派生 | 源异议还在 `OPEN` / `VERIFYING` / `VALIDATED` ⇒ `ValueError` |
 | **代次上限默认 1** | 已经是第 1 代、还要再提第 2 代 ⇒ `ValueError`（"代次超限"） |
 | 内容必须实质不同 | `objection_id` 由内容哈希生成，同一条 claim 会撞回同一个 ID ⇒ `ValueError` |
@@ -52,12 +52,12 @@ O_b  (OPEN, round=2, 新的 claim + 新的 evidence_ref)  ← 独立的一条异
 ## 四、代码位置
 
 | 东西 | 在哪 |
-|---|---|
+| --- | --- |
 | `Objection.supersedes` 字段 | `src/ohcobid/protocol/vdr.py` |
 | `reopen_as_new(...)` | 同上 —— 派生出新异议，原异议不动 |
 | `supersession_depth(obj, by_id)` | 同上 —— 算代次，环与悬空立即报错 |
 | `DEFAULT_MAX_SUPERSESSION_CHAIN` | 同上，值 **1** |
-| 边界测试 | `tests/test_vdr_archived_supersession.py`（11 项）|
+| 边界测试 | `tests/test_vdr_archived_supersession.py`（11 项） |
 
 ## 五、一个刻意的设计选择：状态机没有改
 

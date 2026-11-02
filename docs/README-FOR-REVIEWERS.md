@@ -3,7 +3,7 @@
 材料很多，这里按"你可能想问什么"列出来。每个答案都能点开核对。
 
 | 你可能想问 | 点这里 |
-|---|---|
+| --- | --- |
 | **这个系统在解决什么问题？** | [`../README.md`](../README.md)（一句话 + 战绩 + 架构）· [`../ENGINE-OVERVIEW.md`](../ENGINE-OVERVIEW.md)（引擎一页） |
 | **架构长什么样？** | [`assets/architecture.png`](assets/architecture.png)（14 模块 / 56 功能点，PNG）· [`architecture.md`](architecture/architecture.md) |
 | **你们在鸿蒙上到底做了什么？** | [`HARMONYOS-EVIDENCE.md`](HARMONYOS-EVIDENCE.md)（工程 **105 项** + 契约 15 项 + 逻辑 10 项 + 原生能力 + **已真的编出 HAP 并装进模拟器**） |
@@ -31,9 +31,9 @@
 ## 三条 30 秒自证命令（不需要装任何东西，也不需要网络）
 
 ```bash
-python ohos-app/verify-structure.py     # 鸿蒙工程完整性：105 项
-python ohos-app/contract-test.py        # App 与主机的接口契约：15 项
-node  ohos-app/logic-test.mjs           # App 逻辑层真执行（对随包真实快照）：10 项
+python ohos-app/verify-structure.py # 鸿蒙工程完整性：105 项
+python ohos-app/contract-test.py # App 与主机的接口契约：15 项
+node ohos-app/logic-test.mjs # App 逻辑层真执行（对随包真实快照）：10 项
 ```
 
 ## 评委 5 分钟路径

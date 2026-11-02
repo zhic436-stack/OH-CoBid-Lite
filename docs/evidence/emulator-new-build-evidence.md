@@ -1,9 +1,8 @@
 # 新构建的实机证据（2026-10-25 16:52-16:54）
 
-> ⚠️ **这份记录对应的是 2026-10-25 凌晨的 141.7 KB 构建，已被后续构建取代。**
+> **这份记录对应的是 2026-10-25 凌晨的 141.7 KB 构建，已被后续构建取代。**
 > **（历史记录）** 那次检查时交付包是 **217.9 KB**，sha256 `932ba8685a44c6a11155863f66d9501217c4aa0a65ce24996a535ed13424985f`，见 `docs/DELIVERABLE-HAP-SYNCED.md`。
 > 本文保留作那一次构建的记录。
-
 
 > 这一页记的是**新 HAP**（141.7 KB，含框架网关）装上设备后的真实输出。
 
@@ -29,8 +28,8 @@ start ability successfully.
 ## 三、前台确认
 
 ```
-Mission ID #42  mission name #[#com.ohcobid.lite.terminal:entry:EntryAbility]
-state #FOREGROUND  start time [61019142]
+Mission ID #42 mission name #[#com.ohcobid.lite.terminal:entry:EntryAbility]
+state #FOREGROUND start time [61019142]
 app state #FOREGROUND
 ```
 
@@ -57,8 +56,8 @@ app state #FOREGROUND
 ## 五、还没验证的（如实写）
 
 | 想验什么 | 现状 |
-|---|---|
-| 点「启接收端」起 `BridgeServer` | **点了但坐标算错没命中**（我的正则匹配到了 `hierarchy` 字段而非 `origBounds`）|
+| --- | --- |
+| 点「启接收端」起 `BridgeServer` | **点了但坐标算错没命中**（我的正则匹配到了 `hierarchy` 字段而非 `origBounds`） |
 | 网关 TCP 服务端在 9527 监听 | **未验证** |
 | DSoftBus 会话建立 | **未验证** —— 需要第二台设备 |
 | 「发一帧」真发出去 | **未验证** |

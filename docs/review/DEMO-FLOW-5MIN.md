@@ -12,10 +12,10 @@
 
 ```bash
 git clone <仓库地址> && cd OH-CoBid-Lite
-python -m pytest -q --ignore=tests/test_bridge_channel_evidence.py   --ignore=tests/test_robustness.py --ignore=tests/test_l4_gateway_relay.py   # 约 53 秒
-python tools/check_links.py                                                  # 期望：死链 0，结论 △ 通过
-python ohos-app/verify-structure.py                                          # 87 项
-python ohos-app/contract-test.py                                             # 15 项
+python -m pytest -q --ignore=tests/test_bridge_channel_evidence.py --ignore=tests/test_robustness.py --ignore=tests/test_l4_gateway_relay.py # 约 53 秒
+python tools/check_links.py # 期望：死链 0，结论 △ 通过
+python ohos-app/verify-structure.py # 87 项
+python ohos-app/contract-test.py # 15 项
 ```
 
 - **失败时**：说明是干净 clone 的**首次**运行，直接给评委看 `results/` 里已存的 `e2e.json` 原始数据。
@@ -30,7 +30,7 @@ python ohos-app/contract-test.py                                             # 1
 
 一句话：**简单题上成功率都到顶看不出差别；把题变难，单 Agent 的错误 12 个里头 12 个没人发现（100%），我们一个都没放过。**
 
-> ⚠️ 不要把这句说成「单 Agent 60% 的错误没人发现」—— 0.6000 的分母是**全部运行**，
+> 不要把这句说成「单 Agent 60% 的错误没人发现」—— 0.6000 的分母是**全部运行**，
 > 不是**错误数**。按错误数算是 100%。见 `docs/UNDETECTED-ERROR-TWO-DENOMINATORS.md`。
 
 - **追问「题是不是挑的」**：`datasets/tasks_hard_v1.json` 10 道题全在仓库，`tools/build_hard_tasks.py` 是生成脚本，expected 由代码算出并逐题过 validator 自检。
@@ -39,7 +39,7 @@ python ohos-app/contract-test.py                                             # 1
 ## 3. 只读看板（60 秒）
 
 ```bash
-python tools/dashboard_v2_server.py      # 打开提示的地址
+python tools/dashboard_v2_server.py # 打开提示的地址
 ```
 
 - 「成本对比」页是**已有 artifact 的只读呈现**，不是现场算的；
@@ -48,8 +48,8 @@ python tools/dashboard_v2_server.py      # 打开提示的地址
 ## 4. 真机留证（60 秒）
 
 ```bash
-hdc list targets                          # 应列出设备
-type logs\run-once-audit.jsonl           # 服务端写的审计流水（该文件不入库）
+hdc list targets # 应列出设备
+type logs\run-once-audit.jsonl # 服务端写的审计流水（该文件不入库）
 ```
 
 - **口径**：鸿蒙端是**交互控制台 + 传输通道**，协商在主机侧；**未在 OpenHarmony 真机部署**。
@@ -64,9 +64,9 @@ type logs\run-once-audit.jsonl           # 服务端写的审计流水（该文�
 
 ## 红线（现场绝对不说的话）
 
-1. ❌「900 次实验跑在跨设备上」→ 实际**全部在 loopback**，跨设备由冻结的桥单独主张；
-2. ❌「L4 决策是真实模型在设备上做的」→ **决策是 mock**；
-3. ❌「我们在 OpenHarmony 真机部署了」→ **未部署**；
-4. ❌ 任何百分比 token 节省 → 只给表格与来源。
+1. 「900 次实验跑在跨设备上」→ 实际**全部在 loopback**，跨设备由冻结的桥单独主张；
+2. 「L4 决策是真实模型在设备上做的」→ **决策是 mock**；
+3. 「我们在 OpenHarmony 真机部署了」→ **未部署**；
+4. 任何百分比 token 节省 → 只给表格与来源。
 
 ---

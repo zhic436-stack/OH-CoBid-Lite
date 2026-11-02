@@ -6,7 +6,7 @@
 **验证提交：`ff9af2c` `fix(bridge): normalize payload length across softbus and tty framing`**
 **Git tag：`bridge-channel-v1.0-verified`**
 
-> ⚠️ **2026-10-28 更正：本文及另外十余份文档里写的 `cb285c3` 已不可检出。**
+> **2026-10-28 更正：本文及另外十余份文档里写的 `cb285c3` 已不可检出。**
 >
 > 那个 hash 是**历史重写之前**的编号。重写后同一个提交的 hash 是 **`ff9af2c`** ——
 > 证据是三项都对得上：
@@ -40,7 +40,7 @@
 ## 1. 冻结范围（此后任何实验一律引用本版本，不再改动）
 
 | # | 冻结项 | 实现位置 | 关键约束 |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 1 | DSoftBus LNN 加入与设备信任 | 桥 `StartBus()` / `JoinLNN` / hichain 配对 | 对端需传 peer 的 **auth session port**，不是 5684 |
 | 2 | Session 生命周期 | `CreateSessionServer` / `OpenSession` | 推荐顺序 Create → Publish → Discover → Join → Open → Send |
 | 3 | Listener 存储期 | `static const ISessionListener g_listener` | 交给常驻系统组件的回调结构体**必须长于其持有期**，绝不放函数栈 |
@@ -54,7 +54,7 @@
 判据写在 `adapters/ohos/run_bridge_channel.ps1`，客人侧日志采集提前到判定之前，逐项写入 `verdict.txt`。
 
 | 判据 | 结果 |
-|---|---|
+| --- | --- |
 | OPEN_OK(send_ack=2) | PASS |
 | CALLBACK_ENTER=2 | PASS |
 | CALLBACK_BODY=2 | PASS |
@@ -67,7 +67,7 @@
 ### 数字链（修复前 → 修复后）
 
 | 环节 | 修复前 | 修复后 |
-|---|---|---|
+| --- | --- | --- |
 | `BRIDGE_SEND` | `bytes=113`（含 NUL） | `payload_len=112` |
 | `CALLBACK_ENTER len=` | 113 | 112 |
 | `CALLBACK_BODY` | `frame_bytes=153` | `frame_bytes=152 raw_len=112 normalized_len=112 trim_nul=0` |
@@ -118,7 +118,7 @@
 ## 5. 遗留项（不影响本版本验收，登记备查，不并入 baseline）
 
 | 项 | 定性 | 处理 |
-|---|---|---|
+| --- | --- | --- |
 | `BRIDGE_SESSION_NOT_CONFIRMED outbound=1 last=2` | 诊断态（入站 `SESSION_OPENED` 覆盖全局出站 session id），**非通信正确性问题** | 不并入 baseline；后续单独 `fix(debug): separate inbound/outbound session state` |
 | `[TRAN]head not enough, recv biz head next time.` | DSoftBus 传输层内部日志；NUL 修复后仍存在，证明与业务无关 | 不再追查 |
 | `SCRIPT_EXIT=-1` | 末尾串口辅助脚本的退出码，成功路径脚本本身不 `exit` | 不影响判定 |

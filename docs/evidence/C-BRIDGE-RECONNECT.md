@@ -5,20 +5,20 @@
 
 ---
 
-## 一、缺口到底是什么（先看清楚再改）
+## 一、缺口
 
 读 `adapters/ohos/softbus_bridge.c` 之后，情况比「没做重连」更具体：
 
 | 路径 | 现状 |
-|---|---|
-| **TCP**（`softbus_bridge.c:743-753`）| **能重连** ✓ `while (deadline) { accept → ServeClient → close → 回到 accept }` |
-| **tty / 串口**（`:718-724`）| **不能** ✗ `ServeClient` 返回后直接 `StopDiscovery` / `UnPublish` / `RemoveSessionServer` / `return 0` —— 桥就死了 |
+| --- | --- |
+| **TCP**（`softbus_bridge.c:743-753`） | **能重连** `while (deadline) { accept → ServeClient → close → 回到 accept }` |
+| **tty / 串口**（`:718-724`） | **不能** `ServeClient` 返回后直接 `StopDiscovery` / `UnPublish` / `RemoveSessionServer` / `return 0` —— 桥就死了 |
 
 还有一处更隐蔽的：
 
 | 位置 | 问题 |
-|---|---|
-| `:625-628` | **一个坏帧就 `return`** —— `length == 0 \|\| length >= MAX_FRAME` 直接退出整个 `ServeClient` |
+| --- | --- |
+| `:625-628` | **一个坏帧就 `return`** —— `length == 0 \ | \ | length >= MAX_FRAME` 直接退出整个 `ServeClient` |
 
 所以串口上只要收到一段长度非法的垃圾，整条桥就没了。
 **这两条才是「C 桥侧未做」的真内容。**
@@ -35,7 +35,7 @@ DSoftBus 会话、listener 存储期、发送缓冲所有权、回调→tty 转�
 ## 三、做出来的东西
 
 | 文件 | 内容 |
-|---|---|
+| --- | --- |
 | `adapters/ohos/bridge_resilience.h` | 接口与设计说明 |
 | `adapters/ohos/bridge_resilience.c` | `BridgeReadFrame()` —— 带重连语义的整帧读取 |
 | `adapters/ohos/test_bridge_resilience.c` | 宿主机测试，**16 项检查全过** |
@@ -45,10 +45,10 @@ DSoftBus 会话、listener 存储期、发送缓冲所有权、回调→tty 转�
 ### 行为
 
 | 情形 | 旧实现 | 新实现 |
-|---|---|---|
-| `read` 返回 EOF（tty 上无客户端接入，常态）| 直接退出 | **指数退避后重试**（100ms → 200ms → 400ms，封顶 1s） |
-| 帧长度非法（0 或超长）| **整条桥 `return`** | **跳过这一个帧头继续读** |
-| 持续失步（连续 5 个坏帧）| —— | 判 `BRIDGE_FRAME_FATAL`，由调用方重建连接 |
+| --- | --- | --- |
+| `read` 返回 EOF（tty 上无客户端接入，常态） | 直接退出 | **指数退避后重试**（100ms → 200ms → 400ms，封顶 1s） |
+| 帧长度非法（0 或超长） | **整条桥 `return`** | **跳过这一个帧头继续读** |
+| 持续失步（连续 5 个坏帧） | —— | 判 `BRIDGE_FRAME_FATAL`，由调用方重建连接 |
 | 到 deadline | 退出 | 返回 `BRIDGE_FRAME_DEADLINE`（正常收工） |
 
 ### 一个刻意的「不做」
@@ -81,7 +81,7 @@ DSoftBus 会话、listener 存储期、发送缓冲所有权、回调→tty 转�
 ### 工具链现状（2026-10-26 实测）
 
 | 项 | 状态 |
-|---|---|
+| --- | --- |
 | `aarch64-linux-gnu-gcc` / `zig` / `clang` / `gcc` 在 PATH | **全部没有** |
 | `.codex-build/zig/zig-x86_64-windows-0.16.0/zig.exe` | **已补上**（本次下载 92.7 MB，`.gitignore` 已排除） |
 | `.codex-build/oee-toolchain/sysroots/aarch64-openeuler-linux` | **仍缺** ← 唯一的阻塞 |

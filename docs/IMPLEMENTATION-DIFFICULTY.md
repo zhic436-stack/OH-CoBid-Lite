@@ -11,11 +11,11 @@
 ## 先看规模
 
 | 层 | 文件 | 行数 | 是什么 |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `engine/` | **414** | **66,441** | 多智能体编排引擎本体：计划锁、认领、验收、恢复、上下文管理 |
 | `src/ohcobid/` | 61 | 10,247 | 协议核心：协商、异议、证据门控、传输 |
 | `tests/` | 54 | 8,822 | Python 测试 |
-| `tools/` | 49 | 9,183 | 闸门脚本（推送前 8 道、结构检查、跨文档一致性……）|
+| `tools/` | 49 | 9,183 | 闸门脚本（推送前 8 道、结构检查、跨文档一致性……） |
 | **原生 C** | 13 | 2,941 | 编解码、TCP 服务端、VDR 状态机、DFX |
 | **ArkTS** | 29 | 3,896 | 鸿蒙侧应用与框架 |
 | **合计** | **682** | **114,431** | |
@@ -35,10 +35,10 @@
 分帧格式是 `[4 字节大端长度][UTF-8 体]`。它有三份实现：
 
 | 语言 | 位置 | 用途 |
-|---|---|---|
+| --- | --- | --- |
 | Python | `src/ohcobid/transport/dsoftbus.py` | 主机侧与测试 |
 | ArkTS | `DSoftBusGateway.ets` | 鸿蒙应用侧 |
-| C | `frame_codec.c` | 原生层（当前产品路径）|
+| C | `frame_codec.c` | 原生层（当前产品路径） |
 
 **难点**：任何一份的字节序写错，对端就会把长度读成天文数字然后卡死 ——
 **而且故障表现是「偶发解析失败」，不是崩溃**，极难定位。
@@ -69,7 +69,7 @@ ArkTS 越界会立即报错；**C 越界只是悄悄污染内存**，等到某�
 两处踩过，修法都是**等**，不是放宽断言：
 
 | 位置 | 现象 | 根因 |
-|---|---|---|
+| --- | --- | --- |
 | 原生服务端压测 | `frames_out` 应 ≥1，实为 0 | 计数在 `write` 返回**之后**才自增 |
 | 双节点中继 | `local_delivered` 应 ≥2，实为 1 | 计数在 ACK 到达**之后**才更新 |
 
@@ -81,7 +81,7 @@ ArkTS 越界会立即报错；**C 越界只是悄悄污染内存**，等到某�
 这个项目里栽过**三次**同一个坑：
 
 | 第几次 | 表现 | 修法 |
-|---|---|---|
+| --- | --- | --- |
 | 1 | 缺 `python-docx` 时两条 md↔docx 检查整段不执行 | 打显式 FAIL |
 | 2 | `pytest --collect-only` 这个版本不打总数行，硬检查返回 `None` 静默跳过 | 改成 per-file 求和 |
 | 3 | `if hap.is_file():` —— HAP 不在时整块检查消失 | 先判缺失并报红 |
@@ -100,9 +100,9 @@ ArkTS 越界会立即报错；**C 越界只是悄悄污染内存**，等到某�
 评审第 2、3、4 条问的是「为什么不做」。这些不是没做，是**做了、不通**：
 
 | 想做的事 | 试了什么 | 结果 |
-|---|---|---|
-| **第三方后台服务** | `AppServiceExtensionAbility` 三种写法；又查了 SDK 标注（只有 `@stagemodelonly` + `@since 20`）、设备 API（26）、模型（stage/phone）| **三条全满足仍报 `Capability not support.`** —— 镜像的 bundle 服务没实现这个类型 |
-| **两台模拟器 DSoftBus** | 三条路径（直连 / 中继 / hichain 互信）| 两台各自 NAT，**会话与互信绑定都建不起来** |
+| --- | --- | --- |
+| **第三方后台服务** | `AppServiceExtensionAbility` 三种写法；又查了 SDK 标注（只有 `@stagemodelonly` + `@since 20`）、设备 API（26）、模型（stage/phone） | **三条全满足仍报 `Capability not support.`** —— 镜像的 bundle 服务没实现这个类型 |
+| **两台模拟器 DSoftBus** | 三条路径（直连 / 中继 / hichain 互信） | 两台各自 NAT，**会话与互信绑定都建不起来** |
 | **自定义 System Ability / HDF 驱动** | —— | 需改系统镜像、重编内核，**本机没有这条构建链** |
 | **真机验证** | —— | **没有设备** |
 
@@ -131,12 +131,12 @@ def count(sub, exts):
                 n += 1
                 l += sum(1 for _ in open(os.path.join(dp, fn), encoding="utf-8", errors="ignore"))
     return n, l
-print("engine  ", count("engine", {".py"}))
-print("src     ", count("src", {".py"}))
-print("tests   ", count("tests", {".py"}))
-print("tools   ", count("tools", {".py"}))
+print("engine ", count("engine", {".py"}))
+print("src ", count("src", {".py"}))
+print("tests ", count("tests", {".py"}))
+print("tools ", count("tools", {".py"}))
 print("native C", count("ohos-app/ohcobid-framework/src/main/cpp", {".c",".h",".cpp"}))
-print("arkts   ", count("ohos-app", {".ets"}))
+print("arkts ", count("ohos-app", {".ets"}))
 PY
 ```
 

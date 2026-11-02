@@ -27,7 +27,7 @@ name / seeds / task_count / methods / runs / summary / calibration / network / m
 **核实结果**：`results/l4-dsoftbus-formal-20261006.json` 里
 
 ```
-G0_single: mean_total_tokens = 6,  mean_duration_ms = 0.057, mean_llm_calls = 1
+G0_single: mean_total_tokens = 6, mean_duration_ms = 0.057, mean_llm_calls = 1
 G1_independent: mean_total_tokens = 18, mean_duration_ms = 0.107, mean_llm_calls = 3
 ```
 
@@ -51,11 +51,11 @@ G1_independent: mean_total_tokens = 18, mean_duration_ms = 0.107, mean_llm_calls
 ## 我们补了什么、没补什么
 
 | 项 | 处理 |
-|---|---|
-| `h20-*` 批次的元信息 | ✅ 已完整（`git_commit` / `bridge_tag` / `transport`）|
-| 900 次主实验的元信息 | ❌ **不补**（补写即伪造），在本文与 `REPRODUCE.md` 登记缺口 |
-| L4 的 mock 性质 | ✅ 已在 README、本文、`PERFORMANCE-STABILITY.md` 三处写明 |
-| 提示词版本号 | ❌ 不存在，只能靠 `git_commit` 定位（见 `REPRODUCE.md` 第六章）|
+| --- | --- |
+| `h20-*` 批次的元信息 | 已完整（`git_commit` / `bridge_tag` / `transport`） |
+| 900 次主实验的元信息 | **不补**（补写即伪造），在本文与 `REPRODUCE.md` 登记缺口 |
+| L4 的 mock 性质 | 已在 README、本文、`PERFORMANCE-STABILITY.md` 三处写明 |
+| 提示词版本号 | 不存在，只能靠 `git_commit` 定位（见 `REPRODUCE.md` 第六章） |
 
 ## 怎么读这两份 900 次文件才对
 

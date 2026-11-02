@@ -9,21 +9,21 @@
 ## 一、数据集
 
 | 项 | 值 |
-|---|---|
+| --- | --- |
 | 文件 | `datasets/gsm8k-20.json` |
-| 来源 | GSM8K test（`openai/grade-school-math`）|
-| 题数 | 20（共 1319 题里取前 20）|
+| 来源 | GSM8K test（`openai/grade-school-math`） |
+| 题数 | 20（共 1319 题里取前 20） |
 | sha256 | `421137b7edfe41e4283b2841c8c4d6775e34ac38393ba0fb63bca4cc0c74186c` |
-| 判分 | `numeric_exact`（取最终数字精确比较）|
-| 下载方式 | `curl -C -` 断点续传 5 次累积到 732 KB（直连/镜像/CDN 均失败）|
+| 判分 | `numeric_exact`（取最终数字精确比较） |
+| 下载方式 | `curl -C -` 断点续传 5 次累积到 732 KB（直连/镜像/CDN 均失败） |
 
 ## 二、结果（真模型 deepseek-chat，seed=1，20 题）
 
 | 方法 | 成功率 | tokens | 调用 |
-|---|---|---|---|
-| `G0_single` | **0.7000**（14/20）| 126.8 | 1 |
-| **`G1_independent`（投票）** | **0.8000**（16/20）| 384.9 | 3 |
-| `G3_ohcobid_full` | **0.7500**（15/20）| **126.8** | **1** |
+| --- | --- | --- | --- |
+| `G0_single` | **0.7000**（14/20） | 126.8 | 1 |
+| **`G1_independent`（投票）** | **0.8000**（16/20） | 384.9 | 3 |
+| `G3_ohcobid_full` | **0.7500**（15/20） | **126.8** | **1** |
 
 ## 三、三条结论
 
@@ -45,7 +45,7 @@
 ### 3. G3 的 5 个错答**全部被 `lock_disputed`**
 
 | 题 | G3 答 | decision |
-|---|---|---|
+| --- | --- | --- |
 | `gsm8k_08` | 140 | **lock_disputed** |
 | `gsm8k_11` | 294 | **lock_disputed** |
 | `gsm8k_12` | 594 | **lock_disputed** |
@@ -54,7 +54,7 @@
 
 ⇒ **在外部基准上，「错不上路」依然成立** —— 5 个错答没有一个进入执行。
 
-> ⚠️ **但这个「全被拦下」是恒等式，不是检测能力**：本项目的 checker 与评分器
+> **但这个「全被拦下」是恒等式，不是检测能力**：本项目的 checker 与评分器
 > 调用**同一个** `run_validator`、同一份 `task.expected`。所以「评分器判错 ⇒ checker 反对」
 > 是结构保证。它说明的是「**错误不会静默通过**」，不是「检出了多少」。
 > 真正的检测能力只有 A3 实验能给出（人为削弱校验器，`gap = 0.667`）。
@@ -62,10 +62,10 @@
 
 ## 四、必须说清的边界（GLM 提的四条我全接受）
 
-1. **必须跑真实模型** ✅ 本表是真模型（deepseek-chat），不是 mock；
+1. **必须跑真实模型** 本表是真模型（deepseek-chat），不是 mock；
 2. **能说什么**：任务与答案均来自 GSM8K 公开集、判分为数值精确匹配、非本项目自建；
-3. **不能说什么**：❌「在外部基准上验证了机制优势」—— n=20、单 seed，只到方向性强度；
-   ❌「G3 在外部基准上最准」—— **投票比它准**；
+3. **不能说什么**：「在外部基准上验证了机制优势」—— n=20、单 seed，只到方向性强度；
+   「G3 在外部基准上最准」—— **投票比它准**；
 4. **限定范围**：这是「外部基准（**数学类**）」，不是无上限定的「外部基准」——
    我们的 6 类任务集只覆盖了 **1 类**的外部对照。
 
@@ -80,7 +80,7 @@
 
 ```bash
 # 数据集（需先有 gsm8k_raw.jsonl，见 tools/build_external_benchmark.py）
-python tools/build_external_benchmark.py --verify     # 校验 sha256
+python tools/build_external_benchmark.py --verify # 校验 sha256
 
 # 实验
 PYTHONPATH=src python -m ohcobid.experiments --real --env-file .env \

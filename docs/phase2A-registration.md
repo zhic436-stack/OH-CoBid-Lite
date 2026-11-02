@@ -14,7 +14,7 @@
 ## 预登记参数
 
 | 项 | 值 |
-|---|---|
+| --- | --- |
 | 任务数 | 30（6 类 x 5 实例，数据集 sha256 e2502ef0…933e，与主实验同一份） |
 | 方法 | G0_single / G1_independent / G2_debate / G3_ohcobid_full / G3_ohcobid_no_cross_check / G3_ohcobid_no_calibration |
 | seed | 0（**单 seed，不临时增加**） |

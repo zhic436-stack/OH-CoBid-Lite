@@ -2,7 +2,7 @@
 ## 一眼看到底（六个数字，全部可可核验）
 
 | 数字 | 含义 | 证据 |
-|---|---|---|
+| --- | --- | --- |
 | **24 / 24** | 真实模型上走完完整自主生命周期：全部必需任务 DONE → `PROJECT SUCCESS` → 只读闭包审计 R1–R11 全过；ReviewGate 真实裁决 `[1,1,1,1]`；终态只提交一次 | [`engine/EVIDENCE-RUNS/r191/closure-24of24.log`](engine/EVIDENCE-RUNS/r191/closure-24of24.log) |
 | **709 passed** | `canonical pytest -q`（无 `--ignore`/`skip`） | 同上闭包日志第一行 |
 | **808 字节 / 零丢包** | 跨节点真实通信：DSoftBus 正式 run 中 G3 实发 4 条消息 / 808 字节，`broadcast_drops = 0`，`criteria_passed = true` | [`results/l4-dsoftbus-formal-20261006.json`](results/l4-dsoftbus-formal-20261006.json) |
@@ -23,7 +23,7 @@
 ## 2. 它解决的三个真问题
 
 | 问题 | 机制 |
-|---|---|
+| --- | --- |
 | 多个 Agent 说一样，不等于对 | **共享事实，不共享脑子**：同轮 critic 互不可见 + 强制**异构模型家族** |
 | 「没被反对」被误当成「已解决」 | **异议必须带证据**，无证据的反对永不生效；不要求达成共识，只要求**每条有效反对都被解决** |
 | 「模型说完成」≠ 完成 | **程序控制秩序与权限，模型只提供认知**：Plan Lock → Review Gate 权限分离 |
@@ -53,7 +53,7 @@
 ## 4. 底座三层与关键不变量
 
 | 模块 | 职责 | 不变量 |
-|---|---|---|
+| --- | --- | --- |
 | `gateway.py` | 统一调用契约 | `call()` 永远返回 envelope、不抛；失败带 `error.kind` |
 | `registry.py` | AI 人才库（能力/family/成本/健康 四维） | **必须真的通过一次最小 completion 才能进 `AVAILABLE`** |
 | `team_builder.py` | 任务入口 + 三级调度 + 动态组队 | Critic 必须来自**与 Planner 不同的模型家族**，且 Critic 之间两两不同 |
@@ -132,7 +132,7 @@ CLI 入口形态唯一、每条已解决的异议都要有 `coverage` 指派。
 ## 5. 实验与 OpenHarmony 方向（同一作品的两条线）
 
 | 线 | 结论 | 证据 |
-|---|---|---|
+| --- | --- | --- |
 | **实验线** | 30 任务 × 5 seed × 6 方法 = **900 次**主实验；`G3 1.000 / 1 次调用 / 170.0 tokens`，`G2 Debate 1.000 / 6 次 / 1413.4` | `deliverables/converged-submission-rc2/docs/RC2-EXPERIMENT-CLAIMS.md` |
 | **OpenHarmony 兼容栈** | L3：hichain 信任 + CoAP 发现 + 双向定向载荷 `verified=true`；L4 最小 G3：`criteria_passed=true`（**mock 决策**） | `adapters/ohos/evidence/qemu-runs/*`、`results/l4-dsoftbus-formal-20261006.json` |
 
@@ -151,7 +151,7 @@ python -m pytest -q
 
 # 2) 三模式离线演示（不联网、不调模型），收敛提交包内
 cd deliverables/converged-submission-rc2
-python demo/run_demo.py --mode A   # B / C 同理
+python demo/run_demo.py --mode A # B / C 同理
 ```
 
 > 引擎侧的运行命令与其前置条件见 `engine/README.md` 与 `engine/docs/`；OpenHarmony 侧的 QEMU 复现步骤见

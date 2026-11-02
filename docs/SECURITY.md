@@ -8,12 +8,12 @@
 **结论：没有。** 实测三项：
 
 | 检查 | 方法 | 结果 |
-|---|---|---|
+| --- | --- | --- |
 | 工作区文件内容 | 正则扫 `sk-…` / `AKIA…` / `ghp_…` / `key.secret` 四种模式 | 命中 **4 处，全部在本地 `.env`** |
-| `.env` 是否被跟踪 | `git ls-files .env` | **未跟踪** ✓ |
-| `.env` 是否进过历史 | `git log --all -- .env` | **0 条提交** ✓ |
-| 历史里涉及 env/secrets 的路径 | `git rev-list --all --objects` 过滤 | **只有 `.env.example`** ✓ |
-| `.env.example` 内容 | 读取 | `DEEPSEEK_API_KEY=`（**空值**）✓ |
+| `.env` 是否被跟踪 | `git ls-files .env` | **未跟踪** |
+| `.env` 是否进过历史 | `git log --all -- .env` | **0 条提交** |
+| 历史里涉及 env/secrets 的路径 | `git rev-list --all --objects` 过滤 | **只有 `.env.example`** |
+| `.env.example` 内容 | 读取 | `DEEPSEEK_API_KEY=`（**空值**） |
 
 ⇒ **本地 `.env` 里的 4 个 key 从未被提交**，公开仓库里没有任何真实凭据。
 
@@ -34,9 +34,9 @@
 代码位置：`src/ohcobid/llm/openai_compatible.py`
 
 | 机制 | 实现 |
-|---|---|
-| 超时 | `timeout: float = 60.0`（可配置）|
-| 重试退避 | `retry_backoff: float = 1.0`（指数退避）|
+| --- | --- |
+| 超时 | `timeout: float = 60.0`（可配置） |
+| 重试退避 | `retry_backoff: float = 1.0`（指数退避） |
 | 失败统一包装 | 超时、限流、网络中断都变成 `LLMResponse.error`，由基类捕获 |
 | 上层记账 | 统一按 **F3 Execution Error** 记账 |
 
@@ -64,11 +64,11 @@ if execution_error is not None:
 ## 四、断网 / 超时 / 额度不足时的表现
 
 | 条件 | 系统行为 | 能否诊断 |
-|---|---|---|
-| 断网 | `LLMResponse.error` 带 `kind`，任务记为 `F3_EXECUTION` | ✅ 看 `error_kind` |
-| API 超时（>60s）| 同上 | ✅ |
-| 额度不足 | 服务端返回错误 → `LLMResponse.error` | ✅ |
-| 传输中断（设备侧）| `recv(timeout)` 返回 `None` → `CheckStatus.DISPUTED` + trace「未收到结果（F3）」| ✅ trace 里能看到 |
+| --- | --- | --- |
+| 断网 | `LLMResponse.error` 带 `kind`，任务记为 `F3_EXECUTION` | 看 `error_kind` |
+| API 超时（>60s） | 同上 | 是 |
+| 额度不足 | 服务端返回错误 → `LLMResponse.error` | 是 |
+| 传输中断（设备侧） | `recv(timeout)` 返回 `None` → `CheckStatus.DISPUTED` + trace「未收到结果（F3）」 | trace 里能看到 |
 
 **这四种情况的共同点：都不会静默成功。**
 
@@ -83,7 +83,7 @@ if execution_error is not None:
 ## 六、演示时的降级预案
 
 | 风险 | 预案 |
-|---|---|
+| --- | --- |
 | 现场 API 不可用 | `tools/demo_g3.py` 是**离线**的（零模型调用），演示走它 |
 | 网络断 | 演示视频可离线播放；截图与终端日志已入库 |
 | 额度耗尽 | 离线演示不受影响；真实实验需要重新充值，不在演示链路上 |
@@ -95,8 +95,8 @@ if execution_error is not None:
 grep -rIlE "sk-[A-Za-z0-9]{20,}" --exclude-dir=.git . || echo "无命中"
 
 # 2) 确认 .env 从未提交
-git log --all --oneline -- .env        # 应为空
+git log --all --oneline -- .env # 应为空
 
 # 3) 确认 .env.example 是空值
-grep DEEPSEEK_API_KEY .env.example      # 应为 DEEPSEEK_API_KEY=
+grep DEEPSEEK_API_KEY .env.example # 应为 DEEPSEEK_API_KEY=
 ```

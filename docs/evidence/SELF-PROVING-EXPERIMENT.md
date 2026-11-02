@@ -2,7 +2,7 @@
 
 > **这一页回答评审 Gemini 第 7 条**：「checker 与评分器是同一个函数 ⇒ 漏检率 0 是恒等式」。
 >
-> ⚠️ **先纠正一个我自己写错的说法**：早先几份文档里写过「主实验用的是 GSM8K」——
+> **先纠正一个我自己写错的说法**：早先几份文档里写过「主实验用的是 GSM8K」——
 > **不对**。主实验（`real_5seeds_*` 与 `main-with-meta`）的任务类别是
 > `math / constraint / resource / extraction / conflict / planning`，**都是本项目自己的合成任务**。
 > GSM8K 只是单独一个 `gsm8k-s1` 外部基准批次（60 条）。
@@ -23,9 +23,9 @@
   "task_id": "hard_math_01",
   "method": "G0_single",
   "seed": 1,
-  "input":   { "category": "math", "prompt": "…", "task_id": "hard_math_01" },
+  "input": { "category": "math", "prompt": "…", "task_id": "hard_math_01" },
   "expected": { "answer": 405 },
-  "result":  { "answer_text": "{\"answer\":568}", … },   ← 模型原始输出
+  "result": { "answer_text": "{\"answer\":568}", … }, ← 模型原始输出
   "metrics": { "correct": false, "error_kind": "F4_verifiable", … }
 }
 ```
@@ -63,7 +63,7 @@
 ### 3.0 按批次（**这是最重要的一张表**）
 
 | 批次 | 文件数 | 可判 | 一致 | 误杀 | 漏过 | 一致率 |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | **`main-with-meta`（主实验，30 题 × 3 方法）** | 90 | 60 | **60** | **0** | **0** | **100.0%** |
 | **`ablation-2x2-*`（消融，6 个种子）** | 468 | 468 | **460** | 6 | 2 | **98.3%** |
 | `h20-*`（20 题切片） | 360 | 216 | 192 | 23 | 1 | **88.9%** |
@@ -79,13 +79,13 @@
 3. **`h20` 只有 88.9%** —— 那是 20 道更难的题，判错率更高，如实留着；
 4. **`gsm8k-s1` 60 条一条都判不了** —— 算术应用题要重算才能验，没有第二个独立解法。
 
-⚠️ **主实验的 900 次运行没有逐任务文件**（只有 `metrics` 汇总），
+ **主实验的 900 次运行没有逐任务文件**（只有 `metrics` 汇总），
 所以那 900 次**没法**这样重评。上面 `main-with-meta` 是同一套任务、3 个方法的 90 条。
 **这不是 900 次的替代品，而是「同一任务集上独立校验可行」的证据。**
 
 ### 3.1 按类别（修完 bug 之后）
 
-> **⚠️ 2026-10-27 更正：下表 `math` 那一行的「误杀 33」不是判错，是「判不了」。**
+> ** 2026-10-27 更正：下表 `math` 那一行的「误杀 33」不是判错，是「判不了」。**
 >
 > `_prove_math` 只支持二元运算（`a op b`），而多步计算题的 `metadata`
 > 没有 `operands`/`operator` —— 于是它每次都返回「无法重算」。
@@ -103,17 +103,17 @@
 > 那些 prover 的 metadata 是齐的。
 
 | 类别 | 一致 | 误杀 | 漏过 | 不可判 | 一致率 |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | `linear` | 46 | 0 | 0 | 0 | **100%** |
 | `planning` | 15 | 0 | 0 | 0 | **100%** |
 | `constraint` | 240 | 0 | 1 | 0 | **99.6%** |
 | `resource` | 224 | 15 | 2 | 0 | **92.9%** |
 | `knapsack` | 42 | 0 | 4 | 0 | **91.3%** |
 | `math` | 272 | 33 | 0 | 0 | **89.2%** |
-| `conflict` | — | — | — | 91 | 不可判（structure_only，设计如此）|
-| `extraction` | — | — | — | 137 | 不可判（metadata 缺 `source_text`）|
+| `conflict` | — | — | — | 91 | 不可判（structure_only，设计如此） |
+| `extraction` | — | — | — | 137 | 不可判（metadata 缺 `source_text`） |
 | **`external_gsm8k`** | — | — | — | **60** | **不可判（主实验就是这一类）** |
-| `set` | — | — | — | 46 | 不可判（`raw.both` 就是答案，用它循环论证）|
+| `set` | — | — | — | 46 | 不可判（`raw.both` 就是答案，用它循环论证） |
 | `trap_*` | — | — | — | 36 | 不可判 |
 
 **合计：一致 839 / 可对比 894 = 93.8%。**
@@ -221,5 +221,5 @@ for fp in glob.glob("results/**/e2e_tasks/*.json", recursive=True):
     off = bool(r["metrics"]["correct"])
     ok, kind, _ = self_prove(t, r["result"]["answer_text"])
     c["不可判" if kind != "self_proved" else ("一致" if off == ok else "分歧")] += 1
-print(c)   # 一致 839 / 分歧 55 / 不可判 370
+print(c) # 一致 839 / 分歧 55 / 不可判 370
 ```

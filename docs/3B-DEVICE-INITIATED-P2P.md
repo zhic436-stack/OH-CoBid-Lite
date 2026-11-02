@@ -6,11 +6,11 @@
 ## 一、链路
 
 ```
-设备 5555 (A)                                     设备 5557 (B)
-   │                                                  │
-   │  socket.constructTCPSocketInstance()             │
-   │  connect("10.0.2.2", 29532)                      │
-   └──────────────► hdc fport tcp:29532              │
+设备 5555 (A) 设备 5557 (B)
+   │ │
+   │ socket.constructTCPSocketInstance() │
+   │ connect("10.0.2.2", 29532) │
+   └──────────────► hdc fport tcp:29532 │
                     ──► 设备 5557 的 127.0.0.1:9527 ◄─┘
                     （BridgeServer 监听的端口）
 ```
@@ -21,9 +21,9 @@
 ## 二、协议
 
 | 帧 | 方向 | 内容 |
-|---|---|---|
+| --- | --- | --- |
 | `ping_peer` | 主机 → A | `{claim:"10.0.2.2", session_port:29532, task, seed, agent}` |
-| `deliver` | A → B | A 自己构造并发送（设备发起！）|
+| `deliver` | A → B | A 自己构造并发送（设备发起！） |
 | `delivered_ok` | B → A | B 用自己的本地 Agent 算的 bid |
 | `ping_peer_ok` | A → 主机 | `{ok:true, from:"agent_B", claim:"0.858105"}` |
 
@@ -47,15 +47,15 @@
 
 ```python
 random.Random("5|agent_B|route-decision").uniform(-0.1, 0.1) = -0.09189489498499198
-clip(0.95 + (-0.09189...))                                   = 0.858105105015008  → bid 0.858105 ✅
+clip(0.95 + (-0.09189...)) = 0.858105105015008 → bid 0.858105
 ```
 
 **逐位一致。**
 
 ## 四、这比上一轮强在哪
 
-| | 上一轮（主机中继）| 这一轮（设备发起）|
-|---|---|---|
+| | 上一轮（主机中继） | 这一轮（设备发起） |
+| --- | --- | --- |
 | 谁发起连接 | 主机 | **设备自己** |
 | 主机角色 | 编排 + 转发 | **只做 TCP 端口转发（路由器）** |
 | 协议在谁之间 | 主机↔A、主机↔B | **A↔B 直连** |
@@ -64,10 +64,10 @@ clip(0.95 + (-0.09189...))                                   = 0.858105105015008
 ## 五、仍然没验证什么（必须说清）
 
 | 项 | 状态 |
-|---|---|
-| **传输层是 DSoftBus** | ❌ 是 `hdc fport` + TCP |
-| **两台设备互相「发现」** | ❌ 发现仍为空 |
-| **跨机（两台物理主机）** | ❌ 两台模拟器在同一台主机上 |
+| --- | --- |
+| **传输层是 DSoftBus** | 是 `hdc fport` + TCP |
+| **两台设备互相「发现」** | 发现仍为空 |
+| **跨机（两台物理主机）** | 两台模拟器在同一台主机上 |
 
 **所以这是「真实双设备 + 设备发起的 TCP 直连」，不是「鸿蒙分布式软总线跨设备」。
 深度记 L3，不是 L4。**
@@ -79,10 +79,10 @@ clip(0.95 + (-0.09189...))                                   = 0.858105105015008
 `tcp.connect()` 的参数是 `TCPConnectOptions`，其中 **`address` 是 `NetAddress` 对象而不是字符串**：
 
 ```typescript
-// ✗ 编译报 "Type 'string' is not assignable to type 'NetAddress'"
+// 编译报 "Type 'string' is not assignable to type 'NetAddress'"
 await tcp.connect({ address: host, port: port, family: 1 });
 
-// ✓
+//
 await tcp.connect({ address: { address: host, port: port, family: 1 }, timeout: 3000 });
 ```
 
@@ -91,8 +91,8 @@ await tcp.connect({ address: { address: host, port: port, family: 1 }, timeout: 
 ## 七、证据
 
 | 文件 | 内容 |
-|---|---|
-| `results/device-initiated-p2p.json` | 机器可读（含 Python 验算 + diff_count=0）|
+| --- | --- |
+| `results/device-initiated-p2p.json` | 机器可读（含 Python 验算 + diff_count=0） |
 | `docs/evidence/hilog-device-initiated-p2p-20261025.txt` | 两台 hilog |
 | `docs/3B-CROSS-NODE-AGENT-REAL.md` | 上一轮：主机中继版 |
 | `docs/C14-C15-DUAL-EMULATOR-RESULT.md` | DSoftBus 走不通的证明 |

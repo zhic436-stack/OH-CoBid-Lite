@@ -549,76 +549,47 @@ for _md in ROOT.rglob("*.md"):
             _bad2.append(_rel)
 check("全仓提 undetected 时必须带口径说明",
       ("；".join(_bad2[:3]) if _bad2 else "0 处"), not _bad2)
-# ── 13. 提交材料检查报告里的检查项数字必须与实跑一致 ─────────────
-#: 2026-10-26 发现：`deliverables/提交材料检查报告.md` 还写着
-#: 「结构检查 87 项」「离线单测 363 项」，而实际是 104 与 506。
-#: 这份报告列出了「检查器实跑结果」的原始输出，评委照着跑就会发现数字对不上。
-#: 这里直接跑 verify-structure 与 pytest --collect-only，把数字和报告对齐。
-import subprocess as _sp
-import sys as _sys
+# ── 13.（2026-11-03 移除）提交材料检查报告的数字核对 ──────────────
+#: 这条检查原来核对 `deliverables/提交材料检查报告.md` 里声明的检查项数字。
+#:
+#: **移除原因**：那份报告是内部自查记录，公开仓库里不该有，已删除。
+#: 检查对象不在了，这条检查就没有意义。
+#:
+#: **不采用「让它静默跳过」的做法**：它原来的写法是
+#: `if _report.is_file() and _ver.is_file():` —— 文件不在就不跑、也不报。
+#: 这正是本仓库 `docs/IMPLEMENTATION-DIFFICULTY.md` 记下的反模式：
+#: 「检查会静默失效，而『没跑』和「通过」长得一样」。
+#: 所以整条删掉，并把理由写在这里，而不是留一个永远为真的空检查。
 
-_report = ROOT / "deliverables" / "提交材料检查报告.md"
-_ver = ROOT / "ohos-app" / "verify-structure.py"
-if _report.is_file() and _ver.is_file():
-    _rtxt = _report.read_text(encoding="utf-8")
-    # 结构检查数
-    _p = _sp.run([_sys.executable, str(_ver)], cwd=ROOT, capture_output=True, text=True,
-                 encoding="utf-8", errors="replace")
-    _m = _re.search(r"checks=(\d+) failed=(\d+)", _p.stdout or "")
-    _struct = int(_m.group(1)) if _m else -1
-    # 同样从文本解析，不写死允许值（理由见下面测试数那条的注释）
-    _ms = _re.search(r"checks=(\d+) failed=(\d+)", _rtxt)
-    _declared = _ms.group(1) if _ms else "?"
-    _declared_failed = _ms.group(2) if _ms else "?"
-    check("检查报告里的结构检查数 == 实跑",
-          f"报告 checks={_declared} failed={_declared_failed} / 实跑 checks={_struct}",
-          _declared == str(_struct) and _declared_failed == "0")
-    # 测试数
-    _q = _sp.run([_sys.executable, "-m", "pytest", "tests/", "--collect-only", "-q"],
-                 cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
-    _tot = 0
-    for _ln in (_q.stdout or "").splitlines():
-        _mm = _re.match(r"tests/.+\.py:\s*(\d+)$", _ln.strip())
-        if _mm:
-            _tot += int(_mm.group(1))
-    # **从文本里解析，不写死**。
-    # 第一版写的是「506 或 363，否则 '?'」——把允许值写死在检查里，
-    # 于是我把测试数改成 521 之后，检查立刻变成「报告 ? / 实收集 521」并误报红。
-    # 那和「改一个词就能关掉护栏」是同一类毛病：检查里不该出现它要检查的那个值。
-    _mt = _re.search(r"(\d+)\s*passed", _rtxt)
-    _declared_t = _mt.group(1) if _mt else "?"
-    check("检查报告里的测试数 == 实际收集数",
-          f"报告 {_declared_t} / 实收集 {_tot}", _declared_t == str(_tot))
-
-    # ── 16. 十六进制串长度必须是 64 位（sha256）────────────────────────
-    #
-    # **为什么加这条**：2026-10-27 发现两份交付文档里写着被拼坏的哈希 ——
-    #   deliverables/HAP-INSTALL.md:11    102 个字符
-    #   docs/evidence/OHOS-SCOREBOARD.md:116       109 个字符
-    # 两次都是我早前批量替换哈希的脚本留下的（替换了前缀，尾巴没删）。
-    # 因为它不是 64 位，所有 64 位正则都匹配不上，于是它一直躺着，
-    # 而原来那条「报告里的 sha256 == 文件实际值」只查 README，查不到这两处。
-    #
-    # 规则很窄：**只看长度 65..130 的纯十六进制串**。这个长度区间只有一种解释 ——
-    # 两个哈希粘在一起。真正的长哈希（比如 git blob 用 40，sha256 用 64）不会落进来。
-    # 所以它不像「推断性措辞」「占位」那样会误报 —— 这是规则能表达的那一类判断。
-    _SUSPECT = _re.compile(r"\b[0-9a-f]{65,130}\b")
-    _bad_hex = []
-    for _f in sorted((ROOT / "docs").rglob("*.md")) + [ROOT / "README.md"]:
-        if not _f.is_file():
-            continue
-        _rels = _f.relative_to(ROOT).as_posix()
-        if _rels.startswith(("engine/", "docs/evidence/qemu-runs/")):
-            continue
-        try:
-            _txt = _f.read_text(encoding="utf-8", errors="ignore")
-        except OSError:
-            continue
-        for _i, _line in enumerate(_txt.split("\n"), 1):
-            for _m in _SUSPECT.finditer(_line):
-                _bad_hex.append(f"{_rels}:{_i} len={len(_m.group(0))}")
-    check("十六进制串长度都是 64（没有被拼坏的哈希）",
-          ("; ".join(_bad_hex[:3]) if _bad_hex else "0 处"), not _bad_hex)
+# ── 16. 十六进制串长度必须是 64 位（sha256）────────────────────────
+#
+# **为什么加这条**：2026-10-27 发现两份交付文档里写着被拼坏的哈希 ——
+#   deliverables/HAP-INSTALL.md:11    102 个字符
+#   docs/evidence/OHOS-SCOREBOARD.md:116       109 个字符
+# 两次都是我早前批量替换哈希的脚本留下的（替换了前缀，尾巴没删）。
+# 因为它不是 64 位，所有 64 位正则都匹配不上，于是它一直躺着，
+# 而原来那条「报告里的 sha256 == 文件实际值」只查 README，查不到这两处。
+#
+# 规则很窄：**只看长度 65..130 的纯十六进制串**。这个长度区间只有一种解释 ——
+# 两个哈希粘在一起。真正的长哈希（比如 git blob 用 40，sha256 用 64）不会落进来。
+# 所以它不像「推断性措辞」「占位」那样会误报 —— 这是规则能表达的那一类判断。
+_SUSPECT = _re.compile(r"\b[0-9a-f]{65,130}\b")
+_bad_hex = []
+for _f in sorted((ROOT / "docs").rglob("*.md")) + [ROOT / "README.md"]:
+    if not _f.is_file():
+        continue
+    _rels = _f.relative_to(ROOT).as_posix()
+    if _rels.startswith(("engine/", "docs/evidence/qemu-runs/")):
+        continue
+    try:
+        _txt = _f.read_text(encoding="utf-8", errors="ignore")
+    except OSError:
+        continue
+    for _i, _line in enumerate(_txt.split("\n"), 1):
+        for _m in _SUSPECT.finditer(_line):
+            _bad_hex.append(f"{_rels}:{_i} len={len(_m.group(0))}")
+check("十六进制串长度都是 64（没有被拼坏的哈希）",
+      ("; ".join(_bad_hex[:3]) if _bad_hex else "0 处"), not _bad_hex)
 # ── 输出 ─────────────────────────────────────────────────────────
 w = max(len(c) for c, _, _, _ in rows) if rows else 10
 print("=" * (w + 44))

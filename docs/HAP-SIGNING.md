@@ -8,12 +8,12 @@
 ## 一、先说结论
 
 | 步骤 | 结果 | 产物 |
-|---|---|---|
-| 从 keystore 导出证书链 | ✅ 成功 | `leaf/sub/root.cer` |
-| `generate-app-cert`（造应用证书链） | ✅ **成功** | `app-cert.cer`（3 级，2568 B）|
-| `generate-profile-cert`（造 profile 证书链） | ✅ **成功** | `prof-cert.cer`（3 级）|
-| `sign-profile`（把 profile 签成 p7b） | ✅ **成功** | `profile.p7b`（4096 B，`verify-profile` 通过）|
-| **`sign-app`（签 HAP）** | ❌ **被工具拒绝** | —— |
+| --- | --- | --- |
+| 从 keystore 导出证书链 | 成功 | `leaf/sub/root.cer` |
+| `generate-app-cert`（造应用证书链） | **成功** | `app-cert.cer`（3 级，2568 B） |
+| `generate-profile-cert`（造 profile 证书链） | **成功** | `prof-cert.cer`（3 级） |
+| `sign-profile`（把 profile 签成 p7b） | **成功** | `profile.p7b`（4096 B，`verify-profile` 通过） |
+| **`sign-app`（签 HAP）** | **被工具拒绝** | —— |
 
 **⇒ 前三步都能复现；第四步 `sign-app` 失败，错误是
 `Verify profile pkcs7 failed! Profile is invalid`。**
@@ -28,20 +28,20 @@
 
 ```text
 %DEVECO%\sdk\default\openharmony\toolchains\lib\hap-sign-tool.jar
-%DEVECO%\sdk\default\openharmony\toolchains\lib\OpenHarmony.p12        # 口令 123456
+%DEVECO%\sdk\default\openharmony\toolchains\lib\OpenHarmony.p12 # 口令 123456
 %DEVECO%\jbr\bin\java.exe
 ```
 
 `OpenHarmony.p12` 里的 8 个条目（`keytool -list` 实测）：
 
 ```text
-cacert / rootcacert                              trustedCertEntry
-openharmony application ca                       PrivateKeyEntry
-openharmony application release                  PrivateKeyEntry   <- 自签名！
-openharmony application profile debug            PrivateKeyEntry
-openharmony application profile release          PrivateKeyEntry   <- 自签名！
-openharmony application root ca                  PrivateKeyEntry
-openharmony software signature                   PrivateKeyEntry
+cacert / rootcacert trustedCertEntry
+openharmony application ca PrivateKeyEntry
+openharmony application release PrivateKeyEntry <- 自签名！
+openharmony application profile debug PrivateKeyEntry
+openharmony application profile release PrivateKeyEntry <- 自签名！
+openharmony application root ca PrivateKeyEntry
+openharmony software signature PrivateKeyEntry
 ```
 
 ### 关键发现：SDK 里那两个 `release` 证书是**自签名**的
@@ -50,7 +50,7 @@ openharmony software signature                   PrivateKeyEntry
 
 ```text
 CN=OpenHarmony Application Release, OU=OpenHarmony Team, O=OpenHarmony, C=CN
-CN=OpenHarmony Application Release, OU=OpenHarmony Team, O=OpenHarmony, C=CN   <- 同一个
+CN=OpenHarmony Application Release, OU=OpenHarmony Team, O=OpenHarmony, C=CN <- 同一个
 ```
 
 **⇒ 所以不能直接把它们当应用证书用**（链验证会失败，报
@@ -60,8 +60,8 @@ CN=OpenHarmony Application Release, OU=OpenHarmony Team, O=OpenHarmony, C=CN   <
 ### 第 1 步：导出三层 CA
 
 ```bash
-keytool -exportcert -rfc -alias "openharmony application ca"        -keystore OpenHarmony.p12 -storetype PKCS12 -storepass 123456 -file sub.cer
-keytool -exportcert -rfc -alias "openharmony application root ca"   -keystore OpenHarmony.p12 -storetype PKCS12 -storepass 123456 -file root.cer
+keytool -exportcert -rfc -alias "openharmony application ca" -keystore OpenHarmony.p12 -storetype PKCS12 -storepass 123456 -file sub.cer
+keytool -exportcert -rfc -alias "openharmony application root ca" -keystore OpenHarmony.p12 -storetype PKCS12 -storepass 123456 -file root.cer
 ```
 
 ### 第 2 步：让 CA 签发应用证书链
@@ -86,13 +86,13 @@ java -jar hap-sign-tool.jar generate-app-cert \
 profile JSON 的必需字段（少一个都会报具体错，下面是对应关系）：
 
 | 缺什么 | 报什么 |
-|---|---|
+| --- | --- |
 | `type` | `Require build type must be debug or release, current is :null` |
-| `bundle-info.development-certificate`（debug 型）| `Require cert in bundleInfo!` |
+| `bundle-info.development-certificate`（debug 型） | `Require cert in bundleInfo!` |
 | `permissions` 写成数组 | `Expected BEGIN_OBJECT but was BEGIN_ARRAY at ... $.permissions` —— **它要对象**，所以本次直接**不放这个字段** |
 
 ```bash
-java -jar hap-sign-tool.jar generate-profile-cert ... -outFile prof-cert.cer   # 同第 2 步，换 alias/subject
+java -jar hap-sign-tool.jar generate-profile-cert ... -outFile prof-cert.cer # 同第 2 步，换 alias/subject
 java -jar hap-sign-tool.jar sign-profile -mode localSign \
   -keyAlias "openharmony application profile release" -keyPwd 123456 \
   -profileCertFile prof-cert.cer -inFile profile.json \
@@ -105,14 +105,14 @@ java -jar hap-sign-tool.jar sign-profile -mode localSign \
 
 ## 三、**修好了**：根因是 `-appCertFile` 给错（2026-10-29 更正）
 
-> ⚠️ 本文原来这一节写的是「`sign-app` 被工具自己的验证器拒，这不是我能在这台机器上修好的」。
+> 本文原来这一节写的是「`sign-app` 被工具自己的验证器拒，这不是我能在这台机器上修好的」。
 > **那句话是错的。** 根因是我用错了证书：
 
 | 我做错的 | 正确的 |
-|---|---|
+| --- | --- |
 | `keytool -exportcert -alias "openharmony application release"` 导出应用证书 | 那是**自签名**证书（`keytool -printcert` 实测 Owner == Issuer），拿它做 `-appCertFile` 时实测报 `verify certificate chain failed: Signature does not match` |
 | —— | 要用 profile 模板里那张 **`distribution-certificate`**：它是 **OpenHarmony Application CA 签发**的叶子证书，公钥与 keystore 里的私钥配对 |
-| `sign-app` 没给 `-compatibleVersion` | **必填**（HAP 要这个参数）|
+| `sign-app` 没给 `-compatibleVersion` | **必填**（HAP 要这个参数） |
 
 ### 可复现的完整链条（实测通过）
 
@@ -121,7 +121,7 @@ LIB="<DevEco>/sdk/default/openharmony/toolchains/lib"
 JAVA="<DevEco>/jbr/bin/java.exe"
 
 # 1) profile.json = UnsgnedReleasedProfileTemplate.json
-#    改 bundle-name = com.ohcobid.lite.terminal，validity 改成当前时间 ±10 年
+# 改 bundle-name = com.ohcobid.lite.terminal，validity 改成当前时间 ±10 年
 # 2) 签 profile
 "$JAVA" -jar "$LIB/hap-sign-tool.jar" sign-profile -mode localSign \
   -keyAlias "openharmony application profile release" -keyPwd 123456 \
@@ -130,10 +130,10 @@ JAVA="<DevEco>/jbr/bin/java.exe"
   -keystoreFile "$LIB/OpenHarmony.p12" -keystorePwd 123456 -outFile profile.p7b
 
 # 3) appCert2.pem = 三张证书按顺序拼接：
-#      profile.json 里的 distribution-certificate
-#      + "openharmony application ca"
-#      + "openharmony application root ca"
-#    （keytool -exportcert -rfc 导出后 cat 起来）
+# profile.json 里的 distribution-certificate
+# + "openharmony application ca"
+# + "openharmony application root ca"
+# （keytool -exportcert -rfc 导出后 cat 起来）
 
 # 4) 签 app —— **-compatibleVersion 必填**
 "$JAVA" -jar "$LIB/hap-sign-tool.jar" sign-app -mode localSign \
@@ -147,15 +147,15 @@ JAVA="<DevEco>/jbr/bin/java.exe"
 ### 产物与验证（2026-10-29 实测）
 
 | 交付文件 | 说明 | 大小 | sha256 |
-|---|---|---:|---|
+| --- | --- | ---: | --- |
 | `OH-CoBid-Lite-terminal-signed.hap` | release profile | 3,089,711 | `cbbc2cac14db…4051e5` |
-| `OH-CoBid-Lite-terminal-debug-signed.hap` | debug profile（device-ids 空）| 3,042,831 | `d0c0882f40c8…7dc31e` |
+| `OH-CoBid-Lite-terminal-debug-signed.hap` | debug profile（device-ids 空） | 3,042,831 | `d0c0882f40c8…7dc31e` |
 
-> **⚠️ 签名**不是确定性的**：同样输入、同样脚本，两次签出来的 sha256 不同
+> ** 签名**不是确定性的**：同样输入、同样脚本，两次签出来的 sha256 不同
 > （签名块里带时间戳）。**所以文档里的哈希必须来自「最终那一次」签名**，
 > 而不是任何一次跑出来的值。改包就要重新签、重新记。
 
-> ⚠️ **这两份哈希的规矩：`verify-app success` 之前，任何哈希都不许写进文档。**
+> **这两份哈希的规矩：`verify-app success` 之前，任何哈希都不许写进文档。**
 > 2026-10-29 我违反了这条 —— 签完只验了一次就把哈希写进文档，
 > 而外部评审用**另一套 SDK 的 `hap-sign-tool.jar`** 验出来是
 > `verify-app failed: Invalid extensionNum of SignInfo`。
@@ -165,7 +165,7 @@ JAVA="<DevEco>/jbr/bin/java.exe"
 本机装着两套 `hap-sign-tool.jar`：
 
 | 位置 | 大小 |
-|---|---:|
+| --- | ---: |
 | `D:/ohos-sdk/sdk/toolchains/toolchains/lib/` | **12,321,688 B** |
 | `<DevEco>/sdk/default/openharmony/toolchains/lib/` | **12,660,750 B** |
 
@@ -205,11 +205,11 @@ verify codesign success
 ## 四、所以装了会怎样
 
 | 情况 | 结果 |
-|---|---|
-| 直接 `hdc install` 这个 unsigned HAP | **失败**（未签名）|
-| 用 DevEco 打开工程 → 自动签名（需登录华为账号）| 能装，签出来的不是这份文件 |
+| --- | --- |
+| 直接 `hdc install` 这个 unsigned HAP | **失败**（未签名） |
+| 用 DevEco 打开工程 → 自动签名（需登录华为账号） | 能装，签出来的不是这份文件 |
 | 拿一份**能用的 debug p7b** 再跑上面的 `sign-app` | 能装 —— 三步已经验证过，只差这一个输入 |
-| 从源码构建（见 `HAP-INSTALL.md`）| 能装，需要 DevEco + SDK |
+| 从源码构建（见 `HAP-INSTALL.md`） | 能装，需要 DevEco + SDK |
 
 **⇒ 我们的主张只能是「HAP 能编出来、内容可验、安装需签名」，
 不能是「下载即可安装」。**
@@ -225,7 +225,6 @@ verify codesign success
    把它填进上面的 `-profileFile`，其余命令原样就能跑。
 
 **两条路都不需要改代码，只缺一个能用的 profile 文件。**
-
 
 ---
 
@@ -251,7 +250,7 @@ W A0c0b1/OCMAC: verify FAIL (reason=bad_signature, id=msg-1-1793296227909)
    台账按时间窗裁剪，防止无界增长。
 3. **密钥是 toy key**：`ohcobid-toy-key-2026-not-a-secret`，**硬编码在代码里**。
 
-### ⚠️ 这不是安全设计
+### 这不是安全设计
 
 - **toy key 硬编码**：拿到 HAP 的人都能提取；
 - **不做密钥分发**：生产要走 hichain / 设备配对；
@@ -266,7 +265,7 @@ W A0c0b1/OCMAC: verify FAIL (reason=bad_signature, id=msg-1-1793296227909)
 
 `DSoftBusGateway.ets` 的 `handleFrame()` 已经加了验签门 `authGate()`，`BUILD SUCCESSFUL`；默认 **`authEnforce = false`（观察模式）**，因为现有 Python 侧帧还没有 `sig` 字段，一上来强制会打断**已经跑通的 TCP 桥**（那条路与 DSoftBus 不是一回事）。
 
-**⚠️ 但观察模式的 `OCSRV: drop-check: ...` 日志还没在真实帧上触发过** ——
+** 但观察模式的 `OCSRV: drop-check: ...` 日志还没在真实帧上触发过** ——
 我发过 JSON 帧，`handleFrame` 没被走到（帧格式或端口不对）。
 **所以：不声称「传输层已签名」。** 能说的是：
 **验签逻辑已实现并单测通过；收帧门已接线且编译通过；尚未产生「真实帧被验/被丢」的日志证据。**

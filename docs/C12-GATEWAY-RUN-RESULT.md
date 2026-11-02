@@ -34,7 +34,7 @@ C04110/DHDM: [dm_js][CreateErrorForCall]:code:201, message:Permission verificati
 ## 二、C-12 三问的回答
 
 | 问 | 答 |
-|---|---|
+| --- | --- |
 | **哪个 API** | `distributedDeviceManager.createDeviceManager(BUNDLE_NAME)` |
 | **返回码** | **`code: 201`** / `ret: 9692975` |
 | **镜像是否裁剪** | **没有裁剪** —— `dmsrv` 系统服务在跑，是**权限被拒**不是功能缺失 |
@@ -63,8 +63,8 @@ C04110/DHDM: [dm_js][CreateErrorForCall]:code:201, message:Permission verificati
 ## 四、这一步核验了什么（比「跑通」更有信息量）
 
 | 之前的状态 | 现在的状态 |
-|---|---|
-| 「ArkTS 网关**未编译、未上机**」（L1）| **编译通过 + 装进设备 + 真的调到了系统 API**（**L3 的前半段**）|
+| --- | --- |
+| 「ArkTS 网关**未编译、未上机**」（L1） | **编译通过 + 装进设备 + 真的调到了系统 API**（**L3 的前半段**） |
 | 不知道卡在哪 | **精确卡在 `user_grant` 权限的运行时授权** |
 | `【待核对】` 注释 5 处 | **API 名字已按 `.d.ts` 校正，编译期验证过** |
 
@@ -89,10 +89,10 @@ C04110/DHDM: [dm_js][CreateErrorForCall]:code:201, message:Permission verificati
 ## 六、证据文件
 
 | 文件 | 内容 |
-|---|---|
-| `docs/evidence/hilog-gateway-20261025.txt` | 原始 hilog（DHDM 全链路）|
-| `docs/evidence/uitest-gateway-permission-denied-20261025.json` | 页面布局（含错误文案）|
-| `docs/evidence/ohos-build-20261025.log` | 编译日志（0 error）|
+| --- | --- |
+| `docs/evidence/hilog-gateway-20261025.txt` | 原始 hilog（DHDM 全链路） |
+| `docs/evidence/uitest-gateway-permission-denied-20261025.json` | 页面布局（含错误文案） |
+| `docs/evidence/ohos-build-20261025.log` | 编译日志（0 error） |
 
 ---
 
@@ -109,7 +109,7 @@ C04110/DHDM: [dm_js][CreateErrorForCall]:code:201, message:Permission verificati
 ```
 允许"OH-CoBid"发现和连接附近的设备？
 端侧分布式协商需要设备间数据同步权限
-   [不允许]  [允许]
+   [不允许] [允许]
 ```
 
 **② 点「允许」后，页面状态变成**：
@@ -119,23 +119,23 @@ C04110/DHDM: [dm_js][CreateErrorForCall]:code:201, message:Permission verificati
 
 **③ hilog 完整成功链路**：
 ```
-[dmsrv][CheckApiPermission]:The caller have permission to call     ← 权限通过
+[dmsrv][CheckApiPermission]:The caller have permission to call ← 权限通过
 [dm_js][JsOnFrench]:JsOn for bundleName com.ohcobid.lite.terminal
-[dm_js][On]:DmNativeEvent On in for event: deviceStateChange       ← 事件注册成功
+[dm_js][On]:DmNativeEvent On in for event: deviceStateChange ← 事件注册成功
 [dm_js][CreateDmCallback]:bundleName com.ohcobid.lite.terminal
 [dm_js][RegisterDevStatusCallback]:start for bundleName com.ohcobid
-[dm_js][StartDeviceDiscover]:in                                    ← 设备发现启动
+[dm_js][StartDeviceDiscover]:in ← 设备发现启动
 ```
 
 ## 这意味着什么
 
 | 项 | 状态 |
-|---|---|
-| `distributedDeviceManager.createDeviceManager()` | ✅ **成功** |
-| `deviceStateChange` 事件订阅 | ✅ **注册成功** |
-| `startDiscovering()` 设备发现 | ✅ **启动了** |
-| 权限流程 | ✅ **user_grant 弹窗 → 授权 → 权限生效** |
-| **`BridgeServer`（TCP 桥接服务端）** | ✅ **已启动**（页面显示「接收端已启动」）|
+| --- | --- |
+| `distributedDeviceManager.createDeviceManager()` | **成功** |
+| `deviceStateChange` 事件订阅 | **注册成功** |
+| `startDiscovering()` 设备发现 | **启动了** |
+| 权限流程 | **user_grant 弹窗 → 授权 → 权限生效** |
+| **`BridgeServer`（TCP 桥接服务端）** | **已启动**（页面显示「接收端已启动」） |
 
 **按 `ADAPTATION-EVIDENCE.md` 的四档：`distributedDeviceManager` 从 L1 直接升到 L3。**
 
@@ -153,11 +153,11 @@ C04110/DHDM: [dm_js][CreateErrorForCall]:code:201, message:Permission verificati
 $hdc='D:\DevEco Studio\sdk\default\openharmony\toolchains\hdc.exe'
 & $hdc shell aa start -a EntryAbility -b com.ohcobid.lite.terminal
 Start-Sleep 4
-& $hdc shell "uitest uiInput click 1806 1356"   # 进端侧分布式页
+& $hdc shell "uitest uiInput click 1806 1356" # 进端侧分布式页
 Start-Sleep 3
-& $hdc shell "uitest uiInput click 1275 395"    # 点启接收端
+& $hdc shell "uitest uiInput click 1275 395" # 点启接收端
 Start-Sleep 3
-& $hdc shell "uitest uiInput click 1631 1098"   # 点「允许」（仅在弹窗出现时）
+& $hdc shell "uitest uiInput click 1631 1098" # 点「允许」（仅在弹窗出现时）
 Start-Sleep 4
 & $hdc shell "hilog -x" | Select-String 'DHDM'
 ```

@@ -34,7 +34,7 @@ python -m pytest -q
 python -m pytest -q
 ```
 
-**不要给全量加 `--timeout`**：Windows 上 `pytest-timeout` 的 thread 法会卡在 `threading._handle.join()` 不返回，整个套件会看起来像挂死（我们实测过）。`pytest-timeout` 留在 dev 依赖里只是备用，别写进主命令。  # 注：不要加 --timeout，Windows 上 pytest-timeout 会卡在 join 不返回
+**不要给全量加 `--timeout`**：Windows 上 `pytest-timeout` 的 thread 法会卡在 `threading._handle.join()` 不返回，整个套件会看起来像挂死（我们实测过）。`pytest-timeout` 留在 dev 依赖里只是备用，别写进主命令。 # 注：不要加 --timeout，Windows 上 pytest-timeout 会卡在 join 不返回
 ### 跑真实模型实验：不要用 `--limit 0`
 
 实测 `--limit 0`（一次跑全量）会卡在网络等待里不动；用**切片数据集 + `--limit N`** 分批跑则稳定：

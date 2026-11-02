@@ -18,12 +18,12 @@ gemini 第 3 条说 `Index.ets` 点击「连接」「刷新」后状态不刷新
 ## 二、准备好了什么（这些都可以复用）
 
 | 项 | 状态 |
-|---|---|
+| --- | --- |
 | OpenHarmony 模拟器 | `MatePad Pro 13`，`hdc list targets` → `127.0.0.1:5555` |
 | App | `deliverables/OH-CoBid-Lite-terminal-unsigned.hap`（237,103 字节）装上，`aa start` 成功 |
 | 主机服务 | `tools/dashboard_v2_server.py --host 0.0.0.0 --port 8001` |
-| 主机自测 | `GET http://127.0.0.1:8001/api/overview` → **200，469 字节**（与 gemini 说的 469 一致）|
-| UI 布局导出 | `uitest dumpLayout` → `layout_*.json`，再用 `hdc shell cat` 取回（见第五节）|
+| 主机自测 | `GET http://127.0.0.1:8001/api/overview` → **200，469 字节**（与 gemini 说的 469 一致） |
+| UI 布局导出 | `uitest dumpLayout` → `layout_*.json`，再用 `hdc shell cat` 取回（见第五节） |
 
 ## 三、观测到的（按时间顺序）
 
@@ -43,9 +43,9 @@ gemini 第 3 条说 `Index.ets` 点击「连接」「刷新」后状态不刷新
 **我试了三种点击方式，全都没反应 —— 包括一个「应该跳页」的按钮。**
 
 | 点了什么 | 坐标 | 期望 | 实际 |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 「刷新」 | (1201, 1356) | 状态变化 + `NETSTACK` | **无变化、无 NETSTACK** |
-| 「端侧分布式」（会 `router.pushUrl` 到另一页）| (1440, 1483) | 页面切换 | **仍在主页** |
+| 「端侧分布式」（会 `router.pushUrl` 到另一页） | (1440, 1483) | 页面切换 | **仍在主页** |
 | 「端侧分布式」按 2880→1280 缩放后的坐标 | (640, 659) | 页面切换 | **仍在主页** |
 
 **「端侧分布式」点不动，比「刷新」点不动更能说明问题** ——

@@ -6,11 +6,11 @@
 ## 一、结论：两端的分帧**已经同构**
 
 | 项 | Python | ArkTS | 一致 |
-|---|---|---|---|
-| 长度前缀 | `struct.Struct(">I")` | `setUint32(0, len, false)` | ✅ 都是 4 字节大端 |
-| 长度上限 | `MAX_FRAME = 1 << 20` | `MAX_FRAME_BYTES = 1 << 20` | ✅ |
-| payload | `json.dumps(...).encode("utf-8")` | `TextEncoder().encode(JSON.stringify(...))` | ✅ UTF-8 JSON |
-| 半包 | 有缓冲 | `FrameReader.carry` | ✅ |
+| --- | --- | --- | --- |
+| 长度前缀 | `struct.Struct(">I")` | `setUint32(0, len, false)` | 都是 4 字节大端 |
+| 长度上限 | `MAX_FRAME = 1 << 20` | `MAX_FRAME_BYTES = 1 << 20` | 是 |
+| payload | `json.dumps(...).encode("utf-8")` | `TextEncoder().encode(JSON.stringify(...))` | UTF-8 JSON |
+| 半包 | 有缓冲 | `FrameReader.carry` | 是 |
 
 **这不是我改出来的，是原本就对** —— 两端在写的时候都遵守了同一个约定。
 
@@ -19,28 +19,28 @@
 `tools/verify_frame_contract.py`（**exit=0**）：
 
 ```
-[✓] ArkTS 源码与 Python 契约同构：
+[] ArkTS 源码与 Python 契约同构：
     大端 4 字节长度前缀 / MAX_FRAME 1<<20 / UTF-8 JSON / 大端读取
 
 [消息契约] 共 6 种：
-    ✓ hello      长度=  56  前缀=0x00000038  往返一致=True
-    ✓ discover   长度=  19  前缀=0x00000013  往返一致=True
-    ✓ devices    长度= 135  前缀=0x00000087  往返一致=True
-    ✓ send       长度= 157  前缀=0x0000009d  往返一致=True
-    ✓ send_ok    长度=  54  前缀=0x00000036  往返一致=True
-    ✓ recv       长度= 110  前缀=0x0000006e  往返一致=True
+     hello 长度= 56 前缀=0x00000038 往返一致=True
+     discover 长度= 19 前缀=0x00000013 往返一致=True
+     devices 长度= 135 前缀=0x00000087 往返一致=True
+     send 长度= 157 前缀=0x0000009d 往返一致=True
+     send_ok 长度= 54 前缀=0x00000036 往返一致=True
+     recv 长度= 110 前缀=0x0000006e 往返一致=True
 
 [半包处理]
-    ✓ 只收到   2 字节 → 不误解析（等后续数据）
-    ✓ 只收到   4 字节 → 不误解析（等后续数据）
-    ✓ 只收到  10 字节 → 不误解析（等后续数据）
-    ✓ 只收到 138 字节 → 不误解析（等后续数据）
+     只收到 2 字节 → 不误解析（等后续数据）
+     只收到 4 字节 → 不误解析（等后续数据）
+     只收到 10 字节 → 不误解析（等后续数据）
+     只收到 138 字节 → 不误解析（等后续数据）
 
 [粘包处理]
-    ✓ 三帧粘连 → 正确切出 3 帧
+     三帧粘连 → 正确切出 3 帧
 
 [超长帧]
-    ✓ 超过 1 MiB 的帧被拒绝
+     超过 1 MiB 的帧被拒绝
 ```
 
 ## 三、这个脚本验证什么、不验证什么
@@ -63,10 +63,10 @@
 ## 四、GLM A-3 的完成度
 
 | 要求 | 状态 |
-|---|---|
-| 四种消息 schema ArkTS 化 | ✅ **6 种已定义**（`ReplyFrame` / `MessageBody` 等 interface）|
-| 与 Python 相同分帧 | ✅ **原本就同构，已逐字节验证** |
-| **字节级互通的收发测试** | ⚠️ **规则同构已验证，真实收发需要两台设备** |
+| --- | --- |
+| 四种消息 schema ArkTS 化 | **6 种已定义**（`ReplyFrame` / `MessageBody` 等 interface） |
+| 与 Python 相同分帧 | **原本就同构，已逐字节验证** |
+| **字节级互通的收发测试** | **规则同构已验证，真实收发需要两台设备** |
 
 **所以 A-3 是「规则层完成」，不是「互通层完成」。**
 
@@ -80,5 +80,5 @@
 
 ```bash
 python tools/verify_frame_contract.py
-# 应输出 6 个 ✓ + 4 个半包 ✓ + 1 个粘包 ✓ + 1 个超长帧 ✓，exit=0
+# 应输出 6 个 + 4 个半包 + 1 个粘包 + 1 个超长帧 ，exit=0
 ```

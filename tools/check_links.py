@@ -32,7 +32,7 @@ REQUIRED_MEDIA = [
     # 但那份已被 `docs/superseded.json` 登记为**旧稿**。
     # 两个闸门互相矛盾：一个要求它必须在，一个说它过期。
     # 改成当前版，并对旧稿加「存在即可、不强制」的处理（不在这里列）。
-    "deliverables/OH-CoBid-展示PPT-17页.pptx",
+    "deliverables/OH-CoBid-展示PPT.pptx",
 ]
 PKG_DIR = os.path.join(ROOT, "deliverables", "converged-submission-rc2")
 BIG_FILE_MB = 3.0

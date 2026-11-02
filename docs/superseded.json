@@ -5,7 +5,7 @@
   "superseded": [
     {
       "file": "docs/assets/ohcobid-deck-text.pptx",
-      "superseded_by": "deliverables/OH-CoBid-展示PPT-17页.pptx",
+      "superseded_by": "deliverables/OH-CoBid-展示PPT.pptx",
       "reason": "内容过期：重定位之前的稿子，缺原生层 / 形式化 / 对抗测试",
       "marked_at": "2026-10-27"
     },
@@ -17,19 +17,19 @@
     },
     {
       "file": "docs/assets/OH-CoBid-deck.pptx",
-      "superseded_by": "deliverables/OH-CoBid-展示PPT-17页.pptx",
+      "superseded_by": "deliverables/OH-CoBid-展示PPT.pptx",
       "reason": "内容过期：14 页旧稿，第 1 页仍是旧定位",
       "marked_at": "2026-10-27"
     },
     {
       "file": "deliverables/converged-submission-rc2/media/OH-CoBid-Lite-deck.pptx",
-      "superseded_by": "deliverables/OH-CoBid-展示PPT-17页.pptx",
+      "superseded_by": "deliverables/OH-CoBid-展示PPT.pptx",
       "reason": "内容过期：13 页旧稿，第 2 页 token 数字与仓库消融表对不上",
       "marked_at": "2026-10-27"
     },
     {
       "file": "deliverables/converged-submission-rc2/presentation/CoBid-Competition-Presentation-V1.pptx",
-      "superseded_by": "deliverables/OH-CoBid-展示PPT-17页.pptx",
+      "superseded_by": "deliverables/OH-CoBid-展示PPT.pptx",
       "reason": "内容过期：10-06 的稿子",
       "marked_at": "2026-10-27"
     },

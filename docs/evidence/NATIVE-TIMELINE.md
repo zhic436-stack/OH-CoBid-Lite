@@ -22,7 +22,7 @@ hvigor 的 `ConfigureCmake` / `BuildNativeWithCmake` 任务也一直在跑（只
 ## 逐轮
 
 | 轮 | 做了什么 | 踩了什么 | 谁接住的 |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 1 | **P1 打通 ArkTS → NAPI → C**：`hello()` / `add()` 在设备上返回 | abi 只出 `arm64-v8a`（仿真器是 x86_64）；`@ohos.arkui.napi` 不存在 | 加 `abiFilters`；改成直接 `import 'libohcobid_native.so'` |
 | 2 | **P2 帧编解码下沉**：与 ArkTS 逐字节相同（`identical:5:9`） | `std::nothrow` 要 `<new>`；C++ 名字改编（`.c` 里的函数在 `.cpp` 里找不到） | 改 `malloc`；头文件加 `extern "C"` |
 | 3 | **基准测准**：199ns vs 6,030ns = 30.3x | 第一版 2000 轮只有 7 个毫秒刻度；改轮数时**漏了 `×1e6`**，显示 `0ns` | 10 万轮；`sink` 参与输出防 JIT 消除；单位写进注释 |
@@ -59,18 +59,18 @@ hvigor 的 `ConfigureCmake` / `BuildNativeWithCmake` 任务也一直在跑（只
 ### 被机器接住的
 
 | 错误 | 接住它的 |
-|---|---|
+| --- | --- |
 | 加了测试但没同步文档（616→621） | `pre-commit` |
 | 断言对象不对（服务端记的是帧体不是整帧） | 自己跑测试 |
 | 断言写死了长度（`\xb1` 只在 177 时成立） | **`push.py`** |
 | 文档里写了 G3 的强主张词 | `preflight --strict` |
 | 把相对路径当绝对路径用 | **测试报「文件不存在」** |
-| 检查因环境缺失静默不跑（docx / pytest 格式 / git+HAP）| **事后扫出来**，已逐个改成显式 FAIL |
+| 检查因环境缺失静默不跑（docx / pytest 格式 / git+HAP） | **事后扫出来**，已逐个改成显式 FAIL |
 
 ### 被自己接住的
 
 | 错误 | 接住它的 |
-|---|---|
+| --- | --- |
 | 把测试数写成 `0`（`--collect-only` 格式没匹配） | 自己写的 `assert total > 100` |
 | 改脚本时弄丢缩进（IndentationError） | 跑一次就炸 |
 | 漏了 `×1e6` 单位换算 | 界面显示 `0ns` 太刺眼 |
@@ -79,7 +79,7 @@ hvigor 的 `ConfigureCmake` / `BuildNativeWithCmake` 任务也一直在跑（只
 ### 没被接住、靠事后发现
 
 | 错误 | 怎么发现的 |
-|---|---|
+| --- | --- |
 | **两次无视闸门硬推** | 用户没说什么，是我自己在提交说明里记下的 |
 | 「那 30.3x 只是基准不是收益」 | 想清楚「产品的每一帧真在用吗」才发现 |
 | 「提交写了产品路径已接上但没验证」 | 主动回头补证据（第 13 轮） |
@@ -105,7 +105,7 @@ hvigor 的 `ConfigureCmake` / `BuildNativeWithCmake` 任务也一直在跑（只
 ## 现在有什么
 
 | 项 | 数字 | 证据 |
-|---|---|---|
+| --- | --- | --- |
 | 编解码 | C **199ns** vs ArkTS **6,030ns** = **30.3x** | 设备实测，10 万轮，输出逐字节相同 |
 | 并发吞吐 | **22,599 帧/秒**（8 连接 × 200 帧） | 设备内测，不经 hdc |
 | 宿主测试 | **270 项** | 秒级，不要 SDK / 模拟器 |
@@ -119,7 +119,7 @@ hvigor 的 `ConfigureCmake` / `BuildNativeWithCmake` 任务也一直在跑（只
 ## 还是没做到的
 
 | 项 | 为什么 |
-|---|---|
+| --- | --- |
 | **后台服务**（`appService`） | 第 17 轮查清了：SDK 无额外限制（仅 `@stagemodelonly` + `@since 20`）、设备 API 26、stage 模型 phone —— **三条全满足，系统仍报 `Capability not support.`** ⇒ 镜像的 bundle 服务没实现这个类型。**不是待办，是环境不提供。** |
 | **自定义 System Ability** | 要改系统镜像 |
 | **HDF 驱动** | 要编内核 |

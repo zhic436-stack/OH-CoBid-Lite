@@ -47,7 +47,7 @@
 **这些约束不是纸面设计**：协商消息已在真实跨节点链路双向跑通。
 证据见 [`CROSS-NODE-EVIDENCE.md`](evidence/CROSS-NODE-EVIDENCE.md)。
 
-⚠️ **边界**：跑通的是**传输层**（两个 QEMU 节点之间的桥级收发）。
+ **边界**：跑通的是**传输层**（两个 QEMU 节点之间的桥级收发）。
 **Agent 级跨节点没有做** —— 两个节点上没有 Agent，Agent 消息全程 loopback。
 见 [`ADAPTATION-EVIDENCE.md`](evidence/ADAPTATION-EVIDENCE.md) 第 3a / 3b 格。
 
@@ -66,7 +66,7 @@
 数据与**预注册边界**见 [`fault_injection` 结果](../results/fault_injection_v1/verdict.json) 与
 [`CORRECTION-UNDETECTED-RATE.md`](CORRECTION-UNDETECTED-RATE.md)。
 
-⚠️ **预注册的边界原文**（跑实验之前写下的）：
+ **预注册的边界原文**（跑实验之前写下的）：
 「本实验只支持一句结论：**有效反对可以阻止未经解决的问题进入 Lock**。
 **不得表述为「VDR 保证正确性」**。」
 
@@ -76,7 +76,7 @@
 一次协作里，竞价由程序按 capability 计算，分配由规则裁决，校验由代码执行——
 **只有「干活」这一步模型不可替代**。
 
-⚠️ **不得省略的前提**：这个成本优势**直接来自「Bid 不走模型」这个设计选择**。
+ **不得省略的前提**：这个成本优势**直接来自「Bid 不走模型」这个设计选择**。
 如果把 Bid 也交给模型，调用次数与 token 都会上升，优势会缩小但不消失。
 两种口径的完整对比见 [`COST-LATENCY.md`](COST-LATENCY.md)。
 
@@ -99,9 +99,9 @@
 **规则**：本文只讲为什么这样设计；要数字，去下面这几份：
 
 | 要什么 | 去哪里 |
-|---|---|
-| 六组方法对比（成功率/tokens/调用/耗时）| [`HARD20-FIVE-ARM.md`](HARD20-FIVE-ARM.md) |
-| 异构实验（分歧度、成功率、执行且错误）| [`HETEROGENEITY-RESULT.md`](architecture/HETEROGENEITY-RESULT.md) |
+| --- | --- |
+| 六组方法对比（成功率/tokens/调用/耗时） | [`HARD20-FIVE-ARM.md`](HARD20-FIVE-ARM.md) |
+| 异构实验（分歧度、成功率、执行且错误） | [`HETEROGENEITY-RESULT.md`](architecture/HETEROGENEITY-RESULT.md) |
 | 成本与延迟 | [`COST-LATENCY.md`](COST-LATENCY.md) |
 | 按任务类别拆分 / 置信区间 | [`PER-CATEGORY-BREAKDOWN.md`](PER-CATEGORY-BREAKDOWN.md) |
 | 逐题矩阵与消融 | [`PER-TASK-MATRIX-AND-ABLATION.md`](PER-TASK-MATRIX-AND-ABLATION.md) |
@@ -111,9 +111,9 @@
 
 ## 附二：本文与 v1 的差异
 
-| 项 | v1（已废弃）| v2（本文）|
-|---|---|---|
-| 数字 | 多处引用（含编造的 0.167/0.833）| **零数字**，全部指向出处 |
+| 项 | v1（已废弃） | v2（本文） |
+| --- | --- | --- |
+| 数字 | 多处引用（含编造的 0.167/0.833） | **零数字**，全部指向出处 |
 | 异构 | 用旧 WORKLOG 的编造数字 | 只讲结构事实（`DEFAULT_LOCAL_CONTEXTS`）+ 指向实验 |
 | 漏检率 | 当卖点 | 只讲流程保证，指向更正文档 |
 | 边界 | 未标 | 跨节点只到传输层 / 复核队列未实现 / 收益未测，逐条标出 |

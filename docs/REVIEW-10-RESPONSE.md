@@ -13,8 +13,8 @@
 > 且 `LEGAL_TRANSITIONS` 白名单与文档描述一致。此处保留更正记录。
 
 | 实现 | 状态 | severity | 谁在用 |
-|---|---|---|---|
-| `src/ohcobid/protocol/vdr.py` | `OPEN → VERIFYING → VALIDATED → RESOLVED → ARCHIVED`（含 `REJECTED`）| 未在本文核实 | **README 与 `DIAGRAMS.md` 描述的是这一套** |
+| --- | --- | --- | --- |
+| `src/ohcobid/protocol/vdr.py` | `OPEN → VERIFYING → VALIDATED → RESOLVED → ARCHIVED`（含 `REJECTED`） | 未在本文核实 | **README 与 `DIAGRAMS.md` 描述的是这一套** |
 | `src/ohcobid/baselines/cobid_objection.py` | `VALIDATED / DISPUTED / RESOLVED / UNRESOLVED` | **数值** `0.8/0.9/1.0` | **900 次主实验跑的是这一套** |
 | `engine/vdc_lite.py` | `OPEN / VALIDATED / REJECTED / RESOLVED / CONFLICTED / UNRESOLVED` | **枚举** `blocking/major/minor` | engine 内核 |
 
@@ -41,7 +41,7 @@
 **证据**（可核实的 OpenHarmony 实际作用）：
 
 | OpenHarmony 在项目里承担什么 | 证据 |
-|---|---|
+| --- | --- |
 | 提供设备发现与组网（hichain 信任 + CoAP） | QEMU 双节点 run：`docs/evidence/CROSS-NODE-EVIDENCE.md`（两节点 networkId、join 返回码、sessionId=1） |
 | 提供字节传输通道（DSoftBus session） | 同上：双向 **17 字节**，`SEND_OK` / `RECEIVED` 双端记录 |
 | 承载原生 ArkTS 应用 | 模拟器实测：`install bundle successfully`、`state #FOREGROUND`、两张界面截图（`docs/EMULATOR-RUN-RECORD.md`） |
@@ -57,12 +57,12 @@
    （`cobid_objection.py:113`）——模型无法说服系统放行。
 
 **还差什么**（2026-10-26 更新）：
-- ❌ **OpenHarmony 真机未部署**（只有 x86_64 模拟器）—— **仍未做到**
-- ~~⚠️ **ArkTS 网关仅编译未运行**~~ → ✅ **2026-10-25 已做到**：
+- **OpenHarmony 真机未部署**（只有 x86_64 模拟器）—— **仍未做到**
+- ~~ **ArkTS 网关仅编译未运行**~~ → **2026-10-25 已做到**：
   进构建图（`BUILD SUCCESSFUL`）→ 装进模拟器（`state #FOREGROUND`）→
   **两台模拟器之间跑通设备发起的 A→B 协商**（B 用本地 MT19937 算 Bid 回传、
   跨设备 VDR 闭环 `lock_disputed`、与 Python 独立验算 `diff_count = 0`）
-- ⚠️ **Agent 级跨节点用的是 TCP 桥，不是 DSoftBus** —— **仍然如此**。
+- **Agent 级跨节点用的是 TCP 桥，不是 DSoftBus** —— **仍然如此**。
   双模拟器各自 NAT（都是 `10.0.2.15`），`nStackX` 组播发现不通、`devices=` 恒为空、hichain 无从绑定。
 
 ---
@@ -91,21 +91,21 @@ mock 模式下真实 skill：`A=0.50, B=0.90, C=0.70`（`factory.py:12-16`）
 ⇒ 初始排序 `A>C>B`，而真实最优是 `B` ⇒ **若程序偷看答案，它就该选 B**
 
 **还差什么**：
-- ❌ **capability 误差的影响未测** —— 那是 08 的活
-- ❌ 真实模型下 capability 与真实能力的关系未知（只测了 mock）
+- **capability 误差的影响未测** —— 那是 08 的活
+- 真实模型下 capability 与真实能力的关系未知（只测了 mock）
 
 ---
 
 ## 03 · 100% 成功率不能推导普遍可靠
 
-**结论：✅ 已补陷阱题集并跑真模型。结果：G3 在陷阱题上 10/12，比 G0/G1 多对 1 题，
+**结论： 已补陷阱题集并跑真模型。结果：G3 在陷阱题上 10/12，比 G0/G1 多对 1 题，
 且 2 个错答全部被拦成 `lock_disputed`。**
 
 ### 新增陷阱题集（`datasets/tasks_traps.json`，12 题）
 
 | 类型 | 题数 | 设计 |
-|---|---|---|
-| **信息不完整** | 4 | 需要倒推才能得到某个量（题面不直接给）|
+| --- | --- | --- |
+| **信息不完整** | 4 | 需要倒推才能得到某个量（题面不直接给） |
 | **误导性证据** | 4 | 题面里给一句**像对的、其实错的「提示」** |
 | **多约束** | 4 | 需要同时满足多个条件才能定解 |
 
@@ -117,15 +117,15 @@ mock 模式下真实 skill：`A=0.50, B=0.90, C=0.70`（`factory.py:12-16`）
 ### 结果（真模型，deepseek-chat，seed=1，12 题）
 
 | 方法 | 成功率 | tokens | 调用 |
-|---|---|---|---|
-| `G0_single` | 0.7500（9/12）| 94.5 | 1 |
-| `G1_independent` | 0.7500（9/12）| 294.8 | 3 |
+| --- | --- | --- | --- |
+| `G0_single` | 0.7500（9/12） | 94.5 | 1 |
+| `G1_independent` | 0.7500（9/12） | 294.8 | 3 |
 | **`G3_ohcobid_full`** | **0.8333（10/12）** | **94.5** | **1** |
 
 ### 按陷阱类型拆分（这是 03 真正要的）
 
 | 陷阱类型 | G0 | G1 | G3 | G3 拦下 |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | 信息不完整 | 4/4 | 4/4 | **4/4** | 0/4 |
 | 误导性证据 | 3/4 | 3/4 | 3/4 | **1/4** |
 | **多约束** | 2/4 | 2/4 | **3/4** | **1/4** |
@@ -146,9 +146,9 @@ mock 模式下真实 skill：`A=0.50, B=0.90, C=0.70`（`factory.py:12-16`）
 
 ### 还差什么
 
-- ⚠️ **n=12、单 seed**，只能看方向
-- ❌ 没有「信息不完整到**无法计算**」的题（`expected` 是确定值，所以判分仍是数值精确匹配）
-- ❌ 没有多 seed 稳定性
+- **n=12、单 seed**，只能看方向
+- 没有「信息不完整到**无法计算**」的题（`expected` 是确定值，所以判分仍是数值精确匹配）
+- 没有多 seed 稳定性
 
 ### 已有的（上一轮之前就有的）
 
@@ -166,10 +166,10 @@ mock 模式下真实 skill：`A=0.50, B=0.90, C=0.70`（`factory.py:12-16`）
 - **任务数 vs 运行数**：README 已写「900 次运行，有效样本 30」
 
 **还差什么**：
-- ❌ **更难的题**：`tasks_hard_v2.json` 20 题上成功率只有 0.40，但**不是 30 题主集**
-- ❌ **信息不完整的题**：没有
-- ❌ **误导性证据的题**：没有
-- ⚠️ 「任务级错误分布」只有矩阵，没有分布图
+- **更难的题**：`tasks_hard_v2.json` 20 题上成功率只有 0.40，但**不是 30 题主集**
+- **信息不完整的题**：没有
+- **误导性证据的题**：没有
+- 「任务级错误分布」只有矩阵，没有分布图
 
 ---
 
@@ -180,7 +180,7 @@ mock 模式下真实 skill：`A=0.50, B=0.90, C=0.70`（`factory.py:12-16`）
 **已有的分离**（四个指标，四处不同含义）：
 
 | 指标 | 含义 | 不等于 |
-|---|---|---|
+| --- | --- | --- |
 | `validator_pass` | 校验器认为答案通过 | **≠ 答案正确** |
 | `ground_truth_correct` | 与 `task.expected` 一致 | 真值 |
 | `lock_disputed` | VDR 不允许锁定 | **≠ 已纠正** |
@@ -189,15 +189,15 @@ mock 模式下真实 skill：`A=0.50, B=0.90, C=0.70`（`factory.py:12-16`）
 **实验清单**（每组独立的配置）：
 
 | 实验 | 任务集 | 方法 | 样本 | 数据 |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | 主实验 | `tasks_v1.json` 30 题 | 6 方法 × 5 seed | 900 次 | `results/multiseed_r2.json` |
-| 难题集 | `tasks_hard_v2.json` 20 题 | 6 方法 × 3 seed（G2 单独跑）| 360 次 | `results/h20-*` |
+| 难题集 | `tasks_hard_v2.json` 20 题 | 6 方法 × 3 seed（G2 单独跑） | 360 次 | `results/h20-*` |
 | 阈值敏感性 | 同上 | 236 条异议 | — | `results/vdr-threshold-sweep.json` |
 | 故障注入 | 3 类故障 | 18 例 | 3 次 | `results/fault_injection_v1/verdict.json` |
 | 异构 | 难题集 20 题 | G0/G1/G3 | 1 seed | `results/hetero-B-s1` |
 
 **还差什么**：
-- ⚠️ 这张总表**之前没有**，本轮补上
+- 这张总表**之前没有**，本轮补上
 
 ---
 
@@ -209,18 +209,18 @@ mock 模式下真实 skill：`A=0.50, B=0.90, C=0.70`（`factory.py:12-16`）
 ### 五条不变量（已用测试钉住）
 
 | 编号 | 不变量 | 测试 |
-|---|---|---|
+| --- | --- | --- |
 | I1 | 只有 `VALIDATED` + 权重 ≥ 阈值才阻断；权重恰等于阈值时阻断 | `test_i1_only_validated_blocks` / `test_i1_threshold_boundary` |
 | I2 | `ARCHIVED` **不得**被当作「已解决」 | `test_i2_archived_is_not_proof_of_resolution` |
 | I3 | 从 `VALIDATED` 归档必须能说明「为什么归档」 | `test_i3_validated_can_be_archived_without_reason_field` |
-| I4 | 归档后不可重开（刻意设计）| `test_i4_archived_cannot_reopen` |
+| I4 | 归档后不可重开（刻意设计） | `test_i4_archived_cannot_reopen` |
 | I5 | 非法迁移一律抛 `IllegalTransition` | `test_i5_illegal_transitions_raise` |
 | I6 | `history` 只追加 | `test_i6_history_is_append_only` |
 | I7 | 阻断异议不能不经迁移就消失 | `test_i7_cannot_silently_ignore_blocking_objection` |
 
 ### 三个真实缺口（测试按现状断言，不是美化）
 
-**缺口 1：`is_resolved` 把 `ARCHIVED` 也算成 True** ✗
+**缺口 1：`is_resolved` 把 `ARCHIVED` 也算成 True**
 
 ```python
 @property
@@ -234,30 +234,30 @@ def is_resolved(self) -> bool:
 ⇒ **一条本来会阻断锁定的 `VALIDATED` 异议，可以因为「修正失败」被归档，
 然后 `is_resolved` 变 True** —— 这正是 09 要区分的语义。**代码里目前没分开。**
 
-**缺口 2：归档没有原因字段** ✗
+**缺口 2：归档没有原因字段**
 `Objection.to_payload()` 里没有 `exit_reason`，所以审计记录**无法说明**
 「它是被解决、被驳回、还是超预算放弃的」。09 要求的五种退出原因**都缺**。
 
-**缺口 3：`history` 不含初始状态** ✗
+**缺口 3：`history` 不含初始状态**
 `history` 只记**迁移目标**，构造时的初始 `status` 不在里面
 ⇒ **只看 history 无法从 `OPEN` 开始回放**（`test_i6` 的断言消息里写明了这点）。
 
-**缺口 4（已知）：「归档不可重开」导致新证据被忽略** ✗
+**缺口 4（已知）：「归档不可重开」导致新证据被忽略**
 `LEGAL_TRANSITIONS[ARCHIVED] = frozenset()` ⇒ 新证据进来也无路可走。
 
 **已实现的不变量**（`engine/vdc_lite.py:32-35`）：
 
 ```python
-TERMINAL       = (OBJ_REJECTED, OBJ_RESOLVED, OBJ_UNRESOLVED)
+TERMINAL = (OBJ_REJECTED, OBJ_RESOLVED, OBJ_UNRESOLVED)
 NEEDS_ATTENTION = (OBJ_OPEN, OBJ_VALIDATED, OBJ_CONFLICTED, OBJ_UNRESOLVED)
 ```
 注释原文：「**这两个集合必须分开**，否则会把带未决异议的结果误判成 LOCK_RESOLVED」
 
-⇒ `UNRESOLVED` **同时属于两个集合**：**归档了但仍阻断** ✓
+⇒ `UNRESOLVED` **同时属于两个集合**：**归档了但仍阻断**
 
 **真缺口**（评审问对了）：
-- ❌ **没有 `REOPEN` 迁移** ⇒ 归档后出现新证据**会被忽略**
-- ❌ **未测**：验证超时、证据失效、异议降级、重复提交、恢复执行
+- **没有 `REOPEN` 迁移** ⇒ 归档后出现新证据**会被忽略**
+- **未测**：验证超时、证据失效、异议降级、重复提交、恢复执行
 
 **还差什么**：需要新增 `REOPEN` 设计 + 6 类异常路径的测试。**这是设计缺陷，不是文档缺陷。**
 
@@ -268,28 +268,28 @@ NEEDS_ATTENTION = (OBJ_OPEN, OBJ_VALIDATED, OBJ_CONFLICTED, OBJ_UNRESOLVED)
 **结论：已跑完并公开，数据在 `docs/architecture/HETEROGENEITY-RESULT.md`。**
 
 | 项 | 内容 |
-|---|---|
+| --- | --- |
 | 模型 | `agent_A=deepseek-chat` / `agent_B=glm-5.3-flash` / `agent_C=gpt-6-sol` |
 | 任务集 | `tasks_hard_v2.json` 20 题，seed=1 |
-| 成功率 | 异构 **0.6000** vs 同构 **0.4000**（净 +4 题，McNemar **p=0.2188 不显著**）|
+| 成功率 | 异构 **0.6000** vs 同构 **0.4000**（净 +4 题，McNemar **p=0.2188 不显著**） |
 | 漏检率 | G3 侧恒等式；**G1 执行且错误：异构 5/20 vs G3 0/20** |
 | 调用量 | G3 1 次/题；G1 3 次/题 |
-| 失败案例 | 共同盲区 7 题（`knap_02/03/04`、`lin_01/02/04`、`set_04`）；异构修回 5 题；弄错 1 题（`math_01`）|
+| 失败案例 | 共同盲区 7 题（`knap_02/03/04`、`lin_01/02/04`、`set_04`）；异构修回 5 题；弄错 1 题（`math_01`） |
 | **分歧度** | 三家全同：异构 **3 题** vs 同构 **10 题**；三家全不同：**9 vs 4** |
 
 **还差什么**：
-- ⚠️ 单 seed，n=20 ⇒ 只到方向性强度
-- ❌ **异构下 G1（0.75）反超 G3（0.60）** —— 已写进文档，但**没有改进方案**
+- 单 seed，n=20 ⇒ 只到方向性强度
+- **异构下 G1（0.75）反超 G3（0.60）** —— 已写进文档，但**没有改进方案**
 
 ---
 
 ## 07 · 外部验证基准
 
-**结论：✅ 已做 —— GSM8K 前 20 题，真模型跑完。第一份「不是自己造」的评测证据。**
+**结论： 已做 —— GSM8K 前 20 题，真模型跑完。第一份「不是自己造」的评测证据。**
 
 | 方法 | 成功率 | tokens |
-|---|---|---|
-| `G0_single` | 0.7000（14/20）| 126.8 |
+| --- | --- | --- |
+| `G0_single` | 0.7000（14/20） | 126.8 |
 | **`G1_independent`（投票）** | **0.8000** | 384.9 |
 | `G3_ohcobid_full` | **0.7500** | **126.8** |
 
@@ -312,19 +312,19 @@ NEEDS_ATTENTION = (OBJ_OPEN, OBJ_VALIDATED, OBJ_CONFLICTED, OBJ_UNRESOLVED)
 **这不是设计的缺口，是环境的缺口。** 脚本在，网络恢复后一条命令即可：
 ```bash
 python tools/build_external_benchmark.py
-python tools/build_external_benchmark.py --verify   # 校验 sha256
+python tools/build_external_benchmark.py --verify # 校验 sha256
 ```
 
 **还差什么**：
-- ✅ **文件已生成**：`datasets/gsm8k-20.json`（14,547 字节，2026-10-28 核）—— 原文写「尚未生成」，现已存在
-- ❌ 生成后要跑 G0 vs G3 并用同一套统计口径比较
-- ⚠️ 即使生成，判分仍由我们的 `numeric_exact` 执行，**不是第三方评测**
+- **文件已生成**：`datasets/gsm8k-20.json`（14,547 字节，2026-10-28 核）—— 原文写「尚未生成」，现已存在
+- 生成后要跑 G0 vs G3 并用同一套统计口径比较
+- 即使生成，判分仍由我们的 `numeric_exact` 执行，**不是第三方评测**
 
 ---
 
 ## 08 · capability 误差实验
 
-**结论：✅ 已做（`tools/capability_error_sweep.py`，mock 模式，30 题 × 1 seed）。
+**结论： 已做（`tools/capability_error_sweep.py`，mock 模式，30 题 × 1 seed）。
 结果对我们不利，但它是真的。**
 
 ### 设计
@@ -332,16 +332,16 @@ python tools/build_external_benchmark.py --verify   # 校验 sha256
 固定**真实能力** `{A:0.5, B:0.9, C:0.7}`，只改**自评 capability**：
 
 | 配置 | capabilities | 含义 |
-|---|---|---|
+| --- | --- | --- |
 | `exact` | `{0.5, 0.9, 0.7}` | 完全准确 |
-| `missing` | `{0.7, 0.7, 0.7}` | 能力未知（全 neutral）|
+| `missing` | `{0.7, 0.7, 0.7}` | 能力未知（全 neutral） |
 | `inverted` | `{0.9, 0.1, 0.5}` | 高低颠倒 |
 | `stale` | `{0.5, 0.9, 0.7}` 但 B 真实退化到 0.3 | 过时 |
 
 ### 结果
 
-| 配置 | Full（有校准）| no_calibration | 校准净效果 |
-|---|---|---|---|
+| 配置 | Full（有校准） | no_calibration | 校准净效果 |
+| --- | --- | --- | --- |
 | **exact** | **0.9000** | **0.9333** | **−0.0333** |
 | missing | 0.5333 | 0.5000 | **+0.0333** |
 | inverted | 0.5000 | 0.4667 | **+0.0333** |
@@ -383,23 +383,23 @@ B 真实能力从 0.9 退到 0.3，自评还写 0.9 ⇒ 系统一直选错人。
 **真实的六个状态与语义**（`engine/vdc_lite.py`）：
 
 | 状态 | 业务含义 | 还阻断锁定吗 |
-|---|---|---|
+| --- | --- | --- |
 | `OPEN` | 刚提出，未验证 | **是** |
 | `VALIDATED` | 证据成立，反对有效 | **是** |
 | `CONFLICTED` | 两个判定者意见冲突 | **是** |
 | `RESOLVED` | 修订后解决 | 否 |
 | `REJECTED` | 证据不成立，异议被驳回 | 否 |
-| **`UNRESOLVED`** | **无法验证 / 超预算 / 未解决** | **是** ✓ |
+| **`UNRESOLVED`** | **无法验证 / 超预算 / 未解决** | **是** |
 
-⇒ **`UNRESOLVED` 是终态但仍阻断** —— 这恰恰就是 09 要的「归档 ≠ 已解决」 ✓
+⇒ **`UNRESOLVED` 是终态但仍阻断** —— 这恰恰就是 09 要的「归档 ≠ 已解决」
 
-**✅ 已补（2026-10-25）**：评审 09 要求的五种退出原因已全部落成代码。
+** 已补（2026-10-25）**：评审 09 要求的五种退出原因已全部落成代码。
 
 | 常量 | 含义 |
-|---|---|
+| --- | --- |
 | `ExitReason.RESOLVED` | 原 Agent 修正且再验证通过 |
 | `ExitReason.EVIDENCE_REJECTED` | 异议的证据不成立，被驳回 |
-| `ExitReason.UNVERIFIABLE` | 无法验证（校验器自身坏了 / 证据过期）|
+| `ExitReason.UNVERIFIABLE` | 无法验证（校验器自身坏了 / 证据过期） |
 | `ExitReason.BUDGET_EXHAUSTED` | 修正预算耗尽，放弃 |
 | `ExitReason.RISK_ACCEPTED` | 人工接受风险 |
 
@@ -412,7 +412,7 @@ B 真实能力从 0.9 退到 0.3，自评还写 0.9 ⇒ 系统一直选错人。
 7 项测试见 `tests/test_vdr_exit_reason.py`。
 
 **还差什么**：
-- ⚠️ `cobid_objection.py`（跑 900 次实验的那套）**尚未接入 `exit_reason`** ——
+- `cobid_objection.py`（跑 900 次实验的那套）**尚未接入 `exit_reason`** ——
   它有自己的 `DISPUTED/UNRESOLVED` 词表，接入需要改实验代码并重跑，成本较高，**登记在 OPEN-ITEMS**。
 
 ---
@@ -424,14 +424,14 @@ B 真实能力从 0.9 退到 0.3，自评还写 0.9 ⇒ 系统一直选错人。
 ### 覆盖矩阵
 
 | 故障 | 状态 | 测试 / 证据 |
-|---|---|---|
-| 丢包 / 延迟 | ✅ | `results/transport_fault_sweep/sweep.json`：20 格扫描，**静默成功 0** |
-| 断线重连 | ✅ | `tests/test_dsoftbus_reconnect.py`：3 项，重连 + 重发 hello + 可关闭 |
-| 节点超时 | ✅ | `TransportTimeout`（`src/ohcobid/transport/base.py`）|
-| **重复消息** | ✅ | `test_f5_duplicate_delivery_reaches_receiver_twice`：**传输层不去重，投递两次到两次** |
-| **消息乱序** | ✅ | `test_f6_reordered_delivery_preserves_message_ids`：每条消息自带 `message_id` 与 `payload`，不因顺序丢失 |
-| **状态不一致** | ⚠️ **可发现但未自动检测** | `test_f7_conflicting_lock_decisions_are_detectable`：两份日志在手可比对；`test_f7_no_consensus_protocol_in_codebase`：**确认仓库里没有 consensus/paxos/raft/quorum/2PC** |
-| **异常恢复（协商状态续上）** | ❌ **未做** | 只测了链路重连，没测「重连后协商进度是否一致」|
+| --- | --- | --- |
+| 丢包 / 延迟 | 是 | `results/transport_fault_sweep/sweep.json`：20 格扫描，**静默成功 0** |
+| 断线重连 | 是 | `tests/test_dsoftbus_reconnect.py`：3 项，重连 + 重发 hello + 可关闭 |
+| 节点超时 | 是 | `TransportTimeout`（`src/ohcobid/transport/base.py`） |
+| **重复消息** | 是 | `test_f5_duplicate_delivery_reaches_receiver_twice`：**传输层不去重，投递两次到两次** |
+| **消息乱序** | 是 | `test_f6_reordered_delivery_preserves_message_ids`：每条消息自带 `message_id` 与 `payload`，不因顺序丢失 |
+| **状态不一致** | **可发现但未自动检测** | `test_f7_conflicting_lock_decisions_are_detectable`：两份日志在手可比对；`test_f7_no_consensus_protocol_in_codebase`：**确认仓库里没有 consensus/paxos/raft/quorum/2PC** |
+| **异常恢复（协商状态续上）** | **未做** | 只测了链路重连，没测「重连后协商进度是否一致」 |
 
 ### 两个诚实结论
 
@@ -449,14 +449,14 @@ B 真实能力从 0.9 退到 0.3，自评还写 0.9 ⇒ 系统一直选错人。
 **已有的**：
 
 | 故障 | 覆盖 | 证据 |
-|---|---|---|
-| 丢包 / 延迟 | ✅ 20 格扫描（drop 0–1.0 × latency 0–5s），**静默成功 0** | `results/transport_fault_sweep/sweep.json` |
-| 断线重连 | ✅ 自动重连 + 重发 hello，3 项 pytest | `tests/test_dsoftbus_reconnect.py` |
-| 节点超时 | ✅ `TransportTimeout` 有测试 | `src/ohcobid/transport/base.py` |
-| **重复消息** | ❌ **未测** | — |
-| **消息乱序** | ❌ **未测** | — |
-| **状态不一致** | ❌ **未测** | — |
-| **异常恢复** | ⚠️ 只测了重连，没测「重连后协商状态是否正确续上」 | — |
+| --- | --- | --- |
+| 丢包 / 延迟 | 20 格扫描（drop 0–1.0 × latency 0–5s），**静默成功 0** | `results/transport_fault_sweep/sweep.json` |
+| 断线重连 | 自动重连 + 重发 hello，3 项 pytest | `tests/test_dsoftbus_reconnect.py` |
+| 节点超时 | `TransportTimeout` 有测试 | `src/ohcobid/transport/base.py` |
+| **重复消息** | **未测** | — |
+| **消息乱序** | **未测** | — |
+| **状态不一致** | **未测** | — |
+| **异常恢复** | 只测了重连，没测「重连后协商状态是否正确续上」 | — |
 
 **还差什么**：3 类故障（重复 / 乱序 / 状态不一致）+ 1 个恢复语义测试。
 
@@ -465,16 +465,16 @@ B 真实能力从 0.9 退到 0.3，自评还写 0.9 ⇒ 系统一直选错人。
 ## 汇总
 
 | 条 | 能说什么 | 不能说什么 |
-|---|---|---|
-| 01 | ✅ **`INNOVATION-LAYER.md`**：先说不层、再说在哪层、给三种追问的标准答法 | 不能说内核/驱动创新 |
-| 02 | Bid 不偷看答案（三条代码证据）| 不能说「capability 误差无害」 |
-| 03 | ✅ **陷阱题集 12 题真模型跑完**：G3 10/12 vs G0/G1 9/12；2 个错答全被拦 | n=12 单 seed，只能看方向 |
+| --- | --- | --- |
+| 01 | **`INNOVATION-LAYER.md`**：先说不层、再说在哪层、给三种追问的标准答法 | 不能说内核/驱动创新 |
+| 02 | Bid 不偷看答案（三条代码证据） | 不能说「capability 误差无害」 |
+| 03 | **陷阱题集 12 题真模型跑完**：G3 10/12 vs G0/G1 9/12；2 个错答全被拦 | n=12 单 seed，只能看方向 |
 | 04 | 四指标四分法 + 五组实验清单 | 不能说跨实验数字可比 |
 | 05 | 7 条不变量已用测试钉住；**发现 3 个真实缺口并按现状断言** | **不能说完备** —— 归档无原因字段、is_resolved 混入 ARCHIVED |
 | 06 | 异构完整数据已公开 | 不能说异构让 G3 更强 |
-| 07 | ✅ **GSM8K 前 20 题真模型跑完**：G3 0.75 / G0 0.70 / **G1 投票 0.80**；G3 的 5 个错答全被拦 | n=20 单 seed，且只覆盖数学类 |
-| 08 | ✅ **已做**（mock）：capability 错了成功率 0.90→0.50；校准只救 +0.033；stale 完全无效 | **不能说校准万能** —— 它修正不了过时 |
-| 09 | ✅ **五类 exit_reason 已落成代码** + `is_genuinely_resolved` 严格属性 | `cobid_objection.py` 尚未接入（登记）|
+| 07 | **GSM8K 前 20 题真模型跑完**：G3 0.75 / G0 0.70 / **G1 投票 0.80**；G3 的 5 个错答全被拦 | n=20 单 seed，且只覆盖数学类 |
+| 08 | **已做**（mock）：capability 错了成功率 0.90→0.50；校准只救 +0.033；stale 完全无效 | **不能说校准万能** —— 它修正不了过时 |
+| 09 | **五类 exit_reason 已落成代码** + `is_genuinely_resolved` 严格属性 | `cobid_objection.py` 尚未接入（登记） |
 | 10 | 7 类故障：5 类有测试；**状态不一致确认无共识、异常恢复未做** | **不能说完备** —— 无跨节点仲裁 |
 
 ## 本轮改动

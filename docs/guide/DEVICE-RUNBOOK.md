@@ -11,7 +11,7 @@
 > & "D:\DevEco Studio\tools\emulator\Emulator.exe" -start "MatePad Pro 13"
 > # 约 10–45 秒后：
 > & "D:\DevEco Studio\sdk\default\openharmony\toolchains\hdc.exe" list targets
-> #   → 127.0.0.1:5555
+> # → 127.0.0.1:5555
 >
 > # 2) 装 App（未签名 HAP 被模拟器接受）
 > hdc install -r deliverables/OH-CoBid-Lite-terminal-unsigned.hap
@@ -21,7 +21,7 @@
 >
 > # 4) 看日志（业务域 0xC0B1）
 > hdc shell "hilog -x | grep -i C0B1 | head -20"
-> #   预期看到：gateway: startDiscovering issued / appevent: reported OHCOBID_APP_START / ability: bridge auto-start OK
+> # 预期看到：gateway: startDiscovering issued / appevent: reported OHCOBID_APP_START / ability: bridge auto-start OK
 > ```
 >
 > **模拟器上的已知限制**：双模拟器各自 NAT（都拿到 `10.0.2.15`），

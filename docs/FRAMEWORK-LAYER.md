@@ -9,12 +9,12 @@
 框架包里的 7 个模块直接调用鸿蒙**框架层**的 kit，不是「把通用技术部署到鸿蒙上」：
 
 | 框架域 | kit | 在框架包里做什么 |
-|---|---|---|
-| **分布式服务** | `@kit.DistributedServiceKit` | 设备发现（`StartDeviceDiscover` 真调用）+ 跨设备传输（`net.socket` 设备发起的 A→B）|
-| **网络** | `@kit.NetworkKit` | `net.socket` 双角色 TCP 桥（服务端 + 客户端）|
+| --- | --- | --- |
+| **分布式服务** | `@kit.DistributedServiceKit` | 设备发现（`StartDeviceDiscover` 真调用）+ 跨设备传输（`net.socket` 设备发起的 A→B） |
+| **网络** | `@kit.NetworkKit` | `net.socket` 双角色 TCP 桥（服务端 + 客户端） |
 | **应用框架** | `@ohos.app.ability.*` · `@ohos.abilityAccessCtrl` · `@ohos.router` | `UIAbility` 生命周期、`DISTRIBUTED_DATASYNC` 权限、页面路由 |
 | **语言 / UI** | `@kit.ArkTS` · ArkUI · `@ohos.util` | 分帧编解码（`TextEncoder`/`TextDecoder`）、声明式界面 |
-| **安全** | `@kit.CryptoArchitectureKit` | SHA-512 驱动 MT19937 的种子派生（黄金向量逐位一致）|
+| **安全** | `@kit.CryptoArchitectureKit` | SHA-512 驱动 MT19937 的种子派生（黄金向量逐位一致） |
 | **DFX** | `@kit.PerformanceAnalysisKit` · `@ohos.hilog` · `hiTraceChain` · `hiTraceMeter` | 业务事件上报、`chainId` 贯穿一次协商、真实耗时打点 |
 | **基础服务** | `@kit.BasicServicesKit` · `@ohos.resourceManager` | 随包资源读取 |
 
@@ -29,7 +29,7 @@
 多个模型同时给结论时，真正难的不是「让它们说话」，是**怎么判定一句话可以放行**。我们把这套判定抽出来，做成三层：
 
 | 层 | 代码位置 | 行数 | 职责 | 是否依赖网络 |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | 协议层 | `src/ohcobid/protocol/` | 647 行 | 竞标、分配、交叉检查、异议状态机、锁定判定 | 零依赖 |
 | 传输层 | `src/ohcobid/transport/` | 帧编解码、会话、设备名册、接收回执 | 仅 `dsoftbus.py` 用 socket |
 | 端侧适配 | `ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets` | 把同一套报文接到鸿蒙软总线 | ArkTS 侧 |
@@ -59,10 +59,10 @@
 
 ```
 ohos-app/ohcobid-framework/
-├── oh-package.json5              # 包名 @ohcobid/framework，main 指向 index.ets
-├── src/main/module.json5         # type: har
-├── src/main/ets/DSoftBusGateway.ets   # 实现（软总线网关）
-└── src/main/ets/index.ets        # 出口：五个符号
+├── oh-package.json5 # 包名 @ohcobid/framework，main 指向 index.ets
+├── src/main/module.json5 # type: har
+├── src/main/ets/DSoftBusGateway.ets # 实现（软总线网关）
+└── src/main/ets/index.ets # 出口：五个符号
 ```
 
 出口只有五项：`encodeFrame`、`FrameReader`、`DeviceRoster`、`SessionHub`、`BridgeServer`。
@@ -75,8 +75,8 @@ ohos-app/ohcobid-framework/
 **编译验证不依赖 DevEco**：用 OpenHarmony SDK 自带的 `es2abc` 把两个 `.ets` 编成 `.abc`，实测通过：
 
 ```
-DSoftBusGateway.ets  →  DSoftBusGateway.abc  12,216 字节  exit=0
-index.ets            →  index.abc               564 字节  exit=0
+DSoftBusGateway.ets → DSoftBusGateway.abc 12,216 字节 exit=0
+index.ets → index.abc 564 字节 exit=0
 ```
 
 本仓库的 `entry` 模块已经真的依赖它（`oh-package.json5` 里一行 file: 依赖，演示页直接 `import ... from '@ohcobid/framework'`），
@@ -110,7 +110,7 @@ python -m pytest tests/ -q
 python -m pytest tests/test_transport.py tests/test_dsoftbus_transport.py -q
 
 # 鸿蒙侧三项检查
-python ohos-app/verify-structure.py     # 87 项
-python ohos-app/contract-test.py        # 15 项
-node ohos-app/logic-test.mjs            # 10 项
+python ohos-app/verify-structure.py # 87 项
+python ohos-app/contract-test.py # 15 项
+node ohos-app/logic-test.mjs # 10 项
 ```

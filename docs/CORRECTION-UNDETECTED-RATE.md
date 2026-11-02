@@ -8,13 +8,13 @@
 代码事实（可逐行核对）：
 
 ```
-src/ohcobid/baselines/cobid.py:236-241   交叉检查的 checker 调用
+src/ohcobid/baselines/cobid.py:236-241 交叉检查的 checker 调用
     validate = partial(run_validator, task.validator, expected=task.expected, metadata=task.metadata)
 
-src/ohcobid/evaluation/metrics.py:108    评分器 judge() 调用
+src/ohcobid/evaluation/metrics.py:108 评分器 judge() 调用
     return run_validator(task.validator, answer_text, task.expected, task.metadata)
 
-src/ohcobid/evaluation/metrics.py:156    漏检的定义
+src/ohcobid/evaluation/metrics.py:156 漏检的定义
     error_detected = None if outcome.ok else objections > 0
 ```
 
@@ -45,7 +45,7 @@ src/ohcobid/evaluation/metrics.py:156    漏检的定义
 `results/validator_strength_v1/verdict.json`（A3 实验，预注册判据，2×2 设计）做的正是「**在环校验器严格弱于评分器**」：
 
 | 单元 | validator 通过率 | 真值正确率 | validator_gap | 结果 |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | `ill_posed` / `base`（在环用弱校验器） | **1.0** | **0.333** | **0.667** | **2/3 的错误直接进入 `lock`** |
 | `ill_posed` / `truth`（在环加真值复校） | **0.333** | — | — | 弱校验器放行的错误被拦住 |
 
@@ -56,7 +56,7 @@ src/ohcobid/evaluation/metrics.py:156    漏检的定义
 ## 四、对已有文档的更正要求（已执行）
 
 | 文件 | 原表述 | 更正后 |
-|---|---|---|
+| --- | --- | --- |
 | `README.md` 首屏 | 「漏检率 0.60 → 0.00」作为机制收益 | 改为「有错即 `lock_disputed` 的流程保证」+ 明确指向本文 |
 | `docs/ATTRIBUTION.md` | 「被拉开的是错误有没有被发现」 | 加一节「这条是恒等式」，并把 A3 提到主位 |
 | `docs/architecture/WHY-THIS-WORKS.md` | 用案例说明"机制抓住错误" | 保留案例（流程成立），补一句：检测能力来自校验器，不是来自多 Agent |

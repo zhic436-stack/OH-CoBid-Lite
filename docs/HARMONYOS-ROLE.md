@@ -17,11 +17,11 @@
 这是**服务端**记录的访问日志，不是前端截图。里面 4 条来自平板的请求：
 
 | 路径 | 说明 | 来源 IP | User-Agent 关键片段 |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `/` | 打开控制台首页 | `192.168.137.124` | `HarmonyOS; DBY-W09; HMSCore 6.16.2.342` |
 | `/api/tasks` | 拉任务列表 | 同上 | 同上 |
 | `/api/whoami` | 确认当前终端身份 | 同上 | 同上 |
-| （第 4 条见原文件）| — | 同上 | 同上 |
+| （第 4 条见原文件） | — | 同上 | 同上 |
 
 > `DBY-W09` 是华为 MatePad 11 的机型码。**`user_agent` 是服务端记录的原文，不是前端自己写的标签。**
 > 这就是评审要求的「服务端证据」——页面上的终端标识不算，服务端收到的请求才算。
@@ -31,7 +31,7 @@
 ## 三、三项关键操作对应的真实行为
 
 | 鸿蒙端操作 | 实际发生什么 | 证据 |
-|---|---|---|
+| --- | --- | --- |
 | **连接主机、看状态** | App 用 `@ohos.net.http` 调 `GET /api/overview`，渲染 Transport / Agent 拓扑 / Consensus·Lock | `ohos-app/entry/src/main/ets/pages/Index.ets:65` + 截图 `harmonyos-terminal-02-topology.jpg` |
 | **拉服务端访问留证** | 调 `GET /api/access-log`，把**服务端记录**显示出来（不是前端自述） | `Index.ets:93` + 截图 `harmonyos-terminal-01-identity.jpg` |
 | **发起一次协商** | 二次确认后调 `GET /api/run-once?confirm=yes`，主机执行**固定命令**（`tools/demo_g3.py`，离线、零模型调用）并回显 `exit_code` | 截图 `harmonyos-terminal-03-replay.jpg` |
@@ -48,9 +48,9 @@
                                     Agent 在这里，不在平板上
 
 展示链路（鸿蒙端 ArkTS，只读）
-   平板 App  ──GET /api/overview──→  主机 HTTP 服务  ──读──→  results/*.json
-             ──GET /api/access-log─→  （同一服务）  ──读──→  访问日志
-             ──GET /api/run-once───→  （触发固定命令）──→  tools/demo_g3.py
+   平板 App ──GET /api/overview──→ 主机 HTTP 服务 ──读──→ results/*.json
+             ──GET /api/access-log─→ （同一服务） ──读──→ 访问日志
+             ──GET /api/run-once───→ （触发固定命令）──→ tools/demo_g3.py
 ```
 
 **两条链路唯一的交叉点是 HTTP 接口**。平板**不参与**任何 Agent 决策、不做任何计算、不修改任何状态
@@ -59,13 +59,13 @@
 ## 五、分布式能力接口各自成不成功
 
 | 能力 | 状态 | 证据 |
-|---|---|---|
-| 应用安装到设备 | ✅ 成功 | `hdc install` → `install bundle successfully` |
-| 应用启动与前台 | ✅ 成功 | `aa dump` → `state #FOREGROUND #ACTIVE` |
-| **设备发现（DSoftBus）** | ✅ 在兼容栈上成功 | L3 证据：`hichain` 信任 + CoAP 发现 |
-| **连接与数据交换（DSoftBus）** | ✅ 在兼容栈上成功 | L4：4 条 / 808 字节 / `broadcast_drops = 0` |
-| 平板参与 DSoftBus 联调 | ❌ **未做** | 缺第二台互信设备（见 `docs/architecture/CROSS-DEVICE-CLAIMS.md`）|
-| 平板上的 App 走 DSoftBus | ❌ **未做** | App 只用 HTTP，不走软总线 |
+| --- | --- | --- |
+| 应用安装到设备 | 成功 | `hdc install` → `install bundle successfully` |
+| 应用启动与前台 | 成功 | `aa dump` → `state #FOREGROUND #ACTIVE` |
+| **设备发现（DSoftBus）** | 在兼容栈上成功 | L3 证据：`hichain` 信任 + CoAP 发现 |
+| **连接与数据交换（DSoftBus）** | 在兼容栈上成功 | L4：4 条 / 808 字节 / `broadcast_drops = 0` |
+| 平板参与 DSoftBus 联调 | **未做** | 缺第二台互信设备（见 `docs/architecture/CROSS-DEVICE-CLAIMS.md`） |
+| 平板上的 App 走 DSoftBus | **未做** | App 只用 HTTP，不走软总线 |
 
 **注意**：设备发现与数据交换的成功是**兼容栈（QEMU + openEuler）**上的，**不是平板**。
 平板走的是 HTTP，不是 DSoftBus。
@@ -73,17 +73,17 @@
 ## 六、尚未接通的功能（明确标注）
 
 | 功能 | 状态 |
-|---|---|
-| 平板上运行 Agent | ❌ 未做，也不打算做 |
-| 平板走 DSoftBus 与另一台设备直接通信 | ❌ 未做 |
-| 平板修改主机状态（非固定命令） | ❌ 未做（`/api/run-once` 只执行固定脚本）|
-| 平板端离线缓存历史 | ❌ 未做 |
+| --- | --- |
+| 平板上运行 Agent | 未做，也不打算做 |
+| 平板走 DSoftBus 与另一台设备直接通信 | 未做 |
+| 平板修改主机状态（非固定命令） | 未做（`/api/run-once` 只执行固定脚本） |
+| 平板端离线缓存历史 | 未做 |
 
 ## 七、对外怎么说
 
 | 想说的 | 这样说 |
-|---|---|
-| ✅ 能说 | 「鸿蒙端是查询与发起终端：看状态、拉服务端留证、触发一次固定命令。服务端日志证明这三次访问真实发生」|
-| ✅ 能说 | 「计算链路全在主机侧；两条链路唯一交叉点是 HTTP 接口」|
-| ❌ 不能说 | 「鸿蒙端运行 Agent」|
-| ❌ 不能说 | 「平板参与了分布式协商」——它走 HTTP，不走 DSoftBus |
+| --- | --- |
+| 能说 | 「鸿蒙端是查询与发起终端：看状态、拉服务端留证、触发一次固定命令。」服务端访问日志见 `docs/evidence/harmonyos-access-log-20260916.json`，三次请求都记在里面 |
+| 能说 | 「计算链路全在主机侧；两条链路唯一交叉点是 HTTP 接口」 |
+| 不能说 | 「鸿蒙端运行 Agent」 |
+| 不能说 | 「平板参与了分布式协商」——它走 HTTP，不走 DSoftBus |

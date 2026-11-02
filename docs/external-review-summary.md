@@ -26,10 +26,10 @@
 ## 一、三份评审的准确度对比（先给结论）
 
 | 评审 | 条数 | 事实错误 | 最有价值的一条 |
-|---|---|---|---|
-| **Qwen 3.8** | 7 | **2 条错**：「README 为空」「Python 74% / ArkTS 1%」| 「缺覆盖率报告」「缺官方模板设计文档」——**这两条是真的** |
-| **Gemini 4** | 14 | **1 条不准确**：「HAP 未入库」（其实在 `deliverables/.../evidence/`）| **「`grep -v deliverables/` 让正式提交材料从没被扫过」**——这条抓到了我的系统性失职 |
-| **GPT-5.6** | 15 | **1 条不准确**：「900 次逐任务数据只覆盖 seed 0」| **「DSoftBus 网关多处 API 待核对，跑通了应用不等于跑通了软总线」**——这条最锋利 |
+| --- | --- | --- | --- |
+| **Qwen 3.8** | 7 | **2 条错**：「README 为空」「Python 74% / ArkTS 1%」 | 「缺覆盖率报告」「缺官方模板设计文档」——**这两条是真的** |
+| **Gemini 4** | 14 | **1 条不准确**：「HAP 未入库」（其实在 `deliverables/.../evidence/`） | **「`grep -v deliverables/` 让正式提交材料从没被扫过」**——这条抓到了我的系统性失职 |
+| **GPT-5.6** | 15 | **1 条不准确**：「900 次逐任务数据只覆盖 seed 0」 | **「DSoftBus 网关多处 API 待核对，跑通了应用不等于跑通了软总线」**——这条最锋利 |
 | **GLM 侧聊** | 7 | 无 | 「修的是坐标不是模式」——**这条治好了我一个坏习惯** |
 
 ---
@@ -41,7 +41,7 @@
 **错。** `README.md` 在仓库根、45.9 KB、`origin/main` 上有：
 
 ```bash
-git ls-tree --name-only origin/main | grep README   # → README.md
+git ls-tree --name-only origin/main | grep README # → README.md
 ```
 
 ⇒ 这是抓取失败，不是我们的缺失。
@@ -51,9 +51,9 @@ git ls-tree --name-only origin/main | grep README   # → README.md
 **不准。** 实测（排除 `engine/` `results/` `deliverables/`）：
 
 | 语言 | 字节 | 占「代码」类 |
-|---|---|---|
+| --- | --- | --- |
 | Python | 896.7 KB | **54.1%** |
-| ArkTS（`.ets`+`.ts`）| 127.8 KB | **7.7%** |
+| ArkTS（`.ets`+`.ts`） | 127.8 KB | **7.7%** |
 
 ⇒ **Python 确实主导（这条方向对）**，但 **74% → 54%**、**ArkTS 1% → 7.7%**。
 ⇒ 而且 `ohos-app/` 内部：**ArkTS 15 个文件 / 65.8 KB**，Python 仅 12.4 KB
@@ -68,14 +68,14 @@ git ls-tree --name-only origin/main | grep README   # → README.md
 **不准确。** `results/real_5seeds_main.json` 的 `metrics` 数组：
 
 ```
-900 行 = 5 seeds × 30 题 × 6 方法   ✓
-seeds: [0, 1, 2, 3, 4]              ✓
+900 行 = 5 seeds × 30 题 × 6 方法
+seeds: [0, 1, 2, 3, 4]
 ```
 
 **只用这 900 行就能独立复算全部成功率**：
 
 | 方法 | 复算 | 值 |
-|---|---|---|
+| --- | --- | --- |
 | `G0_single` | 140/150 | 0.9333 |
 | `G1_independent` | 140/150 | 0.9333 |
 | `G2_debate` | 148/150 | 0.9867 |
@@ -88,10 +88,10 @@ seeds: [0, 1, 2, 3, 4]              ✓
 缺的不是「成功率的数据」，是**「怎么得到这个答案」的完整 trace**：
 
 | 文件 | 有没有 |
-|---|---|
-| `real_5seeds_main`（900 次主实验）| `metrics` 有 ✓ / **`e2e_tasks/` 无** ✗ |
-| `h20-*`（难题集）| 有 ✓ |
-| `gsm8k-s1`（外部基准）| 有 ✓ |
+| --- | --- |
+| `real_5seeds_main`（900 次主实验） | `metrics` 有 / **`e2e_tasks/` 无** |
+| `h20-*`（难题集） | 有 |
+| `gsm8k-s1`（外部基准） | 有 |
 
 ⇒ **主实验的逐任务 trace（prompt / `answer_text` / 逐条 trace）不在仓库里**，
 ⇒ 所以「**为什么这道题答对了**」无法逐条复核，「**答对了几道**」可以。
@@ -113,7 +113,7 @@ seeds: [0, 1, 2, 3, 4]              ✓
 
 ### 3. 鸿蒙端核心分布式能力仍未跑通
 
-> **⚠️ 2026-10-25 更新：评审说的这一点已经不成立了。**
+> ** 2026-10-25 更新：评审说的这一点已经不成立了。**
 > 网关**已编译、已装进模拟器、已在设备上运行**；并且跑通了**两台真实模拟器之间的 Agent 协商**。
 > 真正仍然做不到的是 **DSoftBus 跨设备会话**（双模拟器各自 NAT，组播发现不通，已实测并落盘）。
 > 下面保留最初的回应，再补一节说明后来发生了什么。
@@ -123,8 +123,8 @@ seeds: [0, 1, 2, 3, 4]              ✓
 **做了什么**（本轮修复两个真 bug）：
 
 | 问题 | 修法 |
-|---|---|
-| `BUNDLE_NAME = 'com.example.ohcobid'`（与真实包名不符）| → `'com.ohcobid.lite.terminal'` |
+| --- | --- |
+| `BUNDLE_NAME = 'com.example.ohcobid'`（与真实包名不符） | → `'com.ohcobid.lite.terminal'` |
 | 设备 ID 硬编码 `'local-device-placeholder'` | → `manager.getLocalDeviceId()`，取不到时置空 + 留日志 |
 | `DistributedDemo.ets` 调用 `new BridgeServer()` 缺 `Context` | → 补 `getContext(this) as Context` |
 | 调用 `new SessionHub()` 缺回调 | → 补回执回调 |
@@ -137,24 +137,24 @@ seeds: [0, 1, 2, 3, 4]              ✓
 #### 后来发生了什么（2026-10-25，同一天打通）
 
 | 里程碑 | 证据 |
-|---|---|
+| --- | --- |
 | 补上 `build-profile.json5` + `hvigorfile.ts`，框架**第一次进入构建图** | `BUILD SUCCESSFUL` |
 | ArkTS **14 个类型错误清到 0**（含两个编造的类型名、4 处对象字面量、2 处解构） | `docs/OHOS-BUILD-HANDOVER.md` |
 | **HAP 编出来，装进模拟器，`state #FOREGROUND`** | `docs/evidence/` 的 hilog 实录 |
 | **网关真调到系统 API**：`StartDeviceDiscover` 执行、`devices=` 业务日志、桥监听 `127.0.0.1:9527` | `docs/C12-GATEWAY-RUN-RESULT.md` |
 | **两台模拟器**（MatePad Pro 13 @5555 / Mate X7 @5557），App 都装都跑都授权 | `docs/C14-C15-DUAL-EMULATOR-RESULT.md` |
-| **设备发起 A→B 连接**：A 主动 `connect` B 的桥，B 用本地 MT19937 算 Bid 回传 | `results/device-initiated-p2p.json`（`diff_count=0`）|
-| **跨设备 VDR 闭环**：Bid → allocate → 输家提异议 → `lock_disputed` | `results/cross-device-vdr.json`（`diff_count=0`）|
+| **设备发起 A→B 连接**：A 主动 `connect` B 的桥，B 用本地 MT19937 算 Bid 回传 | `results/device-initiated-p2p.json`（`diff_count=0`） |
+| **跨设备 VDR 闭环**：Bid → allocate → 输家提异议 → `lock_disputed` | `results/cross-device-vdr.json`（`diff_count=0`） |
 | **断连/重连实测**：对端 `force-stop` → `unverifiable`；恢复后同一进程回到 `lock_disputed` | `results/disconnect-reconnect.json` |
 
 #### 真正仍然做不到的（不改口）
 
 | 项 | 为什么 |
-|---|---|
-| **DSoftBus 跨设备会话收发** | ❌ 双模拟器各自 NAT（都是 `10.0.2.15`），`nStackX` 组播发现不通，`devices=` 恒为空 |
-| **hichain 信任绑定** | ❌ 需要能发现到的对端，前提不成立 |
-| **跨两台物理主机** | ❌ 两台模拟器在同一台主机上 |
-| **arm64 真机** | ❌ 只有 x86_64 模拟器 |
+| --- | --- |
+| **DSoftBus 跨设备会话收发** | 双模拟器各自 NAT（都是 `10.0.2.15`），`nStackX` 组播发现不通，`devices=` 恒为空 |
+| **hichain 信任绑定** | 需要能发现到的对端，前提不成立 |
+| **跨两台物理主机** | 两台模拟器在同一台主机上 |
+| **arm64 真机** | 只有 x86_64 模拟器 |
 
 ⇒ **真实跨设备走的是 TCP 桥（`hdc fport` + 设备发起连接），不是 DSoftBus。这条不能含糊。**
 
@@ -162,11 +162,11 @@ seeds: [0, 1, 2, 3, 4]              ✓
 
 **说得对，而且我们早就分开了**。见 `docs/evidence/ADAPTATION-EVIDENCE.md` 的 **3a / 3b** 两格：
 
-- **3a 跨节点传输（桥级）** ✅ 已完成：QEMU 双节点、双向 17 字节、`sessionId=1`
+- **3a 跨节点传输（桥级）** 已完成：QEMU 双节点、双向 17 字节、`sessionId=1`
 - **3b Agent 级跨节点** → **2026-10-25 从 L2 升到 L3**（`docs/evidence/ADAPTATION-EVIDENCE.md` 已同步）：
   **两台真实模拟器上各跑一个 App，设备 A 主动连设备 B**，B 用本地 `proposeBid`（MT19937）算 Bid 回传，
   跑通跨设备 VDR 闭环（`lock_disputed`），与 Python 独立验算 `diff_count = 0`。
-  **⚠️ 但传输段是 `hdc fport` + TCP，不是 DSoftBus；且同一主机上的两个模拟器，不是跨机器。**
+  ** 但传输段是 `hdc fport` + TCP，不是 DSoftBus；且同一主机上的两个模拟器，不是跨机器。**
 
   （最早的说法：「`tools/two_node_agent_demo.py` 让两节点的 Bid 与 Objection 经桥接协议双向可达，
   但传输段是本地 TCP 网关、两个 QEMU 节点上仍没有 Agent」。那段描述的是 L2 阶段，已被上面取代。）
@@ -188,9 +188,9 @@ seeds: [0, 1, 2, 3, 4]              ✓
 这一轮跑了，而且做了反向测试：
 
 | 项 | 结果 |
-|---|---|
-| 能自证的类别（correct 判过）| `constraint` 3 · `resource` 4 · `knapsack` 2 · `linear` 2 = **11 题** |
-| 判不了的类别（照实返回 ok=False）| `set` 2 · `math` 4 · `extraction` 6 · `conflict` 4（structure_only）|
+| --- | --- |
+| 能自证的类别（correct 判过） | `constraint` 3 · `resource` 4 · `knapsack` 2 · `linear` 2 = **11 题** |
+| 判不了的类别（照实返回 ok=False） | `set` 2 · `math` 4 · `extraction` 6 · `conflict` 4（structure_only） |
 | **改坏答案能不能抓** | **抓 25 / 漏 0** |
 
 跑之前先修了两个 bug：
@@ -255,7 +255,7 @@ extraction 查原文 / planning 查依赖），**全程不读 `task.expected`**�
 - 在 `deliverables/HAP-INSTALL.md` 里**安装前就告诉评委**这个缺陷；
 - `hilog` 原文、`uitest` 坐标、三张实拍全部入库。
 
-**✅ 已修复并验证（2026-10-26）**。~~修它需要 hvigor 重编 ArkTS，本机没有~~ —— 本机有 hvigor 了。
+** 已修复并验证（2026-10-26）**。~~修它需要 hvigor 重编 ArkTS，本机没有~~ —— 本机有 hvigor 了。
 
 **根因**：`@Builder` 的**值参数**不会重绘。`@Builder card(title: string, body: string)`
 配合 `this.card('状态', this.status)` 时，`this.status` 从「未连接」变成
@@ -296,26 +296,26 @@ ArkUI 才会在渲染时追踪属性访问。5 处调用全部改掉。
 ## 五、其余七条（4 / 7 / 9 / 10 / 12 / 13 / 14 / 15）
 
 | # | GPT 说的 | 我们的状态 |
-|---|---|---|
-| 4 | 核心协商在主机侧，不在设备侧 | ✅ **已在 README 与 `INNOVATION-LAYER.md` 明说**：鸿蒙端是控制台 + 传输通道 |
-| 7 | 跨节点容错语义不完整 | ✅ **四个子项都有对应实现/测试**（2026-10-26 复核）：①丢包/延迟/超时 → `tests/test_transport_faults.py`；②乱序与重复 → 同上（F5 重复、F6 乱序）；③**状态不一致检测**已进生产代码 `src/ohcobid/protocol/divergence.py`（分歧 ⇒ `unverifiable`，14 项测试）；④**异常恢复**分两层且都测了 —— **实验级**：`experiments/recover.py` + `tests/test_recover.py` 9 项（含「中断时最后一行是半截 JSON 要跳过」）；**协议级**：`tests/test_unreachable.py` 9 项（F5 无条件阻断、传输错误归 F5、LLM 错误不归 F5、低 domain_match 也阻断 —— 绕开严重度×可靠性×领域匹配的乘积）。**仍然没有的是共识协议**（检出 ≠ 解决），这一点登记在 `tests/test_divergence_detection.py::test_still_no_consensus_protocol` |
-| 9 | HAP 是 unsigned/debug | ✅ **明说**：`HAP-INSTALL.md` 写「适用于模拟器，真机需签名，真机部署未做」|
-| 10 | GSM8K 只 20 题单 seed | ✅ **明说**：`EXTERNAL-BENCHMARK-GSM8K.md` 第 4 节四条边界 |
-| 12 | 主要基于 deepseek-chat | ⚠️ **异构实验已做过**（deepseek + glm + gpt），见 `HETEROGENEITY-RESULT.md`；**异构只有小规模对照，主实验仍是单模型** |
-| 13 | 故障注入 6 例去向未交代 | ✅ **已澄清**：`FAULT-INJECTION-LEDGER.md` —— 那 2/类 是 `VALIDATED → ARCHIVED`（修正失败归档）在统计里蒸发，**根因与修法都写了** |
-| 14 | 核心实现与实验实现不一致 | ✅ **已澄清**：`REVIEW-10-RESPONSE.md` 三套 VDR 对照表；README 两处已补指向 `cobid_objection.py` |
-| 15 | 缺真实网络性能与规模测试 | ✅ **明说**：主实验 loopback；DSoftBus 只有桥级 4 条 / 808 字节 |
+| --- | --- | --- |
+| 4 | 核心协商在主机侧，不在设备侧 | **已在 README 与 `INNOVATION-LAYER.md` 明说**：鸿蒙端是控制台 + 传输通道 |
+| 7 | 跨节点容错语义不完整 | **四个子项都有对应实现/测试**（2026-10-26 复核）：①丢包/延迟/超时 → `tests/test_transport_faults.py`；②乱序与重复 → 同上（F5 重复、F6 乱序）；③**状态不一致检测**已进生产代码 `src/ohcobid/protocol/divergence.py`（分歧 ⇒ `unverifiable`，14 项测试）；④**异常恢复**分两层且都测了 —— **实验级**：`experiments/recover.py` + `tests/test_recover.py` 9 项（含「中断时最后一行是半截 JSON 要跳过」）；**协议级**：`tests/test_unreachable.py` 9 项（F5 无条件阻断、传输错误归 F5、LLM 错误不归 F5、低 domain_match 也阻断 —— 绕开严重度×可靠性×领域匹配的乘积）。**仍然没有的是共识协议**（检出 ≠ 解决），这一点登记在 `tests/test_divergence_detection.py::test_still_no_consensus_protocol` |
+| 9 | HAP 是 unsigned/debug | **明说**：`HAP-INSTALL.md` 写「适用于模拟器，真机需签名，真机部署未做」 |
+| 10 | GSM8K 只 20 题单 seed | **明说**：`EXTERNAL-BENCHMARK-GSM8K.md` 第 4 节四条边界 |
+| 12 | 主要基于 deepseek-chat | **异构实验已做过**（deepseek + glm + gpt），见 `HETEROGENEITY-RESULT.md`；**异构只有小规模对照，主实验仍是单模型** |
+| 13 | 故障注入 6 例去向未交代 | **已澄清**：`FAULT-INJECTION-LEDGER.md` —— 那 2/类 是 `VALIDATED → ARCHIVED`（修正失败归档）在统计里蒸发，**根因与修法都写了** |
+| 14 | 核心实现与实验实现不一致 | **已澄清**：`REVIEW-10-RESPONSE.md` 三套 VDR 对照表；README 两处已补指向 `cobid_objection.py` |
+| 15 | 缺真实网络性能与规模测试 | **明说**：主实验 loopback；DSoftBus 只有桥级 4 条 / 808 字节 |
 
 ---
 
 ## 六、三份评审加起来，仍然没解决的有哪些
 
 | 缺口 | 为什么没解决 |
-|---|---|
+| --- | --- |
 | **OpenHarmony 6.0.0.1 未验证** | 本机只有 7.0.0.105 镜像；6.0.0.1 的 QEMU 需自行编译，工具链不在 PATH |
 | **arm64 真机未验证** | 没有设备 |
-| ~~**DSoftBus 网关未编译上机**~~ | ✅ **2026-10-25 已解决**：补了 `build-profile.json5` + `hvigorfile.ts`，框架进入构建图，`BUILD SUCCESSFUL`，装进模拟器并 `state #FOREGROUND`（见第三节的更新表）|
-| ~~**UI 状态刷新 bug**~~ | ✅ **已修**：`DeviceRoster` 触发 → `BridgeServer` 转发 → Demo 刷新，设备上注册无崩溃（见 `docs/C13-REALTIME-REFRESH-BLOCKER.md`）。**但「真实上下线触发」仍无法验证**（双模拟器 NAT 发现不到对端）|
+| ~~**DSoftBus 网关未编译上机**~~ | **2026-10-25 已解决**：补了 `build-profile.json5` + `hvigorfile.ts`，框架进入构建图，`BUILD SUCCESSFUL`，装进模拟器并 `state #FOREGROUND`（见第三节的更新表） |
+| ~~**UI 状态刷新 bug**~~ | **已修**：`DeviceRoster` 触发 → `BridgeServer` 转发 → Demo 刷新，设备上注册无崩溃（见 `docs/C13-REALTIME-REFRESH-BLOCKER.md`）。**但「真实上下线触发」仍无法验证**（双模拟器 NAT 发现不到对端） |
 | ~~**主实验逐任务 trace 缺失**~~ | **部分已补（2026-10-26）**：`results/main-with-meta/e2e_tasks/` 有 90 个逐任务文件（30 题 × 3 方法，含 `answer_text`）；但 **900 次那批仍然只有 `metrics` 汇总**，没有逐任务文件 —— 重跑要重花钱 |
 | **在线 checker 换 `self_proving`** | **已实测（2026-10-26）**：主实验那 90 条里可判的 **60 条 100% 一致、0 误杀 0 漏过**；消融 468 条 **98.3%**（6 误杀 2 漏过 ⇒ 两套判别不是同一判定）；全批次可判 744 条一致率 **95.7%**。**仍然只有一套判别的部分**：`extraction` / `conflict` / `gsm8k-s1`。**900 次那批没有逐任务文件，所以没法这样重评** |
 | **真实网络性能（时延/丢包/并发/长稳）** | 主实验 loopback；DSoftBus 只有桥级验证 |
@@ -335,14 +335,14 @@ ArkUI 才会在渲染时追踪属性访问。5 处调用全部改掉。
 ## 一、速览
 
 | # | 意见 | 状态 |
-|---|---|---|
+| --- | --- | --- |
 | 1 | 赛道一定位偏离底层技术要求 | **不修（承认定位）** —— 见下 |
 | 2 | 缺少真机验证且模拟器版本不匹配 | **不修（无设备）** —— 已如实标注 |
-| 3 | 主界面「连接后状态不刷新」 | **✅ 根因已找到并修复、设备验证** —— `@Builder` 值参数不重绘 |
+| 3 | 主界面「连接后状态不刷新」 | ** 根因已找到并修复、设备验证** —— `@Builder` 值参数不重绘 |
 | 4 | `DistributedDemo.ets` 构造参数错误、未接入路由 | **已修** |
 | 5 | 网关硬编码占位符与未核对接口 | **已修** |
 | 6 | Bid 阶段脱离任务语义 | **不修（会破坏冻结实验）** —— 见第三节 |
-| 7 | checker 与评分器同函数（恒等式） | **口径已标注 + 自证校验器实测**：主实验（`main-with-meta` 90 条）**可判的 60 条 100% 一致、0 误杀 0 漏过**；消融 468 条 **98.3%**（6 误杀 2 漏过 ⇒ 两套判别不是同一判定）；`extraction`/`conflict`/GSM8K 仍只有一套判别（明细见 `docs/evidence/SELF-PROVING-EXPERIMENT.md`）|
+| 7 | checker 与评分器同函数（恒等式） | **口径已标注 + 自证校验器实测**：主实验（`main-with-meta` 90 条）**可判的 60 条 100% 一致、0 误杀 0 漏过**；消融 468 条 **98.3%**（6 误杀 2 漏过 ⇒ 两套判别不是同一判定）；`extraction`/`conflict`/GSM8K 仍只有一套判别（明细见 `docs/evidence/SELF-PROVING-EXPERIMENT.md`） |
 | 8 | 三套 VDR 状态机互不兼容 | **已核实 + 补齐测试** |
 | 9 | 异构与外部基准下不及多数投票 | **如实写入文档** |
 | 10 | 故障注入账本不闭合 | **已修** |
@@ -366,10 +366,10 @@ ArkUI 才会在渲染时追踪属性访问。5 处调用全部改掉。
 代码构成也说明同一件事（2026-10-26 实测，不含 `engine/` 与 `results/`）：
 
 | 模块 | 语言构成 |
-|---|---|
-| `src/ohcobid`（协议层）| **Python 100%** |
-| `ohos-app`（设备层）| **ArkTS 90%** |
-| `adapters`（传输层）| **C 75%** |
+| --- | --- |
+| `src/ohcobid`（协议层） | **Python 100%** |
+| `ohos-app`（设备层） | **ArkTS 90%** |
+| `adapters`（传输层） | **C 75%** |
 
 审查说的「Python 74%、ArkTS 1%」是按**全仓**算的；按模块看，设备侧确实几乎全是 ArkTS。
 但**协议与实验确实在主机侧**，这一点不辩解。
@@ -402,7 +402,7 @@ OpenHarmony 6.0.0.1 Release 上完成适配」。**这一条我们从来没有�
 审查指出的三处，**现在都不成立**：
 
 | 审查说 | 现在 |
-|---|---|
+| --- | --- |
 | `new BridgeServer()` 构造参数不对 | 已按 `DSoftBusGateway.ets` 的签名调用 |
 | `new SessionHub()` 构造参数不对 | 同上 |
 | `main_pages.json` 只注册了 `pages/Index` | **已注册两个**：`["pages/Index", "pages/DistributedDemo"]` |
@@ -410,7 +410,7 @@ OpenHarmony 6.0.0.1 Release 上完成适配」。**这一条我们从来没有�
 ### 5. 网关硬编码 —— 已修
 
 | 审查说 | 现在（2026-10-26 实测） |
-|---|---|
+| --- | --- |
 | `BUNDLE_NAME = 'com.example.ohcobid'` | **`'com.ohcobid.lite.terminal'`**，与 `AppScope/app.json5` 的 `bundleName` 一致 |
 | `'local-device-placeholder'` | **全文 0 处** |
 | 5 处 `【待核对】` | **0 处**（那 6 处已逐一对照 SDK 声明文件核实，记录在文件头注释里） |
@@ -457,13 +457,13 @@ Bid 是**程序化自评**，不反映任务语义，这是刻意的成本取舍
 **只用任务自带的约束重新推导答案是否成立，全程不读 `task.expected`**。
 
 | 类别 | 自证依据 |
-|---|---|
-| `math` | `metadata.operands` + `operator` → **重算一遍**（不是查表）|
+| --- | --- |
+| `math` | `metadata.operands` + `operator` → **重算一遍**（不是查表） |
 | `constraint` | `metadata.equations` → 代入验算每条方程 |
-| `resource` | `metadata.capacity` + `items` → **DP 重算最优值**（不用 `best_selection`，那等于另一种查表）|
+| `resource` | `metadata.capacity` + `items` → **DP 重算最优值**（不用 `best_selection`，那等于另一种查表） |
 | `extraction` | `metadata.source_text` → 检查每个值都出现在原文 |
 | `planning` | `metadata.dependencies` → 检查顺序满足全部依赖 |
-| `conflict` | `metadata.rules` → ⚠️ **只能查结构**，语义冲突判不了 |
+| `conflict` | `metadata.rules` → **只能查结构**，语义冲突判不了 |
 
 **「真的没读 `expected`」是机器验的**：`tests/test_self_proving.py::test_source_never_reads_expected`
 用 AST 扫源码，出现 `obj["expected"]` / `obj.get("expected")` / `obj.expected` 任一即失败
@@ -497,7 +497,7 @@ Bid 是**程序化自评**，不反映任务语义，这是刻意的成本取舍
 异构（G1 0.75 vs G3 0.70）与 GSM8K（G1 0.80 vs G3 0.75）两组数据都在仓库里，
 也都在文档里明写了。`docs/EXTERNAL-BENCHMARK-GSM8K.md` 第 62 行：
 
-> ❌「G3 在外部基准上最准」—— **投票比它准**
+> 「G3 在外部基准上最准」—— **投票比它准**
 
 审查建议的「异议触发修订时切换到次优异构 Agent 接管作答」是个好方向，
 但它同样需要重跑实验才能主张效果 —— 与第 6 条同因，本轮不做。
@@ -544,7 +544,7 @@ sha256 `9fa23afbed2c…6f9ba5`），`deliverables/HAP-INSTALL.md` 给了三步�
 ### 14. README 勘误过多 —— 已精简
 
 2026-10-26 把首屏两段长勘误压成一行 + 一个链接，旧错误的历史删掉（那属于
-`docs/evidence/NUMBER-PROVENANCE.md`，不属于门面）。首屏 `⚠️` 从多处降到 **1 处**。
+`docs/evidence/NUMBER-PROVENANCE.md`，不属于门面）。首屏 `` 从多处降到 **1 处**。
 
 **但口径说明本身没有删** —— 只是从「在首屏讲完整推导」改成「一句话 + 详解链接」。
 
@@ -553,7 +553,7 @@ sha256 `9fa23afbed2c…6f9ba5`），`deliverables/HAP-INSTALL.md` 给了三步�
 ## 三、三条我们明确「不做」的，以及原因
 
 | 不做 | 原因 |
-|---|---|
+| --- | --- |
 | 改 Bid 让它读任务语义 | 冻结文件 + 要重跑 900 次 |
 | 上真机 / OpenHarmony 6.0 | 没有设备 |
 | 重跑带 `experiment_meta` 的主实验 | 需要真实 API 额度与数小时；且旧数据无法补元数据 |
@@ -623,9 +623,9 @@ GLM 问：「success 若也是 run_validator 口径，那 1.000 与 0.0000 同�
 
 ```python
 # 评分（correct / success）
-judge()          -> run_validator(task.validator, answer_text, task.expected, task.metadata)
-run_validator()  -> get_validator(name)(answer, expected, metadata)
-numeric_exact()  -> target = _as_float(expected)      # 与 expected 比较
+judge() -> run_validator(task.validator, answer_text, task.expected, task.metadata)
+run_validator() -> get_validator(name)(answer, expected, metadata)
+numeric_exact() -> target = _as_float(expected) # 与 expected 比较
 ```
 
 **`expected` 就是任务的正确答案（真值）**，它是 `datasets/*.json` 里人工定义的字段。
@@ -671,7 +671,7 @@ error_detected = None if outcome.ok else objections > 0
 > **`correct` / `success_rate` = 答案与 `expected`（真值）比较的结果，不循环。**
 > **`undetected_error_rate` = 评分器判错时 checker 是否反对，因两者同函数而恒为 0，不构成检测能力证据。**
 
-> ⚠️ **如实更正**：这段在写下的当时（2026-10-24）**其实并没有真的加入那个文件** ——
+> **如实更正**：这段在写下的当时（2026-10-24）**其实并没有真的加入那个文件** ——
 > `CLAIM-EVIDENCE-MATRIX.md` 里原本没有这一节，是 2026-10-25 才补上的。
 > 「声称做了但没做」比「没做」更糟，所以这里留一条记录。
 > 现在那一节已扩成 6 条，还包括：两个分母不同的「未检出」口径、「零错误 ≠ 零漏检」、
@@ -681,8 +681,8 @@ error_detected = None if outcome.ok else objections > 0
 
 GLM 猜「0.50 vs 0.40 级别」。核实结果：
 
-| 方法 | 难题集 hard-20 成功率（真值口径）|
-|---|---|
+| 方法 | 难题集 hard-20 成功率（真值口径） |
+| --- | --- |
 | `G0_single` | **0.4000** |
 | `G1_independent` | **0.4000** |
 | `G3_ohcobid_full` | **0.4000** |
@@ -697,12 +697,12 @@ GLM 猜「0.50 vs 0.40 级别」。核实结果：
 ## 四、已做的改动清单
 
 | 文件 | 改动 |
-|---|---|
+| --- | --- |
 | `README.md` | 难题集段：首句不再拿 0.0000 当卖点；「与异构无关」改为「未测」 |
 | `README.md` | 「异质认知」一节加边界声明 |
 | `docs/CORRECTION-UNDETECTED-RATE.md` | 新增第八节：`success` 为何不循环、`undetected` 为何循环 |
 | `docs/evidence/CLAIM-EVIDENCE-MATRIX.md` | 新增全局口径声明 |
-| `docs/architecture/HETEROGENEITY.md` | 已有（承认单模型、无异构实验）|
+| `docs/architecture/HETEROGENEITY.md` | 已有（承认单模型、无异构实验） |
 
 ## 五、这次审查暴露的方法论问题
 

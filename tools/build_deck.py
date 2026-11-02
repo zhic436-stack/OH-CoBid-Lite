@@ -4,7 +4,7 @@
 
 ## 这个脚本干什么
 
-生成 `deliverables/OH-CoBid-展示PPT-17页.pptx`（14 页），内容来自
+生成 `deliverables/OH-CoBid-展示PPT.pptx`（14 页），内容来自
 `docs/review/PPT-TEMPLATE-CONTENT.md`（2026-10-27 更新）。
 
 ## 为什么需要它
@@ -40,7 +40,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "deliverables" / "OH-CoBid-展示PPT-17页.pptx"
+OUT = ROOT / "deliverables" / "OH-CoBid-展示PPT.pptx"
 
 from pptx import Presentation  # noqa: E402
 from pptx.dml.color import RGBColor  # noqa: E402

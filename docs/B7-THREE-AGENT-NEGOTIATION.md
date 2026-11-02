@@ -39,7 +39,7 @@ decision = lock
 ### **没做**
 
 | 项 | 为什么 |
-|---|---|
+| --- | --- |
 | **LLM 执行** | `B-6` 才需要。端侧调模型需要 API key，本文件不做 |
 | **「答案对不对」** | 本文件不知道答案 —— 它只决定「谁赢 + 异议怎么处理」 |
 | **`lock_disputed` 的演示** | 本次 `weight=0` 所以是 `lock`。改 `answerQuality` 参数到更低值会触发 |
@@ -61,7 +61,7 @@ decision = lock
 - `agent_B`: 0.6 - 0.2 = 0.4 → clamp 到 0.5
 - `agent_C`: 0.75 - 0.2 = 0.55 → 0.55
 
-**仍然 < 0.6** ✗ —— clamp 下限 0.5 太靠近阈值。
+**仍然 < 0.6** —— clamp 下限 0.5 太靠近阈值。
 
 **要触发阻断，需要 severity ≥ 0.6**：调整 `clamp` 下限到 0.6，或让赢家质量更低。
 **这是个设计选择**：我保留了 `[0.5, 1.0]` 与 Python 端的语义，所以单条异议很难阻断。
@@ -71,6 +71,6 @@ decision = lock
 ## 六、证据
 
 | 文件 | 内容 |
-|---|---|
+| --- | --- |
 | `docs/evidence/hilog-negotiation-20261025.txt` | 设备 hilog 实录 |
 | `ohos-app/ohcobid-framework/src/main/ets/Negotiation.ets` | 实现 |

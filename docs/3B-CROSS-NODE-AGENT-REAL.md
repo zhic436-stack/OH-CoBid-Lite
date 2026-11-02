@@ -15,8 +15,8 @@
 
 于是可以：
 ```
-设备5555:9527  ←hdc fport←  主机:19531
-设备5557:9527  ←hdc fport←  主机:29532
+设备5555:9527 ←hdc fport← 主机:19531
+设备5557:9527 ←hdc fport← 主机:29532
 ```
 
 主机同时连两台，**成为中继**。不需要 DSoftBus，不需要两台在同一局域网。
@@ -37,7 +37,7 @@ if (kind === 'deliver') {
   dCfg.agentId = dAgent;
   dCfg.capability = 0.95;
   dCfg.baseCost = 100;
-  const dBid: Bid = proposeBid(dTask, dSeed, dCfg);   // ← A-2 + A-4
+  const dBid: Bid = proposeBid(dTask, dSeed, dCfg); // ← A-2 + A-4
   logI('bridge', 'cross-node deliver from=' + ... + ' localBid=' + dBid.bid.toString() + ...);
   this.reply(client, { kind: 'delivered_ok', from: dAgent, task: dTask,
                        claim: dBid.bid.toString(), evidence: dBid.confidence.toString() });
@@ -59,20 +59,20 @@ if (kind === 'deliver') {
 ### 设备侧 hilog（真实设备，可 grep）
 
 ```
-[5555] 10-25 18:01:42.860  A0c0b1/bridge: cross-node deliver from=peer-device task=route-decision seed=0 agent=agent_A localBid=1 conf=0.982691
-[5557] 10-25 18:01:42.452  A0c0b1/bridge: cross-node deliver from=peer-device task=route-decision seed=1 agent=agent_C localBid=0.99955959 conf=1
+[5555] 10-25 18:01:42.860 A0c0b1/bridge: cross-node deliver from=peer-device task=route-decision seed=0 agent=agent_A localBid=1 conf=0.982691
+[5557] 10-25 18:01:42.452 A0c0b1/bridge: cross-node deliver from=peer-device task=route-decision seed=1 agent=agent_C localBid=0.99955959 conf=1
 ```
 
 ### Python 独立验算（同参数）
 
 ```python
-random.Random("0|agent_A|route-decision").uniform(-0.1, 0.1)  = 0.0934373726034277552
-clip(0.95 + 0.093437...)                                         = 1.0            → bid  1.0      ✅
-clip(1.0 + (-0.017309246320183935))                            = 0.9826907536798161 → conf 0.982691 ✅
+random.Random("0|agent_A|route-decision").uniform(-0.1, 0.1) = 0.0934373726034277552
+clip(0.95 + 0.093437...) = 1.0 → bid 1.0
+clip(1.0 + (-0.017309246320183935)) = 0.9826907536798161 → conf 0.982691
 
-random.Random("1|agent_C|route-decision").uniform(-0.1, 0.1)  = 0.04955959193320111106
-clip(0.95 + 0.049559...)                                         = 0.999559591933201111 → bid  0.99955959 ✅
-clip(0.999559... + 0.00990678097287552)                          = 1.0            → conf 1.0      ✅
+random.Random("1|agent_C|route-decision").uniform(-0.1, 0.1) = 0.04955959193320111106
+clip(0.95 + 0.049559...) = 0.999559591933201111 → bid 0.99955959
+clip(0.999559... + 0.00990678097287552) = 1.0 → conf 1.0
 ```
 
 **两台设备、两个不同的 Agent、两个不同的 seed —— 与 Python 独立验算完全一致，`diff_count = 0`。**
@@ -82,7 +82,7 @@ clip(0.999559... + 0.00990678097287552)                          = 1.0          
 ### 已验证
 
 | 项 | 证据 |
-|---|---|
+| --- | --- |
 | **两台真实设备各自跑 Agent** | 两台模拟器、两个 App 进程、各自 hilog |
 | **任务真的从外部投递到设备上** | `cross-node deliver` 日志 |
 | **设备本地算出 Bid 并回传** | `delivered_ok` + `claim`/`evidence` |
@@ -92,12 +92,12 @@ clip(0.999559... + 0.00990678097287552)                          = 1.0          
 ### **没有**验证
 
 | 项 | 为什么 |
-|---|---|
-| **DSoftBus 跨设备组网** | ❌ 模拟器各自 NAT，组播跨不过去（上一轮已实测）|
-| **传输层是鸿蒙分布式能力** | ❌ **传输用的是 hdc fport + 主机 TCP 中继**，不是 DSoftBus |
-| **两台设备互相「发现」** | ❌ 发现仍为空（`devices=（当前未发现其他设备）`）|
+| --- | --- |
+| **DSoftBus 跨设备组网** | 模拟器各自 NAT，组播跨不过去（上一轮已实测） |
+| **传输层是鸿蒙分布式能力** | **传输用的是 hdc fport + 主机 TCP 中继**，不是 DSoftBus |
+| **两台设备互相「发现」** | 发现仍为空（`devices=（当前未发现其他设备）`） |
 
-**所以这条链路是：Agent 层真实双设备 ✅ / 传输层是主机中继 ❌ 不是 DSoftBus。**
+**所以这条链路是：Agent 层真实双设备 / 传输层是主机中继 不是 DSoftBus。**
 
 **在证据表里它属于「3b Agent 级跨节点通信」，深度记为 L3（真实双设备 + 主机中继），
 不是 L4 —— 因为 L4 要求传输层也是目标系统的分布式能力。**
@@ -124,7 +124,7 @@ clip(0.999559... + 0.00990678097287552)                          = 1.0          
 ## 七、证据文件
 
 | 文件 | 内容 |
-|---|---|
-| `results/cross-node-agent-result.json` | 机器可读对照（含 diff_count=0）|
+| --- | --- |
+| `results/cross-node-agent-result.json` | 机器可读对照（含 diff_count=0） |
 | `docs/evidence/hilog-cross-node-agent-20261025.txt` | 两台设备 hilog 实录 |
 | `docs/C14-C15-DUAL-EMULATOR-RESULT.md` | 上一轮：DSoftBus 走不通的证明 |
