@@ -71,7 +71,7 @@ hdc shell "aa dump -a" | grep -A2 com.ohcobid
 
 ## 已验证的记录
 
-上面四条命令的原始输出在 [`../docs/EMULATOR-RUN-RECORD.md`](../docs/EMULATOR-RUN-RECORD.md)，
+上面四条命令的原始输出在 [`../docs/process/EMULATOR-RUN-RECORD.md`](../docs/process/EMULATOR-RUN-RECORD.md)，
 含 `hilog` 里 App 真实发出 HTTP 请求的证据：
 
 ```
@@ -106,7 +106,7 @@ hdc shell "aa dump -a" | grep -A2 com.ohcobid
 - **但请求其实成功了**（`hilog` 有响应记录，`size:475` 对 469 字节响应）；
 - 属于 **ArkUI 状态刷新**问题：响应到了，UI 状态没跟着变。
 
-详见 [`../docs/EMULATOR-RUN-RECORD.md`](../docs/EMULATOR-RUN-RECORD.md)。
+详见 [`../docs/process/EMULATOR-RUN-RECORD.md`](../docs/process/EMULATOR-RUN-RECORD.md)。
 
 > **2026-10-28 补**：签名试到哪一步、卡在哪、还差什么，
 > 逐条记在 `docs/HAP-SIGNING.md`。**结论是前三步（造证书链、造 profile、签 profile）都成了，

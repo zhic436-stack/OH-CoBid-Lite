@@ -3,7 +3,7 @@
 
 **当前状态：脚本就绪，数据未生成 —— 被网络阻塞。**
 本机对 `raw.githubusercontent.com` 的 750KB 下载三次均超时/EOF 中断
-（见 docs/REVIEW-10-RESPONSE.md 的 07 节）。脚本保留，网络恢复后可直接跑。
+（见 docs/process/REVIEW-10-RESPONSE.md 的 07 节）。脚本保留，网络恢复后可直接跑。
 
 为什么是「外部基准」：
   - 题目来自 GSM8K（OpenAI 公开数据集），**不是我们造的**；
@@ -71,7 +71,7 @@ def build() -> int:
     digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
     OUT.write_text(text, encoding="utf-8")
     print(f"  ✓ 已写 {OUT.relative_to(ROOT)}（{len(tasks)} 题）")
-    print(f"  sha256 = {digest}   ← 记进 docs/REVIEW-10-RESPONSE.md")
+    print(f"  sha256 = {digest}   ← 记进 docs/process/REVIEW-10-RESPONSE.md")
     return 0
 
 

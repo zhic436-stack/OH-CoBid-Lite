@@ -31,7 +31,7 @@
 
 | # | 技术能力 | 必须留下的证据 | 我们的状态 | **深度** | 证据在哪 |
 | --- | --- | --- | --- | --- | --- |
-| **1** | **QEMU / 模拟器运行环境** | 镜像版本、启动命令、运行日志 | **已完成**（模拟器）； **QEMU 部分见第二行** | **L3** | `docs/EMULATOR-RUN-RECORD.md`、`docs/evidence/emulator-verify-*.txt` |
+| **1** | **QEMU / 模拟器运行环境** | 镜像版本、启动命令、运行日志 | **已完成**（模拟器）； **QEMU 部分见第二行** | **L3** | `docs/process/EMULATOR-RUN-RECORD.md`、`docs/evidence/emulator-verify-*.txt` |
 | **2** | **DSoftBus 通信桥（C 语言）** | API 调用、连接建立、数据收发记录 | **已完成**：本文 + `DSOFTBUS-API-USAGE.md`（10 个 API 带行号） | **L4** | `adapters/ohos/`、`results/l4-dsoftbus-formal-20261006.json` |
 | **2b** | **ArkTS 软总线网关**（`DSoftBusGateway.ets`） | ArkTS 侧调用 deviceManager / session 的编译与运行记录 | **2026-10-25 17:16 已从 L1 升到 L3**：`ohcobid-framework` 首次进入构建图 → 14 个类型错误清到 **0** → **`BUILD SUCCESSFUL`** → 装进模拟器 → **`BridgeServer started` + `StartDeviceDiscover` 真的跑起来**，权限走完 `user_grant` 弹窗授权流程。 **DSoftBus session 收发仍未验证**（双模拟器各自 NAT，`nStackX` 组播发现不通），**但设备发起的 TCP A→B 已跑通**：A 主动 `connect` B 的 9527 桥，B 用本地 `proposeBid`（MT19937）算 Bid 回传，跨设备 VDR 闭环判出 `lock_disputed`，与 Python 独立验算 `diff_count=0`（见第 3b 行） | **L3（单机 + 设备发起跨设备）** | `docs/process/C12-GATEWAY-RUN-RESULT.md`、`docs/evidence/hilog-gateway-started-20261025.txt`、`evidence/ohos-build-20261025.log` ** 但会话路径走不到成功分支（代码里刻意存空串，见 `CROSS-DEVICE-CLAIMS.md` 第六节）。** |
 | **3a** | **跨节点传输（桥级）** | 节点标识、消息追踪 ID、收发日志 | **已完成（单会话级）**：两节点双向 17 字节、sessionId=1 | **L4** | `docs/evidence/CROSS-NODE-EVIDENCE.md`、`run-20260916-092052/` 的 14 个日志文件 |
@@ -192,7 +192,7 @@ message_id: str = field(default_factory=lambda: uuid.uuid4().hex[:12])
 
 | 文件 | 内容 |
 | --- | --- |
-| `docs/EMULATOR-RUN-RECORD.md` | 模拟器实测全过程（含三处已知缺陷） |
+| `docs/process/EMULATOR-RUN-RECORD.md` | 模拟器实测全过程（含三处已知缺陷） |
 | `docs/evidence/emulator-verify-20261024-231117.txt` | 系统参数全集 |
 | `docs/evidence/emulator-run-20261024-231148.txt` | 安装 / 启动 / aa dump |
 | `docs/evidence/emulator-screen-20261024-231148.jpeg` | App 界面实截 |

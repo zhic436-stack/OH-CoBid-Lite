@@ -18,8 +18,8 @@ gemini 当时的原话是「`NETSTACK: size:475` vs 响应 469 字节」，**469
 
 前两轮先把「测不了」这件事排除掉：
 
-1. [`UI-REFRESH-REPRO-20261026.md`](UI-REFRESH-REPRO-20261026.md)：第一次上设备，点击毫无反应，无法归因；
-2. [`INPUT-INJECTION-AND-IME-BLOCKER.md`](INPUT-INJECTION-AND-IME-BLOCKER.md)：用**系统弹窗**做对照，
+1. [`UI-REFRESH-REPRO-20261026.md`](process/UI-REFRESH-REPRO-20261026.md)：第一次上设备，点击毫无反应，无法归因；
+2. [`INPUT-INJECTION-AND-IME-BLOCKER.md`](process/INPUT-INJECTION-AND-IME-BLOCKER.md)：用**系统弹窗**做对照，
    用与 App 无关的系统弹窗对照，确认 `uinput -T -c` 与 `uitest uiInput click` **在两台模拟器上都点不动**，而 `uinput -K` 键盘有效。
 
 **⇒ 于是改用键盘驱动**。但 App 的按钮没有键盘可操作性，按 Enter 没反应。

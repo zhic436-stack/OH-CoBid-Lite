@@ -69,6 +69,6 @@ python - <<'PY'
 import json
 for fn in ("real_5seeds_explore.json", "real_5seeds_main.json"):
     j = json.load(open(f"results/{fn}", encoding="utf-8"))
-    print(fn, "| experiment_meta:", "有" if "experiment_meta" in j else "无（见 docs/REPRO-GAPS.md）")
+    print(fn, "| experiment_meta:", "有" if "experiment_meta" in j else "无（见 docs/process/REPRO-GAPS.md）")
 PY
 ```

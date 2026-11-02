@@ -111,7 +111,7 @@ HAP：**217.9 KB**（223,120 字节）**（当时那次构建的包；当前包�
 
 ## 补记（2026-10-25 13:00）：App 真的发请求了，只是 UI 不刷新
 
-**新增证据**：[`evidence/emulator-live-20261025-1300.txt`](evidence/emulator-live-20261025-1300.txt) · 截图 [`emulator-live-1.jpeg`](evidence/emulator-live-1.jpeg) / `emulator-live-2/3.jpeg`
+**新增证据**：[`evidence/emulator-live-20261025-1300.txt`](../evidence/emulator-live-20261025-1300.txt) · 截图 [`emulator-live-1.jpeg`](../evidence/emulator-live-1.jpeg) / `emulator-live-2/3.jpeg`
 
 ### 关键日志
 

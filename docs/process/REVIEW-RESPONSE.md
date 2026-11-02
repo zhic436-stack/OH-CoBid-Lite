@@ -21,9 +21,9 @@
 
 **我们的动作**
 1. **开篇重写**为事实版：只讲"单次模型调用 + 程序侧质量门"，并给出 `mean_llm_calls = 1` 的出处；
-2. **数字出处表** [`NUMBER-PROVENANCE.md`](evidence/NUMBER-PROVENANCE.md)：每个对外数字声明来源文件；
+2. **数字出处表** [`NUMBER-PROVENANCE.md`](../evidence/NUMBER-PROVENANCE.md)：每个对外数字声明来源文件；
    并说明仓库内**两套数据角色不同**（180 次＝Phase 2A 单 seed 管线复现轮，其预登记原文写着"不是重新发表统计结论"；900 次＝主实验）；
-3. **断言–证据矩阵** [`CLAIM-EVIDENCE-MATRIX.md`](evidence/CLAIM-EVIDENCE-MATRIX.md)：每条公开主张 → 证据 → **不证明什么**；
+3. **断言–证据矩阵** [`CLAIM-EVIDENCE-MATRIX.md`](../evidence/CLAIM-EVIDENCE-MATRIX.md)：每条公开主张 → 证据 → **不证明什么**；
 4. **成本归因实测**：`G3_full` 与 `G0` 的**输入 tokens 完全相同（102.3）**，+8.2 tokens 全在输出侧 ⇒ 成本优势**不靠改写输入提示**。
    （`results/ablation-2x2-seed0-analysis/objections-and-token-attribution.md`）
 

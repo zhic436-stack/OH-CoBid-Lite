@@ -107,8 +107,8 @@ BACKTICK_PATH_RE = re.compile(
 #: 这些文档里提到某个文件，就是在说「证据在这儿」，写错就是真问题。
 PATH_CHECKED_DOCS = (
     "docs/evidence/",
-    "docs/external-review-summary.md",
-    "docs/external-review-summary.md",
+    "docs/process/external-review-summary.md",
+    "docs/process/external-review-summary.md",
     "docs/harmony-adaptation-index.md",
     "docs/OPEN-ITEMS.md",
     "docs/evidence/SELF-PROVING-EXPERIMENT.md",

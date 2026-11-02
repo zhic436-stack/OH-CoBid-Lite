@@ -33,7 +33,7 @@
 
 **读完这五篇，能回答「这是什么、凭什么、难在哪、哪里做不到」。**
 
-另有给评委的两个短入口：[`README-FOR-REVIEWERS.md`](README-FOR-REVIEWERS.md)（按提问索引）·
+另有给评委的两个短入口：[`README-FOR-REVIEWERS.md`](process/README-FOR-REVIEWERS.md)（按提问索引）·
 [`SCENARIO-30S.md`](SCENARIO-30S.md)（30 秒复述版）。
 
 ---
@@ -101,7 +101,7 @@
 | 用了哪些鸿蒙 API、到哪一层 | [`OHOS-SCOREBOARD.md`](evidence/OHOS-SCOREBOARD.md) |
 | 原生层做了什么、踩过什么 | [`NATIVE-TIMELINE.md`](evidence/NATIVE-TIMELINE.md) |
 | 设备侧性能与稳定性实测 | [`DEVICE-PERFORMANCE.md`](evidence/DEVICE-PERFORMANCE.md) |
-| 鸿蒙构建怎么交接 | [`OHOS-BUILD-HANDOVER.md`](OHOS-BUILD-HANDOVER.md) |
+| 鸿蒙构建怎么交接 | [`OHOS-BUILD-HANDOVER.md`](process/OHOS-BUILD-HANDOVER.md) |
 | 鸿蒙运行手册 | [`DEVICE-RUNBOOK.md`](guide/DEVICE-RUNBOOK.md) |
 | DSoftBus API 用到什么程度 | [`DSOFTBUS-API-USAGE.md`](DSOFTBUS-API-USAGE.md) |
 | 边界：兼容栈 ≠ 分布式协商 | [`DISTRIBUTION-BOUNDARY.md`](architecture/DISTRIBUTION-BOUNDARY.md) |
@@ -122,7 +122,7 @@
 | 测试覆盖 | [`TEST-COVERAGE.md`](TEST-COVERAGE.md) |
 | 推送前有哪些闸门 | [`PRE-COMMIT-HOOK.md`](PRE-COMMIT-HOOK.md) |
 | 还没做完的事 | [`OPEN-ITEMS.md`](OPEN-ITEMS.md) |
-| 复现缺口 | [`REPRO-GAPS.md`](REPRO-GAPS.md) |
+| 复现缺口 | [`REPRO-GAPS.md`](process/REPRO-GAPS.md) |
 | 安全 | [`SECURITY.md`](SECURITY.md) |
 | **威胁模型：哪些攻击防住了、哪些没有** | [`THREAT-MODEL.md`](THREAT-MODEL.md) —— 四条防住（有测试）· 七条没防住（每条指出缺什么） |
 

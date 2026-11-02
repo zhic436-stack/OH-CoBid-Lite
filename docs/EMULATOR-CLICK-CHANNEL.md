@@ -78,7 +78,7 @@ Button 刷新 [id:38] [top: 1758, left: 376, width: 188, height: 125]
 
 | 之前的结论 | 现在怎么看 |
 | --- | --- |
-| [`INPUT-INJECTION-AND-IME-BLOCKER.md`](INPUT-INJECTION-AND-IME-BLOCKER.md)：`uinput -T -c` 与 `uitest uiInput click` 点不动系统弹窗，`uinput -K` 键盘有效 | **那条观察本身没错** —— 它验的是 hdc 那套。但由此推出的「在这台机器上没法验 UI」**是错的**，因为还有 `Emulator.exe` 这条通道 |
+| [`INPUT-INJECTION-AND-IME-BLOCKER.md`](process/INPUT-INJECTION-AND-IME-BLOCKER.md)：`uinput -T -c` 与 `uitest uiInput click` 点不动系统弹窗，`uinput -K` 键盘有效 | **那条观察本身没错** —— 它验的是 hdc 那套。但由此推出的「在这台机器上没法验 UI」**是错的**，因为还有 `Emulator.exe` 这条通道 |
 | [`UI-REFRESH-ROOT-CAUSE-AND-FIX.md`](UI-REFRESH-ROOT-CAUSE-AND-FIX.md)：结论是修 `@Builder` 值参数 | **结论成立**，而且现在**证据更强**：当时靠键盘 Enter + 内联 Text 对照，现在有真实点击的完整链路 |
 | 第 60 轮「连接按钮撑满屏是布局缺陷」 | **错的**，已撤回 |
 

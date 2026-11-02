@@ -74,7 +74,7 @@ LEGAL_TRANSITIONS = {
 | `engine/vdc_lite.py` | `OPEN/VALIDATED/REJECTED/RESOLVED/CONFLICTED/UNRESOLVED` | engine 内核 |
 
 ⇒ **所以「状态机单向不可回退」这个创新点，严格说属于协议层实现（`vdr.py`）；
-主实验用的是 `cobid_objection.py`，两者差别见 [`REVIEW-10-RESPONSE.md`](../REVIEW-10-RESPONSE.md)。**
+主实验用的是 `cobid_objection.py`，两者差别见 [`REVIEW-10-RESPONSE.md`](../process/REVIEW-10-RESPONSE.md)。**
 
 ### 4. 传输可替换，**协议代码一行不改**
 

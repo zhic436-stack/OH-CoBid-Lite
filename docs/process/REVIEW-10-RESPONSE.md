@@ -32,7 +32,7 @@
 
 **结论**：**创新在「协作协议 + 异议门控」层，不在 OpenHarmony 内核/驱动层。**
 
-**完整答案见专门一页 → [`INNOVATION-LAYER.md`](architecture/INNOVATION-LAYER.md)**（本轮新增）
+**完整答案见专门一页 → [`INNOVATION-LAYER.md`](../architecture/INNOVATION-LAYER.md)**（本轮新增）
 
 那一页先列**不在哪一层**（内核/驱动/软总线/框架/模型——四项都没有），
 再列**在哪一层**（四条：异议是传输层一等消息、锁定由程序判定、状态机单向不可回退、传输可替换），
@@ -44,7 +44,7 @@
 | --- | --- |
 | 提供设备发现与组网（hichain 信任 + CoAP） | QEMU 双节点 run：`docs/evidence/CROSS-NODE-EVIDENCE.md`（两节点 networkId、join 返回码、sessionId=1） |
 | 提供字节传输通道（DSoftBus session） | 同上：双向 **17 字节**，`SEND_OK` / `RECEIVED` 双端记录 |
-| 承载原生 ArkTS 应用 | 模拟器实测：`install bundle successfully`、`state #FOREGROUND`、两张界面截图（`docs/EMULATOR-RUN-RECORD.md`） |
+| 承载原生 ArkTS 应用 | 模拟器实测：`install bundle successfully`、`state #FOREGROUND`、两张界面截图（`docs/process/EMULATOR-RUN-RECORD.md`） |
 | 提供 ArkTS 侧网关（把桥接协议接到 DSoftBus） | `ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets`—— **2026-10-25 已从「仅编译」升到「编译 + 装机 + 运行」**，且跨设备 A→B 协商跑通（`lock_disputed`，`diff_count=0`）；**DSoftBus 会话本身仍未通**（双模拟器 NAT） |
 
 **与普通 Python 多 Agent 框架的实质区别**（这是评审真正要的）：
@@ -293,7 +293,7 @@ NEEDS_ATTENTION = (OBJ_OPEN, OBJ_VALIDATED, OBJ_CONFLICTED, OBJ_UNRESOLVED)
 | **`G1_independent`（投票）** | **0.8000** | 384.9 |
 | `G3_ohcobid_full` | **0.7500** | **126.8** |
 
-三条结论：① GSM8K 确实比自建集难（0.70 vs 0.9333）② **G3 比单 Agent 多对 1 题，但投票更准** ③ **G3 的 5 个错答全部被 `lock_disputed`**。完整见 [`EXTERNAL-BENCHMARK-GSM8K.md`](EXTERNAL-BENCHMARK-GSM8K.md)。
+三条结论：① GSM8K 确实比自建集难（0.70 vs 0.9333）② **G3 比单 Agent 多对 1 题，但投票更准** ③ **G3 的 5 个错答全部被 `lock_disputed`**。完整见 [`EXTERNAL-BENCHMARK-GSM8K.md`](../EXTERNAL-BENCHMARK-GSM8K.md)。
 
 **网络问题的解法**：`curl -C -` 断点续传 5 次累积到 732 KB（直连/CDN/镜像全失败）。
 

@@ -7,7 +7,7 @@
 
 ## 零、口径声明（先读这一节）
 
-> 这一节是 `docs/external-review-summary.md` 第 3.2 条承诺过的那份「全局声明」。
+> 这一节是 `docs/process/external-review-summary.md` 第 3.2 条承诺过的那份「全局声明」。
 > **2026-10-25 补上并扩写** —— 原文声称已加入，实际没有，这里补齐。
 
 ### 1. `correct` / `task_success_rate` 不循环

@@ -45,7 +45,7 @@ CJK = re.compile(r"[\u4e00-\u9fff]")
 #: 旧文件（仓库相对路径） -> 新文件名（同目录内）
 RENAME: dict[str, str] = {
     # docs/
-    "docs/external-review-summary.md": "external-review-summary.md",
+    "docs/process/external-review-summary.md": "external-review-summary.md",
     "docs/experiment-metadata-selfproof.md": "experiment-metadata-selfproof.md",
     "docs/transport-base-freeze-v1.0.md": "transport-base-freeze-v1.0.md",
     "docs/harmony-adaptation-index.md": "harmony-adaptation-index.md",

@@ -109,7 +109,7 @@ seeds: [0, 1, 2, 3, 4]              ✓
 - 6.0.0.1 Release 的 QEMU 镜像需要自行编译 OHOS 源码，**本机没有工具链**（`aarch64-linux-gnu-gcc` / `zig` 都不在 PATH，已在 `OPEN-ITEMS` 记录）。
 
 **做了什么**：在 `docs/evidence/ADAPTATION-EVIDENCE.md` 第 5 格明确标「目标版本未验证」，
-并且在 `docs/EMULATOR-RUN-RECORD.md` 保留**系统自报原文**，不做「近似当作 6.0」的糊弄。
+并且在 `docs/process/EMULATOR-RUN-RECORD.md` 保留**系统自报原文**，不做「近似当作 6.0」的糊弄。
 
 ### 3. 鸿蒙端核心分布式能力仍未跑通
 
@@ -139,7 +139,7 @@ seeds: [0, 1, 2, 3, 4]              ✓
 | 里程碑 | 证据 |
 | --- | --- |
 | 补上 `build-profile.json5` + `hvigorfile.ts`，框架**第一次进入构建图** | `BUILD SUCCESSFUL` |
-| ArkTS **14 个类型错误清到 0**（含两个编造的类型名、4 处对象字面量、2 处解构） | `docs/OHOS-BUILD-HANDOVER.md` |
+| ArkTS **14 个类型错误清到 0**（含两个编造的类型名、4 处对象字面量、2 处解构） | `docs/process/OHOS-BUILD-HANDOVER.md` |
 | **HAP 编出来，装进模拟器，`state #FOREGROUND`** | `docs/evidence/` 的 hilog 实录 |
 | **网关真调到系统 API**：`StartDeviceDiscover` 执行、`devices=` 业务日志、桥监听 `127.0.0.1:9527` | `docs/process/C12-GATEWAY-RUN-RESULT.md` |
 | **两台模拟器**（MatePad Pro 13 @5555 / Mate X7 @5557），App 都装都跑都授权 | `docs/process/C14-C15-DUAL-EMULATOR-RESULT.md` |
@@ -235,7 +235,7 @@ seeds: [0, 1, 2, 3, 4]              ✓
 `extraction`（缺 `source_text`）· `conflict`（只做结构检查）· `gsm8k-s1`（算术应用题无第二解法）。
 **这三类的「0 漏检」还是同函数恒等式。**
 另外 **900 次主实验没有逐任务文件**，`main-with-meta` 只有 90 条，用它推 900 次是外推。
-完整方法、逐类数据、复算脚本见 [`SELF-PROVING-EXPERIMENT.md`](evidence/SELF-PROVING-EXPERIMENT.md)。
+完整方法、逐类数据、复算脚本见 [`SELF-PROVING-EXPERIMENT.md`](../evidence/SELF-PROVING-EXPERIMENT.md)。
 新增 `tests/test_self_proving_coverage.py`（7 项）守着这些结论。
 
 **本轮的新东西**：`src/ohcobid/validation/self_proving.py`
@@ -244,7 +244,7 @@ extraction 查原文 / planning 查依赖），**全程不读 `task.expected`**�
 20 项测试全过，其中一项用 **AST 扫源码**钉住「没读 expected」。
 
 ⇒ **但主实验 900 次仍跑旧 validator** —— 换要重跑，成本高。
-⇒ 详见 [`SELF-PROVING-VALIDATOR.md`](evidence/SELF-PROVING-VALIDATOR.md)。
+⇒ 详见 [`SELF-PROVING-VALIDATOR.md`](../evidence/SELF-PROVING-VALIDATOR.md)。
 
 ### 8. 现场演示有已知 UI 缺陷
 
@@ -282,7 +282,7 @@ ArkUI 才会在渲染时追踪属性访问。5 处调用全部改掉。
 - 中间我一度把 `uitest` 报的按钮 bounds（2816×1352）当成「按钮撑满屏」，
   加了 `width(96)` 后那个数字**没变** ⇒ 我读错了它的含义。已改掉那句注释。
 
-完整记录：[`UI-REFRESH-ROOT-CAUSE-AND-FIX.md`](UI-REFRESH-ROOT-CAUSE-AND-FIX.md)。
+完整记录：[`UI-REFRESH-ROOT-CAUSE-AND-FIX.md`](../UI-REFRESH-ROOT-CAUSE-AND-FIX.md)。
 边界：**触摸路径仍未实测**（模拟器触摸注入坏了），只能说 `onClick` 挂的是同一个
 已验证可用的同一个函数；**不是真机**。
 
@@ -321,7 +321,7 @@ ArkUI 才会在渲染时追踪属性访问。5 处调用全部改掉。
 | **真实网络性能（时延/丢包/并发/长稳）** | 主实验 loopback；DSoftBus 只有桥级验证 |
 | **没有跨节点共识协议** | 不是疏漏，是设计边界：协商是一次性的（不重议、不加轮）。检出分歧（`divergence.py`）≠ 解决分歧；后者要 Paxos/Raft 级别的东西，那是另一个项目 |
 
-**以上 7 条全部登记在 [`OPEN-ITEMS.md`](OPEN-ITEMS.md)。**
+**以上 7 条全部登记在 [`OPEN-ITEMS.md`](../OPEN-ITEMS.md)。**
 
 ---
 
@@ -666,7 +666,7 @@ error_detected = None if outcome.ok else objections > 0
 
 ### 3.2 有一句全局声明吗？
 
-**原来没有，现在有。** 在 [`CLAIM-EVIDENCE-MATRIX.md`](evidence/CLAIM-EVIDENCE-MATRIX.md) 的「**零、口径声明**」一节（共 6 条）：
+**原来没有，现在有。** 在 [`CLAIM-EVIDENCE-MATRIX.md`](../evidence/CLAIM-EVIDENCE-MATRIX.md) 的「**零、口径声明**」一节（共 6 条）：
 
 > **`correct` / `success_rate` = 答案与 `expected`（真值）比较的结果，不循环。**
 > **`undetected_error_rate` = 评分器判错时 checker 是否反对，因两者同函数而恒为 0，不构成检测能力证据。**
@@ -715,7 +715,7 @@ GLM 抓到的核心是同一件事：**我们把「没测」写成了「无关�
 
 ## 这些记录怎么用
 
-- **想知道某个数字从哪来**：看 [`NUMBER-PROVENANCE.md`](evidence/NUMBER-PROVENANCE.md) 与 [`CLAIM-EVIDENCE-MATRIX.md`](evidence/CLAIM-EVIDENCE-MATRIX.md)；
-- **想知道哪些问题还没解决**：看 [`OPEN-ITEMS.md`](OPEN-ITEMS.md)（每一条都写了卡在哪）；
+- **想知道某个数字从哪来**：看 [`NUMBER-PROVENANCE.md`](../evidence/NUMBER-PROVENANCE.md) 与 [`CLAIM-EVIDENCE-MATRIX.md`](../evidence/CLAIM-EVIDENCE-MATRIX.md)；
+- **想知道哪些问题还没解决**：看 [`OPEN-ITEMS.md`](../OPEN-ITEMS.md)（每一条都写了卡在哪）；
 - **想自己复核**：跑 `python tools/verify_headline_numbers.py`，
   30 条检查全部从原始文件重算，不读本文里的任何数字。

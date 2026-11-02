@@ -1,6 +1,6 @@
 # **hdc 的**触摸注入在本模拟器上不可用（宿主 `Emulator.exe -click` 可用）；以及一个会挡住整个界面的输入法弹窗（2026-10-26）
 
-> **后续更新（同一天）**：本文说的是 `hdc` 那套（`uinput` / `uitest`）不通，**这个观察本身没错**；但由此推出的「这台机器上没法验 UI」**是错的** —— 宿主机的 `Emulator.exe` 自带 `-uiLayout` / `-click <widgetId>`，完全绕开 hdc，而且能用。真实点击验 UI 的完整记录见 [`EMULATOR-CLICK-CHANNEL.md`](EMULATOR-CLICK-CHANNEL.md)。
+> **后续更新（同一天）**：本文说的是 `hdc` 那套（`uinput` / `uitest`）不通，**这个观察本身没错**；但由此推出的「这台机器上没法验 UI」**是错的** —— 宿主机的 `Emulator.exe` 自带 `-uiLayout` / `-click <widgetId>`，完全绕开 hdc，而且能用。真实点击验 UI 的完整记录见 [`EMULATOR-CLICK-CHANNEL.md`](../EMULATOR-CLICK-CHANNEL.md)。
 
 > 这一页是 [`UI-REFRESH-REPRO-20261026.md`](UI-REFRESH-REPRO-20261026.md) 的后续。
 > **上一页说「我没搞清是 App 的问题还是我的点击方法的问题」，这一页把下半句答了。**
