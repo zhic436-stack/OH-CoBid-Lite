@@ -58,7 +58,7 @@
 
 ![异议生命周期](docs/assets/vdr-lifecycle.svg)
 
-右边那三条硬约束不是注释，是写进迁移表的：
+图里的 VDR 就是异议状态机。右边那三条硬约束不是注释，是写进迁移表的：
 `SUSPENDED` 的出度只有 `VERIFYING` 一条，所以归档绕不过去；
 `ARCHIVED` 不解除阻断，因为放弃不等于解决。
 ## 快速开始
@@ -84,6 +84,7 @@ pytest tests/test_vdr_behavior_conformance.py -q    # 跨语言行为一致性�
 hdc install deliverables/OH-CoBid-Lite-terminal-signed.hap
 hdc shell aa start -a EntryAbility -b com.ohcobid.lite.terminal
 # 点「在设备上跑一次完整协商」后，决策显示 lock_disputed
+# lock_disputed = 有异议没走完验证，所以这个结论锁不上、不许执行
 hdc shell snapshot_display -f /data/local/tmp/x.jpeg
 hdc file recv /data/local/tmp/x.jpeg shot.jpeg
 ```
@@ -222,7 +223,7 @@ DSoftBus 那次的环境是 `openEuler Embedded 22.03 + DSoftBus 3.1` 的两个 
 | 测试 | **272 项宿主测试**，不需要 SDK 和模拟器，秒级，且过 ASan/UBSan |
 
 LLM 生成答案在主机侧，**端侧没有 API key**，密钥不该进 HAP。
-判定与门控在设备上：投标、校准、分配、VDR 状态机，
+判定与门控在设备上：投标、校准、分配、VDR 状态机（VDR = Verifiable Disagreement Resolution，可验证分歧闭环），
 以及端侧用规则校验器判答案并产出带证书的异议。
 
 ### 成本：三层设计把调用压到 1 次
