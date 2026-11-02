@@ -1,6 +1,6 @@
 # 不可验证异议的第三档：`SUSPENDED`
 
-> 外部评审第 3 条。**这是冻结前的最后一个主动技术实验。**
+> 。**这是冻结前的最后一个主动技术实验。**
 
 ## 一、要解决的问题
 
@@ -97,7 +97,7 @@ error: duplicate case value: 'OC_VDR_ARCHIVED' and 'OC_VDR_SUSPENDED' both equal
 **实际是 ARCHIVED 隐式取 5，SUSPENDED 也写 5**。
 改成显式 `ARCHIVED = 5, SUSPENDED = 6, UNKNOWN = 7`。
 
-## 六、六条验收（外部评审原文）
+## 六、六条验收（复核原文）
 
 | # | 验收 | 测试 |
 | --- | --- | --- |

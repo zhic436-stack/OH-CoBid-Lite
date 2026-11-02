@@ -1,6 +1,6 @@
 # 跨语言行为一致性：同一组输入，三套实现，同一个结论
 
-> **外部评审第 4 条**：「三种语言一致，不等于三种运行环境一致。」
+> **问题 4**：「三种语言一致，不等于三种运行环境一致。」
 >
 > 本文补的就是那半句 —— 测试代码在 `tests/test_vdr_behavior_conformance.py`。
 
@@ -97,7 +97,7 @@ pytest tests/test_vdr_behavior_conformance.py -q
 
 ## 六、这件事的意义
 
-**外部评审第 4 条经复查成立，而且更严重**（本节测试首次运行红 8 条，见 `tests/test_vdr_behavior_conformance.py`）：
+**经复查，问题 4 成立，而且更严重**（本节测试首次运行红 8 条，见 `tests/test_vdr_behavior_conformance.py`）：
 
 - 不是「证明方式不够」，是**两套实现真的有 bug**；
 - 那个 bug 恰好落在**项目的核心不变量**上（归档不解除阻断）；

@@ -137,7 +137,7 @@ Namespace 'distributedDeviceManager' has no exported member 'DiscoverSuccessEven
 
 ---
 
-## 六、第 21 轮前定的目标，现在到哪了
+## 六、既定目标与当前进度
 
 | 目标 | 当时 | 现在 |
 | --- | --- | --- |

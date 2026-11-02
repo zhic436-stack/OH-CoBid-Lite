@@ -82,7 +82,7 @@ hvigor 的 `ConfigureCmake` / `BuildNativeWithCmake` 任务也一直在跑（只
 | --- | --- |
 | **两次无视闸门硬推** | 用户没说什么，是我自己在提交说明里记下的 |
 | 「那 30.3x 只是基准不是收益」 | 想清楚「产品的每一帧真在用吗」才发现 |
-| 「提交写了产品路径已接上但没验证」 | 主动回头补证据（第 13 轮） |
+| 「提交写了产品路径已接上但没验证」 | 主动回头补证据 |
 
 ---
 
@@ -120,7 +120,7 @@ hvigor 的 `ConfigureCmake` / `BuildNativeWithCmake` 任务也一直在跑（只
 
 | 项 | 为什么 |
 | --- | --- |
-| **后台服务**（`appService`） | 第 17 轮查清了：SDK 无额外限制（仅 `@stagemodelonly` + `@since 20`）、设备 API 26、stage 模型 phone —— **三条全满足，系统仍报 `Capability not support.`** ⇒ 镜像的 bundle 服务没实现这个类型。**不是待办，是环境不提供。** |
+| **后台服务**（`appService`） | 已查清：SDK 无额外限制（仅 `@stagemodelonly` + `@since 20`）、设备 API 26、stage 模型 phone —— **三条全满足，系统仍报 `Capability not support.`** ⇒ 镜像的 bundle 服务没实现这个类型。**不是待办，是环境不提供。** |
 | **自定义 System Ability** | 要改系统镜像 |
 | **HDF 驱动** | 要编内核 |
 | **真机** | 没有设备 |

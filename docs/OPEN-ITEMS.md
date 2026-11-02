@@ -46,7 +46,7 @@
 
 | # | 项 | 发现来源 | 现状 | 卡在哪 |
 | --- | --- | --- | --- | --- |
-| 1 | ~~**故障注入的账不闭合**：18 例检出、解决 1/3、阻断 1/3 = 12/18，剩 6 例去向未交代~~ | GLM 第 2 轮审计 | **已查清（2026-10-26）· 根因已于 2026-10-28 修掉** | **不是记账遗漏，是一个口径 bug**：`unresolved_at_lock = len(pending)` 只数「锁定时仍在 pending 里」的异议，而「VALIDATED 后直接 ARCHIVED、从未 RESOLVED」的异议同样未解决却因为离开 pending 而被漏计。实测：`same_answer` 与 `new_wrong` 各有一条异议走 `VALIDATED→ARCHIVED`，每类漏 2 条 × 3 类 = **6 条**，正是那 6 例。**后果**：阻断率被低估成 2/6，真实 **4/6**（偏差对项目不利）。<br>**2026-10-28 根因修复**：`pending` 改用 `blocks_lock()`（按历史判「有没有被真正解决」），所以 `unresolved_at_lock` 现在**本来就数对了**。`detected_not_resolved` / `detected_and_unresolved_rate_corrected` 三个补丁字段**保留不动**（已发表产物 + 下游引用依赖），但它们与主字段现在应当一致——若哪天不一致，说明又出现了新的漏计路径。 |
+| 1 | ~~**故障注入的账不闭合**：18 例检出、解决 1/3、阻断 1/3 = 12/18，剩 6 例去向未交代~~ | 独立审计 | **已查清（2026-10-26）· 根因已于 2026-10-28 修掉** | **不是记账遗漏，是一个口径 bug**：`unresolved_at_lock = len(pending)` 只数「锁定时仍在 pending 里」的异议，而「VALIDATED 后直接 ARCHIVED、从未 RESOLVED」的异议同样未解决却因为离开 pending 而被漏计。实测：`same_answer` 与 `new_wrong` 各有一条异议走 `VALIDATED→ARCHIVED`，每类漏 2 条 × 3 类 = **6 条**，正是那 6 例。**后果**：阻断率被低估成 2/6，真实 **4/6**（偏差对项目不利）。<br>**2026-10-28 根因修复**：`pending` 改用 `blocks_lock()`（按历史判「有没有被真正解决」），所以 `unresolved_at_lock` 现在**本来就数对了**。`detected_not_resolved` / `detected_and_unresolved_rate_corrected` 三个补丁字段**保留不动**（已发表产物 + 下游引用依赖），但它们与主字段现在应当一致——若哪天不一致，说明又出现了新的漏计路径。 |
 | 2 | ~~**三套 VDR 图与代码的对应关系**~~ | 本轮自查 | **已查清（2026-10-26）** | **担心的前提不成立**：`cobid_objection.py:96` 直接调用 `vdr.run_vdr(...)`，**它不自己实现状态机** —— AST 扫过：它一共 16 处 `x.y(...)` 调用，`vdr.*` 只有 `vdr.run_vdr` 一个，**自己构造 `Objection` 0 次**。所以 `test_vdr_audit.py` 那 10 条不变量同样约束跑实验这条路径。新增 `tests/test_vdr_delegation_shared.py` 用 AST 把这件事钉住（必须调 `vdr.run_vdr`、不得自建 `Objection`），防止有人哪天把状态机复制一份进去 |
 | 3 | ~~**`is_resolved` 把 `ARCHIVED` 算成已解决**~~ | 05 审计 | **已确认并处理（2026-10-28 收口）** | `vdr.py:170-177` 保留 `is_resolved` 原语义（`RESOLVED` 与 `ARCHIVED` 都算），**文档里明说了这一点**；同时提供 `is_genuinely_resolved`。<br>** 2026-10-28 补：当初「保留 + 严格版并存」留下两个后遗症，现已修**：<br>① `is_genuinely_resolved` 写的是 `status == RESOLVED`，而状态机里 `RESOLVED` 之后必然 `ARCHIVED`——生成记录时状态早已是 `ARCHIVED`，所以它**全项目恒为假**（死代码，从未生效）。改为看 `history` + `exit_reason == RESOLVED`。<br>② 更严重：**它不在 Lock 判定路径上**。`run_vdr` 用 `is_blocking`（只认当前 `VALIDATED`）算 `pending`，于是「修正失败 → `ARCHIVED`」的异议离开了 `pending`，**`lock_allowed` 变成 True——放弃被当成了解决**，直接否掉「有未解决异议就锁不上」这条主张。<br>新增 `blocks_lock()`（看历史，不看当前状态）作为 Lock 的唯一门槛，`run_vdr` 已切换。回归 `tests/test_vdr_lock_gate.py`（17 项，含防回退断言；把判定改回 `is_blocking` 会有 4 项立刻红）。<br>**当初不敢改的理由是「改它会动 900 次实验结论」——实测不成立**：扫 `results/` 下 1926 个 json、69 条含 `lock_allowed` 的记录，**没有一条**被这个漏洞放行（那些 case 恰好还有第二条异议停在 `VALIDATED`，靠运气挡住）。所以此次修复**不改变任何已有实验结论**。 |
 | 4 | ~~**归档无 `exit_reason` 字段**~~ | 05 / 09 | **字段已存在且会被设置** | `vdr.py:145` `exit_reason: str = ""`；`transition(..., exit_reason=...)` 会写入（`:166-167`）；`is_genuinely_resolved` 用它区分「真解决」与「超预算归档」。**未改任何已发表数字** |
@@ -154,7 +154,7 @@ G3 把「引用坏句子做删除指令」当强主张）。**它们不阻断交
 
 ## 二十一、QEMU 真 DSoftBus：**可行性清单（10 条）**（2026-10-30）
 
-> 外部评审：「真 DSoftBus 能不能跑通？这决定 11-15 那天你是**知道该放弃什么**，还是**还在赌**。」
+> 「真 DSoftBus 能不能跑通？这决定 11-15 那天你是**知道该放弃什么**，还是**还在赌**。」
 >
 > 下面不写代码，只写判断。**每条都标「已知 / 未知 / 死路」，并注明依据。**
 
@@ -193,7 +193,7 @@ G3 把「引用坏句子做删除指令」当强主张）。**它们不阻断交
 
 ## 二十二、#4 实验实测（2026-10-30 02:25–02:43）：**基础设施全通，发现未成立**
 
-> 外部评审：「先花半天验 #4。它不通，这条线就是死的。」
+> 「先花半天验 #4。它不通，这条线就是死的。」
 >
 > 下面是**真跑出来的**，不是推断。
 

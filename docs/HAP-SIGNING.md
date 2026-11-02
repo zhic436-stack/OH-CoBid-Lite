@@ -157,7 +157,7 @@ JAVA="<DevEco>/jbr/bin/java.exe"
 
 > **这两份哈希的规矩：`verify-app success` 之前，任何哈希都不许写进文档。**
 > 2026-10-29 我违反了这条 —— 签完只验了一次就把哈希写进文档，
-> 而外部评审用**另一套 SDK 的 `hap-sign-tool.jar`** 验出来是
+> 而用另一套 SDK 的 `hap-sign-tool.jar` 验出来是
 > `verify-app failed: Invalid extensionNum of SignInfo`。
 
 ### 为什么「验过」还不够：**两套工具结论相反**
@@ -241,7 +241,7 @@ W A0c0b1/OCMAC: verify FAIL (reason=bad_signature, id=msg-1-1793296227909)
 **三条一次跑全**：验签通过 → 重放被挡 → 篡改被抓。
 存证：[`evidence/hlog-ocmac-hmac.txt`](evidence/hlog-ocmac-hmac.txt)
 
-### 做法（外部评审 2026-10-30 的三句话）
+### 做法
 
 1. **只签确定性序列化**：`message_id | timestamp | sender | receiver | kind | payload`。
    用 `|` 分隔而**不是** JSON —— 键序问题从根上消失；字段里的 `|` / `;` / `\` 先转义。

@@ -1,6 +1,6 @@
 # 跨设备 VDR 闭环：真实双设备
 
-> 第 61 轮：主机中继。第 62 轮：设备发起的 A→B 直连。
+> 主机中继。设备发起的 A→B 直连。
 > **这一轮：把 VDR 闭环接进去 —— 两台设备各自算 Bid、选赢家、提异议、判定。**
 
 ## 一、协议
@@ -86,7 +86,7 @@ Python 期望: bidA=1.0 bidB=0.896309 winner=agent_A severity=0.696309 → lock_
 
 ## 六、顺手修的一个真 bug
 
-第 63 轮加完 `negotiate_peer` 后，**两台设备都起不来桥了**：
+加完 `negotiate_peer` 后，**两台设备都起不来桥了**：
 
 ```
 startReceiver failed: Failed to execute the function.

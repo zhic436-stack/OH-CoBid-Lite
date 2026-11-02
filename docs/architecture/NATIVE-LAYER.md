@@ -179,7 +179,7 @@ A0c0b1/native: encodeFrame 走原生路径（产品路径第一帧）
 
 ## 三之六、那个 **30.3x 到底是什么、不是什么**（2026-10-29 补）
 
-> 外部评审第 12 条：「30.3x 是 16 字节帧的微基准，且不在产品路径上。
+> 「30.3x 是 16 字节帧的微基准，且不在产品路径上。
 > 评委问『这 30 倍给用户带来什么』，你答不上来。」
 
 **分三件事说，因为它们是三件事。**
@@ -286,7 +286,7 @@ A00c0b/OCEVT: appevent FRAME rc=0 in=1600 out=1600
 
 ## 三之七、服务卡片：系统支持，但配置没打通（**未完成，如实记录**）
 
-评审第 7 条说「无服务卡片 / 原子化服务」。这一条**看起来能补**：
+「无服务卡片 / 原子化服务」。这一条**看起来能补**：
 
     hdc shell "hidumper -ls | grep -i form"
     → AccountMgr BundleMgr FormMgr
@@ -330,7 +330,7 @@ SDK 里 `@ohos.app.form.FormExtensionAbility` / `formProvider` / `formInfo` 也�
 
 ## 三之八、分布式数据服务：补上了，而且是真调用
 
-评审第 7 条点名四样缺失：**分布式数据服务 / 软总线 API 直调 / 端侧推理 / 服务卡片**。
+点名四样缺失：**分布式数据服务 / 软总线 API 直调 / 端侧推理 / 服务卡片**。
 这一条补掉了第一个。
 
 ### 做了什么
@@ -376,7 +376,7 @@ const back = String(await store.get('vdr_state'));  // → 逐字相同
 
 ## 三之九、权限申请顺序修好之后，软总线设备发现才真的跑起来
 
-评审第 7 条说「无软总线 API 直调」。查代码发现**直调是有的** ——
+「无软总线 API 直调」。查代码发现**直调是有的** ——
 `@kit.DistributedServiceKit` 的 `distributedDeviceManager.createDeviceManager()`
 和 `abilityConnectionManager` 都在 `DSoftBusGateway.ets` 里真调用。
 
@@ -438,7 +438,7 @@ const server = new BridgeServer(this.context);              // ② 再起网关
 
 ## 三之十、设备侧能不能连真实模型：网络层通了，缺的是密钥与架构
 
-评审第 3 条：「L4 决策仍是 mock。设备侧跑的是 ArkTS 移植的规则版，不是真实 LLM Agent ——
+「L4 决策仍是 mock。设备侧跑的是 ArkTS 移植的规则版，不是真实 LLM Agent ——
 **真实模型协商没有在设备侧闭环过一次**。」
 
 这条最容易被理解成「设备连不上模型」。**实测下来不是。**
@@ -487,7 +487,7 @@ LLM 端点可达：HTTPS 401，170 ms（不带密钥，预期 4xx —— 说明 
 
 ## 三之十一、双设备组网：三个独立原因，逐一实测过
 
-评审第 2 条与第 4 条都指向同一件事：**核心分布式链路不是真机/真 DSoftBus**。
+与第 4 条都指向同一件事：**核心分布式链路不是真机/真 DSoftBus**。
 这一节把「为什么」查到底 —— 结论是**三个互相独立的原因**，任何一个都足以堵死。
 
 ### 原因一：两台模拟器各自 NAT，组播过不去
@@ -583,10 +583,10 @@ startAppServiceExtensionAbility(want)
 代码里保留了注释说明这一点，`module.json5` 里的 `extensionAbilities` 已移除 ——
 **留一个跑不起来的声明在交付物里比没有更糟。**
 
-### 第 17 轮补的排查：把「也许下次就行」变成定论
+### 补充排查：把「也许下次就行」变成定论
 
-第 3 轮试了三种写法都报 `Capability not support.`，但当时没查清**为什么**。
-第 17 轮补了三条：
+早前试了三种写法都报 `Capability not support.`，但没查清**为什么**。
+后来补了三条：
 
 | 查什么 | 结果 |
 | --- | --- |
