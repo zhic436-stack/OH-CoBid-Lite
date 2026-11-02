@@ -109,7 +109,7 @@ PATH_CHECKED_DOCS = (
     "docs/evidence/",
     "docs/process/external-review-summary.md",
     "docs/process/external-review-summary.md",
-    "docs/harmony-adaptation-index.md",
+    "docs/process/harmony-adaptation-index.md",
     "docs/OPEN-ITEMS.md",
     "docs/evidence/SELF-PROVING-EXPERIMENT.md",
 )

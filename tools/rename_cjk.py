@@ -48,7 +48,7 @@ RENAME: dict[str, str] = {
     "docs/process/external-review-summary.md": "external-review-summary.md",
     "docs/experiment-metadata-selfproof.md": "experiment-metadata-selfproof.md",
     "docs/transport-base-freeze-v1.0.md": "transport-base-freeze-v1.0.md",
-    "docs/harmony-adaptation-index.md": "harmony-adaptation-index.md",
+    "docs/process/harmony-adaptation-index.md": "harmony-adaptation-index.md",
     "docs/guide/user-manual.md": "user-manual.md",
     "docs/assets/ohcobid-deck-image.pptx": "ohcobid-deck-image.pptx",
     "docs/assets/ohcobid-deck-text.pptx": "ohcobid-deck-text.pptx",

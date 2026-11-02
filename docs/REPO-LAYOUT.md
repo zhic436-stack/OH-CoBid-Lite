@@ -1,6 +1,6 @@
 # 仓库布局说明（为什么有 engine/ 这么大一块）
 
-> 一句话：**主线在 `src/` + `ohos-app/` + `results/` + `deliverables/` + `docs/`，共约 1690 个文件；
+> 一句话：**主线在 `src/` + `ohos-app/` + `results/` + `deliverables/` + `docs/`，共约 3,091 个文件；
 > `engine/` 的 1,845 个文件是证据归档，不是作品主线。**
 
 ## 一、实测规模
