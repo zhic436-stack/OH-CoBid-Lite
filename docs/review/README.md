@@ -1,21 +1,14 @@
-# 评审与答辩材料
+# 评审与合规材料
 
-> 本目录 17 篇。返回总索引 → [`../README.md`](../README.md)
+返回总索引 → [`../README.md`](../README.md)
 
-- [`COMPETITION-EVIDENCE-MATRIX.md`](COMPETITION-EVIDENCE-MATRIX.md)
-- [`DEFENSE-30S.md`](../process/prep/DEFENSE-30S.md)
-- [`DEFENSE-CLAIMS.md`](../process/prep/DEFENSE-CLAIMS.md)
-- [`DEFENSE-QA-15.md`](../process/prep/DEFENSE-QA-15.md)
-- [`DEFENSE-QA.md`](../process/prep/DEFENSE-QA.md)
-- [`DEMO-FLOW-5MIN.md`](../process/prep/DEMO-FLOW-5MIN.md)
-- [`DEVICE-DEMO-SCRIPT.md`](../process/prep/DEVICE-DEMO-SCRIPT.md)
-- [`DISTRIBUTED-DEMO-PLAN.md`](../process/prep/DISTRIBUTED-DEMO-PLAN.md)
-- [`FINAL-CLAIMS-CHECK.md`](FINAL-CLAIMS-CHECK.md)
-- [`FINAL-JUDGE-REVIEW.md`](../process/prep/FINAL-JUDGE-REVIEW.md)
-- [`HETERO-DEFENSE-AMMO.md`](../process/prep/HETERO-DEFENSE-AMMO.md)
-- [`LIVE-DEMO.md`](../process/prep/LIVE-DEMO.md)
-- [`PPT-TEMPLATE-CONTENT.md`](PPT-TEMPLATE-CONTENT.md)
-- [`PROPOSITION-COMPLIANCE.md`](PROPOSITION-COMPLIANCE.md)
-- [`SUBMISSION-FORM.md`](../process/prep/SUBMISSION-FORM.md)
-- [`SUBMISSION-HANDOFF.md`](../process/prep/SUBMISSION-HANDOFF.md)
-- [`demo_plan.md`](../process/prep/demo_plan.md)
+| 文档 | 内容 |
+|---|---|
+| [`COMPETITION-EVIDENCE-MATRIX.md`](COMPETITION-EVIDENCE-MATRIX.md) | 七个评审维度 → 每一格的证据位置 |
+| [`PROPOSITION-COMPLIANCE.md`](PROPOSITION-COMPLIANCE.md) | 赛题每条要求 → 我们的状态 → 证据 |
+| [`FINAL-CLAIMS-CHECK.md`](FINAL-CLAIMS-CHECK.md) | 每条对外声明 → 证据或降级 |
+| [`TEN-FILE-TOUR.md`](TEN-FILE-TOUR.md) | 用十个文件看完这个项目 |
+| [`PPT-TEMPLATE-CONTENT.md`](PPT-TEMPLATE-CONTENT.md) | 答辩 PPT 的逐节内容稿 |
+
+本目录只放**给评审看的核对材料**。答辩演练、演示编排等准备文档在
+[`../process/prep/`](../process/prep/README.md)。
