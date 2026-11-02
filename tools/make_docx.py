@@ -4,12 +4,12 @@
 
 ## 为什么需要（2026-10-28）
 
-`deliverables/开发设计文档-赛道一（脱敏）.docx` 是**必交交付物**，
+`deliverables/开发设计文档-赛道一.docx` 是**必交交付物**，
 但它比同名 `.md` **旧一天** —— 因为**仓库里没有任何脚本能生成它**，
 只能手工维护。手工维护的东西必然漂移：
 
     开发设计文档-赛道一.md           10-28 08:26
-    开发设计文档-赛道一（脱敏）.docx   10-27 05:34   <- 旧
+    开发设计文档-赛道一.docx   10-27 05:34   <- 旧
 
 **⇒ 交付物里躺着的是旧稿，而没人会发现**（数字闸门只查数字，不查段落）。
 
@@ -28,7 +28,7 @@
 
 ## 用法
 
-    python tools/make_docx.py            # 生成 deliverables/开发设计文档-赛道一（脱敏）.docx
+    python tools/make_docx.py            # 生成 deliverables/开发设计文档-赛道一.docx
     python tools/make_docx.py --check    # 只比对新旧，不写文件（给闸门用）
 """
 
@@ -48,7 +48,7 @@ ROOT = Path(__file__).resolve().parents[1]
 #: 项目文档一直有 docx，作品简介只有 md —— 补上，格式统一。
 JOBS = [
     (ROOT / "deliverables" / "开发设计文档-赛道一.md",
-     ROOT / "deliverables" / "开发设计文档-赛道一（脱敏）.docx"),
+     ROOT / "deliverables" / "开发设计文档-赛道一.docx"),
     (ROOT / "deliverables" / "作品简介.md",
      ROOT / "deliverables" / "作品简介.docx"),
 ]

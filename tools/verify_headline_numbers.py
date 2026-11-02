@@ -353,7 +353,7 @@ if _abl:
 #: 这里只做最低成本的护栏：md 里有的关键数字，docx 里也必须有；
 #: 已确认过时的表述，docx 里不许再出现。
 _md = ROOT / "deliverables" / "开发设计文档-赛道一.md"
-_docx = ROOT / "deliverables" / "开发设计文档-赛道一（脱敏）.docx"
+_docx = ROOT / "deliverables" / "开发设计文档-赛道一.docx"
 if _md.is_file() and _docx.is_file():
     try:
         from docx import Document as _Doc

@@ -16,7 +16,7 @@
 | **机制到底是哪一项在起作用？** | [`../results/ablation-2x2-seed0-analysis/2x2-COMPLETE.md`](../results/ablation-2x2-seed0-analysis/2x2-COMPLETE.md)（2×2 消融：**交叉检查**是有效机制） |
 | **哪句话能信、哪句只是设计意图？** | [`CLAIM-EVIDENCE-MATRIX.md`](evidence/CLAIM-EVIDENCE-MATRIX.md)（断言 → 证据 → 不证明什么） |
 | **答辩怎么讲？** | [`../deliverables/converged-submission-rc2/docs/RC3-PPT-SKELETON.md`](../deliverables/converged-submission-rc2/docs/RC3-PPT-SKELETON.md)（12 页骨架 + 每页不能说的地方）· [`RC3-EVIDENCE-DISCIPLINE.md`](../deliverables/converged-submission-rc2/docs/RC3-EVIDENCE-DISCIPLINE.md) |
-| **有没有正规的开发设计文档？** | [`../deliverables/开发设计文档-赛道一（脱敏）.docx`](../deliverables/开发设计文档-赛道一（脱敏）.docx)（**按赛事官方模板填写**：简介/背景/目的/设计描述/总体设计/实现思路/系统结构/模块/流程/接口/UI/分工/困难）；另有 [`.md` 版](../deliverables/开发设计文档-赛道一.md) 便于在线浏览 |
+| **有没有正规的开发设计文档？** | [`../deliverables/开发设计文档-赛道一.docx`](../deliverables/开发设计文档-赛道一.docx)（**按赛事官方模板填写**：简介/背景/目的/设计描述/总体设计/实现思路/系统结构/模块/流程/接口/UI/分工/困难）；另有 [`.md` 版](../deliverables/开发设计文档-赛道一.md) 便于在线浏览 |
 | **提交物是什么？** | [`../deliverables/converged-submission-rc2/SUBMISSION-INDEX.md`](../deliverables/converged-submission-rc2/SUBMISSION-INDEX.md)（单源口径索引） |
 | **实验怎么跑？** | [`experiment_spec.md`](experiment_spec.md) · `python tools/ablation_2x2.py --analyze-existing` |
 | **系统状态与里程碑？** | [`execution_status.md`](execution_status.md) · [`../README.md`](../README.md) 的「里程碑」一节 |

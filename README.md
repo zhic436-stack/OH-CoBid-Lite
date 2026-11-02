@@ -21,7 +21,7 @@
 
 | 材料 | 文件 |
 | --- | --- |
-| **项目文档**（官方模板 · 六章结构） | [`开发设计文档-赛道一（脱敏）.docx`](deliverables/开发设计文档-赛道一（脱敏）.docx) · [`.md` 源](deliverables/开发设计文档-赛道一.md) |
+| **项目文档**（官方模板 · 六章结构） | [`开发设计文档-赛道一.docx`](deliverables/开发设计文档-赛道一.docx) · [`.md` 源](deliverables/开发设计文档-赛道一.md) |
 | **答辩 PPT**（官方模板 · OpenAtom / OpenHarmony 版式） | [`OH-CoBid-答辩PPT-赛道一官方模板.pptx`](deliverables/OH-CoBid-答辩PPT-赛道一官方模板.pptx) |
 其余：参赛作品简介 [`作品简介.md`](deliverables/作品简介.md) / [`作品简介.docx`](deliverables/作品简介.docx)；
 展示 PPT [`OH-CoBid-展示PPT.pptx`](deliverables/OH-CoBid-展示PPT.pptx)（17 页，视觉设计版）；

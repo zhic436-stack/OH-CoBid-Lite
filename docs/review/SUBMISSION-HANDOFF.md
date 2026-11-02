@@ -71,7 +71,7 @@
 | 交什么 | 从哪拿 |
 | --- | --- |
 | 作品简介 | `deliverables/作品简介.md` |
-| 开发设计文档 | `deliverables/开发设计文档-赛道一（脱敏）.docx`（**由 `python tools/make_docx.py` 从同名 md 生成**） |
+| 开发设计文档 | `deliverables/开发设计文档-赛道一.docx`（**由 `python tools/make_docx.py` 从同名 md 生成**） |
 | 展示 PPT | 套好模板的那一份（见第二节） |
 | 演示视频 | 重录的那一份（见第一节） |
 

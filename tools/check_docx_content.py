@@ -34,7 +34,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DOCX = ROOT / "deliverables" / "开发设计文档-赛道一（脱敏）.docx"
+DOCX = ROOT / "deliverables" / "开发设计文档-赛道一.docx"
 
 #: (needle, 为什么必须有)
 REQUIRED = (

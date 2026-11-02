@@ -22,7 +22,7 @@
 | # | 交付物 | 文件 |
 | --- | --- | --- |
 | 4 | 作品简介 | [`../deliverables/作品简介.md`](../../deliverables/作品简介.md) |
-| 5 | 开发设计文档 | [`../deliverables/开发设计文档-赛道一（脱敏）.docx`](../../deliverables/开发设计文档-赛道一（脱敏）.docx) |
+| 5 | 开发设计文档 | [`../deliverables/开发设计文档-赛道一.docx`](../../deliverables/开发设计文档-赛道一.docx) |
 | 6 | 展示 PPT（17 页） | [`../deliverables/OH-CoBid-展示PPT.pptx`](../../deliverables/OH-CoBid-展示PPT.pptx) |
 | 7 | 终端应用（未签名） | [`../deliverables/OH-CoBid-Lite-terminal-unsigned.hap`](../../deliverables/OH-CoBid-Lite-terminal-unsigned.hap) |
 
