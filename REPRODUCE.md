@@ -66,7 +66,6 @@ G3_ohcobid_no_cross_check      成功率 0.4000 / 0.4500 / 0.3500   未发现(�
 >
 > 完整说明见 [`docs/UNDETECTED-ERROR-TWO-DENOMINATORS.md`](docs/UNDETECTED-ERROR-TWO-DENOMINATORS.md)。
 
-
 ## 四、重跑实验（需要 API 额度）
 
 ```bash
@@ -106,10 +105,10 @@ PYTHONPATH=src python -m ohcobid.experiments --real --env-file .env \
 
 | 项 | 现状 |
 | --- | --- |
-| **提示词版本号** | ❌ **没有独立版本号** —— 提示词在 `src/ohcobid/agents/` 与 `baselines/` 里，靠 `git_commit` 定位 |
-| **运行起止时间戳** | ❌ **没写入 e2e.json** —— 只有文件系统时间（`LastWriteTime`） |
-| **失败任务的单独清单** | ⚠️ 部分：失败的 run 保留原始记录，但没有汇总成 `failures.json` |
-| **API 调用失败 / 超时 / 额度的分类统计** | ⚠️ 有 `error.kind` 字段，但没有汇总成独立表 |
+| **提示词版本号** |  **没有独立版本号** —— 提示词在 `src/ohcobid/agents/` 与 `baselines/` 里，靠 `git_commit` 定位 |
+| **运行起止时间戳** |  **没写入 e2e.json** —— 只有文件系统时间（`LastWriteTime`） |
+| **失败任务的单独清单** |  部分：失败的 run 保留原始记录，但没有汇总成 `failures.json` |
+| **API 调用失败 / 超时 / 额度的分类统计** |  有 `error.kind` 字段，但没有汇总成独立表 |
 
 上表四项是**这条评分项的真实缺口**，已在 `docs/evidence/CLAIM-EVIDENCE-MATRIX.md` 与本文并列写明，不美化。
 

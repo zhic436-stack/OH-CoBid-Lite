@@ -173,10 +173,10 @@ hdc file recv /data/local/tmp/x.jpeg shot.jpeg
 
 | 层级 | 状态 |
 | --- | --- |
-| 原生 OpenHarmony App（模拟器） | ✅ 真实编译、安装并以前台运行（`install bundle successfully` → `#FOREGROUND`） |
-| DSoftBus 兼容栈（QEMU 双节点） | ✅ 配对、会话、双向收发全链路 `ok: true` —— [`l3-report.json`](adapters/ohos/evidence/qemu-runs/run-20260916-092052/l3-report.json) |
-| 原生 App 之间的 DSoftBus | ❌ 没做成，缺的就是这个交叉点 |
-| 跨设备协商（另一条路） | ✅ 走 TCP 桥，`diff_count = 0`，与 DSoftBus 不是同一件事 |
+| 原生 OpenHarmony App（模拟器） |  真实编译、安装并以前台运行（`install bundle successfully` → `#FOREGROUND`） |
+| DSoftBus 兼容栈（QEMU 双节点） |  配对、会话、双向收发全链路 `ok: true` —— [`l3-report.json`](adapters/ohos/evidence/qemu-runs/run-20260916-092052/l3-report.json) |
+| 原生 App 之间的 DSoftBus |  没做成，缺的就是这个交叉点 |
+| 跨设备协商（另一条路） |  走 TCP 桥，`diff_count = 0`，与 DSoftBus 不是同一件事 |
 ```
 原生 App ↔ 原生 App      端点对，但走 TCP 桥      → 链路不是 DSoftBus
 兼容栈节点 ↔ 兼容栈节点   链路对（真 DSoftBus）    → 端点不是原生 App
