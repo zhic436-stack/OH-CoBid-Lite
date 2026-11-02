@@ -17,11 +17,16 @@
 
 ## 提交材料
 
-赛事要求的三件都在 [`deliverables/`](deliverables/README.md)：参赛作品简介
-[`.md`](deliverables/作品简介.md) / [`.docx`](deliverables/作品简介.docx)、项目文档
-[`.md`](deliverables/开发设计文档-赛道一.md) / [`.docx`](deliverables/开发设计文档-赛道一（脱敏）.docx)、
-展示 [PPT](deliverables/OH-CoBid-展示-当前版.pptx)。可安装的应用也在那里，
-装机与验签见 [`HAP-INSTALL.md`](deliverables/HAP-INSTALL.md)。
+**按赛事给定模板完成的两份：**
+
+| 材料 | 文件 |
+|---|---|
+| **项目文档**（官方模板 · 六章结构）| [`开发设计文档-赛道一（脱敏）.docx`](deliverables/开发设计文档-赛道一（脱敏）.docx) · [`.md` 源](deliverables/开发设计文档-赛道一.md) |
+| **答辩 PPT**（官方模板 · OpenAtom / OpenHarmony 版式）| [`OH-CoBid-答辩PPT-赛道一官方模板.pptx`](deliverables/OH-CoBid-答辩PPT-赛道一官方模板.pptx) |
+其余：参赛作品简介 [`作品简介.md`](deliverables/作品简介.md) / [`作品简介.docx`](deliverables/作品简介.docx)；
+展示 PPT [`OH-CoBid-展示-当前版.pptx`](deliverables/OH-CoBid-展示-当前版.pptx)；
+可安装应用 [`terminal-signed.hap`](deliverables/OH-CoBid-Lite-terminal-signed.hap)（装机与验签见 [`HAP-INSTALL.md`](deliverables/HAP-INSTALL.md)）。
+取舍说明见 [`deliverables/README.md`](deliverables/README.md)。
 
 仓库：`https://atomgit.com/zhichen1024/OH-CoBid-Lite`（账号 `zhichen1024`）
 
