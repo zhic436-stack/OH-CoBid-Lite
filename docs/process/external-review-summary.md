@@ -282,7 +282,7 @@ ArkUI 才会在渲染时追踪属性访问。5 处调用全部改掉。
 - 中间我一度把 `uitest` 报的按钮 bounds（2816×1352）当成「按钮撑满屏」，
   加了 `width(96)` 后那个数字**没变** ⇒ 我读错了它的含义。已改掉那句注释。
 
-完整记录：[`UI-REFRESH-ROOT-CAUSE-AND-FIX.md`](../UI-REFRESH-ROOT-CAUSE-AND-FIX.md)。
+完整记录：[`UI-REFRESH-ROOT-CAUSE-AND-FIX.md`](UI-REFRESH-ROOT-CAUSE-AND-FIX.md)。
 边界：**触摸路径仍未实测**（模拟器触摸注入坏了），只能说 `onClick` 挂的是同一个
 已验证可用的同一个函数；**不是真机**。
 

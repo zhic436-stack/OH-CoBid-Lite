@@ -1,4 +1,4 @@
-# 交付包验证：`deliverables/` 里的 HAP 真的带本周功能（2026-10-25 18:55）
+# 交付包验证：`deliverables/` 里的 HAP 含当前功能
 
 > **本文记录的是 2026-10-25 那次「交付包与代码不同步」事件。**
 > **当前**交付包的大小与 sha256 以 `deliverables/HAP-INSTALL.md` 为准
