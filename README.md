@@ -201,8 +201,8 @@ DSoftBus 那次的环境是 `openEuler Embedded 22.03 + DSoftBus 3.1` 的两个 
 
 | 不声称 | 实测 |
 | --- | --- |
-| 在外部基准上领先 | GSM8K n=20 单 seed，0.75。这个规模下不构成任何领先或落后结论 |
-| 在难题集上成功率更高 | 0.40，与单 Agent 持平。我们的收益在错答率与成本，不在成功率 |
+| 在外部基准上领先 | GSM8K n=20 单 seed 0.75，这个规模不构成领先或落后结论 |
+| 在难题集上成功率更高 | 0.40，与单 Agent 持平；收益在错答率与成本 |
 | 异构一定优于同构 | n=20，McNemar p = 0.2188。方向为正，但样本量不足以支持结论 |
 
 这三条主动写在这里，是因为**任何一条被当成结论引用，都会被原始数据打回来**。
@@ -259,24 +259,27 @@ G1 更会答对，G3 更会拦住错答。这是两种不同的产品选择：
 
 ### 文档入口
 
-| 文档 | 内容 |
+| 想深入了解 | 文档 |
 | --- | --- |
-| [`COMPETITION-EVIDENCE-MATRIX`](docs/review/COMPETITION-EVIDENCE-MATRIX.md) | 七个评审维度，每格指到文件、命令、原始数据 |
-| [`TEN-FILE-TOUR`](docs/review/TEN-FILE-TOUR.md) | 用十个文件讲完这个项目 |
-| [`NUMBER-PROVENANCE`](docs/evidence/NUMBER-PROVENANCE.md) | 每个数字的出处与算法 |
-| [`IMPLEMENTATION-DIFFICULTY`](docs/IMPLEMENTATION-DIFFICULTY.md) | 实现难度的四个具体来源 |
-| [`OPEN-ITEMS`](docs/OPEN-ITEMS.md) | 未决清单，每条写明当前状态 |
+| 两分钟看懂创新点 | [`WHY-THIS-WORKS`](docs/architecture/WHY-THIS-WORKS.md) |
+| 为什么非鸿蒙不可 | [`WHY-HARMONY`](docs/architecture/WHY-HARMONY.md) |
+| 形式化：440 个可达状态怎么穷尽的 | [`FORMAL-VERIFICATION`](docs/architecture/FORMAL-VERIFICATION.md) |
+| 不读标准答案的校验器实测（1,264 个文件重评）| [`SELF-PROVING-EXPERIMENT`](docs/evidence/SELF-PROVING-EXPERIMENT.md) |
+| 设备侧性能与稳定性实测 | [`DEVICE-PERFORMANCE`](docs/evidence/DEVICE-PERFORMANCE.md) |
+| 实现难度的四个具体来源 | [`IMPLEMENTATION-DIFFICULTY`](docs/IMPLEMENTATION-DIFFICULTY.md) |
+| 七个评审维度 → 每格证据 | [`COMPETITION-EVIDENCE-MATRIX`](docs/review/COMPETITION-EVIDENCE-MATRIX.md) |
+| 每个数字的出处 | [`NUMBER-PROVENANCE`](docs/evidence/NUMBER-PROVENANCE.md) |
+| 十个文件看完整个项目 | [`TEN-FILE-TOUR`](docs/review/TEN-FILE-TOUR.md) |
 
-`docs/` 共 162 篇，分五层，完整索引见 [`docs/README.md`](docs/README.md)。
+`docs/` 共 162 篇分五层，完整索引见 [`docs/README.md`](docs/README.md)。
 
 ### 仓库地图
 
 | 目录 | 是什么 |
 | --- | --- |
 | `src/ohcobid/` | 协议层（VDR 状态机、锁定、交叉检查）加 Agent 与评测 |
-| `ohos-app/` | 原生鸿蒙应用与 `@ohcobid/framework` 共享包（ArkTS 加 2,941 行 C）|
-| `engine/` | 协商内核实现与运行证据 |
-| `results/` | 实验原始输出，每个数字都能追到这里 |
+| `ohos-app/` | 原生鸿蒙应用与 `@ohcobid/framework` 共享包（ArkTS + 2,941 行 C）|
+| `engine/` · `results/` | 协商内核实现与实验原始输出，每个数字都能追到这里 |
 | `docs/` | 证据、机制、边界，162 篇分五层（[索引](docs/README.md)）|
 | `tools/` | 闸门、复现脚本、演示工具 |
 
@@ -285,10 +288,8 @@ G1 更会答对，G3 更会拦住错答。这是两种不同的产品选择：
 
 ![模块与功能全图](docs/assets/architecture.png)
 
-左边七个是协商内核：团队组建与调度、异构认知约束、异议生命周期 VDR、计划权限与流程、
-上下文与记忆纪律、调用契约与网关、可观测与台账。右边七个是 OpenHarmony 与交付：
-传输与桥接协议、兼容栈、实验与统计复现、离线替身与质量门、审计与取证、
-金丝雀与就绪预检、项目流水线与交付物。
+左边七个是协商内核：组件组建与调度、异构认知约束、异议生命周期 VDR、计划权限、上下文纪律、调用契约、可观测台账。
+右边七个是 OpenHarmony 与交付：传输桥接、兼容栈、实验复现、质量门、审计取证、就绪预检、交付流水线。
 
 </details>
 
