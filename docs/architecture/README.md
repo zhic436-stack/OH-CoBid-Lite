@@ -1,6 +1,6 @@
 # 设计与机制
 
-> 本目录 14 篇。返回总索引 → [`../README.md`](../README.md)
+> 本目录 15 篇。返回总索引 → [`../README.md`](../README.md)
 
 - [`ARCHITECTURE-TWO-DIAGRAMS.md`](ARCHITECTURE-TWO-DIAGRAMS.md)
 - [`CROSS-DEVICE-CLAIMS.md`](CROSS-DEVICE-CLAIMS.md)

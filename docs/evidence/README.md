@@ -1,6 +1,6 @@
 # 证据报告（每个结论的出处）
 
-> 本目录 13 篇。返回总索引 → [`../README.md`](../README.md)
+> 本目录 16 篇。返回总索引 → [`../README.md`](../README.md)
 
 - [`ADAPTATION-EVIDENCE.md`](ADAPTATION-EVIDENCE.md)
 - [`C-BRIDGE-RECONNECT.md`](C-BRIDGE-RECONNECT.md)
