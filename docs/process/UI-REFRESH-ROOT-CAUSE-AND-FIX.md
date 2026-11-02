@@ -54,12 +54,12 @@ OHCOBID-B8 refresh done, status=已连接 · 469 字节
 **⇒ 根因：`@Builder` 的值为参数时，父组件 `@State` 变化不会重新执行 builder。**
 
 ```typescript
-// ❌ 不重绘
+//  不重绘
 @Builder
 card(title: string, body: string) { ... }
 this.card('状态', this.status)
 
-// ✅ 重绘（传对象，ArkUI 才会在渲染时追踪属性访问）
+//  重绘（传对象，ArkUI 才会在渲染时追踪属性访问）
 interface CardParams { title: string; body: string; }
 @Builder
 card(params: CardParams) { ... }

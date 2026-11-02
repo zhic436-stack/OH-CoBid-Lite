@@ -113,7 +113,7 @@ python -m ohcobid.experiments --name phase2A_baseline_v1 --real `
 ## 4. 场景 C：出产物与自检
 
 ```powershell
-python tools/presubmit.py           # ★ 一条命令跑完全部检查（含全量测试，约 165 秒）
+python tools/presubmit.py # 一条命令跑完全部检查（含全量测试，约 165 秒）
 python -m pytest -q                 # 只跑离线测试
 python tools/check_submission.py    # 提交包完整度（含视频完整解码与 L3 证据边界检查）
 python tools/make_figures.py        # 重新生成 deliverables/figures/*.svg

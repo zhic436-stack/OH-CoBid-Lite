@@ -6,9 +6,9 @@
 
 | 数字 | 出处 | 能不能独立复算 |
 |---|---|---|
-| `G0 1 次 / 127.0`、`G1 3 次 / 536.27`、`G2 6 次 / 1410.13` | `results/phase2A_baseline_v1/summary.json` + per-task | ✅ 可复算（`python tools/ablation_2x2.py --analyze-existing`） |
-| 闭包审计 24/24 | `engine/EVIDENCE-RUNS/r191/closure-24of24.log` | ✅ |
-| L3 verified / L4 `criteria_passed`（mock 决策） | `adapters/ohos/evidence/qemu-runs/…`、`results/l4-dsoftbus-formal-20261006.json` | ✅ |
+| `G0 1 次 / 127.0`、`G1 3 次 / 536.27`、`G2 6 次 / 1410.13` | `results/phase2A_baseline_v1/summary.json` + per-task |  可复算（`python tools/ablation_2x2.py --analyze-existing`） |
+| 闭包审计 24/24 | `engine/EVIDENCE-RUNS/r191/closure-24of24.log` | 是 |
+| L3 verified / L4 `criteria_passed`（mock 决策） | `adapters/ohos/evidence/qemu-runs/…`、`results/l4-dsoftbus-formal-20261006.json` | 是 |
 
 完整版：`docs/evidence/NUMBER-PROVENANCE.md`、`docs/DATA-COVERAGE-AUDIT.md`、`docs/evidence/CLAIM-EVIDENCE-MATRIX.md`。
 
@@ -54,6 +54,6 @@ python -m ohcobid.experiments --real --env-file .env --seeds 0 --limit 3 --outpu
 
 **这条证据能说明什么 / 不能说明什么**
 
-- ✅ 能说明：真实模型路径**通了**（凭据、模型调用、产物落盘、逐臂汇总都成立）；
+-  能说明：真实模型路径**通了**（凭据、模型调用、产物落盘、逐臂汇总都成立）；
   `exploration × cross_check` 的 2×2 交互仍需补跑（规模已更正为约 **210–420 次调用**，
   用 `--no-exploration` / `--no-ablation` 两种开关组合，`--no-debate` 可省去 G2 的 6 次/题）。

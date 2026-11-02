@@ -68,8 +68,8 @@ git ls-tree --name-only origin/main | grep README   # → README.md
 **不准确。** `results/real_5seeds_main.json` 的 `metrics` 数组：
 
 ```
-900 行 = 5 seeds × 30 题 × 6 方法   ✓
-seeds: [0, 1, 2, 3, 4]              ✓
+900 行 = 5 seeds × 30 题 × 6 方法   
+seeds: [0, 1, 2, 3, 4]              
 ```
 
 **只用这 900 行就能独立复算全部成功率**：

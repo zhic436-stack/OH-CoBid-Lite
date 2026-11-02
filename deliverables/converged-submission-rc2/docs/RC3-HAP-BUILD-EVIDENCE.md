@@ -38,7 +38,7 @@ resources\base\profile\main_pages.json
 resources\rawfile\{access,cost,overview,tasks}-snapshot.json   ← 离线演示数据已随包
 ```
 
-**关键构件断言全部 ✓**：`module.json` · `ets/modules.abc` · `resources.index` · `pack.info`。
+**关键构件断言全部 **：`module.json` · `ets/modules.abc` · `resources.index` · `pack.info`。
 
 ## 四、清单字段（从产物读出，非源码抄写）
 

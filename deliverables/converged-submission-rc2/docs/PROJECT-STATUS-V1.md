@@ -2,7 +2,7 @@
 
 > 这份文档的唯一用途：**一次性回答进度问题，口径与冻结 registry 完全一致。**
 
-## ✅ BUILT（已构建，平台无关）
+##  BUILT（已构建，平台无关）
 - VDC 自主协商：候选、盲批判、证据门控、有界修复、确定性锁状态
   （`LOCK_RESOLVED` / `LOCK_DISPUTED`）
 - Planner：任务分解 + 确定性校验 + Plan Lock
@@ -13,17 +13,17 @@
 - 崩溃恢复：安全边界续跑 + 副作用不明确 fail-closed + 不可变 checkpoint
 - 能力约束：`role-scoped-execution-capabilities@1`（能力分类 ≠ 运行时可用性）
 
-## 🟢 REAL-PROVIDER OBSERVED（真实模型上观察到）
+##  REAL-PROVIDER OBSERVED（真实模型上观察到）
 - VDC 控制门完成（`LOCK_RESOLVED`，`execution_allowed = true`）
 - Planner 真实生成任务 + dispatch admission 成功（3 个任务）
 - **首层任务 T1 的真实 Worker 执行**（6 步）
 > 累计真实模型调用 **36 次**，全部有台账记录。
 
-## 🧪 TESTED（有自动化测试覆盖）
+## TESTED（有自动化测试覆盖）
 - 上述控制链的状态机、租约、依赖、恢复、审查裁决
 - 证据流水线的机械 validator（契约测试：正例 + 4 个负例，含 fail-closed 行为）
 
-## 🧩 COMPATIBILITY ASSETS（OpenHarmony 方向，资产已存在）
+## COMPATIBILITY ASSETS（OpenHarmony 方向，资产已存在）
 - AARCH64 **openEuler SDK sysroot**（交叉编译用；**非** bootable rootfs）
 - AARCH64 DSoftBus 库（`libsoftbus_client/server/adapter/utils.z.so`）
 - shim：`fixbind.so`（AARCH64）
@@ -40,7 +40,7 @@
 - **token 效率改善数字**（无可靠 A/B；仅作为设计目标）
 - **可启动 guest 环境**（已检查的项目资产范围内未发现 kernel；sysroot 为 SDK-only）
 
-## 🔭 FUTURE
+## FUTURE
 1. 补齐可启动 guest 环境（kernel + rootfs/init）并验证 harness 启动契约；
 2. 执行**保留的唯一一次**正式 L4 evidence run（`max_formal_runs = 1`，compatibility-stack 域，成败皆留）；
 3. 打通 T2/T3 与 Review Gate 的真实模型路径；

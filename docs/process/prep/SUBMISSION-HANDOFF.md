@@ -108,7 +108,7 @@ git clone https://atomgit.com/zhichen1024/OH-CoBid-Lite.git
 cd OH-CoBid-Lite
 export OHCOBID_ZIG=/path/to/zig      # 仅原生测试需要，没有会自动 SKIP
 python tools/presubmit.py
-# -> [结论] ✓ 全部通过（41 项）
+# -> [结论]  全部通过（41 项）
 ```
 
 **如果这条在你自己的机器上红了，先别交** —— 那说明评委也会红。

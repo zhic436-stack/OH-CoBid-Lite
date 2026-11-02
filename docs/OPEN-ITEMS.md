@@ -342,7 +342,7 @@ DSoftBus 的设备发现走 **CoAP over UDP 组播**（`230.0.0.1` 那一类地�
 | QEMU 里 softbus 栈存在且能起 | **已证**（`SOFTBUS_STARTED=True` 两端） |
 | publish / subscribe / session server API | **已证**（全部 `result=0`） |
 | **两端发现** | **两种模式均不成立** |
-| hichain 配对 / session / 收发 | ⛔ **无法开始**（发现是第一环） |
+| hichain 配对 / session / 收发 | **无法开始**（发现是第一环） |
 
 **⇒ 判定：#4 下限未达成，且原因已定位到环境层。**
 **不建议继续投入** —— 除非换宿主（Linux 上 QEMU 的 mcast 后端可用）或有真机。

@@ -32,7 +32,7 @@ sh tools/git-hooks/install.sh
 
 ```
 [pre-commit] 2/3 死链
-[pre-commit] ✗ 有死链
+[pre-commit]  有死链
   修完再提交；确实要跳过：git commit --no-verify
 → 提交被拒绝（exit != 0）
 ```
@@ -117,7 +117,7 @@ $ python tools/presubmit.py
   [表述一致性] ... OK (0.1s)
   [全量测试] ... OK (165.0s)
 ----------------------------------------------------------------------
-[结论] ✓ 全部通过（4 项，共 165.5s）
+[结论]  全部通过（4 项，共 165.5s）
        现在可以推：git push origin HEAD:main
 ```
 
@@ -125,7 +125,7 @@ $ python tools/presubmit.py
 
 ```
   [死链] ... FAIL (2.7s)
-[结论] ✗ 1 项未过：死链
+[结论]  1 项未过：死链
        **不要推送。**
 → exit=1
 ```

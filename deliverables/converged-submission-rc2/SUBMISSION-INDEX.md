@@ -17,7 +17,7 @@
 |---|---|---|
 | Layer 1 | 平台无关的协商/执行**内核**（盲批判、独立角色约束、证据门控、Plan Lock→Review Gate 权限分离、确定性状态机/租约/资源锁/崩溃恢复） | **已实现并测试**；另有真实 provider 下的完整生命周期证据（见 §3） |
 | Layer 2+ | **QEMU 兼容栈上的 L4 G3 双端跑通**（mock 决策）| **正式 L4 G3 已执行并 verified**（`results/l4-dsoftbus-formal-20261006.json`，`criteria_passed=True`）|
-| Layer 2 | 面向 OpenHarmony 的**兼容适配资产**（DSoftBus 库 / shim / bridge / AARCH64 工件 / QEMU 评估栈） | **资产已存在**；QEMU 环境 L1/L2 ✅、L3 双端信任+发现+定向链 ✅、L4 最小 G3（**mock 决策**）✅ |
+| Layer 2 | 面向 OpenHarmony 的**兼容适配资产**（DSoftBus 库 / shim / bridge / AARCH64 工件 / QEMU 评估栈） | **资产已存在**；QEMU 环境 L1/L2 、L3 双端信任+发现+定向链 、L4 最小 G3（**mock 决策**） |
 | Layer 3 | **native OpenHarmony 端到端执行** | **未验证**（正式 L4 G3 已于 2026-10-06 执行并 verified，但那是 QEMU 兼容栈；native 端到端仍未证明）。**纪律：任何场合都不得把未验证表述为已完成。**|
 
 设备侧：

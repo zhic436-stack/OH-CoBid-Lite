@@ -31,7 +31,7 @@ A 收到后：
 ```
 
 ```
-Python 期望: bidA=0.977282 bidB=0.934738 winner=agent_A severity=0.734738 → lock_disputed  ✅
+Python 期望: bidA=0.977282 bidB=0.934738 winner=agent_A severity=0.734738 → lock_disputed  
 ```
 
 ### seed = 11
@@ -42,7 +42,7 @@ Python 期望: bidA=0.977282 bidB=0.934738 winner=agent_A severity=0.734738 → 
 ```
 
 ```
-Python 期望: bidA=1.0 bidB=0.896309 winner=agent_A severity=0.696309 → lock_disputed  ✅
+Python 期望: bidA=1.0 bidB=0.896309 winner=agent_A severity=0.696309 → lock_disputed  
 ```
 
 ## 三、两端的 hilog（这是最硬的证据）
