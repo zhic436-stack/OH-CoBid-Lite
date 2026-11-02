@@ -1,6 +1,6 @@
 # 最终演示脚本（三分钟 + 三十秒两版）
 
-> **配套**：答辩问答见 [`DEFENSE-QA.md`](../review/DEFENSE-QA.md)；证据索引见
+> **配套**：答辩问答见 [`DEFENSE-QA.md`](../process/prep/DEFENSE-QA.md)；证据索引见
 > [`COMPETITION-EVIDENCE-MATRIX.md`](../review/COMPETITION-EVIDENCE-MATRIX.md)。
 >
 > **红线**：不演示没跑通的东西。

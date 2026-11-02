@@ -57,7 +57,7 @@ REQUIRED_FILES = [
     ("对抗测试", "docs/ADVERSARIAL-VALIDATION.md"),
     ("安全/可用定价", "docs/SAFETY-UTILITY.md"),
     ("威胁模型", "docs/THREAT-MODEL.md"),
-    ("现场演示说明", "docs/review/LIVE-DEMO.md"),
+    ("现场演示说明", "docs/process/prep/LIVE-DEMO.md"),
 ]
 
 #: (名称, 命令, 判定说明)

@@ -435,7 +435,7 @@ def build() -> Presentation:
            [("python tools/demo_secure.py", {"size": 20, "bold": True})],
            [("篡改 / 重放 / 冒充 / 洪泛 —— 四种攻击在开启安全层之后被挡住。",
              {"size": 16, "color": MUTED})]])
-    _kicker(s, "docs/review/LIVE-DEMO.md")
+    _kicker(s, "docs/process/prep/LIVE-DEMO.md")
 
     # 14 收尾
     s = _blank(prs)

@@ -45,9 +45,9 @@
 
 | 场合 | 读这一份 | 里面有什么 |
 | --- | --- | --- |
-| **五分钟评委走查** | [`FINAL-JUDGE-REVIEW.md`](review/FINAL-JUDGE-REVIEW.md) | 按时间轴的自我压力测试 + 打分 + 问题清单（**含 63→75 的重算说明**） |
+| **五分钟评委走查** | [`FINAL-JUDGE-REVIEW.md`](process/prep/FINAL-JUDGE-REVIEW.md) | 按时间轴的自我压力测试 + 打分 + 问题清单（**含 63→75 的重算说明**） |
 | **现场演示** | [`DEMO-SCRIPT.md`](guide/DEMO-SCRIPT.md) | 30 秒版 + 三分钟四幕 + 翻车降级预案 |
-| **答辩问答** | [`DEFENSE-QA.md`](review/DEFENSE-QA.md) | 八个高频问题，每题「结论 / 证据 / 边界」三层 |
+| **答辩问答** | [`DEFENSE-QA.md`](process/prep/DEFENSE-QA.md) | 八个高频问题，每题「结论 / 证据 / 边界」三层 |
 | **声明核对** | [`FINAL-CLAIMS-CHECK.md`](review/FINAL-CLAIMS-CHECK.md) | 可声称 / 必须带限定 / **绝对不能声称** |
 
 **已被上述四份取代的（留作历史底稿，不要拿去讲）**：
@@ -87,7 +87,7 @@
 | 独立校验器（不读标准答案） | [`SELF-PROVING-EXPERIMENT.md`](evidence/SELF-PROVING-EXPERIMENT.md) · [`SELF-PROVING-VALIDATOR.md`](evidence/SELF-PROVING-VALIDATOR.md) |
 | 成本与延迟 | [`COST-LATENCY.md`](COST-LATENCY.md) |
 | **演示视频逐帧检查（3 处缺陷 + 重录建议）** | [`VIDEO-FRAME-AUDIT.md`](VIDEO-FRAME-AUDIT.md) —— 标题叠加 / 文字被切 / 落款压住数字 |
-| **现场演示（评委改输入即时跑）** | [`LIVE-DEMO.md`](review/LIVE-DEMO.md) —— `python tools/demo_live.py --answer '<你的答案>'`，秒级、不联网 |
+| **现场演示（评委改输入即时跑）** | [`LIVE-DEMO.md`](process/prep/LIVE-DEMO.md) —— `python tools/demo_live.py --answer '<你的答案>'`，秒级、不联网 |
 | **结果口径的三层分级** | [`RESULT-SCOPES.md`](RESULT-SCOPES.md) —— 全局 / 类别切片 / 高难子集，提数字必须带层号 |
 | **安全 vs 可用的量化权衡** | [`SAFETY-UTILITY.md`](SAFETY-UTILITY.md) —— 错误执行率 / 拦截率 / **误拦截率** / 覆盖率，六个方法并排 |
 | 消融 | [`PER-TASK-MATRIX-AND-ABLATION.md`](PER-TASK-MATRIX-AND-ABLATION.md) |
@@ -108,7 +108,7 @@
 | 双模拟器为什么不通 | [`C14-C15-DUAL-EMULATOR-RESULT.md`](process/C14-C15-DUAL-EMULATOR-RESULT.md) |
 | **编译 SDK 与运行时镜像是两回事** | [`SDK-AND-RUNTIME.md`](SDK-AND-RUNTIME.md) |
 | **HAP 怎么签名、卡在哪** | [`HAP-SIGNING.md`](HAP-SIGNING.md) |
-| **交稿当天照着做什么** | [`SUBMISSION-HANDOFF.md`](review/SUBMISSION-HANDOFF.md) |
+| **交稿当天照着做什么** | [`SUBMISSION-HANDOFF.md`](process/prep/SUBMISSION-HANDOFF.md) |
 | **赛题每条要求，我们满足到哪一步** | [`PROPOSITION-COMPLIANCE.md`](review/PROPOSITION-COMPLIANCE.md) |
 | **真机会多验证什么、我们有什么替代** | [`DEVICE-GAP-LEDGER.md`](DEVICE-GAP-LEDGER.md) |
 | 跨设备两类证据为什么不能拼成一句 | [`CROSS-DEVICE-CLAIMS.md`](architecture/CROSS-DEVICE-CLAIMS.md) |
@@ -131,9 +131,9 @@
 | 想知道 | 看这里 |
 | --- | --- |
 | 五分钟怎么讲 | [`PITCH-5MIN.md`](PITCH-5MIN.md) |
-| 现场演示脚本 | [`DEVICE-DEMO-SCRIPT.md`](review/DEVICE-DEMO-SCRIPT.md) · [`DEMO-FLOW-5MIN.md`](review/DEMO-FLOW-5MIN.md) |
-| 提交材料 | [`SUBMISSION-FORM.md`](review/SUBMISSION-FORM.md) · [`SUBMISSION-INTRO-2000.md`](SUBMISSION-INTRO-2000.md) |
-| 答辩主张（收敛版） | [`DEFENSE-CLAIMS.md`](review/DEFENSE-CLAIMS.md) |
+| 现场演示脚本 | [`DEVICE-DEMO-SCRIPT.md`](process/prep/DEVICE-DEMO-SCRIPT.md) · [`DEMO-FLOW-5MIN.md`](process/prep/DEMO-FLOW-5MIN.md) |
+| 提交材料 | [`SUBMISSION-FORM.md`](process/prep/SUBMISSION-FORM.md) · [`SUBMISSION-INTRO-2000.md`](SUBMISSION-INTRO-2000.md) |
+| 答辩主张（收敛版） | [`DEFENSE-CLAIMS.md`](process/prep/DEFENSE-CLAIMS.md) |
 
 ---
 

@@ -4,7 +4,7 @@
 > 每一页写了三件事：**屏幕上放什么**、**嘴里说什么**、**关键数字**。
 >
 > 配套文件：[`PPT-DESIGN-SPEC.md`](PPT-DESIGN-SPEC.md)（规范与红线）·
-> [`PPT-TEMPLATE-CONTENT.md`](PPT-TEMPLATE-CONTENT.md)（详细内容稿）
+> [`PPT-TEMPLATE-CONTENT.md`](../../review/PPT-TEMPLATE-CONTENT.md)（详细内容稿）
 
 ---
 
@@ -58,7 +58,7 @@
 | **嘴里** | 「我们的题目是多 Agent 自主协商。但我想先讲一个反常识的观察：让多个 Agent 商量，它们会**特别容易**达成一致。」 |
 | **约** | 15 秒 |
 
-> 标题用仓库横幅 [`../assets/banner.svg`](../assets/banner.svg) 的风格也行 —— 深底 + 青色强调。
+> 标题用仓库横幅 [`../assets/banner.svg`](../../assets/banner.svg) 的风格也行 —— 深底 + 青色强调。
 
 ---
 
@@ -101,7 +101,7 @@
 
 | | |
 | --- | --- |
-| **屏幕** | **整页放** [`../assets/vdr-lifecycle.svg`](../assets/vdr-lifecycle.svg)<br>（矢量，直接拖进 PPT，任意放大不糊） |
+| **屏幕** | **整页放** [`../assets/vdr-lifecycle.svg`](../../assets/vdr-lifecycle.svg)<br>（矢量，直接拖进 PPT，任意放大不糊） |
 | **嘴里** | 「这是核心。异议从 OPEN 进来，验证之后有四个出口。**关键在右边这个橙色的 SUSPENDED**：它只能回到验证，不能归档。还有下面这个 ARCHIVED —— 归档不解除阻断，因为**放弃不等于解决**。所以只要有一条异议没走到 RESOLVED，这个决策就锁不上。」 |
 | **约** | 70 秒 |
 
@@ -127,7 +127,7 @@
 
 | | |
 | --- | --- |
-| **屏幕** | 左边：设备截图 [`../evidence/screens/08-native-speedup.png`](../evidence/screens/08-native-speedup.png)<br>右边大数字：**30.3×**<br>下面两行小字：同一帧编解码 **199 ns**（C）对 **6,030 ns**（ArkTS）<br>再一行：设备内 **22,599 帧每秒** |
+| **屏幕** | 左边：设备截图 [`../evidence/screens/08-native-speedup.png`](../../evidence/screens/08-native-speedup.png)<br>右边大数字：**30.3×**<br>下面两行小字：同一帧编解码 **199 ns**（C）对 **6,030 ns**（ArkTS）<br>再一行：设备内 **22,599 帧每秒** |
 | **嘴里** | 「应用进程里写了 2,941 行 C。把分帧编解码下沉到 C 之后，同一帧从 6 微秒降到 199 纳秒，30 倍。设备上 8 个连接压测，每秒 2 万 2 千帧。**注意这个数是纯分帧微基准，不含 JSON 和 socket** —— 我不想把它说大。」 |
 | **关键数字** | **30.3×** · 199 ns · 22,599 fps |
 | **约** | 45 秒 |
@@ -203,7 +203,7 @@
 
 | | |
 | --- | --- |
-| **屏幕** | 两张截图并排<br>左：[`../evidence/screens/05-full-negotiation.png`](../evidence/screens/05-full-negotiation.png)<br>右：[`../evidence/reuse-fixture-lock-disputed.jpeg`](../evidence/reuse-fixture-lock-disputed.jpeg)（**决策 lock_disputed 红字**）<br>底部一行：**那个工程没有一行协议实现** |
+| **屏幕** | 两张截图并排<br>左：[`../evidence/screens/05-full-negotiation.png`](../../evidence/screens/05-full-negotiation.png)<br>右：[`../evidence/reuse-fixture-lock-disputed.jpeg`](../../evidence/reuse-fixture-lock-disputed.jpeg)（**决策 lock_disputed 红字**）<br>底部一行：**那个工程没有一行协议实现** |
 | **嘴里** | 「右边这张是我最想给大家看的。这是**另一个包名的应用**，只加了一行依赖 `@ohcobid/framework`。它跑出来决策是 `lock_disputed` —— 有一张票引用了不存在的变更单，证据证书逐条列出来，判定在设备内完成。**那个工程里没有一行协议实现。**」 |
 | **约** | 40 秒 |
 

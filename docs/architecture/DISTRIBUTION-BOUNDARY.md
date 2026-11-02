@@ -82,4 +82,4 @@ self._acks.pop(message.message_id, None)
 评审的另一条风险说「标题打分布式设备，但 900 次在 loopback」。两条说的是同一件事：
 **我们的分布式证据只有传输层那一次，而且只有 4 条消息。**
 
-这一条我们已经写在 `docs/review/DEFENSE-30S.md` 的第三个风险里，答辩口径一致。
+这一条我们已经写在 `docs/process/prep/DEFENSE-30S.md` 的第三个风险里，答辩口径一致。

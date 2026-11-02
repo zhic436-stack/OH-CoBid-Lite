@@ -1,9 +1,9 @@
 # 演示脚本（3 分钟）：OH-CoBid 协商机制可视化演示
 
 **定位**：这是**协商机制的可视化演示**，不是性能宣称。
-演示数字是单任务的现场截取，**不得当作实验结论**；实验结论见 [phase2A-report.md](../phase2A-report.md) 与 [`../results/statistics_report.json`](../../results/statistics_report.json)。
+演示数字是单任务的现场截取，**不得当作实验结论**；实验结论见 [phase2A-report.md](../../phase2A-report.md) 与 [`../results/statistics_report.json`](../../../results/statistics_report.json)。
 
-**入口**：[`../tools/demo_g3.py`](../../tools/demo_g3.py)
+**入口**：[`../tools/demo_g3.py`](../../../tools/demo_g3.py)
 
 ---
 

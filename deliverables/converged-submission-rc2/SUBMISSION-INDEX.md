@@ -52,7 +52,7 @@
 | `docs/PROJECT-DESCRIPTION-V1.md` / `docs/README-COMPETITION-V1.md` | 作品描述 / 仓库首页文案 |
 | `docs/PROJECT-STATUS-V1.md` / `PHASE2C-FINAL-REPORT.md` | 状态与阶段报告（**受 §5 追加件更新**） |
 | `submission/SUBMISSION-COPY-FINAL-CANDIDATE.md` | 各字数档提交文案 |
-| `docs/review/DEFENSE-CLAIMS.md` | **答辩口径唯一入口**（速查见该文开头） |
+| `docs/process/prep/DEFENSE-CLAIMS.md` | **答辩口径唯一入口**（速查见该文开头） |
 | `presentation/CoBid-Competition-Presentation-V1.pptx|html|md` + `presentation/rendered/` | 演示文稿与逐页渲染 |
 | `demo/`（`run_demo.py`、`RUN-COMMANDS.md`、自检 JSON、rehearsal 记录） | 三模式离线演示 |
 | `evidence-cards/` | 证据卡（主张 ↔ 证据 ↔ 不证明什么） |
@@ -103,7 +103,7 @@
 
 | 文档 | 作用 |
 |---|---|
-| `docs/review/DEFENSE-CLAIMS.md` | **答辩口径唯一入口**：主张「已实现可审计的协作与异议处理机制 + 完成兼容栈通信验证」+ 两条子主张的逐条支撑；随主张必须同时出现的**5 条边界**；以及**逐项补齐后再加入**的更强主张清单（native OH 端到端、真机侧 Agent 执行、安全/一致性形式化、多 Agent 提升效果、异议生命周期量化）与各自补齐条件；末尾附一句话答辩稿 |
+| `docs/process/prep/DEFENSE-CLAIMS.md` | **答辩口径唯一入口**：主张「已实现可审计的协作与异议处理机制 + 完成兼容栈通信验证」+ 两条子主张的逐条支撑；随主张必须同时出现的**5 条边界**；以及**逐项补齐后再加入**的更强主张清单（native OH 端到端、真机侧 Agent 执行、安全/一致性形式化、多 Agent 提升效果、异议生命周期量化）与各自补齐条件；末尾附一句话答辩稿 |
 
 ## rev11 追加：媒体文件（提交包内）
 

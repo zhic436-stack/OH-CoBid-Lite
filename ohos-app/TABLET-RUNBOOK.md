@@ -37,4 +37,4 @@ D:\ohos-sdk\sdk\toolchains\toolchains\hdc.exe list targets
 4. 看到鸿蒙上出现 **OH-CoBid** 即成功。
 
 之后交给我：`hdc list targets` 应列出 `DBY-W09`，我用 `logs/run-once-audit.jsonl` 与 `hdc` 输出取证，
-并按 `docs/review/DEVICE-DEMO-SCRIPT.md` 走 5 步演示；也可用 `ohos-app/demo-tablet.ps1` 起主机控制台。
+并按 `docs/process/prep/DEVICE-DEMO-SCRIPT.md` 走 5 步演示；也可用 `ohos-app/demo-tablet.ps1` 起主机控制台。

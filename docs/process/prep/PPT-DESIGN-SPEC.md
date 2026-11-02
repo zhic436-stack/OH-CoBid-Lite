@@ -1,6 +1,6 @@
 # 答辩 PPT 设计要求
 
-> 给做 PPT 的模型：**先读这一页，再读 [`PPT-TEMPLATE-CONTENT.md`](PPT-TEMPLATE-CONTENT.md)（那是六节的逐页内容稿）。**
+> 给做 PPT 的模型：**先读这一页，再读 [`PPT-TEMPLATE-CONTENT.md`](../../review/PPT-TEMPLATE-CONTENT.md)（那是六节的逐页内容稿）。**
 > 本文只管「做成什么样」，那一份管「每页说什么」。
 
 ---
@@ -62,7 +62,7 @@
 | **异议生命周期 VDR** | 异议有完整状态机，未解决就不许执行 |
 | **盲批判定 + 异构约束** | 投标互不可见，参与者必须真的不同 |
 
-**必须放的图**：异议状态机 → [`../assets/vdr-lifecycle-ppt.svg`](../assets/vdr-lifecycle-ppt.svg)
+**必须放的图**：异议状态机 → [`../assets/vdr-lifecycle-ppt.svg`](../../assets/vdr-lifecycle-ppt.svg)
 （**PPT 用浅色嵌入版**：白底、无标题，配官方模板的白底页面。深色版 `vdr-lifecycle.svg` 只给 README 用）
 （矢量，直接拖进 PPT 无损缩放。右边那三条硬约束就是这一节的落点）
 
@@ -82,7 +82,7 @@
 | 设备内吞吐 | **22,599 帧每秒**（8 连接 × 200 帧） | `../evidence/screens/12-native-bench.png` |
 | 鸿蒙侧 | ArkTS **3,896 行**，应用 + `@ohcobid/framework` | `../evidence/screens/05-full-negotiation.png` |
 
-**这一节最该讲的是「四个真难点」**（详见 [`../IMPLEMENTATION-DIFFICULTY.md`](../IMPLEMENTATION-DIFFICULTY.md)）：
+**这一节最该讲的是「四个真难点」**（详见 [`../IMPLEMENTATION-DIFFICULTY.md`](../../IMPLEMENTATION-DIFFICULTY.md)）：
 
 1. 同一份协议，**三份实现（Python / ArkTS / C）必须逐字节相同**；
 2. **C 里的 bug 不像 ArkTS 那样抛异常** —— 静默算错；
@@ -235,16 +235,16 @@
 
 | 文件 | 用在哪 |
 | --- | --- |
-| [`../../docs/assets/vdr-lifecycle.svg`](../../docs/assets/vdr-lifecycle.svg) | §2 异议生命周期（**本次新做**，含三条硬约束） |
-| [`../../docs/assets/architecture.svg`](../../docs/assets/architecture.svg) | §3 架构全图（14 模块 / 56 条功能点） |
-| [`../../docs/evidence/screens/07-native-codec.png`](../../docs/evidence/screens/07-native-codec.png) | §3 分帧编解码 |
-| [`../../docs/evidence/screens/08-native-speedup.png`](../../docs/evidence/screens/08-native-speedup.png) | §3 30.3x |
-| [`../../docs/evidence/screens/12-native-bench.png`](../../docs/evidence/screens/12-native-bench.png) | §3 吞吐压测 |
-| [`../../docs/evidence/screens/05-full-negotiation.png`](../../docs/evidence/screens/05-full-negotiation.png) | §3 / §5 交互终端 |
-| [`../../docs/evidence/screens/04-distributed-demo-page.png`](../../docs/evidence/screens/04-distributed-demo-page.png) | §5 端侧分布式页 |
-| [`../../docs/evidence/reuse-fixture-lock-disputed.jpeg`](../../docs/evidence/reuse-fixture-lock-disputed.jpeg) | §5 **最有力的证据**：另一个包名的 app 走出 `lock_disputed` |
-| [`../../deliverables/figures/fig1_main_comparison.svg`](../../deliverables/figures/fig1_main_comparison.svg) | §4 六方法对比 |
-| [`../../deliverables/figures/fig4_h2_flip.svg`](../../deliverables/figures/fig4_h2_flip.svg) | §4 没赢的那项 |
+| [`../../docs/assets/vdr-lifecycle.svg`](../../assets/vdr-lifecycle.svg) | §2 异议生命周期（**本次新做**，含三条硬约束） |
+| [`../../docs/assets/architecture.svg`](../../assets/architecture.svg) | §3 架构全图（14 模块 / 56 条功能点） |
+| [`../../docs/evidence/screens/07-native-codec.png`](../../evidence/screens/07-native-codec.png) | §3 分帧编解码 |
+| [`../../docs/evidence/screens/08-native-speedup.png`](../../evidence/screens/08-native-speedup.png) | §3 30.3x |
+| [`../../docs/evidence/screens/12-native-bench.png`](../../evidence/screens/12-native-bench.png) | §3 吞吐压测 |
+| [`../../docs/evidence/screens/05-full-negotiation.png`](../../evidence/screens/05-full-negotiation.png) | §3 / §5 交互终端 |
+| [`../../docs/evidence/screens/04-distributed-demo-page.png`](../../evidence/screens/04-distributed-demo-page.png) | §5 端侧分布式页 |
+| [`../../docs/evidence/reuse-fixture-lock-disputed.jpeg`](../../evidence/reuse-fixture-lock-disputed.jpeg) | §5 **最有力的证据**：另一个包名的 app 走出 `lock_disputed` |
+| [`../../deliverables/figures/fig1_main_comparison.svg`](../../../deliverables/figures/fig1_main_comparison.svg) | §4 六方法对比 |
+| [`../../deliverables/figures/fig4_h2_flip.svg`](../../../deliverables/figures/fig4_h2_flip.svg) | §4 没赢的那项 |
 
 ---
 
@@ -252,6 +252,6 @@
 
 | 顺序 | 文件 | 为什么 |
 | ---: | --- | --- |
-| 1 | [`PPT-TEMPLATE-CONTENT.md`](PPT-TEMPLATE-CONTENT.md) | 六节逐页内容稿，**照搬即可** |
+| 1 | [`PPT-TEMPLATE-CONTENT.md`](../../review/PPT-TEMPLATE-CONTENT.md) | 六节逐页内容稿，**照搬即可** |
 | 2 | [`DEFENSE-QA.md`](DEFENSE-QA.md) | 八个高频追问，每题三层（结论 / 证据 / 边界）—— 决定你哪些话不能说得太满 |
-| 3 | [`FINAL-CLAIMS-CHECK.md`](FINAL-CLAIMS-CHECK.md) | 可声称 / 必须带限定 / 绝对不能声称，三张清单 |
+| 3 | [`FINAL-CLAIMS-CHECK.md`](../../review/FINAL-CLAIMS-CHECK.md) | 可声称 / 必须带限定 / 绝对不能声称，三张清单 |

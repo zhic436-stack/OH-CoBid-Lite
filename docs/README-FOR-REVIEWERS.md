@@ -7,8 +7,8 @@
 | **这个系统在解决什么问题？** | [`../README.md`](../README.md)（一句话 + 战绩 + 架构）· [`../ENGINE-OVERVIEW.md`](../ENGINE-OVERVIEW.md)（引擎一页） |
 | **架构长什么样？** | [`assets/architecture.png`](assets/architecture.png)（14 模块 / 56 功能点，PNG）· [`architecture.md`](architecture/architecture.md) |
 | **你们在鸿蒙上到底做了什么？** | [`HARMONYOS-EVIDENCE.md`](HARMONYOS-EVIDENCE.md)（工程 **105 项** + 契约 15 项 + 逻辑 10 项 + 原生能力 + **已真的编出 HAP 并装进模拟器**） |
-| **App 用了鸿蒙分布式能力吗？** | [`DISTRIBUTED-DEMO-PLAN.md`](review/DISTRIBUTED-DEMO-PLAN.md)（软总线网关已在仓库；**2026-10-25 起了第二台模拟器**，跑通了**设备发起的 A→B 协商**（B 用本地 MT19937 算 Bid 回传，VDR 闭环 `lock_disputed`，与 Python 验算 `diff_count=0`）——**但传输层是 TCP 桥，不是 DSoftBus**，见 [`C14-C15-DUAL-EMULATOR-RESULT.md`](process/C14-C15-DUAL-EMULATOR-RESULT.md)） |
-| **怎么在鸿蒙上跑起来？** | [`DEVICE-DEMO-SCRIPT.md`](review/DEVICE-DEMO-SCRIPT.md)（5 步现场演示 + 追问应答 + 回退）· [`DEVICE-RUNBOOK.md`](guide/DEVICE-RUNBOOK.md) |
+| **App 用了鸿蒙分布式能力吗？** | [`DISTRIBUTED-DEMO-PLAN.md`](process/prep/DISTRIBUTED-DEMO-PLAN.md)（软总线网关已在仓库；**2026-10-25 起了第二台模拟器**，跑通了**设备发起的 A→B 协商**（B 用本地 MT19937 算 Bid 回传，VDR 闭环 `lock_disputed`，与 Python 验算 `diff_count=0`）——**但传输层是 TCP 桥，不是 DSoftBus**，见 [`C14-C15-DUAL-EMULATOR-RESULT.md`](process/C14-C15-DUAL-EMULATOR-RESULT.md)） |
+| **怎么在鸿蒙上跑起来？** | [`DEVICE-DEMO-SCRIPT.md`](process/prep/DEVICE-DEMO-SCRIPT.md)（5 步现场演示 + 追问应答 + 回退）· [`DEVICE-RUNBOOK.md`](guide/DEVICE-RUNBOOK.md) |
 | **怎么构建 HAP？** | [`../ohos-app/README-BUILD.md`](../ohos-app/README-BUILD.md) · [`../ohos-app/BUILD-TOOLCHAIN.md`](../ohos-app/BUILD-TOOLCHAIN.md)（工具链实测：SDK 可公开下载、`hvigor` 属 DevEco） |
 | **你们的数字是哪来的？** | [`NUMBER-PROVENANCE.md`](evidence/NUMBER-PROVENANCE.md)（每个数字的出处 + 两套数据的角色） |
 | **实验数据全吗？有没有缺的？** | [`DATA-COVERAGE-AUDIT.md`](DATA-COVERAGE-AUDIT.md)（只有 seed 0、2×2 缺格、缺什么、怎么补） |

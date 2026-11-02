@@ -8,7 +8,7 @@
 | `D:/CoBid-Desk/README.md` | **REWRITE** | 需按 registry 重写 |
 | `D:/OH-CoBid-Lite/README.md` | **REWRITE** | 需按 registry 重写 |
 | `D:/OH-CoBid-Lite/docs/architecture/architecture.md` | **REWRITE** | 需按 registry 重写 |
-| `D:/OH-CoBid-Lite/docs/review/demo_plan.md` | **REWRITE** | 需按 registry 重写 |
+| `D:/OH-CoBid-Lite/docs/process/prep/demo_plan.md` | **REWRITE** | 需按 registry 重写 |
 | `D:/OH-CoBid-Lite/docs/execution_status.md` | **REWRITE** | 需按 registry 重写 |
 | `D:/OH-CoBid-Lite/docs/experiment_spec.md` | **REWRITE** | 需按 registry 重写 |
 | `D:/OH-CoBid-Lite/docs/ohos_native_design.md` | **REWRITE** | 需按 registry 重写 |

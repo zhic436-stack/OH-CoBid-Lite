@@ -23,7 +23,7 @@ python ohos-app/contract-test.py                                             # 1
 
 ## 2. 难题集数据（60 秒）—— 最硬的差异点
 
-打开 [`results/hard-10-ANALYSIS-3SEED.md`](../../results/hard-10-ANALYSIS-3SEED.md)：
+打开 [`results/hard-10-ANALYSIS-3SEED.md`](../../../results/hard-10-ANALYSIS-3SEED.md)：
 
 > 单 Agent 漏检率：未检出/**全部运行** **0.6000 / 0.6000 / 0.6000**；未检出/**错误数** **1.0000 / 1.0000 / 1.0000**
 > 全机制：两个口径都是 **0.0000 / 0.0000 / 0.0000**
@@ -58,7 +58,7 @@ type logs\run-once-audit.jsonl           # 服务端写的审计流水（该文�
 
 ## 5. 出示 KEPT 清单（30 秒）—— 证明我们没藏东西
 
-打开 [`adapters/ohos/evidence/qemu-runs-KEPT.md`](../../adapters/ohos/evidence/qemu-runs-KEPT.md)：
+打开 [`adapters/ohos/evidence/qemu-runs-KEPT.md`](../../../adapters/ohos/evidence/qemu-runs-KEPT.md)：
 
 > 清理时保留了被证据文档点名的 7 轮 QEMU 运行；删除的 113 轮名单也在这份文件里，原始内容仍在 git 历史中可回溯。
 

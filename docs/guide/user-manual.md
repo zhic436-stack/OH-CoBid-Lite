@@ -61,7 +61,7 @@ python tools\demo_g3.py
 打印内容：任务 → 三个 Agent 画像 → **G3 协商逐步展开**（Bid → 打分 → 分配 → 互检 → 出答案）→ 同一任务的 Debate 对照 → 成本表。
 
 - `--task math_001` 换任务；`--real` 走真实模型；`--warmup-epochs N` 带校准热身。
-- **这不是实验**：单任务数字不得当作实验结论（口径见 §8）。演示剧本见 [`demo_plan.md`](../review/demo_plan.md)。
+- **这不是实验**：单任务数字不得当作实验结论（口径见 §8）。演示剧本见 [`demo_plan.md`](../process/prep/demo_plan.md)。
 
 ---
 
@@ -254,4 +254,4 @@ QEMU DSoftBus 桥，生成新名称的 `results/l4-dsoftbus-*.json`、中继元�
 
 ---
 
-相关：[文档导航](README.md) ｜ [演示剧本](../review/demo_plan.md) ｜ [Phase 2-A 报告](../phase2A-report.md) ｜ [通信底座冻结](../transport-base-freeze-v1.0.md)
+相关：[文档导航](README.md) ｜ [演示剧本](../process/prep/demo_plan.md) ｜ [Phase 2-A 报告](../phase2A-report.md) ｜ [通信底座冻结](../transport-base-freeze-v1.0.md)

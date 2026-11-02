@@ -132,7 +132,7 @@ hdc shell snapshot_display -f /data/local/tmp/ohcobid.jpeg
 hdc file recv /data/local/tmp/ohcobid.jpeg docs/assets/emulator-ohcobid.jpg
 ```
 
-**截图**：[`assets/emulator-ohcobid.jpg`](../assets/emulator-ohcobid.jpg) —— 首屏可看到四张硬数字卡片（24/24 · 900 · 1 对 6 · 170.0 对 1413.4）与「刷新 / 发起协商 / 离线演示 / 访问留证」四个操作。
+**截图**：[`assets/emulator-ohcobid.jpg`](../../assets/emulator-ohcobid.jpg) —— 首屏可看到四张硬数字卡片（24/24 · 900 · 1 对 6 · 170.0 对 1413.4）与「刷新 / 发起协商 / 离线演示 / 访问留证」四个操作。
 
 ⇒ 现在可以主张的事实：**App 在 OpenHarmony 7.0.0.105 模拟器（API 26.0.0，x86_64，平板镜像）上真编、真装、真运行**。
 

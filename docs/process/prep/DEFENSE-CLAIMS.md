@@ -50,7 +50,7 @@
 >
 > **这条证明的是「兼容栈上的软总线能投递」—— 它不是「两个原生鸿蒙 App 之间的 DSoftBus 会话」。**
 > 原生 App 那条路走的是 **TCP 桥**，两条证据的端点与链路都不同，不能拼成一条。
-> 逐条边界见 [`CROSS-DEVICE-CLAIMS.md`](../architecture/CROSS-DEVICE-CLAIMS.md)。
+> 逐条边界见 [`CROSS-DEVICE-CLAIMS.md`](../../architecture/CROSS-DEVICE-CLAIMS.md)。
 > 我们要主动说明边界：**成功率上单 Agent 与我们相同（0.8667）**，我们的可测差异在**未被发现的错误率（0.1333 → 0.0000）**，且该差异**可定位到交叉检查的决策语义**（是否拦成 `lock_disputed`）——**注意「未被发现的错误率」是恒等式，不能用来说明检测能力**这一机制；
 > **原生 OpenHarmony 端到端执行与安全性形式化结论，我们尚未证明**，会逐项补齐后再加入主张。
 

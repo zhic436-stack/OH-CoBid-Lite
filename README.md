@@ -254,7 +254,7 @@ G1 更会答对，G3 更会拦住错答。哪个更好取决于错误被执行�
 | 文档 | 内容 |
 | --- | --- |
 | [`COMPETITION-EVIDENCE-MATRIX`](docs/review/COMPETITION-EVIDENCE-MATRIX.md) | 七个评审维度，每格指到文件、命令、原始数据 |
-| [`FINAL-JUDGE-REVIEW`](docs/review/FINAL-JUDGE-REVIEW.md) | 按时间轴的自我压力测试与打分 |
+| [`FINAL-JUDGE-REVIEW`](docs/process/prep/FINAL-JUDGE-REVIEW.md) | 按时间轴的自我压力测试与打分 |
 | [`FINAL-CLAIMS-CHECK`](docs/review/FINAL-CLAIMS-CHECK.md) | 可声称 / 必须带限定 / 不能声称，三张清单 |
 | [`DEMO-SCRIPT`](docs/guide/DEMO-SCRIPT.md) | 30 秒版、三分钟四幕、降级预案 |
 | [`IMPLEMENTATION-DIFFICULTY`](docs/IMPLEMENTATION-DIFFICULTY.md) | 实现难度的四个具体来源 |

@@ -40,7 +40,7 @@
 - **`G1` 0.8000 vs `G3` 0.7500 ⇒ 投票多对 1 题**
 
 ⇒ **与异构实验的发现一致**：在这个场景里，**三个模型投票确实比「选一个」更准**。
-⇒ 这与 [`HETERO-DEFENSE-AMMO.md`](review/HETERO-DEFENSE-AMMO.md) 是同一个故事的两种数据。
+⇒ 这与 [`HETERO-DEFENSE-AMMO.md`](process/prep/HETERO-DEFENSE-AMMO.md) 是同一个故事的两种数据。
 
 ### 3. G3 的 5 个错答**全部被 `lock_disputed`**
 
@@ -73,7 +73,7 @@
 
 **GSM8K 上 G1（投票）是唯一比 G3 更准的方法，而且它贵 3 倍**（384.9 vs 126.8 tokens）。
 
-⇒ 这给 [`HETERO-DEFENSE-AMMO.md`](review/HETERO-DEFENSE-AMMO.md) 的 break-even 补了一个**独立数据点**：
+⇒ 这给 [`HETERO-DEFENSE-AMMO.md`](process/prep/HETERO-DEFENSE-AMMO.md) 的 break-even 补了一个**独立数据点**：
 **「更准」和「更省」在外部基准上同样不可兼得。**
 
 ## 六、复算

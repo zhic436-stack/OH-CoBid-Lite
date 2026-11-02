@@ -85,13 +85,13 @@
 **这一件没有仓库侧依据** —— 字数限制、文件格式、命名要求**以报名系统为准**，
 不以本文档为准。
 
-**已知需要确认的**：提交说明 500 字以内（`docs/review/SUBMISSION-FORM.md` 备了 455 字的版本，可再改）。
+**已知需要确认的**：提交说明 500 字以内（`docs/process/prep/SUBMISSION-FORM.md` 备了 455 字的版本，可再改）。
 
 ---
 
 ## 六、平台侧改动（仓库里改不了）
 
-`docs/review/SUBMISSION-FORM.md` 的 B 类五条：
+`docs/process/prep/SUBMISSION-FORM.md` 的 B 类五条：
 
 1. 仓库标题去掉「轻量」；
 2. 仓库简介换成新的 68 字版；
