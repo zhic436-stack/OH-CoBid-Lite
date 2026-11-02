@@ -94,7 +94,7 @@
 ```bash
 python tools/check_links.py
 python tools/check_claim_consistency.py
-python tools/preflight.py --strict # ← 之前默认不阻断，现在必须显式跑
+python tools/preflight.py --strict      # ← 之前默认不阻断，现在必须显式跑
 python -m pytest tests/ -q
 ```
 
@@ -120,9 +120,9 @@ python -m pytest tests/ -q
 ## preflight 的用法（2026-10-25 上线）
 
 ```bash
-python tools/preflight.py --baseline # 把当前红灯写成基线（只在该收敛已知债时跑）
-python tools/preflight.py --strict # 只对【新增】红灯返回非零 —— 交付前每次都要跑
-python tools/preflight.py --all # 连基线里的已知红灯也列出来
+python tools/preflight.py --baseline   # 把当前红灯写成基线（只在该收敛已知债时跑）
+python tools/preflight.py --strict     # 只对【新增】红灯返回非零 —— 交付前每次都要跑
+python tools/preflight.py --all        # 连基线里的已知红灯也列出来
 ```
 
 **基线的意义**：仓库里有 268 条历史红灯（G1 数字闸把派生值当未登记数字、

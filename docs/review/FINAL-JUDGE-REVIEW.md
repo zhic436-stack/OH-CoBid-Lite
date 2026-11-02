@@ -99,9 +99,9 @@
 **那个交叉点要画出来，否则像狡辩：**
 
 ```
-① 原生 App ↔ 原生 App 端点对，但走 TCP 桥 → 链路不是 DSoftBus
-② 兼容栈节点 ↔ 兼容栈节点 链路对（真 DSoftBus） → 端点不是原生 App
-③ 原生 App ↔ 原生 App 走 DSoftBus ← 缺的是这个
+① 原生 App ↔ 原生 App      端点对，但走 TCP 桥      → 链路不是 DSoftBus
+② 兼容栈节点 ↔ 兼容栈节点   链路对（真 DSoftBus）    → 端点不是原生 App
+③ 原生 App ↔ 原生 App 走 DSoftBus   ← 缺的是这个
 ```
 
 **⇒ 两条各自成立，但拼不成③。这是我们不声称的东西。**

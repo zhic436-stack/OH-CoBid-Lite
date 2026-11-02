@@ -105,7 +105,7 @@ checker 与评分器是同一个 `run_validator`，所以「0 漏检」是恒等
 ## 七、复现
 
 ```bash
-python tools/merge_h20.py # 重算第一、二节的表
-cat results/h20-ATTRIBUTION.json # 机器可读版本
-python -m pytest tests/test_vdr.py -q # 门控相关测试
+python tools/merge_h20.py                      # 重算第一、二节的表
+cat results/h20-ATTRIBUTION.json               # 机器可读版本
+python -m pytest tests/test_vdr.py -q          # 门控相关测试
 ```

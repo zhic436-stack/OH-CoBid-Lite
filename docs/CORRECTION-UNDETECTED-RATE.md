@@ -8,13 +8,13 @@
 代码事实（可逐行核对）：
 
 ```
-src/ohcobid/baselines/cobid.py:236-241 交叉检查的 checker 调用
+src/ohcobid/baselines/cobid.py:236-241   交叉检查的 checker 调用
     validate = partial(run_validator, task.validator, expected=task.expected, metadata=task.metadata)
 
-src/ohcobid/evaluation/metrics.py:108 评分器 judge() 调用
+src/ohcobid/evaluation/metrics.py:108    评分器 judge() 调用
     return run_validator(task.validator, answer_text, task.expected, task.metadata)
 
-src/ohcobid/evaluation/metrics.py:156 漏检的定义
+src/ohcobid/evaluation/metrics.py:156    漏检的定义
     error_detected = None if outcome.ok else objections > 0
 ```
 

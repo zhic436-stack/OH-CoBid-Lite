@@ -15,7 +15,7 @@
 ## 一、新跑的数据
 
 ```
-results/main-with-meta/e2e.json （71.8 KB，2026-10-25 17:18 完成）
+results/main-with-meta/e2e.json   （71.8 KB，2026-10-25 17:18 完成）
 ```
 
 | 项 | 值 |

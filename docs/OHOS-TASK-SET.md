@@ -82,13 +82,13 @@
 **实测结果：**
 
 ```
-题数 20
-能自证 12
-判不了 8（如实报，不算问题）
-正确解放行 12/12
-错误解被拒 12/12
+题数           20
+能自证         12
+判不了         8（如实报，不算问题）
+正确解放行     12/12
+错误解被拒     12/12
 
- 结构自检全部通过
+✓ 结构自检全部通过
 ```
 
 **「错误解被拒 12/12」这一条是关键** ——
@@ -178,8 +178,8 @@ python tools/demo_live.py --answer '<你给的答案>'
 ## 八、怎么自检
 
 ```bash
-python tools/check_ohos_tasks.py # 摘要
-python tools/check_ohos_tasks.py --verbose # 逐题
+python tools/check_ohos_tasks.py            # 摘要
+python tools/check_ohos_tasks.py --verbose  # 逐题
 ```
 
 **它在发现任何「题目没约束力」或「expected 错了」时退出码为 2**，

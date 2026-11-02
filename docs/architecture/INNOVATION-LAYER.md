@@ -53,12 +53,12 @@ decision = base.decision if record.lock_allowed else "lock_disputed"
 ```python
 # src/ohcobid/protocol/vdr.py:71
 LEGAL_TRANSITIONS = {
-    OPEN: {VERIFYING},
+    OPEN:      {VERIFYING},
     VERIFYING: {VALIDATED, REJECTED},
     VALIDATED: {RESOLVED, ARCHIVED},
-    REJECTED: {ARCHIVED},
-    RESOLVED: {ARCHIVED},
-    ARCHIVED: frozenset(), # 终态，不得复活
+    REJECTED:  {ARCHIVED},
+    RESOLVED:  {ARCHIVED},
+    ARCHIVED:  frozenset(),      # 终态，不得复活
 }
 ```
 
@@ -80,9 +80,9 @@ LEGAL_TRANSITIONS = {
 
 ```
 src/ohcobid/transport/
-├── base.py ← 接口（Transport 抽象）
-├── loopback.py ← 进程内
-├── dsoftbus.py ← TCP 桥接协议（可接 ArkTS 网关 → DSoftBus）
+├── base.py        ← 接口（Transport 抽象）
+├── loopback.py    ← 进程内
+├── dsoftbus.py    ← TCP 桥接协议（可接 ArkTS 网关 → DSoftBus）
 └── （新后端只需实现同一接口）
 ```
 
@@ -121,7 +121,7 @@ src/ohcobid/transport/
     A00c0b/OCVDR: transition OPEN -> VERIFYING (history=2)
     A00c0b/OCVDR: transition VERIFYING -> VALIDATED (history=3)
     A00c0b/OCVDR: transition VALIDATED -> RESOLVED (history=4)
-    A00c0b/OCVDR: illegal transition RESOLVED -> OPEN rejected ← WARN 级
+    A00c0b/OCVDR: illegal transition RESOLVED -> OPEN rejected   ← WARN 级
 
 ```
 

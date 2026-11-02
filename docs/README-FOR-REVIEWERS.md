@@ -31,9 +31,9 @@
 ## 三条 30 秒自证命令（不需要装任何东西，也不需要网络）
 
 ```bash
-python ohos-app/verify-structure.py # 鸿蒙工程完整性：105 项
-python ohos-app/contract-test.py # App 与主机的接口契约：15 项
-node ohos-app/logic-test.mjs # App 逻辑层真执行（对随包真实快照）：10 项
+python ohos-app/verify-structure.py     # 鸿蒙工程完整性：105 项
+python ohos-app/contract-test.py        # App 与主机的接口契约：15 项
+node  ohos-app/logic-test.mjs           # App 逻辑层真执行（对随包真实快照）：10 项
 ```
 
 ## 评委 5 分钟路径

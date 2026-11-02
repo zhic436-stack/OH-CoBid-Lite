@@ -23,9 +23,9 @@
   "task_id": "hard_math_01",
   "method": "G0_single",
   "seed": 1,
-  "input": { "category": "math", "prompt": "…", "task_id": "hard_math_01" },
+  "input":   { "category": "math", "prompt": "…", "task_id": "hard_math_01" },
   "expected": { "answer": 405 },
-  "result": { "answer_text": "{\"answer\":568}", … }, ← 模型原始输出
+  "result":  { "answer_text": "{\"answer\":568}", … },   ← 模型原始输出
   "metrics": { "correct": false, "error_kind": "F4_verifiable", … }
 }
 ```
@@ -221,5 +221,5 @@ for fp in glob.glob("results/**/e2e_tasks/*.json", recursive=True):
     off = bool(r["metrics"]["correct"])
     ok, kind, _ = self_prove(t, r["result"]["answer_text"])
     c["不可判" if kind != "self_proved" else ("一致" if off == ok else "分歧")] += 1
-print(c) # 一致 839 / 分歧 55 / 不可判 370
+print(c)   # 一致 839 / 分歧 55 / 不可判 370
 ```

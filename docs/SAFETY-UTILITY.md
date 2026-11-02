@@ -81,8 +81,8 @@ G0 / G1 / G2 的 `decision` 是 `None`，它们没有「锁定」这一步，
 ## 四、这张表最重要的一个对照
 
 ```
-cross-check 开 错误执行 0.0% 覆盖率 40.0%
-cross-check 关 错误执行 60.0% 覆盖率 100.0%
+cross-check 开   错误执行 0.0%   覆盖率 40.0%
+cross-check 关   错误执行 60.0%  覆盖率 100.0%
 ```
 
 **⇒ 「覆盖率 100%」是一个假的好看数字** —— 那 100% 里有 60% 是错的。
@@ -129,8 +129,8 @@ cross-check 关 错误执行 60.0% 覆盖率 100.0%
 ## 七、怎么跑
 
 ```bash
-python tools/safety_utility.py # 表
-python tools/safety_utility.py --json # 机读
+python tools/safety_utility.py          # 表
+python tools/safety_utility.py --json   # 机读
 ```
 
 数据源：`results/h20-*/e2e.json`（360 条记录）。

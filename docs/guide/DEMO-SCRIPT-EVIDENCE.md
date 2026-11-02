@@ -98,9 +98,9 @@
 **命令**：
 
 ```bash
-python tools/demo_g3.py # 一次协商，零凭据、零模型调用
-python tools/demo_vdr.py # 一条异议的生命周期
-python -m pytest tests/ -q # 889 项测试
+python tools/demo_g3.py          # 一次协商，零凭据、零模型调用
+python tools/demo_vdr.py          # 一条异议的生命周期
+python -m pytest tests/ -q       # 889 项测试
 ```
 
 **为什么能离线**：`demo_g3.py` 用固定的任务与固定的 Agent 响应，走完整的协议路径，
@@ -133,10 +133,10 @@ python -m pytest tests/ -q # 889 项测试
 ## 演示前的 30 秒自检
 
 ```bash
-python -m pytest tests/ -q # 应 363 passed
-python tools/check_links.py # 应 死链 0
-python tools/check_evidence_citations.py # 应 evidence_citations_ok=True
-python tools/demo_g3.py # 应秒级出结果
+python -m pytest tests/ -q                    # 应 363 passed
+python tools/check_links.py                   # 应 死链 0
+python tools/check_evidence_citations.py      # 应 evidence_citations_ok=True
+python tools/demo_g3.py                       # 应秒级出结果
 ```
 
 四条全绿再上台。**任何一条红了就先别演**。

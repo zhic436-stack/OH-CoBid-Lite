@@ -89,18 +89,18 @@ python tools/merge_h20.py
 cat results/h20-ATTRIBUTION.json
 
 # 主张 3：鸿蒙端
-python ohos-app/verify-structure.py # 104/0
-python ohos-app/contract-test.py # 15/0
-node ohos-app/logic-test.mjs # 10/0
+python ohos-app/verify-structure.py        # 104/0
+python ohos-app/contract-test.py           # 15/0
+node ohos-app/logic-test.mjs               # 10/0
 cat docs/evidence/emulator-run-20261021.txt
 
 # 主张 4：通信
-python tools/check_evidence_citations.py # evidence_citations_ok=True
+python tools/check_evidence_citations.py   # evidence_citations_ok=True
 
 # 主张 5：可复现
-python -m pytest tests/ -q # 477 passed
-python tools/check_links.py # 死链 0
-python tools/verify_headline_numbers.py # 12 条头条数字逐条重算
+python -m pytest tests/ -q                 # 477 passed
+python tools/check_links.py                # 死链 0
+python tools/verify_headline_numbers.py    # 12 条头条数字逐条重算
 ```
 
 ## 四、明确不主张的事（一条都不写进材料）

@@ -59,10 +59,10 @@
 
 ```
 ohos-app/ohcobid-framework/
-├── oh-package.json5 # 包名 @ohcobid/framework，main 指向 index.ets
-├── src/main/module.json5 # type: har
-├── src/main/ets/DSoftBusGateway.ets # 实现（软总线网关）
-└── src/main/ets/index.ets # 出口：五个符号
+├── oh-package.json5              # 包名 @ohcobid/framework，main 指向 index.ets
+├── src/main/module.json5         # type: har
+├── src/main/ets/DSoftBusGateway.ets   # 实现（软总线网关）
+└── src/main/ets/index.ets        # 出口：五个符号
 ```
 
 出口只有五项：`encodeFrame`、`FrameReader`、`DeviceRoster`、`SessionHub`、`BridgeServer`。
@@ -75,8 +75,8 @@ ohos-app/ohcobid-framework/
 **编译验证不依赖 DevEco**：用 OpenHarmony SDK 自带的 `es2abc` 把两个 `.ets` 编成 `.abc`，实测通过：
 
 ```
-DSoftBusGateway.ets → DSoftBusGateway.abc 12,216 字节 exit=0
-index.ets → index.abc 564 字节 exit=0
+DSoftBusGateway.ets  →  DSoftBusGateway.abc  12,216 字节  exit=0
+index.ets            →  index.abc               564 字节  exit=0
 ```
 
 本仓库的 `entry` 模块已经真的依赖它（`oh-package.json5` 里一行 file: 依赖，演示页直接 `import ... from '@ohcobid/framework'`），
@@ -110,7 +110,7 @@ python -m pytest tests/ -q
 python -m pytest tests/test_transport.py tests/test_dsoftbus_transport.py -q
 
 # 鸿蒙侧三项检查
-python ohos-app/verify-structure.py # 87 项
-python ohos-app/contract-test.py # 15 项
-node ohos-app/logic-test.mjs # 10 项
+python ohos-app/verify-structure.py     # 87 项
+python ohos-app/contract-test.py        # 15 项
+node ohos-app/logic-test.mjs            # 10 项
 ```

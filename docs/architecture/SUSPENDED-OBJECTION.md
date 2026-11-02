@@ -26,8 +26,8 @@
 
 ```
 OPEN → VERIFYING → VALIDATED → RESOLVED → ARCHIVED
-                 ↘ REJECTED → ARCHIVED
-                 ↘ SUSPENDED →（只能）→ VERIFYING ← 新增
+                 ↘ REJECTED  → ARCHIVED
+                 ↘ SUSPENDED →（只能）→ VERIFYING     ← 新增
 ```
 
 ### 两条硬约束（写进迁移表，不是注释）
@@ -45,9 +45,9 @@ OPEN → VERIFYING → VALIDATED → RESOLVED → ARCHIVED
 
 ```python
 sev = severity_of(result.evidence)
-if sev >= threshold: # 高严重度 -> SUSPENDED（锁不上）
+if sev >= threshold:          # 高严重度 -> SUSPENDED（锁不上）
     ...造 SUSPENDED 异议...
-else: # 低严重度 -> 保持原语义：记录不阻断
+else:                         # 低严重度 -> 保持原语义：记录不阻断
     disputed += 1
 ```
 
@@ -66,8 +66,8 @@ else: # 低严重度 -> 保持原语义：记录不阻断
 **正确顺序**：
 
 ```
-is_genuinely_resolved -> 放行
-SUSPENDED in history -> 挡住（没解决，含归档放弃）
+is_genuinely_resolved  -> 放行
+SUSPENDED in history   -> 挡住（没解决，含归档放弃）
 ```
 
 ## 五、三实现一致性：**测试立刻抓到了**

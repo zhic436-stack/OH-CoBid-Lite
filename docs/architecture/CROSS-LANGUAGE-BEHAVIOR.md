@@ -20,9 +20,9 @@
 第一次跑，**ArkTS 与 C 各 4 条红**：
 
 ```
-A_resolved: ArkTS isGenuinelyResolved()=False, Python=True
-B_budget_exhausted: ArkTS blocksLock()=False, Python blocks_lock=True
-C_suspended: ArkTS blocksLock()=False, Python blocks_lock=True
+A_resolved:         ArkTS isGenuinelyResolved()=False, Python=True
+B_budget_exhausted: ArkTS blocksLock()=False,  Python blocks_lock=True
+C_suspended:        ArkTS blocksLock()=False,  Python blocks_lock=True
 D_suspended_then_resolved: ArkTS isGenuinelyResolved()=False, Python=True
 （C 侧同样的四条）
 ```
@@ -63,9 +63,9 @@ D_suspended_then_resolved: ArkTS isGenuinelyResolved()=False, Python=True
 
 ```
 1. 真解决了（RESOLVED in history && exit_reason == "resolved"） -> 放行
-2. 曾经 SUSPENDED（在 history 里） -> 无条件阻断
-3. 历史里没有 VALIDATED -> 不阻断
-4. 其余 -> 权重达阈值才阻断
+2. 曾经 SUSPENDED（在 history 里）                            -> 无条件阻断
+3. 历史里没有 VALIDATED                                       -> 不阻断
+4. 其余                                                       -> 权重达阈值才阻断
 ```
 
 | 实现 | 改动 |
@@ -90,7 +90,7 @@ D_suspended_then_resolved: ArkTS isGenuinelyResolved()=False, Python=True
 
 ```
 pytest tests/test_vdr_behavior_conformance.py -q
-............... (15 passed)
+...............  (15 passed)
 ```
 
 15 条 = 5 场景 × 3 实现（Python 对判据 / ArkTS 对 Python / C 对 Python）。

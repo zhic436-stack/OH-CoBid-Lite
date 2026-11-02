@@ -16,8 +16,8 @@
 **根因**：
 ```
 probePeerAsync 收不到帧 → 返回空字符串 ''
-Number('') === 0 → 看起来像一个合法的 peerBid = 0
-→ A 的 0.988736 > 0 → A 赢
+Number('') === 0        → 看起来像一个合法的 peerBid = 0
+→ A 的 0.988736 > 0     → A 赢
 → 对端没有异议（因为它不存在）→ 判 lock
 ```
 
@@ -72,7 +72,7 @@ B hilog:
 
 **Python 独立验算**：
 ```
-bidA=0.85129 bidB=1.0 winner=agent_B severity=0.65129 decision=lock_disputed
+bidA=0.85129  bidB=1.0  winner=agent_B  severity=0.65129  decision=lock_disputed
 ```
 **完全一致。**
 

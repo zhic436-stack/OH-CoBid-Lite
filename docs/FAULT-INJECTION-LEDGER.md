@@ -20,9 +20,9 @@
 看逐行（每类 5 行）：
 
 ```
-case_schema det=2 res=2 unres=0 ⇒ 2
-case_schema det=2 res=0 unres=1 ⇒ 1 差 1
-case_schema det=2 res=0 unres=1 ⇒ 1 差 1
+case_schema  det=2  res=2  unres=0   ⇒ 2 ✓
+case_schema  det=2  res=0  unres=1   ⇒ 1 ✗ 差 1
+case_schema  det=2  res=0  unres=1   ⇒ 1 ✗ 差 1
 ```
 
 在「修正失败」的那两次运行里，**一条异议被从 `VALIDATED` 归档（`VALIDATED → ARCHIVED`）**，

@@ -23,7 +23,7 @@
 ```powershell
 cd D:\OH-CoBid-Lite
 $env:PYTHONPATH = "src"
-$env:PYTHONIOENCODING = "utf-8" # 避免中文输出乱码
+$env:PYTHONIOENCODING = "utf-8"     # 避免中文输出乱码
 ```
 
 **真实模型凭据**：`.env`（**不入库**，已在 `.gitignore`）。字段参照 `.env.example`：
@@ -113,11 +113,11 @@ python -m ohcobid.experiments --name phase2A_baseline_v1 --real `
 ## 4. 场景 C：出产物与自检
 
 ```powershell
-python tools/presubmit.py # ★ 一条命令跑完全部检查（含全量测试，约 165 秒）
-python -m pytest -q # 只跑离线测试
-python tools/check_submission.py # 提交包完整度（含视频完整解码与 L3 证据边界检查）
-python tools/make_figures.py # 重新生成 deliverables/figures/*.svg
-python tools/statistics_report.py # 生成统计报告
+python tools/presubmit.py           # ★ 一条命令跑完全部检查（含全量测试，约 165 秒）
+python -m pytest -q                 # 只跑离线测试
+python tools/check_submission.py    # 提交包完整度（含视频完整解码与 L3 证据边界检查）
+python tools/make_figures.py        # 重新生成 deliverables/figures/*.svg
+python tools/statistics_report.py   # 生成统计报告
 
 # 首屏每一个头条数字，逐条从原始文件重算（24 条）：
 python tools/verify_headline_numbers.py
@@ -130,12 +130,12 @@ python tools/verify_headline_numbers.py
 前置：本机装了 DevEco Studio。可用 AVD：`MatePad Pro 13` / `Mate X7` / `MateBook Pro` / `Mate 90 Pro`。
 
 ```powershell
-$EMU = "D:\DevEco Studio\tools\emulator\Emulator.exe"
-$HDC = "D:\DevEco Studio\sdk\default\openharmony\toolchains\hdc.exe"
+$EMU  = "D:\DevEco Studio\tools\emulator\Emulator.exe"
+$HDC  = "D:\DevEco Studio\sdk\default\openharmony\toolchains\hdc.exe"
 
 # 起模拟器（约 10–45 秒后设备上线）
 & $EMU -start "MatePad Pro 13"
-& $HDC list targets # → 127.0.0.1:5555
+& $HDC list targets                       # → 127.0.0.1:5555
 
 # 装 App（未签名 HAP 被模拟器接受）并启动
 & $HDC install -r deliverables\OH-CoBid-Lite-terminal-unsigned.hap
@@ -143,12 +143,12 @@ $HDC = "D:\DevEco Studio\sdk\default\openharmony\toolchains\hdc.exe"
 
 # 看业务日志（域 0xC0B1）
 & $HDC shell "hilog -x | grep -i C0B1 | head -20"
-# 预期：gateway: startDiscovering issued / appevent: reported OHCOBID_APP_START / ability: bridge auto-start OK
+#   预期：gateway: startDiscovering issued / appevent: reported OHCOBID_APP_START / ability: bridge auto-start OK
 
 # 跑单元测试（hypium，设备上真跑）
 & $HDC install -r ohos-app/entry/build/default/outputs/ohosTest/entry-ohosTest-unsigned.hap
 & $HDC shell "aa test -b com.ohcobid.lite.terminal -m entry_test -s unittest OpenHarmonyTestRunner -w 60"
-# 预期：Tests run: 16, Failure: 0, Error: 0, Pass: 16 / ResultCode: 0
+#   预期：Tests run: 16, Failure: 0, Error: 0, Pass: 16 / ResultCode: 0
 
 # 停
 & $EMU -stop "MatePad Pro 13"
@@ -192,10 +192,10 @@ cd adapters\ohos
 
 ```
 adapters/ohos/evidence/qemu-runs/<时间戳>-bridge/
-  ├── verdict.txt / verdict.json ← 六项判据
-  ├── build_id.txt ← 这次跑的到底是哪个产物
-  ├── bridge-log-12346.log / -12347.log ← 两端原始日志（判定以此为准）
-  └── host-bridge.json ← 宿主侧计数与坏帧取证
+  ├── verdict.txt / verdict.json     ← 六项判据
+  ├── build_id.txt                   ← 这次跑的到底是哪个产物
+  ├── bridge-log-12346.log / -12347.log  ← 两端原始日志（判定以此为准）
+  └── host-bridge.json               ← 宿主侧计数与坏帧取证
 ```
 
 > 运行脚本的控制台摘要**只显示部分行**，看不到某条探针 ≠ 探针没发生。**判定一律看证据目录里的原始日志。**

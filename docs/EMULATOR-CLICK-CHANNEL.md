@@ -12,13 +12,13 @@
 ```bat
 :: 读控件树（含 widget id、bounds、文本）
 Emulator.exe -instance "Mate X7" -uiLayout
-:: 输出两行：Scenario simulation success. / Analysis saved to: E:/huawei/Mate X7/uiLayout/analysis.md
-:: analysis.md 里每个控件一行，形如：
-:: - Button 刷新 [id:38] [top: 1758, left: 376, width: 188, height: 125]
+::   输出两行：Scenario simulation success. / Analysis saved to: E:/huawei/Mate X7/uiLayout/analysis.md
+::   analysis.md 里每个控件一行，形如：
+::   - Button 刷新 [id:38] [top: 1758, left: 376, width: 188, height: 125]
 
 :: 按控件 id 点击（也可按坐标 toX toY）
 Emulator.exe -instance "Mate X7" -click 38
-:: 输出：Click performed successfully
+::   输出：Click performed successfully
 ```
 
 还有这些（`-instance <name>` 后面可以接）：
@@ -40,8 +40,8 @@ Emulator.exe -instance "Mate X7" -click 38
 
 ```
 点击前： Text 未连接 [id:27]
-执行： Emulator.exe -instance "Mate X7" -click 38
-输出： Click performed successfully
+执行：   Emulator.exe -instance "Mate X7" -click 38
+输出：   Click performed successfully
 点击后： Text 已连接 · 469 字节 [id:27]
 NETSTACK：2
 ```

@@ -105,9 +105,9 @@
 **第一次运行（修复前）：**
 
 ```
-A_resolved: ArkTS isGenuinelyResolved()=False, Python=True
-B_budget_exhausted: ArkTS blocksLock()=False, Python blocks_lock=True
-C_suspended: ArkTS blocksLock()=False, Python blocks_lock=True
+A_resolved:         ArkTS isGenuinelyResolved()=False, Python=True
+B_budget_exhausted: ArkTS blocksLock()=False,  Python blocks_lock=True
+C_suspended:        ArkTS blocksLock()=False,  Python blocks_lock=True
 D_suspended_then_resolved: ArkTS isGenuinelyResolved()=False, Python=True
 （C 侧同样的四条）
 ```

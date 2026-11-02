@@ -47,11 +47,11 @@
 ```
 自证校验器 self_prove（不读 expected）
   受控缺陷 23 条：检出 23（100.0%）· 漏检 0（0.0%）
-  正确答案 9 条： 误报 0（0.0%）· 弃权 2 次
+  正确答案 9 条：  误报 0（0.0%）· 弃权 2 次
 
 正式评分器 run_validator（严格版）
   受控缺陷 23 条：检出 23（100.0%）· 漏检 0（0.0%）
-  正确答案 9 条： 误报 0（0.0%）
+  正确答案 9 条：  误报 0（0.0%）
 ```
 
 ### 「弃权」为什么不等于「误报」
@@ -77,9 +77,9 @@
 ### 漏检：`json_object_match` 不看多余字段
 
 ```
-答案 {"amount":"1234","currency":"CNY","owner":"李四"}
+答案  {"amount":"1234","currency":"CNY","owner":"李四"}
                                      ↑ 原文里没有 owner
-旧判定：通过
+旧判定：通过 ✗
 ```
 
 实现里只查了 `expected` 的键缺不缺、值对不对，
@@ -167,9 +167,9 @@
 ## 七、怎么跑
 
 ```bash
-python tools/adversarial_suite.py # 摘要
-python tools/adversarial_suite.py --verbose # 逐条列出
-python tools/adversarial_suite.py --json # 机读
+python tools/adversarial_suite.py            # 摘要
+python tools/adversarial_suite.py --verbose  # 逐条列出
+python tools/adversarial_suite.py --json     # 机读
 ```
 
 **它是度量工具，不是门禁。** 检出率低不等于系统坏了 ——

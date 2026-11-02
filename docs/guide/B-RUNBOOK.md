@@ -33,7 +33,7 @@ python tools/run_g2_hard20.py
 ### 产出
 
 ```
-results/h20-g2-<段>-s<seed>/ （15 个目录）
+results/h20-g2-<段>-s<seed>/   （15 个目录）
 ```
 
 **不覆盖**已有的 15 个批次。跑完需要把 G2 并进 `tools/merge_h20.py` 的聚合逻辑。
@@ -80,7 +80,7 @@ results/h20-g2-<段>-s<seed>/ （15 个目录）
 ## 三、现在可以立刻做的事（零成本）
 
 ```bash
-python tools/run_g2_hard20.py --dry-run # 看计划，不花钱
+python tools/run_g2_hard20.py --dry-run    # 看计划，不花钱
 ```
 
 **你在任何时候说「跑 B1」，我就执行 `python tools/run_g2_hard20.py`。**

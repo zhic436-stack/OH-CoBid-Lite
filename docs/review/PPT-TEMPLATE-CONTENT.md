@@ -164,10 +164,10 @@
 #### 3.2 第二层：原生层 —— 应用进程内的 C
 
 ```
-别的应用 ArkTS 业务代码
-框架层 @ohcobid/framework ← 18 个 API 在这一层被调用
-原生层 libohcobid_native.so ← 我们自己写的 C（NAPI 之下）
-系统层 内核 / 驱动 / 系统服务 ← 没有做
+别的应用    ArkTS 业务代码
+框架层      @ohcobid/framework        ← 18 个 API 在这一层被调用
+原生层      libohcobid_native.so      ← 我们自己写的 C（NAPI 之下）
+系统层      内核 / 驱动 / 系统服务     ← 没有做
 ```
 
 | 做了什么 | 设备实测 |

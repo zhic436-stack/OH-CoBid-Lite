@@ -48,9 +48,9 @@
                                     Agent 在这里，不在平板上
 
 展示链路（鸿蒙端 ArkTS，只读）
-   平板 App ──GET /api/overview──→ 主机 HTTP 服务 ──读──→ results/*.json
-             ──GET /api/access-log─→ （同一服务） ──读──→ 访问日志
-             ──GET /api/run-once───→ （触发固定命令）──→ tools/demo_g3.py
+   平板 App  ──GET /api/overview──→  主机 HTTP 服务  ──读──→  results/*.json
+             ──GET /api/access-log─→  （同一服务）  ──读──→  访问日志
+             ──GET /api/run-once───→  （触发固定命令）──→  tools/demo_g3.py
 ```
 
 **两条链路唯一的交叉点是 HTTP 接口**。平板**不参与**任何 Agent 决策、不做任何计算、不修改任何状态

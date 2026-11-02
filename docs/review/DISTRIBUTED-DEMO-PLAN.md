@@ -117,15 +117,15 @@
 D:\DevEco Studio\tools\emulator\Emulator.exe -start "MatePad Pro 13"
 
 # 设备
-hdc list targets → 127.0.0.1:5555 TCP Connected
+hdc list targets        →  127.0.0.1:5555   TCP Connected
 
 # 装机（未签名 HAP 被模拟器接受）
 hdc install -r ohos-app/entry/build/default/outputs/default/entry-default-unsigned.hap
-                        → install bundle successfully
+                        →  install bundle successfully
 
 # 启动
 hdc shell aa start -a entry -b com.ohcobid.lite.terminal
-                        → start ability successfully
+                        →  start ability successfully
 
 # 留证
 hdc shell snapshot_display -f /data/local/tmp/ohcobid.jpeg
@@ -139,9 +139,9 @@ hdc file recv /data/local/tmp/ohcobid.jpeg docs/assets/emulator-ohcobid.jpg
 **运行态证据**（`docs/evidence/emulator-run-20261021.txt`）：
 
 ```
-机型: emulator API: 26
+机型: emulator           API: 26
 软件版本: emulator 7.0.0.107(SP8DEVC00E16R1P1)
-com.ohcobid.lite.terminal / entry / EntryAbility state #FOREGROUND #ACTIVE
+com.ohcobid.lite.terminal / entry / EntryAbility   state #FOREGROUND   #ACTIVE
 ```
 
 **仍未完成**：**双设备**软总线收发。（注意：下面「宿主是单例」这个结论**2026-10-26 已被推翻**——

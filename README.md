@@ -51,10 +51,10 @@
 ## 快速开始
 
 ```bash
-python tools/presubmit.py # 48 项闸门，约 200 秒，零 API
-python tools/demo_vdr.py # 一条异议的生命周期，离线
-python tools/replay_self_prove.py # 端侧自证重放，零凭据
-pytest tests/test_vdr_behavior_conformance.py -q # 跨语言行为一致性（需 node / zig）
+python tools/presubmit.py                          # 48 项闸门，约 200 秒，零 API
+python tools/demo_vdr.py                           # 一条异议的生命周期，离线
+python tools/replay_self_prove.py                   # 端侧自证重放，零凭据
+pytest tests/test_vdr_behavior_conformance.py -q    # 跨语言行为一致性（需 node / zig）
 ```
 
 可安装的包：
@@ -178,9 +178,9 @@ hdc file recv /data/local/tmp/x.jpeg shot.jpeg
 | 原生 App 之间的 DSoftBus | ❌ 没做成，缺的就是这个交叉点 |
 | 跨设备协商（另一条路） | ✅ 走 TCP 桥，`diff_count = 0`，与 DSoftBus 不是同一件事 |
 ```
-原生 App ↔ 原生 App 端点对，但走 TCP 桥 → 链路不是 DSoftBus
-兼容栈节点 ↔ 兼容栈节点 链路对（真 DSoftBus） → 端点不是原生 App
-原生 App ↔ 原生 App 走 DSoftBus ← 缺的是这个
+原生 App ↔ 原生 App      端点对，但走 TCP 桥      → 链路不是 DSoftBus
+兼容栈节点 ↔ 兼容栈节点   链路对（真 DSoftBus）    → 端点不是原生 App
+原生 App ↔ 原生 App 走 DSoftBus   ← 缺的是这个
 ```
 
 两条各自成立，但拼不成第三行那个形状。

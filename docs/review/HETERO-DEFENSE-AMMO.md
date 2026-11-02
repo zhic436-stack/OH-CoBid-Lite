@@ -93,7 +93,7 @@
 
 **break-even 条件**：
 ```
-40.8 × C_token < ΔP × C_wrong
+40.8 × C_token  <  ΔP × C_wrong
 ⇒ C_wrong / C_token > 40.8 / ΔP
 ```
 
@@ -139,7 +139,7 @@ C_wrong / C_token > 40.8 / 0.4 = 102
 ## 七、复算
 
 ```bash
-cat results/hetero-ANALYSIS.json # 异构两臂的 fair_comparison
-python tools/analyze_hetero.py # 重跑异构分析
-cat results/h20-g2-all/e2e.json # 六组难度集对比
+cat results/hetero-ANALYSIS.json          # 异构两臂的 fair_comparison
+python tools/analyze_hetero.py            # 重跑异构分析
+cat results/h20-g2-all/e2e.json           # 六组难度集对比
 ```

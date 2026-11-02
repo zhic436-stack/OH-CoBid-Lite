@@ -12,10 +12,10 @@
 
 ```bash
 git clone <仓库地址> && cd OH-CoBid-Lite
-python -m pytest -q --ignore=tests/test_bridge_channel_evidence.py --ignore=tests/test_robustness.py --ignore=tests/test_l4_gateway_relay.py # 约 53 秒
-python tools/check_links.py # 期望：死链 0，结论 △ 通过
-python ohos-app/verify-structure.py # 87 项
-python ohos-app/contract-test.py # 15 项
+python -m pytest -q --ignore=tests/test_bridge_channel_evidence.py   --ignore=tests/test_robustness.py --ignore=tests/test_l4_gateway_relay.py   # 约 53 秒
+python tools/check_links.py                                                  # 期望：死链 0，结论 △ 通过
+python ohos-app/verify-structure.py                                          # 87 项
+python ohos-app/contract-test.py                                             # 15 项
 ```
 
 - **失败时**：说明是干净 clone 的**首次**运行，直接给评委看 `results/` 里已存的 `e2e.json` 原始数据。
@@ -39,7 +39,7 @@ python ohos-app/contract-test.py # 15 项
 ## 3. 只读看板（60 秒）
 
 ```bash
-python tools/dashboard_v2_server.py # 打开提示的地址
+python tools/dashboard_v2_server.py      # 打开提示的地址
 ```
 
 - 「成本对比」页是**已有 artifact 的只读呈现**，不是现场算的；
@@ -48,8 +48,8 @@ python tools/dashboard_v2_server.py # 打开提示的地址
 ## 4. 真机留证（60 秒）
 
 ```bash
-hdc list targets # 应列出设备
-type logs\run-once-audit.jsonl # 服务端写的审计流水（该文件不入库）
+hdc list targets                          # 应列出设备
+type logs\run-once-audit.jsonl           # 服务端写的审计流水（该文件不入库）
 ```
 
 - **口径**：鸿蒙端是**交互控制台 + 传输通道**，协商在主机侧；**未在 OpenHarmony 真机部署**。

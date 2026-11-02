@@ -118,7 +118,7 @@ benchmark 里加了**可测性检查**，低于 100 ms 会打印警告。
 ## 九、复现
 
 ```bash
-python tools/bench_resource.py # 默认 2,4,8 × 2000 轮
+python tools/bench_resource.py                 # 默认 2,4,8 × 2000 轮
 python tools/bench_resource.py --agents 2,4,8 --rounds 3000 --md
 ```
 

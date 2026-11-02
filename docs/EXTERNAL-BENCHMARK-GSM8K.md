@@ -80,7 +80,7 @@
 
 ```bash
 # 数据集（需先有 gsm8k_raw.jsonl，见 tools/build_external_benchmark.py）
-python tools/build_external_benchmark.py --verify # 校验 sha256
+python tools/build_external_benchmark.py --verify     # 校验 sha256
 
 # 实验
 PYTHONPATH=src python -m ohcobid.experiments --real --env-file .env \

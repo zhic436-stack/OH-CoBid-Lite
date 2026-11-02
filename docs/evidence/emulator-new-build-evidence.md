@@ -28,8 +28,8 @@ start ability successfully.
 ## 三、前台确认
 
 ```
-Mission ID #42 mission name #[#com.ohcobid.lite.terminal:entry:EntryAbility]
-state #FOREGROUND start time [61019142]
+Mission ID #42  mission name #[#com.ohcobid.lite.terminal:entry:EntryAbility]
+state #FOREGROUND  start time [61019142]
 app state #FOREGROUND
 ```
 

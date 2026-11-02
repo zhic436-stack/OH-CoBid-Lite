@@ -116,8 +116,8 @@
 ### 拆成两个可加的项
 
 ```python
-"answer_error_rate": len(answer_errors) / count, # 跑成了但答错
-"execution_failure_rate": len(exec_failures) / count, # 根本没跑成
+"answer_error_rate": len(answer_errors) / count,        # 跑成了但答错
+"execution_failure_rate": len(exec_failures) / count,   # 根本没跑成
 "answer_error_count": ..., "execution_failure_count": ...,
 ```
 
@@ -142,7 +142,7 @@
 （因为那些实验里 F3/F5 从未触发），所以：
 
 ```
-answer_error_rate == error_rate （每个方法都对）
+answer_error_rate == error_rate    （每个方法都对）
 ```
 
 **已发表数字一个都没变。** 新增字段是纯增量。
@@ -200,13 +200,13 @@ answer_error_rate == error_rate （每个方法都对）
 用 `phase2A_baseline_v1` 的 180 行重算：
 
 ```
-方法 runs exec succ succ_exec tok tok_exec
-G0_single 30 30 0.9333 0.9333 127.0 127.0
-G1_independent 30 30 0.9333 0.9333 536.3 536.3
-G2_debate 30 30 0.9667 0.9667 1410.1 1410.1
-G3_ohcobid_full 30 30 0.9333 0.9333 126.6 126.6
-G3_ohcobid_no_calibration 30 30 0.9333 0.9333 127.0 127.0
-G3_ohcobid_no_cross_check 30 30 0.9333 0.9333 126.9 126.9
+方法                        runs  exec    succ  succ_exec      tok  tok_exec
+G0_single                     30    30  0.9333     0.9333    127.0     127.0
+G1_independent                30    30  0.9333     0.9333    536.3     536.3
+G2_debate                     30    30  0.9667     0.9667   1410.1    1410.1
+G3_ohcobid_full               30    30  0.9333     0.9333    126.6     126.6
+G3_ohcobid_no_calibration     30    30  0.9333     0.9333    127.0     127.0
+G3_ohcobid_no_cross_check     30    30  0.9333     0.9333    126.9     126.9
 ```
 
 **`runs == executed_runs`，所有新字段与旧字段完全相等** —— 因为这些实验里没有执行失败。

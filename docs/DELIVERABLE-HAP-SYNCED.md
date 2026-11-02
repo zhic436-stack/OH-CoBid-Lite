@@ -24,26 +24,26 @@
 **新值**：
 
 ```
-大小 217.9 KB（223,120 字节）
-sha256 932ba8685a44c6a11155863f66d9501217c4aa0a65ce24996a535ed13424985f
+大小    217.9 KB（223,120 字节）
+sha256  932ba8685a44c6a11155863f66d9501217c4aa0a65ce24996a535ed13424985f
 ```
 
 ## 三、验证方式：装的是**交付包**，不是构建产物
 
 ```powershell
 hdc uninstall com.ohcobid.lite.terminal
-hdc install deliverables/OH-CoBid-Lite-terminal-unsigned.hap # ← 就是这个文件
+hdc install deliverables/OH-CoBid-Lite-terminal-unsigned.hap   # ← 就是这个文件
 hdc shell aa start -a EntryAbility -b com.ohcobid.lite.terminal
 ```
 
 ### 设备上的 hilog（原文）
 
 ```
-10-25 18:55:09.434 26279 I A0c0b1/demo: stage=bridge ms=95
-10-25 18:55:09.435 26279 I A0c0b1/demo: BridgeServer started, waiting for peer frames
-10-25 18:55:09.436 26279 I A0c0b1/demo: mt19937 check: random=0.753466810348039
-10-25 18:55:09.436 26279 I A0c0b1/demo: mt19937 check: uniform=0.05069336206960781
-10-25 18:55:09.437 26279 I A0c0b1/demo: negotiation winner=agent_A bid=1 objections=2 weight=0 decision=lock
+10-25 18:55:09.434  26279 I A0c0b1/demo: stage=bridge ms=95
+10-25 18:55:09.435  26279 I A0c0b1/demo: BridgeServer started, waiting for peer frames
+10-25 18:55:09.436  26279 I A0c0b1/demo: mt19937 check: random=0.753466810348039
+10-25 18:55:09.436  26279 I A0c0b1/demo: mt19937 check: uniform=0.05069336206960781
+10-25 18:55:09.437  26279 I A0c0b1/demo: negotiation winner=agent_A bid=1 objections=2 weight=0 decision=lock
 ```
 
 **这四行分别对应本周四件事**：

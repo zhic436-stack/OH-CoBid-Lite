@@ -44,8 +44,8 @@
 ### 平台区是 `[0.4, 0.8]`，0.6 在中间
 
 ```
-[0.4, 0.8] 阻断 2 类：F1_schema、F4_verifiable ← 当前 0.6 在这里
-0.9 阻断 1 类：F1_schema
+[0.4, 0.8]   阻断 2 类：F1_schema、F4_verifiable   ← 当前 0.6 在这里
+0.9          阻断 1 类：F1_schema
 ```
 
 **⇒ 阈值在 0.4 到 0.8 之间取**任何**值，判据完全相同。**
@@ -112,7 +112,7 @@
 ## 六、复现
 
 ```bash
-python tools/threshold_sensitivity.py # 屏幕表
+python tools/threshold_sensitivity.py      # 屏幕表
 python tools/threshold_sensitivity.py --md # Markdown 表
 ```
 

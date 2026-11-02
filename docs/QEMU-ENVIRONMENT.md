@@ -20,7 +20,7 @@
 ### 2.1 起两个节点（socket 二层网络）
 
 ```powershell
-.dapters\ohos
+.\adapters\ohos
 un_qemu_pair.ps1 -ImageDir D:\oee-img `
   -Kernel D:\oee-img\zImage-20240807202916 `
   -Rootfs D:\oee-img\openeuler-image-qemu-aarch64-20240807202916.rootfs.cpio.gz `
@@ -30,17 +30,17 @@ un_qemu_pair.ps1 -ImageDir D:\oee-img `
 ### 2.2 给两个节点配 IP 与 SN，拉起 softbus 服务
 
 ```powershell
-.dapters\ohos\provision_qemu_node.ps1 -Port 12346 -IpAddress 192.168.10.2 -Sn OHCOBID-NODE-1
-.dapters\ohos\provision_qemu_node.ps1 -Port 12347 -IpAddress 192.168.10.3 -Sn OHCOBID-NODE-2
+.\adapters\ohos\provision_qemu_node.ps1 -Port 12346 -IpAddress 192.168.10.2 -Sn OHCOBID-NODE-1
+.\adapters\ohos\provision_qemu_node.ps1 -Port 12347 -IpAddress 192.168.10.3 -Sn OHCOBID-NODE-2
 ```
 
 ### 2.3 部署交叉编译产物（带 SHA256 校验）
 
 ```powershell
-.dapters\ohos\deploy_qemu_probe.ps1 -Port 12346 -Binary .dapters\ohosin\hichain_pair -RemoteName hichain_pair
-.dapters\ohos\deploy_qemu_probe.ps1 -Port 12347 -Binary .dapters\ohosin\hichain_pair -RemoteName hichain_pair
-.dapters\ohos\deploy_qemu_probe.ps1 -Port 12346 -Binary .dapters\ohosin\softbus_probe -RemoteName softbus_probe
-.dapters\ohos\deploy_qemu_probe.ps1 -Port 12347 -Binary .dapters\ohosin\softbus_probe -RemoteName softbus_probe
+.\adapters\ohos\deploy_qemu_probe.ps1 -Port 12346 -Binary .\adapters\ohos\bin\hichain_pair   -RemoteName hichain_pair
+.\adapters\ohos\deploy_qemu_probe.ps1 -Port 12347 -Binary .\adapters\ohos\bin\hichain_pair   -RemoteName hichain_pair
+.\adapters\ohos\deploy_qemu_probe.ps1 -Port 12346 -Binary .\adapters\ohos\bin\softbus_probe  -RemoteName softbus_probe
+.\adapters\ohos\deploy_qemu_probe.ps1 -Port 12347 -Binary .\adapters\ohos\bin\softbus_probe  -RemoteName softbus_probe
 ```
 
 **脚本位置**：`adapters/ohos/run_qemu_pair.ps1`、`provision_qemu_node.ps1`、`deploy_qemu_probe.ps1`（均已核实存在）
@@ -52,8 +52,8 @@ un_qemu_pair.ps1 -ImageDir D:\oee-img `
 ```json
 {
   "started_at": "2026-09-21T22:37:55.2886857+08:00",
-  "kernel": "D:\\oee-img\\zImage",
-  "rootfs": "D:\\oee-img\\openeuler-image-qemu-aarch64-20240807202916.rootfs.cpio.gz",
+  "kernel":  "D:\\oee-img\\zImage",
+  "rootfs":  "D:\\oee-img\\openeuler-image-qemu-aarch64-20240807202916.rootfs.cpio.gz",
   "rootfs_sha256": "194690ee4df41e72d436fcaefaf7cdaddc513da037cb48ff0ff3e8e03ecc5fae",
   "node1": { "pid": 50976, "serial_port": 12346, "serial_log": "...node1.serial.log", "stderr_log": "...node1.stderr.log" },
   "node2": { "pid": 35596, "serial_port": 12347, "serial_log": "...node2.serial.log", "stderr_log": "...node2.stderr.log" }

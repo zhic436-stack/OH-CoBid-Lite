@@ -131,12 +131,12 @@ def count(sub, exts):
                 n += 1
                 l += sum(1 for _ in open(os.path.join(dp, fn), encoding="utf-8", errors="ignore"))
     return n, l
-print("engine ", count("engine", {".py"}))
-print("src ", count("src", {".py"}))
-print("tests ", count("tests", {".py"}))
-print("tools ", count("tools", {".py"}))
+print("engine  ", count("engine", {".py"}))
+print("src     ", count("src", {".py"}))
+print("tests   ", count("tests", {".py"}))
+print("tools   ", count("tools", {".py"}))
 print("native C", count("ohos-app/ohcobid-framework/src/main/cpp", {".c",".h",".cpp"}))
-print("arkts ", count("ohos-app", {".ets"}))
+print("arkts   ", count("ohos-app", {".ets"}))
 PY
 ```
 

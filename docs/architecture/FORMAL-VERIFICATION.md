@@ -91,12 +91,12 @@ java -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -config ohcobid_vdr.cfg ohcob
 ### 迁移表逐条对着代码抄
 
 ```
-OPEN → VERIFYING
+OPEN      → VERIFYING
 VERIFYING → VALIDATED | REJECTED
 VALIDATED → RESOLVED  | ARCHIVED
-REJECTED → ARCHIVED
-RESOLVED → ARCHIVED
-ARCHIVED → （无出边）
+REJECTED  → ARCHIVED
+RESOLVED  → ARCHIVED
+ARCHIVED  → （无出边）
 ```
 
 与 `vdr.py:95 LEGAL_TRANSITIONS` 一字不差。
@@ -199,7 +199,7 @@ TLC 立刻给出反例：
 
 ```
 State 4: o1=ARCHIVED, o2=OPEN, o3=OPEN
-State 5: <SpendRound> → o1=OPEN ← 归档的被改回 OPEN
+State 5: <SpendRound>  →  o1=OPEN    ← 归档的被改回 OPEN
 ```
 
 **改成 `IF/THEN/ELSE`** 之后才正确。

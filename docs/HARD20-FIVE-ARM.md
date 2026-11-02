@@ -68,7 +68,7 @@ G3 的 `undetected = 0.0000`（恒等式）但流程上**错误都被拦成 `loc
 
 ```bash
 # G2 原始数据
-ls results/h20-g2-all/e2e_tasks | wc -l # 60
+ls results/h20-g2-all/e2e_tasks | wc -l    # 60
 python -c "import json;print(json.load(open('results/h20-g2-all/e2e.json'))['summary'])"
 
 # 其余五组

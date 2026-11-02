@@ -103,7 +103,7 @@
 `ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets:505-528` 里存的是：
 
 ```typescript
-this.agentDevice.set(nodeId, ''); // 存空串
+this.agentDevice.set(nodeId, '');       // 存空串
 ```
 
 而 `:692` 处是：

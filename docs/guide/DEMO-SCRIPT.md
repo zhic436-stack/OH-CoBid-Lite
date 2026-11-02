@@ -84,7 +84,7 @@
 
 ```bash
 # 设备就绪
-hdc list targets # 期望 127.0.0.1:15557
+hdc list targets                       # 期望 127.0.0.1:15557
 
 # 主应用
 hdc install deliverables/OH-CoBid-Lite-terminal-signed.hap

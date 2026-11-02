@@ -44,11 +44,11 @@ Bid agent_A = 1.0000 / agent_B = 0.6791 / agent_C = 0.7869
 
 
 ```
-Bid → Score（按能力×历史校准打分）
-Allocation -> agent_A （把任务分配给最合适的）
-Cross-check agent_B -> pass （其余 Agent 必须表态，不能默认同意）
+Bid  →  Score（按能力×历史校准打分）
+Allocation -> agent_A        （把任务分配给最合适的）
+Cross-check agent_B -> pass  （其余 Agent 必须表态，不能默认同意）
 Cross-check agent_C -> pass
-Lock -> lock （锁定并出答案）
+Lock -> lock                 （锁定并出答案）
 ```
 
 > 注意 Cross-check：**每个 Agent 都必须给出通过或异议**，系统不要求达成共识，
@@ -59,8 +59,8 @@ Lock -> lock （锁定并出答案）
 指第 [4/4] 段与最后的成本表：
 
 ```
-G3_ohcobid_full 1 call 141 tok 4 msg
-G2_debate 6 call 4136 tok 3 msg
+G3_ohcobid_full   1 call   141 tok    4 msg
+G2_debate         6 call  4136 tok    3 msg
 ```
 
 > **同一个任务**：辩论要 6 次模型调用、4136 token；OH-CoBid 只要 1 次、141 token。

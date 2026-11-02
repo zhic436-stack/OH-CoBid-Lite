@@ -54,7 +54,7 @@
 
 ```powershell
 $env:PYTHONPATH = "src"
-& $PY -m ohcobid.experiments --real --env-file .env --tasks datasets/tasks_unanswerable.json --seeds 0 --no-debate --no-ablation --output-dir results/unans-s0
+& $PY -m ohcobid.experiments --real --env-file .env   --tasks datasets/tasks_unanswerable.json --seeds 0 --no-debate --no-ablation   --output-dir results/unans-s0
 ```
 
 **必须先有 `.env` 里的真实模型凭据** —— 这组题跑 mock 没有意义：

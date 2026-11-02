@@ -28,20 +28,20 @@
 
 ```text
 %DEVECO%\sdk\default\openharmony\toolchains\lib\hap-sign-tool.jar
-%DEVECO%\sdk\default\openharmony\toolchains\lib\OpenHarmony.p12 # 口令 123456
+%DEVECO%\sdk\default\openharmony\toolchains\lib\OpenHarmony.p12        # 口令 123456
 %DEVECO%\jbr\bin\java.exe
 ```
 
 `OpenHarmony.p12` 里的 8 个条目（`keytool -list` 实测）：
 
 ```text
-cacert / rootcacert trustedCertEntry
-openharmony application ca PrivateKeyEntry
-openharmony application release PrivateKeyEntry <- 自签名！
-openharmony application profile debug PrivateKeyEntry
-openharmony application profile release PrivateKeyEntry <- 自签名！
-openharmony application root ca PrivateKeyEntry
-openharmony software signature PrivateKeyEntry
+cacert / rootcacert                              trustedCertEntry
+openharmony application ca                       PrivateKeyEntry
+openharmony application release                  PrivateKeyEntry   <- 自签名！
+openharmony application profile debug            PrivateKeyEntry
+openharmony application profile release          PrivateKeyEntry   <- 自签名！
+openharmony application root ca                  PrivateKeyEntry
+openharmony software signature                   PrivateKeyEntry
 ```
 
 ### 关键发现：SDK 里那两个 `release` 证书是**自签名**的
@@ -50,7 +50,7 @@ openharmony software signature PrivateKeyEntry
 
 ```text
 CN=OpenHarmony Application Release, OU=OpenHarmony Team, O=OpenHarmony, C=CN
-CN=OpenHarmony Application Release, OU=OpenHarmony Team, O=OpenHarmony, C=CN <- 同一个
+CN=OpenHarmony Application Release, OU=OpenHarmony Team, O=OpenHarmony, C=CN   <- 同一个
 ```
 
 **⇒ 所以不能直接把它们当应用证书用**（链验证会失败，报
@@ -60,8 +60,8 @@ CN=OpenHarmony Application Release, OU=OpenHarmony Team, O=OpenHarmony, C=CN <- 
 ### 第 1 步：导出三层 CA
 
 ```bash
-keytool -exportcert -rfc -alias "openharmony application ca" -keystore OpenHarmony.p12 -storetype PKCS12 -storepass 123456 -file sub.cer
-keytool -exportcert -rfc -alias "openharmony application root ca" -keystore OpenHarmony.p12 -storetype PKCS12 -storepass 123456 -file root.cer
+keytool -exportcert -rfc -alias "openharmony application ca"        -keystore OpenHarmony.p12 -storetype PKCS12 -storepass 123456 -file sub.cer
+keytool -exportcert -rfc -alias "openharmony application root ca"   -keystore OpenHarmony.p12 -storetype PKCS12 -storepass 123456 -file root.cer
 ```
 
 ### 第 2 步：让 CA 签发应用证书链
@@ -92,7 +92,7 @@ profile JSON 的必需字段（少一个都会报具体错，下面是对应关�
 | `permissions` 写成数组 | `Expected BEGIN_OBJECT but was BEGIN_ARRAY at ... $.permissions` —— **它要对象**，所以本次直接**不放这个字段** |
 
 ```bash
-java -jar hap-sign-tool.jar generate-profile-cert ... -outFile prof-cert.cer # 同第 2 步，换 alias/subject
+java -jar hap-sign-tool.jar generate-profile-cert ... -outFile prof-cert.cer   # 同第 2 步，换 alias/subject
 java -jar hap-sign-tool.jar sign-profile -mode localSign \
   -keyAlias "openharmony application profile release" -keyPwd 123456 \
   -profileCertFile prof-cert.cer -inFile profile.json \
@@ -121,7 +121,7 @@ LIB="<DevEco>/sdk/default/openharmony/toolchains/lib"
 JAVA="<DevEco>/jbr/bin/java.exe"
 
 # 1) profile.json = UnsgnedReleasedProfileTemplate.json
-# 改 bundle-name = com.ohcobid.lite.terminal，validity 改成当前时间 ±10 年
+#    改 bundle-name = com.ohcobid.lite.terminal，validity 改成当前时间 ±10 年
 # 2) 签 profile
 "$JAVA" -jar "$LIB/hap-sign-tool.jar" sign-profile -mode localSign \
   -keyAlias "openharmony application profile release" -keyPwd 123456 \
@@ -130,10 +130,10 @@ JAVA="<DevEco>/jbr/bin/java.exe"
   -keystoreFile "$LIB/OpenHarmony.p12" -keystorePwd 123456 -outFile profile.p7b
 
 # 3) appCert2.pem = 三张证书按顺序拼接：
-# profile.json 里的 distribution-certificate
-# + "openharmony application ca"
-# + "openharmony application root ca"
-# （keytool -exportcert -rfc 导出后 cat 起来）
+#      profile.json 里的 distribution-certificate
+#      + "openharmony application ca"
+#      + "openharmony application root ca"
+#    （keytool -exportcert -rfc 导出后 cat 起来）
 
 # 4) 签 app —— **-compatibleVersion 必填**
 "$JAVA" -jar "$LIB/hap-sign-tool.jar" sign-app -mode localSign \

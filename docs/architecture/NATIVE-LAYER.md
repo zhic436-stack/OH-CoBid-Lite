@@ -39,10 +39,10 @@ ArkTS 侧**只有毫秒时钟**（`systemDateTime.TimeType` 只有 `STARTUP`/`AC
 设备上启动后界面显示「服务端口 39481」。宿主 `hdc fport tcp:19999 tcp:39481` 之后：
 
 ```
-发送 '[1,4]' → 收到 'ACK:[1,4]'
-半包发送 → 收到 'ACK:hello-half' ← 拆两次发，服务端自己拼回
-三帧一次写 → ['ACK:a', 'ACK:bb', 'ACK:ccc']
-并发两条 → 'ACK:from-one' / 'ACK:from-two'
+发送 '[1,4]'  →  收到 'ACK:[1,4]'
+半包发送      →  收到 'ACK:hello-half'      ← 拆两次发，服务端自己拼回
+三帧一次写    →  ['ACK:a', 'ACK:bb', 'ACK:ccc']
+并发两条      →  'ACK:from-one' / 'ACK:from-two'
 ```
 
 ⇒ **一个 emulator 外面的进程，穿过端口转发，连进设备里我们写的 C 服务端，
@@ -112,7 +112,7 @@ OHOS 的 `OH_LOG_Print` 要求格式串写 `%{public}s` 才打印内容，否则
 加日志之后测试变慢，之前「重跑就过」的偶发失败变成**常驻可复现**：
 
 ```
-FAIL test_native_server.c:135 frames_out 应 >=1，实为 0
+FAIL test_native_server.c:135  frames_out 应 >=1，实为 0
 ```
 
 **根因是竞态**：服务端的 `frames_out` 在 write 返回**之后**才自增；
@@ -341,12 +341,12 @@ SDK 里 `@ohos.app.form.FormExtensionAbility` / `formProvider` / `formInfo` 也�
 const mgr = distributedKVStore.createKVManager({ context, bundleName });
 const store = await mgr.getKVStore('ohcobid_vdr', {
   createIfMissing: true, encrypt: false, backup: false,
-  autoSync: true, // 分布式同步开关
+  autoSync: true,                                  // 分布式同步开关
   kvStoreType: distributedKVStore.KVStoreType.SINGLE_VERSION,
   securityLevel: distributedKVStore.SecurityLevel.S1
 });
 await store.put('vdr_state', 'OPEN->VALIDATED');
-const back = String(await store.get('vdr_state')); // → 逐字相同
+const back = String(await store.get('vdr_state'));  // → 逐字相同
 ```
 
 ### 设备上的结果
@@ -400,9 +400,9 @@ const back = String(await store.get('vdr_state')); // → 逐字相同
 `EntryAbility.onWindowStageCreate` 现在是：
 
 ```typescript
-const granted = await this.ensureDistributedPermission(); // ① 先要权限
+const granted = await this.ensureDistributedPermission();   // ① 先要权限
 logI('ability', `DISTRIBUTED_DATASYNC granted=${granted}`);
-const server = new BridgeServer(this.context); // ② 再起网关
+const server = new BridgeServer(this.context);              // ② 再起网关
 ```
 
 设备实测（点「允许」之后）：
@@ -630,5 +630,5 @@ hdc shell "aa start -a EntryAbility -b com.ohcobid.lite.terminal"
 
 # ④ 从宿主连进去（端口换成界面上显示的那个）
 hdc fport tcp:19999 tcp:<界面上的端口>
-python tools/test_native_host.py --remote 19999 # 见脚本说明
+python tools/test_native_host.py --remote 19999   # 见脚本说明
 ```

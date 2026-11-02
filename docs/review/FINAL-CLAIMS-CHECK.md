@@ -66,17 +66,17 @@
 python tools/presubmit.py
 
 # ② 三个数字的真值
-python tools/test_native_host.py # 272
-pytest tests/ --collect-only -q # 874（逐文件求和）
-python tools/check_gate_count.py # 47
+python tools/test_native_host.py            # 272
+pytest tests/ --collect-only -q             # 874（逐文件求和）
+python tools/check_gate_count.py            # 47
 
 # ③ 声明一致性
-python tools/check_claim_consistency.py # 不许有「已打通」这类说法
-python tools/check_cross_device_claims.py --strict # 不许把 TCP 桥与 DSoftBus 拼成一句
-python tools/check_docx_content.py --strict # DOCX 正文口径
+python tools/check_claim_consistency.py     # 不许有「已打通」这类说法
+python tools/check_cross_device_claims.py --strict   # 不许把 TCP 桥与 DSoftBus 拼成一句
+python tools/check_docx_content.py --strict          # DOCX 正文口径
 
 # ④ 路径真实性
-pytest tests/test_evidence_matrix.py -q # 总表里每个路径必须存在
+pytest tests/test_evidence_matrix.py -q     # 总表里每个路径必须存在
 ```
 
 ---

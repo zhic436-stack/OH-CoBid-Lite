@@ -50,23 +50,23 @@ App 首屏最上面有一张卡片，一个按钮：
 ```bash
 # 1. 确认设备
 hdc list targets
-# → 127.0.0.1:5555
+#    → 127.0.0.1:5555
 
 # 2. 安装
 hdc install deliverables/OH-CoBid-Lite-terminal-unsigned.hap
-# → install bundle successfully
+#    → install bundle successfully
 
 # （Windows PowerShell 里没有 `sha256sum` / `grep`，等价写法：
-# Get-FileHash -Algorithm SHA256 deliverables\OH-CoBid-Lite-terminal-unsigned.hap
-# hdc shell "aa dump -a" | Select-String -Pattern com.ohcobid -Context 0,2 ）
+#   Get-FileHash -Algorithm SHA256 deliverables\OH-CoBid-Lite-terminal-unsigned.hap
+#   hdc shell "aa dump -a" | Select-String -Pattern com.ohcobid -Context 0,2 ）
 
 # 3. 启动
 hdc shell aa start -a EntryAbility -b com.ohcobid.lite.terminal
-# → start ability successfully
+#    → start ability successfully
 
 # 4. 确认在前台
 hdc shell "aa dump -a" | grep -A2 com.ohcobid
-# → state #FOREGROUND
+#    → state #FOREGROUND
 ```
 
 ## 已验证的记录
@@ -75,7 +75,7 @@ hdc shell "aa dump -a" | grep -A2 com.ohcobid
 含 `hilog` 里 App 真实发出 HTTP 请求的证据：
 
 ```
-10-25 13:00:31.769 NETSTACK: [http_exec.cpp:882]
+10-25 13:00:31.769  NETSTACK: [http_exec.cpp:882]
   taskid=-2147483644, size:475, dns:0.053, connect:1.384, tls:0.000
 ```
 
@@ -234,9 +234,9 @@ HDC端口范围有误。指定HDC端口范围需要在10000-16555之间。
 获胜 Agent：agent_A（竞价 0.900）
 端侧判定：是（规则在设备上跑）
 逐条判定：
-  · #1 F4_verifiable 声明的价值 175 与所选物品之和 115 不符
-  · #2 ok 所选总重 45 ≤ 45，总价值 175（= DP 最优）
-  · #3 F4_verifiable 物品 w4 重复选取
+  · #1  F4_verifiable  声明的价值 175 与所选物品之和 115 不符
+  · #2  ok             所选总重 45 ≤ 45，总价值 175（= DP 最优）
+  · #3  F4_verifiable  物品 w4 重复选取
 异议数：1（阻断权重合计 0.80）
   证书#1：task=offline-demo tag=8cfe7054ddf6a33a rule=knapsack_dp@v1 verdict=F4_verifiable
           reason=声明的价值 175 与所选物品之和 115 不符
@@ -261,7 +261,7 @@ HDC端口范围有误。指定HDC端口范围需要在10000-16555之间。
 # 模拟器起来后
 hdc install deliverables/OH-CoBid-Lite-terminal-signed.hap
 hdc shell aa start -a EntryAbility -b com.ohcobid.lite.terminal
-hdc shell uitest uiInput click 636 1295 # 点那颗按钮
+hdc shell uitest uiInput click 636 1295      # 点那颗按钮
 hdc shell snapshot_display -f /data/local/tmp/x.jpeg
 hdc file recv /data/local/tmp/x.jpeg run.jpeg
 ```
@@ -281,7 +281,7 @@ hdc file recv /data/local/tmp/x.jpeg run.jpeg
 然后设备**自己的 DP 自证**判它错：
 
 ```
-· #3 F4_verifiable 所选总价值 155（总重 45 ≤ 45），
+· #3  F4_verifiable  所选总价值 155（总重 45 ≤ 45），
                      但 DP 重算最优是 175 —— 装得下不等于最优
 ```
 

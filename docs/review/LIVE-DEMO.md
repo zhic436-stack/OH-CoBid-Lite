@@ -52,25 +52,25 @@ python tools/demo_live.py --list
 
 ```
 第一幕 · 一个错答案
-  提交的答案 {"x": 13, "y": 12, "z": 12}
-  本地判定 ok=False kind=F4_verifiable
-  产生的异议 2 条（其中阻断级 2 条）
+  提交的答案     {"x": 13, "y": 12, "z": 12}
+  本地判定       ok=False  kind=F4_verifiable
+  产生的异议     2 条（其中阻断级 2 条）
     · [阻断] agent_B: 约束不成立: 总帧率（左边 37.0，右边 30.0）
     · [阻断] agent_C: 约束不成立: 总帧率（左边 37.0，右边 30.0）
-  **能否锁定 不可以**
+  **能否锁定     不可以**
     原因：2 条未解决的阻断性异议
 
 第二幕 · 正确答案
-  提交的答案 {"x": 6, "y": 12, "z": 12}
-  本地判定 ok=True
-  产生的异议 0 条
-  **能否锁定 可以**
+  提交的答案     {"x": 6, "y": 12, "z": 12}
+  本地判定       ok=True
+  产生的异议     0 条
+  **能否锁定     可以**
 
 第三幕 · 只差一点点的答案
-  提交的答案 {"x": 7, "y": 12, "z": 12}
-  本地判定 ok=False kind=F4_verifiable
+  提交的答案     {"x": 7, "y": 12, "z": 12}
+  本地判定       ok=False  kind=F4_verifiable
     · [阻断] agent_B: 约束不成立: 总帧率（左边 31.0，右边 30.0）
-  **能否锁定 不可以**
+  **能否锁定     不可以**
 ```
 
 **第三幕是最有说服力的一幕**：差 1 帧/秒都不行。
@@ -100,7 +100,7 @@ python tools/demo_live.py --list
 
 ```powershell
 python tools/demo_live.py --answer '{"x":6,"y":12,"z":12}'
-# 程序实际收到：{x:6,y:12,z:12} ← 双引号没了
+# 程序实际收到：{x:6,y:12,z:12}   ← 双引号没了
 ```
 
 于是 `json.loads` 失败 → 判成 `F1_schema` → **门控拦住一个本来正确的答案**。
@@ -165,8 +165,8 @@ python tools/demo_live.py --answer '{"x":6,"y":12,"z":12}'
 ## 八、第二个演示：安全层挡住三种攻击
 
 ```bash
-python tools/demo_secure.py # 五幕全跑
-python tools/demo_secure.py --brief # 只跑摘要
+python tools/demo_secure.py          # 五幕全跑
+python tools/demo_secure.py --brief  # 只跑摘要
 ```
 
 `demo_live.py` 演示的是**机制**（有异议就锁不上）。
@@ -176,27 +176,27 @@ python tools/demo_secure.py --brief # 只跑摘要
 
 ```
 第 0 幕 · 不开任何防护
-  篡改 原值 1 → 改成 999，收方看到 999 无人发现
-  重放 同一条消息投两次，收方收到 2 次 无人发现
-  冒充 自称 agent_B 写给 agent_C，没有东西能核对 无人发现
+  篡改   原值 1 → 改成 999，收方看到 999    ✗ 无人发现
+  重放   同一条消息投两次，收方收到 2 次    ✗ 无人发现
+  冒充   自称 agent_B 写给 agent_C，没有东西能核对    ✗ 无人发现
 
 第 1 幕 · 开 HMAC 签名：篡改
-  合法消息 验签 True
-  改过的消息 验签 False 统计 bad_signature=1
-  ⇒ 篡改被发现了
+  合法消息   验签 True
+  改过的消息 验签 False    统计 bad_signature=1
+  ⇒ ✓ 篡改被发现了
 
 第 2 幕 · 时间窗 + nonce：重放
-  第一次 验签 True
-  第二次 验签 False 统计 replayed=1
-  太旧的 验签 False 统计 stale=1
+  第一次   验签 True
+  第二次   验签 False      统计 replayed=1
+  太旧的   验签 False      统计 stale=1
 
 第 3 幕 · pairwise 密钥：冒充
-  A 冒 B 骗 C 验签 False
-  ⇒ 冒充被抓
-  A 正常发 C 验签 True （说明上面拒的是「冒充」不是「全拒」）
+  A 冒 B 骗 C   验签 False
+  ⇒ ✓ 冒充被抓
+  A 正常发 C    验签 True  （说明上面拒的是「冒充」不是「全拒」）
 
 第 4 幕 · 入站限流：洪泛
-  灌 100 条 放行 5 条 丢弃 95 条
+  灌 100 条   放行 5 条    丢弃 95 条
 ```
 
 ### 第 0 幕为什么必须在

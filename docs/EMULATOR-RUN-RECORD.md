@@ -24,23 +24,23 @@
 # 实例名必须是 MatePad Pro 13（Mate 90 Pro 实例起不来，见第五节）
 Emulator.exe -start "MatePad Pro 13"
 # 约 50 秒后
-hdc list targets # -> 127.0.0.1:5555
+hdc list targets     # -> 127.0.0.1:5555
 ```
 
 ## 三、安装与运行
 
 ```
 hdc install -r ohos-app/entry/build/default/outputs/default/entry-default-unsigned.hap
--> msg:install bundle successfully. AppMod finish
+-> msg:install bundle successfully.  AppMod finish
 
 hdc shell aa start -a EntryAbility -b com.ohcobid.lite.terminal
 -> start ability successfully.
 
 hdc shell aa dump -a
--> Mission ID #36 mission name #[#com.ohcobid.lite.terminal:entry:EntryAbility]
+-> Mission ID #36  mission name #[#com.ohcobid.lite.terminal:entry:EntryAbility]
 -> app name [com.ohcobid.lite.terminal]
 -> main name [EntryAbility]
--> state #FOREGROUND start time [92128]
+-> state #FOREGROUND  start time [92128]
 ```
 
 HAP：**217.9 KB**（223,120 字节）**（当时那次构建的包；当前包见 `deliverables/HAP-INSTALL.md`）**，sha256 `932ba8685a44c6a11155863f66d9501217c4aa0a65ce24996a535ed13424985f`
@@ -116,7 +116,7 @@ HAP：**217.9 KB**（223,120 字节）**（当时那次构建的包；当前包�
 ### 关键日志
 
 ```
-10-25 13:00:31.769 NETSTACK: [http_exec.cpp:882]
+10-25 13:00:31.769  NETSTACK: [http_exec.cpp:882]
   taskid=-2147483644, size:475, dns:0.053, connect:1.384, tls:0.000
 ```
 

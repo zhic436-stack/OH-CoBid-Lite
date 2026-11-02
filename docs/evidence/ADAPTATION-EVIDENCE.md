@@ -91,13 +91,13 @@
 
 ```
 $ hdc shell param get const.ohos.fullname
-OpenHarmony-7.0.0.105 ← ① OpenHarmony OS 版本
+OpenHarmony-7.0.0.105                              ← ① OpenHarmony OS 版本
 
 $ hdc shell param get const.product.software.version
-emulator 7.0.0.107(SP8DEVC00E16R1P1) ← ② 模拟器"产品软件版本"
+emulator 7.0.0.107(SP8DEVC00E16R1P1)               ← ② 模拟器"产品软件版本"
 
 $ hdc shell param get const.ohos.apiversion
-26 ← ③ API 版本
+26                                                 ← ③ API 版本
 ```
 
 **① 是我们一直在说的「OpenHarmony 7.0.0.105 / API 26」；

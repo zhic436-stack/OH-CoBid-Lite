@@ -95,8 +95,8 @@ if execution_error is not None:
 grep -rIlE "sk-[A-Za-z0-9]{20,}" --exclude-dir=.git . || echo "无命中"
 
 # 2) 确认 .env 从未提交
-git log --all --oneline -- .env # 应为空
+git log --all --oneline -- .env        # 应为空
 
 # 3) 确认 .env.example 是空值
-grep DEEPSEEK_API_KEY .env.example # 应为 DEEPSEEK_API_KEY=
+grep DEEPSEEK_API_KEY .env.example      # 应为 DEEPSEEK_API_KEY=
 ```

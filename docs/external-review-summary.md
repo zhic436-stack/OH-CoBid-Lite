@@ -41,7 +41,7 @@
 **错。** `README.md` 在仓库根、45.9 KB、`origin/main` 上有：
 
 ```bash
-git ls-tree --name-only origin/main | grep README # → README.md
+git ls-tree --name-only origin/main | grep README   # → README.md
 ```
 
 ⇒ 这是抓取失败，不是我们的缺失。
@@ -68,8 +68,8 @@ git ls-tree --name-only origin/main | grep README # → README.md
 **不准确。** `results/real_5seeds_main.json` 的 `metrics` 数组：
 
 ```
-900 行 = 5 seeds × 30 题 × 6 方法
-seeds: [0, 1, 2, 3, 4]
+900 行 = 5 seeds × 30 题 × 6 方法   ✓
+seeds: [0, 1, 2, 3, 4]              ✓
 ```
 
 **只用这 900 行就能独立复算全部成功率**：
@@ -623,9 +623,9 @@ GLM 问：「success 若也是 run_validator 口径，那 1.000 与 0.0000 同�
 
 ```python
 # 评分（correct / success）
-judge() -> run_validator(task.validator, answer_text, task.expected, task.metadata)
-run_validator() -> get_validator(name)(answer, expected, metadata)
-numeric_exact() -> target = _as_float(expected) # 与 expected 比较
+judge()          -> run_validator(task.validator, answer_text, task.expected, task.metadata)
+run_validator()  -> get_validator(name)(answer, expected, metadata)
+numeric_exact()  -> target = _as_float(expected)      # 与 expected 比较
 ```
 
 **`expected` 就是任务的正确答案（真值）**，它是 `datasets/*.json` 里人工定义的字段。

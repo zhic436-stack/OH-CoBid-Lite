@@ -151,7 +151,7 @@ python -m pytest -q
 
 # 2) 三模式离线演示（不联网、不调模型），收敛提交包内
 cd deliverables/converged-submission-rc2
-python demo/run_demo.py --mode A # B / C 同理
+python demo/run_demo.py --mode A   # B / C 同理
 ```
 
 > 引擎侧的运行命令与其前置条件见 `engine/README.md` 与 `engine/docs/`；OpenHarmony 侧的 QEMU 复现步骤见

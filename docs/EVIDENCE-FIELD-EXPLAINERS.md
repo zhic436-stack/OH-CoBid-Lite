@@ -11,12 +11,12 @@
 `engine/project_pipeline.py`（写入 `pipeline-result.json`）的取值方式是：**在 VDC 的 lock/result 里找一个整数字段**，找到就取，找不到就保持初始值 `None`：
 
 ```python
-for name in (...): # 逐个候选字段名
+for name in (...):                     # 逐个候选字段名
     if isinstance(lock.get(name), int):
         vdc_calls = lock[name]
         break
 ...
-"vdc_real_provider_calls": vdc_calls, # 没找到 ⇒ None ⇒ JSON 里是 null
+"vdc_real_provider_calls": vdc_calls,   # 没找到 ⇒ None ⇒ JSON 里是 null
 ```
 
 ⇒ **`null` = “该整数计数字段在本次 VDC 记录中不存在”**，
@@ -28,8 +28,8 @@ for name in (...): # 逐个候选字段名
 ```python
 _calls = _j.get("vdc_real_provider_calls")
 rec("reviewer/cost audit（reviewer≤4/任务、VDC 调用有记录）",
-    (not calls or all(c <= 4 for c in calls)), # ← 判定用的是 calls（各任务 reviewer 次数）
-    "reviewer=%s | vdc_provider_calls=%s" % (calls, _calls)) # ← _calls 只用于打印
+    (not calls or all(c <= 4 for c in calls)),          # ← 判定用的是 calls（各任务 reviewer 次数）
+    "reviewer=%s | vdc_provider_calls=%s" % (calls, _calls))  # ← _calls 只用于打印
 ```
 
 ⇒ **判定用的是 `calls`（reviewer ≤ 4/任务）**；`_calls`（即该字段）**只被打印**，没有参与 PASS/FAIL。
@@ -50,9 +50,9 @@ rec("reviewer/cost audit（reviewer≤4/任务、VDC 调用有记录）",
 
 ```python
 def digest_tree(root):
-    for dirpath, dirnames, filenames in os.walk(root): # 整树遍历
+    for dirpath, dirnames, filenames in os.walk(root):     # 整树遍历
         ...
-        out[rel] = sha256_file(p) # 逐文件 sha256，无排除规则
+        out[rel] = sha256_file(p)                          # 逐文件 sha256，无排除规则
 ```
 
 ⇒ 它把 `root` 下**所有文件**都算进去，**没有**排除 `__pycache__`、`*.pyc`、备份目录等生成物。
@@ -74,16 +74,16 @@ def digest_tree(root):
 ### 到底哪些文件变了（决定性证据：`artifacts/project-diff.patch`，724 B，全文）
 
 ```
-# project-diff (project-runner@1, deterministic, 不依赖 .git)
-~ modify .pytest_cache/v/cache/lastfailed 6071551efb126f54 -> 1dca5266be82487e
-~ modify .pytest_cache/v/cache/nodeids f69cf8b418afcc6b -> c6b5b56a337b6df9
-+ create pyproject.toml sha256=15a4a768cb5bc876
-~ modify results/phase3a-engineering-closure/planner-raw-persistence-proof.json 0daba995f7f13d0e -> 6aed9fc85f78e872
-+ create src/__pycache__/cli.cpython-313.pyc sha256=f348686f5a6a25fe
-+ create src/cli.py sha256=55829ba968df969b
-+ create tests/__pycache__/test_cli.cpython-313-pytest-9.1.1.pyc sha256=57be2754a8cfc178
-+ create tests/__pycache__/test_cli.cpython-313.pyc sha256=8d1d90c3f121c9bb
-+ create tests/test_cli.py sha256=52b6cd1d7259b11e
+# project-diff  (project-runner@1, deterministic, 不依赖 .git)
+~ modify .pytest_cache/v/cache/lastfailed  6071551efb126f54 -> 1dca5266be82487e
+~ modify .pytest_cache/v/cache/nodeids     f69cf8b418afcc6b -> c6b5b56a337b6df9
++ create pyproject.toml                    sha256=15a4a768cb5bc876
+~ modify results/phase3a-engineering-closure/planner-raw-persistence-proof.json  0daba995f7f13d0e -> 6aed9fc85f78e872
++ create src/__pycache__/cli.cpython-313.pyc  sha256=f348686f5a6a25fe
++ create src/cli.py                        sha256=55829ba968df969b
++ create tests/__pycache__/test_cli.cpython-313-pytest-9.1.1.pyc  sha256=57be2754a8cfc178
++ create tests/__pycache__/test_cli.cpython-313.pyc  sha256=8d1d90c3f121c9bb
++ create tests/test_cli.py                 sha256=52b6cd1d7259b11e
 ```
 
 逐条归类：

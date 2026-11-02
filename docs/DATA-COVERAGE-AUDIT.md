@@ -85,7 +85,7 @@
 cd D:\OH-CoBid-Lite; $env:PYTHONPATH='src'
 python -m ohcobid.experiments --real --env-file .env --seeds 0 --output-dir results\ablation-2x2-seed0
 python -m ohcobid.experiments --real --env-file .env --seeds 0 --no-exploration --output-dir results\ablation-2x2-seed0
-python -m ohcobid.experiments --real --env-file .env --seeds 0 --no-ablation --output-dir results\ablation-2x2-seed0
+python -m ohcobid.experiments --real --env-file .env --seeds 0 --no-ablation  --output-dir results\ablation-2x2-seed0
 python -m ohcobid.experiments --real --env-file .env --seeds 0 --no-exploration --no-ablation --output-dir results\ablation-2x2-seed0
 python tools\ablation_2x2.py --analyze-existing
 ```

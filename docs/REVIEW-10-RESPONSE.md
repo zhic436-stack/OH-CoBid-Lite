@@ -248,7 +248,7 @@ def is_resolved(self) -> bool:
 **已实现的不变量**（`engine/vdc_lite.py:32-35`）：
 
 ```python
-TERMINAL = (OBJ_REJECTED, OBJ_RESOLVED, OBJ_UNRESOLVED)
+TERMINAL       = (OBJ_REJECTED, OBJ_RESOLVED, OBJ_UNRESOLVED)
 NEEDS_ATTENTION = (OBJ_OPEN, OBJ_VALIDATED, OBJ_CONFLICTED, OBJ_UNRESOLVED)
 ```
 注释原文：「**这两个集合必须分开**，否则会把带未决异议的结果误判成 LOCK_RESOLVED」
@@ -312,7 +312,7 @@ NEEDS_ATTENTION = (OBJ_OPEN, OBJ_VALIDATED, OBJ_CONFLICTED, OBJ_UNRESOLVED)
 **这不是设计的缺口，是环境的缺口。** 脚本在，网络恢复后一条命令即可：
 ```bash
 python tools/build_external_benchmark.py
-python tools/build_external_benchmark.py --verify # 校验 sha256
+python tools/build_external_benchmark.py --verify   # 校验 sha256
 ```
 
 **还差什么**：

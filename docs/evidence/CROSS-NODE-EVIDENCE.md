@@ -84,13 +84,13 @@ L4 那批核验的是「**决策链路能通过 DSoftBus 广播**」。
 
 ```
 adapters/ohos/evidence/qemu-runs/run-20260916-092052/
-  node1-probe-server.log 接收方（isServer=1）
-  node2-probe-active.log 发送方（isServer=0）
-  node1-hichain-host.log 互信主机侧
-  node2-hichain-join.log 互信加入侧
-  l3-report.json L3 判定
-  node{1,2}-provision.log IP/SN 配置
-  deploy-*.log 产物部署（SHA256 校验）
+  node1-probe-server.log     接收方（isServer=1）
+  node2-probe-active.log     发送方（isServer=0）
+  node1-hichain-host.log     互信主机侧
+  node2-hichain-join.log     互信加入侧
+  l3-report.json             L3 判定
+  node{1,2}-provision.log    IP/SN 配置
+  deploy-*.log               产物部署（SHA256 校验）
 ```
 
 **共 14 个文件，全部在仓库里。**

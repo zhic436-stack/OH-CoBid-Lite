@@ -31,14 +31,14 @@
 2026-10-26 之前 `experiments/` 下这 8 个文件是 0%：
 
 ```
-experiments/__main__.py 命令行入口
-experiments/fault_injection.py A 轮故障注入
-experiments/objection.py G4 小规模真实实验
+experiments/__main__.py                 命令行入口
+experiments/fault_injection.py          A 轮故障注入
+experiments/objection.py                G4 小规模真实实验
 experiments/objection_expressiveness.py A2 轮
-experiments/validator_strength.py A3 轮
-experiments/power_report.py 功效分析报告
-experiments/smoke_llm.py 真模型冒烟
-tasks/__main__.py 命令行入口
+experiments/validator_strength.py       A3 轮
+experiments/power_report.py             功效分析报告
+experiments/smoke_llm.py                真模型冒烟
+tasks/__main__.py                       命令行入口
 ```
 
 **其中 5 个的纯逻辑部分已经补上单测**（不调模型也能测的那些）：
@@ -54,9 +54,9 @@ tasks/__main__.py 命令行入口
 ## 三之二、剩下 3 个 0% 的，为什么不测
 
 ```
-experiments/__main__.py 107 行 命令行入口：解析参数 → 组装 runner → 打印
-experiments/smoke_llm.py 42 行 真模型冒烟：连真实 API 走一遍完整链路
-tasks/__main__.py 15 行 命令行入口
+experiments/__main__.py    107 行   命令行入口：解析参数 → 组装 runner → 打印
+experiments/smoke_llm.py    42 行   真模型冒烟：连真实 API 走一遍完整链路
+tasks/__main__.py           15 行   命令行入口
 ```
 
 **不是遗漏，是这三类东西不适合单测**：
@@ -103,9 +103,9 @@ tasks/__main__.py 15 行 命令行入口
 
 ```powershell
 $env:PYTHONPATH = "src"
-& D:\python\python.exe -m pip install coverage # 一次性
+& D:\python\python.exe -m pip install coverage          # 一次性
 & D:\python\python.exe -m coverage run --source=src/ohcobid -m pytest tests/ -q
-& D:\python\python.exe -m coverage report --sort=cover # 逐文件
+& D:\python\python.exe -m coverage report --sort=cover   # 逐文件
 & D:\python\python.exe -m coverage report --format=total # 只要那个总数
 ```
 

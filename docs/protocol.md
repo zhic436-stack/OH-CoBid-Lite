@@ -40,15 +40,15 @@
 ```
 任务输入
    ↓
-各 Agent 生成 Bid + Confidence （经 Transport 广播）
+各 Agent 生成 Bid + Confidence       （经 Transport 广播）
    ↓
-Bid Calibration （按各节点本地 profile 修正）
+Bid Calibration                      （按各节点本地 profile 修正）
    ↓
-Rule-based Allocation （确定性规则，选出负责 Agent）
+Rule-based Allocation                （确定性规则，选出负责 Agent）
    ↓
-被选中者作答 （本流程中唯一一次 LLM 调用）
+被选中者作答                          （本流程中唯一一次 LLM 调用）
    ↓
-其他 Agent 各做一次 Cross-check （经 Transport 回传结论）
+其他 Agent 各做一次 Cross-check       （经 Transport 回传结论）
    ↓
 Lock（有异议则标记 disputed，仍然锁定）
 ```

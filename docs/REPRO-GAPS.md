@@ -27,7 +27,7 @@ name / seeds / task_count / methods / runs / summary / calibration / network / m
 **核实结果**：`results/l4-dsoftbus-formal-20261006.json` 里
 
 ```
-G0_single: mean_total_tokens = 6, mean_duration_ms = 0.057, mean_llm_calls = 1
+G0_single: mean_total_tokens = 6,  mean_duration_ms = 0.057, mean_llm_calls = 1
 G1_independent: mean_total_tokens = 18, mean_duration_ms = 0.107, mean_llm_calls = 3
 ```
 

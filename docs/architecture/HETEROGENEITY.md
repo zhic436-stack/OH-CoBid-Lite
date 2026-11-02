@@ -9,7 +9,7 @@
 `src/ohcobid/experiments/factory.py` 的 `build_real_agents(model=...)` 用**同一个模型**构造三个 Agent：
 
 ```
-agent_A / agent_B / agent_C ← 同一个 model（deepseek-chat）
+agent_A / agent_B / agent_C  ←  同一个 model（deepseek-chat）
 ```
 
 ⇒ **这不是异构团队，是同一模型的多角色。**
@@ -50,8 +50,8 @@ build_real_agents(models={"agent_A": "deepseek-chat", "agent_B": "<另一家>", 
 `docs/architecture/WHY-THIS-WORKS.md` 那个真实案例里：
 
 ```
-G0_single → {"x": 1, "y": 5, "z": 5} （错）
-G1_independent → {"x": 1, "y": 5, "z": 5} （错，三个 Agent 投票后还是这个）
+G0_single       → {"x": 1, "y": 5, "z": 5}   （错）
+G1_independent  → {"x": 1, "y": 5, "z": 5}   （错，三个 Agent 投票后还是这个）
 ```
 
 **三个 Agent 独立作答、多数投票，结果与单 Agent 一字不差。**
@@ -78,12 +78,12 @@ trace 显示它们确实各自独立调用（3 次 `LLM 调用`），但**结论
 ## 六、如果要补，正确做法是什么
 
 ```
-对照组：3 个 Agent 全用 deepseek-chat ← 我们现在的配置
+对照组：3 个 Agent 全用 deepseek-chat        ← 我们现在的配置
 实验组：agent_A=deepseek-chat, agent_B=另一个厂商, agent_C=第三个
-指标 ：① 独有错误数（只有某一个 Agent 发现的错误）
+指标  ：① 独有错误数（只有某一个 Agent 发现的错误）
         ② 共同遗漏数（三个都没发现的错误）
         ③ 成功率与漏检率变化
-判据 ：只有"独有错误 > 0 且共同遗漏下降"才算异构带来独立判断
+判据  ：只有"独有错误 > 0 且共同遗漏下降"才算异构带来独立判断
 ```
 
 **这个实验没跑，所以「异构团队有增益」这件事我们没有证据，也不主张。**

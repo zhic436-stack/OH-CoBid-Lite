@@ -39,10 +39,10 @@ hdc shell "aa dump -a"
 ### 真实输出（节选）
 
 ```
-Mission ID #36 mission name #[#com.ohcobid.lite.terminal:entry:EntryAbility]
+Mission ID #36  mission name #[#com.ohcobid.lite.terminal:entry:EntryAbility]
 app name [com.ohcobid.lite.terminal]
 bundle name [com.ohcobid.lite.terminal]
-state #FOREGROUND start time [92128]
+state #FOREGROUND  start time [92128]
 ```
 
 ### 现场怎么说

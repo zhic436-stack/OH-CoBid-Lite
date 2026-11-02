@@ -22,9 +22,9 @@
 ## 二、解法：不复活，派生
 
 ```
-O_a (ARCHIVED, exit_reason=budget_exhausted) ← 永远留在这里，一个字不改
+O_a  (ARCHIVED, exit_reason=budget_exhausted)      ← 永远留在这里，一个字不改
       ↑ supersedes
-O_b (OPEN, round=2, 新的 claim + 新的 evidence_ref) ← 独立的一条异议
+O_b  (OPEN, round=2, 新的 claim + 新的 evidence_ref)  ← 独立的一条异议
 ```
 
 三件事同时成立：
