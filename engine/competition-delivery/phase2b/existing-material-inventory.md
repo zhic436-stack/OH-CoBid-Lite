@@ -28,7 +28,7 @@
 | `D:/OH-CoBid-Lite/deliverables/README.md` | **REWRITE** | 需按 registry 重写 |
 | `D:/OH-CoBid-Lite/deliverables/仓库整理方案.md` | **REUSE** | 可再用表达/结构 |
 | `D:/OH-CoBid-Lite/deliverables/作品简介.md` | **REUSE** | 可再用表达/结构 |
-| `D:/OH-CoBid-Lite/deliverables/开发设计文档.md` | **RISKY_OVERCLAIM** | 含高风险表述，禁止直接再用 |
+| `D:/OH-CoBid-Lite/deliverables/设计说明.md` | **RISKY_OVERCLAIM** | 含高风险表述，禁止直接再用 |
 | `D:/OH-CoBid-Lite/deliverables/提交材料检查报告.md` | **REUSE** | 可再用表达/结构 |
 | `D:/OH-CoBid-Lite/deliverables/方法论-从共识驱动到冲突驱动.md` | **REUSE** | 可再用表达/结构 |
 | `D:/OH-CoBid-Lite/deliverables/答辩PPT结构设计.md` | **REUSE** | 可再用表达/结构 |
