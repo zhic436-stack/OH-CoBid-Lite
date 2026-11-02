@@ -155,7 +155,7 @@
 
 | 项 | 状态 |
 | --- | --- |
-| 演示卡 | `deliverables/DEMO-CARD.md`（30 秒四步 + 三个必问的答法） |
+| 演示卡 | `docs/process/prep/DEMO-CARD.md`（30 秒四步 + 三个必问的答法） |
 | 离线演示 | 实拍（`offline-dp-strategy.jpeg`）：设备算 155 → 自己判非最优 → `lock_disputed` |
 | 复用演示 | 实拍（`reuse-fixture-lock-disputed.jpeg`）：另一个包名、一行依赖 |
 | **缺** | 录屏； 评委视角的完整 walkthrough |
