@@ -1,6 +1,6 @@
 # 参与与反馈
 
-- 提交规范、代码风格与测试要求见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
+- 提交前跑 `python tools/presubmit.py`（48 项，零 API）；它不过就不要提 PR。
 - 安全问题请按 [`SECURITY.md`](SECURITY.md) 的方式报告，不要开在公开 issue 里。
 - 提 issue 请带上：命令、期望、实际输出，以及 `git rev-parse --short HEAD`。
 ## 本地测试环境
