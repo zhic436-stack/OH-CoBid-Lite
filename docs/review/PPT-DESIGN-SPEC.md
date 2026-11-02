@@ -62,7 +62,8 @@
 | **异议生命周期 VDR** | 异议有完整状态机，未解决就不许执行 |
 | **盲批判定 + 异构约束** | 投标互不可见，参与者必须真的不同 |
 
-**必须放的图**：异议状态机 → [`../assets/vdr-lifecycle.svg`](../assets/vdr-lifecycle.svg)
+**必须放的图**：异议状态机 → [`../assets/vdr-lifecycle-ppt.svg`](../assets/vdr-lifecycle-ppt.svg)
+（**PPT 用浅色嵌入版**：白底、无标题，配官方模板的白底页面。深色版 `vdr-lifecycle.svg` 只给 README 用）
 （矢量，直接拖进 PPT 无损缩放。右边那三条硬约束就是这一节的落点）
 
 **关键数字（这一节最多 3 个）**：15 条跨语言行为对照、5 组生命周期输入 × 3 套实现。
