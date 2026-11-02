@@ -23,7 +23,7 @@
 |---|---|---|
 | 4 | 作品简介 | [`../deliverables/作品简介.md`](../../deliverables/作品简介.md) |
 | 5 | 开发设计文档 | [`../deliverables/开发设计文档-赛道一（脱敏）.docx`](../../deliverables/开发设计文档-赛道一（脱敏）.docx) |
-| 6 | 展示 PPT（17 页）| [`../deliverables/OH-CoBid-展示-当前版.pptx`](../../deliverables/OH-CoBid-展示-当前版.pptx) |
+| 6 | 展示 PPT（17 页）| [`../deliverables/OH-CoBid-展示PPT-17页.pptx`](../../deliverables/OH-CoBid-展示PPT-17页.pptx) |
 | 7 | 终端应用（未签名）| [`../deliverables/OH-CoBid-Lite-terminal-unsigned.hap`](../../deliverables/OH-CoBid-Lite-terminal-unsigned.hap) |
 
 > **HAP 未签名** —— 签名试到哪一步、卡在哪： [`../docs/HAP-SIGNING.md`](../HAP-SIGNING.md)

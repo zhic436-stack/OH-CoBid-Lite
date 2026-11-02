@@ -24,7 +24,7 @@
 | **项目文档**（官方模板 · 六章结构）| [`开发设计文档-赛道一（脱敏）.docx`](deliverables/开发设计文档-赛道一（脱敏）.docx) · [`.md` 源](deliverables/开发设计文档-赛道一.md) |
 | **答辩 PPT**（官方模板 · OpenAtom / OpenHarmony 版式）| [`OH-CoBid-答辩PPT-赛道一官方模板.pptx`](deliverables/OH-CoBid-答辩PPT-赛道一官方模板.pptx) |
 其余：参赛作品简介 [`作品简介.md`](deliverables/作品简介.md) / [`作品简介.docx`](deliverables/作品简介.docx)；
-展示 PPT [`OH-CoBid-展示-当前版.pptx`](deliverables/OH-CoBid-展示-当前版.pptx)；
+展示 PPT [`OH-CoBid-展示PPT-17页.pptx`](deliverables/OH-CoBid-展示PPT-17页.pptx)（17 页，视觉设计版）；
 可安装应用 [`terminal-signed.hap`](deliverables/OH-CoBid-Lite-terminal-signed.hap)（装机与验签见 [`HAP-INSTALL.md`](deliverables/HAP-INSTALL.md)）。
 取舍说明见 [`deliverables/README.md`](deliverables/README.md)。
 
@@ -80,7 +80,7 @@ hdc file recv /data/local/tmp/x.jpeg shot.jpeg
 
 </details>
 
-## 按赛事评审维度自查
+## 对应赛事的四个评审维度
 
 赛事四个维度、四个分值。每一格都指到能核的东西，不靠形容词。
 
@@ -134,7 +134,7 @@ hdc file recv /data/local/tmp/x.jpeg shot.jpeg
 而 Debate 要 1,901 tokens、6 次调用、31.6 秒，成本是它的 1/12。
 错误拦截是流程保证，三个种子都是 0.0000，有错即 `lock_disputed`。
 
-### 端侧自证：校验器不读标准答案
+### 端侧自证
 
 上面那个 0 走的是 `run_validator(..., expected)`，评分器用的是同一个 `run_validator`，
 所以它是结构保证（同函数自证），不构成检测能力。
@@ -187,7 +187,7 @@ hdc file recv /data/local/tmp/x.jpeg shot.jpeg
 DSoftBus 那次的环境是 `openEuler Embedded 22.03 + DSoftBus 3.1` 的两个 QEMU 节点，
 私网 `192.168.10.0/24` 互通，是兼容评估环境，不是 OpenHarmony 硬件。
 
-### 三处必须一起说的边界
+### 三处边界
 
 | 边界 | 实测 |
 |---|---|
@@ -247,19 +247,19 @@ G1 更会答对，G3 更会拦住错答。哪个更好取决于错误被执行�
 
 </details>
 
-## 读这个仓库
+## 目录结构
 
-### 从哪读起
+### 文档入口
 
-| 你是 | 打开这个 |
+| 文档 | 内容 |
 |---|---|
-| 评委，五分钟走查 | [`docs/review/FINAL-JUDGE-REVIEW.md`](docs/review/FINAL-JUDGE-REVIEW.md)：按时间轴的自我压力测试与打分 |
-| 要核每个数 | [`docs/review/COMPETITION-EVIDENCE-MATRIX.md`](docs/review/COMPETITION-EVIDENCE-MATRIX.md)：七个维度，每格指到文件、命令、原始数据 |
-| 现场演示 | [`docs/guide/DEMO-SCRIPT.md`](docs/guide/DEMO-SCRIPT.md)：30 秒版、三分钟四幕、翻车降级预案 |
-| 答辩追问 | [`docs/review/DEFENSE-QA.md`](docs/review/DEFENSE-QA.md)：八个高频问题，每题结论、证据、边界三层 |
-| 怕我们夸大 | [`docs/review/FINAL-CLAIMS-CHECK.md`](docs/review/FINAL-CLAIMS-CHECK.md)：可声称、必须带限定、绝对不能声称 |
+| [`COMPETITION-EVIDENCE-MATRIX`](docs/review/COMPETITION-EVIDENCE-MATRIX.md) | 七个评审维度，每格指到文件、命令、原始数据 |
+| [`FINAL-JUDGE-REVIEW`](docs/review/FINAL-JUDGE-REVIEW.md) | 按时间轴的自我压力测试与打分 |
+| [`FINAL-CLAIMS-CHECK`](docs/review/FINAL-CLAIMS-CHECK.md) | 可声称 / 必须带限定 / 不能声称，三张清单 |
+| [`DEMO-SCRIPT`](docs/guide/DEMO-SCRIPT.md) | 30 秒版、三分钟四幕、降级预案 |
+| [`IMPLEMENTATION-DIFFICULTY`](docs/IMPLEMENTATION-DIFFICULTY.md) | 实现难度的四个具体来源 |
 
-只想看要点的话，[`docs/review/TEN-FILE-TOUR.md`](docs/review/TEN-FILE-TOUR.md) 用十个文件讲完这个项目。
+`docs/` 分四层，完整索引见 [`docs/README.md`](docs/README.md)；数字溯源见 [`NUMBER-PROVENANCE`](docs/evidence/NUMBER-PROVENANCE.md)，十个文件讲完全貌见 [`TEN-FILE-TOUR`](docs/review/TEN-FILE-TOUR.md)。
 
 ### 仓库地图
 

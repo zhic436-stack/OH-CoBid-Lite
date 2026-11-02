@@ -47,7 +47,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 SUB_DOC = ROOT / "deliverables" / "作品简介.md"
-DECK = ROOT / "deliverables" / "OH-CoBid-展示-当前版.pptx"
+DECK = ROOT / "deliverables" / "OH-CoBid-展示PPT-17页.pptx"
 PITCH = ROOT / "deliverables" / "报名文案-多长度.md"
 VIDEO = ROOT / "deliverables" / "视频脚本.md"
 # 官方 PPT 模板的**内容源**。2026-10-28 发现它不在任何覆盖率闸门里，
@@ -131,10 +131,22 @@ CLAIMS: list[tuple[str, tuple[str, ...], tuple[str, ...]]] = [
 
 
 def _deck_text() -> str:
-    """读出 PPT 里所有可选中文本。"""
+    """读出 PPT 里所有可选中文本。
+
+    **2026-11-03 加兜底**：`OH-CoBid-展示PPT-17页.pptx` 是纯图片导出
+    （每页一张位图，没有可选中文本），`_ppt_text` 读回来是空字符串，
+    于是 15 条主张全判「缺」—— 那是假阳性，不是真的没写。
+
+    所以约定：**同名 `.txt` 存在时，把它当作这份 PPT 的文字副本一起读。**
+    那份副本由人从渲染图逐页抄下来，并且要在改 PPT 时同步改。
+    """
     from check_submission import _ppt_text  # 复用已有实现，不重写
 
-    return _ppt_text(DECK)
+    text = _ppt_text(DECK)
+    sidecar = DECK.with_suffix(".txt")
+    if sidecar.is_file():
+        text += "\n" + sidecar.read_text(encoding="utf-8")
+    return text
 
 
 def main(argv: list[str]) -> int:

@@ -37,7 +37,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_DECK = ROOT / "deliverables" / "OH-CoBid-展示-当前版.pptx"
+DEFAULT_DECK = ROOT / "deliverables" / "OH-CoBid-展示PPT-17页.pptx"
 
 #: 中文按 1.0 em、ASCII 按 0.55 em 估（粗但够用）
 WIDE = 1.0

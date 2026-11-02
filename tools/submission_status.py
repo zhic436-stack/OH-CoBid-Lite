@@ -47,7 +47,7 @@ PY = sys.executable
 REQUIRED_FILES = [
     ("参赛作品简介", "deliverables/作品简介.md"),
     ("项目文档", "deliverables/项目文档.md"),
-    ("展示 PPT（内容版）", "deliverables/OH-CoBid-展示-当前版.pptx"),
+    ("展示 PPT（内容版）", "deliverables/OH-CoBid-展示PPT-17页.pptx"),
     ("报名文案（多长度）", "deliverables/报名文案-多长度.md"),
     ("开发设计文档", "deliverables/开发设计文档-赛道一.md"),
     ("视频脚本", "deliverables/视频脚本.md"),

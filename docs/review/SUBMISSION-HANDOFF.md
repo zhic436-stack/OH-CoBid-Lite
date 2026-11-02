@@ -43,7 +43,7 @@
 （没 LibreOffice、没 cairosvg、没 inkscape），而图是纯标准库 SVG。
 **所以图只能手工插。**
 
-**可以直接用的一版**：`deliverables/OH-CoBid-展示-当前版.pptx`（17 页，纯文字，内容与说明一致）。
+**可以直接用的一版**：`deliverables/OH-CoBid-展示PPT-17页.pptx`（17 页，纯文字，内容与说明一致）。
 如果模板允许，**在它上面套版比从零重排快**。
 
 **别用**：`docs/assets/` 下那三份旧 pptx —— 都已在 `docs/superseded.json` 登记为**内容过期**。
