@@ -111,6 +111,25 @@ COVER = {
 TOPIC = "面向 OpenHarmony 的多 Agent 自主协商系统"
 
 
+def _enable_field_update(doc: Document) -> None:
+    """让 Word 打开文档时**自动刷新域**（主要是目录 TOC）。
+
+    模板里的目录是一个 TOC 域，缓存的是模板生成时的页码。
+    我们往里灌了内容但没动域，打开就是一张错位的旧目录。
+
+    `w:updateFields` 让 Word 在打开时提示/自动更新域。
+    比「构建时调 Word 刷新」可靠：构建机不一定装 Word。
+    """
+    from docx.oxml.ns import qn
+
+    settings = doc.settings.element
+    if settings.find(qn("w:updateFields")) is not None:
+        return
+    el = settings.makeelement(qn("w:updateFields"), {})
+    el.set(qn("w:val"), "true")
+    settings.append(el)
+
+
 def _fill_cover(doc: Document) -> None:
     """把模板封面的占位符换成本项目的信息。
 
@@ -150,6 +169,7 @@ def build(src: Path | None = None) -> Document:
     if TEMPLATE.is_file():
         doc = _load_template_base()
         _fill_cover(doc)
+        _enable_field_update(doc)
     else:                                  # 模板缺失时退回空白文档，不静默产出假模板件
         print(f"  ⚠ 找不到模板 {TEMPLATE.relative_to(ROOT)} —— 退回空白文档（不是官方格式）")
         doc = Document()
