@@ -59,8 +59,8 @@
 | 10 | ~~**「各自独立给出主张」与「1.00 次调用」叙事矛盾**~~ | 审计 | **已修（2026-10-26）** | **审计结论成立**：G3 主实验 `mean_llm_calls = 1.00`，只有一个 Agent 真的被调用，谈不上「各自独立」。已在 README:83 与 SUBMISSION-INTRO-2000:19 两处说清：「各自独立」在 `G1`（3 次调用）与异构实验（3 次、不同厂商）里实际发生；`G3` 的多 Agent 体现在**角色分离**（提案/校验/状态机），不是多次模型调用 |
 | 11 | ~~**Agent 级跨节点是本地 TCP 网关，不是 DSoftBus**~~ | 本轮 | **已核实并如实标注**：3b 已升到 **L3** —— 两台真实模拟器各跑一个 App，A 主动连 B，B 本地算 Bid，VDR 闭环 `lock_disputed`，`diff_count=0`。**但传输层仍然是 TCP 桥，不是 DSoftBus**（DSoftBus 在双模拟器上因 NAT 不可行） | 真做需两台 OpenHarmony 真机（工具链已不在 PATH） |
 | 12 | **C 桥断线重连未做** | 第 4 件 | **逻辑已写并跑过宿主测试（16 项全过），未接线** | 先看清楚缺口：TCP 路径本来就**能**重连（accept 循环）；**tty/串口路径不能**（`ServeClient` 返回后直接拆掉 DSoftBus 注册并 `return 0`），而且**一个长度非法的帧就能让 `ServeClient` 返回**。已写 `adapters/ohos/bridge_resilience.{h,c}`：`BridgeReadFrame()` 带指数退避（100→200→400ms，封顶 1s）、坏帧跳过、连续 5 个坏帧判 FATAL。**故意不排残留字节** —— 那要再 read 一次，在 tty 上会阻塞，等于用挂死换直接退出（第一版就是这么写的，测试当场挂住）。`test_bridge_resilience.c` 在宿主上编成程序跑，16 项全过。**未接线**：接进 `softbus_bridge.c` 只是三行，但整桥要交叉编译到 aarch64-linux，而**本机缺 openEuler 的 sysroot**（`discovery_service.h` / `session.h`），装了也没法验证 —— 按「不提交跑不通的代码」停在这一步。Zig 已补上（92.7MB，`.gitignore` 排除）；**唯一剩下的是 sysroot**。细节与接线步骤见 `docs/evidence/C-BRIDGE-RECONNECT.md` |
-| 13 | ~~**外部基准缺失**~~（评审 07） | 评审 | **已做（2026-10 上旬）** | GSM8K test 前 20 题（**未筛选**、按原顺序），答案取自数据集的 `#### N`，判分 `numeric_exact`；数据集 sha256 已钉住。真模型 deepseek-chat、seed=1：**G0 0.7000 / G1 0.8000 / G3 0.7500**。三条结论写在 `docs/EXTERNAL-BENCHMARK-GSM8K.md`：①GSM8K 确实比自建集难（0.70/0.75 vs 0.9333）②**投票比 G3 准 1 题，但贵 3 倍**③G3 的 5 个错答全部 `lock_disputed`（**恒等式，不是检测能力**）。**边界**：n=20、单 seed，只到方向性强度；且只覆盖 6 类任务里的 1 类 |
-| 14 | **更难 / 信息不完整 / 误导性证据的任务缺失**（评审 03） | 评审 | **一半已做、一半刚补** | **① 陷阱题集已完成并跑过真模型**：`datasets/tasks_traps.json` 12 题（信息不完整但可倒推 4 / 误导性证据 4 / 多约束 4），deepseek-chat seed=1：**G0 0.75 / G1 0.75 / G3 0.8333**，G3 唯一高出的地方在「多约束」（3/4 vs 2/4），n=12 单 seed 只能当方向。详见 `docs/process/REVIEW-10-RESPONSE.md` 第 104 行起。**② 真·不可解题集刚补（2026-10-26）**：`datasets/tasks_unanswerable.json` 8 题，`expected` 为哨兵 `__UNANSWERABLE__`，新加 `unanswerable` validator —— 拒答判过、**硬编数字判 F4 可验证错误**、答非所问判 F1。**但这一组还没跑真模型**（跑 mock 没意义：mock 不会编造），所以没有任何成功率数字。设计与规则见 `docs/UNANSWERABLE-TASKSET.md`，边界守 `tests/test_unanswerable_tasks.py` |
+| 13 | ~~**外部基准缺失**~~ | 评审 | **已做（2026-10 上旬）** | GSM8K test 前 20 题（**未筛选**、按原顺序），答案取自数据集的 `#### N`，判分 `numeric_exact`；数据集 sha256 已钉住。真模型 deepseek-chat、seed=1：**G0 0.7000 / G1 0.8000 / G3 0.7500**。三条结论写在 `docs/EXTERNAL-BENCHMARK-GSM8K.md`：①GSM8K 确实比自建集难（0.70/0.75 vs 0.9333）②**投票比 G3 准 1 题，但贵 3 倍**③G3 的 5 个错答全部 `lock_disputed`（**恒等式，不是检测能力**）。**边界**：n=20、单 seed，只到方向性强度；且只覆盖 6 类任务里的 1 类 |
+| 14 | **更难 / 信息不完整 / 误导性证据的任务缺失** | 评审 | **一半已做、一半刚补** | **① 陷阱题集已完成并跑过真模型**：`datasets/tasks_traps.json` 12 题（信息不完整但可倒推 4 / 误导性证据 4 / 多约束 4），deepseek-chat seed=1：**G0 0.75 / G1 0.75 / G3 0.8333**，G3 唯一高出的地方在「多约束」（3/4 vs 2/4），n=12 单 seed 只能当方向。详见 `docs/process/REVIEW-10-RESPONSE.md` 第 104 行起。**② 真·不可解题集刚补（2026-10-26）**：`datasets/tasks_unanswerable.json` 8 题，`expected` 为哨兵 `__UNANSWERABLE__`，新加 `unanswerable` validator —— 拒答判过、**硬编数字判 F4 可验证错误**、答非所问判 F1。**但这一组还没跑真模型**（跑 mock 没意义：mock 不会编造），所以没有任何成功率数字。设计与规则见 `docs/UNANSWERABLE-TASKSET.md`，边界守 `tests/test_unanswerable_tasks.py` |
 | 15 | **DSoftBus 会话本身没打通**（真机会改变结论） | 真机/环境中立 | **没有替代物**。双模拟器各自 NAT，组播跨不过去；现在跨设备走的是 **TCP 桥**。**说得清的区别**：设备发起的 A→B 协商*已跑通*（`diff_count = 0`），DSoftBus 会话*没有* | 见 `DEVICE-GAP-LEDGER.md` 第 3 条。**给两条互信设备就会暴露新问题，不预设能直接跑通** |
 | 16 | **真实 `deviceId` 无法验证**（真机会改变结论） | 真机 | 模拟器两台都报占位符 `PHONE-001` —— **同一台机器上跑的两个实例，ID 本来就该一样**，所以这条测不了 | `DEVICE-GAP-LEDGER.md` 第 4 条 |
 | 17 | **服务卡片（Form）被 schema 拒**（缺功能） | 真机/schema | `uiSyntax` 与三条 `src` 路径都被当前 schema 拒 —— **这条经实测确实是 SDK 限制**，不是取舍 | `DEVICE-GAP-LEDGER.md` 第 6 条 |
@@ -79,9 +79,9 @@
 | B | README 「只比单 Agent 多 2.7%」方向错 | 改为「与单 Agent 相当（5,083 vs 5,244，差 161 ms 在噪声内）」 |
 | C | 战绩表双重记账（0.93→1.00 当战果、0.0667 当噪声） | 注明「同一笔钱两种记法」 |
 | D | 「真的看见了不同的东西」因果主张 | 改为「在同一批题上给出了不同的答案（分布事实）」 |
-| E | capability 误差未测（评审 08） | `tools/capability_error_sweep.py` 四配置跑完 |
-| F | 重复/乱序/状态不一致未测（评审 10） | `tests/test_transport_faults.py`，5/5 通过 |
-| G | VDR 不变量未形式化（评审 05） | `tests/test_vdr_audit.py`，10/10 通过 |
+| E | capability 误差未测 | `tools/capability_error_sweep.py` 四配置跑完 |
+| F | 重复/乱序/状态不一致未测 | `tests/test_transport_faults.py`，5/5 通过 |
+| G | VDR 不变量未形式化 | `tests/test_vdr_audit.py`，10/10 通过 |
 | H | **已知不稳定测试**（`test_l4_gateway_relay` 偶发失败） | 根因是 `_free_port()` 模块内重复端口，已加 `_USED_PORTS` 去重；修后全量连跑 2 次无 failed |
 | I | **DSoftBus 网关未编译上机** | 2026-10-25 补构建配置后 `BUILD SUCCESSFUL` + 装进模拟器 + `state #FOREGROUND` + 跨设备协商 `diff_count=0` |
 | J | **未检出错误率的分母与字段名不符** | 新增 `undetected_error_ratio`（分母=错误数）；旧字段值不动（冻结产物依赖），两口径并列 |

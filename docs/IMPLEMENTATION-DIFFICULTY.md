@@ -20,7 +20,7 @@
 | **ArkTS** | 29 | 3,896 | 鸿蒙侧应用与框架 |
 | **合计** | **682** | **114,431** | |
 
-**评审说的「414 个 py」是准的 —— 那正是 `engine/` 的文件数。**
+**「414 个 py」这个数字是准的 —— 那正是 `engine/` 的文件数。**
 它不是开发脚手架，是**产品本体**：`engine/orchestrator.py`、`plan_locker`、
 `review_gate.py`、`worker_runtime.py` 都在里面，README 的功能点表逐条指到这些文件。
 
