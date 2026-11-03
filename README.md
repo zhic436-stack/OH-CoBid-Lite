@@ -180,7 +180,6 @@ Agent 用贪心给出「选 4 件、总价值 155」，设备侧用动态规划�
 | 异议不可绕过 | 归档不解除阻断，只有 `exit_reason == resolved` 才放行；`SUSPENDED` 不能被归档绕过，也不能被预算耗尽解除 | [`test_vdr_lock_gate`](tests/test_vdr_lock_gate.py) · [`test_suspended_objection`](tests/test_suspended_objection.py) |
 
 ### 实现边界：四层，状态各不相同
-
 | 层级 | 状态 |
 | --- | --- |
 | 原生 OpenHarmony App（模拟器）| 真实编译、安装并以前台运行（`install bundle successfully` → `#FOREGROUND`）|
@@ -261,6 +260,7 @@ G1 更会答对，G3 更会拦住错答。这是两种不同的产品选择：
 
 | 想深入了解 | 文档 |
 | --- | --- |
+| 这些词是什么意思（Bid / VDR / 口径…）| [`GLOSSARY`](docs/GLOSSARY.md) |
 | 两分钟看懂创新点 | [`WHY-THIS-WORKS`](docs/architecture/WHY-THIS-WORKS.md) |
 | 为什么非鸿蒙不可 | [`WHY-HARMONY`](docs/architecture/WHY-HARMONY.md) |
 | 形式化：440 个可达状态怎么穷尽的 | [`FORMAL-VERIFICATION`](docs/architecture/FORMAL-VERIFICATION.md) |

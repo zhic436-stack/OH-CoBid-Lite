@@ -17,6 +17,7 @@
 
 | 文档 | 内容 |
 |---|---|
+| [`GLOSSARY.md`](GLOSSARY.md) | **术语表**：Bid / VDR / lock_disputed / 口径 这些词是什么意思 |
 | [`REPO-INTRO.md`](REPO-INTRO.md) | 仓库简介（平台描述栏那版） |
 | [`SCENARIO-30S.md`](SCENARIO-30S.md) | 30 秒讲清这件事 |
 | [`SUBMISSION-INTRO-2000.md`](SUBMISSION-INTRO-2000.md) | 作品简介（约 1900 字） |
