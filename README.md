@@ -5,11 +5,8 @@
 
 面向 OpenHarmony 的多 Agent 自主协商系统<br><sub>信任来自「有未解决的异议就锁不上」</sub>
 
-[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
-[![Python](https://img.shields.io/badge/python-3.10%2B-green)]()
-[![Tests](https://img.shields.io/badge/tests-889-orange)]()
-[![Gates](https://img.shields.io/badge/gates-49_zeroAPI-lightgrey)]()
-[![Platform](https://img.shields.io/badge/OpenHarmony-7.0.0.105-blueviolet)]()
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE) [![Python](https://img.shields.io/badge/python-3.10%2B-green)]() [![Platform](https://img.shields.io/badge/OpenHarmony-7.0.0.105-blueviolet)]()
+[![Tests](https://img.shields.io/badge/tests-889-orange)]() [![Gates](https://img.shields.io/badge/gates-49_zeroAPI-lightgrey)]()
 
 > 多个 Agent 容易达成一致。我们关心的是：达成一致之后，凭什么敢执行。
 
@@ -27,9 +24,8 @@
 | 模型调用次数 | 1 | 1 | 3 | 6 |
 | 单任务耗时 | 5,083 ms | 5,244 ms | 15,534 ms | 31,603 ms |
 
-同样的成功水平下，成本是 Debate 的 1/12，延迟是它的 1/6。
-而且只有我们把错答拦在进入执行之前：这是流程保证，不是概率波动。
-主实验另有一套 900 次运行（30 题 × 5 seed × 6 方法），见下面结果一节。
+同样的成功水平下，成本是 Debate 的 1/12，延迟是它的 1/6；而且只有我们把错答拦在进入执行之前 ——
+这是流程保证，不是概率波动。主实验另有一套 900 次运行，见下面结果一节。
 
 ## 提交材料
 
@@ -49,7 +45,7 @@
 ## 解决什么问题
 
 多个大模型 Agent 共享上下文讨论同一问题时，会迅速收敛到同一个答案 ——
-交叉检查因此形同虚设，三个 Agent 说同一句话，相当于一个人说了三遍。
+交叉检查因此形同虚设：三个 Agent 说同一句话，相当于一个人说了三遍。
 
 这是分布式系统里最古老的一次假设失效：**多数一致不等于正确** ——
 原因不是有人作恶，而是参与者失去了多样性，代价是错误答案被执行。
@@ -105,7 +101,7 @@ Agent 用贪心给出「选 4 件、总价值 155」，设备侧用动态规划�
 | **性能优化与稳定性** | 20 | 编解码下沉 C：同一帧 199 ns 对 6,030 ns（30.3x）；设备内 22,599 帧每秒；并发状态迁移 10,000 轮零损坏；框架本体单线程、占满一个核的 92~97%、RSS 恒定 31.5 MB。实测与复现命令见 [`DEVICE-PERFORMANCE`](docs/evidence/DEVICE-PERFORMANCE.md) 与 [`RESOURCE-BENCHMARK`](docs/evidence/RESOURCE-BENCHMARK-2026-10-30.md) |
 | **工程规范性** | 10 | 49 项自动化闸门（零 API、约 200 秒）、889 项测试、272 项 C 宿主测试过 ASan/UBSan、TLA+/TLC 穷尽 440 个可达状态。逐项见 [`TEST-COVERAGE`](docs/TEST-COVERAGE.md) 与 [`FORMAL-VERIFICATION`](docs/architecture/FORMAL-VERIFICATION.md)，一条命令全跑 `python tools/presubmit.py` |
 
-每一格都能用一条命令复现，见快速开始与口径与算法两节。
+每一格后面都有入口链接，点进去是实测数据与复现命令；六个关键数字怎么算的见下面「口径与算法」。
 
 ## 结果
 
@@ -113,7 +109,7 @@ Agent 用贪心给出「选 4 件、总价值 155」，设备侧用动态规划�
 
 30 题 × 5 seed × 6 方法，`deepseek-chat`，`temperature = 0`，同一批 900 次两套配置都列。
 
-| 方法 | 成功率（exploration 开） | 成功率（关） | 未被发现的错误率 | 调用 / tokens |
+| 方法 | 成功率（exploration 开） | 成功率（关） | 错答进入执行的比率 | 调用 / tokens |
 | --- | ---: | ---: | ---: | ---: |
 | G0 单 Agent | 0.933 | 0.933 | 0.067 | 1 / 129.1 |
 | G1 独立多 Agent | 0.927 | 0.933 | 0.073 | 3 / 522.5 |
@@ -121,19 +117,19 @@ Agent 用贪心给出「选 4 件、总价值 155」，设备侧用动态规划�
 | **G3 OH-CoBid** | 1.000 | 0.933 | 0.000 | 1 / 170.0 |
 | G3 关掉交叉检查 | 1.000 | 0.933 | 0.067 | 1 / 170.0 |
 
-**这张表里最该看两列**：调用次数和未被发现的错误率（我们用 1 次，Debate 用 6 次）。
-错答：我们 **0.000**，G0 和 G1 都是 0.067 ——
-而把交叉检查一关，我们立刻退回到 0.067（`results/real_5seeds_main.json` 的 `G3_ohcobid_no_cross_check`）。
+**这张表里最该看两列**：调用次数和错答率（我们用 1 次，Debate 用 6 次）。
+错答：我们 **0.000**，G0 和 G1 都是 0.067；把交叉检查一关，我们立刻退回 0.067
+（`results/real_5seeds_main.json` 的 `G3_ohcobid_no_cross_check`）。
 
-成功率那一列两套配置都摆着，exploration 开是 1.000、关是 0.933。
-1.000 来自探索配额，所以不当卖点；**卖点是「同样的成功率，1/6 的调用，0 的错答」。**
+成功率两套配置都摆着，exploration 开是 1.000、关是 0.933。1.000 来自探索配额，不当卖点；
+**卖点是「同样的成功率，1/6 的调用，0 的错答」。**
 
 > 独立单位是 30 道题。900 = 30 题 × 5 seed × 6 方法，5 个种子测的是同一道题上的稳定性，
 > 不是 30 个独立样本之外的另外 870 个。配对检验的样本量 n = 30。
 
 ### 难集：20 道多步推理题，300 次运行
 
-| 方法 | 成功率 | 未被发现的错误率（s1 / s2 / s3） | tokens / 调用 | 单任务耗时 |
+| 方法 | 成功率 | 错答进入执行的比率（s1 / s2 / s3） | tokens / 调用 | 单任务耗时 |
 | --- | ---: | --- | ---: | ---: |
 | `G0_single` | 0.40 | 0.65 / 0.55 / 0.60 | 157.7 / 1.00 | 5,244 ms |
 | `G1_independent` | 0.40 | 0.60 / 0.60 / 0.60 | 567.6 / 3.00 | 15,534 ms |
@@ -141,7 +137,7 @@ Agent 用贪心给出「选 4 件、总价值 155」，设备侧用动态规划�
 | **`G3_ohcobid_full`** | 0.40 | 0.0000 / 0.0000 / 0.0000 | 157.8 / 1.00 | 5,083 ms |
 | `G3_no_cross_check` | 0.40 | 0.60 / 0.55 / 0.65 | 157.8 / 1.00 | 5,018 ms |
 
-难集才看得见机制。三个种子全部 **0.0000**，三个种子之间没有波动 ——
+难集才看得见机制。三个种子全部 **0.0000**，种子之间没有波动：
 **有错就 `lock_disputed`，是流程而不是运气。**
 
 成本上：157.8 tokens、1.00 次调用、5,083 ms，与单 Agent 持平，
@@ -160,6 +156,8 @@ Agent 用贪心给出「选 4 件、总价值 155」，设备侧用动态规划�
 
 易集覆盖 99.6%，406 条正确样本零假杀；难集覆盖 39.4%，剩下 60% 明确标 `unprovable`，
 **判不了就不判**。两个数据集假杀都是 0 —— 假杀比漏检致命，它会把正确答案判成错。
+
+下面两张是设备侧实拍：
 
 | 设备内的交互终端 | 另一个包名的 app，一行依赖 |
 | --- | --- |
@@ -180,6 +178,7 @@ Agent 用贪心给出「选 4 件、总价值 155」，设备侧用动态规划�
 | 异议不可绕过 | 归档不解除阻断，只有 `exit_reason == resolved` 才放行；`SUSPENDED` 不能被归档绕过，也不能被预算耗尽解除 | [`test_vdr_lock_gate`](tests/test_vdr_lock_gate.py) · [`test_suspended_objection`](tests/test_suspended_objection.py) |
 
 ### 实现边界：四层，状态各不相同
+
 | 层级 | 状态 |
 | --- | --- |
 | 原生 OpenHarmony App（模拟器）| 真实编译、安装并以前台运行（`install bundle successfully` → `#FOREGROUND`）|
