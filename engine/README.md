@@ -10,6 +10,7 @@
 | 看机制设计 | 根目录 [`ENGINE-OVERVIEW.md`](../ENGINE-OVERVIEW.md) |
 | 跑测试 | 仓库根 `python -m pytest -q`；本目录的 `test_*.py` 属引擎侧，多数需要真实模型凭据 |
 | 看历史证据 | 本目录各 `*.md` 报告 + `EVIDENCE-RUNS/` + `results/` |
+| 看计划锁的 DAG | [`P1A-Plan-Lock-DAG.md`](P1A-Plan-Lock-DAG.md) |
 
 ## 顶层是什么
 

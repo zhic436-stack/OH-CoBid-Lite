@@ -78,3 +78,16 @@ hdc install entry/build/default/outputs/default/entry-default-signed.hap
 本工程**未提交** `hvigorw` / `hvigorw.bat` / `hvigor/hvigor-wrapper.js` ， 这三个是 DevEco 按本机 SDK 版本生成的包装脚本，版本相关，不适合跨机提交。
 首次用 DevEco Studio 打开 `ohos-app/` 时，它会自动 Sync 并生成；若提示缺失，点一次 Sync 或从任一新建工程复制即可。
 构建命令按 `hvigorw assembleHap ...` 执行（见上文）。
+
+## 本目录的其它文档
+
+| 文档 | 内容 |
+|---|---|
+| [`BUILD-TOOLCHAIN.md`](BUILD-TOOLCHAIN.md) | 到 HAP 的完整流程（工具链 + 签名） |
+| [`MANUAL-BUILD-CHAIN.md`](MANUAL-BUILD-CHAIN.md) | 不依赖 DevEco 的手工编译链（实测接口记录） |
+| [`MANUAL-BUILD-PATH-ROLLUP.md`](MANUAL-BUILD-PATH-ROLLUP.md) | 手工编译链最后一段的确切路径 |
+| [`BUILD-RECORD-FIRST-SUCCESS.md`](BUILD-RECORD-FIRST-SUCCESS.md) | 首次真实构建记录 |
+| [`HAP-BUILD-OPEN-ITEMS.md`](HAP-BUILD-OPEN-ITEMS.md) | HAP 构建的未完成项与排障记录 |
+| [`TABLET-RUNBOOK.md`](TABLET-RUNBOOK.md) | 无线调试（TCP），绕开 USB HDB 驱动 |
+| [`SIGNATURE.md`](SIGNATURE.md) | 签名材料说明（已移出公开仓库） |
+
