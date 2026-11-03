@@ -83,9 +83,6 @@ hdc shell "aa dump -a" | grep -A2 com.ohcobid
 
 ## 一个曾经的缺陷：**已在交付的 HAP 里修好**
 
-> **2026-10-29 更正**：本节原来写着「这是 ArkUI 状态刷新 bug，
-> 修它需要 DevEco Studio，**当前环境没有**」。**那句话过期了。**
->
 > **交付的这个 HAP 里已经修好了。** 判据是包内实证，不是自述：
 >
 > ```bash
@@ -108,13 +105,10 @@ hdc shell "aa dump -a" | grep -A2 com.ohcobid
 
 详见 [`../docs/process/EMULATOR-RUN-RECORD.md`](../docs/process/EMULATOR-RUN-RECORD.md)。
 
-> **2026-10-28 补**：签名试到哪一步、卡在哪、还差什么，
-> 逐条记在 `docs/HAP-SIGNING.md`。**结论是前三步（造证书链、造 profile、签 profile）都成了，
+> 签名的进度与卡点逐条记在 `docs/HAP-SIGNING.md`。**前三步（造证书链、造 profile、签 profile）都成了，
 > `sign-app` 被工具自己的验证器拒掉** —— 只缺一个能用的 profile 文件，不需要改代码。
 
 ## 三个包：两个**已签名**、一个未签名
-
-> **2026-10-29 更正**：本节原来写「这是 unsigned 包」。**现在有签名版了。**
 
 | 文件 | 签名 | 用途 |
 | --- | --- | --- |
