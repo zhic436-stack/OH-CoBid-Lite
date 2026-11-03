@@ -158,15 +158,35 @@ def _deck_alt_text() -> str:
     return "\n".join(out)
 
 
+def _deck_notes() -> str:
+    """读出每页的**备注页**文本。
+
+    2026-11-04 加：内容源在 `tools/deck-content.json`，由
+    `tools/apply_deck_text.py` 同时写进备注页与图片 alt。
+    两处都读，是因为它们的脆弱点不同 —— 换图会丢 alt，整包重导会丢备注。
+    """
+    try:
+        from pptx import Presentation
+    except ImportError:
+        return ""
+    if not DECK.is_file():
+        return ""
+    out: list[str] = []
+    for slide in Presentation(str(DECK)).slides:
+        try:
+            if slide.has_notes_slide:
+                out.append(slide.notes_slide.notes_text_frame.text)
+        except Exception:  # noqa: BLE001 — 备注缺失不该让闸门崩
+            pass
+    return "\n".join(out)
+
+
 def _deck_text() -> str:
-    """PPT 里能被机器读到的全部文字：正文 + 每张图的 alt。"""
+    """PPT 里能被机器读到的全部文字：正文 + 图片 alt + 备注页。"""
     from check_submission import _ppt_text  # 复用已有实现，不重写
 
-    text = _ppt_text(DECK)
-    alt = _deck_alt_text()
-    if alt:
-        text += "\n" + alt
-    return text
+    parts = [_ppt_text(DECK), _deck_alt_text(), _deck_notes()]
+    return "\n".join(p for p in parts if p)
 
 
 def main(argv: list[str]) -> int:

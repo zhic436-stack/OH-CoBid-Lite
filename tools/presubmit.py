@@ -125,6 +125,12 @@ CHECKS = [
     # **说全了没有**：每条核心主张，作品简介与 PPT 里都得有。
     # 现有闸门查「说的对不对」，查不出「该说的没说」——第 56 轮就这么漏了三块内容。
     ("核心主张覆盖", [sys.executable, "tools/check_deck_coverage.py", "--strict"]),
+    # 展示 PPT 是纯图片导出，文字只存在于「备注页 + 图片 alt」里，
+    # 而这两样都是可以被图片重导冲掉的。内容源在 tools/deck-content.json，
+    # 这条闸门盯「PPT 里的文字是否还等于源」—— 冲掉了就红，跑一次
+    # `python tools/apply_deck_text.py` 补回去。
+    # 形态上是「可恢复的检查」，不是「不可恢复的损失」。
+    ("PPT 文字与源同步", [sys.executable, "tools/apply_deck_text.py", "--check"]),
     # 真机缺口台账：引的路径要存在、引的数要有出处、缺口要与别处登记一致。
     # **这份文档的全部价值是可核对 —— 引错了就等于没有。**
     ("真机缺口台账", [sys.executable, "tools/check_device_gap_ledger.py", "--strict"]),
