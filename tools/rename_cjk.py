@@ -46,10 +46,10 @@ CJK = re.compile(r"[\u4e00-\u9fff]")
 RENAME: dict[str, str] = {
     # docs/
     "docs/process/external-review-summary.md": "external-review-summary.md",
-    "docs/experiment-metadata-selfproof.md": "experiment-metadata-selfproof.md",
-    "docs/transport-base-freeze-v1.0.md": "transport-base-freeze-v1.0.md",
+    "docs/EXPERIMENT-METADATA-SELFPROOF.md": "EXPERIMENT-METADATA-SELFPROOF.md",
+    "docs/TRANSPORT-BASE-FREEZE-V1.0.md": "TRANSPORT-BASE-FREEZE-V1.0.md",
     "docs/process/harmony-adaptation-index.md": "harmony-adaptation-index.md",
-    "docs/guide/user-manual.md": "user-manual.md",
+    "docs/guide/USER-MANUAL.md": "USER-MANUAL.md",
     "docs/assets/ohcobid-deck-image.pptx": "ohcobid-deck-image.pptx",
     "docs/assets/ohcobid-deck-text.pptx": "ohcobid-deck-text.pptx",
     # engine/ 的研究笔记：保留任务编号语义，中文描述改英文

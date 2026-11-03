@@ -126,7 +126,7 @@ results/<name>.json + logs/<name>.{log,jsonl}
 - **Agent 同质性**：主实验三个 Agent 用同一模型；另有异质性对照
   （`deepseek-chat` × 2 + `deepseek-reasoner`，30 tasks × 2 seeds），两组互为补充。
 
-**关于结论的边界**：实验结果见 [`experiment_spec.md`](../experiment_spec.md) 第八节，
+**关于结论的边界**：实验结果见 [`EXPERIMENT-SPEC.md`](../EXPERIMENT-SPEC.md) 第八节，
 其中包含对 **H2 不成立**、**AI 成本优势的前提**、以及
-**一个我们自己造出来又修掉的死锁**（见 [`protocol.md`](../protocol.md) 第十节）等
+**一个我们自己造出来又修掉的死锁**（见 [`PROTOCOL.md`](../PROTOCOL.md) 第十节）等
 **对自身不利**的如实报告。

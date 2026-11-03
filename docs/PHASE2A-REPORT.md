@@ -3,7 +3,7 @@
 **日期**：2026-09-16
 **实验名**：phase2A_baseline_v1
 **产物目录**：`results/phase2A_baseline_v1/`
-**预登记**：`docs/phase2A-registration.md`（跑前登记，跑完未改）
+**预登记**：`docs/PHASE2A-REGISTRATION.md`（跑前登记，跑完未改）
 **冻结配置**：`src/ohcobid/experiments/configs/frozen_phase2A_v1.json`
 
 ---
@@ -37,7 +37,7 @@
 - **环境**：openEuler Embedded 22.03-LTS-SP4 + DSoftBus 3.1 兼容栈 + QEMU + LD_PRELOAD shim。
   **不是 OpenHarmony 真机。**
 - **通信底座**：tag `bridge-channel-v1.0-verified`（commit `cb285c3`），六项预登记判据全 PASS，
-  见 `docs/transport-base-freeze-v1.0.md`。
+  见 `docs/TRANSPORT-BASE-FREEZE-V1.0.md`。
 - **完整性**：180 / 180 逐运行记录；覆盖 30 个 task_id；每方法各 30 次；
   180 / 180 条记录带 `actual_llm_calls` 与 `llm_calls_source="runtime_log"`。
 

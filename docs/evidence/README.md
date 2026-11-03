@@ -24,5 +24,5 @@
 | [`THRESHOLD-SENSITIVITY.md`](THRESHOLD-SENSITIVITY.md) | 阻断阈值 0.6 的敏感性与边界 |
 | [`VDR-GATE-AUDIT.md`](VDR-GATE-AUDIT.md) | VDR 异议门控审计 |
 | [`E2E-CLICK-EVIDENCE.md`](E2E-CLICK-EVIDENCE.md) | 端到端截图证据：真实点击 → 请求 → 界面更新 |
-| [`emulator-new-build-evidence.md`](emulator-new-build-evidence.md) | 模拟器上新构建的实机证据 |
+| [`EMULATOR-NEW-BUILD-EVIDENCE.md`](EMULATOR-NEW-BUILD-EVIDENCE.md) | 模拟器上新构建的实机证据 |
 | [`RESOURCE-BENCHMARK-2026-10-30.md`](RESOURCE-BENCHMARK-2026-10-30.md) | 资源开销基准 |

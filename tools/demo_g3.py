@@ -11,7 +11,7 @@
     python tools/demo_g3.py --task resource_002 --real
 
 口径边界：本脚本是**单任务演示**，不是实验。任何数字都不得当作实验结论引用；
-实验结论见 docs/phase2A-report.md 与 results/statistics_report.json。
+实验结论见 docs/PHASE2A-REPORT.md 与 results/statistics_report.json。
 """
 
 from __future__ import annotations
@@ -158,7 +158,7 @@ def main(argv: list[str] | None = None) -> int:
     print("    即：DSoftBus 是基础设施，创新在 Agent 协商机制本身。")
     print()
     print("  运行模式：" + mode + "。演示数字不得当作实验结论；")
-    print("  实验结论见 docs/phase2A-report.md 与 results/statistics_report.json。")
+    print("  实验结论见 docs/PHASE2A-REPORT.md 与 results/statistics_report.json。")
     return 0
 
 

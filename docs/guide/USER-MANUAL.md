@@ -97,7 +97,7 @@ python -m ohcobid.experiments --name phase2A_baseline_v1 --real `
 ```
 
 > 闸门会校验数据集哈希、任务数、seeds、方法集、模型名。**跑之前先写登记**，
-> 例如 [`phase2A-registration.md`](../phase2A-registration.md)；跑完不改判据。
+> 例如 [`PHASE2A-REGISTRATION.md`](../PHASE2A-REGISTRATION.md)；跑完不改判据。
 
 ### 3.4 两个冻结配置（别用错）
 
@@ -254,4 +254,4 @@ QEMU DSoftBus 桥，生成新名称的 `results/l4-dsoftbus-*.json`、中继元�
 
 ---
 
-相关：[文档导航](README.md) ｜ [演示剧本](../process/prep/demo_plan.md) ｜ [Phase 2-A 报告](../phase2A-report.md) ｜ [通信底座冻结](../transport-base-freeze-v1.0.md)
+相关：[文档导航](README.md) ｜ [演示剧本](../process/prep/demo_plan.md) ｜ [Phase 2-A 报告](../PHASE2A-REPORT.md) ｜ [通信底座冻结](../TRANSPORT-BASE-FREEZE-V1.0.md)

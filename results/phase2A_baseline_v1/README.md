@@ -1,7 +1,7 @@
 # Phase 2-A baseline artifact
 
 本目录是 Phase 2-A（180 runs，真实 deepseek-chat，loopback，单 seed）**运行器的原始产出**。
-报告见 `docs/phase2A-report.md`，预登记见 `docs/phase2A-registration.md`。
+报告见 `docs/PHASE2A-REPORT.md`，预登记见 `docs/PHASE2A-REGISTRATION.md`。
 
 ## 目录内容
 

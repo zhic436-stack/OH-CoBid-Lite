@@ -471,12 +471,12 @@ if _deliv.is_dir():
     check("交付文档提 undetected 时必须带恒等式警告",
           ("；".join(_bad) if _bad else "0 处缺警告"), not _bad)
 # ── 10. F1–F5 的严重度：协议文档必须与代码一致 ──────────────────
-#: 2026-10-26 发现：`docs/protocol.md`（协议规格书）与 `deliverables/项目文档.md`
+#: 2026-10-26 发现：`docs/PROTOCOL.md`（协议规格书）与 `deliverables/项目文档.md`
 #: 都还停在 **F1–F4**，而代码里 F5（对端不可达）早就加了、严重度 1.0、无条件阻断。
 #: F5 是「假共识」那次修复的核心，缺了它整段的推理就断了。
 #: 这里把「五类的严重度」和代码钉在一起，谁改都要两边一起改。
 _vdr = ROOT / "src" / "ohcobid" / "protocol" / "vdr.py"
-_proto = ROOT / "docs" / "protocol.md"
+_proto = ROOT / "docs" / "PROTOCOL.md"
 if _vdr.is_file() and _proto.is_file():
     _vdr_txt = _vdr.read_text(encoding="utf-8")
     # 从 SEVERITY_BY_KIND 里取：F2_EMPTY: 1.0 这种
@@ -490,7 +490,7 @@ if _vdr.is_file() and _proto.is_file():
     _map = {"F1": "F1_SCHEMA", "F2": "F2_EMPTY", "F3": "F3_EXECUTION", "F4": "F4_VERIFIABLE"}
     _problems = []
     if "F5" not in _proto_txt:
-        _problems.append("protocol.md 里没有 F5")
+        _problems.append("PROTOCOL.md 里没有 F5")
     for _short, _code_name in _map.items():
         _c = _code_sev.get(_code_name)
         _d = _doc_sev.get(_short)

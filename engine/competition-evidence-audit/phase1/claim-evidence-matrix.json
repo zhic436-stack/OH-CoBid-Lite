@@ -8,8 +8,8 @@
     ".codex-build/clone-audit/adapters/ohos/evidence/L3-REPORT.md",
     ".codex-build/clone-audit/adapters/ohos/evidence/README.md",
     ".codex-build/clone-audit/deliverables/README.md",
-    ".codex-build/clone-audit/docs/execution_status.md",
-    ".codex-build/clone-audit/docs/phase2A-report.md",
+    ".codex-build/clone-audit/docs/EXECUTION-STATUS.md",
+    ".codex-build/clone-audit/docs/PHASE2A-REPORT.md",
     ".codex-build/clone-audit/docs/README.md",
     ".codex-build/clone-audit/results/README.md",
     ".codex-build/clone-audit/results/phase2A_baseline_v1/README.md",
@@ -20,8 +20,8 @@
     ".codex-build/clone-final/adapters/ohos/evidence/L3-REPORT.md",
     ".codex-build/clone-final/adapters/ohos/evidence/README.md",
     ".codex-build/clone-final/deliverables/README.md",
-    ".codex-build/clone-final/docs/execution_status.md",
-    ".codex-build/clone-final/docs/phase2A-report.md",
+    ".codex-build/clone-final/docs/EXECUTION-STATUS.md",
+    ".codex-build/clone-final/docs/PHASE2A-REPORT.md",
     ".codex-build/clone-final/docs/README.md",
     ".codex-build/clone-final/docs/assets/README.md",
     ".codex-build/clone-final/results/README.md",
@@ -33,8 +33,8 @@
     ".codex-build/clone-fixed/adapters/ohos/evidence/L3-REPORT.md",
     ".codex-build/clone-fixed/adapters/ohos/evidence/README.md",
     ".codex-build/clone-fixed/deliverables/README.md",
-    ".codex-build/clone-fixed/docs/execution_status.md",
-    ".codex-build/clone-fixed/docs/phase2A-report.md",
+    ".codex-build/clone-fixed/docs/EXECUTION-STATUS.md",
+    ".codex-build/clone-fixed/docs/PHASE2A-REPORT.md",
     ".codex-build/clone-fixed/docs/README.md",
     ".codex-build/clone-fixed/docs/assets/README.md",
     ".codex-build/clone-fixed/results/README.md",
@@ -137,8 +137,8 @@
     "adapters/ohos/evidence/L3-REPORT.md",
     "adapters/ohos/evidence/README.md",
     "deliverables/README.md",
-    "docs/execution_status.md",
-    "docs/phase2A-report.md",
+    "docs/EXECUTION-STATUS.md",
+    "docs/PHASE2A-REPORT.md",
     "docs/README.md",
     "docs/assets/README.md",
     "results/README.md",
@@ -5107,12 +5107,12 @@
       "exact_claim": "separates completed engineering work from unverified environment claims.",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-audit/docs/execution_status.md",
+      "source_path": ".codex-build/clone-audit/docs/EXECUTION-STATUS.md",
       "source_line": 10,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-audit/docs/execution_status.md"
+        ".codex-build/clone-audit/docs/EXECUTION-STATUS.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -5135,12 +5135,12 @@
       "exact_claim": "| 1. QEMU environment | **COMPLETED** | QEMU 11.1.0 installed; official openEuler Embedded 22.03 LTS SP4 image SHA256-verified; both nodes boot and ping each other | Keep the environment reproducible |",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-audit/docs/execution_status.md",
+      "source_path": ".codex-build/clone-audit/docs/EXECUTION-STATUS.md",
       "source_line": 14,
       "evidence_domain": "COMPATIBILITY_STACK_EVIDENCE",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-audit/docs/execution_status.md"
+        ".codex-build/clone-audit/docs/EXECUTION-STATUS.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -5163,12 +5163,12 @@
       "exact_claim": "| 3. Bridge and observability | **PARTIAL** | Python bridge tests pass; Zig cross-compiler and real QEMU probe are runnable | Use the probe only after device trust succeeds |",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-audit/docs/execution_status.md",
+      "source_path": ".codex-build/clone-audit/docs/EXECUTION-STATUS.md",
       "source_line": 16,
       "evidence_domain": "COMPATIBILITY_STACK_EVIDENCE",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-audit/docs/execution_status.md"
+        ".codex-build/clone-audit/docs/EXECUTION-STATUS.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -5191,12 +5191,12 @@
       "exact_claim": "| 4. L4 minimal G3 | **OFFLINE MINIMAL DONE (2026-09-16)** | `results/l4_min_g3.json`: 3 tasks x 1 seed, mock LLM. G3_ohcobid_full success 1.000 / undetected-error 0.000; ablation `no_calibration` drops to 0.333 with objection rate 0.67; G0_single undetected-error 0.667 | Cross-device G3 (over the D",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-audit/docs/execution_status.md",
+      "source_path": ".codex-build/clone-audit/docs/EXECUTION-STATUS.md",
       "source_line": 17,
       "evidence_domain": "COMPATIBILITY_STACK_EVIDENCE",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-audit/docs/execution_status.md"
+        ".codex-build/clone-audit/docs/EXECUTION-STATUS.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -5219,12 +5219,12 @@
       "exact_claim": "- Verified level: **L1 bridge validation plus QEMU L2 infrastructure plus the L3 device-trust and directed-message chain**.",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-audit/docs/execution_status.md",
+      "source_path": ".codex-build/clone-audit/docs/EXECUTION-STATUS.md",
       "source_line": 22,
       "evidence_domain": "COMPATIBILITY_STACK_EVIDENCE",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-audit/docs/execution_status.md"
+        ".codex-build/clone-audit/docs/EXECUTION-STATUS.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -5247,12 +5247,12 @@
       "exact_claim": "- L4 must remain marked incomplete until its own runtime evidence exists.",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-audit/docs/execution_status.md",
+      "source_path": ".codex-build/clone-audit/docs/EXECUTION-STATUS.md",
       "source_line": 40,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-audit/docs/execution_status.md"
+        ".codex-build/clone-audit/docs/EXECUTION-STATUS.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -5275,12 +5275,12 @@
       "exact_claim": "- QEMU/openEuler Embedded is a DSoftBus-compatible evaluation environment, not",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-audit/docs/execution_status.md",
+      "source_path": ".codex-build/clone-audit/docs/EXECUTION-STATUS.md",
       "source_line": 41,
       "evidence_domain": "COMPATIBILITY_STACK_EVIDENCE",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-audit/docs/execution_status.md"
+        ".codex-build/clone-audit/docs/EXECUTION-STATUS.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -5303,12 +5303,12 @@
       "exact_claim": "a substitute for claiming verified OpenHarmony hardware.",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-audit/docs/execution_status.md",
+      "source_path": ".codex-build/clone-audit/docs/EXECUTION-STATUS.md",
       "source_line": 42,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-audit/docs/execution_status.md"
+        ".codex-build/clone-audit/docs/EXECUTION-STATUS.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -5331,12 +5331,12 @@
       "exact_claim": "通信底座冻结（tag `bridge-channel-v1.0-verified`）之后，验证**在冻结实验管线下 G3 协商算法能否稳定复现**，",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-audit/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-audit/docs/PHASE2A-REPORT.md",
       "source_line": 13,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-audit/docs/phase2A-report.md"
+        ".codex-build/clone-audit/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -5359,12 +5359,12 @@
       "exact_claim": "{\"git_commit\": \"4a92b08\", \"bridge_tag\": \"bridge-channel-v1.0-verified\",",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-audit/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-audit/docs/PHASE2A-REPORT.md",
       "source_line": 33,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-audit/docs/phase2A-report.md"
+        ".codex-build/clone-audit/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -5387,12 +5387,12 @@
       "exact_claim": "\"bridge_build_id\": \"cb285c3\", \"transport\": \"loopback\"}",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-audit/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-audit/docs/PHASE2A-REPORT.md",
       "source_line": 34,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-audit/docs/phase2A-report.md"
+        ".codex-build/clone-audit/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -5415,12 +5415,12 @@
       "exact_claim": "- **环境**：openEuler Embedded 22.03-LTS-SP4 + DSoftBus 3.1 兼容栈 + QEMU + LD_PRELOAD shim。",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-audit/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-audit/docs/PHASE2A-REPORT.md",
       "source_line": 37,
       "evidence_domain": "COMPATIBILITY_STACK_EVIDENCE",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-audit/docs/phase2A-report.md"
+        ".codex-build/clone-audit/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -5443,12 +5443,12 @@
       "exact_claim": "- **通信底座**：tag `bridge-channel-v1.0-verified`（commit `cb285c3`），六项预登记判据全 PASS，",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-audit/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-audit/docs/PHASE2A-REPORT.md",
       "source_line": 39,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-audit/docs/phase2A-report.md"
+        ".codex-build/clone-audit/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -5468,15 +5468,15 @@
     },
     {
       "claim_id": "CLAIM-191",
-      "exact_claim": "见 `docs/transport-base-freeze-v1.0.md`。",
+      "exact_claim": "见 `docs/TRANSPORT-BASE-FREEZE-V1.0.md`。",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-audit/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-audit/docs/PHASE2A-REPORT.md",
       "source_line": 40,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-audit/docs/phase2A-report.md"
+        ".codex-build/clone-audit/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -5499,12 +5499,12 @@
       "exact_claim": "| 方法 | 成功率 | LLM 调用 | total_tokens | messages_sent | bytes_sent | 未检出错误率 | 异议率 |",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-audit/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-audit/docs/PHASE2A-REPORT.md",
       "source_line": 46,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-audit/docs/phase2A-report.md"
+        ".codex-build/clone-audit/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -5527,12 +5527,12 @@
       "exact_claim": "### 4.2 亮点二：通信量与 LLM 成本的取舍（不要回避）",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-audit/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-audit/docs/PHASE2A-REPORT.md",
       "source_line": 64,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-audit/docs/phase2A-report.md"
+        ".codex-build/clone-audit/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -5555,12 +5555,12 @@
       "exact_claim": "> OH-CoBid 的优化目标不是最小化消息数量，而是减少**昂贵的大模型调用**。结构化 Bid 与验证过程会增加轻量通信，",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-audit/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-audit/docs/PHASE2A-REPORT.md",
       "source_line": 70,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-audit/docs/phase2A-report.md"
+        ".codex-build/clone-audit/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -5583,12 +5583,12 @@
       "exact_claim": "| 成功率（G3 vs Debate） | −0.0333（恰好 1 个任务） | +0.0000 | 单 seed 下差 1 题，**不用于替代多 seed 结论** |",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-audit/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-audit/docs/PHASE2A-REPORT.md",
       "source_line": 90,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-audit/docs/phase2A-report.md"
+        ".codex-build/clone-audit/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -5611,12 +5611,12 @@
       "exact_claim": "### 5.1 成功率差异的正确表述",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-audit/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-audit/docs/PHASE2A-REPORT.md",
       "source_line": 93,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-audit/docs/phase2A-report.md"
+        ".codex-build/clone-audit/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -5639,12 +5639,12 @@
       "exact_claim": "> 单 seed 验证轮中，Debate 在两个资源约束任务上取得额外正确结果，使得成功率高于 G3 约 3.3 个百分点；",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-audit/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-audit/docs/PHASE2A-REPORT.md",
       "source_line": 95,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-audit/docs/phase2A-report.md"
+        ".codex-build/clone-audit/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -5667,12 +5667,12 @@
       "exact_claim": "（实际 13 / 最优 15；实际 8 / 最优 9）——属**任务级难度**（多方法共同困难任务，差距集中在验证规则边界），",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-audit/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-audit/docs/PHASE2A-REPORT.md",
       "source_line": 111,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-audit/docs/phase2A-report.md"
+        ".codex-build/clone-audit/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -5695,12 +5695,12 @@
       "exact_claim": "不是方法缺陷。Debate 靠自然语言来回恰好做对了这两题，这正是它成功率 +0.0333 的唯一来源。",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-audit/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-audit/docs/PHASE2A-REPORT.md",
       "source_line": 112,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-audit/docs/phase2A-report.md"
+        ".codex-build/clone-audit/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -5723,12 +5723,12 @@
       "exact_claim": "跨设备能力由已验收的 tag `bridge-channel-v1.0-verified` **单独主张**。",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-audit/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-audit/docs/PHASE2A-REPORT.md",
       "source_line": 119,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-audit/docs/phase2A-report.md"
+        ".codex-build/clone-audit/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -5751,12 +5751,12 @@
       "exact_claim": "2. **环境**：openEuler Embedded 兼容栈 + QEMU。**不是 OpenHarmony 真机**，不得宣称兼容栈验证（非真机）。",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-audit/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-audit/docs/PHASE2A-REPORT.md",
       "source_line": 120,
       "evidence_domain": "COMPATIBILITY_STACK_EVIDENCE",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-audit/docs/phase2A-report.md"
+        ".codex-build/clone-audit/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -5779,12 +5779,12 @@
       "exact_claim": "4. **定位**：本轮是「验证实验流程、产物可追溯性、与主实验方向一致性」，",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-audit/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-audit/docs/PHASE2A-REPORT.md",
       "source_line": 123,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-audit/docs/phase2A-report.md"
+        ".codex-build/clone-audit/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -5888,7 +5888,7 @@
     },
     {
       "claim_id": "CLAIM-206",
-      "exact_claim": "| [`ohos_native_design.md`](ohos_native_design.md) | 把 OpenHarmony 的能力用起来（而不只是\"适配\"） |",
+      "exact_claim": "| [`OHOS-NATIVE-DESIGN.md`](OHOS-NATIVE-DESIGN.md) | 把 OpenHarmony 的能力用起来（而不只是\"适配\"） |",
       "normalized_claim": null,
       "source": "document_line",
       "source_path": ".codex-build/clone-audit/docs/README.md",
@@ -5972,7 +5972,7 @@
     },
     {
       "claim_id": "CLAIM-209",
-      "exact_claim": "| [`transport-base-freeze-v1.0.md`](transport-base-freeze-v1.0.md) | **主入口**：冻结范围 7 项 / 六项预登记判据 / 实测数字链 / 四层根因分类 / 遗留项 / 引用规则 |",
+      "exact_claim": "| [`TRANSPORT-BASE-FREEZE-V1.0.md`](TRANSPORT-BASE-FREEZE-V1.0.md) | **主入口**：冻结范围 7 项 / 六项预登记判据 / 实测数字链 / 四层根因分类 / 遗留项 / 引用规则 |",
       "normalized_claim": null,
       "source": "document_line",
       "source_path": ".codex-build/clone-audit/docs/README.md",
@@ -6028,7 +6028,7 @@
     },
     {
       "claim_id": "CLAIM-211",
-      "exact_claim": "| [`transport-base-freeze-v1.0.md`](transport-base-freeze-v1.0.md) | 工程故事主线：四层根因 + 两次观测层假象 |",
+      "exact_claim": "| [`TRANSPORT-BASE-FREEZE-V1.0.md`](TRANSPORT-BASE-FREEZE-V1.0.md) | 工程故事主线：四层根因 + 两次观测层假象 |",
       "normalized_claim": null,
       "source": "document_line",
       "source_path": ".codex-build/clone-audit/docs/README.md",
@@ -6056,7 +6056,7 @@
     },
     {
       "claim_id": "CLAIM-212",
-      "exact_claim": "├── transport-base-freeze-v1.0.md          通信底座冻结清单与验收证据",
+      "exact_claim": "├── TRANSPORT-BASE-FREEZE-V1.0.md          通信底座冻结清单与验收证据",
       "normalized_claim": null,
       "source": "document_line",
       "source_path": ".codex-build/clone-audit/docs/README.md",
@@ -6084,7 +6084,7 @@
     },
     {
       "claim_id": "CLAIM-213",
-      "exact_claim": "├── ohos_native_design.md      OpenHarmony 能力利用设计",
+      "exact_claim": "├── OHOS-NATIVE-DESIGN.md      OpenHarmony 能力利用设计",
       "normalized_claim": null,
       "source": "document_line",
       "source_path": ".codex-build/clone-audit/docs/README.md",
@@ -11183,12 +11183,12 @@
       "exact_claim": "separates completed engineering work from unverified environment claims.",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-final/docs/execution_status.md",
+      "source_path": ".codex-build/clone-final/docs/EXECUTION-STATUS.md",
       "source_line": 10,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-final/docs/execution_status.md"
+        ".codex-build/clone-final/docs/EXECUTION-STATUS.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -11211,12 +11211,12 @@
       "exact_claim": "| 1. QEMU environment | **COMPLETED** | QEMU 11.1.0 installed; official openEuler Embedded 22.03 LTS SP4 image SHA256-verified; both nodes boot and ping each other | Keep the environment reproducible |",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-final/docs/execution_status.md",
+      "source_path": ".codex-build/clone-final/docs/EXECUTION-STATUS.md",
       "source_line": 14,
       "evidence_domain": "COMPATIBILITY_STACK_EVIDENCE",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-final/docs/execution_status.md"
+        ".codex-build/clone-final/docs/EXECUTION-STATUS.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -11239,12 +11239,12 @@
       "exact_claim": "| 3. Bridge and observability | **PARTIAL** | Python bridge tests pass; Zig cross-compiler and real QEMU probe are runnable | Use the probe only after device trust succeeds |",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-final/docs/execution_status.md",
+      "source_path": ".codex-build/clone-final/docs/EXECUTION-STATUS.md",
       "source_line": 16,
       "evidence_domain": "COMPATIBILITY_STACK_EVIDENCE",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-final/docs/execution_status.md"
+        ".codex-build/clone-final/docs/EXECUTION-STATUS.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -11267,12 +11267,12 @@
       "exact_claim": "| 4. L4 minimal G3 | **OFFLINE MINIMAL DONE (2026-09-16)** | `results/l4_min_g3.json`: 3 tasks x 1 seed, mock LLM. G3_ohcobid_full success 1.000 / undetected-error 0.000; ablation `no_calibration` drops to 0.333 with objection rate 0.67; G0_single undetected-error 0.667 | Cross-device G3 (over the D",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-final/docs/execution_status.md",
+      "source_path": ".codex-build/clone-final/docs/EXECUTION-STATUS.md",
       "source_line": 17,
       "evidence_domain": "COMPATIBILITY_STACK_EVIDENCE",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-final/docs/execution_status.md"
+        ".codex-build/clone-final/docs/EXECUTION-STATUS.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -11295,12 +11295,12 @@
       "exact_claim": "- Verified level: **L1 bridge validation plus QEMU L2 infrastructure plus the L3 device-trust and directed-message chain**.",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-final/docs/execution_status.md",
+      "source_path": ".codex-build/clone-final/docs/EXECUTION-STATUS.md",
       "source_line": 22,
       "evidence_domain": "COMPATIBILITY_STACK_EVIDENCE",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-final/docs/execution_status.md"
+        ".codex-build/clone-final/docs/EXECUTION-STATUS.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -11323,12 +11323,12 @@
       "exact_claim": "- L4 must remain marked incomplete until its own runtime evidence exists.",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-final/docs/execution_status.md",
+      "source_path": ".codex-build/clone-final/docs/EXECUTION-STATUS.md",
       "source_line": 40,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-final/docs/execution_status.md"
+        ".codex-build/clone-final/docs/EXECUTION-STATUS.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -11351,12 +11351,12 @@
       "exact_claim": "- QEMU/openEuler Embedded is a DSoftBus-compatible evaluation environment, not",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-final/docs/execution_status.md",
+      "source_path": ".codex-build/clone-final/docs/EXECUTION-STATUS.md",
       "source_line": 41,
       "evidence_domain": "COMPATIBILITY_STACK_EVIDENCE",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-final/docs/execution_status.md"
+        ".codex-build/clone-final/docs/EXECUTION-STATUS.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -11379,12 +11379,12 @@
       "exact_claim": "a substitute for claiming verified OpenHarmony hardware.",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-final/docs/execution_status.md",
+      "source_path": ".codex-build/clone-final/docs/EXECUTION-STATUS.md",
       "source_line": 42,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-final/docs/execution_status.md"
+        ".codex-build/clone-final/docs/EXECUTION-STATUS.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -11407,12 +11407,12 @@
       "exact_claim": "通信底座冻结（tag `bridge-channel-v1.0-verified`）之后，验证**在冻结实验管线下 G3 协商算法能否稳定复现**，",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-final/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-final/docs/PHASE2A-REPORT.md",
       "source_line": 13,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-final/docs/phase2A-report.md"
+        ".codex-build/clone-final/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -11435,12 +11435,12 @@
       "exact_claim": "{\"git_commit\": \"4a92b08\", \"bridge_tag\": \"bridge-channel-v1.0-verified\",",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-final/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-final/docs/PHASE2A-REPORT.md",
       "source_line": 33,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-final/docs/phase2A-report.md"
+        ".codex-build/clone-final/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -11463,12 +11463,12 @@
       "exact_claim": "\"bridge_build_id\": \"cb285c3\", \"transport\": \"loopback\"}",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-final/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-final/docs/PHASE2A-REPORT.md",
       "source_line": 34,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-final/docs/phase2A-report.md"
+        ".codex-build/clone-final/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -11491,12 +11491,12 @@
       "exact_claim": "- **环境**：openEuler Embedded 22.03-LTS-SP4 + DSoftBus 3.1 兼容栈 + QEMU + LD_PRELOAD shim。",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-final/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-final/docs/PHASE2A-REPORT.md",
       "source_line": 37,
       "evidence_domain": "COMPATIBILITY_STACK_EVIDENCE",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-final/docs/phase2A-report.md"
+        ".codex-build/clone-final/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -11519,12 +11519,12 @@
       "exact_claim": "- **通信底座**：tag `bridge-channel-v1.0-verified`（commit `cb285c3`），六项预登记判据全 PASS，",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-final/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-final/docs/PHASE2A-REPORT.md",
       "source_line": 39,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-final/docs/phase2A-report.md"
+        ".codex-build/clone-final/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -11544,15 +11544,15 @@
     },
     {
       "claim_id": "CLAIM-408",
-      "exact_claim": "见 `docs/transport-base-freeze-v1.0.md`。",
+      "exact_claim": "见 `docs/TRANSPORT-BASE-FREEZE-V1.0.md`。",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-final/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-final/docs/PHASE2A-REPORT.md",
       "source_line": 40,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-final/docs/phase2A-report.md"
+        ".codex-build/clone-final/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -11575,12 +11575,12 @@
       "exact_claim": "| 方法 | 成功率 | LLM 调用 | total_tokens | messages_sent | bytes_sent | 未检出错误率 | 异议率 |",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-final/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-final/docs/PHASE2A-REPORT.md",
       "source_line": 46,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-final/docs/phase2A-report.md"
+        ".codex-build/clone-final/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -11603,12 +11603,12 @@
       "exact_claim": "### 4.2 亮点二：通信量与 LLM 成本的取舍（不要回避）",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-final/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-final/docs/PHASE2A-REPORT.md",
       "source_line": 64,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-final/docs/phase2A-report.md"
+        ".codex-build/clone-final/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -11631,12 +11631,12 @@
       "exact_claim": "> OH-CoBid 的优化目标不是最小化消息数量，而是减少**昂贵的大模型调用**。结构化 Bid 与验证过程会增加轻量通信，",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-final/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-final/docs/PHASE2A-REPORT.md",
       "source_line": 70,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-final/docs/phase2A-report.md"
+        ".codex-build/clone-final/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -11659,12 +11659,12 @@
       "exact_claim": "| 成功率（G3 vs Debate） | −0.0333（恰好 1 个任务） | +0.0000 | 单 seed 下差 1 题，**不用于替代多 seed 结论** |",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-final/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-final/docs/PHASE2A-REPORT.md",
       "source_line": 90,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-final/docs/phase2A-report.md"
+        ".codex-build/clone-final/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -11687,12 +11687,12 @@
       "exact_claim": "### 5.1 成功率差异的正确表述",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-final/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-final/docs/PHASE2A-REPORT.md",
       "source_line": 93,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-final/docs/phase2A-report.md"
+        ".codex-build/clone-final/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -11715,12 +11715,12 @@
       "exact_claim": "> 单 seed 验证轮中，Debate 在两个资源约束任务上取得额外正确结果，使得成功率高于 G3 约 3.3 个百分点；",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-final/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-final/docs/PHASE2A-REPORT.md",
       "source_line": 95,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-final/docs/phase2A-report.md"
+        ".codex-build/clone-final/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -11743,12 +11743,12 @@
       "exact_claim": "（实际 13 / 最优 15；实际 8 / 最优 9）——属**任务级难度**（多方法共同困难任务，差距集中在验证规则边界），",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-final/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-final/docs/PHASE2A-REPORT.md",
       "source_line": 111,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-final/docs/phase2A-report.md"
+        ".codex-build/clone-final/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -11771,12 +11771,12 @@
       "exact_claim": "不是方法缺陷。Debate 靠自然语言来回恰好做对了这两题，这正是它成功率 +0.0333 的唯一来源。",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-final/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-final/docs/PHASE2A-REPORT.md",
       "source_line": 112,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-final/docs/phase2A-report.md"
+        ".codex-build/clone-final/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -11799,12 +11799,12 @@
       "exact_claim": "跨设备能力由已验收的 tag `bridge-channel-v1.0-verified` **单独主张**。",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-final/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-final/docs/PHASE2A-REPORT.md",
       "source_line": 119,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-final/docs/phase2A-report.md"
+        ".codex-build/clone-final/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -11827,12 +11827,12 @@
       "exact_claim": "2. **环境**：openEuler Embedded 兼容栈 + QEMU。**不是 OpenHarmony 真机**，不得宣称兼容栈验证（非真机）。",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-final/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-final/docs/PHASE2A-REPORT.md",
       "source_line": 120,
       "evidence_domain": "COMPATIBILITY_STACK_EVIDENCE",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-final/docs/phase2A-report.md"
+        ".codex-build/clone-final/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -11855,12 +11855,12 @@
       "exact_claim": "4. **定位**：本轮是「验证实验流程、产物可追溯性、与主实验方向一致性」，",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-final/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-final/docs/PHASE2A-REPORT.md",
       "source_line": 123,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-final/docs/phase2A-report.md"
+        ".codex-build/clone-final/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -11964,7 +11964,7 @@
     },
     {
       "claim_id": "CLAIM-423",
-      "exact_claim": "| [`ohos_native_design.md`](ohos_native_design.md) | 把 OpenHarmony 的能力用起来（而不只是\"适配\"） |",
+      "exact_claim": "| [`OHOS-NATIVE-DESIGN.md`](OHOS-NATIVE-DESIGN.md) | 把 OpenHarmony 的能力用起来（而不只是\"适配\"） |",
       "normalized_claim": null,
       "source": "document_line",
       "source_path": ".codex-build/clone-final/docs/README.md",
@@ -12048,7 +12048,7 @@
     },
     {
       "claim_id": "CLAIM-426",
-      "exact_claim": "| [`transport-base-freeze-v1.0.md`](transport-base-freeze-v1.0.md) | **主入口**：冻结范围 7 项 / 六项预登记判据 / 实测数字链 / 四层根因分类 / 遗留项 / 引用规则 |",
+      "exact_claim": "| [`TRANSPORT-BASE-FREEZE-V1.0.md`](TRANSPORT-BASE-FREEZE-V1.0.md) | **主入口**：冻结范围 7 项 / 六项预登记判据 / 实测数字链 / 四层根因分类 / 遗留项 / 引用规则 |",
       "normalized_claim": null,
       "source": "document_line",
       "source_path": ".codex-build/clone-final/docs/README.md",
@@ -12104,7 +12104,7 @@
     },
     {
       "claim_id": "CLAIM-428",
-      "exact_claim": "| [`transport-base-freeze-v1.0.md`](transport-base-freeze-v1.0.md) | 工程故事主线：四层根因 + 两次观测层假象 |",
+      "exact_claim": "| [`TRANSPORT-BASE-FREEZE-V1.0.md`](TRANSPORT-BASE-FREEZE-V1.0.md) | 工程故事主线：四层根因 + 两次观测层假象 |",
       "normalized_claim": null,
       "source": "document_line",
       "source_path": ".codex-build/clone-final/docs/README.md",
@@ -12132,7 +12132,7 @@
     },
     {
       "claim_id": "CLAIM-429",
-      "exact_claim": "├── transport-base-freeze-v1.0.md          通信底座冻结清单与验收证据",
+      "exact_claim": "├── TRANSPORT-BASE-FREEZE-V1.0.md          通信底座冻结清单与验收证据",
       "normalized_claim": null,
       "source": "document_line",
       "source_path": ".codex-build/clone-final/docs/README.md",
@@ -12160,7 +12160,7 @@
     },
     {
       "claim_id": "CLAIM-430",
-      "exact_claim": "├── ohos_native_design.md      OpenHarmony 能力利用设计",
+      "exact_claim": "├── OHOS-NATIVE-DESIGN.md      OpenHarmony 能力利用设计",
       "normalized_claim": null,
       "source": "document_line",
       "source_path": ".codex-build/clone-final/docs/README.md",
@@ -17287,12 +17287,12 @@
       "exact_claim": "separates completed engineering work from unverified environment claims.",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-fixed/docs/execution_status.md",
+      "source_path": ".codex-build/clone-fixed/docs/EXECUTION-STATUS.md",
       "source_line": 10,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-fixed/docs/execution_status.md"
+        ".codex-build/clone-fixed/docs/EXECUTION-STATUS.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -17315,12 +17315,12 @@
       "exact_claim": "| 1. QEMU environment | **COMPLETED** | QEMU 11.1.0 installed; official openEuler Embedded 22.03 LTS SP4 image SHA256-verified; both nodes boot and ping each other | Keep the environment reproducible |",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-fixed/docs/execution_status.md",
+      "source_path": ".codex-build/clone-fixed/docs/EXECUTION-STATUS.md",
       "source_line": 14,
       "evidence_domain": "COMPATIBILITY_STACK_EVIDENCE",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-fixed/docs/execution_status.md"
+        ".codex-build/clone-fixed/docs/EXECUTION-STATUS.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -17343,12 +17343,12 @@
       "exact_claim": "| 3. Bridge and observability | **PARTIAL** | Python bridge tests pass; Zig cross-compiler and real QEMU probe are runnable | Use the probe only after device trust succeeds |",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-fixed/docs/execution_status.md",
+      "source_path": ".codex-build/clone-fixed/docs/EXECUTION-STATUS.md",
       "source_line": 16,
       "evidence_domain": "COMPATIBILITY_STACK_EVIDENCE",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-fixed/docs/execution_status.md"
+        ".codex-build/clone-fixed/docs/EXECUTION-STATUS.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -17371,12 +17371,12 @@
       "exact_claim": "| 4. L4 minimal G3 | **OFFLINE MINIMAL DONE (2026-09-16)** | `results/l4_min_g3.json`: 3 tasks x 1 seed, mock LLM. G3_ohcobid_full success 1.000 / undetected-error 0.000; ablation `no_calibration` drops to 0.333 with objection rate 0.67; G0_single undetected-error 0.667 | Cross-device G3 (over the D",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-fixed/docs/execution_status.md",
+      "source_path": ".codex-build/clone-fixed/docs/EXECUTION-STATUS.md",
       "source_line": 17,
       "evidence_domain": "COMPATIBILITY_STACK_EVIDENCE",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-fixed/docs/execution_status.md"
+        ".codex-build/clone-fixed/docs/EXECUTION-STATUS.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -17399,12 +17399,12 @@
       "exact_claim": "- Verified level: **L1 bridge validation plus QEMU L2 infrastructure plus the L3 device-trust and directed-message chain**.",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-fixed/docs/execution_status.md",
+      "source_path": ".codex-build/clone-fixed/docs/EXECUTION-STATUS.md",
       "source_line": 22,
       "evidence_domain": "COMPATIBILITY_STACK_EVIDENCE",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-fixed/docs/execution_status.md"
+        ".codex-build/clone-fixed/docs/EXECUTION-STATUS.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -17427,12 +17427,12 @@
       "exact_claim": "- L4 must remain marked incomplete until its own runtime evidence exists.",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-fixed/docs/execution_status.md",
+      "source_path": ".codex-build/clone-fixed/docs/EXECUTION-STATUS.md",
       "source_line": 40,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-fixed/docs/execution_status.md"
+        ".codex-build/clone-fixed/docs/EXECUTION-STATUS.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -17455,12 +17455,12 @@
       "exact_claim": "- QEMU/openEuler Embedded is a DSoftBus-compatible evaluation environment, not",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-fixed/docs/execution_status.md",
+      "source_path": ".codex-build/clone-fixed/docs/EXECUTION-STATUS.md",
       "source_line": 41,
       "evidence_domain": "COMPATIBILITY_STACK_EVIDENCE",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-fixed/docs/execution_status.md"
+        ".codex-build/clone-fixed/docs/EXECUTION-STATUS.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -17483,12 +17483,12 @@
       "exact_claim": "a substitute for claiming verified OpenHarmony hardware.",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-fixed/docs/execution_status.md",
+      "source_path": ".codex-build/clone-fixed/docs/EXECUTION-STATUS.md",
       "source_line": 42,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-fixed/docs/execution_status.md"
+        ".codex-build/clone-fixed/docs/EXECUTION-STATUS.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -17511,12 +17511,12 @@
       "exact_claim": "通信底座冻结（tag `bridge-channel-v1.0-verified`）之后，验证**在冻结实验管线下 G3 协商算法能否稳定复现**，",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-fixed/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-fixed/docs/PHASE2A-REPORT.md",
       "source_line": 13,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-fixed/docs/phase2A-report.md"
+        ".codex-build/clone-fixed/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -17539,12 +17539,12 @@
       "exact_claim": "{\"git_commit\": \"4a92b08\", \"bridge_tag\": \"bridge-channel-v1.0-verified\",",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-fixed/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-fixed/docs/PHASE2A-REPORT.md",
       "source_line": 33,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-fixed/docs/phase2A-report.md"
+        ".codex-build/clone-fixed/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -17567,12 +17567,12 @@
       "exact_claim": "\"bridge_build_id\": \"cb285c3\", \"transport\": \"loopback\"}",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-fixed/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-fixed/docs/PHASE2A-REPORT.md",
       "source_line": 34,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-fixed/docs/phase2A-report.md"
+        ".codex-build/clone-fixed/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -17595,12 +17595,12 @@
       "exact_claim": "- **环境**：openEuler Embedded 22.03-LTS-SP4 + DSoftBus 3.1 兼容栈 + QEMU + LD_PRELOAD shim。",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-fixed/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-fixed/docs/PHASE2A-REPORT.md",
       "source_line": 37,
       "evidence_domain": "COMPATIBILITY_STACK_EVIDENCE",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-fixed/docs/phase2A-report.md"
+        ".codex-build/clone-fixed/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -17623,12 +17623,12 @@
       "exact_claim": "- **通信底座**：tag `bridge-channel-v1.0-verified`（commit `cb285c3`），六项预登记判据全 PASS，",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-fixed/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-fixed/docs/PHASE2A-REPORT.md",
       "source_line": 39,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-fixed/docs/phase2A-report.md"
+        ".codex-build/clone-fixed/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -17648,15 +17648,15 @@
     },
     {
       "claim_id": "CLAIM-626",
-      "exact_claim": "见 `docs/transport-base-freeze-v1.0.md`。",
+      "exact_claim": "见 `docs/TRANSPORT-BASE-FREEZE-V1.0.md`。",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-fixed/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-fixed/docs/PHASE2A-REPORT.md",
       "source_line": 40,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-fixed/docs/phase2A-report.md"
+        ".codex-build/clone-fixed/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -17679,12 +17679,12 @@
       "exact_claim": "| 方法 | 成功率 | LLM 调用 | total_tokens | messages_sent | bytes_sent | 未检出错误率 | 异议率 |",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-fixed/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-fixed/docs/PHASE2A-REPORT.md",
       "source_line": 46,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-fixed/docs/phase2A-report.md"
+        ".codex-build/clone-fixed/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -17707,12 +17707,12 @@
       "exact_claim": "### 4.2 亮点二：通信量与 LLM 成本的取舍（不要回避）",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-fixed/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-fixed/docs/PHASE2A-REPORT.md",
       "source_line": 64,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-fixed/docs/phase2A-report.md"
+        ".codex-build/clone-fixed/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -17735,12 +17735,12 @@
       "exact_claim": "> OH-CoBid 的优化目标不是最小化消息数量，而是减少**昂贵的大模型调用**。结构化 Bid 与验证过程会增加轻量通信，",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-fixed/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-fixed/docs/PHASE2A-REPORT.md",
       "source_line": 70,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-fixed/docs/phase2A-report.md"
+        ".codex-build/clone-fixed/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -17763,12 +17763,12 @@
       "exact_claim": "| 成功率（G3 vs Debate） | −0.0333（恰好 1 个任务） | +0.0000 | 单 seed 下差 1 题，**不用于替代多 seed 结论** |",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-fixed/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-fixed/docs/PHASE2A-REPORT.md",
       "source_line": 90,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-fixed/docs/phase2A-report.md"
+        ".codex-build/clone-fixed/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -17791,12 +17791,12 @@
       "exact_claim": "### 5.1 成功率差异的正确表述",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-fixed/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-fixed/docs/PHASE2A-REPORT.md",
       "source_line": 93,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-fixed/docs/phase2A-report.md"
+        ".codex-build/clone-fixed/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -17819,12 +17819,12 @@
       "exact_claim": "> 单 seed 验证轮中，Debate 在两个资源约束任务上取得额外正确结果，使得成功率高于 G3 约 3.3 个百分点；",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-fixed/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-fixed/docs/PHASE2A-REPORT.md",
       "source_line": 95,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-fixed/docs/phase2A-report.md"
+        ".codex-build/clone-fixed/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -17847,12 +17847,12 @@
       "exact_claim": "（实际 13 / 最优 15；实际 8 / 最优 9）——属**任务级难度**（多方法共同困难任务，差距集中在验证规则边界），",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-fixed/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-fixed/docs/PHASE2A-REPORT.md",
       "source_line": 111,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-fixed/docs/phase2A-report.md"
+        ".codex-build/clone-fixed/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -17875,12 +17875,12 @@
       "exact_claim": "不是方法缺陷。Debate 靠自然语言来回恰好做对了这两题，这正是它成功率 +0.0333 的唯一来源。",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-fixed/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-fixed/docs/PHASE2A-REPORT.md",
       "source_line": 112,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-fixed/docs/phase2A-report.md"
+        ".codex-build/clone-fixed/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -17903,12 +17903,12 @@
       "exact_claim": "跨设备能力由已验收的 tag `bridge-channel-v1.0-verified` **单独主张**。",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-fixed/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-fixed/docs/PHASE2A-REPORT.md",
       "source_line": 119,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-fixed/docs/phase2A-report.md"
+        ".codex-build/clone-fixed/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -17931,12 +17931,12 @@
       "exact_claim": "2. **环境**：openEuler Embedded 兼容栈 + QEMU。**不是 OpenHarmony 真机**，不得宣称兼容栈验证（非真机）。",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-fixed/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-fixed/docs/PHASE2A-REPORT.md",
       "source_line": 120,
       "evidence_domain": "COMPATIBILITY_STACK_EVIDENCE",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-fixed/docs/phase2A-report.md"
+        ".codex-build/clone-fixed/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -17959,12 +17959,12 @@
       "exact_claim": "4. **定位**：本轮是「验证实验流程、产物可追溯性、与主实验方向一致性」，",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": ".codex-build/clone-fixed/docs/phase2A-report.md",
+      "source_path": ".codex-build/clone-fixed/docs/PHASE2A-REPORT.md",
       "source_line": 123,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        ".codex-build/clone-fixed/docs/phase2A-report.md"
+        ".codex-build/clone-fixed/docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -18068,7 +18068,7 @@
     },
     {
       "claim_id": "CLAIM-641",
-      "exact_claim": "| [`ohos_native_design.md`](ohos_native_design.md) | 把 OpenHarmony 的能力用起来（而不只是\"适配\"） |",
+      "exact_claim": "| [`OHOS-NATIVE-DESIGN.md`](OHOS-NATIVE-DESIGN.md) | 把 OpenHarmony 的能力用起来（而不只是\"适配\"） |",
       "normalized_claim": null,
       "source": "document_line",
       "source_path": ".codex-build/clone-fixed/docs/README.md",
@@ -18152,7 +18152,7 @@
     },
     {
       "claim_id": "CLAIM-644",
-      "exact_claim": "| [`transport-base-freeze-v1.0.md`](transport-base-freeze-v1.0.md) | **主入口**：冻结范围 7 项 / 六项预登记判据 / 实测数字链 / 四层根因分类 / 遗留项 / 引用规则 |",
+      "exact_claim": "| [`TRANSPORT-BASE-FREEZE-V1.0.md`](TRANSPORT-BASE-FREEZE-V1.0.md) | **主入口**：冻结范围 7 项 / 六项预登记判据 / 实测数字链 / 四层根因分类 / 遗留项 / 引用规则 |",
       "normalized_claim": null,
       "source": "document_line",
       "source_path": ".codex-build/clone-fixed/docs/README.md",
@@ -18208,7 +18208,7 @@
     },
     {
       "claim_id": "CLAIM-646",
-      "exact_claim": "| [`transport-base-freeze-v1.0.md`](transport-base-freeze-v1.0.md) | 工程故事主线：四层根因 + 两次观测层假象 |",
+      "exact_claim": "| [`TRANSPORT-BASE-FREEZE-V1.0.md`](TRANSPORT-BASE-FREEZE-V1.0.md) | 工程故事主线：四层根因 + 两次观测层假象 |",
       "normalized_claim": null,
       "source": "document_line",
       "source_path": ".codex-build/clone-fixed/docs/README.md",
@@ -18236,7 +18236,7 @@
     },
     {
       "claim_id": "CLAIM-647",
-      "exact_claim": "├── transport-base-freeze-v1.0.md          通信底座冻结清单与验收证据",
+      "exact_claim": "├── TRANSPORT-BASE-FREEZE-V1.0.md          通信底座冻结清单与验收证据",
       "normalized_claim": null,
       "source": "document_line",
       "source_path": ".codex-build/clone-fixed/docs/README.md",
@@ -18264,7 +18264,7 @@
     },
     {
       "claim_id": "CLAIM-648",
-      "exact_claim": "├── ohos_native_design.md      OpenHarmony 能力利用设计",
+      "exact_claim": "├── OHOS-NATIVE-DESIGN.md      OpenHarmony 能力利用设计",
       "normalized_claim": null,
       "source": "document_line",
       "source_path": ".codex-build/clone-fixed/docs/README.md",
@@ -22296,7 +22296,7 @@
     },
     {
       "claim_id": "CLAIM-792",
-      "exact_claim": "**docs/**：`README.md`（文档导航 98 行）、`architecture.md`（130 行）、`transport-base-freeze-v1.0.md`（113 行）、`鸿蒙终端接入证据.md`（140 行）等",
+      "exact_claim": "**docs/**：`README.md`（文档导航 98 行）、`ARCHITECTURE.md`（130 行）、`TRANSPORT-BASE-FREEZE-V1.0.md`（113 行）、`鸿蒙终端接入证据.md`（140 行）等",
       "normalized_claim": null,
       "source": "document_line",
       "source_path": ".project_memory/知识移交总纲.md",
@@ -26807,12 +26807,12 @@
       "exact_claim": "separates completed engineering work from unverified environment claims.",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": "docs/execution_status.md",
+      "source_path": "docs/EXECUTION-STATUS.md",
       "source_line": 10,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        "docs/execution_status.md"
+        "docs/EXECUTION-STATUS.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -26835,12 +26835,12 @@
       "exact_claim": "| 1. QEMU environment | **COMPLETED** | QEMU 11.1.0 installed; official openEuler Embedded 22.03 LTS SP4 image SHA256-verified; both nodes boot and ping each other | Keep the environment reproducible |",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": "docs/execution_status.md",
+      "source_path": "docs/EXECUTION-STATUS.md",
       "source_line": 14,
       "evidence_domain": "COMPATIBILITY_STACK_EVIDENCE",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        "docs/execution_status.md"
+        "docs/EXECUTION-STATUS.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -26863,12 +26863,12 @@
       "exact_claim": "| 2. L3 two-node DSoftBus | **PASSED — TRUST + DISCOVERY + DIRECTED CHAIN** | `qemu-runs/run-20260916-092052/l3-report.json` has `ok=true`: hichain trust, bidirectional `DEVICE_FOUND`, session open, and directed payload all come from one run | Re-establish trust after a reboot before L4 |",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": "docs/execution_status.md",
+      "source_path": "docs/EXECUTION-STATUS.md",
       "source_line": 15,
       "evidence_domain": "COMPATIBILITY_STACK_EVIDENCE",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        "docs/execution_status.md"
+        "docs/EXECUTION-STATUS.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -26891,12 +26891,12 @@
       "exact_claim": "| 3. Bridge and observability | **PASSED FOR L4 MOCK** | `qemu-runs/20260921-223749-l4/l4-verdict.json` is `ok=true`; the device bridge serialises concurrent callback writes before they enter the virtio stream | Keep the runtime artifact and its source/binary revision together |",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": "docs/execution_status.md",
+      "source_path": "docs/EXECUTION-STATUS.md",
       "source_line": 16,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        "docs/execution_status.md"
+        "docs/EXECUTION-STATUS.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -26919,12 +26919,12 @@
       "exact_claim": "| 4. L4 minimal G3 | **PASSED — QEMU COMPATIBILITY STACK (MOCK DECISIONS)** | `results/l4-dsoftbus-mock-20260921-223749.json`: 18 runs, `transport=dsoftbus`, `criteria_passed=true`; relay records 76 cross-device sends and 76 receives with zero rejected sends and zero invalid runtime frames | Optiona",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": "docs/execution_status.md",
+      "source_path": "docs/EXECUTION-STATUS.md",
       "source_line": 17,
       "evidence_domain": "COMPATIBILITY_STACK_EVIDENCE",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        "docs/execution_status.md"
+        "docs/EXECUTION-STATUS.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -26947,12 +26947,12 @@
       "exact_claim": "| 5. Submission package | **READY WITH VIDEO; FINAL REVIEW PENDING** | The committed 1280×720 / 189.4s video decodes fully; required docs and evidence checks pass | Run the clean-clone rehearsal after L4 evidence is committed |",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": "docs/execution_status.md",
+      "source_path": "docs/EXECUTION-STATUS.md",
       "source_line": 18,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        "docs/execution_status.md"
+        "docs/EXECUTION-STATUS.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -26975,12 +26975,12 @@
       "exact_claim": "- Verified level: **L1 bridge validation plus QEMU L2 infrastructure, L3 device trust/discovery/directed chain, and L4 mock-decision G3 communication participation**.",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": "docs/execution_status.md",
+      "source_path": "docs/EXECUTION-STATUS.md",
       "source_line": 22,
       "evidence_domain": "COMPATIBILITY_STACK_EVIDENCE",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        "docs/execution_status.md"
+        "docs/EXECUTION-STATUS.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -27003,12 +27003,12 @@
       "exact_claim": "- L4 runtime evidence: `adapters/ohos/evidence/qemu-runs/20260921-223749-l4/l4-verdict.json`",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": "docs/execution_status.md",
+      "source_path": "docs/EXECUTION-STATUS.md",
       "source_line": 39,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        "docs/execution_status.md"
+        "docs/EXECUTION-STATUS.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -27031,12 +27031,12 @@
       "exact_claim": "- Offline regression and L4 relay integration are run before each branch handoff.",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": "docs/execution_status.md",
+      "source_path": "docs/EXECUTION-STATUS.md",
       "source_line": 43,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        "docs/execution_status.md"
+        "docs/EXECUTION-STATUS.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -27059,12 +27059,12 @@
       "exact_claim": "- QEMU/openEuler Embedded is a DSoftBus-compatible evaluation environment, not",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": "docs/execution_status.md",
+      "source_path": "docs/EXECUTION-STATUS.md",
       "source_line": 44,
       "evidence_domain": "COMPATIBILITY_STACK_EVIDENCE",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        "docs/execution_status.md"
+        "docs/EXECUTION-STATUS.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -27087,12 +27087,12 @@
       "exact_claim": "a substitute for claiming verified OpenHarmony hardware.",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": "docs/execution_status.md",
+      "source_path": "docs/EXECUTION-STATUS.md",
       "source_line": 45,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        "docs/execution_status.md"
+        "docs/EXECUTION-STATUS.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -27115,12 +27115,12 @@
       "exact_claim": "通信底座冻结（tag `bridge-channel-v1.0-verified`）之后，验证**在冻结实验管线下 G3 协商算法能否稳定复现**，",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": "docs/phase2A-report.md",
+      "source_path": "docs/PHASE2A-REPORT.md",
       "source_line": 13,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        "docs/phase2A-report.md"
+        "docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -27143,12 +27143,12 @@
       "exact_claim": "{\"git_commit\": \"4a92b08\", \"bridge_tag\": \"bridge-channel-v1.0-verified\",",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": "docs/phase2A-report.md",
+      "source_path": "docs/PHASE2A-REPORT.md",
       "source_line": 33,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        "docs/phase2A-report.md"
+        "docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -27171,12 +27171,12 @@
       "exact_claim": "\"bridge_build_id\": \"cb285c3\", \"transport\": \"loopback\"}",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": "docs/phase2A-report.md",
+      "source_path": "docs/PHASE2A-REPORT.md",
       "source_line": 34,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        "docs/phase2A-report.md"
+        "docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -27199,12 +27199,12 @@
       "exact_claim": "- **环境**：openEuler Embedded 22.03-LTS-SP4 + DSoftBus 3.1 兼容栈 + QEMU + LD_PRELOAD shim。",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": "docs/phase2A-report.md",
+      "source_path": "docs/PHASE2A-REPORT.md",
       "source_line": 37,
       "evidence_domain": "COMPATIBILITY_STACK_EVIDENCE",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        "docs/phase2A-report.md"
+        "docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -27227,12 +27227,12 @@
       "exact_claim": "- **通信底座**：tag `bridge-channel-v1.0-verified`（commit `cb285c3`），六项预登记判据全 PASS，",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": "docs/phase2A-report.md",
+      "source_path": "docs/PHASE2A-REPORT.md",
       "source_line": 39,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        "docs/phase2A-report.md"
+        "docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -27252,15 +27252,15 @@
     },
     {
       "claim_id": "CLAIM-969",
-      "exact_claim": "见 `docs/transport-base-freeze-v1.0.md`。",
+      "exact_claim": "见 `docs/TRANSPORT-BASE-FREEZE-V1.0.md`。",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": "docs/phase2A-report.md",
+      "source_path": "docs/PHASE2A-REPORT.md",
       "source_line": 40,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        "docs/phase2A-report.md"
+        "docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -27283,12 +27283,12 @@
       "exact_claim": "| 方法 | 成功率 | LLM 调用 | total_tokens | messages_sent | bytes_sent | 未检出错误率 | 异议率 |",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": "docs/phase2A-report.md",
+      "source_path": "docs/PHASE2A-REPORT.md",
       "source_line": 46,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        "docs/phase2A-report.md"
+        "docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -27311,12 +27311,12 @@
       "exact_claim": "### 4.2 亮点二：通信量与 LLM 成本的取舍（不要回避）",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": "docs/phase2A-report.md",
+      "source_path": "docs/PHASE2A-REPORT.md",
       "source_line": 64,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        "docs/phase2A-report.md"
+        "docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -27339,12 +27339,12 @@
       "exact_claim": "> OH-CoBid 的优化目标不是最小化消息数量，而是减少**昂贵的大模型调用**。结构化 Bid 与验证过程会增加轻量通信，",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": "docs/phase2A-report.md",
+      "source_path": "docs/PHASE2A-REPORT.md",
       "source_line": 70,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        "docs/phase2A-report.md"
+        "docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -27367,12 +27367,12 @@
       "exact_claim": "| 成功率（G3 vs Debate） | −0.0333（恰好 1 个任务） | +0.0000 | 单 seed 下差 1 题，**不用于替代多 seed 结论** |",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": "docs/phase2A-report.md",
+      "source_path": "docs/PHASE2A-REPORT.md",
       "source_line": 90,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        "docs/phase2A-report.md"
+        "docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -27395,12 +27395,12 @@
       "exact_claim": "### 5.1 成功率差异的正确表述",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": "docs/phase2A-report.md",
+      "source_path": "docs/PHASE2A-REPORT.md",
       "source_line": 93,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        "docs/phase2A-report.md"
+        "docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -27423,12 +27423,12 @@
       "exact_claim": "> 单 seed 验证轮中，Debate 在两个资源约束任务上取得额外正确结果，使得成功率高于 G3 约 3.3 个百分点；",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": "docs/phase2A-report.md",
+      "source_path": "docs/PHASE2A-REPORT.md",
       "source_line": 95,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        "docs/phase2A-report.md"
+        "docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -27451,12 +27451,12 @@
       "exact_claim": "（实际 13 / 最优 15；实际 8 / 最优 9）——属**任务级难度**（多方法共同困难任务，差距集中在验证规则边界），",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": "docs/phase2A-report.md",
+      "source_path": "docs/PHASE2A-REPORT.md",
       "source_line": 111,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        "docs/phase2A-report.md"
+        "docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -27479,12 +27479,12 @@
       "exact_claim": "不是方法缺陷。Debate 靠自然语言来回恰好做对了这两题，这正是它成功率 +0.0333 的唯一来源。",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": "docs/phase2A-report.md",
+      "source_path": "docs/PHASE2A-REPORT.md",
       "source_line": 112,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        "docs/phase2A-report.md"
+        "docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -27507,12 +27507,12 @@
       "exact_claim": "跨设备能力由已验收的 tag `bridge-channel-v1.0-verified` **单独主张**。",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": "docs/phase2A-report.md",
+      "source_path": "docs/PHASE2A-REPORT.md",
       "source_line": 119,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        "docs/phase2A-report.md"
+        "docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -27535,12 +27535,12 @@
       "exact_claim": "2. **环境**：openEuler Embedded 兼容栈 + QEMU。**不是 OpenHarmony 真机**，不得宣称兼容栈验证（非真机）。",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": "docs/phase2A-report.md",
+      "source_path": "docs/PHASE2A-REPORT.md",
       "source_line": 120,
       "evidence_domain": "COMPATIBILITY_STACK_EVIDENCE",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        "docs/phase2A-report.md"
+        "docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -27563,12 +27563,12 @@
       "exact_claim": "4. **定位**：本轮是「验证实验流程、产物可追溯性、与主实验方向一致性」，",
       "normalized_claim": null,
       "source": "document_line",
-      "source_path": "docs/phase2A-report.md",
+      "source_path": "docs/PHASE2A-REPORT.md",
       "source_line": 123,
       "evidence_domain": "UNCLASSIFIED",
       "raw_evidence_paths": [],
       "summary_evidence_paths": [
-        "docs/phase2A-report.md"
+        "docs/PHASE2A-REPORT.md"
       ],
       "task_id": null,
       "message_id": null,
@@ -27672,7 +27672,7 @@
     },
     {
       "claim_id": "CLAIM-984",
-      "exact_claim": "| [`ohos_native_design.md`](ohos_native_design.md) | 把 OpenHarmony 的能力用起来（而不只是\"适配\"） |",
+      "exact_claim": "| [`OHOS-NATIVE-DESIGN.md`](OHOS-NATIVE-DESIGN.md) | 把 OpenHarmony 的能力用起来（而不只是\"适配\"） |",
       "normalized_claim": null,
       "source": "document_line",
       "source_path": "docs/README.md",
@@ -27756,7 +27756,7 @@
     },
     {
       "claim_id": "CLAIM-987",
-      "exact_claim": "| [`transport-base-freeze-v1.0.md`](transport-base-freeze-v1.0.md) | **主入口**：冻结范围 7 项 / 六项预登记判据 / 实测数字链 / 四层根因分类 / 遗留项 / 引用规则 |",
+      "exact_claim": "| [`TRANSPORT-BASE-FREEZE-V1.0.md`](TRANSPORT-BASE-FREEZE-V1.0.md) | **主入口**：冻结范围 7 项 / 六项预登记判据 / 实测数字链 / 四层根因分类 / 遗留项 / 引用规则 |",
       "normalized_claim": null,
       "source": "document_line",
       "source_path": "docs/README.md",
@@ -27812,7 +27812,7 @@
     },
     {
       "claim_id": "CLAIM-989",
-      "exact_claim": "| [`transport-base-freeze-v1.0.md`](transport-base-freeze-v1.0.md) | 工程故事主线：四层根因 + 两次观测层假象 |",
+      "exact_claim": "| [`TRANSPORT-BASE-FREEZE-V1.0.md`](TRANSPORT-BASE-FREEZE-V1.0.md) | 工程故事主线：四层根因 + 两次观测层假象 |",
       "normalized_claim": null,
       "source": "document_line",
       "source_path": "docs/README.md",
@@ -27840,7 +27840,7 @@
     },
     {
       "claim_id": "CLAIM-990",
-      "exact_claim": "├── transport-base-freeze-v1.0.md          通信底座冻结清单与验收证据",
+      "exact_claim": "├── TRANSPORT-BASE-FREEZE-V1.0.md          通信底座冻结清单与验收证据",
       "normalized_claim": null,
       "source": "document_line",
       "source_path": "docs/README.md",
@@ -27868,7 +27868,7 @@
     },
     {
       "claim_id": "CLAIM-991",
-      "exact_claim": "├── ohos_native_design.md      OpenHarmony 能力利用设计",
+      "exact_claim": "├── OHOS-NATIVE-DESIGN.md      OpenHarmony 能力利用设计",
       "normalized_claim": null,
       "source": "document_line",
       "source_path": "docs/README.md",

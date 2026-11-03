@@ -88,7 +88,7 @@
     {
       "id": "bridge-six-criteria",
       "claim": "桥通道现行验收判据：六项跑前预登记判据全部 PASS",
-      "doc": "docs/transport-base-freeze-v1.0.md",
+      "doc": "docs/TRANSPORT-BASE-FREEZE-V1.0.md",
       "dir": "adapters/ohos/evidence/qemu-runs/20260916-200336-bridge",
       "expect": [
         {
@@ -154,7 +154,7 @@
     {
       "id": "l4-qemu-mock-g3-cross-device",
       "claim": "L4：三名宿主 Python Agent 的 mock 决策 G3 通过两台 QEMU/openEuler DSoftBus 桥参与跨设备通信；18 个场景的配对结果为 criteria_passed=true，relay 记录 76 次跨设备发送和 76 次接收，且没有发送拒绝或运行期无效帧。该证据不主张 OpenHarmony 真机或设备侧 Agent 执行。",
-      "doc": "docs/execution_status.md",
+      "doc": "docs/EXECUTION-STATUS.md",
       "dir": "adapters/ohos/evidence/qemu-runs/20260921-223749-l4",
       "expect": [
         {

@@ -1,7 +1,7 @@
 """实验资产与「冻结通信底座」的最小绑定。
 
 2026-09-16：通信底座验收通过并冻结为 tag ``bridge-channel-v1.0-verified``（commit
-``cb285c3``，六项预登记判据全 PASS，见 docs/transport-base-freeze-v1.0.md）。此后任何实验
+``cb285c3``，六项预登记判据全 PASS，见 docs/TRANSPORT-BASE-FREEZE-V1.0.md）。此后任何实验
 数据都必须能自证「跑在哪个版本上」，否则跨设备能力的主张不可追溯。
 
 这里刻意只做四字段绑定，不做环境采集系统 / 容器信息 / 硬件拓扑——项目是比赛工程，

@@ -20,7 +20,7 @@
 
 ### 为什么没换到底座上（一手记录）
 
-`docs/openharmony-base-plan.md` 记了完整评估，结论是**技术可行、工期不允许**：
+`docs/OPENHARMONY-BASE-PLAN.md` 记了完整评估，结论是**技术可行、工期不允许**：
 
 1. **官方确实支持**：`device_qemu/arm_virt/linux` 提供
    `qemu-arm-linux-min` / `qemu-arm-linux-headless` 两个标准系统目标，

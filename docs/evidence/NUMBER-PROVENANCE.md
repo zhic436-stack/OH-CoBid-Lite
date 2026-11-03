@@ -55,11 +55,11 @@
 
 **源 A 是 Phase 2A 的"单 seed 管线复现轮"，不是效果对照实验。** 证据是仓库里它自己的预登记与报告：
 
-> `docs/phase2A-report.md`（2026-09-16）第 1 节：
+> `docs/PHASE2A-REPORT.md`（2026-09-16）第 1 节：
 > 「通信底座冻结（tag `bridge-channel-v1.0-verified`）之后，验证**在冻结实验管线下 G3 协商算法能否稳定复现**，
 > 并产出**可追溯的 baseline artifact**。**本轮不承担科学结论，科学结论由 900 runs 多 seed 主实验承担。**」
 
-> `docs/phase2A-registration.md`（跑前登记，跑完未改）：
+> `docs/PHASE2A-REGISTRATION.md`（跑前登记，跑完未改）：
 > 「通信底座冻结之后，**在固定实验环境下 G3 协商算法能否稳定复现**，即实验管线的可信度，
 > **而不是重新发表统计结论（那由 900 runs 主实验承担）**。」
 

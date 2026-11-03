@@ -1,7 +1,7 @@
 {
   "artifact": "phase2A_baseline_v1",
   "experiment_name": "phase2A_baseline_v1",
-  "registration": "docs/phase2A-registration.md",
+  "registration": "docs/PHASE2A-REGISTRATION.md",
   "frozen_config": "src/ohcobid/experiments/configs/frozen_phase2A_v1.json",
   "run_command": "python -m ohcobid.experiments --name phase2A_baseline_v1 --real --frozen src/ohcobid/experiments/configs/frozen_phase2A_v1.json --seeds 0 --output-dir results/phase2A_baseline_v1 --trace-dir logs/phase2A_baseline_v1 --transport loopback",
   "experiment_meta": {

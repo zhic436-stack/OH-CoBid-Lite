@@ -152,7 +152,7 @@ G3 稳固的贡献是 **AI 成本**，与 Debate 轮数无关：
 
 Agent 被**热身**刷出 1 次历史后即落在两个门槛之外，被永久锁死。
 修复：`--explore-cold-start`（`zero_history_only=False`），
-让探索覆盖所有 cold start 的 Agent。详见 [`protocol.md`](protocol.md) 第十节。
+让探索覆盖所有 cold start 的 Agent。详见 [`PROTOCOL.md`](PROTOCOL.md) 第十节。
 
 > **注意**：mock 实验**测不出**这个死锁，它的刻意错位让强势 Agent 一开始就
 > 积累了历史。这正是"mock 能验证实现、不能外推有效性"的又一例证。
@@ -174,7 +174,7 @@ Agent 被**热身**刷出 1 次历史后即落在两个门槛之外，被永久�
 13. **Debate 轮数**（**方案统一值为 1 轮 = 6 calls/task**；H2 成立与否取决于它，
     1 轮时不成立，2/3 轮时成立。必须在 W3 锁定并写明理由）
 14. **探索配额策略**（`--explore-cold-start` 开关：默认 `zero_history_only=True`
-    会漏掉被热身刷出 1 次历史的 Agent，形成死锁，见 `protocol.md` 第十节）
+    会漏掉被热身刷出 1 次历史的 Agent，形成死锁，见 `PROTOCOL.md` 第十节）
 
 ## 七、实验纪律（W4 禁令）
 
@@ -289,7 +289,7 @@ G3 的低 AI 成本建立在"**Bid 阶段不调用 LLM**"之上（Bid 由程序�
 
 修复前，G3 在真实模型上的选中分布是 `{agent_A: 60}`，**某个 Agent 在 60 次机会中
 一次都没被选中**，G3 成功率只有 0.933、**与单 Agent 持平**。
-修复"冷启动死锁"（见第四节与 [`protocol.md`](protocol.md) 第十节）后，
+修复"冷启动死锁"（见第四节与 [`PROTOCOL.md`](PROTOCOL.md) 第十节）后，
 分布变为 `{A: 43, B: 16, C: 1}`、成功率 **1.000**。
 
 > **教训**：**机制"实现了"不等于机制"生效了"。**

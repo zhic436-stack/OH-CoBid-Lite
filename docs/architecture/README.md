@@ -4,7 +4,7 @@
 
 | 文档 | 讲什么 |
 |---|---|
-| [`architecture.md`](architecture.md) | 系统架构说明 |
+| [`ARCHITECTURE.md`](ARCHITECTURE.md) | 系统架构说明 |
 | [`ARCHITECTURE-TWO-DIAGRAMS.md`](ARCHITECTURE-TWO-DIAGRAMS.md) | 两张图：今天真的 / 目标形态 |
 | [`WHY-THIS-WORKS.md`](WHY-THIS-WORKS.md) | 创新点：一个真实案例，两分钟看懂 |
 | [`INNOVATION-LAYER.md`](INNOVATION-LAYER.md) | 创新落在哪一层 |

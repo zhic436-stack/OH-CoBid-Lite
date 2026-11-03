@@ -47,7 +47,7 @@ python -m ohcobid.experiments --real --env-file .env \
 
 ## 验证纪律
 
-这几条是 L3 复盘时总结的（详见 [`docs/retrospective.md`](docs/retrospective.md)），
+这几条是 L3 复盘时总结的（详见 [`docs/RETROSPECTIVE.md`](docs/RETROSPECTIVE.md)），
 后续每次验证都按它们走。
 
 1. **错误码按字面走到底。** 错误码指名了失败类别时（如 `HC_ERR_JSON_FAIL`），
