@@ -170,6 +170,31 @@ def truth_docs_count() -> int | None:
     return len([p for p in d.rglob("*.md") if p.is_file()]) or None
 
 
+def truth_engine_files() -> int | None:
+    """`engine/` 下跟踪的文件数 —— 现数。
+
+    为什么要这一条：删掉 631 个文件之后，`engine/README.md` 还写着 209 个
+    Python 文件、`docs/REPO-LAYOUT.md` 还写着 1,845 个文件 —— 三处数字互不呼应。
+    **删文件的人不会记得改每处描述规模的句子**，所以让机器守。
+
+    这里数的是「跟踪的 `.py` 文件」，与 `tools/count_code.py` 的口径一致。
+    """
+    import subprocess
+    r = subprocess.run(["git", "ls-files", "engine/*.py"], cwd=ROOT,
+                       capture_output=True, text=True, encoding="utf-8")
+    files = [x for x in r.stdout.splitlines() if x.endswith(".py")]
+    return len(files) or None
+
+
+def truth_engine_all_files() -> int | None:
+    """`engine/` 下跟踪的**全部**文件数 —— 现数。"""
+    import subprocess
+    r = subprocess.run(["git", "ls-files", "engine/*"], cwd=ROOT,
+                       capture_output=True, text=True, encoding="utf-8")
+    files = [x for x in r.stdout.splitlines() if x.strip()]
+    return len(files) or None
+
+
 def truth_l3() -> tuple[int | None, int | None]:
     """L3 / L2 的处数 —— 从计分板现读（计分板本身由别的检查守着）。"""
     p = ROOT / "docs" / "evidence" / "OHOS-SCOREBOARD.md"
@@ -188,6 +213,11 @@ def truth_l3() -> tuple[int | None, int | None]:
 HARD = (
     # `docs/README.md` 的「本目录有 N 篇文档」—— 已经错过两次，机器守。
     ("docs 篇数", r"本目录有\s*(\d+)\s*篇文档", 1, truth_docs_count),
+    # 2026-11-04 加：清理过文件之后，描述 engine 规模的句子没跟着改。
+    # `engine/README.md` 写着 209 个 Python 文件（实际 167），
+    # `docs/REPO-LAYOUT.md` 写着 1,845 个文件（实际 1,284）。
+    ("engine 的 py 文件数", r"(\d+)\s*个\s*Python\s*文件", 1, truth_engine_files),
+    ("engine 的全部文件数", r"`engine/`\s*的\s*([\d,]+)\s*个文件", 1, truth_engine_all_files),
     ("结构检查项数", r"(\d+)\s*项结构检查", 1, truth_structure),
     # **2026-10-31 扩了句式**：原来只认 `N 项宿主测试`，
     # 于是 `271 项测试同批过 ASan`、`172 项 C 宿主测试` 这些写法全漏了 ——
@@ -241,7 +271,7 @@ def run_hard(mds: list[Path]) -> list[str]:
                         raw = next((g for g in m.groups() if g), None)
                     if raw is None:
                         continue
-                    val = int(raw)
+                    val = int(raw.replace(",", ""))
                     if val != truth:
                         bad.append(f"{rel}:{i}  写 {val}，实为 {truth}")
         if bad:
