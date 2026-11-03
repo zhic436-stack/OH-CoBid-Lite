@@ -1,6 +1,7 @@
 # 真机验证 runbook（HarmonyOS NEXT 5.0 / 单台设备）
 
-> ## 2026-10-31 实测结论：**手上这台设备用不了**
+> **设备要求：**需要 HarmonyOS NEXT 5.0 设备（API 12+）。手上这台是 HarmonyOS 4.2 / API 11，
+> 装不了 API 26 的包，所以本文的步骤保留给拿到 NEXT 设备时用。
 >
 > 可用设备是 **华为 MatePad 11 (2021)，型号 `DBY-W09`，系统 HarmonyOS 4.2**。
 >
