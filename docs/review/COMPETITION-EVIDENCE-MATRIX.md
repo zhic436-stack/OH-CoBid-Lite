@@ -93,7 +93,7 @@
 | 项 | 内容 |
 | --- | --- |
 | 论点 | 协议层与 OpenHarmony 能力**相接**，不是纯 Python 脚本 |
-| 代码 | ArkTS 端：`ohos-app/ohcobid-framework/src/main/ets/`（11 个模块）；原生层：`src/main/cpp/`（2,941 行 C） |
+| 代码 | ArkTS 端：`ohos-app/ohcobid-framework/src/main/ets/`（11 个模块）；原生层：`src/main/cpp/`（3,008 行 C） |
 | 证据 | 模拟器实拍：`docs/evidence/offline-dp-strategy.jpeg`（设备自己算 + 自己判）、`reuse-fixture-lock-disputed.jpeg`（另一个包名的 app 一行依赖） |
 | **必须区分的东西** | 见下表 |
 

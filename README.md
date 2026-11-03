@@ -98,7 +98,7 @@ hdc file recv /data/local/tmp/x.jpeg shot.jpeg
 
 | 维度 | 分值 | 我们拿什么回应 |
 | --- | ---: | --- |
-| **功能完整性与实现难度** | 40 | 480 个文件 / 102,465 行，六层全部跑通：协议核心、编排引擎 414 个文件、原生 C 2,941 行、ArkTS 3,896 行、闸门工具 49 个、测试 77 个。四个真难点见 [`IMPLEMENTATION-DIFFICULTY`](docs/IMPLEMENTATION-DIFFICULTY.md) |
+| **功能完整性与实现难度** | 40 | **480 个文件 / 102,472 行**，八层全部跑通：编排引擎 167 文件 43,719 行、协议核心 69 文件 12,726 行、测试 77 文件 13,779 行、闸门工具 97 文件 18,980 行、原生 C 22 文件 5,761 行、ArkTS 32 文件 5,255 行、QEMU 自动化 14 文件 2,037 行、TLA+ 规格 215 行。四个真难点见 [`IMPLEMENTATION-DIFFICULTY`](docs/IMPLEMENTATION-DIFFICULTY.md) |
 | **技术创新性** | 30 | 三项核心机制，外加与常见协商方式的逐维机制差异：[`INNOVATION-COMPARISON`](docs/architecture/INNOVATION-COMPARISON.md) |
 | **性能优化与稳定性** | 20 | 编解码下沉 C：同一帧 199 ns 对 6,030 ns（30.3x）；设备内 22,599 帧每秒；并发状态迁移 10,000 轮零损坏；骨架单核当量 92~97%、RSS 恒定 31.5 MB、8 Agent P50 0.92 ms |
 | **工程规范性** | 10 | 48 项自动化闸门（零 API、约 200 秒）、889 项测试、272 项 C 宿主测试过 ASan/UBSan、TLA+/TLC 穷尽 440 个可达状态 |
@@ -210,7 +210,7 @@ DSoftBus 那次的环境是 `openEuler Embedded 22.03 + DSoftBus 3.1` 的两个 
 
 ## 实现
 
-### 原生层：应用进程里 2,941 行 C
+### 原生层：应用进程里 3,008 行 C
 
 在 NAPI 之下承担通信数据面与安全门控状态机，不是把 ArkTS 调用包一层。
 
@@ -278,7 +278,7 @@ G1 更会答对，G3 更会拦住错答。这是两种不同的产品选择：
 | 目录 | 是什么 |
 | --- | --- |
 | `src/ohcobid/` | 协议层（VDR 状态机、锁定、交叉检查）加 Agent 与评测 |
-| `ohos-app/` | 原生鸿蒙应用与 `@ohcobid/framework` 共享包（ArkTS + 2,941 行 C）|
+| `ohos-app/` | 原生鸿蒙应用与 `@ohcobid/framework` 共享包（ArkTS + 3,008 行 C）|
 | `engine/` · `results/` | 协商内核实现与实验原始输出，每个数字都能追到这里 |
 | `docs/` | 证据、机制、边界，162 篇分五层（[索引](docs/README.md)）|
 | `tools/` | 闸门、复现脚本、演示工具 |
