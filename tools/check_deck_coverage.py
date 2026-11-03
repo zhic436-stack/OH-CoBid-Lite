@@ -130,22 +130,42 @@ CLAIMS: list[tuple[str, tuple[str, ...], tuple[str, ...]]] = [
 ]
 
 
-def _deck_text() -> str:
-    """读出 PPT 里所有可选中文本。
+def _deck_alt_text() -> str:
+    """读出 PPT 每张图的 **alt 文本**。
 
-    **2026-11-03 加兜底**：`OH-CoBid-展示PPT.pptx` 是纯图片导出
-    （每页一张位图，没有可选中文本），`_ppt_text` 读回来是空字符串，
-    于是 15 条主张全判「缺」—— 那是假阳性，不是真的没写。
+    `OH-CoBid-展示PPT.pptx` 是纯图片导出（每页一张位图，没有可选中文本），
+    所以正文读回来是空的。图上写的内容记在 `p:cNvPr/@descr` 里 ——
+    那本来是给读屏软件用的，这里拿来当机器的读取入口。
 
-    所以约定：**同名 `.txt` 存在时，把它当作这份 PPT 的文字副本一起读。**
-    那份副本由人从渲染图逐页抄下来，并且要在改 PPT 时同步改。
+    2026-11-04：原来靠在 `deliverables/` 里另放一份同名 `.txt` 文本副本，
+    但那是闸门的脚手架，不该出现在提交目录。改成读 alt 之后，
+    **提交物少一个文件，PPT 也顺带有了无障碍描述。**
     """
+    import re as _re
+    import zipfile
+
+    if not DECK.is_file():
+        return ""
+    out: list[str] = []
+    with zipfile.ZipFile(DECK) as z:
+        names = sorted(
+            (n for n in z.namelist() if _re.match(r"ppt/slides/slide\d+\.xml$", n)),
+            key=lambda s: int(_re.search(r"(\d+)", s.rsplit("/", 1)[-1]).group(1)),
+        )
+        for n in names:
+            xml = z.read(n).decode("utf-8", "replace")
+            out.extend(_re.findall(r'<p:cNvPr[^>]*?descr="([^"]*)"', xml))
+    return "\n".join(out)
+
+
+def _deck_text() -> str:
+    """PPT 里能被机器读到的全部文字：正文 + 每张图的 alt。"""
     from check_submission import _ppt_text  # 复用已有实现，不重写
 
     text = _ppt_text(DECK)
-    sidecar = DECK.with_suffix(".txt")
-    if sidecar.is_file():
-        text += "\n" + sidecar.read_text(encoding="utf-8")
+    alt = _deck_alt_text()
+    if alt:
+        text += "\n" + alt
     return text
 
 
