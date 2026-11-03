@@ -23,7 +23,8 @@ for name in (...):                     # 逐个候选字段名
 ⇒ **不等于 0，也不构成“发生过真实 provider 调用”的证明**。（这一点与评委的判断一致。）
 
 ### 审计里它被怎么用
-`engine/_closure_final.py`：
+
+闭包审计脚本里的判定逻辑：
 
 ```python
 _calls = _j.get("vdc_real_provider_calls")

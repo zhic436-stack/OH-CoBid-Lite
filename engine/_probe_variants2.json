@@ -1,5 +1,0 @@
-[
-  ["gpt55_stream_full", "gpt-5.5", "LINGYU_BASE_URL", "LINGYU_API_KEY", {"stream": true}, 8000, 1.0],
-  ["deepseek_stream_nothink_full", "deepseek-v4-pro", "DEEPSEEK_BASE_URL", "DEEPSEEK_API_KEY", {"stream": true, "thinking": {"type": "disabled"}}, 8000, 1.0],
-  ["glm_stream_half", "glm-5.3-flash", "ZHIPU_BASE_URL", "ZHIPU_API_KEY", {"stream": true}, 8000, 0.5]
-]

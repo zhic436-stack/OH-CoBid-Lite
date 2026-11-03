@@ -76,7 +76,7 @@
 
 | 层 | 数字 | 图 |
 | --- | --- | --- |
-| 规模 | **696 个文件 / 119,930 行**，六层 | 架构图 `../assets/architecture.svg` |
+| 规模 | **490 个文件 / 99,021 行**，六层 | 架构图 `../assets/architecture.svg` |
 | 原生 C | **2,941 行**，编解码 + TCP 服务端 + VDR 状态机 | `../evidence/screens/07-native-codec.png` |
 | 编解码加速 | 同一帧 **199 ns vs 6,030 ns（30.3x）** | `../evidence/screens/08-native-speedup.png` |
 | 设备内吞吐 | **22,599 帧每秒**（8 连接 × 200 帧） | `../evidence/screens/12-native-bench.png` |

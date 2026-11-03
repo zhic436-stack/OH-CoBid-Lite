@@ -1,5 +1,0 @@
-[
-  ["H_gpt55_stream_nothink_critic", "gpt-5.5", "LINGYU_BASE_URL", "LINGYU_API_KEY", {"stream": true, "thinking": {"type": "disabled"}}, 8000, 1.0, "critic"],
-  ["I_glm_stream_judge", "glm-5.3-flash", "ZHIPU_BASE_URL", "ZHIPU_API_KEY", {"stream": true}, 8000, 1.0, "judge"],
-  ["J_gpt55_stream_judge", "gpt-5.5", "LINGYU_BASE_URL", "LINGYU_API_KEY", {"stream": true}, 8000, 1.0, "judge"]
-]
