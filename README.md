@@ -40,7 +40,6 @@
 另有：参赛作品简介 [`作品简介.md`](deliverables/作品简介.md) / [`.docx`](deliverables/作品简介.docx) ·
 展示 PPT [`OH-CoBid-展示PPT.pptx`](deliverables/OH-CoBid-展示PPT.pptx)（18 页）·
 可安装应用 [`terminal-signed.hap`](deliverables/OH-CoBid-Lite-terminal-signed.hap)（见 [`HAP-INSTALL.md`](deliverables/HAP-INSTALL.md)）。
-
 仓库 `https://atomgit.com/zhichen1024/OH-CoBid-Lite`（账号 `zhichen1024`）。
 
 ---
@@ -51,8 +50,7 @@
 交叉检查因此形同虚设：三个 Agent 说同一句话，相当于一个人说了三遍。
 
 这是分布式系统里最古老的一次假设失效：**多数一致不等于正确**。
-只不过这次的原因不是有人作恶，而是参与者失去了多样性 ——
-而它失效的代价，是**错误答案被执行**。
+这次的原因不是有人作恶，而是参与者失去了多样性，代价是**错误答案被执行**。
 
 所以这个项目不做「让 Agent 多讨论几轮」，做的是**给异议一条能约束执行的完整生命周期**。
 
@@ -67,20 +65,17 @@
 ```bash
 python tools/presubmit.py                          # 49 项闸门，约 200 秒，零 API
 python tools/demo_vdr.py                           # 一条异议的生命周期，离线
-python tools/replay_self_prove.py                   # 端侧自证重放，零凭据
-pytest tests/test_vdr_behavior_conformance.py -q    # 跨语言行为一致性（需 node / zig）
+python tools/replay_self_prove.py                  # 端侧自证重放，零凭据
+pytest tests/test_vdr_behavior_conformance.py -q   # 跨语言行为一致性（需 node / zig）
 ```
 
-可安装的包：
+可安装的包（大小与 sha256 前 8 / 后 4）：
 
-| 文件 | 大小 | sha256（前 8 / 后 4） |
-| --- | ---: | --- |
-| [`OH-CoBid-Lite-terminal-signed.hap`](deliverables/OH-CoBid-Lite-terminal-signed.hap) | 3,102,301 字节 | `7ebf0a41…3b9a` |
-| [`OH-CoBid-Lite-terminal-unsigned.hap`](deliverables/OH-CoBid-Lite-terminal-unsigned.hap)（仅复现构建） | 2,960,851 字节 | `ea8b595f…2914` |
+[`terminal-signed.hap`](deliverables/OH-CoBid-Lite-terminal-signed.hap) 3,102,301 字节（sha256 `7ebf0a41…3b9a`）·
+[`terminal-unsigned.hap`](deliverables/OH-CoBid-Lite-terminal-unsigned.hap) 2,960,851 字节（sha256 `ea8b595f…2914`，仅复现构建）
 
 <details>
 <summary>在有设备的环境里跑</summary>
-
 ```bash
 hdc install deliverables/OH-CoBid-Lite-terminal-signed.hap
 hdc shell aa start -a EntryAbility -b com.ohcobid.lite.terminal
@@ -90,8 +85,12 @@ hdc shell snapshot_display -f /data/local/tmp/x.jpeg
 hdc file recv /data/local/tmp/x.jpeg shot.jpeg
 ```
 
-设备侧自己算、自己判：贪心选 4 件总值 155，自己的 DP 重算最优 175，判非最优。
-判定不读标准答案，`python tools/check_no_expected_read.py` 输出 `真读次数 : 0`。
+点下去会发生什么：设备内跑一道背包题（若干物品各有重量与价值，在重量上限内求最大总价值）。
+Agent 用贪心给出「选 4 件、总价值 155」，设备侧用动态规划重算出最优是 175，
+于是判这条答案非最优、抛异议，决策停在 `lock_disputed` 而不是执行。
+
+关键是设备没有偷看答案：它靠重算来判定，不读 `task.expected`，
+所以 `python tools/check_no_expected_read.py` 输出 `真读次数 : 0`。
 
 </details>
 
