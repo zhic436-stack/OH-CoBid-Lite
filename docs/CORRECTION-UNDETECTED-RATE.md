@@ -1,6 +1,7 @@
 # 更正：『未被发现的错误率 = 0』是恒等式，不是实验发现
 
-> 本条更正：我核实后**确认评审是对的**，之前的表述有严重问题。
+> 本文更正一处表述：之前写「未被发现的错误率 = 0」当成实验发现，
+> 它其实是恒等式 —— checker 与评分器同源，必然如此。
 > 涉及文件：`README.md` 首屏与难题集段、`docs/ATTRIBUTION.md`、`docs/architecture/WHY-THIS-WORKS.md`、`docs/evidence/CLAIM-EVIDENCE-MATRIX.md`。
 
 ## 一、问题是什么

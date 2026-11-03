@@ -1,8 +1,9 @@
-# 故障注入账本闭合（评审后补）
+# 故障注入账本闭合
 
-> 评审指出：「`detected=6` 但 `resolved+unresolved=4`，有 2/6 去向没交代；
-> 且『解决 1/3』只报了 validator 口径，违反了自己预登记的 `reading_rule`。」
-> **这一条必须闭合，否则是诚信观感问题。**
+> 账本原来对不上：`detected=6`，但 `resolved + unresolved = 4`，**2/6 的去向没交代**；
+> 且「解决 1/3」只报了 validator 口径，违反自己预登记的 `reading_rule`。
+>
+> 本文把这 2 条的去向查清并补上。
 
 数据源：`results/fault_injection_v1/verdict.json`（15 行 = 3 类故障 × 5 次运行）
 
