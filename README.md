@@ -100,7 +100,7 @@ Agent 用贪心给出「选 4 件、总价值 155」，设备侧用动态规划�
 
 | 维度 | 分值 | 我们拿什么回应 |
 | --- | ---: | --- |
-| **功能完整性与实现难度** | 40 | **481 个文件 / 102,726 行**，八个模块全部跑通（分层明细见「口径与算法」）。四个真难点见 [`IMPLEMENTATION-DIFFICULTY`](docs/IMPLEMENTATION-DIFFICULTY.md) |
+| **功能完整性与实现难度** | 40 | **481 个文件 / 102,747 行**，八个模块全部跑通（分层明细见「口径与算法」）。四个真难点见 [`IMPLEMENTATION-DIFFICULTY`](docs/IMPLEMENTATION-DIFFICULTY.md) |
 | **技术创新性** | 30 | 三项核心机制，外加与常见协商方式的逐维机制差异：[`INNOVATION-COMPARISON`](docs/architecture/INNOVATION-COMPARISON.md) |
 | **性能优化与稳定性** | 20 | 编解码下沉 C：同一帧 199 ns 对 6,030 ns（30.3x）；设备内 22,599 帧每秒；并发状态迁移 10,000 轮零损坏；框架本体单线程、占满一个核的 92~97%（不靠并行）、RSS 恒定 31.5 MB、8 Agent 时单轮 P50 0.92 ms |
 | **工程规范性** | 10 | 49 项自动化闸门（零 API、约 200 秒）、889 项测试、272 项 C 宿主测试过 ASan/UBSan、TLA+/TLC 穷尽 440 个可达状态 |
