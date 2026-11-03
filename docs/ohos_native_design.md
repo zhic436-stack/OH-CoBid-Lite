@@ -1,27 +1,18 @@
 # 把 OpenHarmony 的能力用起来（而不只是"适配"）
 
-> ## 2026-10-26 更新：本文的「现状」一节已经过时，但结论仍然成立
->
-> 下面第一节写的是 **2026-10 上旬**的状态：那时我们确实只用了两项能力（软总线 + 设备发现），
-> 「把鸿蒙当成一根网线」这个批评在当时是对的。
->
-> **现在不一样了**：到 2026-10-26，鸿蒙侧已经用到 **18 个 API 家族**（逐行口径，见 `docs/evidence/OHOS-SCOREBOARD.md`）、**17 处运行级（L3）验证**，
-> 包括 `@ohos.net.socket`（TCP 桥 server + client）、`@ohos.distributedDeviceManager`、
-> `@kit.CryptoArchitectureKit`（SHA-512 驱动 MT19937）、`@ohos.abilityAccessCtrl`（权限）、
-> `hiLog` / `hiTraceChain` / `hiTraceMeter` / `hiAppEvent` 等。逐项证据见
-> `docs/evidence/OHOS-SCOREBOARD.md`。
->
-> **但第五节提的那三项确实仍未落地**（设备画像进 Bid、分布式任务调度、分布式数据管理），
-> 这一点没有变，所以本文作为「下一步该往哪走」的设计文档仍然有效。
->
-> 读的时候：**第一节当历史看，第五节当现状看。**
+> **鸿蒙侧现在用到 18 个 API 家族**（逐行口径见 `docs/evidence/OHOS-SCOREBOARD.md`）、
+> **17 处运行级（L3）验证**：`@ohos.net.socket`（TCP 桥 server + client）、
+> `@ohos.distributedDeviceManager`、`@kit.CryptoArchitectureKit`（SHA-512 驱动 MT19937）、
+> `@ohos.abilityAccessCtrl`（权限）、`hiLog` / `hiTraceChain` / `hiTraceMeter` / `hiAppEvent` 等。
+> **三项设计仍未落地**（设备画像进 Bid、分布式任务调度、分布式数据管理），
+> 所以本文是「下一步该往哪走」的设计文档 —— 第一节是起点，第五节是当前状态。
 
 > **这份文档回答一个问题**：如果我们的贡献只是"在鸿蒙上跑了个多 Agent 系统"，
 > 那换成 Linux 也能跑，凭什么说是**面向 OpenHarmony** 的方案？
 
 ---
 
-## 一、现状（**2026-10 上旬**）：那时我们只用了鸿蒙的两项能力
+## 一、起点：2026-10 上旬的状态
 
 | 能力 | 是否使用 | 用在哪 |
 | --- | --- | --- |
@@ -134,7 +125,7 @@ Allocation 选出 agent_B
 
 ---
 
-## 五、诚实的前提：这三项都还没落地
+## 五、三项的当前状态
 
 | 项 | 状态 |
 | --- | --- |
