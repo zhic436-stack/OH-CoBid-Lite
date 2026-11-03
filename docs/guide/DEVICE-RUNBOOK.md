@@ -69,4 +69,4 @@ python tools/dashboard_v2_server.py --host 0.0.0.0 --port 8001 2>&1 | Tee-Object
 
 ## 四、可选：装成 App（需要你的华为账号签名）
 
-见 [`ohos-app/README-BUILD.md`](../../ohos-app/README-BUILD.md)（DevEco 自动签名 → 出 HAP → `hdc install`）。
+见 [`ohos-app/README.md`](../../ohos-app/README.md)（DevEco 自动签名 → 出 HAP → `hdc install`）。

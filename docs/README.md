@@ -1,6 +1,6 @@
 # 文档索引
 
-`docs/` 下共 162 篇（含子目录）。分五层：
+`docs/` 下共 161 篇（含子目录）。分层如下，顶层那 66 份按主题列在下面。
 
 | 目录 | 篇数 | 内容 |
 |---|---:|---|
@@ -8,69 +8,102 @@
 | [`review/`](review/README.md) | 6 | 证据总表、命题对照、十个文件导览 |
 | [`architecture/`](architecture/README.md) | 15 | 架构、机制、创新对比、形式化、边界 |
 | [`evidence/`](evidence/README.md) | 16 | 每个结论的出处与原始数据 |
-| [`process/`](process/README.md) | 42 | 开发过程记录（任务日志、评审应答、演练材料）|
-| 顶层 | 72 | 专题文档 |
+| [`process/`](process/README.md) | 50 | 开发过程记录（任务日志、评审应答、演练材料）|
+| 本目录（顶层） | 66 | 下列各表 |
 
 ---
 
-## 机制与创新
+## 先读这几份
+
+| 文档 | 内容 |
+|---|---|
+| [`REPO-INTRO.md`](REPO-INTRO.md) | 仓库简介（平台描述栏那版） |
+| [`SCENARIO-30S.md`](SCENARIO-30S.md) | 30 秒讲清这件事 |
+| [`SUBMISSION-INTRO-2000.md`](SUBMISSION-INTRO-2000.md) | 作品简介（约 1900 字） |
+| [`FAQ.md`](FAQ.md) | 常见问题 |
+| [`REPO-LAYOUT.md`](REPO-LAYOUT.md) | 仓库为什么长这样，`engine/` 那一大块是什么 |
+| [`EXECUTION-STATUS.md`](EXECUTION-STATUS.md) | 五个阶段的完成情况与证据 |
+| [`ROADMAP.md`](ROADMAP.md) | 路线图：做到哪、还剩什么 |
+| [`OPEN-ITEMS.md`](OPEN-ITEMS.md) | 未决清单，每条写明当前状态 |
+
+## 机制与设计
+
+| 文档 | 内容 |
+|---|---|
+| [`PROTOCOL.md`](PROTOCOL.md) | 协议说明：帧格式、状态机、F1–F5 故障分类 |
+| [`FRAMEWORK-LAYER.md`](FRAMEWORK-LAYER.md) | 共享包 `@ohcobid/framework` 这一层到底是什么 |
+| [`FIVE-LAYER-STACK.md`](FIVE-LAYER-STACK.md) | 五层技术链路，逐层对到真实代码 |
+| [`IMPLEMENTATION-DIFFICULTY.md`](IMPLEMENTATION-DIFFICULTY.md) | 实现难度：难在哪，含规模明细 |
+| [`IMPLEMENTATION-NOTES.md`](IMPLEMENTATION-NOTES.md) | 实现细节与硬点清单 |
+| [`ATTRIBUTION.md`](ATTRIBUTION.md) | 收益归因：提升来自哪个机制 |
+| [`ATTRIBUTION-SPLIT.md`](ATTRIBUTION-SPLIT.md) | 归因拆开写：选择收益 ≠ 检测收益 |
+| [`EXPERIMENT-SPEC.md`](EXPERIMENT-SPEC.md) | 实验规范 |
+| [`UNANSWERABLE-TASKSET.md`](UNANSWERABLE-TASKSET.md) | 不可解题集：信息不足时应当拒答 |
+| [`ARCHIVED-SUPERSESSION.md`](ARCHIVED-SUPERSESSION.md) | 归档之后又有新证据怎么办 |
+| [`DIAGRAMS.md`](DIAGRAMS.md) | 三张图 |
+| [`AI-COMPANY-VISION.md`](AI-COMPANY-VISION.md) | 设计纲要：为什么这样组织多个 Agent |
+
+## 鸿蒙与设备
 
 | 文档 | 内容 |
 |---|---|
 | [`HARMONYOS-ROLE.md`](HARMONYOS-ROLE.md) | 鸿蒙端在系统里承担什么角色 |
-| [`architecture/ARCHITECTURE-TWO-DIAGRAMS.md`](architecture/ARCHITECTURE-TWO-DIAGRAMS.md) | 两张架构图 |
-| [`architecture/INNOVATION-COMPARISON.md`](architecture/INNOVATION-COMPARISON.md) | 与常见多 Agent 协商方式的逐维差异 |
-| [`CROSS-IMPLEMENTATION-CONFORMANCE.md`](CROSS-IMPLEMENTATION-CONFORMANCE.md) | Python 与 ArkTS 对同一条规则的结论 |
-| [`ATTRIBUTION.md`](ATTRIBUTION.md) | 收益归因：提升来自哪个机制 |
-| [`IMPLEMENTATION-DIFFICULTY.md`](IMPLEMENTATION-DIFFICULTY.md) | 实现难度的四个具体来源 |
+| [`HARMONYOS-EVIDENCE.md`](HARMONYOS-EVIDENCE.md) | 鸿蒙侧证据清单（一页看全） |
+| [`OHOS-NATIVE-DESIGN.md`](OHOS-NATIVE-DESIGN.md) | 把 OpenHarmony 的能力用起来（不只是适配） |
+| [`OHOS-TASK-SET.md`](OHOS-TASK-SET.md) | 鸿蒙多设备任务集 |
+| [`OPENHARMONY-BASE-PLAN.md`](OPENHARMONY-BASE-PLAN.md) | 命题底座可行性评估与本机构建机方案 |
+| [`SDK-AND-RUNTIME.md`](SDK-AND-RUNTIME.md) | 编译 SDK 与运行时镜像：三组数字，不是一组 |
+| [`DSOFTBUS-API-USAGE.md`](DSOFTBUS-API-USAGE.md) | DSoftBus 桥调用了哪些系统 API |
+| [`QEMU-ENVIRONMENT.md`](QEMU-ENVIRONMENT.md) | QEMU 环境三件套：镜像 / 启动 / 日志 |
+| [`TRANSPORT-BASE-FREEZE-V1.0.md`](TRANSPORT-BASE-FREEZE-V1.0.md) | 通信底座冻结 v1.0 |
+| [`HAP-SIGNING.md`](HAP-SIGNING.md) | HAP 签名：做到了哪一步、卡在哪 |
+| [`DELIVERABLE-HAP-SYNCED.md`](DELIVERABLE-HAP-SYNCED.md) | 交付包里的 HAP 是否含当前功能 |
+| [`CROSS-DEVICE-VDR-LOOP.md`](CROSS-DEVICE-VDR-LOOP.md) | 跨设备 VDR 闭环：真实双设备 |
+| [`DISCONNECT-RECONNECT-VERIFIED.md`](DISCONNECT-RECONNECT-VERIFIED.md) | 断连、重连与节点退出实测 |
+| [`END-TO-END-TRACE.md`](END-TO-END-TRACE.md) | 一次运行里每一步跑在哪里 |
+| [`DEVICE-GAP-LEDGER.md`](DEVICE-GAP-LEDGER.md) | 真机会多验证什么 |
 
-## 数据与实验
+## 结果与口径
 
 | 文档 | 内容 |
 |---|---|
-| [`evidence/NUMBER-PROVENANCE.md`](evidence/NUMBER-PROVENANCE.md) | 每个数字的出处与算法 |
-| [`MAIN-EXPERIMENT-TWO-RUNS.md`](MAIN-EXPERIMENT-TWO-RUNS.md) | 主实验的两套 900 次配置 |
+| [`RESULT-SCOPES.md`](RESULT-SCOPES.md) | 结果口径的三层分级 |
+| [`MAIN-EXPERIMENT-TWO-RUNS.md`](MAIN-EXPERIMENT-TWO-RUNS.md) | 主实验是两套 900 次运行，数字不同 |
+| [`HARD20-FIVE-ARM.md`](HARD20-FIVE-ARM.md) | 难题集 20 题的五组对比 |
 | [`PER-TASK-MATRIX-AND-ABLATION.md`](PER-TASK-MATRIX-AND-ABLATION.md) | 逐题矩阵与剔除后重算 |
-| [`HARD20-FIVE-ARM.md`](HARD20-FIVE-ARM.md) | 难题集五组对比 |
+| [`PER-CATEGORY-BREAKDOWN.md`](PER-CATEGORY-BREAKDOWN.md) | 按任务类别拆分：100% 集中在哪 |
+| [`RESOURCE-MATRIX-BOOTSTRAP.md`](RESOURCE-MATRIX-BOOTSTRAP.md) | resource 两题的贡献有多大 |
 | [`EXTERNAL-BENCHMARK-GSM8K.md`](EXTERNAL-BENCHMARK-GSM8K.md) | 外部基准 GSM8K 前 20 题 |
-| [`NO-EXPECTED-VALIDATION.md`](NO-EXPECTED-VALIDATION.md) | 不读标准答案的校验：能发现什么 |
-| [`ADVERSARIAL-VALIDATION.md`](ADVERSARIAL-VALIDATION.md) | 对抗测试集与两个独立校验器 |
 | [`COST-LATENCY.md`](COST-LATENCY.md) | 成本、延迟与可靠性 |
 | [`PERFORMANCE-STABILITY.md`](PERFORMANCE-STABILITY.md) | 设备侧性能与稳定性 |
+| [`TEST-COVERAGE.md`](TEST-COVERAGE.md) | 测试覆盖率 |
+| [`DATA-COVERAGE-AUDIT.md`](DATA-COVERAGE-AUDIT.md) | 仓库里到底有哪些实验产物 |
+| [`EXPERIMENT-METADATA-SELFPROOF.md`](EXPERIMENT-METADATA-SELFPROOF.md) | 实验元数据：有什么、缺什么 |
+| [`PHASE2A-REGISTRATION.md`](PHASE2A-REGISTRATION.md) | Phase 2-A 预登记 |
+| [`PHASE2A-REPORT.md`](PHASE2A-REPORT.md) | Phase 2-A 报告 |
 
-## 鸿蒙与原生层
-
-| 文档 | 内容 |
-|---|---|
-| [`HARMONYOS-EVIDENCE.md`](HARMONYOS-EVIDENCE.md) | 鸿蒙侧证据清单 |
-| [`DSOFTBUS-API-USAGE.md`](DSOFTBUS-API-USAGE.md) | DSoftBus 桥调用了哪些系统 API |
-| [`FRAMEWORK-LAYER.md`](FRAMEWORK-LAYER.md) | `@ohcobid/framework` 这一层是什么 |
-| [`OHOS-TASK-SET.md`](OHOS-TASK-SET.md) | 鸿蒙多设备任务集 |
-| [`HAP-SIGNING.md`](HAP-SIGNING.md) | HAP 签名做到了哪一步 |
-| [`FIVE-LAYER-STACK.md`](FIVE-LAYER-STACK.md) | 五层技术链路逐层对到代码 |
-| [`END-TO-END-TRACE.md`](END-TO-END-TRACE.md) | 一次运行里每一步跑在哪里 |
-
-## 边界与未决
+## 安全与验证
 
 | 文档 | 内容 |
 |---|---|
-| [`OPEN-ITEMS.md`](OPEN-ITEMS.md) | 未决清单，每条写明当前状态 |
-| [`DEVICE-GAP-LEDGER.md`](DEVICE-GAP-LEDGER.md) | 真机会多验证什么 |
-| [`THREAT-MODEL.md`](THREAT-MODEL.md) | 威胁模型 |
-| [`CORRECTION-UNDETECTED-RATE.md`](CORRECTION-UNDETECTED-RATE.md) | 「未被发现的错误率 = 0」是恒等式，不是实验发现 |
+| [`THREAT-MODEL.md`](THREAT-MODEL.md) | 威胁模型：哪些攻击防住了、哪些没有 |
+| [`SECURITY.md`](SECURITY.md) | 部署安全与故障可诊断性 |
+| [`ADVERSARIAL-VALIDATION.md`](ADVERSARIAL-VALIDATION.md) | 对抗测试集与两个独立校验器 |
+| [`NO-EXPECTED-VALIDATION.md`](NO-EXPECTED-VALIDATION.md) | 不读标准答案的校验：能发现什么 |
+| [`SAFETY-UTILITY.md`](SAFETY-UTILITY.md) | 安全性与可用性的量化权衡 |
+| [`VDR-THRESHOLD-SENSITIVITY.md`](VDR-THRESHOLD-SENSITIVITY.md) | 阻断阈值 0.6 的敏感性分析 |
+| [`FAULT-INJECTION-LEDGER.md`](FAULT-INJECTION-LEDGER.md) | 故障注入账本闭合 |
+| [`UNDETECTED-ERROR-TWO-DENOMINATORS.md`](UNDETECTED-ERROR-TWO-DENOMINATORS.md) | 未检出错误的两个分母 |
+| [`CORRECTION-UNDETECTED-RATE.md`](CORRECTION-UNDETECTED-RATE.md) | 「未被发现 = 0」是恒等式，不是发现 |
+| [`EVIDENCE-FIELD-EXPLAINERS.md`](EVIDENCE-FIELD-EXPLAINERS.md) | r191 记录的三个易误读字段 |
+| [`SINGLE-AGENT-VS-MULTI-AGENT.md`](SINGLE-AGENT-VS-MULTI-AGENT.md) | 单 Agent vs 多 Agent：能说什么 |
+| [`CROSS-IMPLEMENTATION-CONFORMANCE.md`](CROSS-IMPLEMENTATION-CONFORMANCE.md) | Python 与 ArkTS 对同一规则的结论 |
 
-## 工程与合规
+## 工程
 
 | 文档 | 内容 |
 |---|---|
-| [`review/COMPETITION-EVIDENCE-MATRIX.md`](review/COMPETITION-EVIDENCE-MATRIX.md) | 七个评审维度，每格指到文件、命令、原始数据 |
-| [`review/PROPOSITION-COMPLIANCE.md`](review/PROPOSITION-COMPLIANCE.md) | 与赛事命题的逐条对照 |
-| [`review/TEN-FILE-TOUR.md`](review/TEN-FILE-TOUR.md) | 用十个文件讲完这个项目 |
-| [`REPRODUCE.md`](../REPRODUCE.md) | 从零复现 |
-| [`FAQ.md`](FAQ.md) | 常见问题 |
-
-## 过程记录
-
-放在 [`process/`](process/README.md)：任务日志（A / B / C / D / F / 3B 系列）、
-评审应答、演示演练材料。按日期与任务编号组织，用于追溯每一条结论是什么时候、
-在什么证据下得出的。
+| [`PRE-COMMIT-HOOK.md`](PRE-COMMIT-HOOK.md) | 提交前闸门怎么挂 |
+| [`ATOMGIT-REPO-SETTINGS.md`](ATOMGIT-REPO-SETTINGS.md) | 仓库简介、标题、话题的文案 |
+| [`RETROSPECTIVE.md`](RETROSPECTIVE.md) | 跨平台复现踩过的坑 |
+| [`VIDEO-FRAME-AUDIT.md`](VIDEO-FRAME-AUDIT.md) | 演示视频逐帧检查与修复清单 |
