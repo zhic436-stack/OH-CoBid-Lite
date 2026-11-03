@@ -80,7 +80,7 @@ HUMAN_TASKS = [
     ("把官方模板套上", "模板在腾讯文档；`docs/review/PPT-TEMPLATE-CONTENT.md` 有可抄的内容"),
     ("给 PPT 配图", "图在 `docs/assets/` 与 `docs/evidence/`；放哪张是设计决定"),
     ("录演示视频", "5 张点击截图与分镜脚本都有（`deliverables/视频脚本.md`）"),
-    ("练一遍 PITCH-5MIN", "`docs/PITCH-5MIN.md`，285 秒，含 5 个预设问题"),
+    ("练一遍 PITCH-5MIN", "`docs/process/prep/PITCH-5MIN.md`，285 秒，含 5 个预设问题"),
     ("在报名系统里逐项确认格式", "字数限制、文件格式、命名要求 —— 以它为准"),
     ("决定交哪套材料", "`deliverables/*.md` 是当前版；`converged-submission-rc2/` 是旧包"),
 ]

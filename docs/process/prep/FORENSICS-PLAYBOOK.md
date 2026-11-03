@@ -218,4 +218,4 @@ hdc file recv /data/local/tmp/s.jpeg /tmp/shot.jpeg
 sha256sum deliverables/OH-CoBid-Lite-terminal-unsigned.hap
 ```
 
-**完整原始记录见 [`evidence/emulator-live-20261025-1300.txt`](evidence/emulator-live-20261025-1300.txt)**（2.3 KB）。
+**完整原始记录见 [`evidence/emulator-live-20261025-1300.txt`](../../evidence/emulator-live-20261025-1300.txt)**（2.3 KB）。

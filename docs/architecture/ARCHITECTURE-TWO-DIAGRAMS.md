@@ -169,5 +169,5 @@
 | [`OHOS-SCOREBOARD.md`](../evidence/OHOS-SCOREBOARD.md) | 6 个 API / 23 个调用点 / 验证深度 |
 | [`ADAPTATION-EVIDENCE.md`](../evidence/ADAPTATION-EVIDENCE.md) | 五列表 + L1–L4 深度 |
 | [`INNOVATION-LAYER.md`](INNOVATION-LAYER.md) | 创新在哪一层（先说不层） |
-| [`FORENSICS-PLAYBOOK.md`](../FORENSICS-PLAYBOOK.md) | 现场取证四幕 |
+| [`FORENSICS-PLAYBOOK.md`](../process/prep/FORENSICS-PLAYBOOK.md) | 现场取证四幕 |
 | `evidence/ohos-build-20261025.log` | 14 个类型错误的原始输出 |
