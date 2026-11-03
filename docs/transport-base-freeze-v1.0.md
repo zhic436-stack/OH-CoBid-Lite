@@ -4,9 +4,8 @@
 **验证提交：`ff9af2c` `fix(bridge): normalize payload length across softbus and tty framing`**
 **Git tag：`bridge-channel-v1.0-verified`**
 
-> **2026-10-28 更正：本文及另外十余份文档里写的 `cb285c3` 已不可检出。**
->
-> 那个 hash 是**历史重写之前**的编号。重写后同一个提交的 hash 是 **`ff9af2c`** ——
+> **关于两个 hash**：早期文档里写的 `cb285c3` 是历史重写之前的编号，现在检不出。
+> 同一个提交重写后的 hash 是 **`ff9af2c`** ——
 > 证据是三项都对得上：
 >
 > | 项 | 值 |
