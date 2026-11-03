@@ -35,7 +35,7 @@
 
 | # | 主张 | 怎么核 |
 | --- | --- | --- |
-| 8 | **48 项提交前检查全过**（含 889 项单测） | `python tools/presubmit.py` |
+| 8 | **49 项提交前检查全过**（含 889 项单测） | `python tools/presubmit.py` |
 | 9 | **32 条头条数字**从原始文件重算 | `python tools/verify_headline_numbers.py` |
 | 9.5 | **三套实现的锁定判定行为一致**（5 组生命周期 × 3 实现 = 15 条） | `pytest tests/test_vdr_behavior_conformance.py -q` |
 | 10 | **异议状态机没有非法迁移**（TLA+/TLC 440 个可达状态穷尽） | `cd docs/formal && java -cp tla2tools.jar tlc2.TLC -config ohcobid_vdr.cfg ohcobid_vdr.tla` |
@@ -61,7 +61,7 @@
 
 ## 附：这个仓库自己怎么保证没糊弄
 
-- **41 项提交前检查**，从干净 clone 一条命令全过（`python tools/presubmit.py`）；
+- **49 项提交前检查**，从干净 clone 一条命令全过（`python tools/presubmit.py`）；
 - **数字不手写**：32 条头条数字每条都从原始文件重算，对不上就红；
 - **同一指标在所有文档里必须同值**（`check_metric_uniformity`）；
 - **交付物不许比源文件旧**（docx / HAP 都有新鲜度闸门）；

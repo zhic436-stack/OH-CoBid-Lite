@@ -382,6 +382,7 @@ readiness selftest 重跑 R1/R2/R3 = PASS、`audit_complete=True`、`unverifiabl
    落地方式＝两臂前后各取一次 policy 内容哈希，不一致 ⇒ 该次 canary 判 INVALID（**不重跑掩盖**）。
 
 **后果预先声明**：canary 的用途是**发现灾难**，不是测量收益；单 run 每臂只能算观察，不能算因果。
+
 ## 9. 装配层 V1–V5：**全 PASS**（2026-09-25，0 次模型调用）
 
 分工（用户评审确认）：**机制层**（`epoch_state` + `verify_l3_v1_v5.py`）验「状态算得对不对」；

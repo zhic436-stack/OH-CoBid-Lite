@@ -8,6 +8,7 @@
 ## 零、口径声明（先读这一节）
 
 > 这一节是 `docs/process/external-review-summary.md` 第 3.2 条承诺过的那份「全局声明」。
+
 ### 1. `correct` / `task_success_rate` 不循环
 
 `correct` = **答案与 `expected`（真值）比较**的结果。`expected` 不是本项目产出的，

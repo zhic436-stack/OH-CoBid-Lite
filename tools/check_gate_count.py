@@ -57,18 +57,39 @@ import presubmit  # noqa: E402
 #: 这已经是第三次踩同一个坑（前两次是「N 个 API」与「覆盖率」）：
 #: **不带口径的模式会把「不同问题」当成「同一问题的两个答案」。**
 PATTERNS = (
-    re.compile(r"(\d+)\s*道提交前闸门"),
-    re.compile(r"(\d+)\s*道闸门"),
-    re.compile(r"presubmit\.py[^\n]{0,40}?→\s*\**\s*(\d+)\s*项"),
+    # 「48 道闸门」「48 项闸门」「48 项提交前检查」「48 项自动化闸门」都是同一件事。
+    #
+    # 2026-11-04 补：原来只认「N **道**闸门」，而仓库里的实际写法几乎都是
+    # 「N **项**闸门」—— 于是 13 处写着旧数（48，实际 49）时，这条闸门报
+    # 「所有文档都等于 49」。**检查器自己给了一个假通过。**
+    # 加/删闸门之后必须能红，否则这条检查等于没有。
+    # 末尾的 lookahead 排除「48 项检查加 1 次全量测试 / + 1 次」这种**子计数**：
+    # 那里的 48 是「闸门数」，不是「总项数」，报它会变成误报。
+    # 「闸门」单独出现就算；「检查」必须带「提交前」，
+    # 否则会把「16 项检查全过」（那是 C 宿主测试）算成闸门数。
+    re.compile(r"(\d+)\s*(?:道|项)\s*(?:自动化)?\s*闸门"
+               r"(?!\s*(?:\+|加)\s*1\s*次)"),
+    re.compile(r"(\d+)\s*项\s*(?:自动化\s*)?提交前\s*检查"
+               r"(?!\s*(?:\+|加)\s*1\s*次)"),
+    re.compile(r"gates-(\d+)"),
+    # 附带一句命令、紧跟着说「N 项」的，也是同一件事
+    re.compile(r"presubmit\.py[^\n]{0,60}?(\d+)\s*项"),
 )
 
 
 def _docs() -> list[Path]:
+    """所有对外文档（`docs/` 递归、排除 `docs/process/`；`deliverables/` 顶层）。"""
     out = [ROOT / "README.md"]
     for d in ("docs", "deliverables"):
         p = ROOT / d
-        if p.is_dir():
-            out.extend(sorted(p.glob("*.md")))
+        if not p.is_dir():
+            continue
+        for fp in sorted(p.rglob("*.md")):
+            rel = fp.relative_to(ROOT).as_posix()
+            # 过程记录与开发日志不算「对外文档」—— 那里可以留历史数
+            if rel.startswith(("docs/process/", "engine/")):
+                continue
+            out.append(fp)
     return [p for p in out if p.is_file()]
 
 

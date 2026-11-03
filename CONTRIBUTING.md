@@ -3,6 +3,7 @@
 - 提交前跑 `python tools/presubmit.py`（48 项，零 API）；它不过就不要提 PR。
 - 安全问题请按 [`SECURITY.md`](SECURITY.md) 的方式报告，不要开在公开 issue 里。
 - 提 issue 请带上：命令、期望、实际输出，以及 `git rev-parse --short HEAD`。
+
 ## 本地测试环境
 
 仓库零运行时依赖（`dependencies = []`），pytest 只在 `dev` 可选依赖里，因此**不需要安装项目本身**。
@@ -21,6 +22,7 @@ python tools/check_links.py
    必须重算 `MANIFEST.json`，否则体检会失败。
 2. 若你的环境里 `python -m pytest` 报 `No module named pytest`，说明用的是没装开发依赖的解释器；换用装了 `pytest>=8` 的那个即可
    （本机记录：`D:\python\python.exe` 带 pytest 9.1.1）。
+
 ### 跑全量测试会"很慢"，不是挂死
 
 `tests/test_bridge_channel_evidence.py` 里有一组测试会启动子进程并 `communicate(timeout=120)`，
@@ -35,6 +37,7 @@ python -m pytest -q
 ```
 
 **不要给全量加 `--timeout`**：Windows 上 `pytest-timeout` 的 thread 法会卡在 `threading._handle.join()` 不返回，整个套件会看起来像挂死（我们实测过）。`pytest-timeout` 留在 dev 依赖里只是备用，别写进主命令。 # 注：不要加 --timeout，Windows 上 pytest-timeout 会卡在 join 不返回
+
 ### 跑真实模型实验：不要用 `--limit 0`
 
 实测 `--limit 0`（一次跑全量）会卡在网络等待里不动；用**切片数据集 + `--limit N`** 分批跑则稳定：

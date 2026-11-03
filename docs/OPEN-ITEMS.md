@@ -132,6 +132,7 @@ G3 把「引用坏句子做删除指令」当强主张）。**它们不阻断交
 - G1 只查**精确数字串**是否在 `claims.json` 里，**不查语义**；
 - 基线一旦生成，**旧红灯永远沉默** —— 这是取舍，不是解决；
 - **基线文件必须随仓库走**（`docs/preflight-baseline.json`），否则闸门失效。
+
 ## 已知不稳定测试（2026-10-25 记录）
 
 **`tests/test_l4_gateway_relay.py::test_relay_routes_cross_device_and_local_messages_without_payload_evidence`**
