@@ -1,0 +1,45 @@
+# 让不同编辑器在这个仓库里保持一致的基本格式。
+# 只写「跨文件必须有共识」的几条；不写个人风格偏好。
+
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{md,markdown}]
+# Markdown 常用两空格缩进列表，行尾空格在表格里有意义，不自动裁
+trim_trailing_whitespace = false
+
+[*.{yml,yaml,json,json5}]
+indent_size = 2
+
+[*.{ets,ts,js}]
+indent_size = 2
+
+[*.{c,h,cpp}]
+indent_size = 4
+
+[*.ps1]
+indent_size = 4
+end_of_line = crlf
+
+[*.{hap,so,png,jpg,jpeg,gif,mp4,pdf,docx,pptx}]
+# 二进制：这些规则不适用
+insert_final_newline = false
+trim_trailing_whitespace = false
+
+# 证据文件是设备原始输出，**换行不许被编辑器改写** —— 改了就不是原始字节了。
+[adapters/ohos/evidence/**]
+end_of_line = unset
+trim_trailing_whitespace = false
+insert_final_newline = false
+
+[docs/evidence/**]
+end_of_line = unset
+trim_trailing_whitespace = false
+insert_final_newline = false
