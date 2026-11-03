@@ -24,7 +24,7 @@
 1. **不主张多 Agent 提高正确率**：四臂成功率同为 0.8667（`results/ablation-2x2-seed0-analysis/2x2-COMPLETE.md`）；
 2. **不主张"源项目不变"**：r191 的运行在源树内**创建了 3 个交付物**（`pyproject.toml`/`src/cli.py`/`tests/test_cli.py`），并产生缓存与字节码；`AUTO_APPLY_TO_SOURCE=false` 只表示**未回写**（见 `docs/EVIDENCE-FIELD-EXPLAINERS.md`，含 `project-diff.patch` 全文）；
 3. **不主张"最终一致 / 无冲突 / 安全执行"**：`MAX_ROUNDS=2`、`budget=3/4`、`reviewer≤4` **只界定轮数/次数上限**，不蕴含这些结论；要主张须**另行给出定义、假设、证明范围与可检验形式**（见 `docs/END-TO-END-TRACE.md` §5）；
-4. **不主张"Agent 运行在鸿蒙设备上"**：设备只做**交互与展示**，服务端记录是硬证据（`deliverables/converged-submission-rc2/DEVICE-RUN-EVIDENCE.md`）；
+4. **不主张"Agent 运行在鸿蒙设备上"**：设备只做**交互与展示**，服务端记录是硬证据（`engine/EVIDENCE-RUNS/`）；
 5. **不提供 token 百分比**：token 效率是**设计目标**，无可靠 A/B 数字。
 
 ---

@@ -5,14 +5,14 @@
 | **24 / 24** | 真实模型上走完完整自主生命周期：全部必需任务 DONE → `PROJECT SUCCESS` → 只读闭包审计 R1–R11 全过；ReviewGate 真实裁决 `[1,1,1,1]`；终态只提交一次 | [`engine/EVIDENCE-RUNS/r191/closure-24of24.log`](engine/EVIDENCE-RUNS/r191/closure-24of24.log) |
 | **709 passed** | `canonical pytest -q`（无 `--ignore`/`skip`） | 同上闭包日志第一行 |
 | **808 字节 / 零丢包** | 跨节点真实通信：DSoftBus 正式 run 中 G3 实发 4 条消息 / 808 字节，`broadcast_drops = 0`，`criteria_passed = true` | [`results/l4-dsoftbus-formal-20261006.json`](results/l4-dsoftbus-formal-20261006.json) |
-| **1 / 8** | 同样成功率下，平均 tokens **170.0 对一轮 Debate 的 1413.4**；调用次数 **1 次对 6 次** | [`RC2-EXPERIMENT-CLAIMS.md`](deliverables/converged-submission-rc2/docs/RC2-EXPERIMENT-CLAIMS.md) |
+| **1 / 8** | 同样成功率下，平均 tokens **170.0 对一轮 Debate 的 1413.4**；调用次数 **1 次对 6 次** | [`results/real_5seeds_main.json`](results/real_5seeds_main.json) |
 | **被拦成 `lock_disputed` 的比例** | 全机制：错误一律被拦；单 Agent / 关掉交叉检查：错误不再被拦（ 「未被发现的错误率 0.0000 vs 0.1333」是恒等式，**不能归因给交叉检查的检测能力**） | [`results/ablation-2x2-seed0-analysis/2x2-COMPLETE.md`](results/ablation-2x2-seed0-analysis/2x2-COMPLETE.md) |
-| **真编 → 装机 → 前台运行** | 原生 **ArkTS + ArkUI** 应用（无 WebView）跑在 **OpenHarmony 7.0.0.105 镜像**上；设备侧界面含随包真实快照与服务端访问留证 | [`DEVICE-RUN-EVIDENCE.md`](deliverables/converged-submission-rc2/DEVICE-RUN-EVIDENCE.md) |
+| **真编 → 装机 → 前台运行** | 原生 **ArkTS + ArkUI** 应用（无 WebView）跑在 **OpenHarmony 7.0.0.105 镜像**上；设备侧界面含随包真实快照与服务端访问留证 | [`docs/evidence/ADAPTATION-EVIDENCE.md`](docs/evidence/ADAPTATION-EVIDENCE.md) |
 
 > 边界（与上表同时成立）：`native OpenHarmony 执行未验证`；`单 Agent 成功率与我们相同（0.8667）`；r191 的运行**未回写源项目**（`AUTO_APPLY_TO_SOURCE=false`），但**在源树内创建了 3 个交付物文件**，详见 [`docs/EVIDENCE-FIELD-EXPLAINERS.md`](docs/EVIDENCE-FIELD-EXPLAINERS.md)。
 # 引擎一页说明（协商内核：做了什么、凭什么可信）
 
-> 详细材料：`engine/`（源码/测试/报告/提交材料）· `deliverables/converged-submission-rc2/`（收敛后的提交包，单源口径见其 `SUBMISSION-INDEX.md`）。
+> 详细材料：`engine/`（源码 / 测试 / 报告）· `results/`（实验原始输出）· `deliverables/`（提交材料）。单源口径索引见 [`deliverables/README.md`](deliverables/README.md)。
 
 ## 1. 一句话
 
@@ -149,9 +149,8 @@ CLI 入口形态唯一、每条已解决的异议都要有 `coverage` 指派。
 python -m pytest -q
 
 # 2) 三模式离线演示（不联网、不调模型），收敛提交包内
-cd deliverables/converged-submission-rc2
 python demo/run_demo.py --mode A   # B / C 同理
 ```
 
 > 引擎侧的运行命令与其前置条件见 `engine/README.md` 与 `engine/docs/`；OpenHarmony 侧的 QEMU 复现步骤见
-> `deliverables/converged-submission-rc2/docs/RC2-OHOS-L4-PREREQUISITES.md`。
+> [`docs/architecture/NATIVE-LAYER.md`](docs/architecture/NATIVE-LAYER.md)。

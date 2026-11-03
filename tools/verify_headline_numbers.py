@@ -529,7 +529,6 @@ check("平台名称：非归档文档里不写 HarmonyOS 7",
 #: 白名单：只提到指标名、没有做出主张的文档（测试期望值、纯链接索引）。
 _WHITELIST = {
     "adapters/ohos/verification-checklist.md",   # 上机清单里的指标期望值
-    "docs/process/README-FOR-REVIEWERS.md",              # 只是索引链接
 }
 _WARN2 = ("恒等式", "同函数", "同一个 `run_validator`", "不构成检测能力", "结构保证",
           "两个分母", "分母是全部运行", "分母=全部运行", "错误中未检出")

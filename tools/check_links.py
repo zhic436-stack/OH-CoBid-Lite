@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""仓库体检：死链 / 必需媒体引用 / 提交包清单一致性 / 占位符 / 大文件 / 仓库规模。
+"""仓库体检：死链 / 必需媒体引用 / 占位符 / 大文件 / 仓库规模。
 
 判定分级：
-  致命（CI 失败）—— 死链、必需媒体缺失或未被引用、提交包 MANIFEST 与实际不一致
+  致命（CI 失败）—— 死链、必需媒体缺失或未被引用
   告警（只报告）  —— 占位符、大文件、仓库规模
 
 用法：
@@ -34,7 +34,6 @@ REQUIRED_MEDIA = [
     # 改成当前版，并对旧稿加「存在即可、不强制」的处理（不在这里列）。
     "deliverables/OH-CoBid-展示PPT.pptx",
 ]
-PKG_DIR = os.path.join(ROOT, "deliverables", "converged-submission-rc2")
 BIG_FILE_MB = 3.0
 
 
@@ -233,28 +232,12 @@ def repo_scale():
     return len(tracked), top_dirs
 
 
-def manifest_check():
-    """提交包 MANIFEST 与磁盘实际文件必须一一对应（致命项）。"""
-    man = os.path.join(PKG_DIR, "MANIFEST.json")
-    if not os.path.isfile(man):
-        return []
-    try:
-        data = json.load(open(man, encoding="utf-8-sig"))
-    except Exception as e:
-        return [{"error": "MANIFEST 解析失败: %s" % e}]
-    issues = []
-    listed = {e.get("path") for e in data.get("files", [])}
-    actual = set()
-    for base, _dirs, files in os.walk(PKG_DIR):
-        for f in files:
-            if f == "MANIFEST.json":
-                continue
-            actual.add(os.path.relpath(os.path.join(base, f), PKG_DIR).replace("\\", "/"))
-    for x in sorted(listed - actual):
-        issues.append({"missing": x})
-    for x in sorted(actual - listed):
-        issues.append({"untracked_in_manifest": x})
-    return issues
+# 2026-11-03 删除 `manifest_check()`：
+#   它核的是「`deliverables/converged-submission-rc2/MANIFEST.json` 与磁盘一致」。
+#   那个包是 RC2 冻结快照，已整个删除（连 `engine/competition-delivery/` 的 4 个旧包）。
+#   原先的实现是 `if not os.path.isfile(man): return []` —— 包不在时**静默通过**，
+#   正是本仓库自己记录过的反模式（「没跑」和「通过」长得一样）。
+#   所以这里不是留一个空函数，而是整个删掉：没有产物，就没有要核的一致性。
 
 
 def main():
@@ -268,13 +251,12 @@ def main():
     placeholders = scan_placeholders(mds)
     big = scan_big_files()
     tracked_count, top_dirs = repo_scale()
-    manifest_issues = manifest_check()
 
     missing_media = [k for k in REQUIRED_MEDIA if not os.path.exists(os.path.join(ROOT, k))]
     unreferenced = [k for k in REQUIRED_MEDIA
                     if os.path.exists(os.path.join(ROOT, k)) and refs[k] == 0]
 
-    fatal = bool(dead or missing_media or unreferenced or manifest_issues)
+    fatal = bool(dead or missing_media or unreferenced)
     warn = bool(placeholders or big or bad_paths)
     # ⚠️ 反引号路径**只警告不致命**。原因见 scan_backtick_paths 的注释：
     # 文档里大量「提到一个文件」并不等于「引用它」，两者从字面上分不开。
@@ -287,7 +269,6 @@ def main():
         "missing_backtick_paths": bad_paths,
         "required_media_missing": missing_media,
         "required_media_unreferenced": unreferenced,
-        "submission_manifest_issues": manifest_issues,
         "placeholders": placeholders,
         "big_files_gt_3mb": big,
         "tracked_file_count": tracked_count,
@@ -309,9 +290,6 @@ def main():
             print("  ✗ 缺文件 %s" % k)
         for k in unreferenced:
             print("  ✗ 没有任何 .md 引用 %s" % k)
-        print("[提交包] 清单与实际不一致 %d 处" % len(manifest_issues))
-        for m in manifest_issues[:10]:
-            print("  ✗ %s" % m)
         print("[占位符] %d 处" % len(placeholders))
         for p in placeholders[:12]:
             print("  · %s 含 %s" % (p["in"], p["token"]))
