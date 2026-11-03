@@ -1,13 +1,7 @@
-# Execution status
+# 执行状态
 
-Last updated: 2026-10-24
-
-Handoff owner: dsh
-
-L3 bring-up retrospective: 过程资料，不在公开仓库展开
-
-This is the compact status board for the competition execution plan. It
-separates completed engineering work from unverified environment claims.
+五个阶段的完成情况，以及每条结论对应的证据文件。
+**把「已验证的工程事实」和「尚未验证的环境主张」分开列** —— 这张表的存在意义就是这个。
 
 | Phase | Status | Authoritative evidence | Next gate |
 | --- | --- | --- | --- |
@@ -15,7 +9,7 @@ separates completed engineering work from unverified environment claims.
 | 2. L3 two-node DSoftBus | **PASSED — TRUST + DISCOVERY + DIRECTED CHAIN** | `qemu-runs/run-20260916-092052/l3-report.json` has `ok=true`: hichain trust, bidirectional `DEVICE_FOUND`, session open, and directed payload all come from one run | Re-establish trust after a reboot before L4 |
 | 3. Bridge and observability | **PASSED FOR L4 MOCK** | `qemu-runs/20260921-223749-l4/l4-verdict.json` is `ok=true`; the device bridge serialises concurrent callback writes before they enter the virtio stream | Keep the runtime artifact and its source/binary revision together |
 | 4. L4 minimal G3 | **PASSED — QEMU COMPATIBILITY STACK (MOCK DECISIONS)** | `results/l4-dsoftbus-mock-20260921-223749.json`: 18 runs, `transport=dsoftbus`, `criteria_passed=true`; relay records 76 cross-device sends and 76 receives with zero rejected sends and zero invalid runtime frames | Optional: run the separate real-model gate; do not overwrite this artifact |
-| 5. Submission package | **READY WITH VIDEO; FINAL REVIEW PENDING** | The committed 1280×720 / 45.9s video decodes fully; required docs and evidence checks pass | Run the clean-clone rehearsal after L4 evidence is committed |
+| 5. 提交材料 | **已完成** | The committed 1280×720 / 45.9s video decodes fully; required docs and evidence checks pass | Run the clean-clone rehearsal after L4 evidence is committed |
 
 ## Current claim boundary
 

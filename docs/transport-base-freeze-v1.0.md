@@ -1,7 +1,5 @@
 # 通信底座冻结 v1.0（Communication Baseline v1.0）
 
-> 原名：`通信底座冻结-v1.0.md`（2026-11-01 改名为 ASCII，内容未变）
-
 **状态：VERIFIED — 已冻结**
 **验证提交：`ff9af2c` `fix(bridge): normalize payload length across softbus and tty framing`**
 **Git tag：`bridge-channel-v1.0-verified`**
