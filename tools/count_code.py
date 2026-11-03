@@ -57,35 +57,51 @@ SKIP_DIRS = {
 #: 排除的生成文件名
 SKIP_NAMES = {"BuildProfile.ets"}
 
-#: 参与统计的层：(显示名, 目录, 扩展名)
+#: 参与统计的层：(显示名, 目录列表, 扩展名)
+#: 2026-11-03：原来只有 6 层，漏掉了三块真代码 ——
+#:   adapters/ohos 的 C 桥（2,762 行，含 dsoftbus_gateway.c 613 / softbus_bridge.c 761）、
+#:   QEMU 环境自动化 ps1（2,051 行）、TLA+ 形式化规格（217 行）、
+#:   ohos-app-reuse-fixture 那个复用工程（160 行）。
+#: 这四块都在仓库里、都能打开，只是原来的 LAYERS 没列它们。
 LAYERS = [
-    ("`engine/`（编排引擎本体）", ("engine",), (".py",)),
-    ("`src/ohcobid/`（协议核心）", ("src", "ohcobid"), (".py",)),
-    ("`tests/`", ("tests",), (".py",)),
-    ("`tools/`（闸门与演示脚本）", ("tools",), (".py",)),
-    ("**原生 C**", ("ohos-app", "ohcobid-framework", "src", "main", "cpp"),
-     (".c", ".h", ".cpp")),
-    ("**ArkTS**", ("ohos-app",), (".ets",)),
+    ("`engine/`（编排引擎本体）", [("engine",)], (".py",)),
+    ("`src/ohcobid/`（协议核心）", [("src", "ohcobid")], (".py",)),
+    ("`tests/`", [("tests",)], (".py",)),
+    ("`tools/`（闸门与演示脚本）", [("tools",)], (".py",)),
+    ("**原生 C**（应用进程内 + DSoftBus 桥）",
+     [("ohos-app", "ohcobid-framework", "src", "main", "cpp"),
+      ("adapters", "ohos")], (".c", ".h", ".cpp")),
+    ("**ArkTS**", [("ohos-app",), ("ohos-app-reuse-fixture",)], (".ets", ".ts")),
+    ("**QEMU 环境自动化**", [("adapters", "ohos")], (".ps1",)),
+    ("**形式化规格**（TLA+）", [("docs", "formal")], (".tla", ".cfg")),
 ]
 
 
-def count(parts: tuple[str, ...], exts: tuple[str, ...]) -> tuple[int, int]:
-    base = ROOT.joinpath(*parts)
-    if not base.is_dir():
-        return 0, 0
+def count(parts_list, exts: tuple[str, ...]) -> tuple[int, int]:
+    """parts_list 可以是「一个目录元组」或「目录元组组成的列表」。
+
+    两种都认，因为测试里仍按老签名 `count(("tests",), (".py",))` 调用，
+    而 LAYERS 里的层现在可能横跨多个目录（原生 C 在 ohos-app 与 adapters 两处）。
+    """
+    if parts_list and isinstance(parts_list[0], str):
+        parts_list = [parts_list]
     files = lines = 0
-    for dirpath, dirnames, filenames in os.walk(base):
-        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
-        for fn in filenames:
-            if fn in SKIP_NAMES or not fn.endswith(exts):
-                continue
-            files += 1
-            try:
-                with io.open(os.path.join(dirpath, fn), encoding="utf-8",
-                             errors="replace") as fh:
-                    lines += sum(1 for _ in fh)
-            except OSError:
-                pass
+    for parts in parts_list:
+        base = ROOT.joinpath(*parts)
+        if not base.is_dir():
+            continue
+        for dirpath, dirnames, filenames in os.walk(base):
+            dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
+            for fn in filenames:
+                if fn in SKIP_NAMES or not fn.endswith(exts):
+                    continue
+                files += 1
+                try:
+                    with io.open(os.path.join(dirpath, fn), encoding="utf-8",
+                                 errors="replace") as fh:
+                        lines += sum(1 for _ in fh)
+                except OSError:
+                    pass
     return files, lines
 
 

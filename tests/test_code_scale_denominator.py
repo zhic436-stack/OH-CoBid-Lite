@@ -39,16 +39,19 @@ def _all_counted_files() -> list[str]:
     import os
 
     out: list[str] = []
-    for _label, parts, exts in count_code.LAYERS:
-        base = ROOT.joinpath(*parts)
-        if not base.is_dir():
-            continue
-        for dp, dn, fns in os.walk(base):
-            dn[:] = [d for d in dn if d not in count_code.SKIP_DIRS]
-            for fn in fns:
-                if fn in count_code.SKIP_NAMES or not fn.endswith(exts):
-                    continue
-                out.append(os.path.relpath(os.path.join(dp, fn), ROOT))
+    for _label, parts_list, exts in count_code.LAYERS:
+        # 2026-11-03：一个层可能横跨多个目录（原生 C 在 ohos-app 与 adapters 两处），
+        # LAYERS 的第二项因此是「目录元组组成的列表」。
+        for parts in parts_list:
+            base = ROOT.joinpath(*parts)
+            if not base.is_dir():
+                continue
+            for dp, dn, fns in os.walk(base):
+                dn[:] = [d for d in dn if d not in count_code.SKIP_DIRS]
+                for fn in fns:
+                    if fn in count_code.SKIP_NAMES or not fn.endswith(exts):
+                        continue
+                    out.append(os.path.relpath(os.path.join(dp, fn), ROOT))
     return out
 
 
