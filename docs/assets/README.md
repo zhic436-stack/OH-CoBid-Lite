@@ -37,7 +37,19 @@
 
 ## 其他文件
 
-架构图、横幅、演示截图与对照表。**每一份都被 `README.md` 或 `docs/*.md` 显式引用**，
-没有「放着备用」的文件 —— 没被引用的已经在清理时删掉了。
+| 文件 | 是什么 | 被谁引用 |
+|---|---|---|
+| `architecture.png` · `architecture.svg` | 模块与功能全图（14 模块 / 56 功能点）| `README.md` |
+| `banner.svg` | 仓库横幅 | `README.md` 顶部 |
+| `vdr-lifecycle.svg` · `vdr-lifecycle-ppt.svg` | 异议生命周期状态机图（正文用 / PPT 用）| `README.md` |
+| `demo_01_overview.png` · `demo_03_vdr_lifecycle.png` · `demo_04_lock_disputed.png` | 演示截图 | `docs/process/prep/PITCH-5MIN.md` · `docs/VIDEO-FRAME-AUDIT.md` |
+| `device-offline-demo.png` | 设备侧离线演示 | `docs/evidence/` |
+| `check-s10.png` | 对照表截图 | `docs/evidence/E2E-CLICK-EVIDENCE.md` |
+| `emulator-ohcobid.jpg` · `emulator-appevent-l3-20261026.jpeg` | 模拟器上真机运行的留证 | `docs/FAQ.md` |
+| `ohcobid-demo.mp4` | 演示视频（1280×720 / 45.9s）| `deliverables/README.md` |
 
-如果新增了图但还没被引用，要么马上在文档里用上，要么别提交。
+**每一份都被某份文档显式引用** —— 没有「放着备用」的文件。
+没被引用的在清理时删掉了（`banner.png` / `deck-contact-sheet.png` /
+`demo_02_negotiation.png` / `vdr-lifecycle-light.svg` 四个）。
+
+如果新增了图但还没被引用，**要么马上在文档里用上，要么别提交**。
