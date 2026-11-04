@@ -197,8 +197,7 @@ DSoftBus 的发现 API 确实被调用了（`StartDeviceDiscover` 执行成功�
 
 ```bash
 # API 调用点统计
-grep -rn "from '@ohos\." ohos-app --include=*.ets --include=*.ts \
-  | grep -v build/ | grep -v oh_modules
+grep -rn "from '@ohos\." ohos-app --include=*.ets --include=*.ts \| grep -v build/ | grep -v oh_modules
 
 # 权限
 grep -A6 requestPermissions ohos-app/entry/src/main/module.json5

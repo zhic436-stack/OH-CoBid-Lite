@@ -9,7 +9,7 @@
 
 | Python | ArkTS | 一致？ |
 | --- | --- | --- |
-| `rng = random.Random(f"{seed}\ | {agent}\\ | {task}")` | `DeterministicRng(fnv1a + xorshift32)` | **结构相同、数值不同** |
+| `rng = random.Random(f"{seed}\| {agent}\\| {task}")` | `DeterministicRng(fnv1a + xorshift32)` | **结构相同、数值不同** |
 | `clip(capability + uniform(-0.1, 0.1), 0, 1)` | 同 | 是 |
 | `clip(raw + uniform(-0.05, 0.05), 0, 1)` | 同 | 是 |
 | `round(x, 6)` | `round6()` | 是 |

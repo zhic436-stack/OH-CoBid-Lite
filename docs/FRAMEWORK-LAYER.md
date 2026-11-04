@@ -30,9 +30,9 @@
 
 | 层 | 代码位置 | 行数 | 职责 | 是否依赖网络 |
 | --- | --- | --- | --- | --- |
-| 协议层 | `src/ohcobid/protocol/` | 647 行 | 竞标、分配、交叉检查、异议状态机、锁定判定 | 零依赖 |
-| 传输层 | `src/ohcobid/transport/` | 帧编解码、会话、设备名册、接收回执 | 仅 `dsoftbus.py` 用 socket |
-| 端侧适配 | `ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets` | 把同一套报文接到鸿蒙软总线 | ArkTS 侧 |
+| 协议层 | `src/ohcobid/protocol/`（11 个文件） | 2,374 行 | 竞标、分配、交叉检查、异议状态机、锁定判定 | 零依赖 |
+| 传输层 | `src/ohcobid/transport/`（8 个文件） | 2,075 行 | 帧编解码、会话、设备名册、接收回执 | 仅 `dsoftbus.py` 用 socket |
+| 端侧适配 | `ohos-app/ohcobid-framework/src/main/ets/DSoftBusGateway.ets` | 924 行 | 把同一套报文接到鸿蒙软总线 | ArkTS 侧 |
 
 上层（实验、应用）只依赖协议层的接口，不关心底下是人跑的还是设备跑的。
 

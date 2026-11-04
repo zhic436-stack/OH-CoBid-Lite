@@ -18,7 +18,7 @@
 
 | 位置 | 问题 |
 | --- | --- |
-| `:625-628` | **一个坏帧就 `return`** —— `length == 0 \ | \ | length >= MAX_FRAME` 直接退出整个 `ServeClient` |
+| `:625-628` | **一个坏帧就 `return`** —— `length == 0 \| \| length >= MAX_FRAME` 直接退出整个 `ServeClient` |
 
 所以串口上只要收到一段长度非法的垃圾，整条桥就没了。
 **这两条才是「C 桥侧未做」的真内容。**

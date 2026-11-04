@@ -13,17 +13,17 @@
 | --- | --- | --- | --- |
 | 1 | 原生 OpenHarmony App **真编译、真安装、真前台**（模拟器） | `install bundle successfully` → `start ability successfully` → `#FOREGROUND` | `hdc install` + `aa start` |
 | 2 | 设备**自己算出答案并自己判错** | `docs/evidence/offline-dp-strategy.jpeg`（贪心 155 / DP 最优 175 / `lock_disputed`） | 点按钮 |
-| 3 | 判定**不读标准答案**（`verifyKnapsack` 里 `rule.expected` 出现 **0** 次） | `AnswerValidator.ets` 的 `knapsack_dp` 分支 | `python tools/check_no_expected_read.py` | xpected` |
+| 3 | 判定**不读标准答案**（`verifyKnapsack` 里 `rule.expected` 出现 **0** 次） | `AnswerValidator.ets` 的 `knapsack_dp` 分支 | `python tools/check_no_expected_read.py` |
 | 4 | **另一个包名的 app** 一行依赖、走出同一门控 | `docs/evidence/reuse-fixture-lock-disputed.jpeg` + `hlog-ocvdr-fixture.txt` | `hdc install` consumer fixture |
-| 5 | 决策**来自框架**不是应用自己写的 | `hilog` 里 `OCVDR` + `task=release-approval` + `decision=lock_disputed` **同一行** | `hilog -x \ | grep OCVDR` |
-| 6 | 端侧密码学**真的在跑** | `hilog` 三态：`verify OK` / `replayed` / `bad_signature` | `hilog -x \ | grep OCMAC` |
+| 5 | 决策**来自框架**不是应用自己写的 | `hilog` 里 `OCVDR` + `task=release-approval` + `decision=lock_disputed` **同一行** | `hilog -x \| grep OCVDR` |
+| 6 | 端侧密码学**真的在跑** | `hilog` 三态：`verify OK` / `replayed` / `bad_signature` | `hilog -x \| grep OCMAC` |
 | 7 | **归档不解除阻断** | `vdr.py:216` `is_genuinely_resolved`；`tests/test_vdr_lock_gate.py`（17 条） | `pytest` |
 | 8 | **暂缓不可绕过** | `tests/test_suspended_objection.py`（10 条） | `pytest` |
 | 9 | **并发迁移原子** | 10,000 轮 0 静默损坏；**变异测试：去掉锁 → 298/10000 损坏** | `tests/test_concurrency_consistency.py` |
 | 10 | **阈值 0.6 在平台区** | `[0.4, 0.8]` 取任何值判据相同；断崖在 0.9（漏检 85.9%） | `tools/threshold_sensitivity.py` |
 | 11 | **三实现行为一致**（迁移表 + 行为语义两层） | 迁移表穷举 7×7；行为级 5 组 × 3 实现 = 15 条，**并抓出过 2 套实现的锁定判定缺陷** | `tests/test_vdr_behavior_conformance.py` · `tests/test_vdr_transition_conformance.py` |
 | 12 | 框架本体开销**毫秒级、内存平坦** | 2/4/8 Agent：92–97% 单核当量、RSS 31.5MB、8 Agent P50 0.92ms | `tools/bench_resource.py` |
-| 13 | **272 项 C 宿主测试 / 889 项 Python 测试项 / 49 项闸门** | 三者口径不同、不可相加 | 见总表第一节 |
+| 13 | **272 项 C 宿主测试 / 889 项 Python 测试项 / 50 项闸门** | 三者口径不同、不可相加 | 见总表第一节 |
 
 ---
 
@@ -88,8 +88,8 @@ pytest tests/test_evidence_matrix.py -q     # 总表里每个路径必须存在
 | 签名包有效吗 | `java -jar hap-sign-tool.jar verify-app -inFile ...` | `verify-app success` |
 | 装得上吗 | `hdc install deliverables/OH-CoBid-Lite-terminal-signed.hap` | `install bundle successfully` |
 | 离线演示是真的吗 | 点「在设备上跑一次完整协商」 | `lock_disputed`，`#3` 行是 155 vs 175 |
-| 自证不读 expected 吗 | `sed -n '/^function verifyKnapsack/,/^}/p' ohos-app/ohcobid-framework/src/main/ets/AnswerValidator.ets | grep -c 'rule\.expected'` | **输出 0** |
-| 决策来自框架吗 | `hdc shell "hilog -x \ | grep OCVDR"` | 有 `task=` + `decision=` |
+| 自证不读 expected 吗 | `sed -n '/^function verifyKnapsack/,/^}/p' ohos-app/ohcobid-framework/src/main/ets/AnswerValidator.ets \| grep -c 'rule\.expected'` | **输出 0** |
+| 决策来自框架吗 | `hdc shell "hilog -x \| grep OCVDR"` | 有 `task=` + `decision=` |
 | 阈值是不是拍的 | `python tools/threshold_sensitivity.py` | 平台区 `[0.4, 0.8]` |
 | 并发是真的吗 | `pytest tests/test_concurrency_consistency.py -q -s` | 静默损坏 0 |
 

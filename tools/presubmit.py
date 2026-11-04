@@ -131,6 +131,9 @@ CHECKS = [
     # `python tools/apply_deck_text.py` 补回去。
     # 形态上是「可恢复的检查」，不是「不可恢复的损失」。
     ("PPT 文字与源同步", [sys.executable, "tools/apply_deck_text.py", "--check"]),
+    # 表格列数：一行比表头少一格会让末尾空白，多一格会丢内容 ——
+    # 两种都不报错，只让读者看到残缺的表。2026-11-04 全仓扫出 49 处。
+    ("表格列数一致", [sys.executable, "tools/check_table_columns.py", "--strict"]),
     # 真机缺口台账：引的路径要存在、引的数要有出处、缺口要与别处登记一致。
     # **这份文档的全部价值是可核对 —— 引错了就等于没有。**
     ("真机缺口台账", [sys.executable, "tools/check_device_gap_ledger.py", "--strict"]),

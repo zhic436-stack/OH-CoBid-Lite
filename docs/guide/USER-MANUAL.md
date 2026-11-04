@@ -85,7 +85,7 @@ python -m ohcobid.experiments --name smoke --limit 1 --seeds 0 --transport loopb
 | `--debate-rounds 1` | Debate 轮数（1 = 6 calls/task，统一方案 §19） |
 | `--output-dir` / `--trace-dir` | 结果 / 过程日志目录 |
 | `--frozen <path>` | 冻结配置闸门：不一致**直接拒绝启动** |
-| `--transport loopback\ | dsoftbus` | Agent 间传输：同进程环回 / 经设备侧桥 |
+| `--transport loopback\| dsoftbus` | Agent 间传输：同进程环回 / 经设备侧桥 |
 
 ### 3.3 按冻结口径跑（推荐用于正式数据）
 

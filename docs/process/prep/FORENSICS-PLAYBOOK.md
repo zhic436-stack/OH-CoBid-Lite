@@ -163,7 +163,7 @@ aa3d5a6d218adcdb279e22aa9e88dd1ed2af1f13da920af1bfa06901507680ac
 | 想取证什么 | 一条命令 | 看什么 |
 | --- | --- | --- |
 | **App 在前台** | `hdc shell "aa dump -a"` | `state #FOREGROUND` |
-| **请求真发了** | `hdc shell "hilog -x" \ | grep NETSTACK` | `size:475` |
+| **请求真发了** | `hdc shell "hilog -x" \| grep NETSTACK` | `size:475` |
 | **UI 真实状态** | `hdc shell "snapshot_display -f /data/local/tmp/s.jpeg"` | 截图 |
 
 **三条命令，30 秒，全部是设备自己的输出。**

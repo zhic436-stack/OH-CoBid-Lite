@@ -108,7 +108,7 @@ Object literal must correspond to some explicitly declared class or interface
 
 | 次 | 做法 | 结果 |
 | --- | --- | --- |
-| 1 | `params: Record<string, string \ | number> = {}` + 对象字面量 | `arkts-no-untyped-obj-literals` |
+| 1 | `params: Record<string, string \| number> = {}` + 对象字面量 | `arkts-no-untyped-obj-literals` |
 | 2 | 改成显式 `interface EventParamFields` | **仍然报同一错** |
 | 3 | **改成 `class` + `new EventParams()` + `class AppEventInfoImpl implements hiAppEvent.AppEventInfo`** | **仍然报同一错** |
 

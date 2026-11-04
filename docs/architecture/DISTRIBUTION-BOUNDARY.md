@@ -9,7 +9,7 @@
 | --- | --- | --- |
 | 消息有**唯一标识** | **有** | `transport/base.py:68` `message_id: str = field(default_factory=lambda: uuid.uuid4().hex[:12])` |
 | 消息有**来源** | **有** | `_REQUIRED_FIELDS = ("kind","sender","receiver","task_id","message_id","payload")`（`base.py:52`） |
-| 消息有**完整性校验** | **没有** | 全 `src/ohcobid/transport/` 扫 `checksum | sha | hmac | verify | integrity` → **0 命中** |
+| 消息有**完整性校验** | **没有** | 全 `src/ohcobid/transport/` 扫 `checksum \| sha \| hmac \| verify \| integrity` → **0 命中** |
 | 测试**重复消息** | **没测** | 无去重逻辑可测 |
 | 测试**乱序消息** | **没测** | 传输层按到达顺序处理，无重排 |
 | 测试**节点离线/重连** | **没测** | 有 `recv(timeout)` 超时，但无重连状态机 |

@@ -169,8 +169,8 @@ message_id: str = field(default_factory=lambda: uuid.uuid4().hex[:12])
 | **重连** | **已实现并实测**：探测失败重试 3 次（间隔 800ms）；对端恢复后 **同一个 A 进程**（pid 32324）从 `unverifiable` 恢复成 `lock_disputed` | 同上 |
 | **延迟响应** | 部分 | 有 `latency_seconds` 参数（`network` 字段），但没跑过延迟实验 |
 | **节点退出** | **已实测**：`aa force-stop` 后对端桥随进程消失（`netstat` 无 9527）；A 侧降级为 `unverifiable` | 同上 |
-| **断连（丢包 100%）** | **离线验证**：`drop=1.0` → `DISPUTED(F3)`，静默成功 **0 格**（`results/transport_fault_sweep/`） |
-| **延迟响应（>timeout）** | **离线验证**：`latency≥2s` 且 `timeout=2s` → `DISPUTED(F3)` |
+| **断连（丢包 100%）** | **离线验证**：`drop=1.0` → `DISPUTED(F3)`，静默成功 **0 格** | `results/transport_fault_sweep/` |
+| **延迟响应（>timeout）** | **离线验证**：`latency≥2s` 且 `timeout=2s` → `DISPUTED(F3)` | `results/transport_fault_sweep/` |
 | **验证器误判** | 有 | A3 实验：弱校验器放行 2/3 错误（`validator_strength_v1`） |
 | **多 Agent 同时出错** | 有 | 五种方法错误分布完全相同（30 个约束错 + 6 个格式错），说明同源错误确实同时发生 |
 | **信息不完备** | 部分 | `ill_posed` 任务集模拟了不完备输入 |

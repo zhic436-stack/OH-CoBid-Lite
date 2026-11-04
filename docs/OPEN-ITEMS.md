@@ -53,7 +53,7 @@
 | 5 | ~~**`history` 不含初始状态**~~ | 05 审计 | **已修（2026-10-26）** | 根因：`status` 默认 `OPEN` 而 `history` 默认空 ⇒ 构造那一刻在审计链里看不见；`run_vdr` 里有两处手工 `history.append(OPEN)` 的补丁，只覆盖了那两条构造路径。**修法**：`Objection.__post_init__` 把初始 `status` 种进 `history`，并删掉那两处补丁（否则会重复两条 OPEN）。`test_i6` 随之从「按现状断言缺口」改成「断言修好后的行为」，断言强度未降（仍查只追加，且多查了起点）。实测：`['OPEN']` → `['OPEN','VERIFYING','VALIDATED','RESOLVED']`，显式传 `history` 时不会重复种 |
 | 6 | ~~**归档不可重开 ⇒ 新证据被忽略**~~ | 05 | **已修（2026-10-26）** | **不改状态机**（`ARCHIVED: frozenset()` 一个字节没动）：原异议永远留在 ARCHIVED，新证据派生一条**独立的新异议**，用 `supersedes` 指回它。防滥用四条：只能从 ARCHIVED 派生 · **代次上限默认 1** · 内容必须实质不同（否则内容哈希撞号）· 链不可悬空/成环。API：`reopen_as_new` / `supersession_depth`。设计与边界见 `docs/ARCHIVED-SUPERSESSION.md`，11 项测试在 `tests/test_vdr_archived_supersession.py` |
 | 7 | ~~preflight 默认不阻断~~ | 审计 | **已修（2026-10-25）**：加了基线机制（`--baseline` / `--strict` / `--all`），268 条已知红灯进基线，`--strict` **只对新增红灯返回非零**；已验证「注入一句坏句子 → 新增 1 → 退出码 1」 | — |
-| 8a | **校准有三个互不打招呼的口径**（08 的 −3.3/+3.3/0、RC2 的「无差异」、主实验的 1.0000） | 已加对照表（见下节），但**还没有一句话把它们统一起来** |
+| 8a | **校准有三个互不打招呼的口径**（08 的 −3.3/+3.3/0、RC2 的「无差异」、主实验的 1.0000） | 本轮 | **未修** | 已加对照表（见下节），但**还没有一句话把它们统一起来** |
 | 8 | ~~**`mean_llm_calls` 是基线的 1.03 倍** 缺出处~~ | 审计 | **已修（2026-10-26）** | 审计结论成立：G3 与 G0 实测都是 **1.00**。那 1.03 是 `docs/PERFORMANCE-STABILITY.md` 里的**延迟比**（5244÷5083=1.03），被误抄进了 README 的「调用次数」语境。已改 README 为「1.00，与单 Agent 完全相同」并注明误抄来源 |
 | 9 | ~~**「评测集已到天花板」会被难题集 0.40 打脸**~~ | 审计 | **已复查完毕（2026-10-26）** | 全仓 16 处「天花板」，**每一处都带限定**：「本任务集 / 当前测评集 / 基础任务集（22+89 级别）」或条件式「若 exploration=on 时」。两处小改进：README:86 加了一句指向「难度提上来之后」小节并写明单 Agent 在难题集掉到 0.40；DEVICE-DEMO-SCRIPT:68 补上「本」。**没有发现无限定用法** |
 | 10 | ~~**「各自独立给出主张」与「1.00 次调用」叙事矛盾**~~ | 审计 | **已修（2026-10-26）** | **审计结论成立**：G3 主实验 `mean_llm_calls = 1.00`，只有一个 Agent 真的被调用，谈不上「各自独立」。已在 README:83 与 SUBMISSION-INTRO-2000:19 两处说清：「各自独立」在 `G1`（3 次调用）与异构实验（3 次、不同厂商）里实际发生；`G3` 的多 Agent 体现在**角色分离**（提案/校验/状态机），不是多次模型调用 |
@@ -74,7 +74,7 @@
 | --- | --- | --- |
 | **A-1** | **hypium 测试未在设备上跑过** | **2026-10-26 03:55 设备实测 16/16 Pass**：`aa test -b com.ohcobid.lite.terminal -m entry_test -s unittest OpenHarmonyTestRunner` → `Tests run: 16, Failure: 0, Error: 0, Pass: 16`，`ResultCode: 0`。覆盖 Bid 基元 / 离线快照解析 / VDR 状态机 12 条不变量。证据 `docs/evidence/hypium-16-tests-l3-20261026.txt`。**注意区分**：`hvigor test` 只编译不运行，真正的执行证据是这次 `aa test` |
 | A | README 开头卖恒等式（`0.0000 → 0.1333`、`把未被发现的错误压到 0`） | 改为「流程保证」表述，并链接到更正文档 |
-| A2 | **恒等式主张第四次复发**：`README:283`、`DEFENSE-CLAIMS:15/48`、`ATTRIBUTION:41`、`SINGLE-AGENT-VS-MULTI-AGENT`、`ENGINE-OVERVIEW`、`docs/README` | **做全仓句式扫描**，10+ 文件约 25 处统一改为「决策语义」表述；复核时活文档 `grep '有效机制是交叉检查\ | 归因到交叉检查'` **空输出** |
+| A2 | **恒等式主张第四次复发**：`README:283`、`DEFENSE-CLAIMS:15/48`、`ATTRIBUTION:41`、`SINGLE-AGENT-VS-MULTI-AGENT`、`ENGINE-OVERVIEW`、`docs/README` | **做全仓句式扫描**，10+ 文件约 25 处统一改为「决策语义」表述；复核时活文档 `grep '有效机制是交叉检查\| 归因到交叉检查'` **空输出** |
 | A3 | `INNOVATION-LAYER.md` 创新点 3 把没跑实验的 `protocol/vdr.py` 当「本项目」卖 | 补三套 VDR 对照表 + 明说「跑 900 次实验的是 `cobid_objection.py`」 |
 | B | README 「只比单 Agent 多 2.7%」方向错 | 改为「与单 Agent 相当（5,083 vs 5,244，差 161 ms 在噪声内）」 |
 | C | 战绩表双重记账（0.93→1.00 当战果、0.0667 当噪声） | 注明「同一笔钱两种记法」 |

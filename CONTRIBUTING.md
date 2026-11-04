@@ -5,7 +5,7 @@
 跑一次：
 
 ```bash
-python tools/presubmit.py        # 49 项闸门，约 190 秒，零 API
+python tools/presubmit.py        # 50 项闸门，约 190 秒，零 API
 ```
 
 它不过就不要提 PR。这条命令覆盖死链、数字一致性、表述口径、全量测试。
