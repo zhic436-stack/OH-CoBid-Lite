@@ -134,6 +134,13 @@ CHECKS = [
     # 表格列数：一行比表头少一格会让末尾空白，多一格会丢内容 ——
     # 两种都不报错，只让读者看到残缺的表。2026-11-04 全仓扫出 49 处。
     ("表格列数一致", [sys.executable, "tools/check_table_columns.py", "--strict"]),
+    # 提交就绪度：必需文档在不在、PPT 是不是当前版、有没有误提交凭据。
+    #
+    # 2026-11-04 加：这条原先**不在**闸门里，由 `submission_status.py` 单独调用。
+    # 结果是「50 项全绿」与「submission_ready=False」同时成立 ——
+    # 它当时对纯图片 PPT 判「旧稿」（只读了可见文本框，见 _ppt_text 的注释）。
+    # **最重要的那条检查，不能在闸门外。** 耗时 0.2 秒。
+    ("提交就绪度", [sys.executable, "tools/check_submission.py"]),
     # 真机缺口台账：引的路径要存在、引的数要有出处、缺口要与别处登记一致。
     # **这份文档的全部价值是可核对 —— 引错了就等于没有。**
     ("真机缺口台账", [sys.executable, "tools/check_device_gap_ledger.py", "--strict"]),
