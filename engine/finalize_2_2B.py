@@ -12,7 +12,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-OH_REPO = r"D:\OH-CoBid-Lite"
+OH_REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RESULTS = os.path.join(HERE, "results")
 
 # 关键历史 artifact（必须在阶段前后 byte-identical）

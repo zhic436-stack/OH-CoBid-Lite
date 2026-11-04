@@ -149,7 +149,7 @@ def main():
     }
     report = f"""# Competition Evidence Closure — Phase 1 Read-Only Evidence Audit
 
-> 只读审计 `D:\\OH-CoBid-Lite`；产物全部写在 `D:\\CoBid-Desk\\competition-evidence-audit\\phase1\\`。
+> 只读审计 `仓库根`；产物全部写在 `D:\\CoBid-Desk\\competition-evidence-audit\\phase1\\`。
 > **OH_REPO_MUTATED_BY_PHASE1 = {str(comp['OH_REPO_MUTATED_BY_PHASE1']).lower()}**
 
 ## 0. 六条证据原则（本阶段判定依据）

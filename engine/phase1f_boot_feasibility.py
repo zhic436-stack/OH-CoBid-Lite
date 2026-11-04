@@ -15,7 +15,7 @@ import subprocess
 import sys
 import time
 
-REPO = r"D:\OH-CoBid-Lite"
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P1E = r"D:\CoBid-Desk\competition-evidence-audit\phase1e"
 OUT = r"D:\CoBid-Desk\competition-evidence-audit\phase1f"
 SCRATCH = os.path.join(OUT, "scratch")

@@ -16,7 +16,7 @@ import time
 
 AUD = r"D:\CoBid-Desk\competition-evidence-audit"
 DEL = r"D:\CoBid-Desk\competition-delivery\phase2a"
-REPO = r"D:\OH-CoBid-Lite"
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WL = r"D:\CoBid-Desk\.project_memory\WORKLOG.md"
 C1C = os.path.join(AUD, "phase1c", "bundle-v1", "claim-map.json")
 C1B = os.path.join(AUD, "phase1b", "canonical-claims-final.json")

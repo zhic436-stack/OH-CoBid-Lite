@@ -15,7 +15,7 @@ import time
 
 AUD = r"D:\CoBid-Desk\competition-evidence-audit"
 DEL = r"D:\CoBid-Desk\competition-delivery\phase2a"
-REPO = r"D:\OH-CoBid-Lite"
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WL = r"D:\CoBid-Desk\.project_memory\WORKLOG.md"
 P1C = os.path.join(AUD, "phase1c")
 P1C_BUNDLE = os.path.join(P1C, "bundle-v1")

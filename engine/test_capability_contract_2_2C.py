@@ -221,6 +221,6 @@ def test_CC20_CC21_CC22_evidence_and_environment_integrity():
     assert integ["all_present"] is True
     assert REAL_CALLS == []
     import subprocess
-    head = subprocess.run(["git", "-C", r"D:\OH-CoBid-Lite", "rev-parse", "HEAD"],
+    head = subprocess.run(["git", "-C", os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "rev-parse", "HEAD"],
                           capture_output=True, text=True).stdout.strip()
     assert head == "121f9506fb31b418028dee655e293e118d56c171"

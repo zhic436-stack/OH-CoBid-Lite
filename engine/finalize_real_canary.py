@@ -16,7 +16,7 @@ import verify_real_canary as checker          # noqa: E402
 
 RUN_ROOT = os.path.join(HERE, "canary", "2-2", "2-2-real-canary-20260928")
 FREEZE = os.path.join(HERE, "results", "2-2-canary-freeze.json")
-OH_REPO = r"D:\OH-CoBid-Lite"
+OH_REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def sha(p):

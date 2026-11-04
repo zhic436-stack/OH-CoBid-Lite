@@ -148,6 +148,11 @@ CHECKS = [
     # 反复折腾了五六轮，而闸门从来没替我拦过。
     # **写在文档里的约束，背后要有一条会自动跑的检查。**
     ("README 格式预算", [sys.executable, "tools/readme_style_check.py", "--strict"]),
+    # 脚本里不许写死本机绝对路径。仓库里曾有 33 个脚本写 `D:\OH-CoBid-Lite`，
+    # 本机跑得好好的，别人 clone 到别的盘就全失效 —— 而且失效方式不统一：
+    # 有的 FileNotFoundError，有的**静默写到别的地方**。
+    # 最难受的是 `tools/merge_h20.py`：它是 REPRODUCE.md 里写的复现命令。
+    ("脚本无本机路径", [sys.executable, "tools/check_script_paths.py", "--strict"]),
     # 真机缺口台账：引的路径要存在、引的数要有出处、缺口要与别处登记一致。
     # **这份文档的全部价值是可核对 —— 引错了就等于没有。**
     ("真机缺口台账", [sys.executable, "tools/check_device_gap_ledger.py", "--strict"]),

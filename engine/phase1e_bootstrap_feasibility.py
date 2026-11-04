@@ -15,13 +15,13 @@ import subprocess
 import sys
 import time
 
-REPO = r"D:\OH-CoBid-Lite"
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = r"D:\CoBid-Desk\competition-evidence-audit\phase1e"
 WL = r"D:\CoBid-Desk\.project_memory\WORKLOG.md"
 IMG_EXT = (".qcow2", ".qcow", ".img", ".raw", ".vhd", ".vhdx")
 IMG_KW = ("openeuler", "openharmony", "ohos", "qemu", "rootfs", "embedded", "oee")
 QEMU_NAMES = ("qemu-system-aarch64", "qemu-system-x86_64", "qemu-img")
-SCAN_ROOTS = [(r"D:\OH-CoBid-Lite", 2), ("D:\\", 1), ("E:\\", 1),
+SCAN_ROOTS = [(REPO, 2), ("D:\\", 1), ("E:\\", 1),
               (os.path.expanduser(r"~\Downloads"), 2),
               (os.path.expanduser(r"~\scoop"), 3),
               (r"C:\ProgramData\chocolatey", 3),

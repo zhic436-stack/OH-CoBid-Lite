@@ -94,7 +94,7 @@
 ## 6. 复核命令
 
 ```powershell
-cd D:\OH-CoBid-Lite
+cd <仓库根目录>
 # A 链：终态 + 24/24
 Get-Content engine\EVIDENCE-RUNS\r191\pipeline-result.json | Select-String 'vdc_|source_|auto_apply|SUCCESS'
 Get-Content engine\EVIDENCE-RUNS\r191\closure-24of24.log

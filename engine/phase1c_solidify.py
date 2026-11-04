@@ -1,4 +1,4 @@
-﻿"""Competition Evidence Closure — Phase 1C: Evidence Solidification & Provenance Freeze.
+"""Competition Evidence Closure — Phase 1C: Evidence Solidification & Provenance Freeze.
 
 只处理 Phase 1B 已确定的 24 canonical claims + 41 canonical referenced evidence files。
 禁止：重扫 repo/log/evidence、provider 调用、新实验、OH 写入、git add/commit/tag。
@@ -14,7 +14,7 @@ import subprocess
 import sys
 import time
 
-REPO = r"D:\OH-CoBid-Lite"
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P1B = r"D:\CoBid-Desk\competition-evidence-audit\phase1b"
 OUT = r"D:\CoBid-Desk\competition-evidence-audit\phase1c"
 BUN = os.path.join(OUT, "bundle-v1")

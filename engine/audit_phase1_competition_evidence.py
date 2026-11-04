@@ -2,7 +2,7 @@
 
     python audit_phase1_competition_evidence.py
 
-只读 `D:\\OH-CoBid-Lite`；所有产物写 `D:\\CoBid-Desk\\competition-evidence-audit\\phase1\\`。
+只读 `仓库根`；所有产物写 `D:\\CoBid-Desk\\competition-evidence-audit\\phase1\\`。
 原则：README IS NOT EVIDENCE｜SUMMARY IS NOT RAW PROOF｜
       COMPATIBILITY IS NOT NATIVE EXECUTION｜INTERACTION ENTRY IS NOT EXECUTION NODE｜
       REAL-PROVIDER ORCHESTRATION IS NOT OPENHARMONY EXECUTION｜
@@ -17,7 +17,7 @@ import subprocess
 import sys
 import time
 
-REPO = r"D:\OH-CoBid-Lite"
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = r"D:\CoBid-Desk\competition-evidence-audit\phase1"
 SKIP = {".git"}
 MAX_HASH_BYTES = 8 * 1024 * 1024

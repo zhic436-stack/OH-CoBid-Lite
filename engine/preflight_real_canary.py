@@ -29,7 +29,7 @@ import vdc_run                       # noqa: E402
 import vdc_resumable as vr           # noqa: E402
 
 FIXTURES = os.path.join(HERE, "canary", "2-2", "fixtures")
-OH_REPO = r"D:\OH-CoBid-Lite"
+OH_REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SECRET_HINTS = ("sk-", "api_key=", "authorization:", "bearer ")
 BUDGET_DERIVATION = ("VDC max_calls_estimate={vdc} + planner 1 + worker {tasks}x{steps}"
                      " + reviewer/repair 2x(2 review + 2x{steps} worker)"

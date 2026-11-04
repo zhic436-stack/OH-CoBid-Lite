@@ -18,7 +18,7 @@ import time
 DEL2A = r"D:\CoBid-Desk\competition-delivery\phase2a"
 DEL2B = r"D:\CoBid-Desk\competition-delivery\phase2b"
 PKG = r"D:\CoBid-Desk\competition-delivery\package-v1"
-REPO = r"D:\OH-CoBid-Lite"
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WL = r"D:\CoBid-Desk\.project_memory\WORKLOG.md"
 SLIDES = []          # (title, message, bullets, note)
 

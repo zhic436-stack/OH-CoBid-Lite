@@ -15,7 +15,7 @@ import time
 
 DEL2A = r"D:\CoBid-Desk\competition-delivery\phase2a"
 OUT = r"D:\CoBid-Desk\competition-delivery\phase2b"
-REPO = r"D:\OH-CoBid-Lite"
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WL = r"D:\CoBid-Desk\.project_memory\WORKLOG.md"
 
 # 统一口径（所有材料必须一致）

@@ -23,7 +23,7 @@ import vdc_run                       # noqa: E402
 
 FIX = os.path.join(HERE, "canary", "2-2", "fixtures")
 RESULTS = os.path.join(HERE, "results")
-OH_REPO = r"D:\OH-CoBid-Lite"
+OH_REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PARENT_2_2A = "918a42534c65e74b39f423b412ae9d1fb6d77b8477c66cc20737e2e8c60d9661"
 RUN_ID = "2-2C-real-canary-20260928"
 RUNNER = "run_real_provider_canary_2_2A.py"

@@ -17,12 +17,12 @@
 | 编排引擎 `engine/` | 167 | 43,719 |
 | 协议核心 `src/ohcobid/` | 69 | 12,726 |
 | 测试 `tests/` | 77 | 13,782 |
-| 闸门工具 `tools/` | 90 | 17,511 |
+| 闸门工具 `tools/` | 91 | 17,629 |
 | 原生 C（应用进程内 3,008 + DSoftBus 桥 2,753） | 22 | 5,761 |
 | ArkTS（含复用工程） | 32 | 5,255 |
 | QEMU 环境自动化 | 14 | 2,037 |
 | 形式化规格 TLA+ | 2 | 215 |
-| **合计** | **473** | **101,006** |
+| **合计** | **474** | **101,124** |
 
 
 ## 先看规模
@@ -135,7 +135,7 @@ ArkTS 越界会立即报错；**C 越界只是悄悄污染内存**，等到某�
 # 每一层：数文件 + 数行（排除 build / node_modules / .codex-build / media）
 python - <<'PY'
 import os
-R = r"D:\OH-CoBid-Lite"
+R = "."   # 在仓库根目录下执行
 SKIP = {".git","node_modules","build","oh_modules",".codex-build","qemu-runs",
         "converged-submission-rc2","tools/media",".hvigor","media","__pycache__"}
 def count(sub, exts):

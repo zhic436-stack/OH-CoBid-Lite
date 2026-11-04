@@ -137,7 +137,7 @@ Write-Host ('=' * 70)
 Write-Host '下一步：让 DevEco 自动签名'
 Write-Host ('=' * 70)
 Write-Host @'
-  1. DevEco Studio 打开  D:\OH-CoBid-Lite\ohos-app
+  1. DevEco Studio 打开  <仓库根>\ohos-app
   2. 右上角登录**华为开发者账号**（没有就注册，个人开发者即可）
   3. File → Project Structure → Signing Configs
   4. 勾选 **Automatically generate signature**

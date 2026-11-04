@@ -17,10 +17,10 @@ if (Test-Path $hdc) {
   Chk "hdc 看得到设备" ($tg -notmatch '\[Empty\]') "USB 驱动未就位时：平板开无线调试后执行 hdc tconn <ip:port>"
   Write-Host ("        targets: " + $tg)
 }
-Chk "工程结构校验脚本" (Test-Path 'D:\OH-CoBid-Lite\ohos-app\verify-structure.py') ""
-Chk "接口契约脚本" (Test-Path 'D:\OH-CoBid-Lite\ohos-app\contract-test.py') ""
-Chk "逻辑测试" (Test-Path 'D:\OH-CoBid-Lite\ohos-app\logic-test.mjs') ""
-Chk "一键装机脚本" (Test-Path 'D:\OH-CoBid-Lite\ohos-app\build-install-all.ps1') ""
-Chk "主机控制台脚本" (Test-Path 'D:\OH-CoBid-Lite\ohos-app\demo-tablet.ps1') ""
+Chk "工程结构校验脚本" (Test-Path (Join-Path $PSScriptRoot 'verify-structure.py')) ""
+Chk "接口契约脚本" (Test-Path (Join-Path $PSScriptRoot 'contract-test.py')) ""
+Chk "逻辑测试" (Test-Path (Join-Path $PSScriptRoot 'logic-test.mjs')) ""
+Chk "一键装机脚本" (Test-Path (Join-Path $PSScriptRoot 'build-install-all.ps1')) ""
+Chk "主机控制台脚本" (Test-Path (Join-Path $PSScriptRoot 'demo-tablet.ps1')) ""
 Write-Host "==== 结论 ====" -ForegroundColor Cyan
 Write-Host "  两项都 OK 时执行： powershell -File ohos-app\build-install-all.ps1 [-Wireless ip:port]"

@@ -22,7 +22,7 @@ import vdc_resumable as vr           # noqa: E402
 import vdc_run                       # noqa: E402
 
 FIXTURES = os.path.join(HERE, "canary", "2-2", "fixtures")
-OH_REPO = r"D:\OH-CoBid-Lite"
+OH_REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PARENT_FREEZE_DIGEST = "170a18bfbdb93dcf33515a698262760c0843c5d947b85382599bd89c07d59185"
 PARENT_RUN_ID = "2-2-real-canary-20260928"
 RUN_ID = "2-2A-real-canary-20260928"

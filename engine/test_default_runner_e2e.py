@@ -17,7 +17,7 @@
 并且额外装一个 **socket tripwire**（`socket.socket.connect` 直接抛），
 让"这一轮真的没有发生任何真实网络连接"成为可机检的事实，而不是一句声明。
 
-★ 不调用真实 API；不发任何 token；不碰 D:\\OH-CoBid-Lite。
+★ 不调用真实 API；不发任何 token；不碰 仓库根。
 """
 
 import json

@@ -19,7 +19,7 @@ import time
 DEL = r"D:\CoBid-Desk\competition-delivery"
 V1 = os.path.join(DEL, "package-v1")
 RC1 = os.path.join(DEL, "package-rc1")
-REPO = r"D:\OH-CoBid-Lite"
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WL = r"D:\CoBid-Desk\.project_memory\WORKLOG.md"
 DEMO = os.path.join(RC1, "demo")
 RENDER = os.path.join(RC1, "presentation", "rendered")

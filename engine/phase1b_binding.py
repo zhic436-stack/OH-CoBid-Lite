@@ -13,7 +13,7 @@ import subprocess
 import sys
 import time
 
-REPO = r"D:\OH-CoBid-Lite"
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P1 = r"D:\CoBid-Desk\competition-evidence-audit\phase1"
 P1A = r"D:\CoBid-Desk\competition-evidence-audit\phase1a"
 OUT = r"D:\CoBid-Desk\competition-evidence-audit\phase1b"

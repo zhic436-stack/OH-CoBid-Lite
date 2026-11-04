@@ -4,8 +4,8 @@ $ErrorActionPreference = 'Continue'
 $lib = 'D:\ohos-sdk\sdk\toolchains\toolchains\lib'
 $jar = "$lib\hap-sign-tool.jar"
 $kt  = 'D:\DevEco Studio\jbr\bin\keytool.exe'
-$work = 'D:\OH-CoBid-Lite\ohos-app\signature'
-$hap  = 'D:\OH-CoBid-Lite\ohos-app\entry\build\default\outputs\default\entry-default-unsigned.hap'
+$work = (Join-Path $PSScriptRoot 'signature')
+$hap  = (Join-Path $PSScriptRoot 'entry\build\default\outputs\default\entry-default-unsigned.hap')
 $pwd  = '123456'
 New-Item -ItemType Directory -Force -Path $work | Out-Null
 
@@ -15,9 +15,10 @@ Write-Host ("  app-release-cert.pem = " + (Test-Path "$work\app-release-cert.pem
 
 Write-Host "== 2/5 生成 profile JSON（改 bundle-name / 有效期 / 开发证书）==" -ForegroundColor Cyan
 $py = @'
-import io, json, base64, sys
+import io, json, base64, os, sys
 lib = r"D:\ohos-sdk\sdk\toolchains\toolchains\lib"
-work = r"D:\OH-CoBid-Lite\ohos-app\signature"
+# 这个脚本被写到 $work 目录下再执行，所以自身所在目录就是 work
+work = os.path.dirname(os.path.abspath(__file__))
 tpl = json.load(io.open(lib + r"\UnsgnedDebugProfileTemplate.json", encoding="utf-8"))
 cert = io.open(work + r"\app-release-cert.pem", encoding="utf-8").read().strip()
 tpl["bundle-info"]["bundle-name"] = "com.ohcobid.lite.terminal"
