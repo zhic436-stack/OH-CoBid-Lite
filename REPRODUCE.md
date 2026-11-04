@@ -7,8 +7,10 @@
 
 | 项 | 版本 / 说明 |
 | --- | --- |
-| Python | **3.12.14**（本仓库测试用此版本） |
+| Python | **3.10+**（`pyproject.toml` 声明）；本仓库测试实测 3.13.14 |
 | 依赖 | 见 `pyproject.toml`；测试相关：python-docx==1.2.0、python-pptx==1.0.2 |
+| C 编译器（可选）| zig / gcc / clang 任一。**没有也能跑，但会跳过 2 项**（原生宿主测试 272 项、原生消毒器）|
+| Node（可选）| 跨语言行为一致性测试需要；缺了就跳过那一项 |
 | 模型 | `deepseek-chat`（OpenAI 兼容 HTTP，`temperature = 0`） |
 | 平台 | Windows（实验与测试在 Windows 上跑过；协议层纯 Python，无平台绑定） |
 | 网络 | **离线测试不需要网络**；跑真实实验需要模型 API 额度 |
@@ -21,7 +23,7 @@ pip install -e ".[dev]"
 ## 二、一条命令验证核心结论（不需要 API 额度）
 
 ```bash
-python -m pytest tests/ -q          # 477 项，全过
+python -m pytest tests/ -q          # 889 项，全过
 python tools/check_links.py         # 死链 0
 python tools/check_evidence_citations.py   # 证据引用 6/6
 python tools/check_claim_consistency.py    # 对外表述一致性（0 处冲突）
@@ -30,7 +32,15 @@ python tools/check_claim_consistency.py    # 对外表述一致性（0 处冲突
 这四条覆盖：协议判定、异议状态机、校验器、实验编排、传输层、文档一致性。
 
 > **一条命令跑完上面全部（外加全量测试）**：`python tools/presubmit.py`。
-> 耗时约 165 秒，比逐条敲省事；退出码 0 才是全绿。
+> 共 50 项，约 190 秒（装齐 C 编译器与 Node 时）；退出码 0 才是全绿。
+>
+> **缺工具链会明说**，不会假装通过：
+>
+> ```
+> [跳过] 2 项：原生宿主测试、原生消毒器
+> 原因：本机缺工具链/依赖（不是检查失败，也不是仓库问题）
+> 前置依赖：C 编译器（zig/gcc/clang 任一）· python-docx
+> ```
 > 提交前有 `git` hook 跑其中三样快检查（见 `docs/PRE-COMMIT-HOOK.md`），但**测试不在 hook 里**，所以推送前请跑这个。
 
 ## 三、重算「收益归因」那张表（不需要 API 额度）
@@ -40,7 +50,12 @@ python tools/merge_h20.py
 cat results/h20-ATTRIBUTION.json
 ```
 
-这两个命令从**已有的任务级原始结果**重算，不调用模型。跑出来应与 `docs/ATTRIBUTION.md` 第一节完全一致：
+这两个命令从**已有的任务级原始结果**重算，不调用模型。
+
+**实测：重算后 `git status` 里 `results/h20-AGGREGATE.json` 零 diff** ——
+说明仓库里存的那份就是这组命令跑出来的，不是手改的。
+
+跑出来应与 `docs/ATTRIBUTION.md` 第一节完全一致：
 
 ```
 G0_single                      成功率 0.3500 / 0.4500 / 0.4000   未发现(全量分母) 0.6500 / 0.5500 / 0.6000   一致=否
