@@ -51,7 +51,6 @@ RENAME: dict[str, str] = {
     "docs/process/harmony-adaptation-index.md": "harmony-adaptation-index.md",
     "docs/guide/USER-MANUAL.md": "USER-MANUAL.md",
     "docs/assets/ohcobid-deck-image.pptx": "ohcobid-deck-image.pptx",
-    "docs/assets/ohcobid-deck-text.pptx": "ohcobid-deck-text.pptx",
     # engine/ 的研究笔记：保留任务编号语义，中文描述改英文
     "engine/0-2-version-semantics-freeze.md": "0-2-version-semantics-freeze.md",
     "engine/0-2-version-semantics-landed.md": "0-2-version-semantics-landed.md",

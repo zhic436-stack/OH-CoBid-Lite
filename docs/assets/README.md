@@ -4,36 +4,36 @@
 
 ## 演示文稿
 
-> ⚠️ **2026-10-27 更新**：下面三份 PPT **内容都已过期** ——
-> 它们是重定位之前的稿子，缺原生层（3,008 行 C）、形式化验证（TLA+）、对抗测试。
-> **当前版是** [`deliverables/OH-CoBid-展示PPT.pptx`](../../deliverables/OH-CoBid-展示PPT.pptx)
-> （由 `python tools/build_deck.py` 生成）。下面三份**仅留档，不要拿去提交**。
+**当前版是 [`deliverables/OH-CoBid-展示PPT.pptx`](../../deliverables/OH-CoBid-展示PPT.pptx)**（18 页）。
 
-| 文件 | 说明（**旧版，仅留档**）|
+| 文件 | 说明 |
 |---|---|
-| [`ohcobid-deck-image.pptx`](ohcobid-deck-image.pptx) | 旧版（仅留档）· 17 页纯渲染图，版式由外部设计。 |
-| [`OH-CoBid-deck.pptx`](OH-CoBid-deck.pptx) | 旧版（仅留档）· 14 页早期简版，`tools/make_deck.py` 的输出。 |
-| [`ohcobid-deck-text.pptx`](ohcobid-deck-text.pptx) | 旧版（仅留档）· 17 页可检索文字版。 |
+| [`ohcobid-deck-image.pptx`](ohcobid-deck-image.pptx) | **交付版的上游**：17 页纯渲染图，版式由外部设计。交付版在它基础上加了一页，并做了内容校对。 |
+
+**改 PPT 的流程**：图片重导会清空文字，所以内容源单独放在
+[`tools/deck-content.json`](../../tools/deck-content.json)，写完跑一次
+`python tools/apply_deck_text.py` 写回备注页与图片 alt。
+详见该脚本开头的说明。
 
 ### 这两份是什么、不是什么
 
 **是**：产品展示 PPT，不是比赛答辩模板。答辩用模板另做（内容稿见
-[`../PPT-TEMPLATE-CONTENT.md`](../review/PPT-TEMPLATE-CONTENT.md)）。
+[`../review/PPT-TEMPLATE-CONTENT.md`](../review/PPT-TEMPLATE-CONTENT.md)）。
 
 **不是**：不是本项目所有数字的权威来源。PPT 里的每个数字都能追到
 [`../../results/`](../../results/)，以仓库数据为准。
 
-### 已知待修（诚实记录）
+### 上游图里的一处已知措辞问题
 
-**第 9 页（异构认知）有一处措辞不准确**：
+**第 9 页（异构认知）的图内文字不准确**：
 
-> 现状：「异构组 = Critic 与 Planner 取不同模型家族……本页是它在真实模型上的首次实测」
+> 图上写：「异构组 = Critic 与 Planner 取不同模型家族……本页是它在真实模型上的首次实测」
 
-`engine/team_builder.py` 里确实有 Critic/Planner 家族分离约束，但**它没跑过**；
-我们跑的异构实验是 `agent_A=deepseek / agent_B=glm / agent_C=gpt`，**不是 Critic/Planner 分家**。
+`engine/team_builder.py` 里确实有 Critic/Planner 家族分离约束，但它没跑过；
+实际跑的异构实验是 `agent_A=deepseek / agent_B=glm / agent_C=gpt`，**不是 Critic/Planner 分家**。
 
-正确说法见 [`../PPT-TEMPLATE-CONTENT.md`](../review/PPT-TEMPLATE-CONTENT.md) 第一节。
-**本次上传保留了现状图，因为这是外部设计交付的成品；修正版在模板版里做。**
+正确说法见 [`../review/PPT-TEMPLATE-CONTENT.md`](../review/PPT-TEMPLATE-CONTENT.md) 第一节。
+图是外部设计交付的成品，所以保留了原图；**要改就得重做第 9 页的图**，改文字无效（图是位图）。
 
 ## 其他文件
 

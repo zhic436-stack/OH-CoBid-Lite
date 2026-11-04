@@ -72,11 +72,21 @@ def _iter_markdown() -> list[Path]:
 
 
 def main(argv: list[str]) -> int:
-    if not REGISTRY.is_file():
-        print(f"[失败] 找不到 {REGISTRY}")
+    # `--registry` 让「闸门的闸门」能注入一份临时登记表来验证本闸门会红。
+    # 为什么需要：仓库里没有「已被取代」的文件时，登记表是空的，
+    # 这条闸门就没有坏样本可注入 —— 那它就变成了「从没红过的闸门」。
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--strict", action="store_true")
+    ap.add_argument("--registry", metavar="PATH",
+                    help="用指定的登记表代替 docs/superseded.json（测试用）")
+    args = ap.parse_args(argv)
+    registry = Path(args.registry) if args.registry else REGISTRY
+    if not registry.is_file():
+        print(f"[失败] 找不到 {registry}")
         return 1
     try:
-        data = json.loads(REGISTRY.read_text(encoding="utf-8"))
+        data = json.loads(registry.read_text(encoding="utf-8"))
     except json.JSONDecodeError as exc:
         print(f"[失败] {REGISTRY.name} 不是合法 JSON: {exc}")
         return 1
@@ -150,4 +160,5 @@ def main(argv: list[str]) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv))
+    # 传 argv[1:]，否则 argparse 会把脚本路径当成参数
+    sys.exit(main(sys.argv[1:]))

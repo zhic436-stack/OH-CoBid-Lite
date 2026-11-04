@@ -159,9 +159,20 @@ def case_preflight_strict() -> tuple[bool, str]:
 
 def case_superseded() -> tuple[bool, str]:
     p = _tmp_write("docs/_MUT-sup.md",
-                   "# 临时\n\n[旧 deck](assets/OH-CoBid-deck.pptx)\n")
+                   "# 临时\n\n[旧 deck](assets/ohcobid-deck-image.pptx)\n")
+    # 仓库里没有「已被取代」的文件时登记表是空的，注入坏样本也没用。
+    # 所以这里连登记表一起注入（check_superseded 支持 --registry）。
+    reg = _tmp_write("docs/_MUT-superseded.json", json.dumps({
+        "_note": "meta_gate_check 临时注入",
+        "superseded": [{
+            "file": "docs/assets/ohcobid-deck-image.pptx",
+            "superseded_by": "deliverables/OH-CoBid-展示PPT.pptx",
+            "reason": "temp",
+        }],
+    }, ensure_ascii=False))
     try:
-        rc, out = _run([PY, "tools/check_superseded.py", "--strict"])
+        rc, out = _run([PY, "tools/check_superseded.py", "--strict",
+                        "--registry", str(reg)])
         hit = "_MUT-sup" in out
         return rc != 0 and hit, f"exit={rc} 提到了坏样本={hit}"
     finally:
