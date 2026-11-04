@@ -55,8 +55,7 @@
 ![异议生命周期](docs/assets/vdr-lifecycle.svg)
 
 图里的 VDR 就是异议状态机。右边那两条硬约束不是注释，是写进迁移表的：
-`SUSPENDED` 的出度只有 `VERIFYING` 一条，所以归档绕不过去；
-`ARCHIVED` 不解除阻断，因为放弃不等于解决。
+`SUSPENDED` 的出度只有 `VERIFYING` 一条，所以归档绕不过去；`ARCHIVED` 不解除阻断，因为放弃不等于解决。
 
 ## 快速开始
 
@@ -64,8 +63,11 @@
 python tools/presubmit.py                          # 50 项闸门，约 200 秒，零 API
 python tools/demo_vdr.py                           # 一条异议的生命周期，离线
 python tools/replay_self_prove.py                  # 端侧自证重放，零凭据
-pytest tests/test_vdr_behavior_conformance.py -q   # 跨语言行为一致性（需 node / zig）
+pytest tests/test_vdr_behavior_conformance.py -q   # 跨语言行为一致性
 ```
+
+**缺工具链会明说，不假装通过**：没有 C 编译器时 `presubmit` 明示跳过原生宿主测试与原生消毒器 2 项；
+没有 node / zig 时一致性测试只跑 10 条。详见 [`REPRODUCE.md`](REPRODUCE.md) 第一节。
 
 可安装的包（大小与 sha256 前 8 / 后 4）：
 
@@ -84,8 +86,7 @@ hdc file recv /data/local/tmp/x.jpeg shot.jpeg
 ```
 
 点下去会发生什么：设备内跑一道背包题（若干物品各有重量与价值，在重量上限内求最大总价值）。
-Agent 用贪心给出「选 4 件、总价值 155」，设备侧用动态规划重算出最优是 175，
-于是判这条答案非最优、抛异议，决策停在 `lock_disputed` 而不是执行。
+Agent 用贪心给出「选 4 件、总价值 155」，设备侧用动态规划重算出最优是 175，于是判非最优、抛异议。
 
 关键是设备没有偷看答案：它靠重算来判定，不读 `task.expected`，
 所以 `python tools/check_no_expected_read.py` 输出 `真读次数 : 0`。
@@ -203,7 +204,7 @@ DSoftBus 那次的环境是 `openEuler Embedded 22.03 + DSoftBus 3.1` 的两个 
 | 在难题集上成功率更高 | 0.40，与单 Agent 持平；收益在错答率与成本 |
 | 异构一定优于同构 | n=20，McNemar p = 0.2188。方向为正，但样本量不足以支持结论 |
 
-这三条主动写在这里，是因为**任何一条被当成结论引用，都会被原始数据打回来**。
+**这三条主动写在这里，是因为任何一条被当成结论引用，都会被原始数据打回来。**
 逐条状态见 [`OPEN-ITEMS.md`](docs/OPEN-ITEMS.md)，未修 20 条。
 
 ## 实现
