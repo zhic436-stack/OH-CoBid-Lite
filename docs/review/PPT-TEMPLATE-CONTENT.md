@@ -353,7 +353,7 @@
 
 #### 6.y 工程规范（这一页对「工程规范性」10 分）
 
-- **51 项提交前检查**（`python tools/presubmit.py`），全部可从干净 clone 复现；
+- **52 项提交前检查**（`python tools/presubmit.py`），全部可从干净 clone 复现；
 - **889 项离线单测**；仓库死链 0；
 - **数字不手写**：32 条头条数字每条都从原始文件重算（`verify_headline_numbers`）；
 - **同一指标在所有文档里同值**（`check_metric_uniformity`）。

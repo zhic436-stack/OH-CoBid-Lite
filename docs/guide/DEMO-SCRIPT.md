@@ -125,6 +125,6 @@ hdc shell uitest uiInput click 636 838
 
 1. **退到截图**：`docs/evidence/offline-dp-strategy.jpeg`（已拍、已提交）；
 2. **退到 hilog 原文**：`docs/evidence/hlog-ocvdr-fixture.txt`（决策来自框架的直接证据）；
-3. **退到命令**：让评委自己跑 `python tools/presubmit.py`（51 项，约 200 秒，零 API）。
+3. **退到命令**：让评委自己跑 `python tools/presubmit.py`（52 项，约 200 秒，零 API）。
 
 **⇒ 每一个降级都指到一个已提交的产物，不是口头描述。**

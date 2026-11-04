@@ -75,14 +75,29 @@ CHECKS = [
     ("全量测试", [PY, "-m", "pytest", "tests/", "-q"], ""),
 ]
 
-#: **只有人能做的**（脚本验不了，但必须提醒）
+#: **只有人能做的**（脚本验不了，但必须提醒）。
+#:
+#: 2026-11-04 重写：原来这 6 条全都列成待办，其中 3 条其实早就做完了 ——
+#: 官方模板套上了、PPT 配了图、演示视频录了。**把已完成的事列成待办，
+#: 读者会以为还差这些，然后去做一遍已经做过的事。**
+#:
+#: 每条都带一个「怎么自己确认」的入口，而不是只说「该做了」。
 HUMAN_TASKS = [
-    ("把官方模板套上", "模板在腾讯文档；`docs/review/PPT-TEMPLATE-CONTENT.md` 有可抄的内容"),
-    ("给 PPT 配图", "图在 `docs/assets/` 与 `docs/evidence/`；放哪张是设计决定"),
-    ("录演示视频", "5 张点击截图与分镜脚本都有（`deliverables/视频脚本.md`）"),
-    ("练一遍 PITCH-5MIN", "`docs/process/prep/PITCH-5MIN.md`，285 秒，含 5 个预设问题"),
-    ("在报名系统里逐项确认格式", "字数限制、文件格式、命名要求 —— 以它为准"),
-    ("决定交哪套材料", "`deliverables/*.md` 是当前版；`converged-submission-rc2/` 是旧包"),
+    ("练一遍 PITCH-5MIN",
+     "讲稿 `docs/process/prep/PITCH-5MIN.md`（285 秒，含 5 个预设问答）；"
+     "脚本验不了「讲过没有」"),
+    ("在报名系统里逐项确认格式",
+     "字数、文件格式、命名要求以报名系统为准 —— 它会变，仓库里的记录只能是参考"),
+    ("确认要交的那套材料",
+     "`deliverables/README.md` 列了当前版与来历；旧包 `converged-submission-rc2/` 已删"),
+]
+
+#: **已经做完的**，列在这里是为了让读者不必再查一遍 ——
+#: 不是待办。每条都给出可核对的位置。
+HUMAN_DONE = [
+    ("官方模板已套上", "`deliverables/OH-CoBid-答辩PPT-赛道一官方模板.pptx`（14 页，13 个版式，2 个母版）"),
+    ("PPT 已配图", "`deliverables/figures/` 20 张 SVG；展示版 `deliverables/OH-CoBid-展示PPT.pptx` 18 页"),
+    ("演示视频已录", "`docs/assets/ohcobid-demo.mp4`（1280×720 / 45.9s），分镜见 `deliverables/视频脚本.md`"),
 ]
 
 
@@ -139,6 +154,9 @@ def main(argv: list[str]) -> int:
         print("\n## 只有人能做的\n")
         for label, why in HUMAN_TASKS:
             print(f"- [ ] **{label}** —— {why}")
+        print("\n## 已经做完的（不必再做）\n")
+        for label, where in HUMAN_DONE:
+            print(f"- [x] **{label}** —— {where}")
         print(f"\n**自动项：{len(rows) - len(bad)}/{len(rows)} 通过。**")
         return 0 if not bad else 1
 
@@ -163,6 +181,13 @@ def main(argv: list[str]) -> int:
     for label, why in HUMAN_TASKS:
         print(f"    □ {label}")
         print(f"      {why}")
+    print()
+    print("  " + "-" * 72)
+    print("  **已经做完的（不必再做）**")
+    print()
+    for label, where in HUMAN_DONE:
+        print(f"    ✓ {label}")
+        print(f"      {where}")
     print()
     print("  提示：`python tools/submission_status.py --md` 输出可直接贴的 Markdown。")
     return 0 if not bad else 1
