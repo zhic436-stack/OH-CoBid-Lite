@@ -37,7 +37,7 @@
 | **答辩 PPT**（官方模板 · OpenAtom / OpenHarmony 版式） | [`OH-CoBid-答辩PPT-赛道一官方模板.pptx`](deliverables/OH-CoBid-答辩PPT-赛道一官方模板.pptx) |
 另有：参赛作品简介 [`作品简介.md`](deliverables/作品简介.md) / [`.docx`](deliverables/作品简介.docx) ·
 展示 PPT [`OH-CoBid-展示PPT.pptx`](deliverables/OH-CoBid-展示PPT.pptx)（18 页）·
-安装步骤见 [`HAP-INSTALL.md`](deliverables/HAP-INSTALL.md)（下面快速开始一节列了包与校验和）。
+可安装应用（安装步骤见 [`HAP-INSTALL.md`](deliverables/HAP-INSTALL.md)）。
 仓库 `https://atomgit.com/zhichen1024/OH-CoBid-Lite`（账号 `zhichen1024`）。
 
 ---
