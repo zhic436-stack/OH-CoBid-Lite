@@ -67,7 +67,7 @@ python ohos-app/contract-test.py       # App 与主机的接口契约：15 项�
   构建器仍属 **DevEco 命令行工具**（需登录）。
 - **`hdc` 在 SDK 内**：解包 `windows/toolchains-…zip` 得到
   `D:\ohos-sdk\sdk\toolchains\toolchains\hdc.exe`（4,555 KB）⇒ **设备安装这一步本机就能做**，
-  用 [`ohos-app/install-hap.ps1`](../ohos-app/install-hap.ps1)（自动 `list targets` → `install` → `aa start`）。
+  用 [`ohos-app/install-hap.ps1`](../../ohos-app/install-hap.ps1)（自动 `list targets` → `install` → `aa start`）。
 - 因此到设备的最短路径 = **DevEco 出签名 HAP** + **本机 hdc 安装**；缺的只剩"出签名 HAP"这半步（需你的华为账号）。
 
 ## 6. 鸿蒙运行手册
@@ -77,7 +77,7 @@ python ohos-app/contract-test.py       # App 与主机的接口契约：15 项�
 powershell -ExecutionPolicy Bypass -File ohos-app\demo-tablet.ps1
 ```
 然后：DevEco 打开 `ohos-app/` → 自动签名 → 运行；App 里主机地址填脚本打印的那个 IP。
-详见 [`DEVICE-RUNBOOK.md`](guide/DEVICE-RUNBOOK.md) 与 [`../ohos-app/README.md`](../ohos-app/README.md)。
+详见 [`DEVICE-RUNBOOK.md`](../guide/DEVICE-RUNBOOK.md) 与 [`../ohos-app/README.md`](../../README.md)。
 
 
 - 本项目使用 HarmonyOS 终端作为**用户侧交互入口**，展示分布式 Agent 协商过程；

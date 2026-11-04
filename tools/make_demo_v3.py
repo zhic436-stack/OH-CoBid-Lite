@@ -8,8 +8,9 @@ import math, os, subprocess
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = r"D:\OH-CoBid-Lite"
-OUT = os.path.join(ROOT, "docs", "assets", "ohcobid-demo-v3.mp4")
+# 仓库根 = 本文件所在目录的上一级。**不要写死绝对路径** —— 别人 clone 到别的盘就失效。
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "docs", "assets", "ohcobid-demo.mp4")
 FPS, W, H = 30, 1920, 1080
 DUR = 45.8
 N = int(FPS * DUR)

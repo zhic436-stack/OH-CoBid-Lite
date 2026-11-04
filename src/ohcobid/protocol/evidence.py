@@ -192,7 +192,7 @@ def detect_conflict(items) -> tuple[bool, str]:
 # 为什么需要后者（2026-10-28）：
 #     分级解决不了「凭空编造」。一段字符串可以既非空、又引用了主张字段、
 #     还含数字（于是被判成 VERIFIABLE），而它**从来没有任何规则跑过**。
-#     `docs/THREAT-MODEL.md` §3.7 已经把这点写成「证据字段是自证的」。
+#     `docs/safety/THREAT-MODEL.md` §3.7 已经把这点写成「证据字段是自证的」。
 #
 # 核心选择：**不存证据副本，存能重算出结论的最小依据。**
 #     携带 expected/metadata 的副本，等于让发送方自己提供「用来核对它的东西」——

@@ -23,8 +23,8 @@
 ### 质量口径（只看出处，本文不复述）
 
 主实验的质量差**不显著**，且差异集中在单一任务类别。
-完整数字与置信区间见 [`PER-CATEGORY-BREAKDOWN.md`](PER-CATEGORY-BREAKDOWN.md)
-与 [`PER-TASK-MATRIX-AND-ABLATION.md`](PER-TASK-MATRIX-AND-ABLATION.md)。
+完整数字与置信区间见 [`PER-CATEGORY-BREAKDOWN.md`](results/PER-CATEGORY-BREAKDOWN.md)
+与 [`PER-TASK-MATRIX-AND-ABLATION.md`](results/PER-TASK-MATRIX-AND-ABLATION.md)。
 
 **本项目不主张质量优势。** 主张的是：质量相当的前提下，**成本结构**与**错误可见性**的差别。
 
@@ -63,7 +63,7 @@
 
 **错误可见性的证据来自独立的故障注入实验**——注入器与评分器**不同源**，避开恒等式。
 数据与**预注册边界**见 [`fault_injection` 结果](../results/fault_injection_v1/verdict.json) 与
-[`CORRECTION-UNDETECTED-RATE.md`](CORRECTION-UNDETECTED-RATE.md)。
+[`CORRECTION-UNDETECTED-RATE.md`](results/CORRECTION-UNDETECTED-RATE.md)。
 
  **预注册的边界原文**（跑实验之前写下的）：
 「本实验只支持一句结论：**有效反对可以阻止未经解决的问题进入 Lock**。
@@ -77,7 +77,7 @@
 
  **不得省略的前提**：这个成本优势**直接来自「Bid 不走模型」这个设计选择**。
 如果把 Bid 也交给模型，调用次数与 token 都会上升，优势会缩小但不消失。
-两种口径的完整对比见 [`COST-LATENCY.md`](COST-LATENCY.md)。
+两种口径的完整对比见 [`COST-LATENCY.md`](results/COST-LATENCY.md)。
 
 **记住这句**：**最便宜的调用，是不发生的那次。**
 
@@ -99,11 +99,11 @@
 
 | 要什么 | 去哪里 |
 | --- | --- |
-| 六组方法对比（成功率/tokens/调用/耗时） | [`HARD20-FIVE-ARM.md`](HARD20-FIVE-ARM.md) |
+| 六组方法对比（成功率/tokens/调用/耗时） | [`HARD20-FIVE-ARM.md`](results/HARD20-FIVE-ARM.md) |
 | 异构实验（分歧度、成功率、执行且错误） | [`HETEROGENEITY-RESULT.md`](architecture/HETEROGENEITY-RESULT.md) |
-| 成本与延迟 | [`COST-LATENCY.md`](COST-LATENCY.md) |
-| 按任务类别拆分 / 置信区间 | [`PER-CATEGORY-BREAKDOWN.md`](PER-CATEGORY-BREAKDOWN.md) |
-| 逐题矩阵与消融 | [`PER-TASK-MATRIX-AND-ABLATION.md`](PER-TASK-MATRIX-AND-ABLATION.md) |
+| 成本与延迟 | [`COST-LATENCY.md`](results/COST-LATENCY.md) |
+| 按任务类别拆分 / 置信区间 | [`PER-CATEGORY-BREAKDOWN.md`](results/PER-CATEGORY-BREAKDOWN.md) |
+| 逐题矩阵与消融 | [`PER-TASK-MATRIX-AND-ABLATION.md`](results/PER-TASK-MATRIX-AND-ABLATION.md) |
 | 鸿蒙适配五列表 | [`ADAPTATION-EVIDENCE.md`](evidence/ADAPTATION-EVIDENCE.md) |
 | 跨节点传输证据 | [`CROSS-NODE-EVIDENCE.md`](evidence/CROSS-NODE-EVIDENCE.md) |
-| 恒等式更正 | [`CORRECTION-UNDETECTED-RATE.md`](CORRECTION-UNDETECTED-RATE.md) |
+| 恒等式更正 | [`CORRECTION-UNDETECTED-RATE.md`](results/CORRECTION-UNDETECTED-RATE.md) |

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """消息完整性与传输层防重放：HMAC 签名 + 时间窗 + nonce 去重。
 
-## 对应 `docs/THREAT-MODEL.md` 的两条
+## 对应 `docs/safety/THREAT-MODEL.md` 的两条
 
 **3.2 没有消息完整性** —— `hmac` / `signature` / `certificate` 在 `src/` 下零命中。
 中间人可以改任意字段：严重度、证据引用、异议归属，改了也没人知道。

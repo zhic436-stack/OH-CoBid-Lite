@@ -349,7 +349,7 @@
 > 而说「协议层每条结论都在真实 OpenHarmony 运行时验证过、不依赖硬件性能；
 > **部署层缺三样，逐条登记，不再扩大主张**」。
 >
-> 完整 8 条：`docs/DEVICE-GAP-LEDGER.md`
+> 完整 8 条：`docs/device/DEVICE-GAP-LEDGER.md`
 
 #### 6.y 工程规范（这一页对「工程规范性」10 分）
 

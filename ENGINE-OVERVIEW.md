@@ -9,7 +9,7 @@
 | **被拦成 `lock_disputed` 的比例** | 全机制：错误一律被拦；单 Agent / 关掉交叉检查：错误不再被拦（ 「未被发现的错误率 0.0000 vs 0.1333」是恒等式，**不能归因给交叉检查的检测能力**） | [`results/ablation-2x2-seed0-analysis/2x2-COMPLETE.md`](results/ablation-2x2-seed0-analysis/2x2-COMPLETE.md) |
 | **真编 → 装机 → 前台运行** | 原生 **ArkTS + ArkUI** 应用（无 WebView）跑在 **OpenHarmony 7.0.0.105 镜像**上；设备侧界面含随包真实快照与服务端访问留证 | [`docs/evidence/ADAPTATION-EVIDENCE.md`](docs/evidence/ADAPTATION-EVIDENCE.md) |
 
-> 边界（与上表同时成立）：`native OpenHarmony 执行未验证`；`单 Agent 成功率与我们相同（0.8667）`；r191 的运行**未回写源项目**（`AUTO_APPLY_TO_SOURCE=false`），但**在源树内创建了 3 个交付物文件**，详见 [`docs/EVIDENCE-FIELD-EXPLAINERS.md`](docs/EVIDENCE-FIELD-EXPLAINERS.md)。
+> 边界（与上表同时成立）：`native OpenHarmony 执行未验证`；`单 Agent 成功率与我们相同（0.8667）`；r191 的运行**未回写源项目**（`AUTO_APPLY_TO_SOURCE=false`），但**在源树内创建了 3 个交付物文件**，详见 [`docs/safety/EVIDENCE-FIELD-EXPLAINERS.md`](docs/safety/EVIDENCE-FIELD-EXPLAINERS.md)。
 
 # 引擎一页说明（协商内核：做了什么、凭什么可信）
 

@@ -10,7 +10,7 @@
 手工扫了一遍 `docs/` 与 `deliverables/` 里的 `python tools/*.py` 引用（37 个工具），
 抓到一个：
 
-    docs/OHOS-TASK-SET.md:158
+    docs/device/OHOS-TASK-SET.md:158
     python tools/run_e2e.py --dataset datasets/tasks_ohos_devices.json --methods G0 G1 G2 G3
 
 **`tools/run_e2e.py` 不存在。** 而且全仓没有任何工具支持 `--methods`。

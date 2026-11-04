@@ -78,7 +78,7 @@ if execution_error is not None:
 
 ⇒ 说明这一批**没有触发过任何失败路径**。
 ⇒ 这不是"系统不会失败"，而是 `temperature = 0` + 全 loopback 的条件下没遇到。
-⇒ **真实网络下的失败率我们给不出数据**——这是 `docs/COST-LATENCY.md` 第六节登记的缺口。
+⇒ **真实网络下的失败率我们给不出数据**——这是 `docs/results/COST-LATENCY.md` 第六节登记的缺口。
 
 ## 六、演示时的降级预案
 

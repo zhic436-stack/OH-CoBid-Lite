@@ -177,10 +177,10 @@ seeds: [0, 1, 2, 3, 4]
 
 > **口径补充（2026-10-25）**：那个 `0.60` 的分母是**全部运行**。
 > 按「错误中未检出」这个与字段名相符的定义，它是 **1.0000 → 0.0000**（100% → 0%）。
-> 两个口径都在 `docs/ATTRIBUTION.md` 第一节并列；完整推导见
-> `docs/UNDETECTED-ERROR-TWO-DENOMINATORS.md`。**下面关于「恒等式」的判断不受口径影响，仍然成立。**
+> 两个口径都在 `docs/results/ATTRIBUTION.md` 第一节并列；完整推导见
+> `docs/results/UNDETECTED-ERROR-TWO-DENOMINATORS.md`。**下面关于「恒等式」的判断不受口径影响，仍然成立。**
 
-**说得对。** `docs/CORRECTION-UNDETECTED-RATE.md` 全文就是在承认这一点。
+**说得对。** `docs/results/CORRECTION-UNDETECTED-RATE.md` 全文就是在承认这一点。
 
 **2026-10-26 补：它现在有实测数据了。**
 
@@ -495,7 +495,7 @@ Bid 是**程序化自评**，不反映任务语义，这是刻意的成本取舍
 ### 9. 不及多数投票 —— 如实写入
 
 异构（G1 0.75 vs G3 0.70）与 GSM8K（G1 0.80 vs G3 0.75）两组数据都在仓库里，
-也都在文档里明写了。`docs/EXTERNAL-BENCHMARK-GSM8K.md` 第 62 行：
+也都在文档里明写了。`docs/results/EXTERNAL-BENCHMARK-GSM8K.md` 第 62 行：
 
 > 「G3 在外部基准上最准」—— **投票比它准**
 
@@ -514,7 +514,7 @@ Bid 是**程序化自评**，不反映任务语义，这是刻意的成本取舍
 
 ### 11. 两份 900 次 —— 已记录差异
 
-`docs/MAIN-EXPERIMENT-TWO-RUNS.md` 就是为这件事写的。
+`docs/results/MAIN-EXPERIMENT-TWO-RUNS.md` 就是为这件事写的。
 `real_5seeds_main.json`（探索关，G3 0.9333）与 `real_5seeds_explore.json`
 （探索开，G3 1.0000）是**两套不同配置**，不是同一实验的两次不一致结果。
 对外引用一律取源 B（explore），出处钉在 `docs/evidence/NUMBER-PROVENANCE.md:47`。
@@ -643,7 +643,7 @@ error_detected = None if outcome.ok else objections > 0
 
 **一句话**：`success` 是「答案对不对真值」，**不循环**；`undetected` 是「判分器和检查器是不是同一个」，**循环**。
 
-**已写入 `docs/CORRECTION-UNDETECTED-RATE.md` 第八节**（这次新增）。
+**已写入 `docs/results/CORRECTION-UNDETECTED-RATE.md` 第八节**（这次新增）。
 
 ---
 
@@ -690,7 +690,7 @@ GLM 猜「0.50 vs 0.40 级别」。核实结果：
 **三者完全相同，没有 0.50 vs 0.40 的落差。** 所以「更正后叙事落差有多大」的答案是：
 **在真值口径下，难题集上 G3 与单 Agent 的成功率持平，没有落差可讲。**
 
-（主实验 30 题上是 0.9333 vs 1.0000，差 2 道题，已写在 `docs/ATTRIBUTION-SPLIT.md`。）
+（主实验 30 题上是 0.9333 vs 1.0000，差 2 道题，已写在 `docs/results/ATTRIBUTION-SPLIT.md`。）
 
 ---
 
@@ -700,7 +700,7 @@ GLM 猜「0.50 vs 0.40 级别」。核实结果：
 | --- | --- |
 | `README.md` | 难题集段：首句不再拿 0.0000 当卖点；「与异构无关」改为「未测」 |
 | `README.md` | 「异质认知」一节加边界声明 |
-| `docs/CORRECTION-UNDETECTED-RATE.md` | 新增第八节：`success` 为何不循环、`undetected` 为何循环 |
+| `docs/results/CORRECTION-UNDETECTED-RATE.md` | 新增第八节：`success` 为何不循环、`undetected` 为何循环 |
 | `docs/evidence/CLAIM-EVIDENCE-MATRIX.md` | 新增全局口径声明 |
 | `docs/architecture/HETEROGENEITY.md` | 已有（承认单模型、无异构实验） |
 

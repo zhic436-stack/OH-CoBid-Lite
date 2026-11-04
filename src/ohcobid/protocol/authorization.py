@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """异议的**授权**：谁能对哪个任务提异议。
 
-## 补的是什么（`docs/THREAT-MODEL.md` §3.5）
+## 补的是什么（`docs/safety/THREAT-MODEL.md` §3.5）
 
 原文：
 

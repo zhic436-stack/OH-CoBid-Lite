@@ -1,7 +1,7 @@
 # 演示脚本（3 分钟）：OH-CoBid 协商机制可视化演示
 
 **定位**：这是**协商机制的可视化演示**，不是性能宣称。
-演示数字是单任务的现场截取，**不得当作实验结论**；实验结论见 [PHASE2A-REPORT.md](../../PHASE2A-REPORT.md) 与 [`../results/statistics_report.json`](../../../results/statistics_report.json)。
+演示数字是单任务的现场截取，**不得当作实验结论**；实验结论见 [PHASE2A-REPORT.md](../../results/PHASE2A-REPORT.md) 与 [`../results/statistics_report.json`](../../../results/statistics_report.json)。
 
 **入口**：[`../tools/demo_g3.py`](../../../tools/demo_g3.py)
 
@@ -73,7 +73,7 @@ G2_debate         6 call  4136 tok    3 msg
 
 **收尾可补一句证据等级**：
 > 这不是单个任务的印象：900 runs 多 seed 主实验与 180 runs 真实复现轮都复现了同方向的成本优势，
-> 报告在 docs/PHASE2A-REPORT.md。
+> 报告在 docs/results/PHASE2A-REPORT.md。
 
 ---
 

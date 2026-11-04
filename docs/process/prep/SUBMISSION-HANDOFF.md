@@ -26,7 +26,7 @@
 **有余量比卡着秒表安全。**
 
 **别用**：`docs/assets/ohcobid-demo.mp4`（46 秒那版）——
-`docs/VIDEO-FRAME-AUDIT.md` 抽帧查出它 **3 处画面缺陷 + 旧定位**。
+`docs/engineering/VIDEO-FRAME-AUDIT.md` 抽帧查出它 **3 处画面缺陷 + 旧定位**。
 
 **做完怎么算数**：自己放一遍，对着 `视频脚本.md` 的分镜表检查每段是否对上。
 
@@ -117,7 +117,7 @@ python tools/presubmit.py
 
 ## 附：这六件之外，真机还差什么
 
-`docs/DEVICE-GAP-LEDGER.md` 的 8 条里，**3 条会改变结论**：
+`docs/device/DEVICE-GAP-LEDGER.md` 的 8 条里，**3 条会改变结论**：
 
 | # | 缺什么 | 有替代吗 |
 | --- | --- | --- |

@@ -12,7 +12,8 @@ import json
 import os
 from collections import OrderedDict
 
-ROOT = r"D:\OH-CoBid-Lite"
+# 仓库根 = 本文件所在目录的上一级。**不要写死绝对路径** —— 别人 clone 到别的盘就失效。
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = os.path.join(ROOT, "results")
 METHODS = [
     "G0_single",
@@ -76,7 +77,7 @@ def merge(seed: int) -> dict[str, dict[str, float]]:
             "success_rate": round(a["ok"] / n, 4),
             #: 未检出错误占**全部运行**的比例（历史口径，冻结产物用它）
             "undetected_error_rate": round(a["ue"] / n, 4),
-            #: 未检出错误占**错误数**的比例（与字段名相符，见 docs/UNDETECTED-ERROR-TWO-DENOMINATORS.md）
+            #: 未检出错误占**错误数**的比例（与字段名相符，见 docs/results/UNDETECTED-ERROR-TWO-DENOMINATORS.md）
             "undetected_error_ratio": (
                 round(und_cnt / err_cnt, 4) if err_cnt > 0 else None
             ),

@@ -85,8 +85,8 @@ flowchart LR
     /e2e.json
     /e2e_tasks/*.json"]
     S["汇总表<br/>merge_h20.py"]
-    A["分析文档<br/>docs/ATTRIBUTION.md"]
-    C["成本表<br/>docs/COST-LATENCY.md"]
+    A["分析文档<br/>docs/results/ATTRIBUTION.md"]
+    C["成本表<br/>docs/results/COST-LATENCY.md"]
     D --> R --> E
     E --> S
     S --> A

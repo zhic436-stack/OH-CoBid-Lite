@@ -105,4 +105,4 @@ bidA=0.85129  bidB=1.0  winner=agent_B  severity=0.65129  decision=lock_disputed
 | --- | --- |
 | `results/disconnect-reconnect.json` | 两个场景的机器可读结果 + bug 记录 |
 | `docs/evidence/hilog-disconnect-reconnect-20261025.txt` | 两台 hilog |
-| `docs/CROSS-DEVICE-VDR-LOOP.md` | 上一轮：正常路径的闭环 |
+| `docs/device/CROSS-DEVICE-VDR-LOOP.md` | 上一轮：正常路径的闭环 |

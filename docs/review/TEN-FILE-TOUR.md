@@ -26,8 +26,8 @@
 | 6 | 展示 PPT（17 页） | [`../deliverables/OH-CoBid-展示PPT.pptx`](../../deliverables/OH-CoBid-展示PPT.pptx) |
 | 7 | 终端应用（未签名） | [`../deliverables/OH-CoBid-Lite-terminal-unsigned.hap`](../../deliverables/OH-CoBid-Lite-terminal-unsigned.hap) |
 
-> **HAP 未签名** —— 签名试到哪一步、卡在哪： [`../docs/HAP-SIGNING.md`](../HAP-SIGNING.md)
-> **演示视频待重录** —— 现有一版已被抽帧审计查出 3 处缺陷： [`../docs/VIDEO-FRAME-AUDIT.md`](../VIDEO-FRAME-AUDIT.md)
+> **HAP 未签名** —— 签名试到哪一步、卡在哪： [`../docs/device/HAP-SIGNING.md`](../device/HAP-SIGNING.md)
+> **演示视频待重录** —— 现有一版已被抽帧审计查出 3 处缺陷： [`../docs/engineering/VIDEO-FRAME-AUDIT.md`](../engineering/VIDEO-FRAME-AUDIT.md)
 
 ---
 

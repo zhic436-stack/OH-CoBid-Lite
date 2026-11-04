@@ -41,7 +41,7 @@ python tools/check_claim_consistency.py    # 对外表述一致性（0 处冲突
 > 原因：本机缺工具链/依赖（不是检查失败，也不是仓库问题）
 > 前置依赖：C 编译器（zig/gcc/clang 任一）· python-docx
 > ```
-> 提交前有 `git` hook 跑其中三样快检查（见 `docs/PRE-COMMIT-HOOK.md`），但**测试不在 hook 里**，所以推送前请跑这个。
+> 提交前有 `git` hook 跑其中三样快检查（见 `docs/engineering/PRE-COMMIT-HOOK.md`），但**测试不在 hook 里**，所以推送前请跑这个。
 
 ## 三、重算「收益归因」那张表（不需要 API 额度）
 
@@ -55,7 +55,7 @@ cat results/h20-ATTRIBUTION.json
 **实测：重算后 `git status` 里 `results/h20-AGGREGATE.json` 零 diff** ——
 说明仓库里存的那份就是这组命令跑出来的，不是手改的。
 
-跑出来应与 `docs/ATTRIBUTION.md` 第一节完全一致：
+跑出来应与 `docs/results/ATTRIBUTION.md` 第一节完全一致：
 
 ```
 G0_single                      成功率 0.3500 / 0.4500 / 0.4000   未发现(全量分母) 0.6500 / 0.5500 / 0.6000   一致=否
@@ -79,7 +79,7 @@ G3_ohcobid_no_cross_check      成功率 0.4000 / 0.4500 / 0.3500   未发现(�
 > 换算成「错误中漏掉的比例」是 **三个 seed 全部 1.0000** —— **一个都没检出**。
 > G3 是 **0.0000**（全部检出），而 `no_cross_check` 立刻退回 **1.0000**。
 >
-> 完整说明见 [`docs/UNDETECTED-ERROR-TWO-DENOMINATORS.md`](docs/UNDETECTED-ERROR-TWO-DENOMINATORS.md)。
+> 完整说明见 [`docs/results/UNDETECTED-ERROR-TWO-DENOMINATORS.md`](docs/results/UNDETECTED-ERROR-TWO-DENOMINATORS.md)。
 
 ## 四、重跑实验（需要 API 额度）
 

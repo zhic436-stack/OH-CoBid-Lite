@@ -133,7 +133,7 @@ pytest tests/test_vdr_isolation.py -v
 | --- | --- |
 | `src/ohcobid/protocol/unreachable.py` | F5 定义 + 分类器（新文件） |
 | `tests/test_unreachable.py` | 14 个用例 |
-| `docs/DISCONNECT-RECONNECT-VERIFIED.md` | ArkTS 侧同一个 bug 的实测与修复 |
+| `docs/device/DISCONNECT-RECONNECT-VERIFIED.md` | ArkTS 侧同一个 bug 的实测与修复 |
 
 ---
 

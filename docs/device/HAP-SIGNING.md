@@ -239,7 +239,7 @@ W A0c0b1/OCMAC: verify FAIL (reason=bad_signature, id=msg-1-1793296227909)
 ```
 
 **三条一次跑全**：验签通过 → 重放被挡 → 篡改被抓。
-存证：[`evidence/hlog-ocmac-hmac.txt`](evidence/hlog-ocmac-hmac.txt)
+存证：[`evidence/hlog-ocmac-hmac.txt`](../evidence/hlog-ocmac-hmac.txt)
 
 ### 做法
 

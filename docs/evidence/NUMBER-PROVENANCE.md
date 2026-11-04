@@ -31,7 +31,7 @@
 > **同一批 900 次还有另一个版本 `results/real_5seeds_main.json`（exploration 关）**，
 > 其中 **G3 = 0.9333、129.1 tokens**（与单 Agent 持平）。
 > **两个版本都在仓库里，差别全部来自 exploration 开关** —— 见
-> [`MAIN-EXPERIMENT-TWO-RUNS.md`](../MAIN-EXPERIMENT-TWO-RUNS.md)。
+> [`MAIN-EXPERIMENT-TWO-RUNS.md`](../results/MAIN-EXPERIMENT-TWO-RUNS.md)。
 > **对外引用必须写明是哪一个**，不能笼统说「900 次主实验」。
 
 配置：30 个任务 × 5 个随机种子 × 6 组方法 = **900 次**运行；`deepseek-chat`、`temperature = 0`；配对 bootstrap + Bonferroni。
@@ -49,17 +49,17 @@
 > 这一步很重要：把「零错误」和「零漏检」写成同一个 0.000，会让人以为检出力满格。
 >
 > G0/G1 的 `0.067 / 0.073` 才是「全部运行分母」；换成「错误中未检出」都是 **1.0000**。
-> 完整说明见 [`UNDETECTED-ERROR-TWO-DENOMINATORS.md`](../UNDETECTED-ERROR-TWO-DENOMINATORS.md)。
+> 完整说明见 [`UNDETECTED-ERROR-TWO-DENOMINATORS.md`](../results/UNDETECTED-ERROR-TWO-DENOMINATORS.md)。
 
 ## 两套数据的角色不同（已用仓库原文查证，不是矛盾）
 
 **源 A 是 Phase 2A 的"单 seed 管线复现轮"，不是效果对照实验。** 证据是仓库里它自己的预登记与报告：
 
-> `docs/PHASE2A-REPORT.md`（2026-09-16）第 1 节：
+> `docs/results/PHASE2A-REPORT.md`（2026-09-16）第 1 节：
 > 「通信底座冻结（tag `bridge-channel-v1.0-verified`）之后，验证**在冻结实验管线下 G3 协商算法能否稳定复现**，
 > 并产出**可追溯的 baseline artifact**。**本轮不承担科学结论，科学结论由 900 runs 多 seed 主实验承担。**」
 
-> `docs/PHASE2A-REGISTRATION.md`（跑前登记，跑完未改）：
+> `docs/results/PHASE2A-REGISTRATION.md`（跑前登记，跑完未改）：
 > 「通信底座冻结之后，**在固定实验环境下 G3 协商算法能否稳定复现**，即实验管线的可信度，
 > **而不是重新发表统计结论（那由 900 runs 主实验承担）**。」
 

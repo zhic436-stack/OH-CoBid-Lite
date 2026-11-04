@@ -318,7 +318,7 @@ def build() -> Presentation:
            [("它一上线就抓到一个真漏检：json_object_match 只比对期望里有的键，"
              "答案多出来的字段一律不管。修法是并存，不是篡改历史。",
              {"size": 16, "color": MUTED})]])
-    _kicker(s, "python tools/adversarial_suite.py --verbose · docs/ADVERSARIAL-VALIDATION.md")
+    _kicker(s, "python tools/adversarial_suite.py --verbose · docs/safety/ADVERSARIAL-VALIDATION.md")
 
     # 8.5 三件能在命令行当场核的事
     s = _blank(prs)
@@ -341,8 +341,8 @@ def build() -> Presentation:
            [("", {"size": 8})],
            [("第三行抓到过一处真分叉：ArkTS 的 numeric_exact 认不出「答案是 42」，"
              "已对齐，并留了变异测试守着。", {"size": 15, "color": MUTED})]])
-    _kicker(s, "docs/NO-EXPECTED-VALIDATION.md · docs/CROSS-IMPLEMENTATION-CONFORMANCE.md · "
-               "docs/THREAT-MODEL.md §3.7")
+    _kicker(s, "docs/safety/NO-EXPECTED-VALIDATION.md · docs/safety/CROSS-IMPLEMENTATION-CONFORMANCE.md · "
+               "docs/safety/THREAT-MODEL.md §3.7")
 
     # 9 安全 vs 可用
     s = _blank(prs)
@@ -360,7 +360,7 @@ def build() -> Presentation:
              {"size": 17})],
            [("一个 100% 覆盖但 60% 是错答案的系统，那个 100% 是假的。",
              {"size": 17, "color": ACCENT, "bold": True})]])
-    _kicker(s, "python tools/safety_utility.py · docs/SAFETY-UTILITY.md")
+    _kicker(s, "python tools/safety_utility.py · docs/safety/SAFETY-UTILITY.md")
 
     # 10 复用
     s = _blank(prs)
@@ -401,7 +401,7 @@ def build() -> Presentation:
         ["设备侧跑真实 LLM", "网络通（HTTPS 401/170ms），缺密钥；密钥不能进 HAP", "代理架构 + 密钥托管"],
         ["真机部署", "没有设备", "需要硬件"],
     ], col_widths=[1.2, 2, 1.3], size=13)
-    _kicker(s, "docs/architecture/NATIVE-LAYER.md · docs/THREAT-MODEL.md")
+    _kicker(s, "docs/architecture/NATIVE-LAYER.md · docs/safety/THREAT-MODEL.md")
 
     # 12.5 真机会多验证什么
     s = _blank(prs)
@@ -423,7 +423,7 @@ def build() -> Presentation:
              "5 / 7 提高的是我们**没有主张**的指标；", {"size": 15})],
            [("3 / 4 / 6 会改变结论 —— **这三条我们登记为缺口，不藏在「不重要」里**。",
              {"size": 16, "color": ACCENT, "bold": True})]])
-    _kicker(s, "docs/DEVICE-GAP-LEDGER.md")
+    _kicker(s, "docs/device/DEVICE-GAP-LEDGER.md")
 
     # 13 现场能跑
     s = _blank(prs)

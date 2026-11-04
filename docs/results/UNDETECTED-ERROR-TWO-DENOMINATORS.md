@@ -67,7 +67,7 @@
 
 **「0 个错误里有 0 个未检出」不是一个比例。** 报成 `0.0` 会让人误以为「检出力完美」。
 
-**这与 `docs/CORRECTION-UNDETECTED-RATE.md` 里那条撤回口径一致**：
+**这与 `docs/results/CORRECTION-UNDETECTED-RATE.md` 里那条撤回口径一致**：
 `0.0000` 在某些上下文里是**恒等式**（检测器与评分器同函数），不是「发现」。
 
 ## 五、测试
@@ -88,7 +88,7 @@
 | `src/ohcobid/evaluation/metrics.py` | 新增三个字段 + 长注释说明分母差异 |
 | `results/phase2A_baseline_v1/phase2A_baseline_v1.json` | 180 行原始 metrics（本表由它重算） |
 | `tests/test_undetected_ratio.py` | 4 个用例 |
-| `docs/CORRECTION-UNDETECTED-RATE.md` | 已有的 `0.0000` 撤回口径 |
+| `docs/results/CORRECTION-UNDETECTED-RATE.md` | 已有的 `0.0000` 撤回口径 |
 
 ---
 

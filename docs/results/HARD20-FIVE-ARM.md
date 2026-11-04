@@ -14,7 +14,7 @@
 | `G3_no_calibration` | 0.4000 | 0.0000\* | 157.8 | 1.00 | 5,042 ms |
 | `G3_no_cross_check` | 0.4000 | 0.6000 | 157.8 | 1.00 | 5,018 ms |
 
-\* 恒等式（checker 与评分器同函数），见 `docs/CORRECTION-UNDETECTED-RATE.md`。
+\* 恒等式（checker 与评分器同函数），见 `docs/results/CORRECTION-UNDETECTED-RATE.md`。
 
 ## 二、这张表说的三件事
 

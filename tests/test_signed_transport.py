@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """HMAC 签名 + 时间窗 + 重放去重的测试。
 
-## 对应 `docs/THREAT-MODEL.md` 的 3.2 与 3.3
+## 对应 `docs/safety/THREAT-MODEL.md` 的 3.2 与 3.3
 
     3.2 没有消息完整性 —— hmac / signature / certificate 在 src/ 下零命中
     3.3 没有传输层防重放 —— 一条全新的合法消息可以被无限次重放

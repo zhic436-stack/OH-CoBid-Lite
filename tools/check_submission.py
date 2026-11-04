@@ -21,7 +21,7 @@ REQUIRED_FILES = (
     "docs/architecture/ARCHITECTURE.md",
     "docs/EXECUTION-STATUS.md",
     "docs/PROTOCOL.md",
-    "docs/EXPERIMENT-SPEC.md",
+    "docs/results/EXPERIMENT-SPEC.md",
     "results/README.md",
     "adapters/ohos/README.md",
     "adapters/ohos/evidence/README.md",

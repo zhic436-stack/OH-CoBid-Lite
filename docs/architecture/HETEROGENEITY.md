@@ -30,7 +30,7 @@ build_real_agents(models={"agent_A": "deepseek-chat", "agent_B": "<另一家>", 
 
 ## 二、已有数据里的间接证据：三个 Agent 犯完全相同的错
 
-`docs/COST-LATENCY.md` 第三节的失败分类：
+`docs/results/COST-LATENCY.md` 第三节的失败分类：
 
 | 方法 | `F4_verifiable`（约束不成立） | `F1_schema`（格式不对） |
 | --- | --- | --- |

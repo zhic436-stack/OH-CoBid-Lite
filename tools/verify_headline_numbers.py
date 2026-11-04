@@ -185,7 +185,7 @@ if hap.is_file():
     )
     HISTORICAL_FILES = (
         "docs/process/EMULATOR-RUN-RECORD.md",
-        "docs/DELIVERABLE-HAP-SYNCED.md",
+        "docs/device/DELIVERABLE-HAP-SYNCED.md",
     )
     KNOWN_OLD_HASHES = (
         "932ba8685a44c6a11155863f66d9501217c4aa0a65ce24996a535ed13424985f",
@@ -523,7 +523,7 @@ for _md in ROOT.rglob("*.md"):
 check("平台名称：非归档文档里不写 HarmonyOS 7",
       "；".join(_bad[:3]) if _bad else "0 处", not _bad)
 # ── 12. 全仓（非归档）提 undetected 就必须有口径说明 ─────────────
-#: 第 9 组只查了 deliverables/。但 2026-10-26 发现 `docs/ATOMGIT-REPO-SETTINGS.md`
+#: 第 9 组只查了 deliverables/。但 2026-10-26 发现 `docs/engineering/ATOMGIT-REPO-SETTINGS.md`
 #: （仓库的公开简介）里还写着「未被发现的错误率从 0.60 降到 0.00」，
 #: 既没说分母，也没有恒等式警告。docs/ 里的申明同样对评委可见。
 #: 白名单：只提到指标名、没有做出主张的文档（测试期望值、纯链接索引）。

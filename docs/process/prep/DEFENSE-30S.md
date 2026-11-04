@@ -58,11 +58,11 @@
 
 | 主张 | 证据 |
 | --- | --- |
-| 成功率 0.40，五个方法全一样 | `docs/ATTRIBUTION.md` 第一节表 |
+| 成功率 0.40，五个方法全一样 | `docs/results/ATTRIBUTION.md` 第一节表 |
 | 漏检率 0.60 → 0.00 | 同上；原始数据 `results/h20-*/e2e.json` |
 | 关掉交叉检查就回到 0.60 | `G3_ohcobid_no_cross_check` 那一行 |
 | 代价 +0.1 tokens | 同上（157.7 → 157.8） |
-| 三种子稳定 | `docs/ATTRIBUTION.md` 第四节 |
+| 三种子稳定 | `docs/results/ATTRIBUTION.md` 第四节 |
 
 ---
 
@@ -91,7 +91,7 @@
 
 | 主张 | 证据 |
 | --- | --- |
-| 900 次在 loopback | `docs/ATTRIBUTION.md` 第六节「不能核验什么」 |
+| 900 次在 loopback | `docs/results/ATTRIBUTION.md` 第六节「不能核验什么」 |
 | 桥通道 4 条/808 字节 | `results/l4-dsoftbus-formal-20261006.json` |
 | L3/L4 兼容栈 | `adapters/ohos/evidence/qemu-runs/`（保留批次） |
 | 跨设备决策是 mock | `docs/process/prep/DISTRIBUTED-DEMO-PLAN.md`（原文写明） |

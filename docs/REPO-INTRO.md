@@ -16,7 +16,7 @@ OH-CoBid 是一个多 Agent 自主协商与执行系统。它不追求「大家�
 
 ## 产物可复算性（一句话）
 
-成本侧（调用数 / tokens）可从仓库 per-task 产物复算且与汇总一致；成功率与 family 维度的判定环节不在仓库，2×2 消融尚缺格 ， 详见 `docs/DATA-COVERAGE-AUDIT.md` 与 `docs/evidence/CLAIM-EVIDENCE-MATRIX.md`。
+成本侧（调用数 / tokens）可从仓库 per-task 产物复算且与汇总一致；成功率与 family 维度的判定环节不在仓库，2×2 消融尚缺格 ， 详见 `docs/results/DATA-COVERAGE-AUDIT.md` 与 `docs/evidence/CLAIM-EVIDENCE-MATRIX.md`。
 
 ## 框架层交付物（新增）
 

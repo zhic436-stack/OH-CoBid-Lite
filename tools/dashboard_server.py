@@ -432,7 +432,7 @@ function run() {
           esc(d.debate ? d.debate.cost.llm_calls : "—") + "</b> 次 / <b>" +
           esc(d.debate ? d.debate.cost.total_tokens : "—") + "</b> tokens。" +
           "<br><span class='punch'>单次回放数字不得当作实验结论</span>；" +
-          "实验结论见 docs/PHASE2A-REPORT.md 与 results/statistics_report.json。";
+          "实验结论见 docs/results/PHASE2A-REPORT.md 与 results/statistics_report.json。";
         return;
       }
       nodes[i].classList.add("on");

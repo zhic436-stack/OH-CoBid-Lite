@@ -11,7 +11,7 @@
 
 ### ① 第 2 秒 · 标题两个字叠在一起
 
-![第 2 秒](evidence/video-frame-check/f2.jpg)
+![第 2 秒](../evidence/video-frame-check/f2.jpg)
 
 **看到什么**：「**OH-CoBid-Lite**」和「**让每一次反对都带上证据**」
 **印在同一行上**，字与字互相压着。
@@ -26,7 +26,7 @@
 
 ### ② 第 18 秒 · 左侧文字被画布边缘切掉
 
-![第 18 秒](evidence/video-frame-check/f18.jpg)
+![第 18 秒](../evidence/video-frame-check/f18.jpg)
 
 **看到什么**：画面最左边「**异议**」两个字只剩一半，被切在画布外。
 右边「执行门 / 锁」完整。
@@ -40,7 +40,7 @@
 
 ### ③ 第 42 秒 · 结尾标题压在图表上，遮住数字
 
-![第 42 秒](evidence/video-frame-check/f42.jpg)
+![第 42 秒](../evidence/video-frame-check/f42.jpg)
 
 **看到什么**：巨大的白色「**OH-CoBid-Lite**」压在柱状图上，
 **把「0.6000」遮掉了大半**；图表区域还有一层半透明的同名字在下面。

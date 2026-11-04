@@ -195,7 +195,7 @@ def gate_2_independence(verbose: bool) -> list[str]:
     elif verbose:
         print(f"  [G2] run_validator={checker_fn.name}  judge={scorer_fn.name}  → 不同模块")
         print("  [G2] ⚠ 结构独立 ≠ 语义独立：若两者被喂同一个 task.expected，"
-              "「漏检率 0」仍是恒等式（见 docs/CORRECTION-UNDETECTED-RATE.md）")
+              "「漏检率 0」仍是恒等式（见 docs/results/CORRECTION-UNDETECTED-RATE.md）")
     # 关键：两者是否是同一个实现
     checker_mod = ROOT / "src" / "ohcobid" / "validation" / "checker.py"
     metrics_mod = ROOT / "src" / "ohcobid" / "metrics.py"

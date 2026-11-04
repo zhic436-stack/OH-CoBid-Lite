@@ -31,7 +31,7 @@ python ohos-app/contract-test.py                                             # 1
 一句话：**简单题上成功率都到顶看不出差别；把题变难，单 Agent 的错误 12 个里头 12 个没人发现（100%），我们一个都没放过。**
 
 > 不要把这句说成「单 Agent 60% 的错误没人发现」—— 0.6000 的分母是**全部运行**，
-> 不是**错误数**。按错误数算是 100%。见 `docs/UNDETECTED-ERROR-TWO-DENOMINATORS.md`。
+> 不是**错误数**。按错误数算是 100%。见 `docs/results/UNDETECTED-ERROR-TWO-DENOMINATORS.md`。
 
 - **追问「题是不是挑的」**：`datasets/tasks_hard_v1.json` 10 道题全在仓库，`tools/build_hard_tasks.py` 是生成脚本，expected 由代码算出并逐题过 validator 自检。
 - **追问「seed 是不是挑的」**：三份 `e2e.json` 分别在 `results/hard-b{1,2,3}`、`-s2`、`-s3` 里。

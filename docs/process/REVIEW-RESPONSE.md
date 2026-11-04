@@ -9,7 +9,7 @@
 >
 > 另外这一列的分母是**全部运行**；换成「错误中未检出」这个与字段名相符的定义，
 > 单 Agent 是 **1.0000**（错误一个都没检出）、全机制是 **0.0000**。
-> 两个口径见 `docs/ATTRIBUTION.md` 与 `docs/UNDETECTED-ERROR-TWO-DENOMINATORS.md`。
+> 两个口径见 `docs/results/ATTRIBUTION.md` 与 `docs/results/UNDETECTED-ERROR-TWO-DENOMINATORS.md`。
 
 评审意见来自一次外部严格评审，按致命度排序。本页逐条给出：**我们做了什么 / 证据在哪 / 还剩什么**。
 
@@ -64,7 +64,7 @@
 1. **如实改写** README 与 FAQ：不再用成功率差异暗示方法优劣；
 2. **把主张移到"未被发现的错误率"**上，这是本项目的核心卖点：同样的成功率下，`G0` 有 2/15 的错误**没被发现**，`G3_full` 为 **0/15**；
 3. 在 `DEVICE-DEMO-SCRIPT.md` 的追问应答表里准备了标准答法；
-4. 消融判据**预登记**在主判据＝未被发现的错误率（`docs/DATA-COVERAGE-AUDIT.md` 第 3 节）。
+4. 消融判据**预登记**在主判据＝未被发现的错误率（`docs/results/DATA-COVERAGE-AUDIT.md` 第 3 节）。
 
 **剩余（如实）**：要证明"更难题集上仍有优势"，需要更大/更难的任务子集 + 多模型家族 ， 属**未完成**，不声称。
 

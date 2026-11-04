@@ -86,7 +86,7 @@
 
 **注意口径**（必须说，否则会被追问）：
 > 这一轮的 ground truth 是**预注册**的（truth = 恰好 9 个），与校验器的判定口径不完全一致，
-> 所以 `validator_gap = 0.667` 是**设计使然，不是 bug**。这一条我们写在 `docs/PERFORMANCE-STABILITY.md` 里。
+> 所以 `validator_gap = 0.667` 是**设计使然，不是 bug**。这一条我们写在 `docs/results/PERFORMANCE-STABILITY.md` 里。
 
 ---
 

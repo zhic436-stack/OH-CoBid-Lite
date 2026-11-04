@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""硬截止：把「等太久」变成「不可达」（`docs/THREAT-MODEL.md` §3.6）。
+"""硬截止：把「等太久」变成「不可达」（`docs/safety/THREAT-MODEL.md` §3.6）。
 
 ## 补的是什么
 

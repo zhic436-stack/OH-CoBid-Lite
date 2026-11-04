@@ -9,7 +9,7 @@
 **还差的**：一个能用的 `default.p7b` profile（需要在 DevEco 内用华为账号自动签名生成）。
 
 签名本身的三步（生成密钥、签 profile、签应用）都已跑通，
-见 [`../docs/HAP-SIGNING.md`](../docs/HAP-SIGNING.md)。
+见 [`../docs/device/HAP-SIGNING.md`](../docs/device/HAP-SIGNING.md)。
 
 ## 二、为什么卡在签名这一步
 

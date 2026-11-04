@@ -215,7 +215,7 @@ def main(argv: list[str]) -> int:
     scene_4_flood()
 
     print("  " + "-" * 70)
-    print("  边界（这几条没做到，见 docs/THREAT-MODEL.md）：")
+    print("  边界（这几条没做到，见 docs/safety/THREAT-MODEL.md）：")
     print("    · 真正的设备身份要 DSoftBus deviceId —— 本环境只有单节点")
     print("    · 密钥分发本身不在本演示范围内（密钥是内存里生成的）")
     print("    · 恶意节点**持有合法密钥**时防不住 —— 对称密钥的固有限制")

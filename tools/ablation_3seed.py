@@ -1,5 +1,7 @@
+import os
 import json, os, re, glob, statistics as st
-ROOT = r"D:\OH-CoBid-Lite\results"
+# 结果目录 = 仓库根 / results。**不要写死绝对路径** —— 别人 clone 到别的盘就失效。
+ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results")
 ARMS = ["G0_single","G1_independent","G2_debate","G3_ohcobid_full","G3_ohcobid_no_cross_check","G3_ohcobid_no_calibration"]
 def load(d):
     rows=[]

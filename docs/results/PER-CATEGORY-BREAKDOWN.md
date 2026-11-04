@@ -38,7 +38,7 @@
 `G3_no_calibration` 在 `resource` 上 = **0.6000**，与 G0 完全一致。
 ⇒ **正确率的提升确实来自历史校准 + 探索配额，不是交叉检查**（交叉检查臂仍是 1.0000）。
 
-这与 `docs/ATTRIBUTION-SPLIT.md` 的结论一致，这里是更细一层的证据。
+这与 `docs/results/ATTRIBUTION-SPLIT.md` 的结论一致，这里是更细一层的证据。
 
 ### 2.4 一个意外观察：G2 在 `resource` 上是 1.0000
 

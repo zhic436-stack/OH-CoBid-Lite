@@ -289,7 +289,7 @@
 **两件事同时成立：** 该拦的 36 条全拦住了，**而且 24 条正确答案一条都没误伤**。
 代价是覆盖率从 100% 降到 40% —— **这个代价我们明说，它是这个机制的定价。**
 
-（`docs/SAFETY-UTILITY.md`；复算：`python tools/safety_utility.py`）
+（`docs/safety/SAFETY-UTILITY.md`；复算：`python tools/safety_utility.py`）
 
 ### 「如果对手的 Agent 作弊呢？」
 
@@ -303,4 +303,4 @@
 
 **所以我们的安全主张是**：「互信设备之间的协商，能保证有未解决异议就锁不上」——
 **不是「能抵御恶意节点」**。把它说成后者是夸大。
-（`docs/THREAT-MODEL.md`，七条没法防住的逐条写了）
+（`docs/safety/THREAT-MODEL.md`，七条没法防住的逐条写了）

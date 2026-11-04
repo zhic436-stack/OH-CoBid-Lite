@@ -14,7 +14,8 @@ import json
 import os
 import sys
 
-ROOT = r"D:\OH-CoBid-Lite"
+# 仓库根 = 本文件所在目录的上一级。**不要写死绝对路径** —— 别人 clone 到别的盘就失效。
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "datasets", "tasks_hard_v1.json")
 sys.path.insert(0, os.path.join(ROOT, "src"))
 

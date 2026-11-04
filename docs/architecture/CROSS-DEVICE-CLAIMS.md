@@ -139,5 +139,5 @@ if (targetDevice !== undefined && this.hub.hasSession(targetDevice)) { ... }
 | 「DSoftBus 网关跑通了」 | 「网关的**编译与装机**跑通了（L3），**会话路径在代码里是刻意失败的**」 |
 | 「跨设备走软总线」 | 「跨设备走 **TCP 桥**；DSoftBus 会话**没有建立过**」 |
 
-**⇒ 这一条我们已经写进 `docs/DEVICE-GAP-LEDGER.md` 第 3 条（真机会改变结论）。
+**⇒ 这一条我们已经写进 `docs/device/DEVICE-GAP-LEDGER.md` 第 3 条（真机会改变结论）。
 现在再在跨设备这篇里单列一节 —— 因为它是**最容易被误读**的一处。**

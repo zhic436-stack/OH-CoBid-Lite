@@ -20,7 +20,7 @@
 ```
 多个大模型一起讨论会迅速收敛到同一个答案，交叉检查形同虚设。本项目改用「一次模型调用 + 程序侧规则校验」：模型只给结论与证据，判定交给规则校验器，「错误进入执行」从 0.60 降到 0.00（分母=全部运行；换成「错误中未检出」是 1.0000 → 0.0000）。
 **注意：这个 0 是结构保证不是检测能力** —— checker 与评分器调用同一个 `run_validator`，
-所以「评分器判错 ⇒ checker 必然反对」是恒等式。见 `docs/CORRECTION-UNDETECTED-RATE.md`。传输层已打包为 HarmonyOS 共享包 @ohcobid/framework，可被其他鸿蒙应用直接引用。
+所以「评分器判错 ⇒ checker 必然反对」是恒等式。见 `docs/results/CORRECTION-UNDETECTED-RATE.md`。传输层已打包为 HarmonyOS 共享包 @ohcobid/framework，可被其他鸿蒙应用直接引用。
 ```
 
 ## 二、仓库标题（可选改名）
@@ -64,4 +64,4 @@ DSoftBus
 ## 五、平台作品简介（比赛页面的那个字段，2000 字）
 
 不要在仓库简介里塞 2000 字 —— 那是**比赛平台的作品简介**字段，用
-[`docs/SUBMISSION-INTRO-2000.md`](SUBMISSION-INTRO-2000.md)（1,499 字）整篇粘贴。
+[`docs/SUBMISSION-INTRO-2000.md`](../SUBMISSION-INTRO-2000.md)（1,499 字）整篇粘贴。

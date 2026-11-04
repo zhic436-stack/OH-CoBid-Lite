@@ -11,7 +11,7 @@
 ### 现状
 
 已完成。数据在 `results/h20-g2-all/`，结果表见
-[`../HARD20-FIVE-ARM.md`](../HARD20-FIVE-ARM.md)。
+[`../HARD20-FIVE-ARM.md`](../results/HARD20-FIVE-ARM.md)。
 
 ### 为什么当初缺这一组
 

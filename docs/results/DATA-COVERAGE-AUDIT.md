@@ -52,7 +52,7 @@
   ** 2026-10-28 更正：这份文件从未产出。** 家族（异质性）维度实际由
   `results/hetero-B-s1/` 那组对照覆盖，`family-dimension.json` 不存在。；
 - **预登记判据**（跑前写死）：主判据 =「未被发现的错误率」；机制有效 = cross_check=on 把未被发现的错误压到 0；
-   **事后更正**：该主判据事后被证明是**恒等式**（checker 与评分器同函数），不能作为机制有效性的证据——见 `docs/CORRECTION-UNDETECTED-RATE.md`。此处保留跑前的原始判据，因为「预登记了什么」本身是审计对象。
+   **事后更正**：该主判据事后被证明是**恒等式**（checker 与评分器同函数），不能作为机制有效性的证据——见 `docs/results/CORRECTION-UNDETECTED-RATE.md`。此处保留跑前的原始判据，因为「预登记了什么」本身是审计对象。
   若 exploration=on 时四格全 1.000（天花板效应），则**必须**换更难题集，否则结论只能写成"该题集上无法区分"。
 
 ## 4. 对外的引用纪律（与 `NUMBER-PROVENANCE.md` 一致）
@@ -119,7 +119,7 @@ python tools\ablation_2x2.py --analyze-existing
 >
 > **两个口径的结论方向一致**（交叉检查是唯一有效的开关），
 > 但「100% 全漏 vs 100% 全检出」比「13.33% vs 0%」更能说明差距。
-完整报告：[`../results/ablation-2x2-seed0-analysis/2x2-COMPLETE.md`](../results/ablation-2x2-seed0-analysis/2x2-COMPLETE.md)。
+完整报告：[`../results/ablation-2x2-seed0-analysis/2x2-COMPLETE.md`](../../results/ablation-2x2-seed0-analysis/2x2-COMPLETE.md)。
 边界：单 seed、15 题、`--no-debate` ⇒ 方向性证据，非显著性检验。
 
 **结论**：补跑不是"新增实验能力"，而是"把仓库自带 harness 的两个开关跑全、产物入库"，

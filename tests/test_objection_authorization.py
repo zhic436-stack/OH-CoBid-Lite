@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""异议授权：**谁能对哪个任务提异议**（`docs/THREAT-MODEL.md` §3.5）。
+"""异议授权：**谁能对哪个任务提异议**（`docs/safety/THREAT-MODEL.md` §3.5）。
 
 ## 补的是什么
 

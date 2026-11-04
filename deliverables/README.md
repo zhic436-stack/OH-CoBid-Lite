@@ -73,4 +73,5 @@
 | 每个数字的出处 | [`../docs/evidence/NUMBER-PROVENANCE.md`](../docs/evidence/NUMBER-PROVENANCE.md) |
 | 异议生命周期的边界与故障注入 | [`../docs/evidence/VDR-GATE-AUDIT.md`](../docs/evidence/VDR-GATE-AUDIT.md) |
 | DSoftBus 四种网络模式的原始日志 | [`../docs/OPEN-ITEMS.md`](../docs/OPEN-ITEMS.md) |
+| 端到端点击截图（真实点击 → 请求 → 界面更新）| [`../docs/evidence/E2E-CLICK-EVIDENCE.md`](../docs/evidence/E2E-CLICK-EVIDENCE.md) |
 | 实验原始输出 | [`../results/`](../results/) |

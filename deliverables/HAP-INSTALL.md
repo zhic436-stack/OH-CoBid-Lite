@@ -105,7 +105,7 @@ hdc shell "aa dump -a" | grep -A2 com.ohcobid
 
 详见 [`../docs/process/EMULATOR-RUN-RECORD.md`](../docs/process/EMULATOR-RUN-RECORD.md)。
 
-> 签名的进度与卡点逐条记在 `docs/HAP-SIGNING.md`。**前三步（造证书链、造 profile、签 profile）都成了，
+> 签名的进度与卡点逐条记在 `docs/device/HAP-SIGNING.md`。**前三步（造证书链、造 profile、签 profile）都成了，
 > `sign-app` 被工具自己的验证器拒掉** —— 只缺一个能用的 profile 文件，不需要改代码。
 
 ## 三个包：两个**已签名**、一个未签名
@@ -116,7 +116,7 @@ hdc shell "aa dump -a" | grep -A2 com.ohcobid
 | `OH-CoBid-Lite-terminal-debug-signed.hap` | debug profile（device-ids 空） | release 被拒时装这个 |
 | `OH-CoBid-Lite-terminal-unsigned.hap` | 未签名 | 只用于模拟器 |
 
-**签名过程与可复现命令**：[`../docs/HAP-SIGNING.md`](../docs/HAP-SIGNING.md)
+**签名过程与可复现命令**：[`../docs/device/HAP-SIGNING.md`](../docs/device/HAP-SIGNING.md)
 （`verify-app` 实测 `verify codesign success`，签名块 version 3 / block count 3）。
 
 **仍未验证的一步是「装机」** —— 当时 `hdc list targets` 为空。模拟器起来后按上表顺序试。

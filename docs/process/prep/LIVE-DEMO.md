@@ -217,4 +217,4 @@ python tools/demo_secure.py --brief  # 只跑摘要
 - **密钥分发本身**不在本演示范围内（密钥是内存里生成的）；
 - **恶意节点持有合法密钥**时防不住 —— 对称密钥的固有限制。
 
-详见 `docs/THREAT-MODEL.md`。
+详见 `docs/safety/THREAT-MODEL.md`。

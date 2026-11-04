@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""`docs/DEVICE-GAP-LEDGER.md` 的自检：**它引的东西必须真的存在**。
+"""`docs/device/DEVICE-GAP-LEDGER.md` 的自检：**它引的东西必须真的存在**。
 
 ## 为什么需要
 
@@ -32,7 +32,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-LEDGER = ROOT / "docs" / "DEVICE-GAP-LEDGER.md"
+LEDGER = ROOT / "docs" / "device" / "DEVICE-GAP-LEDGER.md"
 PERF = ROOT / "docs" / "evidence" / "DEVICE-PERFORMANCE.md"
 INPUTS = [
     ROOT / "docs" / "THREAT-MODEL.md",

@@ -152,15 +152,15 @@ mock 模式下真实 skill：`A=0.50, B=0.90, C=0.70`（`factory.py:12-16`）
 
 ### 已有的（上一轮之前就有的）
 
-- **按任务类别拆分**：`docs/PER-CATEGORY-BREAKDOWN.md`（6 类，5 类全 1.0000，差异全在 `resource`）
-- **逐题矩阵**：`docs/PER-TASK-MATRIX-AND-ABLATION.md`（`resource_002` / `resource_003` 在 **5 个 seed 上全错**）
+- **按任务类别拆分**：`docs/results/PER-CATEGORY-BREAKDOWN.md`（6 类，5 类全 1.0000，差异全在 `resource`）
+- **逐题矩阵**：`docs/results/PER-TASK-MATRIX-AND-ABLATION.md`（`resource_002` / `resource_003` 在 **5 个 seed 上全错**）
 - **剔除重算**：剔除 `resource` 后 `correct` 差值**精确为 0**
 - **置信区间**：`correct` +0.0667 CI **[0.0000, 0.2000]**，不显著
 - **任务数 vs 运行数**：README 已写「900 次运行，有效样本 30」
 
 **已有的**：
-- **按任务类别拆分**：`docs/PER-CATEGORY-BREAKDOWN.md`（6 类，5 类全 1.0000，差异全在 `resource`）
-- **逐题矩阵**：`docs/PER-TASK-MATRIX-AND-ABLATION.md`（`resource_002` / `resource_003` 在 **5 个 seed 上全错**）
+- **按任务类别拆分**：`docs/results/PER-CATEGORY-BREAKDOWN.md`（6 类，5 类全 1.0000，差异全在 `resource`）
+- **逐题矩阵**：`docs/results/PER-TASK-MATRIX-AND-ABLATION.md`（`resource_002` / `resource_003` 在 **5 个 seed 上全错**）
 - **剔除重算**：剔除 `resource` 后 `correct` 差值**精确为 0**
 - **置信区间**：`correct` +0.0667 CI **[0.0000, 0.2000]**，不显著
 - **任务数 vs 运行数**：README 已写「900 次运行，有效样本 30」
@@ -293,7 +293,7 @@ NEEDS_ATTENTION = (OBJ_OPEN, OBJ_VALIDATED, OBJ_CONFLICTED, OBJ_UNRESOLVED)
 | **`G1_independent`（投票）** | **0.8000** | 384.9 |
 | `G3_ohcobid_full` | **0.7500** | **126.8** |
 
-三条结论：① GSM8K 确实比自建集难（0.70 vs 0.9333）② **G3 比单 Agent 多对 1 题，但投票更准** ③ **G3 的 5 个错答全部被 `lock_disputed`**。完整见 [`EXTERNAL-BENCHMARK-GSM8K.md`](../EXTERNAL-BENCHMARK-GSM8K.md)。
+三条结论：① GSM8K 确实比自建集难（0.70 vs 0.9333）② **G3 比单 Agent 多对 1 题，但投票更准** ③ **G3 的 5 个错答全部被 `lock_disputed`**。完整见 [`EXTERNAL-BENCHMARK-GSM8K.md`](../results/EXTERNAL-BENCHMARK-GSM8K.md)。
 
 **网络问题的解法**：`curl -C -` 断点续传 5 次累积到 732 KB（直连/CDN/镜像全失败）。
 

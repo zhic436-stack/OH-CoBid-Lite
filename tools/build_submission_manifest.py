@@ -21,7 +21,7 @@ REQUIRED = (
     "deliverables/视频脚本.md",
     "docs/architecture/ARCHITECTURE.md",
     "docs/EXECUTION-STATUS.md",
-    "docs/EXPERIMENT-SPEC.md",
+    "docs/results/EXPERIMENT-SPEC.md",
     "docs/PROTOCOL.md",
     "results/README.md",
     "adapters/ohos/README.md",

@@ -54,9 +54,9 @@ REQUIRED_FILES = [
     ("复现说明", "README.md"),
     ("框架层文档", "docs/architecture/NATIVE-LAYER.md"),
     ("形式化验证", "docs/architecture/FORMAL-VERIFICATION.md"),
-    ("对抗测试", "docs/ADVERSARIAL-VALIDATION.md"),
-    ("安全/可用定价", "docs/SAFETY-UTILITY.md"),
-    ("威胁模型", "docs/THREAT-MODEL.md"),
+    ("对抗测试", "docs/safety/ADVERSARIAL-VALIDATION.md"),
+    ("安全/可用定价", "docs/safety/SAFETY-UTILITY.md"),
+    ("威胁模型", "docs/safety/THREAT-MODEL.md"),
     ("现场演示说明", "docs/process/prep/LIVE-DEMO.md"),
 ]
 

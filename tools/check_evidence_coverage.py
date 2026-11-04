@@ -62,12 +62,15 @@ WHITELIST = {
     # 2026-10-28：抽帧检查是**给团队看的缺陷清单**，不是交给评委的证据。
     # 把它放进交付物反而会让评委看到「你们的视频有 3 处缺陷」—— 那是内部整改材料。
     "VIDEO-FRAME-AUDIT.md",
+# 2026-11-05：这份文档自己第一行就写着「已被后续构建取代」，
+# 是历史记录，不是当前证据 —— 要求它进交付物等于让评委看旧数据。
+"EMULATOR-NEW-BUILD-EVIDENCE.md",
 }
 
 
 def evidence_docs() -> list[Path]:
     return sorted(
-        p for p in DOCS.glob("*.md")
+        p for p in DOCS.rglob("*.md")
         if any(k in p.name.upper() for k in PATTERNS)
     )
 

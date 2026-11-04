@@ -14,4 +14,4 @@
 关掉交叉检查是 0.1333，打开是 0.0000；代价是 +8.2 tokens（109.0 → 117.2，约 +7.5%）。
 
 规模：15 题 × 5 臂（`--no-debate`）× seed 0，真实模型。
-命令行见 [`docs/DATA-COVERAGE-AUDIT.md`](../../docs/DATA-COVERAGE-AUDIT.md) 第 5 节。
+命令行见 [`docs/results/DATA-COVERAGE-AUDIT.md`](../../docs/results/DATA-COVERAGE-AUDIT.md) 第 5 节。

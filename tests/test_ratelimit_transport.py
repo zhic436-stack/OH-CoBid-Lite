@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """入站限流的测试。
 
-## 对应 `docs/THREAT-MODEL.md` 第 3.4 条
+## 对应 `docs/safety/THREAT-MODEL.md` 第 3.4 条
 
 **没有入站限流** —— `rate_limit` 只存在于 `openai_compatible.py`，
 那是限制我们调 LLM 的速率，不是限制别人打我们。

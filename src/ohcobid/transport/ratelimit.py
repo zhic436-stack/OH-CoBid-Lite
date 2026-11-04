@@ -3,7 +3,7 @@
 
 ## 为什么需要它
 
-`docs/THREAT-MODEL.md` 第 3.4 条：**没有入站限流**。
+`docs/safety/THREAT-MODEL.md` 第 3.4 条：**没有入站限流**。
 
     rate_limit / _throttle 只存在于 src/ohcobid/clients/openai_compatible.py
     —— 那是限制**我们调 LLM** 的速率，不是限制**别人打我们**。

@@ -19,7 +19,7 @@
 
 1. **原生库在**：`libs/<abi>/libohcobid_native.so` 存在；
 2. **最新代码在**：`ets/modules.abc` 里能找到当前端侧判定的符号；
-3. **大小与哈希对得上**：`docs/HAP-INSTALL.md` 里写的 sha256 / 字节数 == 实测；
+3. **大小与哈希对得上**：`deliverables/HAP-INSTALL.md` 里写的 sha256 / 字节数 == 实测；
 4. 以上任一条不成立就报。
 
 ## 它不查什么

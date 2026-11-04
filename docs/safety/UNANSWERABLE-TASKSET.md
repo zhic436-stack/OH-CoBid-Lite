@@ -71,7 +71,7 @@ mock 模型不会「编造」，它只会返回预设值，跑不出任何关于
 ## 六、边界
 
 1. **8 题、单 seed**，只能看方向，不能做统计推断；
-2. **题目自建**，不是公开基准（公开基准的外部性由 `docs/EXTERNAL-BENCHMARK-GSM8K.md` 承担）；
+2. **题目自建**，不是公开基准（公开基准的外部性由 `docs/results/EXTERNAL-BENCHMARK-GSM8K.md` 承担）；
 3. 「无法确定」的说法列表是**枚举**的，模型换个说法（比如「此题无解」）可能漏判 ——
    枚举列表在 `src/ohcobid/tasks/validators.py` 的 `_REFUSAL_MARKERS`，可扩充；
 4. **未跑** —— 本文档所有内容是设计与规则，没有一个观测。

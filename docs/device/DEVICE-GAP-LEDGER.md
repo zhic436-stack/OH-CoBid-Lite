@@ -35,7 +35,7 @@
 2. **第 5、7 条**：真机会**提高**某些指标（密钥保护等级、功耗），但我们**没有**主张那些指标 ——
    不主张的东西，缺证据不算缺口。**这类可以忽略，前提是不改口径。**
 3. **第 3、4、6 条**：真机能**改变结论**或**补上做不了的功能**。**这类不能忽略，我们也没有忽略** ——
-   三条都在 `docs/THREAT-MODEL.md` / `docs/architecture/NATIVE-LAYER.md` 里登记为缺口。
+   三条都在 `docs/safety/THREAT-MODEL.md` / `docs/architecture/NATIVE-LAYER.md` 里登记为缺口。
 
 ---
 

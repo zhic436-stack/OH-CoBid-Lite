@@ -22,11 +22,11 @@
 | 10-21 | HAP 首次装进 OpenHarmony 模拟器并以前台运行 | `hdc install` 返回 `install bundle successfully`，`aa dump` 显示 `state #FOREGROUND`；截图 `docs/assets/emulator-ohcobid.jpg` |
 | 10-25 | `ohcobid-framework` 首次进入构建图；ArkTS 14 个类型错误清到 0；网关装机并真调到系统 API | `BUILD SUCCESSFUL`；`docs/process/C12-GATEWAY-RUN-RESULT.md` |
 | 10-25 | **修掉「假共识」bug**：对端 `force-stop` 后旧代码仍返回 `ok:true / lock` | 加 F5（对端不可达，无条件阻断）+ 哨兵 `peerBid = -1` + `unverifiable`；见 [`PROTOCOL`](PROTOCOL.md) |
-| 10-26 | 两台模拟器跑通设备发起的 A→B 协商，跨设备 VDR 闭环 | `diff_count = 0`；[`CROSS-DEVICE-VDR-LOOP`](CROSS-DEVICE-VDR-LOOP.md) |
+| 10-26 | 两台模拟器跑通设备发起的 A→B 协商，跨设备 VDR 闭环 | `diff_count = 0`；[`CROSS-DEVICE-VDR-LOOP`](device/CROSS-DEVICE-VDR-LOOP.md) |
 | 10-26 | D-22 `hiAppEvent` 上机跑通（L3） | `A0c0b1/appevent: reported OHCOBID_APP_START` |
 | 10-26 | D-24 四条业务事件全部在设备上验证 | APP_START / OBJECTION / LOCK_DISPUTED / DISCONNECT |
 | 10-26 | A-1 hypium 单测设备实测 | `aa test` 16 / 16 Pass，`ResultCode: 0` |
-| 11-04 | 端侧校验器「不读标准答案」实测 | 易集覆盖 99.6%、难集 39.4%，**两个数据集假杀都是 0**；见 [`NO-EXPECTED-VALIDATION`](NO-EXPECTED-VALIDATION.md) |
+| 11-04 | 端侧校验器「不读标准答案」实测 | 易集覆盖 99.6%、难集 39.4%，**两个数据集假杀都是 0**；见 [`NO-EXPECTED-VALIDATION`](safety/NO-EXPECTED-VALIDATION.md) |
 
 ## 当前能声称到哪一步
 

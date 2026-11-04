@@ -9,7 +9,7 @@
 >
 > 另外这一列的分母是**全部运行**；换成「错误中未检出」这个与字段名相符的定义，
 > 单 Agent 是 **1.0000**（错误一个都没检出）、全机制是 **0.0000**。
-> 两个口径见 `docs/ATTRIBUTION.md` 与 `docs/UNDETECTED-ERROR-TWO-DENOMINATORS.md`。
+> 两个口径见 `docs/results/ATTRIBUTION.md` 与 `docs/results/UNDETECTED-ERROR-TWO-DENOMINATORS.md`。
 
 ## 0. 中文名
 

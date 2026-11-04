@@ -34,7 +34,7 @@ RULES = [
      "改为「归因要拆开说：选择收益来自校准/探索，检测收益来自交叉检查」"),
     (r"零漏检来自|漏检.{0,8}来自交叉检查",
      "漏检 0 是 checker 与评分器同函数的恒等式",
-     "改指 docs/CORRECTION-UNDETECTED-RATE.md"),
+     "改指 docs/results/CORRECTION-UNDETECTED-RATE.md"),
     (r"显著优于\s*G[012]|显著地?优于",
      "correct 与 G0/G1 的差值 CI 含 0，统计不显著",
      "改为「数值上高于，但统计不显著」"),

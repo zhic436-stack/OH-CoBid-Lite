@@ -3,7 +3,7 @@
 **日期**：2026-09-16
 **实验名**：phase2A_baseline_v1
 **产物目录**：`results/phase2A_baseline_v1/`
-**预登记**：`docs/PHASE2A-REGISTRATION.md`（跑前登记，跑完未改）
+**预登记**：`docs/results/PHASE2A-REGISTRATION.md`（跑前登记，跑完未改）
 **冻结配置**：`src/ohcobid/experiments/configs/frozen_phase2A_v1.json`
 
 ---
@@ -95,7 +95,7 @@
 > 定义，G0 是 **1.0000**（2 个错误全没检出）、G3 是 **0.0000**；
 > `G2` 的 0.0333 对应的是 1/30，它成功率 0.9667 ⇒ 1 个错误 ⇒ 错误中也是 1.0000。
 >
-> 完整推导：`docs/CORRECTION-UNDETECTED-RATE.md`、`docs/UNDETECTED-ERROR-TWO-DENOMINATORS.md`。
+> 完整推导：`docs/results/CORRECTION-UNDETECTED-RATE.md`、`docs/results/UNDETECTED-ERROR-TWO-DENOMINATORS.md`。
 
 ## 5. 与 900 runs 主实验的比较
 

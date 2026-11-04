@@ -21,7 +21,7 @@
 | `undetected_error_rate` | **全部运行数** | 未检出错误占全部运行的比例 |
 | **`undetected_error_ratio`** | **错误数** | **错误中**未检出的比例（与「漏检率」三个字相符） |
 
-**两者在错误率低时差别很大。** 完整性说明见 `docs/UNDETECTED-ERROR-TWO-DENOMINATORS.md`。
+**两者在错误率低时差别很大。** 完整性说明见 `docs/results/UNDETECTED-ERROR-TWO-DENOMINATORS.md`。
 
 ### 3. 「0 漏检」是恒等式，不是检测能力
 
@@ -57,7 +57,7 @@ error_rate = answer_error_rate（跑成了但答错）+ execution_failure_rate�
 | # | 技术主张 | 证据 | 不证明什么 |
 | --- | --- | --- | --- |
 | 1 | **未解决的有效异议会阻断锁定** | `docs/evidence/VDR-GATE-AUDIT.md`（G3/G4 两条路径的区别）；`tests/test_vdr.py` 40 项 + `tests/test_vdr_isolation.py` 11 项，全过；状态白名单在 `src/ohcobid/protocol/vdr.py:71` | **G3 主实验方法本身不设 VDR 门控**（设计如此），只有 G4 强制 |
-| 2 | **交叉检查让「错误中未检出」从 1.00 压到 0.00**（按「全部运行」分母是 0.60 → 0.00） | `docs/ATTRIBUTION.md` 第一节表；原始数据 `results/h20-*/e2e.json`；复算 `tools/merge_h20.py`；机器可读 `results/h20-ATTRIBUTION.json` | 成功率**不变**（0.40，五个方法全一样）；不证明换模型成立 |
+| 2 | **交叉检查让「错误中未检出」从 1.00 压到 0.00**（按「全部运行」分母是 0.60 → 0.00） | `docs/results/ATTRIBUTION.md` 第一节表；原始数据 `results/h20-*/e2e.json`；复算 `tools/merge_h20.py`；机器可读 `results/h20-ATTRIBUTION.json` | 成功率**不变**（0.40，五个方法全一样）；不证明换模型成立 |
 | 3 | **鸿蒙端应用真编、真装、真运行** | `docs/evidence/ADAPTATION-EVIDENCE.md`；原始记录 `docs/evidence/emulator-run-20261021.txt`（**OS 版本 `OpenHarmony-7.0.0.105` / API 26**；证据文件里的 `emulator 7.0.0.107` 是`const.product.software.version`，属另一个字段，见 `ADAPTATION-EVIDENCE.md` 版本澄清段。`install bundle successfully`、`state #FOREGROUND`）；截图 `docs/assets/emulator-ohcobid.jpg` | **不是 OpenHarmony 6.0.0.1 真机**；架构是 x86_64 模拟器，非 arm64 真机 |
 | 4 | **通信层在兼容栈上跑通** | `results/l4-dsoftbus-formal-20261006.json`（4 条 / 808 字节 / `broadcast_drops = 0` / `criteria_passed = true`）；`adapters/ohos/evidence/qemu-runs/` 保留批次；证据登记 `adapters/ohos/evidence/citations.json`（6 条断言全核对通过） | **不是双机真机协商**；跨设备决策是 mock；900 次主实验全在 loopback |
 | 5 | **结果可复现** | 冻结配置 `src/ohcobid/experiments/configs/frozen_v1.json`；任务集 `datasets/tasks_hard_v2.json` + 5 个切片；运行脚本 `tools/merge_h20.py`；离线测试 889 项；`tools/check_links.py` 与 `tools/check_evidence_citations.py` 均通过 | 复现需要模型 API 额度；同一模型（`deepseek-chat`）之外未验证 |
@@ -73,9 +73,9 @@ error_rate = answer_error_rate（跑成了但答错）+ execution_failure_rate�
 
 | 框架层已可被第三方复用 | `ohos-app/ohcobid-framework/`（`ohos-app/ohcobid-framework/src/main/module.json5` 里 `"type": "har"`）；`ohos-app/entry/oh-package.json5` 真实依赖；`es2abc` 编译 exit=0（`docs/FRAMEWORK-LAYER.md`） | 没有打包成 `.har` 文件发到 ohpm；依赖方式是本地 `file:` |
 | 契约与逻辑检查全绿 | `python ohos-app/verify-structure.py` → 87/0；`ohos-app/contract-test.py` → 15/0；`ohos-app/logic-test.mjs` → 10/0 | 静态/契约检查不等于设备上逐项交互验证 |
-| 注入故障 **检出 18/18（100%）**；其中**检出并解决 1/3、未解决按设计阻断 1/3**。预注册边界：**「本实验只支持一句结论：有效反对可以阻止未经解决的问题进入 Lock；不得表述为 VDR 保证正确性」** | `results/fault_injection_v1/verdict.json`（预注册判据 + 逐条记录） | 该实验的 ground truth 设计有已知争议（见 `docs/PERFORMANCE-STABILITY.md`） |
-| 性能：全机制比独立多 Agent 快 3.06 倍 | `docs/PERFORMANCE-STABILITY.md`；`results/h20-*/e2e.json` 的 `mean_duration_ms` | 延迟数据来自 loopback，不是真实网络 |
-| 成本：+0.1 tokens（+0.1%） | `docs/ATTRIBUTION.md` 第三节 | 只测了 `deepseek-chat` 一家 |
+| 注入故障 **检出 18/18（100%）**；其中**检出并解决 1/3、未解决按设计阻断 1/3**。预注册边界：**「本实验只支持一句结论：有效反对可以阻止未经解决的问题进入 Lock；不得表述为 VDR 保证正确性」** | `results/fault_injection_v1/verdict.json`（预注册判据 + 逐条记录） | 该实验的 ground truth 设计有已知争议（见 `docs/results/PERFORMANCE-STABILITY.md`） |
+| 性能：全机制比独立多 Agent 快 3.06 倍 | `docs/results/PERFORMANCE-STABILITY.md`；`results/h20-*/e2e.json` 的 `mean_duration_ms` | 延迟数据来自 loopback，不是真实网络 |
+| 成本：+0.1 tokens（+0.1%） | `docs/results/ATTRIBUTION.md` 第三节 | 只测了 `deepseek-chat` 一家 |
 
 ## 三、每条主张的核验命令
 
