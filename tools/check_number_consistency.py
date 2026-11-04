@@ -212,7 +212,10 @@ def truth_l3() -> tuple[int | None, int | None]:
 #: 否则会把「7 项测试」这种分套件的数也扫进来。
 HARD = (
     # `docs/README.md` 的「本目录有 N 篇文档」—— 已经错过两次，机器守。
-    ("docs 篇数", r"本目录有\s*(\d+)\s*篇文档", 1, truth_docs_count),
+    # 2026-11-04 放宽：原来只认「本目录有 N 篇文档」，
+    # 而 `docs/README.md` 实际写的是「`docs/` 下共 N 篇（含子目录）」—— 一条都没被查到。
+    # 三种写法都认：本目录有 N 篇文档 / 下共 N 篇 / 共 N 篇（含子目录）
+    ("docs 篇数", r"(?:本目录有|下共|共)\s*(\d+)\s*篇", 1, truth_docs_count),
     # 2026-11-04 加：清理过文件之后，描述 engine 规模的句子没跟着改。
     # `engine/README.md` 写着 209 个 Python 文件（实际 167），
     # `docs/REPO-LAYOUT.md` 写着 1,845 个文件（实际 1,284）。
