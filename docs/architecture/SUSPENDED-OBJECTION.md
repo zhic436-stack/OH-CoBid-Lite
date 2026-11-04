@@ -74,7 +74,7 @@ SUSPENDED in history   -> 挡住（没解决，含归档放弃）
 
 加完 Python 侧，`test_vdr_transition_conformance.py` **4 条红** ——
 因为项目有**三份独立的 VDR 状态机实现**（Python / ArkTS / C），
-而我只改了 Python。
+而当时只改了 Python。
 
 **⇒ 这正是那个测试存在的意义**（文件头写着：
 「三份代码各自看着都对，但**少写一条边不会有任何编译错误**」）。
@@ -93,7 +93,7 @@ SUSPENDED in history   -> 挡住（没解决，含归档放弃）
 error: duplicate case value: 'OC_VDR_ARCHIVED' and 'OC_VDR_SUSPENDED' both equal '5'
 ```
 
-我原以为 `OC_VDR_ARCHIVED,` 后面跟一个 `OC_VDR_SUSPENDED = 5` 就能顺延编号 ——
+原以为 `OC_VDR_ARCHIVED,` 后面跟一个 `OC_VDR_SUSPENDED = 5` 就能顺延编号 ——
 **实际是 ARCHIVED 隐式取 5，SUSPENDED 也写 5**。
 改成显式 `ARCHIVED = 5, SUSPENDED = 6, UNKNOWN = 7`。
 

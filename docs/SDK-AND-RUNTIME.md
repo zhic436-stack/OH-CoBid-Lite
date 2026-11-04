@@ -44,7 +44,7 @@ ERROR: Error Code: 00308018 Unknown Error
 **⇒ `runtimeOS: OpenHarmony` 走的是另一条 SDK 查找与工程配置路径，
 不是改一个字段就能切过去。** 本机没有那套 `local.properties` 配置。
 
-**所以这一条我没有改成 `OpenHarmony`** —— 改了构建就断，
+**所以这一条没有改成 `OpenHarmony`** —— 改了构建就断，
 而**一个编不出来的 HAP 比一个字段写错的 HAP 更糟**。改动已还原。
 
 ---

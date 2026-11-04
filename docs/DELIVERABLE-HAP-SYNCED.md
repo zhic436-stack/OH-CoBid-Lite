@@ -68,7 +68,7 @@ hdc shell aa start -a EntryAbility -b com.ohcobid.lite.terminal
 
 **「交付物」和「构建产物」是两件事，必须显式同步。**
 
-这一周我每天都在重编、装、删、再装，但**从来没有把构建产物覆盖回 `deliverables/`**。
+那一周每天都在重编、装、删、再装，但**从来没有把构建产物覆盖回 `deliverables/`**。
 `deliverables/` 里那份是 10 月 25 日凌晨的，之后所有的修复（编译 14→0 之后的每一行代码）
 都不在里面。
 

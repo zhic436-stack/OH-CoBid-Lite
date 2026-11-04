@@ -311,7 +311,7 @@ node2: RESULT found=0 joined=0 join_result=-1 session=-1 sent=0 received=0
 
 ## 二十四、#4 **定论**：QEMU 环境下 DSoftBus 发现做不出来（2026-10-30 03:26）
 
-上一节我说「socket L2 不转发发现报文」只是**可疑点**。现在两种模式都试完了，
+上一节的「socket L2 不转发发现报文」只是**可疑点**。现在两种模式都试完了，
 **可以定论了。**
 
 ### 两种网络模式的实测结果

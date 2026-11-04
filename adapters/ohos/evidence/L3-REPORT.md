@@ -517,7 +517,7 @@ COAP_FIRST/SECOND/LAST_INTERVAL  = 100 / 200 / 500 ms
 3. `verify_qemu_l3.py` 已支持分段引用证据（`--discovery-active-log/--discovery-server-log`，
    报告里带 `sources` 与 `sources_differ`），一旦发现可稳定复现即可让 `discovery.ok` 变 true。
 
-## 十三、真因：我自己的探针 bug（2026-09-16，结案）
+## 十三、真因：探针自身的 bug（2026-09-16，结案）
 
 第十二节把机制标为「未知」，并计划用 `server 20` 与 `wait 20` 做决定性对照。这一轮做完了，结果是：
 
@@ -530,7 +530,7 @@ S20,1      1  1     (重复)
 W20,1      0  0     (重复)
 ```
 
-**同样 20 秒，server 成功、plain 失败** → 变量是模式，不是时长。但代码上两条路径对 nstackx 的调用**完全相同**，这个矛盾逼我去读自己的代码，于是找到了它：
+**同样 20 秒，server 成功、plain 失败** → 变量是模式，不是时长。但代码上两条路径对 nstackx 的调用**完全相同**，这个矛盾促使重读代码，于是找到了它：
 
 ```c
 /* softbus_probe.c 修复前 */
@@ -674,7 +674,7 @@ SESSION_SERVER result=-998      <- -998 = SOFTBUS_INVALID_PARAM
 * 探针的包名是 `ohcobid_probe`，桥是 `ohcobid_bridge`；两处 session 名都是 `ohcobid_session`。
   社区源码的 `CheckPackageName()` 只认已注册的包名，**但镜像是打过补丁的 fork，不能直接套用**。
 * 本轮修掉过一个自伤：桥最初把 `ISessionListener` / `IPublishCallback` 写成**全零结构体**，
-  DSoftBus 解引用空回调，探针里本来有真回调，我照抄时漏了。补齐后仍是 -998，故不是这个原因。
+  DSoftBus 解引用空回调，探针里本来有真回调，照抄时漏了。补齐后仍是 -998，故不是这个原因。
 * 对照实验**没做成功**：本轮两次尝试都被串口问题打断（一次是探针根本没部署到这台机器上 → `Exit 127`；
   一次是两边日志都为空），所以"包名差异是否是原因"**尚无证据**。
 
@@ -754,7 +754,7 @@ BRIDGE => SESSION_SERVER result=0 | PUBLISH_REQUEST result=0 | DISCOVERY_REQUEST
 
 **第 5 轮写的"host→guest TCP 通道已验证"不成立。** 当时的验证方法（宿主机 TCP connect 成功）是**不够的**：
 QEMU 的 `hostfwd` 会**先接受宿主机的连接**，然后再尝试连客户机；客户机没监听时，宿主机侧同样显示"连接成功"。
-同一个陷阱在本会话里骗过我两次（先骗了 `nc`，又骗了 Python 客户端）。
+同一个陷阱在本会话里骗过两次（先骗了 `nc`，又骗了 Python 客户端）。
 
 ### 证据
 
