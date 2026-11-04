@@ -13,10 +13,12 @@ import subprocess
 import sys
 import time
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-P1 = r"D:\CoBid-Desk\competition-evidence-audit\phase1"
-OUT = r"D:\CoBid-Desk\competition-evidence-audit\phase1a"
-WL = r"D:\CoBid-Desk\.project_memory\WORKLOG.md"
+P1 = os.path.join(HERE, "competition-evidence-audit", "phase1")
+OUT = os.path.join(HERE, "competition-evidence-audit", "phase1a")
+WL = os.path.join(HERE, ".project_memory", "WORKLOG.md")
 MAX_READ = 8192                      # 每个 log 只读 head/tail，避免二次大工程
 ID_PATS = {
     "task_id": re.compile(r"(?:task_id|taskId|task-id)[\"'\s:=]+([A-Za-z0-9_.:\-]{2,64})"),

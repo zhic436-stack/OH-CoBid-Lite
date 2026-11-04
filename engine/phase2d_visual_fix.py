@@ -9,7 +9,9 @@ import re
 import subprocess
 import sys
 
-RC1 = r"D:\CoBid-Desk\competition-delivery\package-rc1"
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+RC1 = os.path.join(HERE, "competition-delivery", "package-rc1")
 RENDER = os.path.join(RC1, "presentation", "rendered")
 HTML = os.path.join(RC1, "presentation", "CoBid-Competition-Presentation-V1.html")
 BOUND = "面向 OpenHarmony 场景设计并完成适配层工程探索；native 端到端执行尚未被证明"

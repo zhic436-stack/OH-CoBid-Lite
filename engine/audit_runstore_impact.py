@@ -19,6 +19,11 @@ sys.path.insert(0, HERE)
 
 import run_store                                              # noqa: E402
 
+#: 原项目（CoBid-Desk）的根目录。**这份仓库里没有它，所以这几个脚本只有在你也能
+#: 访问原项目时才跑得起来。** 设环境变量 COBID_CORE 指过去即可；未设置时脚本会明确
+#: 报错，而不是静默跑到一半才失败。
+COBID_CORE = os.environ.get("COBID_CORE", "")
+
 CLEAN = "clean"
 MANIFEST_BEHIND = "manifest_behind"
 MANIFEST_AHEAD = "manifest_ahead"
@@ -109,7 +114,7 @@ def audit_one(run_dir):
 
 
 def main(argv=None):
-    roots = (argv or sys.argv[1:]) or [r"D:\CoBid-Desk"]
+    roots = (argv or sys.argv[1:]) or ([COBID_CORE] if COBID_CORE else [REPO])
     found, skipped = [], 0
     for root in roots:
         for dp, dns, _fns in os.walk(root):

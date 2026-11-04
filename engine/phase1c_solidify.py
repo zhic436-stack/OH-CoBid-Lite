@@ -14,11 +14,13 @@ import subprocess
 import sys
 import time
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-P1B = r"D:\CoBid-Desk\competition-evidence-audit\phase1b"
-OUT = r"D:\CoBid-Desk\competition-evidence-audit\phase1c"
+P1B = os.path.join(HERE, "competition-evidence-audit", "phase1b")
+OUT = os.path.join(HERE, "competition-evidence-audit", "phase1c")
 BUN = os.path.join(OUT, "bundle-v1")
-WL = r"D:\CoBid-Desk\.project_memory\WORKLOG.md"
+WL = os.path.join(HERE, ".project_memory", "WORKLOG.md")
 MAX_OBJECT = 200 * 1024 * 1024
 CLS = ("TRACKED_HEAD_EXACT", "TRACKED_HEAD_MODIFIED", "TRACKED_HISTORY_EXACT",
        "IGNORED", "UNTRACKED_VISIBLE", "OUTSIDE_REPO", "MISSING")

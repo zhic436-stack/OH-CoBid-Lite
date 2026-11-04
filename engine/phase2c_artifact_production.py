@@ -15,11 +15,11 @@ import subprocess
 import sys
 import time
 
-DEL2A = r"D:\CoBid-Desk\competition-delivery\phase2a"
-DEL2B = r"D:\CoBid-Desk\competition-delivery\phase2b"
-PKG = r"D:\CoBid-Desk\competition-delivery\package-v1"
+DEL2A = os.path.join(HERE, "competition-delivery", "phase2a")
+DEL2B = os.path.join(HERE, "competition-delivery", "phase2b")
+PKG = os.path.join(HERE, "competition-delivery", "package-v1")
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-WL = r"D:\CoBid-Desk\.project_memory\WORKLOG.md"
+WL = os.path.join(HERE, ".project_memory", "WORKLOG.md")
 SLIDES = []          # (title, message, bullets, note)
 
 # ---------- 统一口径 ----------
@@ -491,11 +491,16 @@ import os
 import sys
 import time
 
+#: 原项目（CoBid-Desk）的根目录。**这份仓库里没有它，所以这几个脚本只有在你也能
+#: 访问原项目时才跑得起来。** 设环境变量 COBID_CORE 指过去即可；未设置时脚本会明确
+#: 报错，而不是静默跑到一半才失败。
+COBID_CORE = os.environ.get("COBID_CORE", "")
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 LABEL_REAL = "== REAL PROVIDER EVIDENCE =="
 LABEL_SIM = "== SIMULATION =="
 LABEL_VIS = "== ARCHITECTURE VISUALIZATION =="
-CORE = [r"D:\CoBid-Desk"]          # 只读引用，不写入
+CORE = [COBID_CORE] if COBID_CORE else []   # 只读引用，不写入；未设环境变量时为空
 
 
 def banner(mode):
@@ -627,7 +632,7 @@ def main():
         "screen_labels_required": ["REAL PROVIDER EVIDENCE", "SIMULATION",
                                    "ARCHITECTURE VISUALIZATION"],
         "boundaries_always_shown": [OH_BOUND, L4_BOUND, T1_BOUND, TOK_BOUND],
-        "core_repo_readonly": REPO, "control_core_readonly": r"D:\CoBid-Desk"})
+        "core_repo_readonly": REPO, "control_core_readonly": COBID_CORE})
     w(os.path.join(dp, "operator-runbook.md"), """# Operator Runbook（现场操作手册）
 
 ## 开场前 5 分钟

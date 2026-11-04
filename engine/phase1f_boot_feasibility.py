@@ -15,11 +15,13 @@ import subprocess
 import sys
 import time
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-P1E = r"D:\CoBid-Desk\competition-evidence-audit\phase1e"
-OUT = r"D:\CoBid-Desk\competition-evidence-audit\phase1f"
+P1E = os.path.join(HERE, "competition-evidence-audit", "phase1e")
+OUT = os.path.join(HERE, "competition-evidence-audit", "phase1f")
 SCRATCH = os.path.join(OUT, "scratch")
-WL = r"D:\CoBid-Desk\.project_memory\WORKLOG.md"
+WL = os.path.join(HERE, ".project_memory", "WORKLOG.md")
 SYSROOT = os.path.join(REPO, ".codex-build", "oee-toolchain", "sysroots",
                        "aarch64-openeuler-linux")
 QEMU = r"C:\Program Files\qemu\qemu-system-aarch64.exe"
@@ -310,12 +312,12 @@ def main():
                                   capture_output=True, text=True, encoding="utf-8",
                                   errors="replace").stdout.strip(),
         "phase1c_bundle_manifest": integ(os.path.join(
-            r"D:\CoBid-Desk\competition-evidence-audit\phase1c\bundle-v1",
+            os.path.join(HERE, "competition-evidence-audit", "phase1c", "bundle-v1"),
             "bundle-manifest.json")),
         "phase1d_formal_run_result": integ(os.path.join(
-            r"D:\CoBid-Desk\competition-evidence-audit\phase1d", "formal-run-result.json")),
+            os.path.join(HERE, "competition-evidence-audit", "phase1d"), "formal-run-result.json")),
         "phase1d_status": json.load(open(os.path.join(
-            r"D:\CoBid-Desk\competition-evidence-audit\phase1d", "formal-run-result.json"),
+            os.path.join(HERE, "competition-evidence-audit", "phase1d"), "formal-run-result.json"),
             encoding="utf-8")).get("status"),
     }
 

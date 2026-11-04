@@ -13,10 +13,17 @@ import os
 import re
 import time
 
-DEL2A = r"D:\CoBid-Desk\competition-delivery\phase2a"
-OUT = r"D:\CoBid-Desk\competition-delivery\phase2b"
+#: 原项目（CoBid-Desk）的根目录。**这份仓库里没有它，所以这几个脚本只有在你也能
+#: 访问原项目时才跑得起来。** 设环境变量 COBID_CORE 指过去即可；未设置时脚本会明确
+#: 报错，而不是静默跑到一半才失败。
+COBID_CORE = os.environ.get("COBID_CORE", "")
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+DEL2A = os.path.join(HERE, "competition-delivery", "phase2a")
+OUT = os.path.join(HERE, "competition-delivery", "phase2b")
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-WL = r"D:\CoBid-Desk\.project_memory\WORKLOG.md"
+WL = os.path.join(HERE, ".project_memory", "WORKLOG.md")
 
 # 统一口径（所有材料必须一致）
 OH_WORD = "面向 OpenHarmony 场景设计并完成适配层工程探索；native OpenHarmony 端到端执行尚未被证明"
@@ -1180,7 +1187,7 @@ def main():
            "> 有界只读检查（不做 full repo scan）。分类：REUSE / REWRITE / OBSOLETE / "
            "INTERNAL_ONLY / RISKY_OVERCLAIM\n"]
     cands = []
-    for root in (r"D:\CoBid-Desk", REPO):
+    for root in ([COBID_CORE] if COBID_CORE else []) + [REPO]:
         for rel in ("README.md", "docs", "deliverables", "presentation"):
             p = os.path.join(root, rel)
             if os.path.isfile(p):

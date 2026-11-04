@@ -45,6 +45,33 @@ engine/EVIDENCE-RUNS/r191/
 
 **口径**：本目录的测试与实验是**引擎侧**的；仓库默认 `pytest` 只跑 `tests/`（离线集合）。两者不要混为一谈。
 
+## 这些脚本能不能在本机重跑
+
+**大部分能，一小部分不能** —— 说清楚比含糊过去好：
+
+| 类别 | 能不能重跑 | 说明 |
+|---|---|---|
+| 引擎主流程（`orchestrator.py` 等） | 能 | 纯 Python，路径已按 `__file__` 推 |
+| `test_*.py` 引擎侧测试 | 能，但**需要真实模型凭据** | `engine/.env` |
+| 阶段脚本 `phase1a_*.py` – `phase4b_*.py` | **多数能，但产出会写到本目录** | 原来是写回原项目（`D:\CoBid-Desk`），已改成 `HERE`-relative |
+| 4 个脚本 | **不能，除非你有原项目** | 见下 |
+
+那 4 个脚本（`audit_runstore_impact.py` / `phase2b_material_pack.py` /
+`phase2c_artifact_production.py` / `phase2d_final_closure.py`）**需要原项目
+CoBid-Desk 的源码**才能跑。它们读环境变量 `COBID_CORE`：
+
+```bash
+# 有原项目时：
+export COBID_CORE=/path/to/CoBid-Desk      # Windows: $env:COBID_CORE="D:\CoBid-Desk"
+python engine/phase2d_final_closure.py
+
+# 没有时：
+# phase2d_final_closure.py 会直接报错退出（明确说明缺什么），不会跑到一半才失败
+```
+
+`.project_memory/` 是本地的、被 `.gitignore` 忽略的工作目录（存放 `WORKLOG.md`），
+不在仓库里。阶段脚本会往那里追加日志，缺失时会自动创建。
+
 ## 大文件
 
 | 文件 | 大小 | 为什么留 |

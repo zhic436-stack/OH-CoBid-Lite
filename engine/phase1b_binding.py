@@ -13,11 +13,13 @@ import subprocess
 import sys
 import time
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-P1 = r"D:\CoBid-Desk\competition-evidence-audit\phase1"
-P1A = r"D:\CoBid-Desk\competition-evidence-audit\phase1a"
-OUT = r"D:\CoBid-Desk\competition-evidence-audit\phase1b"
-WL = r"D:\CoBid-Desk\.project_memory\WORKLOG.md"
+P1 = os.path.join(HERE, "competition-evidence-audit", "phase1")
+P1A = os.path.join(HERE, "competition-evidence-audit", "phase1a")
+OUT = os.path.join(HERE, "competition-evidence-audit", "phase1b")
+WL = os.path.join(HERE, ".project_memory", "WORKLOG.md")
 MAXB = 2 * 1024 * 1024
 SHARE = re.compile(r"\b[0-9a-fA-F]{32,64}\b")
 

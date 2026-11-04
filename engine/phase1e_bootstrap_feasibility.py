@@ -15,9 +15,11 @@ import subprocess
 import sys
 import time
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = r"D:\CoBid-Desk\competition-evidence-audit\phase1e"
-WL = r"D:\CoBid-Desk\.project_memory\WORKLOG.md"
+OUT = os.path.join(HERE, "competition-evidence-audit", "phase1e")
+WL = os.path.join(HERE, ".project_memory", "WORKLOG.md")
 IMG_EXT = (".qcow2", ".qcow", ".img", ".raw", ".vhd", ".vhdx")
 IMG_KW = ("openeuler", "openharmony", "ohos", "qemu", "rootfs", "embedded", "oee")
 QEMU_NAMES = ("qemu-system-aarch64", "qemu-system-x86_64", "qemu-img")
@@ -243,7 +245,7 @@ def main():
     w("runtime-gap-analysis.json", gap)
 
     # ---- §16 Phase 1D 未被修改（复核）----
-    p1d = r"D:\CoBid-Desk\competition-evidence-audit\phase1d"
+    p1d = os.path.join(HERE, "competition-evidence-audit", "phase1d")
     d_ok = True
     try:
         fr = json.load(open(os.path.join(p1d, "formal-run-result.json"), encoding="utf-8"))

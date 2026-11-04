@@ -13,10 +13,12 @@ import subprocess
 import sys
 import time
 
-AUD = r"D:\CoBid-Desk\competition-evidence-audit"
-DEL = r"D:\CoBid-Desk\competition-delivery\phase2a"
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+AUD = os.path.join(HERE, "competition-evidence-audit")
+DEL = os.path.join(HERE, "competition-delivery", "phase2a")
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-WL = r"D:\CoBid-Desk\.project_memory\WORKLOG.md"
+WL = os.path.join(HERE, ".project_memory", "WORKLOG.md")
 P1C = os.path.join(AUD, "phase1c")
 P1C_BUNDLE = os.path.join(P1C, "bundle-v1")
 P1D, P1E, P1F = (os.path.join(AUD, "phase1d"), os.path.join(AUD, "phase1e"),

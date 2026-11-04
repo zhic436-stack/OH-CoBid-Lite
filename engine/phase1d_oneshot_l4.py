@@ -13,10 +13,12 @@ import subprocess
 import sys
 import time
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = r"D:\CoBid-Desk\competition-evidence-audit\phase1d"
-WL = r"D:\CoBid-Desk\.project_memory\WORKLOG.md"
-P1C_BUNDLE = r"D:\CoBid-Desk\competition-evidence-audit\phase1c\bundle-v1"
+OUT = os.path.join(HERE, "competition-evidence-audit", "phase1d")
+WL = os.path.join(HERE, ".project_memory", "WORKLOG.md")
+P1C_BUNDLE = os.path.join(HERE, "competition-evidence-audit", "phase1c", "bundle-v1")
 REQUIRED_BINS = ("qemu-system-aarch64", "qemu-system-x86_64", "qemu-img", "hdc")
 HARNESS_CANDIDATES = ["adapters/ohos/run_l4_cross_device.ps1",
                       "adapters/ohos/run_bridge_channel.ps1",
@@ -272,7 +274,7 @@ def main():
     }, os.path.join(OUT, "formal-run"))
 
     # ---- §23 freeze（记录为 prepared-but-unused）----
-    spec = os.path.join(r"D:\CoBid-Desk\competition-evidence-audit\phase1c",
+    spec = os.path.join(os.path.join(HERE, "competition-evidence-audit", "phase1c"),
                         "minimal-l4-closure-experiment-spec.json")
     fr = {"run_id": run_id, "formal_run_started": False,
           "formal_run_count": 0, "preflight_pass": False,

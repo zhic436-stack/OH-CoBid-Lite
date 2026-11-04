@@ -1,9 +1,19 @@
+import os
 """Phase 2D 收口：Slide 6 final polish（4 维度 + 投影可读字号）+ 完整 acceptance + RC1 freeze。"""
 import json, os, re, subprocess, sys, time
 
-sys.path.insert(0, r"D:\CoBid-Desk")
+if not COBID_CORE:
+    sys.exit("本脚本需要原项目 CoBid-Desk：设 COBID_CORE 指向它，再跑。")
+sys.path.insert(0, COBID_CORE)
 import phase2d_polish_689 as P                                   # noqa: E402
 import phase2d_rc_acceptance as D                                # noqa: E402
+
+#: 原项目（CoBid-Desk）的根目录。**这份仓库里没有它，所以这几个脚本只有在你也能
+#: 访问原项目时才跑得起来。** 设环境变量 COBID_CORE 指过去即可；未设置时脚本会明确
+#: 报错，而不是静默跑到一半才失败。
+COBID_CORE = os.environ.get("COBID_CORE", "")
+
+HERE = os.path.dirname(os.path.abspath(__file__))
 
 RC1 = P.RC1
 RENDER = P.RENDER
@@ -175,7 +185,7 @@ def main():
                        json.dump(o, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=2))
     jw(os.path.join(RC1, "MANIFEST.json"),
        {"generated_at": time.strftime("%Y-%m-%d %H:%M:%S"), "package": "package-rc1",
-        "derived_from": P.V1 if hasattr(P, "V1") else r"D:\CoBid-Desk\competition-delivery\package-v1",
+        "derived_from": P.V1 if hasattr(P, "V1") else os.path.join(HERE, "competition-delivery", "package-v1"),
         "v1_untouched": True, "file_count": len(rows),
         "total_bytes": sum(r["size"] for r in rows),
         "files": rows})
@@ -230,7 +240,7 @@ def main():
            sum(x["seconds"] for x in r2.values()), scripted, key, bool(real),
            gate["offline"], gate["clean_start"],
            gate["mode_A"], gate["mode_B"], gate["mode_C"]))
-    with open(r"D:\CoBid-Desk\.project_memory\WORKLOG.md", "a", encoding="utf-8") as f:
+    with open(os.path.join(HERE, ".project_memory", "WORKLOG.md"), "a", encoding="utf-8") as f:
         f.write("\n\n---\n\n## 2026-09-29 · **Phase 2D 收口 + RC1 冻结**\n\n"
                 "Slide 6 final polish：5→**4 维度**（删 Context/token behavior）、每格单机制短句、"
                 "字号 header 20pt / label 16pt / body 15pt（投影可读）。Slide 4/5 未改，Slide 8/9 按结构接受。\n"

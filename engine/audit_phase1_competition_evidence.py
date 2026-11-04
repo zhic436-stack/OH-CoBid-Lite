@@ -17,8 +17,10 @@ import subprocess
 import sys
 import time
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = r"D:\CoBid-Desk\competition-evidence-audit\phase1"
+OUT = os.path.join(HERE, "competition-evidence-audit", "phase1")
 SKIP = {".git"}
 MAX_HASH_BYTES = 8 * 1024 * 1024
 SHA40 = re.compile(r"\b[0-9a-f]{40}\b")

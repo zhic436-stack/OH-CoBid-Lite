@@ -16,11 +16,13 @@ import subprocess
 import sys
 import time
 
-DEL = r"D:\CoBid-Desk\competition-delivery"
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+DEL = os.path.join(HERE, "competition-delivery")
 V1 = os.path.join(DEL, "package-v1")
 RC1 = os.path.join(DEL, "package-rc1")
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-WL = r"D:\CoBid-Desk\.project_memory\WORKLOG.md"
+WL = os.path.join(HERE, ".project_memory", "WORKLOG.md")
 DEMO = os.path.join(RC1, "demo")
 RENDER = os.path.join(RC1, "presentation", "rendered")
 LONG_CMD = "python demo/run_demo.py --mode A"
