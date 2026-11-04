@@ -36,7 +36,7 @@
    （开发者选项要连点 7 次版本号才会出现）
 3. 插上后设备弹「是否允许 USB 调试」→ **允许**
 
-### 第 2 步：跑检查脚本（我写的）
+### 第 2 步：跑检查脚本
 
 ```powershell
 pwsh -File tools\real_device_check.ps1
@@ -45,7 +45,7 @@ pwsh -File tools\real_device_check.ps1
 它会读出：型号 / API 版本 / **设备 UDID** / 系统版本，并判断
 `abilityConnectionManager`（跨设备连接 API）能不能用。
 
-**把输出发我** —— 特别是 **UDID** 和 **API 版本**。
+**记下输出** —— 特别是 **UDID** 和 **API 版本**，后面签名要用。
 
 ### 第 3 步：DevEco 自动签名
 
@@ -54,7 +54,7 @@ pwsh -File tools\real_device_check.ps1
 3. `File → Project Structure → Signing Configs`
 4. 勾选 **Automatically generate signature**
    → 它会自动申请证书、把你的设备 UDID 注册进 profile
-5. 完成后告诉我，我来跑构建和安装
+5. 完成后进入下一节，构建并安装
 
 **为什么必须走这一步**：现在这份 HAP 是用 OpenHarmony 的 `hap-sign-tool.jar`
 + `OpenHarmony.p12` 签的，**只能签 OpenHarmony 模拟器**。
@@ -62,7 +62,7 @@ HarmonyOS NEXT 真机只认**华为签发的证书 + 绑定 UDID 的 profile**�
 
 ---
 
-## 二、做完之后我会跑什么
+## 二、签名配好之后的构建与安装
 
 ```powershell
 # 1. 构建（signingConfigs 被 DevEco 填好后，这一步直接产出可装真机的 HAP）

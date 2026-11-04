@@ -217,20 +217,20 @@ RESULT found=0 joined=0 join_result=-1 session=-1 sent=0 received=0
 
 **`found=0` —— 对端没有被发现。** 因此 `join`/`session` 全部停在初始值。
 
-### 这次结论**不能算数**，原因是我自己的操作错
+### 这次结论**不能算数** —— 操作本身有误
 
 两端是**先后**跑的。Discovery 要求对端在**同一时刻**也在 publish + subscribe ——
 先后跑时对端早已退出，所以这个 `found=0` **不能拿来判断网络**。
 （依据：`adapters/ohos/bcast_probe.c` 里 discover 是订阅式，需要在线的对端。）
 
-我试过并发重跑（节点 1 `nohup … &` 后台、节点 2 前台），
+并发重跑试过一次（节点 1 `nohup … &` 后台、节点 2 前台），
 但那条后台命令**把串口占住了**，`send_qemu_serial.ps1` 的 marker 再也等不到：
 
 ```
 QEMU serial command marker was not observed within 12 seconds.
 ```
 
-**⇒ 串口被我自己的操作卡死，#4 的并发验证没做成。**
+**⇒ 串口被这次操作卡死，#4 的并发验证没做成。**
 
 ### 下一次怎么做（不留悬念）
 

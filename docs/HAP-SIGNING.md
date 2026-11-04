@@ -105,10 +105,10 @@ java -jar hap-sign-tool.jar sign-profile -mode localSign \
 
 ## 三、**修好了**：根因是 `-appCertFile` 给错（2026-10-29 更正）
 
-> 本文原来这一节写的是「`sign-app` 被工具自己的验证器拒，这不是我能在这台机器上修好的」。
-> **那句话是错的。** 根因是我用错了证书：
+> 本文早期版本曾把这一节写成「`sign-app` 被工具自己的验证器拒，这台机器上修不好」。
+> **那个结论是错的**：根因在交给它的证书上。
 
-| 我做错的 | 正确的 |
+| 错误做法 | 正确做法 |
 | --- | --- |
 | `keytool -exportcert -alias "openharmony application release"` 导出应用证书 | 那是**自签名**证书（`keytool -printcert` 实测 Owner == Issuer），拿它做 `-appCertFile` 时实测报 `verify certificate chain failed: Signature does not match` |
 | —— | 要用 profile 模板里那张 **`distribution-certificate`**：它是 **OpenHarmony Application CA 签发**的叶子证书，公钥与 keystore 里的私钥配对 |
@@ -156,7 +156,7 @@ JAVA="<DevEco>/jbr/bin/java.exe"
 > 而不是任何一次跑出来的值。改包就要重新签、重新记。
 
 > **这两份哈希的规矩：`verify-app success` 之前，任何哈希都不许写进文档。**
-> 2026-10-29 我违反了这条 —— 签完只验了一次就把哈希写进文档，
+> 2026-10-29 曾违反这条：签完只验了一次就把哈希写进文档，
 > 而用另一套 SDK 的 `hap-sign-tool.jar` 验出来是
 > `verify-app failed: Invalid extensionNum of SignInfo`。
 
@@ -193,11 +193,11 @@ verify codesign success
 
 ---
 
-## 三之二、我之前为什么误判（留作记录）
+## 三之二、一次误判：症状指的是 profile，根因在证书
 
 那份「`sign-profile` 产出的 p7b 工具自己都不认」的结论，来自错误的前提：
-用**自签名**的应用证书去签，实测链验证失败（`Signature does not match`），而错误信息指向的是 profile，
-于是我以为是 profile 的问题，还试了 base64 / PKCS7 PEM / DER 各种包法。
+起点是**自签名**的应用证书。实测链验证失败（`Signature does not match`），
+而错误信息指向 profile —— 顺着这个方向试了 base64 / PKCS7 PEM / DER 各种包法，都不成立。
 
 **⇒ 症状指错了地方，根因在另一个输入上。**
 这一条值得记住：**报错说 A 坏了，先检查你交给它的 B 对不对。**
@@ -220,7 +220,7 @@ verify codesign success
 
 1. **DevEco 里点「自动签名」** —— 需要华为账号，一次性；
    生成的 `signingConfigs` 会带**加密后的口令**，这正是 hvigor 认的格式
-   （我试过把明文口令写进 `build-profile.json5`，hvigor **静默产出 unsigned**，不报错）。
+   （实测：把明文口令写进 `build-profile.json5`，hvigor **静默产出 unsigned**，不报错。）
 2. 或者从任何一台已配好 DevEco 签名的机器上拷一份 `default.p7b`，
    把它填进上面的 `-profileFile`，其余命令原样就能跑。
 
@@ -265,8 +265,8 @@ W A0c0b1/OCMAC: verify FAIL (reason=bad_signature, id=msg-1-1793296227909)
 
 `DSoftBusGateway.ets` 的 `handleFrame()` 已经加了验签门 `authGate()`，`BUILD SUCCESSFUL`；默认 **`authEnforce = false`（观察模式）**，因为现有 Python 侧帧还没有 `sig` 字段，一上来强制会打断**已经跑通的 TCP 桥**（那条路与 DSoftBus 不是一回事）。
 
-** 但观察模式的 `OCSRV: drop-check: ...` 日志还没在真实帧上触发过** ——
-我发过 JSON 帧，`handleFrame` 没被走到（帧格式或端口不对）。
+**但观察模式的 `OCSRV: drop-check: ...` 日志还没在真实帧上触发过** ——
+发过 JSON 帧，但 `handleFrame` 未被走到（帧格式或端口不对）。
 **所以：不声称「传输层已签名」。** 能说的是：
 **验签逻辑已实现并单测通过；收帧门已接线且编译通过；尚未产生「真实帧被验/被丢」的日志证据。**
 
