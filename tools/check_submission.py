@@ -43,19 +43,40 @@ def _check_file(root: Path, relative: str, required: bool = True) -> dict[str, A
 #: 2026-10-27 发现仓库里 5 份 PPT **没有一份**含原生层/形式化/对抗测试的证据，
 #: 而 `_check_media` 只看文件后缀与修改时间，于是把一份 10-18 的旧 deck
 #: 判成了 `[OK] deliverables/video-or-slides`。**那是个假绿。**
-STALE_MARKERS = ("2,941", "2941", "30.3", "22,599", "22599")
+#: 当前稿**应当**命中的特征（不是「要删掉的东西」）。
+#: 2026-11-04 把 `2,941` 换成 `3,008` —— C 行数早就从 2,941 变成 3,008，
+#: 继续拿旧数当特征，会要求新稿含有旧数。
+STALE_MARKERS = ("3,008", "3008", "30.3", "22,599", "22599")
 REQUIRED_IN_DECK = ("鸿蒙", "HarmonyOS", "OpenHarmony")
 
 
 def _ppt_text(path: Path) -> str:
-    """粗读 pptx 里的文字（够用于「这是不是旧稿」的判断）。"""
+    """粗读 pptx 里的文字（够用于「这是不是旧稿」的判断）。
+
+    **三处都要读**，只读一处会误判：
+
+    1. `<a:t>` —— 可见文本框；
+    2. `p:cNvPr/@descr` —— 图片的 alt 文本；
+    3. `ppt/notesSlides/` —— 备注页。
+
+    为什么必须都读：`deliverables/OH-CoBid-展示PPT.pptx` 是**纯图片导出**
+    （每页一张位图），可见文本是 **0 字符** —— 内容全在 alt 与备注页里。
+    2026-11-04 之前这里只读 `<a:t>`，于是它把内容正确的当前稿判成
+    「没有任何一项当前证据，疑似重定位之前的旧稿」，`submission_ready=False`。
+    **对纯图片 PPT，只读可见文本等于什么都没读。**
+    """
     try:
         import re
         import zipfile
         with zipfile.ZipFile(path) as z:
-            out = []
+            out: list[str] = []
             for n in z.namelist():
                 if n.startswith("ppt/slides/slide") and n.endswith(".xml"):
+                    x = z.read(n).decode("utf-8", "replace")
+                    out.extend(re.findall(r"<a:t>([^<]+)</a:t>", x))
+                    # alt 文本：图片的内容描述，纯图片 PPT 靠它承载文字
+                    out.extend(re.findall(r'<p:cNvPr[^>]*?descr="([^"]*)"', x))
+                elif n.startswith("ppt/notesSlides/notesSlide") and n.endswith(".xml"):
                     x = z.read(n).decode("utf-8", "replace")
                     out.extend(re.findall(r"<a:t>([^<]+)</a:t>", x))
             return " ".join(out)
