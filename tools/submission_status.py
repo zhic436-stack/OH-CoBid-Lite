@@ -97,7 +97,7 @@ HUMAN_TASKS = [
 HUMAN_DONE = [
     ("官方模板已套上", "`deliverables/OH-CoBid-答辩PPT-赛道一官方模板.pptx`（14 页，13 个版式，2 个母版）"),
     ("PPT 已配图", "`deliverables/figures/` 20 张 SVG；展示版 `deliverables/OH-CoBid-展示PPT.pptx` 18 页"),
-    ("演示视频已录", "`docs/assets/ohcobid-demo.mp4`（1280×720 / 45.9s），分镜见 `deliverables/视频脚本.md`"),
+    ("演示视频已录", "`docs/assets/ohcobid-demo.mp4`（1920×1080 / 45.9s / 30fps），分镜见 `deliverables/视频脚本.md`"),
 ]
 
 

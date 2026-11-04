@@ -46,7 +46,7 @@
 | `device-offline-demo.png` | 设备侧离线演示 | `docs/evidence/` |
 | `check-s10.png` | 对照表截图 | `docs/evidence/E2E-CLICK-EVIDENCE.md` |
 | `emulator-ohcobid.jpg` · `emulator-appevent-l3-20261026.jpeg` | 模拟器上真机运行的留证 | `docs/FAQ.md` |
-| `ohcobid-demo.mp4` | 演示视频（1280×720 / 45.9s）| `deliverables/README.md` |
+| `ohcobid-demo.mp4` | 演示视频（1920×1080 / 45.9s / 30fps）| `deliverables/README.md` |
 
 **每一份都被某份文档显式引用** —— 没有「放着备用」的文件。
 没被引用的在清理时删掉了（`banner.png` / `deck-contact-sheet.png` /
