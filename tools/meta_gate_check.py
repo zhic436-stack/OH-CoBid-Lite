@@ -420,6 +420,35 @@ def case_module_docs() -> tuple[bool, str]:
     finally:
         _untrack(p)
 
+
+
+def case_cross_device_claims() -> tuple[bool, str]:
+    """`check_cross_device_claims`：把两类跨设备证据拼成一句「已验证」，要红。
+
+    ⚠️ 注入的句子**必须用表内的主张词**。
+    2026-11-05 第一次试的是「…打通了…」—— `打通` 早已从 `CLAIM_WORDS` 里移除
+    （DSoftBus 确实打通了，现在要区分的是「哪一层」），所以不触发。
+    **注入用例失败时，先怀疑样本不贴合，再怀疑闸门。**
+    """
+    def mutate(text: str) -> str:
+        return text + "\n\n我们在跨设备上通过 DSoftBus 与 TCP 桥已验证端到端协商。\n"
+
+    return _mutate_in_place("README.md", mutate,
+                            [PY, "tools/check_cross_device_claims.py", "--strict"],
+                            expect_in_output="DSoftBus 与 TCP 桥")
+
+
+def case_device_gap_ledger() -> tuple[bool, str]:
+    """`check_device_gap_ledger`：台账引用了不存在的路径要红。"""
+    rel = "docs/device/DEVICE-GAP-LEDGER.md"
+
+    def mutate(text: str) -> str:
+        return text + "\n\n`docs/_mut_ledger_missing.md`\n"
+
+    return _mutate_in_place(rel, mutate,
+                            [PY, "tools/check_device_gap_ledger.py", "--strict"],
+                            expect_in_output="_mut_ledger_missing")
+
 CASES = [
     ("跳过语义（静态）", case_presubmit_skip_semantics),
     ("死链", case_deadlink),
@@ -440,6 +469,8 @@ CASES = [
     ("文档命令存在", case_doc_commands),
     ("README 格式预算", case_readme_budget),
     ("工程文档覆盖", case_module_docs),
+    ("跨设备不拼接", case_cross_device_claims),
+    ("真机缺口台账", case_device_gap_ledger),
 ]
 
 
