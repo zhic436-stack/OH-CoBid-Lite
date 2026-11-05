@@ -117,7 +117,7 @@ clip(0.999559... + 0.00990678097287552) = 1.0 → conf 1.0
 # 2. 端口映射
 & $hdc -t 127.0.0.1:5555 fport tcp:19531 tcp:9527
 & $hdc -t 127.0.0.1:5557 fport tcp:29532 tcp:9527
-# 3. 主机发 deliver 帧（见 tools/cross_node_deliver.py）
+# 3. 主机发 deliver 帧（当时用一个临时脚本，未随仓库保留；帧格式见 docs/architecture/NATIVE-LAYER.md）
 # 4. 设备 hilog 应出现 cross-node deliver ... localBid=...
 ```
 

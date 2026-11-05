@@ -81,6 +81,10 @@ hdc shell aa start -a EntryAbility -b com.ohcobid.lite.terminal
 hdc shell uitest uiInput click 636 1494
 
 # 5. 取证
+#    先建目录 —— `deliverables/evidence/` 不在仓库里（真机证据要靠这一步产出），
+#    不建的话 `hdc file recv` 会直接失败。
+New-Item -ItemType Directory -Force deliverables/evidence | Out-Null
+
 hdc shell snapshot_display -f /data/local/tmp/real.jpeg
 hdc file recv /data/local/tmp/real.jpeg deliverables/evidence/real-device-dp.jpeg
 hdc shell "hilog -x | grep OCVDR" > deliverables/evidence/hlog-real-device.txt

@@ -271,7 +271,7 @@ ArkUI 才会在渲染时追踪属性访问。5 处调用全部改掉。
 `-uiLayout` / `-click <widgetId>` 这套接口（绕开 hdc），于是做了端到端的一次：
 `-click 38`（刷新）→ `Text 未连接` 变成 `Text 已连接 · 469 字节`，NETSTACK=2。
 **这是「点下去→发请求→解析→界面更新」整条链路的证据，用的是真实触摸事件。**
-见 docs/EMULATOR-CLICK-CHANNEL.md。
+见 `docs/process/EMULATOR-CLICK-CHANNEL.md`。
 
 **过程里还有两件事值得记**：
 - 前两轮点不动，不是 App 的问题 —— 我用**系统弹窗**做对照，证明 `uinput -T -c` 与

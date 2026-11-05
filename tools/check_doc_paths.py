@@ -56,6 +56,14 @@ PATH_RE = re.compile(
     r"/[A-Za-z0-9_\-./]+\.[A-Za-z0-9]{1,6})`"
 )
 
+#: **不在反引号里**的仓库内路径（正文、表格、代码块）。
+#: 与 `PATH_RE` 的区别：那个要求整串被反引号包住，这个只看开头像不像仓库内路径。
+BODY_PATH_RE = re.compile(
+    r"(?<![`\w/\\])("
+    r"(?:results|datasets|adapters|engine|ohos-app|src|tests|docs|deliverables|tools)"
+    r"/[A-Za-z0-9_.\-/\u4e00-\u9fff]*\.[A-Za-z0-9]{1,6})"
+)
+
 #: 过期的工作区绝对路径（仓库改名/搬家后最容易烂的一种）。
 #: 2026-10-28：视频脚本里写着 `cd D:\OH-CoBid`（少了 `-Lite`），
 #: 照着敲第一行就失败 —— 而 `check_doc_paths` 只查仓库内相对路径，管不到它。
@@ -112,6 +120,54 @@ def main(argv: list[str]) -> int:
                 allowed_hit.add(p)
                 continue
             bad.setdefault(p, set()).add(rel)
+
+    # ---- 第二遍：**不在反引号里**的仓库内路径 ----
+    #
+    # 2026-11-05 加：`converged-submission-rc2/` 那件事就是这么漏掉的 ——
+    # 12 份文档提它，写法是下标、代码块、表格，都不是 `反引号` 形式，
+    # 第一遍一条都没查到。其中一条还是 `Get-Content <不存在的路径>`，照敲必报错。
+    #
+    # **只查「像文件」的**（带扩展名），并且跳过三类已知的非引用：
+    #   1. glob 前缀（`results/h20-` 这种，以 `-` 或 `/` 结尾）
+    #   2. `__pycache__` 与 `.pyc`（构建产物）
+    #   3. 已知的「要创建」输出目录（见 CREATED）
+    CREATED = (
+        "results/repro-", "results/unans-", "deliverables/evidence/",
+    )
+    body_bad: dict[str, set[str]] = {}
+    for fp in SCAN:
+        if not fp.is_file():
+            continue
+        try:
+            raw = fp.read_text(encoding="utf-8")
+        except OSError:
+            continue
+        rel = fp.relative_to(ROOT).as_posix()
+        # 去掉行内反引号与 markdown 链接目标；**代码块保留**（命令里的路径最容易烂）
+        body = re.sub(r"`[^`\n]*`", "", raw)
+        body = re.sub(r"\]\([^)]*\)", "]", body)
+        # **跳过目录树示意图**（`├──` / `└──` / `│` 那些行）——
+        # 那里的路径是相对图上某个父目录的，不是仓库内路径。
+        body = "\n".join(
+            line for line in body.split("\n")
+            if not any(ch in line for ch in ("├──", "└──", "│"))
+        )
+        for m in BODY_PATH_RE.finditer(body):
+            cand = m.group(1).rstrip("。，、；：）)]\"'")
+            if not cand or cand.endswith(("/", "-")):
+                continue
+            if "__pycache__" in cand or cand.endswith(".pyc"):
+                continue
+            if any(cand.startswith(x) for x in CREATED):
+                continue
+            if "*" in cand or "..." in cand:
+                continue
+            if (ROOT / cand.replace("/", os.sep)).exists():
+                continue
+            if cand in ALLOW:
+                allowed_hit.add(cand)
+                continue
+            body_bad.setdefault(cand, set()).add(rel)
 
     print("=" * 76)
     print("文档里反引号写的仓库内路径：存在吗")
@@ -194,18 +250,31 @@ def main(argv: list[str]) -> int:
         print("     证据文件被静默排除，会出现「本机看着在、评委 clone 下来没有」。")
 
     print()
-    if bad or untracked or stale_abs:
-        print(f"  ✗ {len(bad)} 条路径不存在：")
-        for p in sorted(bad):
+    if body_bad:
+        print(f"  ✗ {len(body_bad)} 条**不在反引号里**的路径不存在：")
+        for p in sorted(body_bad):
             print(f"    · {p}")
-            for w in sorted(bad[p])[:2]:
+            for w in sorted(body_bad[p])[:2]:
                 print(f"        出现在 {w}")
         print()
+        print("  ⇒ 这类是正文 / 表格 / 代码块里的写法，`PATH_RE` 抓不到。")
+        print("     改路径，或改成「不在本仓库」的说明。")
+        print()
+
+    if bad or untracked or stale_abs or body_bad:
+        if bad:
+            print(f"  ✗ {len(bad)} 条路径不存在：")
+            for p in sorted(bad):
+                print(f"    · {p}")
+                for w in sorted(bad[p])[:2]:
+                    print(f"        出现在 {w}")
+            print()
         print("  ⇒ 两种改法：① 改成真实路径；② 如果那个东西**根本没产出过**，")
         print("     就把话改成「从未产出」，并说明实际用什么替代。")
         return 2 if "--strict" in argv else 0
 
     print("  ✓ 所有反引号里写的仓库内路径都存在")
+    print("  ✓ 正文 / 表格 / 代码块里的仓库内路径也都存在")
     return 0
 
 
