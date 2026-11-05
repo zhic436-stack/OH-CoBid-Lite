@@ -373,6 +373,53 @@ def case_doc_paths_body() -> tuple[bool, str]:
         p.unlink(missing_ok=True)
 
 
+
+
+def case_doc_commands() -> tuple[bool, str]:
+    """`check_doc_commands`：文档里写的命令指向不存在的脚本要红。
+
+    这类最坑 —— 命令在代码块里，读者会直接复制粘贴。
+    """
+    rel = "docs/_MUT-doccmd.md"
+    p = _tmp_write_tracked(rel, "# 临时\n\n```bash\npython tools/_mut_no_such_tool.py\n```\n")
+    try:
+        rc, out = _run([PY, "tools/check_doc_commands.py", "--strict"])
+        hit = "no_such_tool" in out or "_MUT-doccmd" in out
+        return rc != 0 and hit, f"exit={rc} 提到了坏样本={hit}"
+    finally:
+        _untrack(p)
+
+
+def case_readme_budget() -> tuple[bool, str]:
+    """`readme_style_check`：README 超过行数预算要红。
+
+    注：这条动的是**真的 README**，所以必须走 `_mutate_in_place`
+    （内存备份 + 原子恢复），不能手写 try/finally。
+    """
+    def mutate(text: str) -> str:
+        return text + "\n" + "填充行，用来撑爆行数预算。\n" * 30
+
+    return _mutate_in_place("README.md", mutate,
+                            [PY, "tools/readme_style_check.py", "--strict"],
+                            expect_in_output="lines")
+
+
+
+def case_module_docs() -> tuple[bool, str]:
+    """`check_module_docs`：新加一个 `protocol/` 模块、文档没写，要红。
+
+    「加一个新模块 -> 这个闸门会提醒你去写文档」—— 那正是它的自我维护方式，
+    所以注入一个**真的新模块**是最贴合的坏样本。
+    """
+    rel = "src/ohcobid/protocol/_mut_newmod.py"
+    p = _tmp_write_tracked(rel, '"""临时模块，只为验证闸门会红。"""\n')
+    try:
+        rc, out = _run([PY, "tools/check_module_docs.py", "--strict"])
+        hit = "_mut_newmod" in out
+        return rc != 0 and hit, f"exit={rc} 提到了坏样本={hit}"
+    finally:
+        _untrack(p)
+
 CASES = [
     ("跳过语义（静态）", case_presubmit_skip_semantics),
     ("死链", case_deadlink),
@@ -390,6 +437,9 @@ CASES = [
     ("脚本无本机路径", case_script_paths),
     ("检查器输入存在", case_checker_inputs),
     ("文档路径（无反引号）", case_doc_paths_body),
+    ("文档命令存在", case_doc_commands),
+    ("README 格式预算", case_readme_budget),
+    ("工程文档覆盖", case_module_docs),
 ]
 
 
