@@ -47,7 +47,14 @@ ROOT = Path(__file__).resolve().parents[1]
 CN_PER_SEC = 4.5
 EN_PER_SEC = 2.0
 
-PITCH = ROOT / "docs" / "PITCH-5MIN.md"
+#: 讲稿在 `docs/process/prep/`。
+#:
+#: 2026-11-05 修：这个常量原来写 `docs/PITCH-5MIN.md`，但那份文件在 e673a29
+#: （「三份内部准备档移出 docs 顶层」）就被挪进 process/prep 了，路径没跟着改 ——
+#: 于是这条检查一直走「跳过」分支，**从来没真的检查过 PITCH 稿**。
+#: 一个路径写错的检查，等于没有这条检查，而且它还会在输出里说「跳过」，
+#: 看起来像「本来就没这个文件」。
+PITCH = ROOT / "docs" / "process" / "prep" / "PITCH-5MIN.md"
 VIDEO = ROOT / "deliverables" / "视频脚本.md"
 
 

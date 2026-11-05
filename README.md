@@ -6,7 +6,7 @@
 面向 OpenHarmony 的多 Agent 自主协商系统<br><sub>信任来自「有未解决的异议就锁不上」</sub>
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE) [![Python](https://img.shields.io/badge/python-3.10%2B-green)]() [![Platform](https://img.shields.io/badge/OpenHarmony-7.0.0.105-blueviolet)]()
-[![Tests](https://img.shields.io/badge/tests-889-orange)]() [![Gates](https://img.shields.io/badge/gates-53_zeroAPI-lightgrey)]()
+[![Tests](https://img.shields.io/badge/tests-889-orange)]() [![Gates](https://img.shields.io/badge/gates-54_zeroAPI-lightgrey)]()
 
 > 多个 Agent 容易达成一致。我们关心的是：达成一致之后，凭什么敢执行。
 
@@ -60,7 +60,7 @@
 ## 快速开始
 
 ```bash
-python tools/presubmit.py                          # 53 项闸门，约 200 秒，零 API
+python tools/presubmit.py                          # 54 项闸门，约 200 秒，零 API
 python tools/demo_vdr.py                           # 一条异议的生命周期，离线
 python tools/replay_self_prove.py                  # 端侧自证重放，零凭据
 pytest tests/test_vdr_behavior_conformance.py -q   # 跨语言行为一致性
@@ -97,10 +97,10 @@ Agent 用贪心给出「选 4 件、总价值 155」，设备侧用动态规划�
 
 | 维度 | 分值 | 我们拿什么回应 |
 | --- | ---: | --- |
-| **功能完整性与实现难度** | 40 | **474 个文件 / 101,204 行**，八个模块全部跑通（分层明细见「口径与算法」）。四个真难点见 [`IMPLEMENTATION-DIFFICULTY`](docs/IMPLEMENTATION-DIFFICULTY.md) |
+| **功能完整性与实现难度** | 40 | **475 个文件 / 101,326 行**，八个模块全部跑通（分层明细见「口径与算法」）。四个真难点见 [`IMPLEMENTATION-DIFFICULTY`](docs/IMPLEMENTATION-DIFFICULTY.md) |
 | **技术创新性** | 30 | 六条机制差异，核心是三条：**异议有独立生命周期**（VDR 状态机，不是对话里的插话）、**主张必须带可重算的证据**、**锁定判定看历史而非当前状态**。逐维对比见 [`INNOVATION-COMPARISON`](docs/architecture/INNOVATION-COMPARISON.md) |
 | **性能优化与稳定性** | 20 | 编解码下沉 C：同一帧 199 ns 对 6,030 ns（30.3x）；设备内 22,599 帧每秒；并发状态迁移 10,000 轮零损坏；框架本体单线程、占满一个核的 92~97%、RSS 恒定 31.5 MB。实测与复现命令见 [`DEVICE-PERFORMANCE`](docs/evidence/DEVICE-PERFORMANCE.md) 与 [`RESOURCE-BENCHMARK`](docs/evidence/RESOURCE-BENCHMARK-2026-10-30.md) |
-| **工程规范性** | 10 | 53 项自动化闸门（零 API、约 200 秒）、889 项测试、272 项 C 宿主测试过 ASan/UBSan、TLA+/TLC 穷尽 440 个可达状态。逐项见 [`TEST-COVERAGE`](docs/results/TEST-COVERAGE.md) 与 [`FORMAL-VERIFICATION`](docs/architecture/FORMAL-VERIFICATION.md)，一条命令全跑 `python tools/presubmit.py` |
+| **工程规范性** | 10 | 54 项自动化闸门（零 API、约 200 秒）、889 项测试、272 项 C 宿主测试过 ASan/UBSan、TLA+/TLC 穷尽 440 个可达状态。逐项见 [`TEST-COVERAGE`](docs/results/TEST-COVERAGE.md) 与 [`FORMAL-VERIFICATION`](docs/architecture/FORMAL-VERIFICATION.md)，一条命令全跑 `python tools/presubmit.py` |
 
 每一格后面都有入口链接，点进去是实测数据与复现命令；六个关键数字怎么算的见下面「口径与算法」。
 
@@ -302,7 +302,7 @@ G1 更会答对，G3 更会拦住错答。这是两种不同的产品选择：
 | 主结果表成功率 | 按任务聚合，配对 bootstrap 加 Bonferroni 校正，n = 30 |
 | 272 项宿主测试 | `python tools/test_native_host.py`，76 + 89 + 107 |
 | 889 项测试项 | `pytest tests/ --collect-only -q` 逐文件求和 |
-| 53 项闸门 | `python tools/check_gate_count.py`，52 项检查加 1 次全量测试 |
+| 54 项闸门 | `python tools/check_gate_count.py`，53 项检查加 1 次全量测试 |
 | 440 个可达状态 | TLA+/TLC 穷尽枚举，见 [`FORMAL-VERIFICATION`](docs/architecture/FORMAL-VERIFICATION.md) |
 
 三者统计对象不同，不可相加：宿主测试是 C 层，测试项是 Python 层，

@@ -153,6 +153,13 @@ CHECKS = [
     # 有的 FileNotFoundError，有的**静默写到别的地方**。
     # 最难受的是 `tools/merge_h20.py`：它是 REPRODUCE.md 里写的复现命令。
     ("脚本无本机路径", [sys.executable, "tools/check_script_paths.py", "--strict"]),
+    # 检查器引用的输入文件必须存在。
+    #
+    # 2026-11-05 加：`check_pitch_timing.py` 里的讲稿路径在 e673a29 之后就失效了，
+    # 于是那条检查**一直在「跳过」，从来没真的查过讲稿**。
+    # 另有 4 个检查器把路径放在列表里，文件没了就静默不扫，退出码仍是 0。
+    # **一道「找不到文件就不查」的闸门，和没有这道闸门一样。**
+    ("检查器输入存在", [sys.executable, "tools/check_checker_inputs.py", "--strict"]),
     # 真机缺口台账：引的路径要存在、引的数要有出处、缺口要与别处登记一致。
     # **这份文档的全部价值是可核对 —— 引错了就等于没有。**
     ("真机缺口台账", [sys.executable, "tools/check_device_gap_ledger.py", "--strict"]),

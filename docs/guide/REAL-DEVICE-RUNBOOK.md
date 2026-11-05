@@ -125,6 +125,6 @@ hdc shell "hilog -x | grep OCVDR" > deliverables/evidence/hlog-real-device.txt
 
 1. **退到模拟器**：现有全部证据仍然成立，只是带「模拟器」前缀；
 2. **退到截图 + hilog**：`docs/evidence/` 已有；
-3. **退到命令**：评委自己跑 `python tools/presubmit.py`（53 项，零 API）。
+3. **退到命令**：评委自己跑 `python tools/presubmit.py`（54 项，零 API）。
 
 **⇒ 真机是加分项，不是交付前提。** 但它可能是决定「能不能冲第一」的那一格。

@@ -299,7 +299,7 @@ if _cne.is_file() and _qemu.is_dir():
     check("CROSS-NODE-EVIDENCE 的「共 N 个文件」== 目录实际文件数",
           f"声明 {_declared} / 实际 {_actual}", _declared == _actual)
 
-_grm = ROOT / "docs" / "external-review-summary.md"
+_grm = ROOT / "docs" / "process" / "external-review-summary.md"
 _cem = ROOT / "docs" / "evidence" / "CLAIM-EVIDENCE-MATRIX.md"
 if _grm.is_file() and _cem.is_file():
     _g = _re.search(r"口径声明[^（]*（共 (\d+) 条）", _grm.read_text(encoding="utf-8"))

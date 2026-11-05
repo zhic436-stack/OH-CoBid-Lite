@@ -57,7 +57,6 @@ SKIP = {"__init__"}
 #: 也就是一句指路。所以这里查的是「有没有指向 §3.3.1」。
 CROSS_REF_DOCS = [
     ROOT / "deliverables" / "开发设计文档-赛道一.md",
-    ROOT / "deliverables" / "开发设计文档.md",
 ]
 
 

@@ -142,7 +142,7 @@
 | 项 | 状态 |
 | --- | --- |
 | Git 基线 | `a53debe` |
-| 一条命令跑全部闸门 | `python tools/presubmit.py`（53 项，~200s） |
+| 一条命令跑全部闸门 | `python tools/presubmit.py`（54 项，~200s） |
 | 零 API 的离线复现 | 阈值敏感性 / 资源基准 / 自证重放 / 扩展一致性 |
 | 原始数据 | `results/`（1,264 条 per-task）、`results/resource-bench/` |
 | **缺** | **没有 Git tag**； 干净 clone 的完整验证没有写成一页 |
