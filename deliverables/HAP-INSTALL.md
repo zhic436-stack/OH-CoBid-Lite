@@ -128,30 +128,22 @@ sha256sum deliverables/OH-CoBid-Lite-terminal-unsigned.hap
 # 应为 ea8b595fd658c5fcee690cd5604c6d0fc28f006a4d9159fce90ddeeb81572914
 ```
 
-## 另外两份 HAP 是**旧构建**，不是副本
+## 旧构建包不在本仓库里
 
-`deliverables/converged-submission-rc2/evidence/` 下还有两个 HAP：
+早先有过一个冻结的提交包快照目录（`converged-submission-rc2/`，**不在本仓库**），
+里面有 2026-10 早些时候构建的两份 HAP（约 91 KB，功能不全）。
 
-- `entry-default-unsigned.hap`
-- `ohcobid-lite-terminal.hap`
+**那个目录不在本仓库。** 本仓库只保留与当前源码一致的这四份：
 
-**它们与顶层这份不同**：
+| 文件 | 大小 |
+| --- | ---: |
+| `OH-CoBid-Lite-terminal-signed.hap` | 3,030 KB |
+| `OH-CoBid-Lite-terminal-unsigned.hap` | 2,891 KB |
+| `OH-CoBid-Lite-terminal-debug-signed.hap` | 2,972 KB |
+| `OH-CoBid-Lite-consumer-fixture-signed.hap` | 2,874 KB |
 
-| 位置 | 大小 | sha256 前缀 |
-| --- | --- | --- |
-| `deliverables/OH-CoBid-Lite-terminal-unsigned.hap`（**当前，给评委的**） | **2,960,851 字节** | `4011ecbdfd05` |
-| `converged-submission-rc2/evidence/` 下两份 | 91,4xx 字节 | `7095d28b2c6f` |
-
-那两份是 **2026-10 早些时候的构建**（只含当时的功能），
-所在的 `converged-submission-rc2/` 是**冻结的提交包快照**，
-**故意没有跟着更新**（改它会让那个包的 MANIFEST 校验失效）。
-
-> **装哪个？装顶层的 `deliverables/OH-CoBid-Lite-terminal-unsigned.hap`。**
-> 它才是与当前源码一致的（见下面「可复现」一节）。
-
-> **核对口径**：顶层这份随每次重建更新 sha256；`converged-submission-rc2/evidence/`
-> 下那两份保持快照原样。所以**以顶层为准**，两处不相同是设计如此。
-> 安装与校验都请针对顶层那份做。
+> **装哪个？装 `OH-CoBid-Lite-terminal-signed.hap`**（已签名，可直接装）。
+> 要复现构建则用 `-unsigned` 那份，签法与校验见本文其余小节。
 
 ## 可复现：重建应当逐字节一致
 

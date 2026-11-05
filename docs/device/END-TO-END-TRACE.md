@@ -101,5 +101,5 @@ Get-Content engine\EVIDENCE-RUNS\r191\closure-24of24.log
 # B 链：跨节点计数与执行位置
 Get-Content results\l4-dsoftbus-formal-20261006.json -Raw | ConvertFrom-Json | Select-Object -ExpandProperty transport_run
 # C 链：设备侧
-Get-Content deliverables\converged-submission-rc2\DEVICE-RUN-EVIDENCE.md
+Get-Content docs\evidence\dual-device-vdr-d24-20261026.txt   # 双模拟器 A→B 的原始输出
 ```

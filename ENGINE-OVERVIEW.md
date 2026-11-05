@@ -133,7 +133,7 @@ CLI 入口形态唯一、每条已解决的异议都要有 `coverage` 指派。
 
 | 线 | 结论 | 证据 |
 | --- | --- | --- |
-| **实验线** | 30 任务 × 5 seed × 6 方法 = **900 次**主实验；`G3 1.000 / 1 次调用 / 170.0 tokens`，`G2 Debate 1.000 / 6 次 / 1413.4` | `deliverables/converged-submission-rc2/docs/RC2-EXPERIMENT-CLAIMS.md` |
+| **实验线** | 30 任务 × 5 seed × 6 方法 = **900 次**主实验；`G3 1.000 / 1 次调用 / 170.0 tokens`，`G2 Debate 1.000 / 6 次 / 1413.4` | `results/real_5seeds_explore.json`（`runs`/`task_count`/`seeds`/`methods` 四个字段现算） |
 | **OpenHarmony 兼容栈** | L3：hichain 信任 + CoAP 发现 + 双向定向载荷 `verified=true`；L4 最小 G3：`criteria_passed=true`（**mock 决策**） | `adapters/ohos/evidence/qemu-runs/*`、`results/l4-dsoftbus-formal-20261006.json` |
 
 ## 6. 边界（写死，不越）

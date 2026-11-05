@@ -99,8 +99,9 @@ trace 显示它们确实各自独立调用（3 次 `LLM 调用`），但**结论
 
 ## 八、历史文档的措辞边界
 
-`deliverables/converged-submission-rc2/` 下有若干**冻结快照**（`PHASE2C-FINAL-REPORT.md`、
-`RC3-*`、`PROJECT-DESCRIPTION-V1.md` 等）仍使用「认知不同」「异构家族」等措辞。
+早先提交包快照（`converged-submission-rc2/`，**不在本仓库**）里的若干冻结文件
+（`PHASE2C-FINAL-REPORT.md`、`RC3-*`、`PROJECT-DESCRIPTION-V1.md` 等）
+仍使用「认知不同」「异构家族」等措辞。
 
 **这些是历史版本，我们不改写历史**——改冻结快照等于伪造当时的记录。
 **活的文档**（`README.md`、`SUBMISSION-INDEX.md`、本目录下的 `docs/*.md`）已统一为
