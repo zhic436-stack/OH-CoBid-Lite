@@ -73,6 +73,31 @@ def iter_markdown() -> list[Path]:
 
 # ---------------------------------------------------------------- 真值
 
+
+
+def truth_all_py() -> int | None:
+    """全仓 `.py` 文件数。
+
+    2026-11-05 加：三份文档写着「414 个 py」，实际 410（当时还更多）。
+    这个数随每次删改脚本都会变，写死必错。
+    """
+    import subprocess
+    r = subprocess.run(["git", "ls-files", "*.py"], cwd=ROOT,
+                       capture_output=True, text=True, encoding="utf-8")
+    return len([x for x in r.stdout.split("\n") if x.strip()])
+
+def truth_test_files() -> int | None:
+    """`tests/test_*.py` 的实际文件数。
+
+    2026-11-05 加：文档里写「75 个测试文件」，实际是 **77** ——
+    加了两批测试之后没跟着改。同一天还查出 `COMPETITION-EVIDENCE-MATRIX.md`
+    写着「868 项测试」（实际 889），连「272 + 868 = 1140」都算错了。
+    """
+    tests = ROOT / "tests"
+    if not tests.is_dir():
+        return None
+    return len(list(tests.glob("test_*.py")))
+
 def truth_structure() -> int | None:
     """结构检查的项数 —— 跑 verify-structure.py 现取。"""
     script = ROOT / "ohos-app" / "verify-structure.py"
@@ -245,6 +270,15 @@ HARD = (
      1, truth_pytest),
     # 子系统家族数：README 与计分板里都出现过，且曾经不一致（9 vs 5）。
     ("子系统家族数", r"(\d+) 个子系统", 1, truth_subsystems),
+    # 2026-11-05 加：文档里写「75 个测试文件」，实际 77。
+    #
+    # **必须带「pytest」或「收集」限定** —— 收窄前它把
+    # `ENGINE-OVERVIEW.md` 里「84 个测试文件」也算了进来，
+    # 那是**另一个指标**（仓库里所有测试文件，含 engine 侧），
+    # 不是 pytest 收集的那 77 个。**同名不同义的数字，不能共用一个真值。**
+    ("全仓 .py 文件数", r"`?(\d+)\s*个\s*`?\.?py", 1, truth_all_py),
+    ("pytest 收集的测试文件数",
+     r"(?:pytest[^。\n]{0,20}?|收集[^。\n]{0,10}?)(\d+)\s*个测试文件", 1, truth_test_files),
 )
 
 

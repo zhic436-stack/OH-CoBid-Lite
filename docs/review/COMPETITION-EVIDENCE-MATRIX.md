@@ -14,12 +14,12 @@
 | 数字 | 真值 | 口径（**三者不是一回事**） | 怎么算出来的 |
 | --- | ---: | --- | --- |
 | **272** | 是 | **原生 C 宿主测试**：三个测试二进制 76 + 89 + 107 | `python tools/test_native_host.py` |
-| **868** | 是 | **pytest 收集的测试项**：75 个测试文件求和 | `pytest tests/ --collect-only -q` 逐文件求和 |
+| **889** | 是 | **pytest 收集的测试项**：77 个测试文件求和 | `pytest tests/ --collect-only -q` 逐文件求和 |
 | **48** | 是 | **自动化闸门**：46 项检查 + 1 次全量测试 | `python tools/check_gate_count.py` |
 
 ### 不能说的话
 
-- **「272 + 868 = 1140 项测试」** —— 宿主测试与 pytest 测试项是**两套东西**，
+- **「272 + 889 = 1161 项测试」** —— 宿主测试与 pytest 测试项是**两套东西**，
   前者是 C 层，后者是 Python 层，**机构不同、目的不同**；
 - **「49 项检查通过」不等于「49 个测试通过」** —— 闸门里有一项**就是**跑全量测试；
 - 不要把它们合成一个「测试总数」。**分开说，各自有口径，才经得起核。**
@@ -191,7 +191,7 @@
 | 数字 | 值 | 命令 |
 | --- | ---: | --- |
 | 宿主测试 | **272** | `python tools/test_native_host.py`（76+89+107） |
-| pytest 测试项 | **868** | `pytest tests/ --collect-only -q` 求和 |
+| pytest 测试项 | **889** | `pytest tests/ --collect-only -q` 求和 |
 | 自动化闸门 | **46** | `python tools/check_gate_count.py` |
 | 主实验运行 | **900** | `results/` |
 | TLA+ 可达状态 | **440** | `docs/architecture/FORMAL-VERIFICATION.md` |

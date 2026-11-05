@@ -65,14 +65,34 @@ def test_matrix_covers_all_seven_dimensions() -> None:
     assert not missing, f"缺维度：{missing}"
 
 
+def _truth() -> dict[str, str]:
+    """现算三个数字，**不写死**。
+
+    2026-11-05 修：原来这里写死 `("868", ...)` 和 `("46", ...)`。
+    加了测试与闸门之后，总表更新成了 889 / 54，**这条测试还在要 868 / 46** ——
+    于是它变红，而红的原因不是总表错了，是断言自己停在旧值。
+
+    **把「正确答案」写死，检查就会和被检查对象一起过期。**
+    """
+    import sys
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    sys.path.insert(0, str(root / "tools"))
+    import check_number_consistency as n
+    import presubmit
+
+    return {
+        "272": "宿主测试",
+        str(n.truth_pytest()): "pytest 测试项",
+        str(len(presubmit.CHECKS) + 1): "自动化闸门",
+    }
+
+
 def test_matrix_states_the_three_numbers_with_units() -> None:
     """三个数字必须**带口径**出现 —— 防止被加成一个夸大的总数。"""
     text = MATRIX.read_text(encoding="utf-8")
-    for needle, why in (
-        ("272", "宿主测试"),
-        ("868", "pytest 测试项"),
-        ("46", "自动化闸门"),
-    ):
+    for needle, why in _truth().items():
         assert needle in text, f"总表没写 {needle}（{why}）"
     # **必须有「不能相加」这句话**
     assert "不能相加" in text or "不可相加" in text, (
