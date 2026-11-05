@@ -36,12 +36,28 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DOCX = ROOT / "deliverables" / "开发设计文档-赛道一.docx"
 
+#: 工具目录要在 sys.path 上，才能 import presubmit
+sys.path.insert(0, str(ROOT / "tools"))
+
+def _gate_actual() -> int:
+    """闸门总数从 `presubmit.CHECKS` 现算，**不写死**。
+
+    写死过一次（48），结果检查器和文档一起停留在旧数，
+    两边都说对，实际都不对。
+    """
+    import presubmit  # noqa: PLC0415 - 局部导入，避免 import 期副作用
+    return len(presubmit.CHECKS) + 1
+
 #: (needle, 为什么必须有)
 REQUIRED = (
     ("272", "C 宿主测试项"),
     ("76 + 89 + 107", "272 的三个来源 —— 必须能自己核"),
     ("889", "pytest 测试项"),
-    ("48", "自动化闸门"),
+    # 2026-11-05：这里原来写 ("48", "自动化闸门") —— 48 是加闸门之前的数。
+    # 检查器把「正确答案」也写死了，于是它一边报 docx 里有 48（✓）、
+    # 一边 docx 里写着 48 而实际是 54。**检查器和被检查对象一起错，就永远不会红。**
+    # 现在改成从 presubmit 现算，不写死。
+    (str(_gate_actual()), "自动化闸门"),
     ("不可相加", "三个数字不能相加的声明"),
     ("900", "实验运行次数（不是测试数）"),
     ("440", "TLA+ 可达状态（不是测试数）"),
@@ -77,6 +93,7 @@ FIRST_SCREEN_FORBIDDEN = (
     ("1413", "Debate 的 token 数 —— 成本不该在首屏"),
     ("平均 tokens", "成本行 —— 移到正文「性能与成本量化」"),
 )
+
 
 
 def _paragraphs() -> list[str] | None:

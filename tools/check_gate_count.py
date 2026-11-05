@@ -67,11 +67,11 @@ PATTERNS = (
     # 那里的 48 是「闸门数」，不是「总项数」，报它会变成误报。
     # 「闸门」单独出现就算；「检查」必须带「提交前」，
     # 否则会把「16 项检查全过」（那是 C 宿主测试）算成闸门数。
-    re.compile(r"(\d+)\s*(?:道|项)\s*(?:自动化)?\s*闸门"
-               r"(?!\s*(?:\+|加)\s*1\s*次)"),
-    re.compile(r"(\d+)\s*项\s*(?:自动化\s*)?提交前\s*检查"
-               r"(?!\s*(?:\+|加)\s*1\s*次)"),
-    re.compile(r"gates-(\d+)"),
+    (re.compile(r"(\d+)\s*(?:道|项)\s*(?:自动化)?\s*闸门"
+               r"(?!\s*(?:\+|加)\s*1\s*次)"), "total"),
+    (re.compile(r"(\d+)\s*项\s*(?:自动化\s*)?提交前\s*检查"
+               r"(?!\s*(?:\+|加)\s*1\s*次)"), "total"),
+    (re.compile(r"gates-(\d+)"), "total"),
     # 附带一句命令、紧跟着说「（N 项…）」的，也是同一件事。
     #
     # 2026-11-04 收紧：原来是 `presubmit.py[^\n]{0,60}?(\d+)\s*项`，
@@ -82,7 +82,17 @@ PATTERNS = (
     # 而 docs/review/PROPOSITION-COMPLIANCE.md 写的是
     # ``presubmit.py` → **49 项全过**`` —— 中间是「→ **」，一条都没被查到。
     # 现在允许 `（` / `→` / `**` 这几种过渡。
-    re.compile(r"presubmit\.py[^\n]{0,24}?(?:[（(]|→|\*\*)\s*\**\s*(\d+)\s*项"),
+    (re.compile(r"presubmit\.py[^\n]{0,24}?(?:[（(]|→|\*\*)\s*\**\s*(\d+)\s*项"), "total"),
+    # 2026-11-05 又补两种写法。它们是表格里的形态：
+    #
+    #   | **48** | **自动化闸门数量**，其中 **45 项 CHECKS** … |
+    #
+    # 前两种正则都要求「数字 + 道/项 + 闸门」连在一起，而这里是
+    # 「**48** | **自动化闸门」，中间隔着 `|` 和 `**` —— **一条都没被查到**。
+    # 于是那份交付文档里写着 48（实际 54）、45 项 CHECKS（实际 53），闸门一直报绿。
+    (re.compile(r"\*\*(\d+)\*\*\s*\|\s*\*\*[^|]{0,8}闸门"), "total"),
+    # CHECKS 是**子计数**（不含全量测试），所以它比的是 `gates` 而不是 `actual`。
+    (re.compile(r"(\d+)\s*项\s*CHECKS"), "gates"),
 )
 
 
@@ -119,11 +129,12 @@ def main(argv: list[str]) -> int:
             continue
         rel = fp.relative_to(ROOT).as_posix()
         for i, line in enumerate(text.splitlines(), 1):
-            for rx in PATTERNS:
+            for rx, which in PATTERNS:
                 for m in rx.finditer(line):
                     n = int(m.group(1))
-                    if n != actual:
-                        wrong.append((rel, i, f"写 {n}，实际 {actual}：{line.strip()[:60]}"))
+                    want = gates if which == "gates" else actual
+                    if n != want:
+                        wrong.append((rel, i, f"写 {n}，实际 {want}：{line.strip()[:60]}"))
 
     print()
     if wrong:
