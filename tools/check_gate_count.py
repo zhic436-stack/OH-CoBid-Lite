@@ -78,7 +78,11 @@ PATTERNS = (
     # 于是「…`python tools/presubmit.py`、**889 项测试**」里的 889 被当成闸门数 ——
     # **我自己写的正文触发了自己的误报**。现在要求数字紧跟在括号后：
     # 只认「`presubmit.py`（49 项…）」这一种写法。
-    re.compile(r"presubmit\.py[^\n]{0,20}?[（(]\s*(\d+)\s*项"),
+    # 2026-11-05 再放宽：原来要求数字紧跟在「（」后面，
+    # 而 docs/review/PROPOSITION-COMPLIANCE.md 写的是
+    # ``presubmit.py` → **49 项全过**`` —— 中间是「→ **」，一条都没被查到。
+    # 现在允许 `（` / `→` / `**` 这几种过渡。
+    re.compile(r"presubmit\.py[^\n]{0,24}?(?:[（(]|→|\*\*)\s*\**\s*(\d+)\s*项"),
 )
 
 

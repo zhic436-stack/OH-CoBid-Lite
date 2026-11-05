@@ -65,7 +65,7 @@
 | --- | --- | --- | --- |
 | **4** | **形式化建模**（命题点名要求） | 是 | 异议状态机写成 **TLA+**，TLC **穷尽 **440 个可达状态****，四条性质成立。`docs/architecture/FORMAL-VERIFICATION.md`（含 TLC 2.19 的原始输出与`java -cp tla2tools.jar tlc2.TLC ...` 命令；**`tla2tools.jar` 不进仓库**，需自行下载约 2.2 MB） |
 | **5** | 交付物：作品简介 / 开发设计文档 / PPT / 演示视频 | 前 3 项 | 作品简介 `deliverables/作品简介.md` · 开发设计文档 `deliverables/开发设计文档-赛道一.md` · PPT `deliverables/OH-CoBid-展示PPT.pptx`（17 页）。**演示视频待录** —— 脚本已就绪：`deliverables/视频脚本.md` |
-| **6** | 可复现 | 是 | 干净 clone + 一条命令：`python tools/presubmit.py` → **49 项全过**。`README.md` 写了完整配方（含 `OHCOBID_ZIG`） |
+| **6** | 可复现 | 是 | 干净 clone + 一条命令：`python tools/presubmit.py` → **53 项全过**。`README.md` 写了完整配方（含 `OHCOBID_ZIG`） |
 
 ---
 

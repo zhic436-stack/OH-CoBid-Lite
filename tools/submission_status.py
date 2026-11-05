@@ -97,7 +97,12 @@ HUMAN_TASKS = [
 HUMAN_DONE = [
     ("官方模板已套上", "`deliverables/OH-CoBid-答辩PPT-赛道一官方模板.pptx`（14 页，13 个版式，2 个母版）"),
     ("PPT 已配图", "`deliverables/figures/` 20 张 SVG；展示版 `deliverables/OH-CoBid-展示PPT.pptx` 18 页"),
-    ("演示视频已录", "`docs/assets/ohcobid-demo.mp4`（1920×1080 / 45.9s / 30fps），分镜见 `deliverables/视频脚本.md`"),
+    # 2026-11-05 更正：原来这里写「演示视频已录」，指的是 docs/assets/ohcobid-demo.mp4。
+    # 但那只是**程序合成的 46 秒动画**，和 deliverables/视频脚本.md 描述的 3 分钟真人录制
+    # 不是同一个东西 —— 后者还没录。**把「有个文件」说成「已录」，是自欺。**
+    ("演示动画已生成（不是交付视频）",
+     "`docs/assets/ohcobid-demo.mp4`（1920×1080 / 45.9s / 30fps，`tools/make_demo_v3.py` 合成）；"
+     "3 分钟真人录制版**尚未录制**，脚本见 `deliverables/视频脚本.md`"),
 ]
 
 

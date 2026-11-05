@@ -171,6 +171,17 @@ def check_video(detail: bool = False) -> tuple[list[str], float, float]:
         end = stops[k + 1] if k + 1 < len(stops) else len(lines)
         keep: list[str] = []
         in_alt = False
+        #: **只收「`**旁白**` 之后」的 `>` 块。**
+        #:
+        #: 2026-11-05 修：原来是把该段范围内**所有** `>` 块都算进去，
+        #: 于是段位里任何一条非旁白的引用块（状态说明、注意事项）都会被
+        #: 当成要念的字 —— 实测把第 5 段从 16 秒算成了 46 秒。
+        #: 一个只认「>」而不认「旁白」的统计，报出来的不是旁白时长。
+        #: `0` = 还没见到旁白；`1` = 正在收旁白块；`2` = 旁白块已结束。
+        #:
+        #: **只看 `**旁白**` 之后那一个连续的 `>` 块。** 段里其它引用块
+        #: （状态说明、注意事项）不算 —— 它们不是要念出来的字。
+        phase = 0
         for ln in lines[start + 1:end]:
             s = ln.strip()
             if s.startswith("###"):
@@ -178,8 +189,17 @@ def check_video(detail: bool = False) -> tuple[list[str], float, float]:
                 continue
             if in_alt:
                 continue
-            if s.startswith(">"):
-                keep.append(s.lstrip("> ").strip())
+            if s.startswith("**旁白**"):
+                phase = 1
+                continue
+            if phase == 1:
+                if s.startswith(">"):
+                    keep.append(s.lstrip("> ").strip())
+                elif not s:
+                    continue          # 块内的空行（`>` 分隔）不算结束
+                else:
+                    phase = 2          # 遇到非引用行 -> 旁白块结束
+
         items.append((name, window, "".join(keep)))
     return _rows("视频脚本 · 每段说得完吗（3 分钟）", items, detail)
 
