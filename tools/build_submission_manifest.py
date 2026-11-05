@@ -18,7 +18,6 @@ REQUIRED = (
     "deliverables/README.md",
     "deliverables/作品简介.md",
     "deliverables/项目文档.md",
-    "deliverables/视频脚本.md",
     "docs/architecture/ARCHITECTURE.md",
     "docs/EXECUTION-STATUS.md",
     "docs/results/EXPERIMENT-SPEC.md",

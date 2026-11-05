@@ -120,7 +120,7 @@ CLI 入口形态唯一、每条已解决的异议都要有 `coverage` 指派。
 递归物化、范围读、写进度回传都有测试：
 `engine/test_phase4b_recursive_materialization.py`、`test_phase4b_range_read.py`、`test_phase4b_write_progress_wiring.py`。
 
-**14. 规模摆在这：`engine/` 167 个 Python 文件 / 43,770 行；全仓 152 个测试文件；166 篇文档。**
+**14. 规模摆在这：`engine/` 167 个 Python 文件 / 43,770 行；全仓 152 个测试文件；165 篇文档。**
 `engine/` 目录，自己数。没算 `_fire_r*.py` 那些一次性的驱动脚本。
 
 **15. 失败也留在仓库里。** 一份 15.3KB 的自曝报告 `engine/1-1-calibration-a-g1-fail.md`，

@@ -49,7 +49,8 @@ sys.path.insert(0, str(ROOT / "tools"))
 SUB_DOC = ROOT / "deliverables" / "作品简介.md"
 DECK = ROOT / "deliverables" / "OH-CoBid-展示PPT.pptx"
 PITCH = ROOT / "deliverables" / "报名文案-多长度.md"
-VIDEO = ROOT / "deliverables" / "视频脚本.md"
+#: 视频不再是交付项（赛制是「视频**或** PPT」），脚本已删 —— 置 None 让它跳过。
+VIDEO = None
 # 官方 PPT 模板的**内容源**。2026-10-28 发现它不在任何覆盖率闸门里，
 # 而加固阶段新增的六块工作一个都没进去 —— 那份内容是要搬进最终 PPT 的。
 TEMPLATE_DOC = ROOT / "docs" / "review" / "PPT-TEMPLATE-CONTENT.md"
@@ -200,7 +201,7 @@ def main(argv: list[str]) -> int:
     sub = SUB_DOC.read_text(encoding="utf-8")
     deck = _deck_text()
     pitch = PITCH.read_text(encoding="utf-8") if PITCH.is_file() else ""
-    video = VIDEO.read_text(encoding="utf-8") if VIDEO.is_file() else ""
+    video = VIDEO.read_text(encoding="utf-8") if (VIDEO and VIDEO.is_file()) else ""
     tmpl = TEMPLATE_DOC.read_text(encoding="utf-8") if TEMPLATE_DOC.is_file() else ""
 
     missing_sub: list[str] = []
@@ -236,7 +237,7 @@ def main(argv: list[str]) -> int:
             if not in_tmpl:
                 missing_tmpl.append(name)
 
-        needs_video = name in VIDEO_REQUIRED
+        needs_video = False   # 视频不再是交付项（赛制「视频或 PPT」），脚本已删
         if needs_video:
             in_video = any(k in video for k in (sub_keys + deck_keys))
             if not in_video:

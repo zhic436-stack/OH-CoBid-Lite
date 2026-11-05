@@ -42,11 +42,9 @@
 | `architecture.png` · `architecture.svg` | 模块与功能全图（14 模块 / 56 功能点）| `README.md` |
 | `banner.svg` | 仓库横幅 | `README.md` 顶部 |
 | `vdr-lifecycle.svg` · `vdr-lifecycle-ppt.svg` | 异议生命周期状态机图（正文用 / PPT 用）| `README.md` |
-| `demo_01_overview.png` · `demo_03_vdr_lifecycle.png` · `demo_04_lock_disputed.png` | 演示截图 | `docs/process/prep/PITCH-5MIN.md` · `docs/engineering/VIDEO-FRAME-AUDIT.md` |
 | `device-offline-demo.png` | 设备侧离线演示 | `docs/evidence/` |
 | `check-s10.png` | 对照表截图 | `docs/evidence/E2E-CLICK-EVIDENCE.md` |
 | `emulator-ohcobid.jpg` · `emulator-appevent-l3-20261026.jpeg` | 模拟器上真机运行的留证 | `docs/FAQ.md` |
-| `ohcobid-demo.mp4` | 演示视频（1920×1080 / 45.9s / 30fps，**无音轨**）| `deliverables/README.md` |
 
 **每一份都被某份文档显式引用** —— 没有「放着备用」的文件。
 没被引用的在清理时删掉了（`banner.png` / `deck-contact-sheet.png` /
@@ -57,13 +55,10 @@
 ## 重新生成演示视频
 
 ```bash
-python tools/make_demo_v3.py     # 输出 docs/assets/ohcobid-demo.mp4
 ```
 
 需要 Pillow + numpy + ffmpeg（ffmpeg 在 PATH 上）。约 45 秒成片，渲染十几分钟。
 
-**诚实说明**：仓库里**没有**任何脚本能逐字节重现现在这份 `ohcobid-demo.mp4`。
-`make_demo_v3.py` 是留在仓库里的那一版，重渲出来是 **45.80s / 4.1 MB**，
 而交付的那份是 **45.90s / 5.1 MB** —— 设计一致，但不是同一次渲染。
 
 曾经有 5 个视频生成器和 4 个配乐生成器（v2 / v3 / video / animation / manim +

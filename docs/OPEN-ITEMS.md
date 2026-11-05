@@ -64,7 +64,6 @@
 | 15 | **DSoftBus 会话本身没打通**（真机会改变结论） | 真机/环境中立 | **没有替代物**。双模拟器各自 NAT，组播跨不过去；现在跨设备走的是 **TCP 桥**。**说得清的区别**：设备发起的 A→B 协商*已跑通*（`diff_count = 0`），DSoftBus 会话*没有* | 见 `DEVICE-GAP-LEDGER.md` 第 3 条。**给两条互信设备就会暴露新问题，不预设能直接跑通** |
 | 16 | **真实 `deviceId` 无法验证**（真机会改变结论） | 真机 | 模拟器两台都报占位符 `PHONE-001` —— **同一台机器上跑的两个实例，ID 本来就该一样**，所以这条测不了 | `DEVICE-GAP-LEDGER.md` 第 4 条 |
 | 17 | **服务卡片（Form）被 schema 拒**（缺功能） | 真机/schema | `uiSyntax` 与三条 `src` 路径都被当前 schema 拒 —— **这条经实测确实是 SDK 限制**，不是取舍 | `DEVICE-GAP-LEDGER.md` 第 6 条 |
-| 18 | **提交视频待重录** | 只能人做 | 现有 `docs/assets/ohcobid-demo.mp4`（46 秒）已被抽帧审计查出 **3 处画面缺陷 + 旧定位**；`deliverables/视频脚本.md` 已备好 **3 分钟版（约 129 秒）** 与逐段旁白 | `VIDEO-FRAME-AUDIT.md` |
 | 19 | **官方 PPT 模板待套用 + 配图** | 只能人做 | 内容源 `docs/review/PPT-TEMPLATE-CONTENT.md` 已补齐；**配图对照表**在同文件第四节（哪张图放哪页）。**本机没有 SVG 渲染器**，图只能手工插 | `PPT-TEMPLATE-CONTENT.md` 第四节 |
 | 20 | **报名系统里逐项确认格式** | 只能人做 | 字数限制、文件格式、命名要求 —— **以它为准**，不以本文档为准 | —— |
 

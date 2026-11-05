@@ -97,7 +97,7 @@ Agent 用贪心给出「选 4 件、总价值 155」，设备侧用动态规划�
 
 | 维度 | 分值 | 我们拿什么回应 |
 | --- | ---: | --- |
-| **功能完整性与实现难度** | 40 | **475 个文件 / 101,823 行**，八个模块全部跑通（分层明细见「口径与算法」）。四个真难点见 [`IMPLEMENTATION-DIFFICULTY`](docs/IMPLEMENTATION-DIFFICULTY.md) |
+| **功能完整性与实现难度** | 40 | **474 个文件 / 101,551 行**，八个模块全部跑通（分层明细见「口径与算法」）。四个真难点见 [`IMPLEMENTATION-DIFFICULTY`](docs/IMPLEMENTATION-DIFFICULTY.md) |
 | **技术创新性** | 30 | 六条机制差异，核心是三条：**异议有独立生命周期**（VDR 状态机，不是对话里的插话）、**主张必须带可重算的证据**、**锁定判定看历史而非当前状态**。逐维对比见 [`INNOVATION-COMPARISON`](docs/architecture/INNOVATION-COMPARISON.md) |
 | **性能优化与稳定性** | 20 | 编解码下沉 C：同一帧 199 ns 对 6,030 ns（30.3x）；设备内 22,599 帧每秒；并发状态迁移 10,000 轮零损坏；框架本体单线程、占满一个核的 92~97%、RSS 恒定 31.5 MB。实测与复现命令见 [`DEVICE-PERFORMANCE`](docs/evidence/DEVICE-PERFORMANCE.md) 与 [`RESOURCE-BENCHMARK`](docs/evidence/RESOURCE-BENCHMARK-2026-10-30.md) |
 | **工程规范性** | 10 | 54 项自动化闸门（零 API、约 200 秒）、889 项测试、272 项 C 宿主测试过 ASan/UBSan、TLA+/TLC 穷尽 440 个可达状态。逐项见 [`TEST-COVERAGE`](docs/results/TEST-COVERAGE.md) 与 [`FORMAL-VERIFICATION`](docs/architecture/FORMAL-VERIFICATION.md)，一条命令全跑 `python tools/presubmit.py` |
@@ -205,7 +205,7 @@ DSoftBus 那次的环境是 `openEuler Embedded 22.03 + DSoftBus 3.1` 的两个 
 | 异构一定优于同构 | n=20，McNemar p = 0.2188。方向为正，但样本量不足以支持结论 |
 
 **这三条主动写在这里，是因为任何一条被当成结论引用，都会被原始数据打回来。**
-逐条状态见 [`OPEN-ITEMS.md`](docs/OPEN-ITEMS.md)，未修 20 条。
+逐条状态见 [`OPEN-ITEMS.md`](docs/OPEN-ITEMS.md)，未修 19 条。
 
 ## 实现
 
@@ -271,7 +271,7 @@ G1 更会答对，G3 更会拦住错答。这是两种不同的产品选择：
 | 每个数字的出处 | [`NUMBER-PROVENANCE`](docs/evidence/NUMBER-PROVENANCE.md) |
 | 十个文件看完整个项目 | [`TEN-FILE-TOUR`](docs/review/TEN-FILE-TOUR.md) |
 
-`docs/` 共 166 篇分九层，完整索引见 [`docs/README.md`](docs/README.md)。
+`docs/` 共 165 篇分九层，完整索引见 [`docs/README.md`](docs/README.md)。
 
 ### 仓库地图
 
@@ -280,7 +280,7 @@ G1 更会答对，G3 更会拦住错答。这是两种不同的产品选择：
 | `src/ohcobid/` | 协议层（VDR 状态机、锁定、交叉检查）加 Agent 与评测 |
 | `ohos-app/` | 原生鸿蒙应用与 `@ohcobid/framework` 共享包（ArkTS + 3,008 行 C）|
 | `engine/` · `results/` | 协商内核实现与实验原始输出，每个数字都能追到这里 |
-| `docs/` | 证据、机制、边界，166 篇分九层（[索引](docs/README.md)）|
+| `docs/` | 证据、机制、边界，165 篇分九层（[索引](docs/README.md)）|
 | `tools/` | 闸门、复现脚本、演示工具 |
 
 <details>

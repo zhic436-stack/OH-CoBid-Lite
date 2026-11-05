@@ -61,7 +61,6 @@
 | [`项目文档.md`](项目文档.md) | 传统软件工程章节（概述 / 需求 / 设计 / 实现 / 实验 / 结果） |
 | [`设计说明.md`](设计说明.md) | 设计取舍：为什么不用多轮 Debate、架构分几层、哪些部分尚未实现 |
 | [`方法论-从共识驱动到冲突驱动.md`](方法论-从共识驱动到冲突驱动.md) | 立意与方法论 |
-| [`视频脚本.md`](视频脚本.md) | **3 分钟演示视频脚本（视频尚未录制）** |
 
 ---
 
@@ -74,4 +73,5 @@
 | 异议生命周期的边界与故障注入 | [`../docs/evidence/VDR-GATE-AUDIT.md`](../docs/evidence/VDR-GATE-AUDIT.md) |
 | DSoftBus 四种网络模式的原始日志 | [`../docs/OPEN-ITEMS.md`](../docs/OPEN-ITEMS.md) |
 | 端到端点击截图（真实点击 → 请求 → 界面更新）| [`../docs/evidence/E2E-CLICK-EVIDENCE.md`](../docs/evidence/E2E-CLICK-EVIDENCE.md) |
+| 鸿蒙侧适配与运行证据 | [`../docs/device/HARMONYOS-EVIDENCE.md`](../docs/device/HARMONYOS-EVIDENCE.md) |
 | 实验原始输出 | [`../results/`](../results/) |

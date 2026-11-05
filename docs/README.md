@@ -1,6 +1,6 @@
 # 文档索引
 
-`docs/` 下共 166 篇（含子目录）。
+`docs/` 下共 165 篇（含子目录）。
 
 **2026-11-05 分过层**：原来 66 篇平铺在顶层，现在按主题进 9 个子目录，顶层只留 17 篇入口与核心机制。
 移动是 `python tools/tier_docs.py` 做的 —— 它 `git mv` 之后**反查并重写所有相对链接**，
@@ -17,7 +17,6 @@
 | [`evidence/`](evidence/README.md) | 16 | 每个结论的出处与原始数据 |
 | [`engineering/`](engineering/README.md) | 6 | 工程规范：闸门、术语表、仓库设置 |
 | [`process/`](process/README.md) | 30 | 开发过程记录（任务日志、评审应答、演练材料）|
-| `assets/` | — | 截图、图、演示视频等二进制件 |
 | 本目录（顶层） | 17 | 下列各表 |
 
 ---
@@ -116,4 +115,3 @@
 | [`PRE-COMMIT-HOOK.md`](engineering/PRE-COMMIT-HOOK.md) | 提交前闸门怎么挂 |
 | [`ATOMGIT-REPO-SETTINGS.md`](engineering/ATOMGIT-REPO-SETTINGS.md) | 仓库简介、标题、话题的文案 |
 | [`RETROSPECTIVE.md`](engineering/RETROSPECTIVE.md) | 跨平台复现踩过的坑 |
-| [`VIDEO-FRAME-AUDIT.md`](engineering/VIDEO-FRAME-AUDIT.md) | 演示视频逐帧检查与修复清单 |

@@ -27,7 +27,6 @@ PLACEHOLDERS = ("待补", "待定", "xxx", "暂缺")
 PLACEHOLDERS_UPPER = ("TODO", "FIXME", "TBD")
 SKIP_PLACEHOLDER_DIRS = ("appendix/internal/",)
 REQUIRED_MEDIA = [
-    "docs/assets/ohcobid-demo.mp4",
     # ⚠️ 2026-10-27：原来这里写的是 `docs/assets/OH-CoBid-deck.pptx`，
     # 但那份已被 `docs/superseded.json` 登记为**旧稿**。
     # 两个闸门互相矛盾：一个要求它必须在，一个说它过期。

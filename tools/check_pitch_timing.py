@@ -55,7 +55,7 @@ EN_PER_SEC = 2.0
 #: 一个路径写错的检查，等于没有这条检查，而且它还会在输出里说「跳过」，
 #: 看起来像「本来就没这个文件」。
 PITCH = ROOT / "docs" / "process" / "prep" / "PITCH-5MIN.md"
-VIDEO = ROOT / "deliverables" / "视频脚本.md"
+VIDEO = None  # 视频不再是交付项（赛制「视频或 PPT」），脚本已删
 
 
 def _estimate(text: str) -> tuple[int, float]:
@@ -216,6 +216,8 @@ def main(argv: list[str]) -> int:
     want_detail = "--detail" in argv
     for path, fn in ((PITCH, lambda: check_pitch(want_detail)),
                      (VIDEO, lambda: check_video(want_detail))):
+        if path is None:
+            continue
         if not path.is_file():
             print(f"  · 跳过（找不到 {path.relative_to(ROOT)}）")
             continue
