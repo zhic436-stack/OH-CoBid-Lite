@@ -69,6 +69,13 @@ def _mutate_in_place(rel: str, mutate, check_cmd: list[str],
     if not p.is_file():
         return False, f"找不到 {rel}"
     original = p.read_text(encoding="utf-8")
+    #: **恢复时要连 mtime 一起恢复。**
+    #:
+    #: 2026-11-07：`case_deck_coverage` 会改 `deliverables/作品简介.md`，
+    #: 恢复后 mtime 变成「现在」—— 而本工具在 presubmit 里排在
+    #: 「docx 不比 md 旧」之前，于是 md 永远比 docx 新，那道闸门**必定红**。
+    #: 一个「验证闸门」的工具把另一道闸门弄红，是最不该有的副作用。
+    original_mtime = p.stat().st_mtime
     try:
         # ⚠️ **必须显式 newline="\n"**：Windows 上 write_text 默认写 CRLF，
         # 而仓库里的文本是 LF —— 于是每次跑完这个工具，最干净的仓库也会变「脏」。
@@ -80,6 +87,7 @@ def _mutate_in_place(rel: str, mutate, check_cmd: list[str],
         return rc != 0 and hit, f"exit={rc}" + (f" 提到了坏样本={hit}" if expect_in_output else "")
     finally:
         _atomic_write(p, original)
+        os.utime(p, (original_mtime, original_mtime))
 
 
 def _atomic_write(p: Path, text: str) -> None:
@@ -449,6 +457,35 @@ def case_device_gap_ledger() -> tuple[bool, str]:
                             [PY, "tools/check_device_gap_ledger.py", "--strict"],
                             expect_in_output="_mut_ledger_missing")
 
+
+
+def case_metric_uniformity() -> tuple[bool, str]:
+    """`check_metric_uniformity`：同一指标在不同文档里被说成两个值，要红。
+
+    注入的是 README 里的「272 项宿主测试」-> 999。
+    那 272 也在别处出现，所以同一个指标会出现两个值。
+    """
+    def mutate(text: str) -> str:
+        return text.replace("272 项宿主测试", "999 项宿主测试")
+
+    return _mutate_in_place("README.md", mutate,
+                            [PY, "tools/check_metric_uniformity.py", "--strict"],
+                            expect_in_output="宿主测试")
+
+
+def case_deck_coverage() -> tuple[bool, str]:
+    """`check_deck_coverage`：作品简介里缺一条核心主张，要红。
+
+    注入：把简介里所有「锁不上」换成「不能执行」——
+    主张清单要求「锁不上」这个措辞在简介与 PPT 里都能被读者遇到。
+    """
+    def mutate(text: str) -> str:
+        return text.replace("锁不上", "不能执行")
+
+    return _mutate_in_place("deliverables/作品简介.md", mutate,
+                            [PY, "tools/check_deck_coverage.py", "--strict"],
+                            expect_in_output="锁不上")
+
 CASES = [
     ("跳过语义（静态）", case_presubmit_skip_semantics),
     ("死链", case_deadlink),
@@ -471,6 +508,8 @@ CASES = [
     ("工程文档覆盖", case_module_docs),
     ("跨设备不拼接", case_cross_device_claims),
     ("真机缺口台账", case_device_gap_ledger),
+    ("指标口径一致", case_metric_uniformity),
+    ("核心主张覆盖", case_deck_coverage),
 ]
 
 
