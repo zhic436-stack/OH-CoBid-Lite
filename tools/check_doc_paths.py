@@ -133,6 +133,11 @@ def main(argv: list[str]) -> int:
     #   3. 已知的「要创建」输出目录（见 CREATED）
     CREATED = (
         "results/repro-", "results/unans-", "deliverables/evidence/",
+        # **构建产物**：hvigor 编译后才出现，仓库里没有。
+        # 2026-11-07 干净 clone 验证时抓到的 —— 我本机因为构建过所以有，
+        # clone 里没有，于是这个闸门**本机绿、clone 红**。
+        # 这正是「验的是我的工作区，不是我要交付的东西」那个老毛病。
+        "ohos-app/entry/build/",
     )
     body_bad: dict[str, set[str]] = {}
     for fp in SCAN:
