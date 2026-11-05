@@ -486,6 +486,45 @@ def case_deck_coverage() -> tuple[bool, str]:
                             [PY, "tools/check_deck_coverage.py", "--strict"],
                             expect_in_output="锁不上")
 
+
+
+def case_hap_hashes() -> tuple[bool, str]:
+    """`check_hap_hashes`：文档里写的 HAP sha256 指向不存在的包，要红。
+
+    ⚠️ 注入的必须是**完整 64 位**十六进制 —— 那个闸门用 `HEX64`，
+    16 位片段它根本不看。第一次试 16 位时 exit=0，
+    查了正则才知道要求整串 sha256。
+    """
+    rel = "deliverables/HAP-INSTALL.md"
+
+    def mutate(text: str) -> str:
+        import re as _re
+        m = _re.search(r"\b[0-9a-f]{64}\b", text)
+        if not m:
+            return text
+        return text[:m.start()] + "0" * 64 + text[m.end():]
+
+    return _mutate_in_place(rel, mutate,
+                            [PY, "tools/check_hap_hashes.py", "--strict"],
+                            expect_in_output="指向**不存在**")
+
+
+
+def case_snapshot_fields() -> tuple[bool, str]:
+    """`check_snapshot_fields`：App 读一个快照里不存在的字段，要红。
+
+    注入：往 `Index.ets` 末尾加一行 `m._mut_missing_field ?? 0` ——
+    那道闸门专门找含 `??` 且带 `m.` / `o.` 的行。
+    """
+    rel = "ohos-app/entry/src/main/ets/pages/Index.ets"
+
+    def mutate(text: str) -> str:
+        return text + "\n// 注入测试\nconst _mutProbe = m._mut_missing_field ?? 0\n"
+
+    return _mutate_in_place(rel, mutate,
+                            [PY, "tools/check_snapshot_fields.py", "--strict"],
+                            expect_in_output="_mut_missing_field")
+
 CASES = [
     ("跳过语义（静态）", case_presubmit_skip_semantics),
     ("死链", case_deadlink),
@@ -510,6 +549,8 @@ CASES = [
     ("真机缺口台账", case_device_gap_ledger),
     ("指标口径一致", case_metric_uniformity),
     ("核心主张覆盖", case_deck_coverage),
+    ("HAP 哈希指向真包", case_hap_hashes),
+    ("快照字段对得上", case_snapshot_fields),
 ]
 
 
