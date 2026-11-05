@@ -96,6 +96,31 @@ def _tmp_write(rel: str, content: str) -> Path:
     return p
 
 
+def _tmp_write_tracked(rel: str, content: str) -> Path:
+    """写临时文件，并让 `git ls-files` 能看到它。
+
+    **为什么需要这个**：`check_script_paths` / `check_checker_inputs` /
+    `check_table_columns` 都用 `git ls-files` 取文件清单 ——
+    那是为了让闸门只查「要交付的东西」。但它也意味着
+    **未跟踪的临时文件不进它们的视野**，注入的坏样本会被直接忽略，
+    用例就会假报「闸门不会红」。
+
+    用 `git add -N`（intent-to-add）挂上去：它在 ls-files 里出现，
+    但没有内容进暂存区，清理时 `git rm --cached` + 删文件即可。
+    """
+    p = _tmp_write(rel, content)
+    subprocess.run(["git", "add", "-N", rel], cwd=ROOT,
+                   capture_output=True, text=True)
+    return p
+
+
+def _untrack(p: Path) -> None:
+    rel = p.relative_to(ROOT).as_posix()
+    subprocess.run(["git", "rm", "--cached", "-q", "--force", rel], cwd=ROOT,
+                   capture_output=True, text=True)
+    p.unlink(missing_ok=True)
+
+
 # ---------------------------------------------------------------- 各闸门的坏样本
 
 def case_presubmit_skip_semantics() -> tuple[bool, str]:
@@ -259,6 +284,95 @@ def case_deck_layout() -> tuple[bool, str]:
         tmp.unlink(missing_ok=True)
 
 
+
+
+# ---------------------------------------------------------------- 2026-11-05 新增
+#
+# 下面 5 道闸门是 2026-11 陆续加的，之前没有 meta 用例 ——
+# 也就是说**没人证明过它们真会红**。
+# 「一道从没红过的闸门，不能算闸门」对刚加的闸门同样适用。
+
+def case_gate_count() -> tuple[bool, str]:
+    """`check_gate_count`：文档里写错闸门数要红。
+
+    当年它自己的模式有盲区（`| **48** | **自动化闸门` 这种表格写法一条都抓不到），
+    所以这里注入一个**表格形态**的错数，确保那个盲区真的补上了。
+    """
+    p = _tmp_write("docs/_MUT-gates.md",
+                   "# 临时\n\n| **99** | **自动化闸门总数**，其中 **99 项 CHECKS** |\n")
+    try:
+        rc, out = _run([PY, "tools/check_gate_count.py", "--strict"])
+        hit = "_MUT-gates" in out or "写 99" in out
+        return rc != 0 and hit, f"exit={rc} 提到了坏样本={hit}"
+    finally:
+        p.unlink(missing_ok=True)
+
+
+def case_table_columns() -> tuple[bool, str]:
+    """`check_table_columns`：表格有一行列数不对要红。"""
+    p = _tmp_write_tracked("docs/_MUT-table.md",
+                   "# 临时\n\n| a | b | c |\n| --- | --- | --- |\n| 1 | 2 |\n")
+    try:
+        rc, out = _run([PY, "tools/check_table_columns.py", "--strict"])
+        hit = "_MUT-table" in out
+        return rc != 0 and hit, f"exit={rc} 提到了坏样本={hit}"
+    finally:
+        _untrack(p)
+
+
+def case_script_paths() -> tuple[bool, str]:
+    """`check_script_paths`：脚本里写死本仓库绝对路径要红。
+
+    注入的路径**必须含仓库名** —— 那道闸门只抓「指向本仓库」的，
+    外部输入（SDK、镜像）是明确放过的。
+    """
+    # ⚠️ **坏样本的路径必须拼出来，不能写成字面量。**
+    # 写成 `r"D:\OH-CoBid-Lite"` 的话，`check_script_paths` 扫 `tools/*.py` 时
+    # 会在**这个文件自己**里命中它 —— 闸门变红，而红的原因是「检查器里有个样例」，
+    # 不是被检查的东西有问题。2026-11-05 就是这么红的。
+    _bad = 'ROOT = r"D:' + chr(92) + 'OH-CoBid-Lite"'
+    p = _tmp_write_tracked("tools/_mut_localpath.py", "# 临时\n" + _bad + "\n")
+    try:
+        rc, out = _run([PY, "tools/check_script_paths.py", "--strict"])
+        hit = "_mut_localpath" in out
+        return rc != 0 and hit, f"exit={rc} 提到了坏样本={hit}"
+    finally:
+        _untrack(p)
+
+
+def case_checker_inputs() -> tuple[bool, str]:
+    """`check_checker_inputs`：检查器引用的输入文件不存在要红。
+
+    这正是 `check_pitch_timing` 那条「路径写错就一直跳过」的病根。
+    """
+    p = _tmp_write_tracked("tools/check_mut_missing_input.py",
+                   'from pathlib import Path\n'
+                   'ROOT = Path(__file__).resolve().parents[1]\n'
+                   'TARGET = ROOT / "docs" / "_mut_never_exists.md"\n')
+    try:
+        rc, out = _run([PY, "tools/check_checker_inputs.py", "--strict"])
+        hit = "_mut_never_exists" in out
+        return rc != 0 and hit, f"exit={rc} 提到了坏样本={hit}"
+    finally:
+        _untrack(p)
+
+
+def case_doc_paths_body() -> tuple[bool, str]:
+    """`check_doc_paths` 的第二遍：**不在反引号里**的路径也要查。
+
+    `converged-submission-rc2/` 那 12 处就是因此漏掉的 ——
+    写法是下标、代码块、表格，一个反引号都没有。
+    """
+    p = _tmp_write("docs/_MUT-bodypath.md",
+                   "# 临时\n\n详见 docs/_mut_never_exists_either.md 。\n")
+    try:
+        rc, out = _run([PY, "tools/check_doc_paths.py", "--strict"])
+        hit = "_mut_never_exists_either" in out
+        return rc != 0 and hit, f"exit={rc} 提到了坏样本={hit}"
+    finally:
+        p.unlink(missing_ok=True)
+
+
 CASES = [
     ("跳过语义（静态）", case_presubmit_skip_semantics),
     ("死链", case_deadlink),
@@ -271,6 +385,11 @@ CASES = [
     ("声明的计量值", case_declared_counts),
     ("文档骨架", case_doc_structure),
     ("PPT 文字溢出", case_deck_layout),
+    ("闸门数一致", case_gate_count),
+    ("表格列数", case_table_columns),
+    ("脚本无本机路径", case_script_paths),
+    ("检查器输入存在", case_checker_inputs),
+    ("文档路径（无反引号）", case_doc_paths_body),
 ]
 
 
