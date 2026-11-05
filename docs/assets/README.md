@@ -51,18 +51,3 @@
 `demo_02_negotiation.png` / `vdr-lifecycle-light.svg` 四个）。
 
 如果新增了图但还没被引用，**要么马上在文档里用上，要么别提交**。
-
-## 重新生成演示视频
-
-```bash
-```
-
-需要 Pillow + numpy + ffmpeg（ffmpeg 在 PATH 上）。约 45 秒成片，渲染十几分钟。
-
-而交付的那份是 **45.90s / 5.1 MB** —— 设计一致，但不是同一次渲染。
-
-曾经有 5 个视频生成器和 4 个配乐生成器（v2 / v3 / video / animation / manim +
-music / music_dj / music_fit / soundtrack），是同一个交付物的不同尝试。
-2026-11-05 清掉了除 v3 以外的 8 个：它们的输出路径全都不存在，
-其中 4 个配乐脚本对应的音轨在成片里根本没有（成片只有 1 条 `vide` 轨道）。
-需要时可以从 git 历史取回。
