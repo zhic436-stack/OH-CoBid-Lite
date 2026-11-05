@@ -19,7 +19,7 @@
 | 6 | 端侧密码学**真的在跑** | `hilog` 三态：`verify OK` / `replayed` / `bad_signature` | `hilog -x \| grep OCMAC` |
 | 7 | **归档不解除阻断** | `vdr.py:216` `is_genuinely_resolved`；`tests/test_vdr_lock_gate.py`（17 条） | `pytest` |
 | 8 | **暂缓不可绕过** | `tests/test_suspended_objection.py`（10 条） | `pytest` |
-| 9 | **并发迁移原子** | 10,000 轮 0 静默损坏；**变异测试：去掉锁 → 298/10000 损坏** | `tests/test_concurrency_consistency.py` |
+| 9 | **并发迁移原子** | 10,000 轮 0 静默损坏；**变异测试：去掉锁 → 几百次/10000 损坏**（首次 298，浮动） | `tests/test_concurrency_consistency.py` |
 | 10 | **阈值 0.6 在平台区** | `[0.4, 0.8]` 取任何值判据相同；断崖在 0.9（漏检 85.9%） | `tools/threshold_sensitivity.py` |
 | 11 | **三实现行为一致**（迁移表 + 行为语义两层） | 迁移表穷举 7×7；行为级 5 组 × 3 实现 = 15 条，**并抓出过 2 套实现的锁定判定缺陷** | `tests/test_vdr_behavior_conformance.py` · `tests/test_vdr_transition_conformance.py` |
 | 12 | 框架本体开销**毫秒级、内存平坦** | 2/4/8 Agent：92–97% 单核当量、RSS 31.5MB、8 Agent P50 0.92ms | `tools/bench_resource.py` |

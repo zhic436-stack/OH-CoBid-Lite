@@ -112,7 +112,7 @@
 
 | 子项 | 断言 | 产物 | 复现 |
 | --- | --- | --- | --- |
-| **并发安全** | 状态迁移「读-查-写」原子 | `tests/test_concurrency_consistency.py` | 10,000 轮；**修复前 298 次静默损坏 → 修复后 0** |
+| **并发安全** | 状态迁移「读-查-写」原子 | `tests/test_concurrency_consistency.py` | 10,000 轮；**修复前几百次静默损坏（首次观测 298）→ 修复后 0** |
 | **阈值稳健** | 0.6 落在平台区 `[0.4, 0.8]` | `docs/evidence/THRESHOLD-SENSITIVITY.md` | `python tools/threshold_sensitivity.py`（零 API） |
 | **异议不可绕过** | 归档不解阻断；暂缓不能归档 | `tests/test_vdr_lock_gate.py`、`tests/test_suspended_objection.py` | pytest |
 | **收敛有界** | 轮次 ≤ min(max_rounds, budget+1) | `vdr.py` 的 `run_vdr` | `tests/test_vdr.py` |

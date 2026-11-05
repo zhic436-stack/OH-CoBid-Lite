@@ -175,7 +175,7 @@ Agent 用贪心给出「选 4 件、总价值 155」，设备侧用动态规划�
 | 证据 | 结论 | 复现 |
 | --- | --- | --- |
 | 跨语言行为一致性 | 5 组生命周期输入 × 3 套实现 = 15 条全过。修复前 ArkTS 与 C 各红 4 条 —— 它们的锁判定看当前状态而非历史，归档后绕过了锁 | [`test_vdr_behavior_conformance`](tests/test_vdr_behavior_conformance.py) |
-| 并发原子性 | 10,000 轮零静默损坏。变异测试去掉锁后，同样 10,000 轮出现 298 次损坏 | [`test_concurrency_consistency`](tests/test_concurrency_consistency.py) |
+| 并发原子性 | 10,000 轮零静默损坏。变异测试去掉锁后，同样 10,000 轮出现几百次损坏（首次 298，随机器浮动） | [`test_concurrency_consistency`](tests/test_concurrency_consistency.py) |
 | 异议不可绕过 | 归档不解除阻断，只有 `exit_reason == resolved` 才放行；`SUSPENDED` 不能被归档绕过，也不能被预算耗尽解除 | [`test_vdr_lock_gate`](tests/test_vdr_lock_gate.py) · [`test_suspended_objection`](tests/test_suspended_objection.py) |
 
 ### 实现边界：四层，状态各不相同

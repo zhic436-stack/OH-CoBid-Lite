@@ -20,7 +20,7 @@
 | 2026-10-31 | **口径更正（重要）**：DSoftBus 跨节点会话**已打通** —— `adapters/ohos/evidence/qemu-runs/run-20260916-092052/l3-report.json` 全部 `ok: true`（hichain 配对、会话两端建立、双向收发 payload 完整）。此前 README / 一页纸 / `WHY-HARMONY` / 证据总表全写「未打通」，**属低报**。原因：只看了 2026-10-30 那次 `found=0`（换网络模式后对端不可达），没回看 09-16 已成功。**边界仍是**：兼容评估环境，非 OpenHarmony 硬件；原生 App 之间的端到端协商（那个交叉点）仍未做。`WHY-HARMONY` 统计由「4 1 2」改为「6 2 0」 |
 | 2026-10-31 | **跨实现一致性下沉到行为语义**：新增 `tests/test_vdr_behavior_conformance.py`（5 组生命周期 × 3 套实现 = 15 条）。**首次运行红 8 条** —— ArkTS 与 C 的 `is_genuinely_resolved` / `blocks_lock` 看当前状态而非历史，导致**归档后绕过锁定**、「放弃」被当成「解决」。已修，三套统一判定顺序 |
 | 2026-10-31 | 新增 `SUSPENDED` 状态（不可验证异议的第三档）：高严重度不可验证 ⇒ 暂缓锁定；**不能归档绕过、不能被预算耗尽解除**；出口只有 `VERIFYING`。Python / ArkTS / C 三套同步 |
-| 2026-10-31 | 并发：`Objection.transition()` 的「读-查-写」原来不是原子的 —— 3,000 轮出现 **146 次静默损坏（4.9%）**；加锁后 10,000 轮 **0**。变异测试（去掉锁）复现 **298/10000** |
+| 2026-10-31 | 并发：`Objection.transition()` 的「读-查-写」原来不是原子的 —— 3,000 轮出现 **146 次静默损坏（4.9%）**；加锁后 10,000 轮 **0**。变异测试（去掉锁）复现 **298/10000**（该数随机器调度浮动，本机复跑 493–525；见 `tools/race_mutation_check.py`） |
 | 2026-10-31 | 新增框架资源基准（2/4/8 Agent，Mock 零 API）：单核当量 92–97%、RSS 恒定 31.5 MB、8 Agent P50 0.92 ms；实测 CPU 时间 187/875/2062 ms（远超 Windows 计时器分辨率 15.6 ms） |
 | 2026-10-31 | 新增 `docs/review/COMPETITION-EVIDENCE-MATRIX.md`（七维证据总表）、`INNOVATION-COMPARISON.md`（机制差异 + 「这个机制没有带来什么」）、`FINAL-JUDGE-REVIEW.md`、`DEMO-SCRIPT.md`、`DEFENSE-QA.md`、`FINAL-CLAIMS-CHECK.md`、`CROSS-LANGUAGE-BEHAVIOR.md`、`SUSPENDED-OBJECTION.md`、`RESOURCE-BENCHMARK-2026-10-30.md` |
 | 2026-10-31 | **数字口径**：宿主测试 **272**（76+89+107 三个二进制）；pytest 测试项 **889**；自动化闸门 **48**（47 项检查 + 1 次全量测试）。**三者统计对象不同，不可相加**。全局审计修掉 6 处过时/错误数字（含一处把 272 写成 172） |
