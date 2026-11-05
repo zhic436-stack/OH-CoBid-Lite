@@ -73,6 +73,48 @@ if explore:
     check("Debate tokens 1413.4（源 B）", f"{t2:.1f}", abs(t2 - 1413.4) < 0.05)
     check("G3 约为 Debate 的 1/8", f"1/{t2/t3:.1f}", round(t2 / t3, 0) == 8)
 
+# ── 1b. 「900 次运行 / 30 题 / 5 seed / 6 方法」这个说法本身 ──────────
+#
+# 2026-11-05 加：上面验的是 tokens 与调用数，**但没验「900 次」这个数**，
+# 而它在公开文档里出现 **74 次** —— 是全仓最高频的数字声明。
+# 现算一遍：runs 字段 + 三个维度的乘积，两者必须互相印证。
+if explore:
+    _runs = explore.get("runs")
+    _tasks = explore.get("task_count")
+    _seeds = len(explore.get("seeds") or [])
+    _meths = len(explore.get("methods") or [])
+    check("主实验 runs == 900", f"{_runs}", _runs == 900)
+    check("主实验 30 题", f"{_tasks}", _tasks == 30)
+    check("主实验 5 个 seed", f"{_seeds}", _seeds == 5)
+    check("主实验 6 种方法", f"{_meths}", _meths == 6)
+    check("30 x 5 x 6 == runs", f"{_tasks}x{_seeds}x{_meths}={(_tasks or 0)*(_seeds or 0)*(_meths or 0)}",
+          (_tasks or 0) * (_seeds or 0) * (_meths or 0) == _runs)
+
+
+# ── 1c. 两个高频的「条数」声明 ────────────────────────────────────
+#
+# 2026-11-05 加：这两个数在公开文档里各出现十几次，但没有任何检查核对过。
+_sw = load("results/vdr-threshold-sweep.json")
+if _sw:
+    check("阈值敏感性 236 条异议", f"{_sw.get('pool_size')}", _sw.get("pool_size") == 236)
+
+# 对抗样本：**跑一次工具**取数，不读历史归档（归档可能落后于代码）
+try:
+    import subprocess as _sp
+
+    _r = _sp.run([sys.executable, str(ROOT / "tools" / "adversarial_suite.py"), "--json"],
+                 cwd=ROOT, capture_output=True, text=True, encoding="utf-8", timeout=120)
+    _adv = json.loads(_r.stdout)
+    _s = _adv.get("self", {})
+    _defects = _s.get("total_defects")
+    _correct = _s.get("total_correct")
+    check("对抗样本 23 条受控缺陷", f"{_defects}", _defects == 23)
+    check("对抗样本 9 条正确答案", f"{_correct}", _correct == 9)
+    check("对抗样本合计 32 条", f"{(_defects or 0) + (_correct or 0)}",
+          (_defects or 0) + (_correct or 0) == 32)
+except Exception as _exc:  # noqa: BLE001 - 工具跑不起来就明说，不静默跳过
+    check("对抗样本条数可核", f"跳过：{type(_exc).__name__}", False)
+
 # ── 2. 900 次主实验：被标记的比例 ────────────────────────────────
 if main:
     s = main["summary"]

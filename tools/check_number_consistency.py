@@ -75,6 +75,26 @@ def iter_markdown() -> list[Path]:
 
 
 
+
+def truth_headline_checks() -> int | None:
+    """`verify_headline_numbers.py` 里 `check(...)` 调用的条数。
+
+    2026-11-05 加：文档里写「30 条检查」「12 条头条数字」，
+    实际是 **39**。这个数每加一条断言就变，写死必错。
+    """
+    # **不能数 `check(` 的静态出现次数** —— 有的在条件分支里，这次没跑到。
+    # 静态数出来是 43，工具实际执行 39 条。真值只能问工具自己。
+    import re as _re
+    import subprocess as _sp
+
+    src = ROOT / "tools" / "verify_headline_numbers.py"
+    if not src.is_file():
+        return None
+    r = _sp.run([sys.executable, str(src)], cwd=ROOT,
+                capture_output=True, text=True, encoding="utf-8", timeout=300)
+    m = _re.search(r"(\d+)\s*条全部对得上", r.stdout or "")
+    return int(m.group(1)) if m else None
+
 def truth_all_py() -> int | None:
     """全仓 `.py` 文件数。
 
@@ -276,6 +296,10 @@ HARD = (
     # `ENGINE-OVERVIEW.md` 里「84 个测试文件」也算了进来，
     # 那是**另一个指标**（仓库里所有测试文件，含 engine 侧），
     # 不是 pytest 收集的那 77 个。**同名不同义的数字，不能共用一个真值。**
+    # 「N 条检查」/「N 条头条数字」—— 写的是 verify_headline_numbers 的断言数。
+    ("头条数字检查条数",
+     r"(\d+)\s*条(?:头条数字|检查)[^。\n]{0,12}逐条|还留着\s*(\d+)\s*条检查", 1,
+     truth_headline_checks),
     ("全仓 .py 文件数", r"`?(\d+)\s*个\s*`?\.?py", 1, truth_all_py),
     ("pytest 收集的测试文件数",
      r"(?:pytest[^。\n]{0,20}?|收集[^。\n]{0,10}?)(\d+)\s*个测试文件", 1, truth_test_files),

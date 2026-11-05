@@ -99,7 +99,7 @@ python tools/check_evidence_citations.py   # evidence_citations_ok=True
 # 主张 5：可复现
 python -m pytest tests/ -q                 # 477 passed
 python tools/check_links.py                # 死链 0
-python tools/verify_headline_numbers.py    # 12 条头条数字逐条重算
+python tools/verify_headline_numbers.py    # 39 条头条数字逐条重算
 ```
 
 ## 四、明确不主张的事（一条都不写进材料）
