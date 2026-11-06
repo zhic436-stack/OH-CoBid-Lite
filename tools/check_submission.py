@@ -16,6 +16,7 @@ REQUIRED_FILES = (
     "README.md",
     "deliverables/README.md",
     "deliverables/作品简介.md",
+    "deliverables/OH-CoBid-Lite-演示视频.mp4",
     "deliverables/项目文档.md",
     "docs/architecture/ARCHITECTURE.md",
     "docs/EXECUTION-STATUS.md",
