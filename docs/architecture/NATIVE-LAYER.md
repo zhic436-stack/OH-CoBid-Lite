@@ -49,7 +49,7 @@ ArkTS 侧**只有毫秒时钟**（`systemDateTime.TimeType` 只有 `STARTUP`/`AC
 真的收发帧、真的重组半包、真的并发服务。**
 
 线程模型：一个 `poll` 线程，500ms 超时（这样 `stop` 能在半秒内被看到，不用自唤醒管道）。
-计数器只有一个写者，读方拿到的可能差一两帧 —— **刻意的简化，不装作没有**。
+计数器只有一个写者，读方拿到的可能差一两帧。这是刻意的简化，不装作没有。
 
 ### ③ 宿主集成测试：真起 TCP、真连、真收发
 
@@ -68,7 +68,7 @@ python tools/test_native_host.py --sanitize
 同一批 **272 项**测试再过一遍 **ASan + UBSan**（`-fsanitize=address,undefined
 -fno-sanitize-recover=all`）：越界、use-after-free、未定义行为。
 
-**验证过它真能抓** —— 往 C 代码里注入三类经典错误：
+**验证过它真能抓**：往 C 代码里注入三类经典错误。
 
 | 注入 | 结果 |
 | --- | --- |
@@ -77,7 +77,7 @@ python tools/test_native_host.py --sanitize
 | 空指针解引用（去掉 `if (o == NULL)` 判） | 被抓，exit=1 |
 | 全部恢复 | exit=0 |
 
-能不过的检查才有意义 —— 这一条用来确认消毒器不是摆设（上表就是实测记录）。
+能不过的检查才有意义。这一条用来确认消毒器不是摆设（上表就是实测记录）。
 
 ## 三之三、原生 DFX：日志由 C 自己写
 
