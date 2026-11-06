@@ -10,12 +10,14 @@
 
 > 多个 Agent 容易达成一致。我们关心的是：达成一致之后，凭什么敢执行。
 
+[![49 秒演示视频](docs/assets/video-poster.jpg)](deliverables/OH-CoBid-Lite-演示视频.mp4)
+▲ 点图看 49 秒演示：一句定位 → 现场跑一次协商 → 证据重算 → 三个数字 → 边界
+
 </div>
 
 ## 一句话
 
-难题集 20 道多步推理题 × 3 个种子（共 60 次运行）：
-**错答进入执行 0 次，每次只调 1 次模型，成本是 Debate 的 1/12。**
+难题集 20 道多步推理题 × 3 个种子（共 60 次运行）：**错答进入执行 0 次，每次只调 1 次模型，成本是 Debate 的 1/12。**
 
 | 20 题 × 3 seed | 我们 | 单 Agent | 独立多 Agent | Debate 一轮 |
 |---|---:|---:|---:|---:|
@@ -24,21 +26,19 @@
 | 模型调用次数 | 1 | 1 | 3 | 6 |
 | 单任务耗时 | 5,083 ms | 5,244 ms | 15,534 ms | 31,603 ms |
 
-同样的成功水平下，成本是 Debate 的 1/12，延迟是它的 1/6；而且只有我们把错答拦在进入执行之前 ——
-这是流程保证，不是概率波动。主实验另有一套 900 次运行，见下面结果一节。
+同样的成功水平下，成本是 Debate 的 1/12、延迟 1/6；只有我们把错答拦在进入执行之前 —— 这是流程保证，不是概率波动。主实验另有 900 次运行，见下面结果一节。
 
 ## 提交材料
 
-按赛事给定模板完成的两份：
-
 | 材料 | 文件 |
 | --- | --- |
+| 演示视频（49 秒 · 1920×1080） | [`OH-CoBid-Lite-演示视频.mp4`](deliverables/OH-CoBid-Lite-演示视频.mp4) — 一句定位 → 现场跑一次协商 → 证据重算 → 三个数字 → 边界 |
 | **项目文档**（官方模板 · 六章结构） | [`开发设计文档-赛道一.docx`](deliverables/开发设计文档-赛道一.docx) · [`.md` 源](deliverables/开发设计文档-赛道一.md) |
 | **答辩 PPT**（官方模板 · OpenAtom / OpenHarmony 版式） | [`OH-CoBid-答辩PPT-赛道一官方模板.pptx`](deliverables/OH-CoBid-答辩PPT-赛道一官方模板.pptx) |
-另有：参赛作品简介 [`作品简介.md`](deliverables/作品简介.md) / [`.docx`](deliverables/作品简介.docx) ·
-展示 PPT [`OH-CoBid-展示PPT.pptx`](deliverables/OH-CoBid-展示PPT.pptx)（18 页）·
-可安装应用（安装步骤见 [`HAP-INSTALL.md`](deliverables/HAP-INSTALL.md)）。
-仓库 `https://atomgit.com/zhichen1024/OH-CoBid-Lite`（账号 `zhichen1024`）。
+
+另有：作品简介 [`作品简介.md`](deliverables/作品简介.md) / [`.docx`](deliverables/作品简介.docx) ·
+展示 PPT [`OH-CoBid-展示PPT.pptx`](deliverables/OH-CoBid-展示PPT.pptx)（18 页）· 可安装应用见 [`HAP-INSTALL.md`](deliverables/HAP-INSTALL.md)。
+仓库 `https://atomgit.com/zhichen1024/OH-CoBid-Lite`。
 
 ---
 
