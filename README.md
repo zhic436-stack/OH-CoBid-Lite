@@ -316,4 +316,4 @@ Apache-2.0，见 [`LICENSE`](LICENSE)。通信侧依赖并感谢 OpenHarmony / D
 openEuler Embedded、华为云 ModelArts 开发工具链。
 
 稚辰. 上海. 本科在读. 方向 AI 前沿与 Agent 系统
-[1024111787@qq.com](mailto:1024111787@qq.com) · 更多见 [`CONTACT.md`](CONTACT.md)
+[zhichen1024@Outlook.com](mailto:zhichen1024@Outlook.com) · 更多见 [`CONTACT.md`](CONTACT.md)
