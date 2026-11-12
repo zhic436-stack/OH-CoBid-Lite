@@ -17,4 +17,3 @@
 | 邮箱（主） | **zhichen1024@Outlook.com** |
 | 邮箱（备） | **zhic436@gmail.com** |
 
-邮件我基本当天回。
