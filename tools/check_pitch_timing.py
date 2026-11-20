@@ -38,6 +38,7 @@
 
 from __future__ import annotations
 
+import os
 import re
 import sys
 from pathlib import Path
@@ -55,6 +56,10 @@ EN_PER_SEC = 2.0
 #: 一个路径写错的检查，等于没有这条检查，而且它还会在输出里说「跳过」，
 #: 看起来像「本来就没这个文件」。
 PITCH = ROOT / "docs" / "process" / "prep" / "PITCH-5MIN.md"
+#: 2026-11-27 线下决赛用（10 分钟讲 + 4 分钟演示）。
+#: **必须一起查** —— 之前 PITCH 的路径写错过一次，闸门静默跳过了一个月，
+#: 那份稿子超时 76 秒都没人发现。新增一份稿子不登记进来，就是同一个坑。
+FINAL = ROOT / "docs" / "process" / "prep" / "PITCH-10MIN-FINAL.md"
 VIDEO = None  # 视频不再是交付项（赛制「视频或 PPT」），脚本已删
 
 
@@ -125,8 +130,13 @@ PITCH_SEC = re.compile(r"^##\s+(.+?)（(\d+)\s*秒")
 PITCH_SKIP = ("如果被问", "屏幕上放", "备用", "附录")
 
 
-def check_pitch(detail: bool = False) -> tuple[list[str], float, float]:
-    lines = PITCH.read_text(encoding="utf-8").split("\n")
+def check_pitch(detail: bool = False, *,
+                path: "os.PathLike[str] | None" = None,
+                title: str = "五分钟讲述稿 · 每段说得完吗"
+                ) -> tuple[list[str], float, float]:
+    #: 2026-11-20：原来硬编码读 `PITCH`，所以把它登记进主循环也不会真去读决赛稿 ——
+    #: 那次「登记了但还是只出一张表」就是这个原因。**参数化之后才真的查两份。**
+    lines = (path or PITCH).read_text(encoding="utf-8").split("\n")
     marks = [(i, m.group(1), int(m.group(2)))
              for i, ln in enumerate(lines) if (m := PITCH_SEC.match(ln.strip()))]
     app = next((i for i, ln in enumerate(lines) if ln.strip().startswith("## 附录")), len(lines))
@@ -150,7 +160,7 @@ def check_pitch(detail: bool = False) -> tuple[list[str], float, float]:
             if s:
                 speaking = False
         items.append((name, decl, "".join(keep)))
-    return _rows("五分钟讲述稿 · 每段说得完吗", items, detail)
+    return _rows(title, items, detail)
 
 
 # ---------------------------------------------------------------- 视频脚本
@@ -214,8 +224,11 @@ def check_video(detail: bool = False) -> tuple[list[str], float, float]:
 def main(argv: list[str]) -> int:
     results = []
     want_detail = "--detail" in argv
-    for path, fn in ((PITCH, lambda: check_pitch(want_detail)),
-                     (VIDEO, lambda: check_video(want_detail))):
+    for path, fn in (
+            (PITCH, lambda: check_pitch(want_detail)),
+            (FINAL, lambda: check_pitch(want_detail, path=FINAL,
+                                       title="决赛讲述稿 · 每段说得完吗")),
+            (VIDEO, lambda: check_video(want_detail))):
         if path is None:
             continue
         if not path.is_file():
