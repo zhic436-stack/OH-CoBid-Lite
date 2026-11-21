@@ -95,10 +95,29 @@ def show(text: str, keep: int = 22, tests: bool = False) -> None:
                     print("   ✗ " + ln.strip()[:88])
             print()
             return
-    keys = ("判定", "异议", "锁定", "答案", "约束", "通过", "PASS", "checks",
-            "passed", "failed", "静默", "轮")
-    out = [ln for ln in text.split("\n") if any(k in ln for k in keys)]
-    for ln in (out or text.split("\n"))[:keep]:
+    # **题目块原样显示。** 评委必须看见那三条约束，
+    # 否则「左边 37，右边 30」这条证据他不知道 37 是怎么来的，等于白说。
+    lines = text.split("\n")
+    head: list[str] = []
+    for ln in lines:
+        head.append(ln)
+        if ln.strip().startswith("──"):
+            head.pop()
+            break
+    for ln in head:
+        s = ln.strip()
+        if not s or set(s) <= set("="):
+            continue
+        if s.startswith("【答案格式】"):
+            continue          # 这是给模型看的输出要求，评委不需要
+        print("   " + s[:96])
+    print()
+
+    keys = ("判定", "异议", "锁定", "阻断", "核验方", "提交的答案",
+            "通过", "PASS", "checks", "passed", "failed", "静默", "轮")
+    rest = lines[len(head):]
+    out = [ln for ln in rest if any(k in ln for k in keys)]
+    for ln in (out or rest)[:keep]:
         if ln.strip():
             print("   " + ln.strip()[:96])
     print()
@@ -118,12 +137,12 @@ def main() -> int:
 
     steps = [
         ("第 1 步 / 共 4 步 —— 错误答案：锁不上",
-         [PY, "tools/demo_live.py", "--task", TASK, "--answer", BAD],
+         [PY, "tools/demo_live.py", "--judge", "--task", TASK, "--answer", BAD],
          "看这三行：判定不通过、两条阻断异议、锁不上。\n"
          "  每条异议都指回了具体约束 —— 不是「我觉得不对」。"),
 
         ("第 2 步 / 共 4 步 —— 同一个题，正确的答案：可以锁",
-         [PY, "tools/demo_live.py", "--task", TASK, "--answer", GOOD],
+         [PY, "tools/demo_live.py", "--judge", "--task", TASK, "--answer", GOOD],
          "改成六之后：判定通过、零条异议、可以锁。\n"
          "  我没有重新调模型、没有联网 —— 改的只是那个数字。\n"
          "  这就是「判定不交给模型」的意思。"),

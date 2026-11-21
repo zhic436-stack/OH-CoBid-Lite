@@ -125,8 +125,13 @@ def _validator_for(task: dict):
     return validate
 
 
-def run_once(task: dict, answer_text: str, label: str) -> dict:
-    """跑一次完整闭环并打印。"""
+def run_once(task: dict, answer_text: str, label: str,
+             judge: bool = False) -> dict:
+    """跑一次完整闭环并打印。
+
+    `judge=True` 是给**评委看**的版本：去掉内部常量、机器码、英文变量名。
+    平时（不加这个开关）保留全部信息，方便排查。
+    """
     validate = _validator_for(task)
     rec = run_vdr(
         task_id=task["task_id"],
@@ -140,15 +145,23 @@ def run_once(task: dict, answer_text: str, label: str) -> dict:
 
     print(f"  ── {label} ──")
     print(f"    提交的答案     {answer_text}")
-    print(f"    本地判定       ok={verdict.ok}"
-          + (f"  kind={verdict.kind}" if getattr(verdict, "kind", None) else ""))
+    if judge:
+        print(f"    本机判定       {'通过' if verdict.ok else '不通过'}")
+    else:
+        print(f"    本地判定       ok={verdict.ok}"
+              + (f"  kind={verdict.kind}" if getattr(verdict, "kind", None) else ""))
     print(f"    产生的异议     {len(rec.objections)} 条"
           + (f"（其中阻断级 {len(blockers)} 条）" if rec.objections else ""))
     for o in rec.objections:
         mark = "阻断" if is_blocking(o) else "不阻断"
-        print(f"      · [{mark}] {o.source_agent}: {o.claim[:56]}")
-        print(f"        证据 {o.evidence_ref}  严重度 {o.severity}")
-    print(f"    **能否锁定     {'可以' if rec.lock_allowed else '不可以'}**")
+        if judge:
+            who = o.source_agent.replace("agent_", "核验方 ").replace("A", "甲").replace("B", "乙").replace("C", "丙")
+            print(f"      · [{mark}] {who}：{o.claim[:60]}")
+        else:
+            print(f"      · [{mark}] {o.source_agent}: {o.claim[:56]}")
+            print(f"        证据 {o.evidence_ref}  严重度 {o.severity}")
+    lock = "可以" if rec.lock_allowed else "不可以"
+    print(f"    能否锁定       {lock}" if judge else f"    **能否锁定     {lock}**")
     if not rec.lock_allowed:
         print(f"      原因：{rec.unresolved_at_lock} 条未解决的阻断性异议")
     print()
@@ -181,26 +194,37 @@ def main(argv: list[str]) -> int:
     if task is None:
         print(f"[失败] 找不到题 {tid!r}；用 --list 看有哪些")
         return 1
+    judge = "--judge" in argv
 
     print("=" * 76)
-    print(f"现场演示 · {tid}（{task.get('category')}）")
+    if judge:
+        print("现场演示 · 三台设备分工渲染")
+    else:
+        print(f"现场演示 · {tid}（{task.get('category')}）")
     print("=" * 76)
     print()
     print("  题目：")
     for line in (task.get("prompt") or "").split("\n"):
         print(f"    {line}")
     print()
-    print(f"  阻断阈值 BLOCKING_THRESHOLD = {BLOCKING_THRESHOLD}")
-    print(f"  期望答案 {json.dumps(task.get('expected'), ensure_ascii=False)}")
+    if not judge:
+        print(f"  阻断阈值 BLOCKING_THRESHOLD = {BLOCKING_THRESHOLD}")
+        print(f"  期望答案 {json.dumps(task.get('expected'), ensure_ascii=False)}")
+    #: **评委模式下绝不显示期望答案。**
+    #: 我们到处说「校验器不读标准答案、只用任务约束重推」——
+    #: 屏幕上摆一个「期望答案」，等于自己给这句话拆台。
+    #: 实测（2026-11-21）：`linear_system` 的函数体里 `expected` 一次都没用过，
+    #: 只用了 `metadata` 里的三条方程。所以这句话是真的，那就别让画面拖后腿。
     print()
 
     # 评委给了答案 → 只跑那一发（这是「现场验真」的核心）
     if answer is not None:
-        res = run_once(task, answer, "评委给定的答案")
+        res = run_once(task, answer, "本次提交的答案", judge=judge)
         print("  " + "-" * 70)
         print(f"  {'拦住了' if not res['lock_allowed'] else '放行了'}。")
-        print("  你可以再给一个答案，再跑一次：")
-        print(f"    python tools/demo_live.py --task {tid} --answer '<你的答案>'")
+        if not judge:
+            print("  你可以再给一个答案，再跑一次：")
+            print(f"    python tools/demo_live.py --task {tid} --answer '<你的答案>'")
         return 0
 
     # 默认三幕：错 → 对 → 边界

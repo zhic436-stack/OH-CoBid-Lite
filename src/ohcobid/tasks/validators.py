@@ -276,6 +276,11 @@ def json_object_match_strict(answer: Any, expected: Any, metadata: dict) -> Chec
     return _ok()
 
 
+def _num(x: float) -> str:
+    """整数值就打成整数：37.0 -> 37，评委看着更顺。"""
+    return str(int(x)) if abs(x - round(x)) < 1e-9 else f"{x:.2f}".rstrip("0").rstrip(".")
+
+
 @register("linear_system")
 def linear_system(answer: Any, expected: Any, metadata: dict) -> CheckOutcome:
     """检查赋值是否满足全部线性约束（用于约束满足类任务）。"""
@@ -307,7 +312,7 @@ def linear_system(answer: Any, expected: Any, metadata: dict) -> CheckOutcome:
         right = float(equation["rhs"])
         if abs(left - right) > 1e-6:
             return _verifiable_error(
-                f"约束不成立: {equation['label']}（左边 {left}，右边 {right}）"
+                f"约束不成立: {equation['label']}（左边 {_num(left)}，右边 {_num(right)}）"
             )
     return _ok()
 
