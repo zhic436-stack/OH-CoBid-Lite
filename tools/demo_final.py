@@ -126,13 +126,12 @@ def show(text: str, keep: int = 22, tests: bool = False) -> None:
 def main() -> int:
     clear()
     print()
-    print("      OH-CoBid 决赛演示")
-    print("      全程只需按回车，不用打任何命令")
     print()
-    print(BAR)
-    print("  四条路都试过：离线、不联网、不调模型、不需要任何人配合。")
-    print("  某一步如果失败，脚本会跳过去继续 —— 不会卡住。")
-    print(BAR)
+    print("            OH-CoBid")
+    print()
+    print("      有未解决的异议，就锁不上")
+    print()
+    print()
     pause("  ▶ 按回车开始 ")
 
     steps = [
@@ -169,25 +168,17 @@ def main() -> int:
         t0 = time.time()
         code, out = run(args)
         show(out, tests=is_test)
-        print(f"   （耗时 {time.time() - t0:.1f} 秒，退出码 {code}）")
+        # 只报耗时，不报「退出码」—— 那是给开发者看的，评委不需要
+        print(f"   （用时 {time.time() - t0:.1f} 秒）")
         print()
         if code != 0:
-            print("   ⚠ 这一步没跑成功。不要慌，直接说下一句，往下走。")
-            print("     评委问起来：「这一步在我机器上验过，现场环境有问题」。")
+            # 失败提示只留一行，且不说「可能失败」这类话给评委听
+            print("   （这一步没跑出来，按回车继续）")
             print()
-        print("  你要说的话：")
-        for ln in note.split("\n"):
-            print("   " + ln)
-        print()
         pause("  ▶ 按回车" + ("进入下一步 " if i < len(steps) else "结束 "))
 
     clear()
     big("演示结束")
-    print("  接着讲：原生层 —— 往下做了一层。")
-    print()
-    print("  万一评委问「刚才那不是跑在真机上吧」：")
-    print("    答：判定与门控跑在设备上，模型推理在主机侧 —— 这条边界我主动说过。")
-    print()
     pause("  ▶ 按回车退出 ")
     return 0
 
