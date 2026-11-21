@@ -59,6 +59,16 @@ OFF = "\033[0m"
 
 W = 66          # 画框宽度（终端列）
 
+#: 开场的大字。终端放不了真字体，就用块字符拼 —— 投影上占满一行很有分量
+BANNER = [
+    "  ██████╗ ██╗  ██╗     ██████╗ ██████╗ ██████╗ ██╗██████╗ ",
+    " ██╔═══██╗██║  ██║    ██╔════╝██╔═══██╗██╔══██╗██║██╔══██╗",
+    " ██║   ██║███████║    ██║     ██║   ██║██████╔╝██║██║  ██║",
+    " ██║   ██║██╔══██║    ██║     ██║   ██║██╔══██╗██║██║  ██║",
+    " ╚██████╔╝██║  ██║    ╚██████╗╚██████╔╝██████╔╝██║██████╔╝",
+    "  ╚═════╝ ╚═╝  ╚═╝     ╚═════╝ ╚═════╝ ╚═════╝ ╚═╝╚═════╝ ",
+]
+
 
 def w(s: str) -> int:
     """显示宽度：中文算两格，这样框才对得齐。"""
@@ -89,10 +99,13 @@ def step_header(no: int, total: int, title: str, accent: str = CYAN) -> None:
 def verdict_box(word: str, why: str, ok: bool) -> None:
     """大号判定框 —— 这是整段演示的「结论镜头」。"""
     color = GREEN if ok else RED
+    mark = "✓" if ok else "✗"
     print()
     print(f"{color}{BOLD}┏{'━' * W}┓{OFF}")
     print(f"{color}{BOLD}┃{OFF}{' ' * W}{color}{BOLD}┃{OFF}")
+    print(f"{color}{BOLD}┃{OFF}{color}{BOLD}{center(mark)}{OFF}{color}{BOLD}┃{OFF}")
     print(f"{color}{BOLD}┃{OFF}{color}{BOLD}{center('  '.join(word))}{OFF}{color}{BOLD}┃{OFF}")
+    print(f"{color}{BOLD}┃{OFF}{color}{BOLD}{center(mark)}{OFF}{color}{BOLD}┃{OFF}")
     print(f"{color}{BOLD}┃{OFF}{' ' * W}{color}{BOLD}┃{OFF}")
     print(f"{color}{BOLD}┃{OFF}{DIM}{center(why)}{OFF}{color}{BOLD}┃{OFF}")
     print(f"{color}{BOLD}┃{OFF}{' ' * W}{color}{BOLD}┃{OFF}")
@@ -202,17 +215,19 @@ def stream(args: list[str], *, keep_all: bool = False) -> tuple[int, list[str]]:
 def main() -> int:
     clear()
     print()
+    print(f"{CYAN}{BOLD}")
+    for line in BANNER:
+        print(center(line, W + 4))
+    print(f"{OFF}")
     print()
-    print(f"{BOLD}{center('OH-CoBid')}{OFF}")
-    print()
-    print(f"{DIM}{center('有未解决的异议，就锁不上')}{OFF}")
+    print(f"{BOLD}{center('有未解决的异议，就锁不上')}{OFF}")
     print()
     print()
     pause("  ▶ 按回车开始 ")
 
     steps = [
-        ("错误答案：锁不上", BAD, False, False),
-        ("同一个题，正确答案：可以锁", GOOD, False, True),
+        ("给一个算错的答案", BAD, False, False),
+        ("把那个数改对", GOOD, False, True),
     ]
 
     for i, (title, answer, _, ok) in enumerate(steps, 1):
@@ -236,9 +251,9 @@ def main() -> int:
         pause("  ▶ 按回车进入下一步 ")
 
     tests = [
-        ("同一份协议，三份实现逐条一致",
+        ("同一份协议，三份实现",
          "tests/test_vdr_behavior_conformance.py", "15 条行为逐一比对：Python / 应用层 / 原生 C"),
-        ("一万轮并发，零静默损坏",
+        ("一万轮并发",
          "tests/test_concurrency_consistency.py", "两个线程同时迁移同一状态，看会不会双写"),
     ]
     for j, (title, path, note) in enumerate(tests, 3):
