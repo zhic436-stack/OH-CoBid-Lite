@@ -1,23 +1,24 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""决赛现场演示：一次启动，全程只按回车，**过程实时可见**。
+"""决赛现场演示：一次启动，全程只按回车。
 
 ## 为什么长这样
 
-2026-11-21 之前这脚本是「跑完再显示结果」，台上问题有两个：
+几次迭代下来踩到的坑，都写在这里：
 
-1. 跑的时候屏幕上一动不动，只有一行「正在跑…」—— 评委看着尴尬，
-   而且**看不出到底是不是真在跑**。
-2. 没有命令，没有过程，只有结果 —— 观感像预先录好的。
+1. **2026-11-21** 原来「跑完再显示」，跑的时候屏幕不动 —— 看不出是真是假。
+   改成 **命令先打出来 + 输出流式打印**。
+2. **2026-11-21** 屏幕上投了讲述稿、「可能失败」这类导演提示 —— 评委看得见。
+   全部撤掉，屏幕只留给评委看的东西。
+3. **2026-11-22** 有人说「没有视觉效果」。试过另开一个网页，**放弃了** ——
+   多一个窗口就多一处会坏的地方，而且还要 Alt-Tab 切。
+   **终端本身就能做得好看**：颜色 + 边框 + 大号判定框。
 
-现在：**先把要执行的命令打出来，再把输出一行一行流式打出来，边打边过滤。**
-评委看到命令、看到过程、看到耗时，能判断这是真的在跑。
+## 三个必须守住的
 
-## 三条必须守住的
-
-- **不依赖任何人配合**：所有输入都是脚本自己给的
-- **屏幕上只有给评委看的东西**：没有讲述稿、没有「可能失败」这种话
-- **某一步失败不卡住**：打印一行然后继续
+- 不依赖任何人配合（所有输入脚本自己给）
+- 屏幕上只有给评委看的东西
+- 某一步失败不卡住
 
 ## 用法
 
@@ -32,6 +33,7 @@ import os
 import subprocess
 import sys
 import time
+import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -41,12 +43,67 @@ TASK = "ohos_lin_01"
 BAD = '{"x": 13, "y": 12, "z": 12}'
 GOOD = '{"x": 6, "y": 12, "z": 12}'
 
-BAR = "─" * 62
+# ---------------------------------------------------------------- 终端着色
+#: Windows 上要先把控制台切到 VT 模式，老版本不会自动开
+if os.name == "nt":
+    os.system("")
 
-#: 命令行里这些开关是内部的，不打给评委看
+BOLD = "\033[1m"
+DIM = "\033[2m"
+RED = "\033[91m"
+GREEN = "\033[92m"
+YELLOW = "\033[93m"
+BLUE = "\033[94m"
+CYAN = "\033[96m"
+OFF = "\033[0m"
+
+W = 66          # 画框宽度（终端列）
+
+
+def w(s: str) -> int:
+    """显示宽度：中文算两格，这样框才对得齐。"""
+    return sum(2 if unicodedata.east_asian_width(c) in "WF" else 1 for c in s)
+
+
+def center(s: str, width: int = W) -> str:
+    pad = max(0, width - w(s))
+    left = pad // 2
+    return " " * left + s + " " * (pad - left)
+
+
+def rule(ch: str = "─", color: str = DIM) -> str:
+    return f"{color}{ch * W}{OFF}"
+
+
+def step_header(no: int, total: int, title: str, accent: str = CYAN) -> None:
+    """步骤标题：一个带边框的横条。"""
+    print()
+    print(f"{accent}{BOLD}┌{'─' * W}┐{OFF}")
+    label = f"{no} / {total}"
+    line = f" {label}   {title}"
+    print(f"{accent}{BOLD}│{OFF}{BOLD}{line}{' ' * max(0, W - w(line))}{accent}│{OFF}")
+    print(f"{accent}{BOLD}└{'─' * W}┘{OFF}")
+    print()
+
+
+def verdict_box(word: str, why: str, ok: bool) -> None:
+    """大号判定框 —— 这是整段演示的「结论镜头」。"""
+    color = GREEN if ok else RED
+    print()
+    print(f"{color}{BOLD}┏{'━' * W}┓{OFF}")
+    print(f"{color}{BOLD}┃{OFF}{' ' * W}{color}{BOLD}┃{OFF}")
+    print(f"{color}{BOLD}┃{OFF}{color}{BOLD}{center('  '.join(word))}{OFF}{color}{BOLD}┃{OFF}")
+    print(f"{color}{BOLD}┃{OFF}{' ' * W}{color}{BOLD}┃{OFF}")
+    print(f"{color}{BOLD}┃{OFF}{DIM}{center(why)}{OFF}{color}{BOLD}┃{OFF}")
+    print(f"{color}{BOLD}┃{OFF}{' ' * W}{color}{BOLD}┃{OFF}")
+    print(f"{color}{BOLD}┗{'━' * W}┛{OFF}")
+    print()
+
+
+# ---------------------------------------------------------------- 执行
 HIDE_ARGS = {"--judge"}
 
-#: 这些行不出现在屏幕上 —— 内部常量、机器码、可用 `demo_live.py` 的提示
+#: 这些行不出现在屏幕上
 DROP_CONTAINS = (
     "期望答案",            # 摆出来等于自打「校验器不读标准答案」的嘴
     "BLOCKING_THRESHOLD",
@@ -54,40 +111,29 @@ DROP_CONTAINS = (
     "严重度",
     "demo_live.py",
     "随便挑一道",
-    "【答案格式】",        # 这是给模型看的输出要求
-    # pytest 的开场白对着评委没有信息量
-    "platform win32",
-    "cachedir:",
-    "rootdir:",
-    "configfile:",
-    "plugins:",
-    "test session starts",
-    "collecting ...",
+    "【答案格式】",
+    "platform win32", "cachedir:", "rootdir:", "configfile:",
+    "plugins:", "test session starts", "collecting ...",
 )
+
+#: 这些词出现时，整行标红/标绿
+RED_WORDS = ("不通过", "不可以", "阻断", "拦住了", "约束不成立")
+GREEN_WORDS = ("通过", "可以", "放行了", "PASSED")
 
 
 def clear() -> None:
     os.system("cls" if os.name == "nt" else "clear")
 
 
-def big(text: str) -> None:
-    print()
-    print(BAR)
-    print(f"  {text}")
-    print(BAR)
-    print()
-
-
 def pause(prompt: str = "  ▶ 按回车继续 ") -> None:
     try:
-        input(prompt)
+        input(f"{DIM}{prompt}{OFF}")
     except (EOFError, KeyboardInterrupt):
         print()
         sys.exit(0)
 
 
 def printed_cmd(args: list[str]) -> str:
-    """把命令打成一行给人看（去掉内部开关，路径只留文件名）。"""
     out = []
     for a in args:
         if a in HIDE_ARGS:
@@ -102,12 +148,18 @@ def printed_cmd(args: list[str]) -> str:
     return " ".join(out)
 
 
-def stream(args: list[str], *, keep_all: bool = False) -> tuple[int, list[str]]:
-    """**流式执行**：命令行先打出来，输出一行一行冒出来，边冒边过滤。
+def colourise(s: str) -> str:
+    """按含义给一行上色：红色的拦下、绿色的放行。"""
+    if any(k in s for k in RED_WORDS):
+        return f"{RED}{s}{OFF}"
+    if any(k in s for k in GREEN_WORDS):
+        return f"{GREEN}{s}{OFF}"
+    return s
 
-    返回 (退出码, 留下的行)。`keep_all=True` 时不过滤（测试步骤用）。
-    """
-    print(f"   $ {printed_cmd(args)}")
+
+def stream(args: list[str], *, keep_all: bool = False) -> tuple[int, list[str]]:
+    """流式执行：命令先打出来，输出一行一行冒出来，边冒边过滤上色。"""
+    print(f"{BLUE}$ {printed_cmd(args)}{OFF}")
     print()
 
     env = dict(os.environ)
@@ -128,13 +180,12 @@ def stream(args: list[str], *, keep_all: bool = False) -> tuple[int, list[str]]:
                 continue
             if any(k in s for k in DROP_CONTAINS):
                 continue
-            # 测试行去掉文件路径前缀，评委看的是用例名
-            if "::" in s and ".py" in s.split("::")[0]:
-                s = s.split("::", 1)[1]
             if set(s.strip()) <= set("=-"):
                 continue
+            if "::" in s and ".py" in s.split("::")[0]:
+                s = s.split("::", 1)[1]
             kept.append(s)
-            print("   " + s[:110])
+            print("  " + colourise(s[:112]))
         code = proc.wait(timeout=300)
         return code, kept
     except subprocess.TimeoutExpired:
@@ -144,7 +195,7 @@ def stream(args: list[str], *, keep_all: bool = False) -> tuple[int, list[str]]:
             pass
         return 124, kept
     except Exception as exc:  # noqa: BLE001 - 演示脚本，什么都不能挂
-        print(f"   （起不来：{type(exc).__name__}）")
+        print(f"  （起不来：{type(exc).__name__}）")
         return 1, kept
 
 
@@ -152,50 +203,70 @@ def main() -> int:
     clear()
     print()
     print()
-    print("            OH-CoBid")
+    print(f"{BOLD}{center('OH-CoBid')}{OFF}")
     print()
-    print("      有未解决的异议，就锁不上")
+    print(f"{DIM}{center('有未解决的异议，就锁不上')}{OFF}")
     print()
     print()
     pause("  ▶ 按回车开始 ")
 
     steps = [
-        ("第 1 步 / 共 4 步 —— 错误答案：锁不上",
-         [PY, "tools/demo_live.py", "--judge", "--task", TASK, "--answer", BAD],
-         False),
-        ("第 2 步 / 共 4 步 —— 同一个题，正确答案：可以锁",
-         [PY, "tools/demo_live.py", "--judge", "--task", TASK, "--answer", GOOD],
-         False),
-        ("第 3 步 / 共 4 步 —— 同一份协议，三份实现逐条一致",
-         [PY, "-m", "pytest", "-v", "--tb=no", "-o", "addopts=",
-          "tests/test_vdr_behavior_conformance.py"],
-         True),
-        ("第 4 步 / 共 4 步 —— 一万轮并发，零静默损坏",
-         [PY, "-m", "pytest", "-v", "--tb=no", "-o", "addopts=",
-          "tests/test_concurrency_consistency.py"],
-         True),
+        ("错误答案：锁不上", BAD, False, False),
+        ("同一个题，正确答案：可以锁", GOOD, False, True),
     ]
 
-    for i, (title, args, keep_all) in enumerate(steps, 1):
+    for i, (title, answer, _, ok) in enumerate(steps, 1):
         clear()
-        big(title)
+        step_header(i, 4, title, GREEN if ok else RED)
         t0 = time.time()
-        code, kept = stream(args, keep_all=keep_all)
-        dt = time.time() - t0
+        code, kept = stream([PY, "tools/demo_live.py", "--judge",
+                             "--task", TASK, "--answer", answer])
         print()
-        if keep_all:
-            ok = sum(1 for s in kept if "PASSED" in s)
-            bad = sum(1 for s in kept if "FAILED" in s or "ERROR" in s)
-            print(f"   {ok} 条通过，{bad} 条失败")
-        print(f"   （用时 {dt:.1f} 秒）")
+        print(f"{DIM}  （用时 {time.time() - t0:.1f} 秒）{OFF}")
         print()
         if code != 0:
-            print("   （这一步没跑出来，按回车继续）")
+            print(f"{YELLOW}  （这一步没跑出来，按回车继续）{OFF}")
             print()
-        pause("  ▶ 按回车" + ("进入下一步 " if i < len(steps) else "结束 "))
+            pause("  ▶ 按回车进入下一步 ")
+            continue
+        if ok:
+            verdict_box("可以锁", "没有未解决的异议", True)
+        else:
+            verdict_box("锁不上", "2 条未解决的阻断性异议", False)
+        pause("  ▶ 按回车进入下一步 ")
+
+    tests = [
+        ("同一份协议，三份实现逐条一致",
+         "tests/test_vdr_behavior_conformance.py", "15 条行为逐一比对：Python / 应用层 / 原生 C"),
+        ("一万轮并发，零静默损坏",
+         "tests/test_concurrency_consistency.py", "两个线程同时迁移同一状态，看会不会双写"),
+    ]
+    for j, (title, path, note) in enumerate(tests, 3):
+        clear()
+        step_header(j, 4, title, CYAN)
+        print(f"{DIM}  {note}{OFF}")
+        print()
+        t0 = time.time()
+        code, kept = stream([PY, "-m", "pytest", "-v", "--tb=no",
+                             "-o", "addopts=", path], keep_all=True)
+        print()
+        passed = sum(1 for s in kept if "PASSED" in s)
+        failed = sum(1 for s in kept if "FAILED" in s or "ERROR" in s)
+        col = GREEN if failed == 0 else RED
+        print(f"{col}{BOLD}  {passed} 条通过，{failed} 条失败{OFF}")
+        print(f"{DIM}  （用时 {time.time() - t0:.1f} 秒）{OFF}")
+        print()
+        if code != 0:
+            print(f"{YELLOW}  （这一步没跑出来，按回车继续）{OFF}")
+            print()
+        pause("  ▶ 按回车" + ("进入下一步 " if j < 4 else "结束 "))
 
     clear()
-    big("演示结束")
+    print()
+    print()
+    print(f"{BOLD}{center('演示结束')}{OFF}")
+    print()
+    print()
     pause("  ▶ 按回车退出 ")
     return 0
 
