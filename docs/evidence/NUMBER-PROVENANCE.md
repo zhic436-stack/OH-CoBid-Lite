@@ -83,5 +83,5 @@
 | L3 `verified = true` | `adapters/ohos/evidence/qemu-runs/l3-report.json` |
 | L4 `criteria_passed = true`（mock 决策） | `results/l4-dsoftbus-formal-20261006.json` |
 | 异议率 `objection_rate = 0.0333`；`mean_llm_calls = 1` | `results/objection_v1/objection_v1.json` |
-| 全仓 410 个 `.py`（含 153 个驱动脚本）· `engine/` 43,770 行 · 152 个测试文件 · 166 篇文档 | `engine/` 实测（命令见 `docs/evidence/CLAIM-EVIDENCE-MATRIX.md`） |
+| 全仓 411 个 `.py`（含 153 个驱动脚本）· `engine/` 43,770 行 · 152 个测试文件 · 166 篇文档 | `engine/` 实测（命令见 `docs/evidence/CLAIM-EVIDENCE-MATRIX.md`） |
 | 缓存命中率 | **无出处**（供应商 15 次调用 0 次返回 `cached_tokens`）⇒ 一律写 `unknown` |

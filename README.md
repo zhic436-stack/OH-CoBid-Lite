@@ -97,7 +97,7 @@ Agent 用贪心给出「选 4 件、总价值 155」，设备侧用动态规划�
 
 | 维度 | 分值 | 我们拿什么回应 |
 | --- | ---: | --- |
-| **功能完整性与实现难度** | 40 | **474 个文件 / 101,551 行**，八个模块全部跑通（分层明细见「口径与算法」）。四个真难点见 [`IMPLEMENTATION-DIFFICULTY`](docs/IMPLEMENTATION-DIFFICULTY.md) |
+| **功能完整性与实现难度** | 40 | **476 个文件 / 101,898 行**，八个模块全部跑通（分层明细见「口径与算法」）。四个真难点见 [`IMPLEMENTATION-DIFFICULTY`](docs/IMPLEMENTATION-DIFFICULTY.md) |
 | **技术创新性** | 30 | 六条机制差异，核心是三条：**异议有独立生命周期**（VDR 状态机，不是对话里的插话）、**主张必须带可重算的证据**、**锁定判定看历史而非当前状态**。逐维对比见 [`INNOVATION-COMPARISON`](docs/architecture/INNOVATION-COMPARISON.md) |
 | **性能优化与稳定性** | 20 | 编解码下沉 C：同一帧 199 ns 对 6,030 ns（30.3x）；设备内 22,599 帧每秒；并发状态迁移 10,000 轮零损坏；框架本体单线程、占满一个核的 92~97%、RSS 恒定 31.5 MB。实测与复现命令见 [`DEVICE-PERFORMANCE`](docs/evidence/DEVICE-PERFORMANCE.md) 与 [`RESOURCE-BENCHMARK`](docs/evidence/RESOURCE-BENCHMARK-2026-10-30.md) |
 | **工程规范性** | 10 | 54 项自动化闸门（零 API、约 200 秒）、889 项测试、272 项 C 宿主测试过 ASan/UBSan、TLA+/TLC 穷尽 440 个可达状态。逐项见 [`TEST-COVERAGE`](docs/results/TEST-COVERAGE.md) 与 [`FORMAL-VERIFICATION`](docs/architecture/FORMAL-VERIFICATION.md)，一条命令全跑 `python tools/presubmit.py` |
