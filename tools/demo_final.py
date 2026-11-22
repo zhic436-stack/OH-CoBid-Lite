@@ -59,15 +59,9 @@ OFF = "\033[0m"
 
 W = 66          # 画框宽度（终端列）
 
-#: 开场的大字。终端放不了真字体，就用块字符拼 —— 投影上占满一行很有分量
-BANNER = [
-    "  ██████╗ ██╗  ██╗     ██████╗ ██████╗ ██████╗ ██╗██████╗ ",
-    " ██╔═══██╗██║  ██║    ██╔════╝██╔═══██╗██╔══██╗██║██╔══██╗",
-    " ██║   ██║███████║    ██║     ██║   ██║██████╔╝██║██║  ██║",
-    " ██║   ██║██╔══██║    ██║     ██║   ██║██╔══██╗██║██║  ██║",
-    " ╚██████╔╝██║  ██║    ╚██████╗╚██████╔╝██████╔╝██║██████╔╝",
-    "  ╚═════╝ ╚═╝  ╚═╝     ╚═════╝ ╚═════╝ ╚═════╝ ╚═╝╚═════╝ ",
-]
+#: 分隔线。**不用框** —— 框在终端里对不齐就显业余，而且空框像「里面没东西」。
+#: 横线只分隔，不围合。
+RULE = "─" * W
 
 
 def w(s: str) -> int:
@@ -86,30 +80,29 @@ def rule(ch: str = "─", color: str = DIM) -> str:
 
 
 def step_header(no: int, total: int, title: str, accent: str = CYAN) -> None:
-    """步骤标题：一个带边框的横条。"""
+    """步骤标题：左对齐 + 细横线，不围框。
+
+    `1 / 4` 用暗色，标题用亮色 —— 视线先落在「做什么」上，不是序号。
+    """
     print()
-    print(f"{accent}{BOLD}┌{'─' * W}┐{OFF}")
-    label = f"{no} / {total}"
-    line = f" {label}   {title}"
-    print(f"{accent}{BOLD}│{OFF}{BOLD}{line}{' ' * max(0, W - w(line))}{accent}│{OFF}")
-    print(f"{accent}{BOLD}└{'─' * W}┘{OFF}")
+    print(f"{DIM}{RULE}{OFF}")
+    print()
+    print(f"  {DIM}{no} / {total}{OFF}    {BOLD}{title}{OFF}")
     print()
 
 
 def verdict_box(word: str, why: str, ok: bool) -> None:
-    """大号判定框 —— 这是整段演示的「结论镜头」。"""
+    """结论：一条竖线 + 大字 + 一句解释。
+
+    只占 3 行 —— 之前堆了 10 行竖条，空占地方，看着像没填完的表格。
+    """
     color = GREEN if ok else RED
     mark = "✓" if ok else "✗"
     print()
-    print(f"{color}{BOLD}┏{'━' * W}┓{OFF}")
-    print(f"{color}{BOLD}┃{OFF}{' ' * W}{color}{BOLD}┃{OFF}")
-    print(f"{color}{BOLD}┃{OFF}{color}{BOLD}{center(mark)}{OFF}{color}{BOLD}┃{OFF}")
-    print(f"{color}{BOLD}┃{OFF}{color}{BOLD}{center('  '.join(word))}{OFF}{color}{BOLD}┃{OFF}")
-    print(f"{color}{BOLD}┃{OFF}{color}{BOLD}{center(mark)}{OFF}{color}{BOLD}┃{OFF}")
-    print(f"{color}{BOLD}┃{OFF}{' ' * W}{color}{BOLD}┃{OFF}")
-    print(f"{color}{BOLD}┃{OFF}{DIM}{center(why)}{OFF}{color}{BOLD}┃{OFF}")
-    print(f"{color}{BOLD}┃{OFF}{' ' * W}{color}{BOLD}┃{OFF}")
-    print(f"{color}{BOLD}┗{'━' * W}┛{OFF}")
+    print(f"{DIM}{RULE}{OFF}")
+    print()
+    print(f"  {color}{BOLD}▌  {mark}   {'  '.join(word)}{OFF}")
+    print(f"  {color}{BOLD}▌{OFF}      {DIM}{why}{OFF}")
     print()
 
 
@@ -172,7 +165,7 @@ def colourise(s: str) -> str:
 
 def stream(args: list[str], *, keep_all: bool = False) -> tuple[int, list[str]]:
     """流式执行：命令先打出来，输出一行一行冒出来，边冒边过滤上色。"""
-    print(f"{BLUE}$ {printed_cmd(args)}{OFF}")
+    print(f"  {BLUE}$ {printed_cmd(args)}{OFF}")
     print()
 
     env = dict(os.environ)
@@ -198,7 +191,7 @@ def stream(args: list[str], *, keep_all: bool = False) -> tuple[int, list[str]]:
             if "::" in s and ".py" in s.split("::")[0]:
                 s = s.split("::", 1)[1]
             kept.append(s)
-            print("  " + colourise(s[:112]))
+            print("    " + colourise(s[:112]))
         code = proc.wait(timeout=300)
         return code, kept
     except subprocess.TimeoutExpired:
@@ -215,12 +208,11 @@ def stream(args: list[str], *, keep_all: bool = False) -> tuple[int, list[str]]:
 def main() -> int:
     clear()
     print()
-    print(f"{CYAN}{BOLD}")
-    for line in BANNER:
-        print(center(line, W + 4))
-    print(f"{OFF}")
     print()
-    print(f"{BOLD}{center('有未解决的异议，就锁不上')}{OFF}")
+    print(f"  {BOLD}OH-CoBid{OFF}")
+    print(f"  {DIM}面向 OpenHarmony 的多 Agent 自主协商系统{OFF}")
+    print()
+    print(f"  {BOLD}有未解决的异议，就锁不上{OFF}")
     print()
     print()
     pause("  ▶ 按回车开始 ")
@@ -278,9 +270,9 @@ def main() -> int:
 
     clear()
     print()
+    print(f"{DIM}{RULE}{OFF}")
     print()
-    print(f"{BOLD}{center('演示结束')}{OFF}")
-    print()
+    print(f"  {BOLD}演示结束{OFF}")
     print()
     pause("  ▶ 按回车退出 ")
     return 0
