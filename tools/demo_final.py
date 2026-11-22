@@ -224,7 +224,7 @@ def main() -> int:
 
     for i, (title, answer, _, ok) in enumerate(steps, 1):
         clear()
-        step_header(i, 4, title, GREEN if ok else RED)
+        step_header(i, 5, title, GREEN if ok else RED)
         t0 = time.time()
         code, kept = stream([PY, "tools/demo_live.py", "--judge",
                              "--task", TASK, "--answer", answer])
@@ -250,7 +250,7 @@ def main() -> int:
     ]
     for j, (title, path, note) in enumerate(tests, 3):
         clear()
-        step_header(j, 4, title, CYAN)
+        step_header(j, 5, title, CYAN)
         print(f"{DIM}  {note}{OFF}")
         print()
         t0 = time.time()
@@ -266,7 +266,19 @@ def main() -> int:
         if code != 0:
             print(f"{YELLOW}  （这一步没跑出来，按回车继续）{OFF}")
             print()
-        pause("  ▶ 按回车" + ("进入下一步 " if j < 4 else "结束 "))
+        pause("  ▶ 按回车进入下一步 ")
+
+    # 第 5 步：异议生命周期。**这是核心机制，前四步一步都没演到它。**
+    clear()
+    step_header(5, 5, "一条异议走完它的一生", CYAN)
+    print(f"  {DIM}调用 tools/demo_lifecycle.py，跑的是真的状态机{OFF}")
+    print()
+    code, _ = stream([PY, "tools/demo_lifecycle.py", "--no-pause"], keep_all=True)
+    print()
+    if code != 0:
+        print(f"{YELLOW}  （这一步没跑出来，按回车继续）{OFF}")
+        print()
+    pause("  ▶ 按回车结束 ")
 
     clear()
     print()
