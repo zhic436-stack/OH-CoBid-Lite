@@ -3,7 +3,7 @@
 
 # OH-CoBid-Lite
 
-面向 OpenHarmony 的多 Agent 自主协商系统<br><sub>信任来自「有未解决的异议就锁不上」</sub>
+面向 OpenHarmony 的多 Agent 自主协商系统<br><sub>信任来自「先解决异议，再放行」</sub>
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE) [![Python](https://img.shields.io/badge/python-3.10%2B-green)]() [![Platform](https://img.shields.io/badge/OpenHarmony-7.0.0.105-blueviolet)]()
 [![Tests](https://img.shields.io/badge/tests-889-orange)]() [![Gates](https://img.shields.io/badge/gates-54_zeroAPI-lightgrey)]()

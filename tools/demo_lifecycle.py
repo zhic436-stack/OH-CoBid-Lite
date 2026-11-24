@@ -102,7 +102,7 @@ def main(argv: list[str]) -> int:
     obj.transition(S.VALIDATED)
     line("③", S.VALIDATED, "核验通过 —— 这条反对成立，开始挡路", RED)
     print()
-    print(f"{RED}{BOLD}此刻锁不上{OFF}{DIM} —— 有一条成立的异议还挂着{OFF}")
+    print(f"{RED}{BOLD}此刻不放行{OFF}{DIM} —— 有一条成立的异议还挂着{OFF}")
     print()
     if interactive:
         try:
@@ -115,7 +115,7 @@ def main(argv: list[str]) -> int:
     obj.transition(S.ARCHIVED, exit_reason=ExitReason.RESOLVED)
     line("⑤", S.ARCHIVED, "归档。留痕，但不再挡路")
     print()
-    ok_block("可以锁", "那条异议已经走到「解决」，不再阻断", True)
+    ok_block("放行", "那条异议已经走到「解决」，不再阻断", True)
 
     # ---- 镜头 2：停在成立 ----
     print(f"{DIM}{RULE}{OFF}")
@@ -128,7 +128,7 @@ def main(argv: list[str]) -> int:
     blocked = blocks_lock(stuck)
     line("③", S.VALIDATED, "核验通过，但没人去改", RED)
     print()
-    ok_block("锁不上", "1 条未解决的阻断性异议", False)
+    ok_block("不放行", "1 条未解决的阻断性异议", False)
     print(f"{DIM}（代码里查的是 {BOLD}blocks_lock{OFF}{DIM}，返回 {BOLD}{blocked}{OFF}{DIM}）{OFF}")
 
     # ---- 镜头 3：归档不可复活 ----

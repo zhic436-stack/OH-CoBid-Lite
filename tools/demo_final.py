@@ -237,9 +237,9 @@ def main() -> int:
             pause("  ▶ 按回车进入下一步 ")
             continue
         if ok:
-            verdict_box("可以锁", "没有未解决的异议", True)
+            verdict_box("放行", "没有未解决的异议", True)
         else:
-            verdict_box("锁不上", "2 条未解决的阻断性异议", False)
+            verdict_box("不放行", "2 条未解决的阻断性异议", False)
         pause("  ▶ 按回车进入下一步 ")
 
     tests = [

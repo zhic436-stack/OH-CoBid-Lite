@@ -160,8 +160,8 @@ def run_once(task: dict, answer_text: str, label: str,
         else:
             print(f"      · [{mark}] {o.source_agent}: {o.claim[:56]}")
             print(f"        证据 {o.evidence_ref}  严重度 {o.severity}")
-    lock = "可以" if rec.lock_allowed else "不可以"
-    print(f"    能否锁定       {lock}" if judge else f"    **能否锁定     {lock}**")
+    lock = "放行" if rec.lock_allowed else "不放行"
+    print(f"    能否放行       {lock}" if judge else f"    **能否锁定     {lock}**")
     if not rec.lock_allowed:
         print(f"      原因：{rec.unresolved_at_lock} 条未解决的阻断性异议")
     print()

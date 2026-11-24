@@ -248,9 +248,21 @@ def case_ohos_tasks() -> tuple[bool, str]:
 
 
 def case_declared_counts() -> tuple[bool, str]:
+    """把某处声明的字符数改成一个明显错的，看闸门会不会红。
+
+    **2026-11-24**：原来硬编码 `实际 135 字符`。我改了正文口径之后
+    那个数变成 133，替换就成了空操作，闸门自然不会红 ——
+    **注入样本不贴合，不是闸门瞎了。**（这是第四次踩同一个坑。）
+    改成正则匹配"第一个声明的数字"，字数怎么变都能注入。
+    """
+    import re as _re
+
+    def mutate(text: str) -> str:
+        return _re.sub(r"实际 (\d+) 字符", "实际 9999 字符", text, count=1)
+
     return _mutate_in_place(
         "deliverables/报名文案-多长度.md",
-        lambda text: text.replace("实际 135 字符", "实际 9999 字符", 1),
+        mutate,
         [PY, "tools/check_declared_counts.py", "--strict"],
         expect_in_output="9999")
 
