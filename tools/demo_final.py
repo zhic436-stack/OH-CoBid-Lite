@@ -212,7 +212,7 @@ def main() -> int:
     print(f"  {BOLD}OH-CoBid{OFF}")
     print(f"  {DIM}面向 OpenHarmony 的多 Agent 自主协商系统{OFF}")
     print()
-    print(f"  {BOLD}有未解决的异议，就锁不上{OFF}")
+    print(f"  {BOLD}先解决异议，再放行{OFF}")
     print()
     print()
     pause("  ▶ 按回车开始 ")
