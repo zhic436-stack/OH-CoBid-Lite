@@ -131,7 +131,43 @@ def clear() -> None:
     os.system("cls" if os.name == "nt" else "clear")
 
 
+def drain_keys() -> int:
+    """清掉缓冲区里已经按下的键，返回清掉了几个。
+
+    ## 为什么需要
+
+    演示某几步要跑两三秒（pytest）。这几秒里讲者如果手滑多按了一下回车，
+    那一击不会消失 —— 它会留在 stdin 缓冲区里，
+    等下一个 `input()` 起来时被立刻消费掉，于是**整屏被跳过**，
+    讲者失去那段介绍时间。
+
+    2026-11-26 现场演练时发现。清掉缓冲就解决了。
+
+    只清「已经按下的」，不等待新按键 —— 清空之后 `input()` 仍然会正常阻塞。
+    """
+    n = 0
+    if os.name == "nt":
+        import msvcrt
+        while msvcrt.kbhit():
+            msvcrt.getwch()
+            n += 1
+        return n
+    # POSIX：非阻塞读走 stdin 里排队的东西
+    try:
+        import select
+        while select.select([sys.stdin], [], [], 0)[0]:
+            sys.stdin.readline()
+            n += 1
+    except Exception:
+        pass
+    return n
+
+
 def pause(prompt: str = "  ▶ 按回车继续 ") -> None:
+    # 先清掉运行期间误按的键，否则下一个提示会立刻被跳过
+    drained = drain_keys()
+    if drained:
+        print(f"{DIM}（已忽略 {drained} 次误按）{OFF}")
     try:
         input(f"{DIM}{prompt}{OFF}")
     except (EOFError, KeyboardInterrupt):
