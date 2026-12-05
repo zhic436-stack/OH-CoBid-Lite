@@ -1,0 +1,75 @@
+{
+  "task_id": "hard_lin_02",
+  "method": "G0_single_gate",
+  "seed": 3,
+  "input": {
+    "task_id": "hard_lin_02",
+    "category": "constraint",
+    "prompt": "甲每小时完成 a 件，乙每小时完成 b 件（两人的效率是常数）。已知：\n  甲工作 90 分钟、乙工作 150 分钟，合计完成 5 件；\n  甲工作 3 小时、乙工作 1 小时，合计完成 6 件。\n求 a 与 b，只输出 JSON 对象，键为 a/b。"
+  },
+  "expected": {
+    "a": 1.6666666666666667,
+    "b": 1.0
+  },
+  "result": {
+    "method": "G0_single_gate",
+    "task_id": "hard_lin_02",
+    "answer_text": "{\"a\": 1.5, \"b\": 1}",
+    "selected_agent": "agent_A",
+    "decision": "lock_disputed",
+    "statuses": {
+      "validator": "objection"
+    },
+    "trace": [
+      "agent_A（设备 device_agent_A）独立作答",
+      "校验器：不通过 —— 约束不成立: eq1（左边 4.75，右边 5）",
+      "门控决策：lock_disputed",
+      "LLM 调用耗时 1308.2 ms"
+    ],
+    "error": null
+  },
+  "messages": [
+    "agent_A（设备 device_agent_A）独立作答",
+    "校验器：不通过 —— 约束不成立: eq1（左边 4.75，右边 5）",
+    "门控决策：lock_disputed",
+    "LLM 调用耗时 1308.2 ms"
+  ],
+  "metrics": {
+    "method": "G0_single_gate",
+    "task_id": "hard_lin_02",
+    "category": "constraint",
+    "seed": 3,
+    "correct": false,
+    "error_kind": "F4_verifiable",
+    "quality_reason": "约束不成立: eq1（左边 4.75，右边 5）",
+    "error_detected": true,
+    "self_prove_ok": false,
+    "self_prove_kind": "self_proved",
+    "self_prove_reason": "代入 eq1 得 4.75，应为 5.0",
+    "messages_sent": 0,
+    "messages_received": 0,
+    "bytes_sent": 0,
+    "bytes_received": 0,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": null,
+    "llm_calls": 1,
+    "input_tokens": 139,
+    "output_tokens": 14,
+    "duration_ms": 1308.2523001357913,
+    "selected_agent": "agent_A",
+    "decision": "lock_disputed",
+    "objection_count": 1,
+    "total_tokens": 153,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "33dc965",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

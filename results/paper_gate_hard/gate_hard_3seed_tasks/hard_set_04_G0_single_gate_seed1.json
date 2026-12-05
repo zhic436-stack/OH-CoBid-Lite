@@ -1,0 +1,79 @@
+{
+  "task_id": "hard_set_04",
+  "method": "G0_single_gate",
+  "seed": 1,
+  "input": {
+    "task_id": "hard_set_04",
+    "category": "set",
+    "prompt": "【答案格式】只输出一个 JSON 对象：{\"conflicts\": [[冲突的两个会议名]]}，不要写过程。\n日程：设计评审 09:30-10:30、开发同步 10:15-11:00、客户电话 11:30-12:00。找出所有时间重叠的会议对。"
+  },
+  "expected": {
+    "conflicts": [
+      [
+        "开发同步",
+        "设计评审"
+      ]
+    ]
+  },
+  "result": {
+    "method": "G0_single_gate",
+    "task_id": "hard_set_04",
+    "answer_text": "{\"conflicts\": [[\"设计评审\", \"开发同步\"]]}",
+    "selected_agent": "agent_A",
+    "decision": "lock_disputed",
+    "statuses": {
+      "validator": "objection"
+    },
+    "trace": [
+      "agent_A（设备 device_agent_A）独立作答",
+      "校验器：不通过 —— 字段不匹配: ['conflicts']",
+      "门控决策：lock_disputed",
+      "LLM 调用耗时 998.9 ms"
+    ],
+    "error": null
+  },
+  "messages": [
+    "agent_A（设备 device_agent_A）独立作答",
+    "校验器：不通过 —— 字段不匹配: ['conflicts']",
+    "门控决策：lock_disputed",
+    "LLM 调用耗时 998.9 ms"
+  ],
+  "metrics": {
+    "method": "G0_single_gate",
+    "task_id": "hard_set_04",
+    "category": "set",
+    "seed": 1,
+    "correct": false,
+    "error_kind": "F4_verifiable",
+    "quality_reason": "字段不匹配: ['conflicts']",
+    "error_detected": true,
+    "self_prove_ok": false,
+    "self_prove_kind": "unprovable",
+    "self_prove_reason": "未知类别 'set'，没有自证规则",
+    "messages_sent": 0,
+    "messages_received": 0,
+    "bytes_sent": 0,
+    "bytes_received": 0,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": null,
+    "llm_calls": 1,
+    "input_tokens": 126,
+    "output_tokens": 15,
+    "duration_ms": 998.9591999910772,
+    "selected_agent": "agent_A",
+    "decision": "lock_disputed",
+    "objection_count": 1,
+    "total_tokens": 141,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "33dc965",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

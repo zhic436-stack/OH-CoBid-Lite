@@ -1,0 +1,85 @@
+{
+  "task_id": "hard_knap_03",
+  "method": "G3_ohcobid_full",
+  "seed": 1,
+  "input": {
+    "task_id": "hard_knap_03",
+    "category": "knapsack",
+    "prompt": "【答案格式】只输出一个 JSON 对象：{\"value\": <整数>, \"items\": [<选中的物品名>]}，不要写过程。\n有一个容量 20 的背包，物品如下（名称/占用/价值）：A 12/40、B 7/25、C 5/16、D 9/33。请输出能装下的最优物品**名称列表**（JSON 数组）。"
+  },
+  "expected": 65,
+  "result": {
+    "method": "G3_ohcobid_full",
+    "task_id": "hard_knap_03",
+    "answer_text": "{\"value\": 74, \"items\": [\"B\", \"C\", \"D\"]}",
+    "selected_agent": "agent_A",
+    "decision": "lock_disputed",
+    "statuses": {
+      "agent_B": "objection",
+      "agent_C": "objection"
+    },
+    "trace": [
+      "Bid agent_A = 1.0000",
+      "Bid agent_B = 0.5250",
+      "Bid agent_C = 0.7376",
+      "Score agent_A = 1.7000",
+      "Score agent_B = 0.7858",
+      "Score agent_C = 1.2171",
+      "Allocation -> agent_A",
+      "Cross-check agent_B -> objection",
+      "Cross-check agent_C -> objection",
+      "Lock -> lock_disputed"
+    ],
+    "error": null
+  },
+  "messages": [
+    "Bid agent_A = 1.0000",
+    "Bid agent_B = 0.5250",
+    "Bid agent_C = 0.7376",
+    "Score agent_A = 1.7000",
+    "Score agent_B = 0.7858",
+    "Score agent_C = 1.2171",
+    "Allocation -> agent_A",
+    "Cross-check agent_B -> objection",
+    "Cross-check agent_C -> objection",
+    "Lock -> lock_disputed"
+  ],
+  "metrics": {
+    "method": "G3_ohcobid_full",
+    "task_id": "hard_knap_03",
+    "category": "knapsack",
+    "seed": 1,
+    "correct": false,
+    "error_kind": "F1_schema",
+    "quality_reason": "答案必须是 JSON 数组",
+    "error_detected": true,
+    "self_prove_ok": false,
+    "self_prove_kind": "self_proved",
+    "self_prove_reason": "超出容量：21 > 20",
+    "messages_sent": 8,
+    "messages_received": 12,
+    "bytes_sent": 1782,
+    "bytes_received": 2833,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": 0.06483336134503286,
+    "llm_calls": 1,
+    "input_tokens": 146,
+    "output_tokens": 19,
+    "duration_ms": 731.1066999100149,
+    "selected_agent": "agent_A",
+    "decision": "lock_disputed",
+    "objection_count": 2,
+    "total_tokens": 165,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "33dc965",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

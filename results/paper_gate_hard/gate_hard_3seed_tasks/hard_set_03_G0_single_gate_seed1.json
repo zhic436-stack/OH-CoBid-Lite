@@ -1,0 +1,75 @@
+{
+  "task_id": "hard_set_03",
+  "method": "G0_single_gate",
+  "seed": 1,
+  "input": {
+    "task_id": "hard_set_03",
+    "category": "set",
+    "prompt": "A 组成员：刘敏、张伟、李娜、王强、陈静。\nB 组成员：周涛、李娜、赵磊、陈静。\n请输出一个 JSON 数组：两组成员**都有**的人名（按字典序），不要写过程。"
+  },
+  "expected": [
+    "李娜",
+    "陈静"
+  ],
+  "result": {
+    "method": "G0_single_gate",
+    "task_id": "hard_set_03",
+    "answer_text": "[\"李娜\",\"陈静\"]",
+    "selected_agent": "agent_A",
+    "decision": "lock",
+    "statuses": {
+      "validator": "pass"
+    },
+    "trace": [
+      "agent_A（设备 device_agent_A）独立作答",
+      "校验器：通过 —— None",
+      "门控决策：lock",
+      "LLM 调用耗时 960.7 ms"
+    ],
+    "error": null
+  },
+  "messages": [
+    "agent_A（设备 device_agent_A）独立作答",
+    "校验器：通过 —— None",
+    "门控决策：lock",
+    "LLM 调用耗时 960.7 ms"
+  ],
+  "metrics": {
+    "method": "G0_single_gate",
+    "task_id": "hard_set_03",
+    "category": "set",
+    "seed": 1,
+    "correct": true,
+    "error_kind": null,
+    "quality_reason": null,
+    "error_detected": null,
+    "self_prove_ok": false,
+    "self_prove_kind": "unprovable",
+    "self_prove_reason": "未知类别 'set'，没有自证规则",
+    "messages_sent": 0,
+    "messages_received": 0,
+    "bytes_sent": 0,
+    "bytes_received": 0,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": null,
+    "llm_calls": 1,
+    "input_tokens": 115,
+    "output_tokens": 7,
+    "duration_ms": 960.8127998653799,
+    "selected_agent": "agent_A",
+    "decision": "lock",
+    "objection_count": 0,
+    "total_tokens": 122,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "33dc965",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

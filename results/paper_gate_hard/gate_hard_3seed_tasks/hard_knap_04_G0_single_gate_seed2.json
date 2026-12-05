@@ -1,0 +1,72 @@
+{
+  "task_id": "hard_knap_04",
+  "method": "G0_single_gate",
+  "seed": 2,
+  "input": {
+    "task_id": "hard_knap_04",
+    "category": "knapsack",
+    "prompt": "【答案格式】只输出一个 JSON 对象：{\"value\": <整数>, \"items\": [<选中的物品名>]}，不要写过程。\n预算 18。项目如下（名称/花费/收益）：P 6/20、Q 8/26、R 4/11、S 10/34。请输出收益最优的项目**名称列表**（JSON 数组）。"
+  },
+  "expected": 60,
+  "result": {
+    "method": "G0_single_gate",
+    "task_id": "hard_knap_04",
+    "answer_text": "{\"value\": 71, \"items\": [\"Q\", \"R\", \"S\"]}",
+    "selected_agent": "agent_A",
+    "decision": "lock_disputed",
+    "statuses": {
+      "validator": "objection"
+    },
+    "trace": [
+      "agent_A（设备 device_agent_A）独立作答",
+      "校验器：不通过 —— 答案必须是 JSON 数组",
+      "门控决策：lock_disputed",
+      "LLM 调用耗时 966.9 ms"
+    ],
+    "error": null
+  },
+  "messages": [
+    "agent_A（设备 device_agent_A）独立作答",
+    "校验器：不通过 —— 答案必须是 JSON 数组",
+    "门控决策：lock_disputed",
+    "LLM 调用耗时 966.9 ms"
+  ],
+  "metrics": {
+    "method": "G0_single_gate",
+    "task_id": "hard_knap_04",
+    "category": "knapsack",
+    "seed": 2,
+    "correct": false,
+    "error_kind": "F1_schema",
+    "quality_reason": "答案必须是 JSON 数组",
+    "error_detected": true,
+    "self_prove_ok": false,
+    "self_prove_kind": "self_proved",
+    "self_prove_reason": "超出容量：22 > 18",
+    "messages_sent": 0,
+    "messages_received": 0,
+    "bytes_sent": 0,
+    "bytes_received": 0,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": null,
+    "llm_calls": 1,
+    "input_tokens": 140,
+    "output_tokens": 19,
+    "duration_ms": 966.9941000174731,
+    "selected_agent": "agent_A",
+    "decision": "lock_disputed",
+    "objection_count": 1,
+    "total_tokens": 159,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "33dc965",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

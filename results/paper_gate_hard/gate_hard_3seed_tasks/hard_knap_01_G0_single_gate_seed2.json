@@ -1,0 +1,72 @@
+{
+  "task_id": "hard_knap_01",
+  "method": "G0_single_gate",
+  "seed": 2,
+  "input": {
+    "task_id": "hard_knap_01",
+    "category": "resource",
+    "prompt": "预算上限 50 单位。五个项目各自（名称, 收益, 成本）：(alpha, 60, 10)、(beta, 100, 20)、(gamma, 120, 30)、(delta, 80, 20)、(eps, 55, 10)。每个项目最多选一次，求总成本不超过预算时收益总和的最大值，并只输出达到该最大值的项目名 JSON 数组（顺序不限）。"
+  },
+  "expected": 240,
+  "result": {
+    "method": "G0_single_gate",
+    "task_id": "hard_knap_01",
+    "answer_text": "[\"beta\", \"gamma\", \"delta\"]",
+    "selected_agent": "agent_A",
+    "decision": "lock_disputed",
+    "statuses": {
+      "validator": "objection"
+    },
+    "trace": [
+      "agent_A（设备 device_agent_A）独立作答",
+      "校验器：不通过 —— 超出容量限制: 70 > 50",
+      "门控决策：lock_disputed",
+      "LLM 调用耗时 732.4 ms"
+    ],
+    "error": null
+  },
+  "messages": [
+    "agent_A（设备 device_agent_A）独立作答",
+    "校验器：不通过 —— 超出容量限制: 70 > 50",
+    "门控决策：lock_disputed",
+    "LLM 调用耗时 732.4 ms"
+  ],
+  "metrics": {
+    "method": "G0_single_gate",
+    "task_id": "hard_knap_01",
+    "category": "resource",
+    "seed": 2,
+    "correct": false,
+    "error_kind": "F4_verifiable",
+    "quality_reason": "超出容量限制: 70 > 50",
+    "error_detected": true,
+    "self_prove_ok": false,
+    "self_prove_kind": "self_proved",
+    "self_prove_reason": "超出容量：70 > 50",
+    "messages_sent": 0,
+    "messages_received": 0,
+    "bytes_sent": 0,
+    "bytes_received": 0,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": null,
+    "llm_calls": 1,
+    "input_tokens": 150,
+    "output_tokens": 9,
+    "duration_ms": 732.4263001792133,
+    "selected_agent": "agent_A",
+    "decision": "lock_disputed",
+    "objection_count": 1,
+    "total_tokens": 159,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "33dc965",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

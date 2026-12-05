@@ -1,0 +1,91 @@
+{
+  "task_id": "hard_math_01",
+  "method": "G4_objection_loop",
+  "seed": 1,
+  "input": {
+    "task_id": "hard_math_01",
+    "category": "math",
+    "prompt": "【答案格式】只输出一个 JSON 对象：{\"answer\": <整数>}，不要写计算过程。\n某仓库有两批货物，A 批 437 件、B 批 913 件。对每一批，先按 3:7 的比例算出其中的「合格候选」数量（合格候选 = 该批件数 × 3/(3+7)），再把两批的合格候选数各自四舍五入到整数后相加。问：两批合格候选数合计是多少？**只输出最终那个整数本身，不要写任何计算过程或中间数字**。"
+  },
+  "expected": {
+    "answer": 405
+  },
+  "result": {
+    "method": "G4_objection_loop",
+    "task_id": "hard_math_01",
+    "answer_text": "{\"answer\": 405}",
+    "selected_agent": "agent_C",
+    "decision": "lock",
+    "statuses": {
+      "agent_A": "pass",
+      "agent_B": "pass"
+    },
+    "trace": [
+      "Bid agent_A = 0.9772",
+      "Bid agent_B = 0.5077",
+      "Bid agent_C = 0.8211",
+      "Score agent_A = 1.6741",
+      "Score agent_B = 0.7423",
+      "Score agent_C = 1.3106",
+      "Allocation -> agent_C（探索配额）",
+      "Cross-check agent_A -> pass",
+      "Cross-check agent_B -> pass",
+      "Lock -> lock",
+      "VDR 无异议，直接沿用 G3 决策",
+      "VDR detected=0 resolved=0 unresolved=0 disputed=0 rounds=0 attempts=0 rate=n/a"
+    ],
+    "error": null
+  },
+  "messages": [
+    "Bid agent_A = 0.9772",
+    "Bid agent_B = 0.5077",
+    "Bid agent_C = 0.8211",
+    "Score agent_A = 1.6741",
+    "Score agent_B = 0.7423",
+    "Score agent_C = 1.3106",
+    "Allocation -> agent_C（探索配额）",
+    "Cross-check agent_A -> pass",
+    "Cross-check agent_B -> pass",
+    "Lock -> lock",
+    "VDR 无异议，直接沿用 G3 决策",
+    "VDR detected=0 resolved=0 unresolved=0 disputed=0 rounds=0 attempts=0 rate=n/a"
+  ],
+  "metrics": {
+    "method": "G4_objection_loop",
+    "task_id": "hard_math_01",
+    "category": "math",
+    "seed": 1,
+    "correct": true,
+    "error_kind": null,
+    "quality_reason": null,
+    "error_detected": null,
+    "self_prove_ok": false,
+    "self_prove_kind": "unprovable",
+    "self_prove_reason": "metadata 缺 operands/operator，无法重算",
+    "messages_sent": 4,
+    "messages_received": 8,
+    "bytes_sent": 841,
+    "bytes_received": 1866,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": 0.03172492142766714,
+    "llm_calls": 1,
+    "input_tokens": 184,
+    "output_tokens": 6,
+    "duration_ms": 858.1583998166025,
+    "selected_agent": "agent_C",
+    "decision": "lock",
+    "objection_count": 0,
+    "total_tokens": 190,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "33dc965",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

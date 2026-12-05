@@ -1,0 +1,95 @@
+{
+  "task_id": "hard_json_02",
+  "method": "G4_objection_loop",
+  "seed": 2,
+  "input": {
+    "task_id": "hard_json_02",
+    "category": "extraction",
+    "prompt": "根据下面的采购单计算并只输出 JSON 对象，键为 servers_total / switches_total / storage_total / discount_applied / grand_total（单位元，整数）：\n\n采购单：\n  服务器 A × 4 台，单价 12,800 元；\n  交换机 B × 2 台，单价 3,450 元；\n  存储 C × 1 套，单价 56,000 元。\n折扣：服务器与交换机合计满 50,000 元减 3,000 元；存储不参与折扣。"
+  },
+  "expected": {
+    "servers_total": 51200,
+    "switches_total": 6900,
+    "storage_total": 56000,
+    "discount_applied": 3000,
+    "grand_total": 111100
+  },
+  "result": {
+    "method": "G4_objection_loop",
+    "task_id": "hard_json_02",
+    "answer_text": "{\"servers_total\":51200,\"switches_total\":6900,\"storage_total\":56000,\"discount_applied\":3000,\"grand_total\":111100}",
+    "selected_agent": "agent_A",
+    "decision": "lock",
+    "statuses": {
+      "agent_B": "pass",
+      "agent_C": "pass"
+    },
+    "trace": [
+      "Bid agent_A = 1.0000",
+      "Bid agent_B = 0.5114",
+      "Bid agent_C = 0.6970",
+      "Score agent_A = 1.7000",
+      "Score agent_B = 0.7708",
+      "Score agent_C = 1.0757",
+      "Allocation -> agent_A",
+      "Cross-check agent_B -> pass",
+      "Cross-check agent_C -> pass",
+      "Lock -> lock",
+      "VDR 无异议，直接沿用 G3 决策",
+      "VDR detected=0 resolved=0 unresolved=0 disputed=0 rounds=0 attempts=0 rate=n/a"
+    ],
+    "error": null
+  },
+  "messages": [
+    "Bid agent_A = 1.0000",
+    "Bid agent_B = 0.5114",
+    "Bid agent_C = 0.6970",
+    "Score agent_A = 1.7000",
+    "Score agent_B = 0.7708",
+    "Score agent_C = 1.0757",
+    "Allocation -> agent_A",
+    "Cross-check agent_B -> pass",
+    "Cross-check agent_C -> pass",
+    "Lock -> lock",
+    "VDR 无异议，直接沿用 G3 决策",
+    "VDR detected=0 resolved=0 unresolved=0 disputed=0 rounds=0 attempts=0 rate=n/a"
+  ],
+  "metrics": {
+    "method": "G4_objection_loop",
+    "task_id": "hard_json_02",
+    "category": "extraction",
+    "seed": 2,
+    "correct": true,
+    "error_kind": null,
+    "quality_reason": null,
+    "error_detected": null,
+    "self_prove_ok": false,
+    "self_prove_kind": "unprovable",
+    "self_prove_reason": "未知类别 'extraction'，没有自证规则",
+    "messages_sent": 4,
+    "messages_received": 8,
+    "bytes_sent": 938,
+    "bytes_received": 2060,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": 0.05287496605888009,
+    "llm_calls": 1,
+    "input_tokens": 172,
+    "output_tokens": 35,
+    "duration_ms": 881.6591999493539,
+    "selected_agent": "agent_A",
+    "decision": "lock",
+    "objection_count": 0,
+    "total_tokens": 207,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "33dc965",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "task_id": "hard_lin_03",
+  "method": "G4_objection_loop",
+  "seed": 2,
+  "input": {
+    "task_id": "hard_lin_03",
+    "category": "linear",
+    "prompt": "【答案格式】只输出一个 JSON 对象：{\"x\": <数字>, \"y\": <数字>, \"z\": <数字>}，不要写过程。\n求解方程组：\n3x - y + 2z = 9\nx + 4y - 2z = 1\n2x + 3y + z = 14"
+  },
+  "expected": {
+    "x": 0.5200000000000005,
+    "y": 2.6399999999999997,
+    "z": 5.039999999999999
+  },
+  "result": {
+    "method": "G4_objection_loop",
+    "task_id": "hard_lin_03",
+    "answer_text": "{\"x\": 2, \"y\": 3, \"z\": 3}",
+    "selected_agent": "agent_B",
+    "decision": "lock_disputed",
+    "statuses": {
+      "agent_A": "objection",
+      "agent_C": "objection"
+    },
+    "trace": [
+      "Bid agent_A = 0.8673",
+      "Bid agent_B = 0.5775",
+      "Bid agent_C = 0.7628",
+      "Score agent_A = 1.4537",
+      "Score agent_B = 0.8311",
+      "Score agent_C = 1.2455",
+      "Allocation -> agent_B（探索配额）",
+      "Cross-check agent_A -> objection",
+      "Cross-check agent_C -> objection",
+      "Lock -> lock_disputed",
+      "VDR 修正 -> agent_B 针对 O836f801597",
+      "Cross-check agent_A -> objection",
+      "Cross-check agent_C -> objection",
+      "VDR 再验证 -> 不通过",
+      "VDR Lock -> lock_disputed",
+      "VDR detected=2 resolved=0 unresolved=2 disputed=0 rounds=1 attempts=1 rate=0.0000"
+    ],
+    "error": null
+  },
+  "messages": [
+    "Bid agent_A = 0.8673",
+    "Bid agent_B = 0.5775",
+    "Bid agent_C = 0.7628",
+    "Score agent_A = 1.4537",
+    "Score agent_B = 0.8311",
+    "Score agent_C = 1.2455",
+    "Allocation -> agent_B（探索配额）",
+    "Cross-check agent_A -> objection",
+    "Cross-check agent_C -> objection",
+    "Lock -> lock_disputed",
+    "VDR 修正 -> agent_B 针对 O836f801597",
+    "Cross-check agent_A -> objection",
+    "Cross-check agent_C -> objection",
+    "VDR 再验证 -> 不通过",
+    "VDR Lock -> lock_disputed",
+    "VDR detected=2 resolved=0 unresolved=2 disputed=0 rounds=1 attempts=1 rate=0.0000"
+  ],
+  "metrics": {
+    "method": "G4_objection_loop",
+    "task_id": "hard_lin_03",
+    "category": "linear",
+    "seed": 2,
+    "correct": false,
+    "error_kind": "F4_verifiable",
+    "quality_reason": "约束不成立: eq2（左边 8，右边 1）",
+    "error_detected": true,
+    "self_prove_ok": false,
+    "self_prove_kind": "self_proved",
+    "self_prove_reason": "代入 eq2 得 8.0，应为 1",
+    "messages_sent": 13,
+    "messages_received": 18,
+    "bytes_sent": 2945,
+    "bytes_received": 4213,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": 0.05276671921213468,
+    "llm_calls": 2,
+    "input_tokens": 298,
+    "output_tokens": 36,
+    "duration_ms": 2380.2170001436025,
+    "selected_agent": "agent_B",
+    "decision": "lock_disputed",
+    "objection_count": 2,
+    "total_tokens": 334,
+    "actual_llm_calls": 2,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "33dc965",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

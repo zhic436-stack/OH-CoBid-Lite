@@ -1,0 +1,157 @@
+{
+  "name": "g4_hard_3seed",
+  "registered_criteria": {
+    "declared": "跑之前登记，跑完不改",
+    "task_count": 30,
+    "seed_count": 1,
+    "expected_methods": [
+      "G3_ohcobid_full",
+      "G4_objection_loop"
+    ],
+    "expected_runs": 60,
+    "primary": "detected_and_resolved_rate > 0（G3 按定义为 0；机制存在的意义就是把它抬起来）",
+    "secondary": [
+      "lock_disputed 占比：G4 不高于 G3（注意 G4 口径更严格，下降含语义收紧成分）",
+      "mean_llm_calls：G4 <= 1.20（成本不许失控）"
+    ],
+    "guard": [
+      "undetected_error_rate：G4 不高于 G3（不许变差）",
+      "task_success_rate：只观察，不设硬目标（不宣称优于 G3）"
+    ]
+  },
+  "preflight": {
+    "ok": true,
+    "checks": [
+      {
+        "check": "护栏测试 tests/test_vdr_isolation.py 全过",
+        "ok": true,
+        "detail": "exit=0"
+      },
+      {
+        "check": "输出目录与 Phase 2-A 隔离",
+        "ok": true,
+        "detail": "D:\\OH-CoBid-Lite\\results\\paper_G4_hard"
+      },
+      {
+        "check": "输出目录不是 results 根",
+        "ok": true,
+        "detail": "D:\\OH-CoBid-Lite\\results\\paper_G4_hard"
+      },
+      {
+        "check": "方法集 = [G3_full, G4_objection_loop]",
+        "ok": true,
+        "detail": "G3_ohcobid_full,G4_objection_loop"
+      },
+      {
+        "check": "runs_expected = 60",
+        "ok": true,
+        "detail": "60"
+      }
+    ]
+  },
+  "vdr_totals": {
+    "detected": 0,
+    "resolved": 0,
+    "unresolved": 0,
+    "disputed": 0,
+    "attempts": 0,
+    "runs_with_objection": 0,
+    "detected_and_resolved_rate": null
+  },
+  "results": [
+    {
+      "criterion": "runs == 60",
+      "ok": false,
+      "detail": "runs=120"
+    },
+    {
+      "criterion": "主指标 detected_and_resolved_rate > 0",
+      "ok": false,
+      "detail": "rate=n/a  有异议的 run=0"
+    },
+    {
+      "criterion": "G4 未检出错误 <= G3",
+      "ok": true,
+      "detail": "G3=0.0 G4=0.0"
+    },
+    {
+      "criterion": "G4 mean_llm_calls <= 1.20",
+      "ok": false,
+      "detail": "G4=1.5833333333333333"
+    },
+    {
+      "criterion": "lock_disputed 占比（G3 -> G4）",
+      "ok": null,
+      "detail": "G3=None G4=None（口径不同，仅观察）"
+    },
+    {
+      "criterion": "成功率（只观察，不设硬目标）",
+      "ok": null,
+      "detail": "G3=0.4 G4=0.4166666666666667"
+    }
+  ],
+  "summary": {
+    "G3_ohcobid_full": {
+      "runs": 60,
+      "task_success_rate": 0.4,
+      "self_prove_judged": 24,
+      "self_prove_structure_only": 0,
+      "self_prove_unprovable": 36,
+      "self_prove_agreement": 1.0,
+      "self_prove_false_kill": 0,
+      "self_prove_miss": 0,
+      "error_rate": 0.6,
+      "undetected_error_rate": 0.0,
+      "undetected_error_ratio": 0.0,
+      "error_count": 36,
+      "undetected_error_count": 0,
+      "answer_error_rate": 0.6,
+      "execution_failure_rate": 0.0,
+      "answer_error_count": 36,
+      "execution_failure_count": 0,
+      "executed_runs": 60,
+      "task_success_rate_executed": 0.4,
+      "mean_llm_calls_executed": 1,
+      "mean_total_tokens_executed": 157.9,
+      "mean_duration_ms_executed": 856.6772733504573,
+      "mean_messages_sent": 6.4,
+      "mean_bytes_sent": 1423.35,
+      "mean_llm_calls": 1,
+      "mean_total_tokens": 157.9,
+      "mean_duration_ms": 856.6772733504573,
+      "mean_broadcast_drops": 0,
+      "objection_rate": 0.6
+    },
+    "G4_objection_loop": {
+      "runs": 60,
+      "task_success_rate": 0.4166666666666667,
+      "self_prove_judged": 24,
+      "self_prove_structure_only": 0,
+      "self_prove_unprovable": 36,
+      "self_prove_agreement": 1.0,
+      "self_prove_false_kill": 0,
+      "self_prove_miss": 0,
+      "error_rate": 0.5833333333333334,
+      "undetected_error_rate": 0.0,
+      "undetected_error_ratio": 0.0,
+      "error_count": 35,
+      "undetected_error_count": 0,
+      "answer_error_rate": 0.5833333333333334,
+      "execution_failure_rate": 0.0,
+      "answer_error_count": 35,
+      "execution_failure_count": 0,
+      "executed_runs": 60,
+      "task_success_rate_executed": 0.4166666666666667,
+      "mean_llm_calls_executed": 1.5833333333333333,
+      "mean_total_tokens_executed": 263.2,
+      "mean_duration_ms_executed": 1436.6406100064826,
+      "mean_messages_sent": 9.25,
+      "mean_bytes_sent": 2065.516666666667,
+      "mean_llm_calls": 1.5833333333333333,
+      "mean_total_tokens": 263.2,
+      "mean_duration_ms": 1436.6406100064826,
+      "mean_broadcast_drops": 0,
+      "objection_rate": 0.5833333333333334
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "task_id": "hard_math_02",
+  "method": "G4_objection_loop",
+  "seed": 1,
+  "input": {
+    "task_id": "hard_math_02",
+    "category": "math",
+    "prompt": "一件商品标价 1288.00 元。先打 15% off，再在折后价上打 10% off，最后在第二次折后价上加 6% 的税。问：最终价格是多少元？**只输出一个 JSON 对象：{\"answer\": <数字，四舍五入到分>}，不要写计算过程**。"
+  },
+  "expected": {
+    "answer": 1044.44
+  },
+  "result": {
+    "method": "G4_objection_loop",
+    "task_id": "hard_math_02",
+    "answer_text": "{\"answer\": 1050.71}",
+    "selected_agent": "agent_A",
+    "decision": "lock_disputed",
+    "statuses": {
+      "agent_B": "objection",
+      "agent_C": "objection"
+    },
+    "trace": [
+      "Bid agent_A = 0.8581",
+      "Bid agent_B = 0.6471",
+      "Bid agent_C = 0.8016",
+      "Score agent_A = 1.4456",
+      "Score agent_B = 1.0282",
+      "Score agent_C = 1.2677",
+      "Allocation -> agent_A",
+      "Cross-check agent_B -> objection",
+      "Cross-check agent_C -> objection",
+      "Lock -> lock_disputed",
+      "VDR 修正 -> agent_A 针对 O957355cfb2",
+      "Cross-check agent_B -> objection",
+      "Cross-check agent_C -> objection",
+      "VDR 再验证 -> 不通过",
+      "VDR Lock -> lock_disputed",
+      "VDR detected=2 resolved=0 unresolved=2 disputed=0 rounds=1 attempts=1 rate=0.0000"
+    ],
+    "error": null
+  },
+  "messages": [
+    "Bid agent_A = 0.8581",
+    "Bid agent_B = 0.6471",
+    "Bid agent_C = 0.8016",
+    "Score agent_A = 1.4456",
+    "Score agent_B = 1.0282",
+    "Score agent_C = 1.2677",
+    "Allocation -> agent_A",
+    "Cross-check agent_B -> objection",
+    "Cross-check agent_C -> objection",
+    "Lock -> lock_disputed",
+    "VDR 修正 -> agent_A 针对 O957355cfb2",
+    "Cross-check agent_B -> objection",
+    "Cross-check agent_C -> objection",
+    "VDR 再验证 -> 不通过",
+    "VDR Lock -> lock_disputed",
+    "VDR detected=2 resolved=0 unresolved=2 disputed=0 rounds=1 attempts=1 rate=0.0000"
+  ],
+  "metrics": {
+    "method": "G4_objection_loop",
+    "task_id": "hard_math_02",
+    "category": "math",
+    "seed": 1,
+    "correct": false,
+    "error_kind": "F4_verifiable",
+    "quality_reason": "字段不匹配: ['answer']",
+    "error_detected": true,
+    "self_prove_ok": false,
+    "self_prove_kind": "unprovable",
+    "self_prove_reason": "metadata 缺 operands/operator，无法重算",
+    "messages_sent": 13,
+    "messages_received": 18,
+    "bytes_sent": 2869,
+    "bytes_received": 4123,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": 0.06008895838426219,
+    "llm_calls": 2,
+    "input_tokens": 305,
+    "output_tokens": 18,
+    "duration_ms": 1833.5862001404166,
+    "selected_agent": "agent_A",
+    "decision": "lock_disputed",
+    "objection_count": 2,
+    "total_tokens": 323,
+    "actual_llm_calls": 2,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "33dc965",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}

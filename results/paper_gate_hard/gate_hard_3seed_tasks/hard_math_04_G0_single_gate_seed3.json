@@ -1,0 +1,74 @@
+{
+  "task_id": "hard_math_04",
+  "method": "G0_single_gate",
+  "seed": 3,
+  "input": {
+    "task_id": "hard_math_04",
+    "category": "math",
+    "prompt": "【答案格式】只输出一个 JSON 对象：{\"answer\": <数字，四舍五入到分>}，不要写计算过程。\n设备标价 2680.00 元。先打 12% 折扣，再在折后价上打 7% 折扣，最后加 5% 税。问：最终价格是多少元？"
+  },
+  "expected": {
+    "answer": 2302.98
+  },
+  "result": {
+    "method": "G0_single_gate",
+    "task_id": "hard_math_04",
+    "answer_text": "{\"answer\": 2624.68}",
+    "selected_agent": "agent_A",
+    "decision": "lock_disputed",
+    "statuses": {
+      "validator": "objection"
+    },
+    "trace": [
+      "agent_A（设备 device_agent_A）独立作答",
+      "校验器：不通过 —— 字段不匹配: ['answer']",
+      "门控决策：lock_disputed",
+      "LLM 调用耗时 802.3 ms"
+    ],
+    "error": null
+  },
+  "messages": [
+    "agent_A（设备 device_agent_A）独立作答",
+    "校验器：不通过 —— 字段不匹配: ['answer']",
+    "门控决策：lock_disputed",
+    "LLM 调用耗时 802.3 ms"
+  ],
+  "metrics": {
+    "method": "G0_single_gate",
+    "task_id": "hard_math_04",
+    "category": "math",
+    "seed": 3,
+    "correct": false,
+    "error_kind": "F4_verifiable",
+    "quality_reason": "字段不匹配: ['answer']",
+    "error_detected": true,
+    "self_prove_ok": false,
+    "self_prove_kind": "unprovable",
+    "self_prove_reason": "metadata 缺 operands/operator，无法重算",
+    "messages_sent": 0,
+    "messages_received": 0,
+    "bytes_sent": 0,
+    "bytes_received": 0,
+    "retries": 0,
+    "transport_failures": 0,
+    "broadcast_drops": 0,
+    "mean_latency_ms": null,
+    "llm_calls": 1,
+    "input_tokens": 134,
+    "output_tokens": 9,
+    "duration_ms": 802.4093999993056,
+    "selected_agent": "agent_A",
+    "decision": "lock_disputed",
+    "objection_count": 1,
+    "total_tokens": 143,
+    "actual_llm_calls": 1,
+    "llm_calls_source": "runtime_log"
+  },
+  "build_id": "cb285c3",
+  "experiment_meta": {
+    "git_commit": "33dc965",
+    "bridge_tag": "bridge-channel-v1.0-verified",
+    "bridge_build_id": "cb285c3",
+    "transport": "loopback"
+  }
+}
